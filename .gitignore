@@ -21,6 +21,12 @@
 /storage/*.key
 /storage/pail
 /vendor
+/bootstrap/ssr
+/resources/js/actions
+/resources/js/routes
+/resources/js/wayfinder
+npm-debug.log
+yarn-error.log
 _ide_helper.php
 Homestead.json
 Homestead.yaml
