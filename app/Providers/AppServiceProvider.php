@@ -2,9 +2,11 @@
 
 namespace App\Providers;
 
+use App\Support\TenantContext;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 
@@ -15,7 +17,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->singleton(TenantContext::class);
     }
 
     /**
@@ -24,6 +26,21 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureDefaults();
+        $this->configureTenantGates();
+    }
+
+    /**
+     * Gates globaux RBAC (04_SECURITY_AND_PERMISSIONS.md §7.3).
+     */
+    protected function configureTenantGates(): void
+    {
+        Gate::define('manage-organization', fn ($user) => $user->roleInActiveOrganization()?->value === 'owner');
+
+        Gate::define('manage-financials', fn ($user) => in_array(
+            $user->roleInActiveOrganization()?->value,
+            ['owner', 'manager'],
+            true,
+        ));
     }
 
     /**

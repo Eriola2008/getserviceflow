@@ -1,0 +1,57 @@
+<?php
+
+namespace Database\Factories;
+
+use App\Enums\OrganizationRole;
+use App\Models\Organization;
+use App\Models\OrganizationMember;
+use App\Models\User;
+use Illuminate\Database\Eloquent\Factories\Factory;
+
+/**
+ * @extends Factory<OrganizationMember>
+ */
+class OrganizationMemberFactory extends Factory
+{
+    protected $model = OrganizationMember::class;
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function definition(): array
+    {
+        return [
+            'organization_id' => Organization::factory(),
+            'user_id' => User::factory(),
+            'role' => OrganizationRole::Employee,
+            'job_title' => fake()->jobTitle(),
+            'status' => 'active',
+            'joined_at' => now(),
+        ];
+    }
+
+    public function owner(): static
+    {
+        return $this->state(fn (array $attributes) => ['role' => OrganizationRole::Owner]);
+    }
+
+    public function manager(): static
+    {
+        return $this->state(fn (array $attributes) => ['role' => OrganizationRole::Manager]);
+    }
+
+    public function employee(): static
+    {
+        return $this->state(fn (array $attributes) => ['role' => OrganizationRole::Employee]);
+    }
+
+    public function suspended(): static
+    {
+        return $this->state(fn (array $attributes) => ['status' => 'suspended']);
+    }
+
+    public function removed(): static
+    {
+        return $this->state(fn (array $attributes) => ['status' => 'removed']);
+    }
+}

@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use App\Enums\OrganizationRole;
+use App\Support\TenantContext;
 use Database\Factories\UserFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
@@ -47,5 +50,51 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
             'password' => 'hashed',
             'two_factor_confirmed_at' => 'datetime',
         ];
+    }
+
+    /**
+     * Toutes les adhésions de l'utilisateur, quelle que soit l'organisation (architecture prête
+     * pour la multi-appartenance — un même User peut avoir plusieurs lignes organization_members).
+     */
+    public function organizationMemberships(): HasMany
+    {
+        return $this->hasMany(OrganizationMember::class);
+    }
+
+    public function activeOrganizationMemberships(): HasMany
+    {
+        return $this->organizationMemberships()->where('status', 'active');
+    }
+
+    /**
+     * Organisation active de la requête courante, telle que résolue par le TenantContext —
+     * jamais une sélection arbitraire côté modèle.
+     */
+    public function activeOrganization(): ?Organization
+    {
+        $organizationId = app(TenantContext::class)->organizationId();
+
+        if ($organizationId === null) {
+            return null;
+        }
+
+        return $this->activeOrganizationMemberships()
+            ->where('organization_id', $organizationId)
+            ->first()
+            ?->organization;
+    }
+
+    public function roleInActiveOrganization(): ?OrganizationRole
+    {
+        $organizationId = app(TenantContext::class)->organizationId();
+
+        if ($organizationId === null) {
+            return null;
+        }
+
+        return $this->activeOrganizationMemberships()
+            ->where('organization_id', $organizationId)
+            ->first()
+            ?->role;
     }
 }
