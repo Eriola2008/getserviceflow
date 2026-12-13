@@ -4,17 +4,19 @@
 
 ## État global actuel
 
-**Aucune phase n'est commencée.** Le dépôt est un squelette Laravel 13 par défaut (aucun module métier, aucune dépendance frontend installée, pas de dépôt Git initialisé). Phase -1 (arbitrage documentaire) est **terminée** à la date de ce document.
+> Mis à jour après l'implémentation de l'architecture d'invitation dédiée (« Phase 8 » au sens des commits — sans rapport avec la Phase 8 numérotée ci-dessous, « Checklists et rapports » ; ne pas confondre les deux), l'ajout de la gestion des rôles/désactivation/réactivation des membres, la création d'organisation en self-service, et une refonte visuelle complète du frontend.
+
+Le dépôt est initialisé (Git, 1962552 et commits suivants), avec React 19 + Inertia 3 + Tailwind 4 + shadcn/ui installés et PostgreSQL configuré. Phase -1 (arbitrage documentaire) est **terminée**. Phases 1 et 2 sont **substantiellement terminées**. Phase 3 et Phase 5 sont **partiellement avancées** (voir détail de chaque phase ci-dessous) — aucune n'est entièrement close, le reste du périmètre V1 (4, 6-9) n'est pas commencé.
 
 | Phase | Nom | Statut | Dépend de |
 |---|---|---|---|
 | -1 | Arbitrage et consolidation documentaire | ✅ Terminée | — |
 | 0 | Validation du besoin (entretiens entreprises pilotes) | ⬜ Non commencée | -1 |
-| 1 | Préparation du projet (Git, starter kit React+Inertia, PostgreSQL) | ⬜ Non commencée | 0 (recommandé, non bloquant techniquement) |
-| 2 | Architecture et sécurité (multi-tenant, RBAC, policies) | ⬜ Non commencée | 1 |
-| 3 | Authentification et organisations | ⬜ Non commencée | 2 |
+| 1 | Préparation du projet (Git, starter kit React+Inertia, PostgreSQL) | ✅ Terminée | 0 (recommandé, non bloquant techniquement) |
+| 2 | Architecture et sécurité (multi-tenant, RBAC, policies) | ✅ Terminée | 1 |
+| 3 | Authentification et organisations | 🟡 Avancée | 2 |
 | 4 | Gestion des clients (customers) | ⬜ Non commencée | 3 |
-| 5 | Employés et rôles | ⬜ Non commencée | 3 |
+| 5 | Employés et rôles | 🟡 Avancée | 3 |
 | 6 | Contrats/services et récurrence | ⬜ Non commencée | 4 |
 | 7 | Planning et interventions | ⬜ Non commencée | 4, 5, 6 |
 | 8 | Checklists et rapports | ⬜ Non commencée | 7 |
@@ -44,11 +46,21 @@ Entretiens avec ≥8 entreprises de nettoyage, confirmation de ≥3 problèmes r
 ### Phase 3 — Authentification et organisations
 Inscription, connexion, réinitialisation mot de passe, création d'organisation, invitation de membres, attribution de rôle (`owner`/`manager`/`employee`).
 
+**Fait :** inscription/connexion/réinitialisation (Fortify), création d'organisation en self-service (`OrganizationCreationController`, `CreateOrganization`) avec attribution automatique du rôle `owner` au créateur — jamais d'adhésion à une organisation existante par simple identifiant —, invitation de membres (architecture dédiée `organization_invitations`, voir `03_DATABASE_SCHEMA.md` §3), page de gestion de l'organisation.
+
+**Non fait / écart documentaire constaté :** `13_ONBOARDING_AND_COMPANY_REGISTRATION.md` décrit un parcours bien plus riche (secteur d'activité, informations fiscales, abonnement/essai, multi-établissement, statut initial `ONBOARDING`) qui ne correspond ni au schéma réel (`organizations.status` n'admet que `active|suspended|archived` — aucun état `ONBOARDING`, `03_DATABASE_SCHEMA.md` fait foi par `PROJECT_MASTER_CONTEXT.md` §4) ni au périmètre V1 (abonnement/essai = V3+, multi-établissement = V2+). La création d'organisation implémentée ici se limite donc volontairement aux champs réels du schéma (nom, e-mail, téléphone, adresse) ; le reste de ce document doit être révisé/corrigé avant toute implémentation ultérieure plutôt que d'être pris tel quel.
+
 ### Phase 4 — Clients (customers)
 CRUD complet, recherche, archivage. Table `customers` (+ `customer_addresses`/`customer_contacts` si besoin confirmé).
 
 ### Phase 5 — Employés et rôles
 Liste des membres, invitation, attribution/changement de rôle, vérification des permissions dans routes/contrôleurs/policies.
+
+**Fait :** liste des membres avec rôle/statut, invitation, changement de rôle (`UpdateOrganizationMemberRole`), désactivation/réactivation (`DeactivateOrganizationMember`/`ReactivateOrganizationMember`) — toutes trois transactionnelles avec verrouillage de ligne (`lockForUpdate`) pour rester correctes sous accès concurrents, protection du dernier `owner` actif vérifiée à la fois en Policy et en Action (défense en profondeur), journalisation (`activity_logs`) de chaque changement.
+
+**Point signalé (règle métier non documentée) :** aucune règle écrite n'interdit à un `owner` de promouvoir un autre membre `owner` (`04_SECURITY_AND_PERMISSIONS.md` §3 ne restreint pas la cible du changement de rôle). Une consigne reçue hors documentation demandait explicitement qu'« un manager ne puisse jamais devenir owner » et qu'aucun mécanisme de transfert de propriété non documenté ne soit créé. Résolution appliquée : la Policy `OrganizationMemberPolicy::updateRole()` reste inchangée (elle autoriserait techniquement la promotion), mais `UpdateMemberRoleRequest` restreint la validation à `manager`/`employee` uniquement — même pattern de défense en profondeur que l'exclusion du rôle `owner` sur les invitations. **À valider explicitement** : si un transfert de propriété doit un jour être possible, il doit être spécifié comme mécanisme dédié et documenté, pas réintroduit silencieusement via ce endpoint.
+
+**Non fait :** profil collaborateur détaillé (disponibilités, activité autorisée — `07_UI_UX_SPECIFICATIONS.md` §14.3), vue dédiée de gestion des permissions par module (§14.4 — non applicable telle quelle au RBAC à 3 rôles fixes sans permissions personnalisées, cf. `02_TECHNICAL_ARCHITECTURE.md` §6.3).
 
 ### Phase 6 — Contrats et prestations
 Tables `services`, `contracts`, `contract_schedules`. Génération d'interventions depuis une règle de récurrence sans doublon.

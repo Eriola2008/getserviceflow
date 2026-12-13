@@ -75,7 +75,7 @@ class OrganizationMemberPolicy
 
     public function deactivate(User $user, OrganizationMember $member): bool
     {
-        if (! $this->belongsToActiveOrganization($user, $member)) {
+        if (! $this->belongsToActiveOrganization($user, $member) || $member->status !== 'active') {
             return false;
         }
 
@@ -84,6 +84,28 @@ class OrganizationMemberPolicy
         if ($member->role === OrganizationRole::Owner) {
             // Seul un autre owner peut désactiver un owner, et jamais le dernier.
             return $actingRole === OrganizationRole::Owner && ! $this->isLastActiveOwner($member);
+        }
+
+        return in_array($actingRole, [OrganizationRole::Owner, OrganizationRole::Manager], true);
+    }
+
+    /**
+     * Symétrique de deactivate() : mêmes acteurs autorisés dans le sens inverse. Réactiver un
+     * owner reste réservé à un autre owner (même sensibilité qu'une désactivation d'owner) ;
+     * aucune protection "dernier owner" nécessaire ici puisqu'on en ajoute un actif, pas l'inverse.
+     * Ne s'applique qu'à un membre réellement `suspended` (un membre déjà actif n'a rien à
+     * réactiver ; un membre `removed` relève d'un autre mécanisme, non couvert ici).
+     */
+    public function reactivate(User $user, OrganizationMember $member): bool
+    {
+        if (! $this->belongsToActiveOrganization($user, $member) || $member->status !== 'suspended') {
+            return false;
+        }
+
+        $actingRole = $this->actingRole($user);
+
+        if ($member->role === OrganizationRole::Owner) {
+            return $actingRole === OrganizationRole::Owner;
         }
 
         return in_array($actingRole, [OrganizationRole::Owner, OrganizationRole::Manager], true);

@@ -146,7 +146,27 @@ Gate::define('manage-financials', fn ($user) => in_array($user->roleInActiveOrga
 
 Événements obligatoirement journalisés dans `activity_logs` : connexion, échec de connexion, changement de rôle, invitation/désactivation d'un membre, création/modification/suppression de `customers`/`contracts`/`appointments`/`invoices`/`payments`, modification des paramètres de l'organisation. Aucun mot de passe, jeton ou secret n'est jamais journalisé.
 
-## 9. Ce que ce document remplace définitivement
+## 9. Invitations de membres
+
+> Ajouté en Phase 8 (architecture d'invitation — Option B, table dédiée `organization_invitations`, voir `03_DATABASE_SCHEMA.md`).
+
+- **Qui peut inviter :** `owner` et `manager` (cohérent avec `invite()` de `OrganizationMemberPolicy`, déjà en vigueur). `employee` ne peut jamais inviter.
+- **Rôles invitables :** `manager` ou `employee` uniquement. **`owner` est explicitement exclu** — aucune invitation ne peut créer ou promouvoir un propriétaire ; seul le mécanisme de création d'organisation (§3, attribution automatique au créateur) attribue ce rôle. Une tentative de spécifier `owner` dans une invitation doit être rejetée à la fois par la contrainte `CHECK` en base et par la validation applicative (défense en profondeur).
+- **Token :** généré aléatoirement, jamais stocké en clair (seul son empreinte SHA-256 l'est), à usage unique, expiration configurable (`config('organization.invitation_ttl_days')`). Une invitation `revoked`/`expired`/`accepted` ne peut plus jamais être acceptée, même avec un token valide.
+- **Vérification d'e-mail :** une adhésion effective (ligne `organization_members`) n'est créée qu'après preuve de possession de l'adresse e-mail invitée — soit par une session authentifiée correspondant exactement à cette adresse (compte existant, `email_verified_at` déjà renseigné), soit par la possession du lien signé reçu par e-mail (nouveau compte, preuve équivalente à une vérification).
+- **Isolation multi-tenant :** la consultation/gestion des invitations d'une organisation est scopée comme toute ressource tenant-aware (`BelongsToOrganization`). La résolution d'une invitation par token au moment de l'acceptation s'effectue par l'échappatoire système auditée (`TenantContext::runAsSystem()`), jamais par un contournement direct du Global Scope.
+- **Exception au canal de notification V1 :** l'envoi d'une invitation utilise le canal e-mail dès la V1, par exception explicite et limitée à ce seul usage (voir `14_NOTIFICATION_AND_COMMUNICATION.md`) — les autres notifications comportementales restent internes uniquement en V1.
+
+## 9bis. Changement de rôle, désactivation et réactivation d'un membre
+
+> Ajouté lors de l'implémentation de la gestion des collaborateurs (routes `organization-members.*`).
+
+- **Changement de rôle :** réservé à `owner` (`OrganizationMemberPolicy::updateRole()`). La cible est restreinte à `manager`/`employee` par `UpdateMemberRoleRequest` — **aucune promotion vers `owner` par ce mécanisme** (voir point signalé dans `IMPLEMENTATION_ROADMAP.md`, Phase 5, à arbitrer explicitement si un transfert de propriété est un jour nécessaire). Le dernier `owner` actif ne peut jamais être rétrogradé, y compris par lui-même ; vérifié à la fois en Policy (lecture simple) et en Action (`UpdateOrganizationMemberRole`, verrou `lockForUpdate` sur les lignes `owner` actives de l'organisation, pour rester correct sous accès concurrents).
+- **Désactivation :** `owner`/`manager` peuvent désactiver un membre non-`owner` ; désactiver un `owner` est réservé à un autre `owner`, et jamais si c'est le dernier actif. Un membre désactivé (`status = suspended`) perd immédiatement l'accès aux ressources protégées de l'organisation (vérifié par `EnsureAccountIsActive`, qui revalide le statut de l'adhésion à chaque requête, pas seulement à la connexion).
+- **Réactivation :** symétrique de la désactivation (mêmes acteurs autorisés), mais seulement si le membre est effectivement `suspended` et si l'organisation elle-même est active. **Écart documentaire assumé :** `03_DATABASE_SCHEMA.md` ne définit aucun statut de suspension globale au niveau `users` (table `users` minimale, voir §2) ; la vérification « ne jamais réactiver un compte globalement suspendu » s'appuie donc sur le signal réel disponible — le statut de l'organisation (`active|suspended|archived`) — et non sur un champ utilisateur qui n'existe pas. Si un statut de compte utilisateur global est requis, il doit d'abord être ajouté à `03_DATABASE_SCHEMA.md`.
+- **Journalisation :** chaque changement de rôle, désactivation et réactivation est journalisé dans `activity_logs` (`member.role_updated`, `member.deactivated`, `member.reactivated`).
+
+## 10. Ce que ce document remplace définitivement
 
 - L'ancienne matrice à 7 rôles (SUPER_ADMIN/OWNER/ADMIN/MANAGER/AGENT/TECHNICIAN/CUSTOMER) — **n'est plus applicable**.
 - Le package de permissions générique (Spatie Laravel Permission) mentionné dans une version antérieure — **non retenu en V1** (3 rôles fixes codés en Policies, complexité d'un package générique non justifiée).

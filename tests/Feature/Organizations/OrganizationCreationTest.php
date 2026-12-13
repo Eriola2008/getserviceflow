@@ -1,0 +1,90 @@
+<?php
+
+use App\Enums\OrganizationRole;
+use App\Models\ActivityLog;
+use App\Models\Organization;
+use App\Models\OrganizationMember;
+use App\Models\User;
+use App\Support\TenantContext;
+
+afterEach(function () {
+    app(TenantContext::class)->markUnresolved();
+});
+
+it('lets an authenticated user create an organization and become its owner', function () {
+    $user = User::factory()->create(['email_verified_at' => now()]);
+
+    $response = $this->actingAs($user)->post(route('organization.store'), [
+        'name' => 'Nettoyage Excellence',
+        'email' => 'contact@nettoyage-excellence.test',
+        'phone' => '+229 90 00 00 00',
+        'address' => '12 rue des Fleurs',
+        'city' => 'Cotonou',
+        'postal_code' => '01000',
+    ]);
+
+    $response->assertRedirect(route('dashboard', absolute: false));
+
+    $organization = Organization::where('name', 'Nettoyage Excellence')->first();
+
+    expect($organization)->not->toBeNull()
+        ->and($organization->status)->toBe('active')
+        ->and($organization->slug)->not->toBeEmpty();
+
+    $membership = OrganizationMember::where('organization_id', $organization->id)
+        ->where('user_id', $user->id)
+        ->first();
+
+    expect($membership)->not->toBeNull()
+        ->and($membership->role)->toBe(OrganizationRole::Owner)
+        ->and($membership->status)->toBe('active')
+        ->and(ActivityLog::where('action', 'organization.created')->where('subject_id', $organization->id)->exists())->toBeTrue();
+});
+
+it('resolves the newly created organization as the active tenant context on the next request', function () {
+    $user = User::factory()->create(['email_verified_at' => now()]);
+
+    $this->actingAs($user)->post(route('organization.store'), [
+        'name' => 'Clean Co',
+        'email' => 'contact@cleanco.test',
+    ]);
+
+    $response = $this->actingAs($user)->get(route('organization.edit'));
+
+    $response->assertOk();
+});
+
+it('rejects organization creation without the required fields', function () {
+    $user = User::factory()->create(['email_verified_at' => now()]);
+
+    $this->actingAs($user)
+        ->post(route('organization.store'), ['name' => '', 'email' => 'not-an-email'])
+        ->assertSessionHasErrors(['name', 'email']);
+
+    expect(Organization::count())->toBe(0);
+});
+
+it('requires authentication to create an organization', function () {
+    $this->post(route('organization.store'), [
+        'name' => 'Should Not Exist',
+        'email' => 'nope@example.com',
+    ])->assertRedirect(route('login'));
+
+    expect(Organization::count())->toBe(0);
+});
+
+it('never lets a user join an existing organization by supplying an identifier', function () {
+    // Garantit l'absence de tout paramètre "organization_id" exploitable : la création ignore
+    // toute donnée d'entrée autre que les champs validés (name/email/phone/address/city/postal_code).
+    $existing = Organization::factory()->create(['name' => 'Organisation Existante']);
+    $user = User::factory()->create(['email_verified_at' => now()]);
+
+    $this->actingAs($user)->post(route('organization.store'), [
+        'name' => 'Ma Nouvelle Entreprise',
+        'email' => 'moi@example.com',
+        'organization_id' => $existing->id,
+    ]);
+
+    expect(OrganizationMember::where('user_id', $user->id)->where('organization_id', $existing->id)->exists())->toBeFalse()
+        ->and(OrganizationMember::where('user_id', $user->id)->count())->toBe(1);
+});

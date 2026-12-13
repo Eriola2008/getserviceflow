@@ -1,7 +1,6 @@
-import { Link } from '@inertiajs/react';
-import { BookOpen, FolderGit2, LayoutGrid } from 'lucide-react';
+import { Link, usePage } from '@inertiajs/react';
+import { Building2, ChevronRight, LayoutGrid, Users } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
-import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
 import { NavUser } from '@/components/nav-user';
 import {
@@ -14,30 +13,67 @@ import {
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
+import { collaborators, edit as editOrganization } from '@/routes/organization';
 import type { NavItem } from '@/types';
 
-const mainNavItems: NavItem[] = [
-    {
-        title: 'Dashboard',
-        href: dashboard(),
-        icon: LayoutGrid,
-    },
-];
+const ROLE_LABELS: Record<string, string> = {
+    owner: 'Propriétaire',
+    manager: 'Manager',
+    employee: 'Employé',
+};
 
-const footerNavItems: NavItem[] = [
-    {
-        title: 'Repository',
-        href: 'https://github.com/laravel/react-starter-kit',
-        icon: FolderGit2,
-    },
-    {
-        title: 'Documentation',
-        href: 'https://laravel.com/docs/starter-kits#react',
-        icon: BookOpen,
-    },
-];
+function ActiveOrganization() {
+    const { organization } = usePage().props;
+
+    if (!organization) {
+        return null;
+    }
+
+    return (
+        <SidebarMenu>
+            <SidebarMenuItem>
+                <SidebarMenuButton size="lg" asChild>
+                    <Link href={editOrganization()} prefetch>
+                        <div className="flex aspect-square size-8 shrink-0 items-center justify-center rounded-md bg-sidebar-accent text-sidebar-accent-foreground">
+                            <Building2 className="size-4" />
+                        </div>
+                        <div className="grid flex-1 text-left text-sm leading-tight">
+                            <span className="truncate font-medium">
+                                {organization.name}
+                            </span>
+                            <span className="truncate text-xs text-muted-foreground">
+                                {organization.role
+                                    ? ROLE_LABELS[organization.role]
+                                    : null}
+                            </span>
+                        </div>
+                        <ChevronRight className="ml-auto size-4 text-muted-foreground" />
+                    </Link>
+                </SidebarMenuButton>
+            </SidebarMenuItem>
+        </SidebarMenu>
+    );
+}
 
 export function AppSidebar() {
+    const { organization } = usePage().props;
+
+    const mainNavItems: NavItem[] = [
+        {
+            title: 'Tableau de bord',
+            href: dashboard(),
+            icon: LayoutGrid,
+        },
+    ];
+
+    if (organization?.canManageCollaborators) {
+        mainNavItems.push({
+            title: 'Collaborateurs',
+            href: collaborators(),
+            icon: Users,
+        });
+    }
+
     return (
         <Sidebar collapsible="icon" variant="inset">
             <SidebarHeader>
@@ -53,11 +89,11 @@ export function AppSidebar() {
             </SidebarHeader>
 
             <SidebarContent>
-                <NavMain items={mainNavItems} />
+                <ActiveOrganization />
+                <NavMain items={mainNavItems} label="Général" />
             </SidebarContent>
 
             <SidebarFooter>
-                <NavFooter items={footerNavItems} className="mt-auto" />
                 <NavUser />
             </SidebarFooter>
         </Sidebar>

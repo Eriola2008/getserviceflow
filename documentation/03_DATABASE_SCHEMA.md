@@ -53,7 +53,20 @@ organization_members
 organization_settings
   id, organization_id (FK), setting_key, setting_value (JSONB), timestamps
   UNIQUE(organization_id, setting_key)
+
+organization_invitations        -- [V1 ajouté Phase 8 : architecture d'invitation dédiée (Option B)]
+  id, organization_id (FK), email, role (enum: manager|employee), invited_by (FK users),
+  token_hash, status (pending|accepted|revoked|expired), expires_at,
+  accepted_at (nullable), accepted_by (FK users, nullable), timestamps
+  UNIQUE partiel (organization_id, lower(email)) WHERE status = 'pending'
 ```
+
+**Règles de conception de `organization_invitations` :**
+- `role` exclut volontairement `owner` par contrainte `CHECK` : aucune invitation ne peut créer de propriétaire — seul `02_TECHNICAL_ARCHITECTURE.md` §6.1 (attribution OWNER au premier utilisateur créateur) permet ce rôle.
+- Le token n'est **jamais stocké en clair** : seul `token_hash` (SHA-256) est persisté. Le token en clair n'existe que dans l'e-mail envoyé, une seule fois.
+- L'index unique partiel empêche deux invitations `pending` simultanées pour la même adresse e-mail (normalisée en minuscules) au sein d'une même organisation — une nouvelle tentative doit réutiliser/réémettre l'invitation existante plutôt que d'en créer une seconde.
+- Aucune ligne `organization_members` n'est créée à l'invitation : elle n'est créée qu'à l'**acceptation**, directement avec `status = active`. La valeur `invited` du `CHECK` sur `organization_members.status` (ci-dessus) est conservée pour compatibilité future mais n'est plus utilisée par ce flux.
+- La recherche d'une invitation par token lors de l'acceptation s'effectue **hors contexte tenant classique** (la personne qui accepte n'a pas encore d'appartenance) via l'échappatoire système documentée en `02_TECHNICAL_ARCHITECTURE.md` §5.2, jamais par un contournement ad hoc du scope.
 
 > Note RBAC : pas de table `roles`/`permissions`/`role_permissions` en V1 (voir `02_TECHNICAL_ARCHITECTURE.md` §6.3). Un **Super Admin** plateforme est géré dans une table séparée, hors du périmètre multi-tenant :
 ```

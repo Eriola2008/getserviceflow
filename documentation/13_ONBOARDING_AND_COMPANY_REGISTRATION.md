@@ -385,6 +385,8 @@ Configuration recommandée :
 
 # 8. CRÉATION DE L'ENTREPRISE
 
+> **Écart documentaire constaté à l'implémentation :** la version V1 simplifiée réellement implémentée (`CreateOrganization`, `OrganizationCreationController`) ne couvre que les champs réellement présents dans `03_DATABASE_SCHEMA.md` §3 (nom, raison sociale, e-mail, téléphone, adresse, ville, code postal) — pas de secteur d'activité, informations fiscales, numéro d'enregistrement commercial ni statut `ONBOARDING` (le schéma réel n'admet que `active|suspended|archived`, `PROJECT_MASTER_CONTEXT.md` §4 donnant raison au schéma en cas de contradiction). Les sections 8 à 22 ci-dessous (secteur, abonnement, essai, paiement, établissement, assistant de configuration) décrivent un parcours V2/V3+ non implémenté et non spécifié au niveau du schéma actuel — à ne pas construire sans révision préalable et validation explicite du périmètre.
+
 ## 8.1 Objectif
 
 Créer l'organisation qui utilisera ServiceFlow.
@@ -1155,6 +1157,8 @@ Cette table permet de gérer les relations entre utilisateurs et entreprises.
 - updated_at.
 
 ## 23.8 company_invitations
+
+> **Note d'harmonisation (Phase 8) :** cette table n'est pas la référence canonique. La table officielle, implémentée et documentée dans `03_DATABASE_SCHEMA.md`, est `organization_invitations` (colonnes équivalentes : `role` au lieu de `role_id` — enum fixe `manager|employee`, pas de table de rôles — et `invited_by`/`accepted_by` en plus). `company_invitations` est conservée ici à titre historique uniquement, à ne pas implémenter.
 
 - id.
 - organization_id.

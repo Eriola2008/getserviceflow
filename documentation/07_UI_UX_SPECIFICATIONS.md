@@ -163,6 +163,8 @@ L'application professionnelle utilise une structure composée de :
 
 ## 3.2. Barre latérale
 
+> **Implémenté partiellement :** logo, organisation active (nom + rôle) et navigation conditionnée par rôle sont en place (`app-sidebar.tsx`), rétractable sur desktop et en menu coulissant sur mobile (composant `Sidebar` shadcn/ui existant, non réécrit). Seules les entrées correspondant à des modules réellement implémentés sont affichées (Tableau de bord, Collaborateurs) — Calendrier/Rendez-vous/Clients/Services/Devis/Factures/Paiements/Dépenses/Rapports listés ci-dessous appartiennent aux Phases 4/6/7/9 non commencées (`DEVELOPMENT_RULES.md` §14 : pas de code anticipant un module non confirmé) ; à ajouter au fil de leur implémentation réelle, pas par anticipation. Pas de sélecteur multi-entreprise dans l'UI : l'architecture le permet (`organization_members` multiple par `user_id`) mais aucune interface de bascule n'existe encore.
+
 La barre latérale constitue le principal moyen de navigation sur ordinateur.
 
 Elle contient :
@@ -203,6 +205,8 @@ Elle contient :
 La visibilité d'un menu ne constitue jamais une protection d'accès. Les permissions doivent également être contrôlées par le backend Laravel.
 
 ## 3.3. Barre supérieure
+
+> **Implémenté partiellement :** fil d'Ariane, menu mobile et menu de compte existants (`app-sidebar-header.tsx`, `nav-user.tsx`). **Recherche globale non implémentée** — conformément à la consigne de cette refonte (« Recherche uniquement si elle est fonctionnelle ») et à `DEVELOPMENT_RULES.md` §14 : les modules qu'elle devrait interroger (clients, rendez-vous, devis, factures, services) n'existent pas encore, et `16_SEARCH_AND_FILTERING.md` est explicitement scoré V2+ dans `PROJECT_MASTER_CONTEXT.md` §4. Centre de notifications non implémenté pour la même raison (aucune notification interne, en base, n'est encore émise par un module métier).
 
 Elle contient :
 
@@ -245,6 +249,8 @@ Chaque élément intermédiaire doit être cliquable lorsqu'il correspond à une
 # 4. DESIGN SYSTEM
 
 Le design system définit les règles graphiques communes à toutes les interfaces.
+
+> **Implémenté** (refonte visuelle du frontend) : la palette §4.2 est reportée fidèlement en tokens OKLCH dans `resources/css/app.css` (`:root`/`.dark`, un seul endroit, jamais de hex dispersé dans les composants — conversion vérifiée couleur par couleur depuis les codes hexadécimaux ci-dessous). Les boutons/champs/badges/cartes/tableaux/modales/tooltips/toasts/skeletons listés en §4.6 et dans ce chapitre réutilisent les composants shadcn/ui déjà présents dans `resources/js/components/ui/` (aucune deuxième implémentation créée) ; seuls `table.tsx` (absent du projet) et les variantes `success`/`warning`/`info` de `badge.tsx` ont été ajoutés. Mode sombre : au même système de tokens (pas de feuille de style séparée), basculé par la classe `.dark` déjà gérée par `use-appearance.tsx`.
 
 ## 4.1. Identité visuelle
 
@@ -1111,6 +1117,8 @@ Les documents justificatifs doivent être accessibles uniquement aux personnes a
 
 ## 14.1. Liste des collaborateurs
 
+> **Implémenté** (`organization/collaborators.tsx`) : nom, e-mail, rôle, statut, date d'ajout, actions — avec données réelles (`OrganizationMemberController::index`), jamais de valeurs simulées. **Écart assumé :** pas de colonne téléphone — absente du schéma `organization_members`/`users` (`03_DATABASE_SCHEMA.md` §2-3) ; à ajouter au schéma avant de l'afficher, pas l'inverse. Actions disponibles selon permissions réelles calculées côté serveur (`member.can.update_role/deactivate/reactivate`, jamais déduites côté client) : changement de rôle (manager/employé uniquement), désactivation, réactivation.
+
 Colonnes :
 
 - Nom.
@@ -1123,12 +1131,14 @@ Colonnes :
 
 ## 14.2. Invitation d'un collaborateur
 
+> **Correction Phase 8 :** le champ « Permissions complémentaires si autorisées » ci-dessous est retiré — il contredisait le RBAC à 3 rôles fixes sans permissions personnalisées (`02_TECHNICAL_ARCHITECTURE.md` §6, `04_SECURITY_AND_PERMISSIONS.md` §3). Rôle limité à `manager`/`employee` ; `owner` ne peut jamais être attribué par invitation.
+>
+> **Implémenté** : `invite-collaborator-dialog.tsx` (fenêtre modale), liste des invitations en attente/historique avec actions renvoyer/annuler (`invitation-row-actions.tsx`), page publique d'acceptation (`auth/accept-invitation.tsx`) couvrant invitation invalide, création de compte, et acceptation par un utilisateur déjà connecté — avec détection explicite d'une adresse e-mail non correspondante.
+
 Champs :
 
-- Nom.
 - Adresse e-mail.
-- Rôle.
-- Permissions complémentaires si autorisées.
+- Rôle (Manager ou Employee).
 
 Actions :
 

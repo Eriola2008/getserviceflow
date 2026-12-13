@@ -19,6 +19,16 @@ pest()->extend(TestCase::class)
     ->in('Feature');
 
 /*
+| tests/Concurrency/ : volontairement SANS RefreshDatabase. Ces tests valident un verrouillage
+| réel entre deux connexions PostgreSQL distinctes — RefreshDatabase enveloppe chaque test dans
+| une transaction jamais committée, rendant les données invisibles à toute seconde connexion et
+| le test de verrouillage inter-connexion invalide. Ignorés automatiquement sous SQLite (voir
+| chaque fichier).
+*/
+pest()->extend(TestCase::class)
+    ->in('Concurrency');
+
+/*
 |--------------------------------------------------------------------------
 | Expectations
 |--------------------------------------------------------------------------
