@@ -1,0 +1,164 @@
+export type AppointmentStatusValue =
+    | 'scheduled'
+    | 'confirmed'
+    | 'in_progress'
+    | 'completed'
+    | 'cancelled'
+    | 'no_show';
+
+export type AppointmentAssignedMember = {
+    id: number;
+    user_id: number;
+    pivot: {
+        assigned_at: string;
+    };
+    user: {
+        id: number;
+        name: string;
+    };
+};
+
+export type AppointmentStatusHistoryEntry = {
+    id: number;
+    old_status: AppointmentStatusValue | null;
+    new_status: AppointmentStatusValue;
+    comment: string | null;
+    created_at: string;
+    changed_by: {
+        id: number;
+        name: string;
+    } | null;
+};
+
+export type Appointment = {
+    id: number;
+    organization_id: number;
+    customer_id: number;
+    contract_id: number | null;
+    service_id: number;
+    title: string;
+    description: string | null;
+    unit_price: string;
+    tax_rate: string;
+    currency: string;
+    scheduled_start_at: string;
+    scheduled_end_at: string;
+    started_at: string | null;
+    completed_at: string | null;
+    actual_duration_minutes: number | null;
+    status: AppointmentStatusValue;
+    cancellation_reason: string | null;
+    rescheduled_to_appointment_id: number | null;
+    created_at: string;
+    updated_at: string;
+    customer?: AppointmentCustomerDetails;
+    service?: { id: number; name: string };
+    contract?: { id: number; title: string } | null;
+    assigned_members?: AppointmentAssignedMember[];
+    status_history?: AppointmentStatusHistoryEntry[];
+    photos?: AppointmentPhoto[];
+    reports?: AppointmentReport[];
+    can: {
+        update: boolean;
+        cancel: boolean;
+        reschedule: boolean;
+        assign: boolean;
+        confirm: boolean;
+        start: boolean;
+        complete: boolean;
+        noShow: boolean;
+        managePhotos: boolean;
+        submitReport: boolean;
+    };
+};
+
+/**
+ * Jamais de lien vers le module Clients depuis ces champs : un employé y accède uniquement dans
+ * le cadre d'une intervention qui lui est assignée (04_SECURITY_AND_PERMISSIONS.md §3.1), jamais
+ * via une route `/customers/*`.
+ */
+export type AppointmentCustomerDetails = {
+    id: number;
+    name: string;
+    address: string | null;
+    phone: string | null;
+};
+
+export type AppointmentPhotoType = 'before' | 'after' | null;
+
+export type AppointmentPhoto = {
+    id: number;
+    original_filename: string;
+    size_bytes: number;
+    created_at: string;
+    photo_type: AppointmentPhotoType;
+    uploaded_by: { id: number; name: string } | null;
+    can: {
+        delete: boolean;
+    };
+};
+
+export type ChecklistSnapshotItem = {
+    id: number;
+    label: string;
+    position: number;
+};
+
+export type ChecklistAnswer = {
+    checklist_item_id: number;
+    checked: boolean;
+    comment: string | null;
+};
+
+export type AppointmentReport = {
+    id: number;
+    notes: string | null;
+    checklist_snapshot: ChecklistSnapshotItem[] | null;
+    checklist_answers: ChecklistAnswer[] | null;
+    corrects_report_id: number | null;
+    submitted_at: string;
+    checklist: { id: number; name: string } | null;
+    submitted_by: { id: number; name: string } | null;
+    photos: { id: number; original_filename: string }[];
+};
+
+export type AppointmentCustomerOption = {
+    id: number;
+    name: string;
+};
+
+export type AppointmentServiceOption = {
+    id: number;
+    name: string;
+    default_price: string;
+    default_tax_rate: string;
+    currency: string;
+    estimated_duration_minutes: number;
+};
+
+export type AppointmentMemberOption = {
+    id: number;
+    user_id: number;
+    user: {
+        id: number;
+        name: string;
+    };
+};
+
+export type AppointmentContractOption = {
+    id: number;
+    customer_id: number;
+    service_id: number;
+    title: string;
+    customer?: { id: number; name: string };
+    service?: { id: number; name: string };
+};
+
+export type AppointmentCalendarView = 'day' | 'week' | 'month';
+
+export type AppointmentCalendarRange = {
+    view: AppointmentCalendarView;
+    date: string;
+    start: string;
+    end: string;
+};

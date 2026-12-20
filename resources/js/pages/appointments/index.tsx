@@ -1,0 +1,451 @@
+import { Head, Link, router, usePage } from '@inertiajs/react';
+import { CalendarDays, Plus } from 'lucide-react';
+import { AppointmentRowActions } from '@/components/appointments/appointment-row-actions';
+import { AppointmentStatusBadge } from '@/components/appointments/appointment-status-badge';
+import Heading from '@/components/heading';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Pagination } from '@/components/ui/pagination';
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from '@/components/ui/select';
+import {
+    Table,
+    TableBody,
+    TableCell,
+    TableHead,
+    TableHeader,
+    TableRow,
+} from '@/components/ui/table';
+import { useOrganizationTimezone } from '@/hooks/use-organization-timezone';
+import { formatOrgDate, formatOrgTime } from '@/lib/datetime';
+import { calendar, create, index } from '@/routes/appointments';
+import type {
+    Appointment,
+    AppointmentCustomerOption,
+    AppointmentMemberOption,
+    AppointmentServiceOption,
+    Paginated,
+} from '@/types';
+
+type Props = {
+    appointments: Paginated<Appointment>;
+    customers: AppointmentCustomerOption[];
+    services: AppointmentServiceOption[];
+    members: AppointmentMemberOption[];
+    filters: {
+        status: string;
+        customer_id: string | number | null;
+        service_id: string | number | null;
+        organization_member_id: string | number | null;
+        date_from: string;
+        date_to: string;
+    };
+    can: {
+        create: boolean;
+    };
+};
+
+const STATUS_TABS: { value: string; label: string }[] = [
+    { value: 'all', label: 'All' },
+    { value: 'scheduled', label: 'Scheduled' },
+    { value: 'confirmed', label: 'Confirmed' },
+    { value: 'in_progress', label: 'In progress' },
+    { value: 'completed', label: 'Completed' },
+    { value: 'cancelled', label: 'Cancelled' },
+    { value: 'no_show', label: 'No-shows' },
+];
+
+// Vue employée simplifiée en français (retour terrain d'Abiola, Partie 1) : seulement ses
+// propres missions, vocabulaire du métier plutôt que le vocabulaire technique, pas de statut
+// « Confirmée »/« Absence » distinct dans ce MVP. Le reste de l'application (patron/manager)
+// garde l'anglais déjà livré — voir le rapport final pour la signalisation de cette
+// incohérence volontaire et limitée à cette page.
+const EMPLOYEE_STATUS_TABS: { value: string; label: string }[] = [
+    { value: 'all', label: 'Tous' },
+    { value: 'scheduled', label: 'Prévues' },
+    { value: 'in_progress', label: 'En cours' },
+    { value: 'completed', label: 'Terminées' },
+    { value: 'cancelled', label: 'Annulées' },
+];
+
+function formatDuration(start: string, end: string): string {
+    const minutes = Math.round(
+        (new Date(end).getTime() - new Date(start).getTime()) / 60000,
+    );
+
+    return `${minutes} min`;
+}
+
+export default function AppointmentsIndex({
+    appointments,
+    customers,
+    services,
+    members,
+    filters,
+    can,
+}: Props) {
+    const timezone = useOrganizationTimezone();
+    const { organization } = usePage().props;
+    const isEmployee = organization?.role === 'employee';
+    const statusTabs = isEmployee ? EMPLOYEE_STATUS_TABS : STATUS_TABS;
+
+    function updateFilters(next: Partial<Props['filters']>) {
+        router.get(
+            index(),
+            { ...filters, ...next },
+            { preserveState: true, replace: true },
+        );
+    }
+
+    return (
+        <>
+            <Head title={isEmployee ? 'Tes missions de ménage' : 'Appointments'} />
+
+            <div className="space-y-6">
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                    {isEmployee ? (
+                        <Heading title="Tes missions de ménage" />
+                    ) : (
+                        <Heading
+                            title="Appointments"
+                            description="Your organization's appointment schedule"
+                        />
+                    )}
+                    <div className="flex items-center gap-2">
+                        <Button variant="outline" asChild>
+                            <Link href={calendar()}>
+                                <CalendarDays />
+                                Calendar
+                            </Link>
+                        </Button>
+                        {can.create && (
+                            <Button asChild>
+                                <Link href={create()}>
+                                    <Plus />
+                                    Add an appointment
+                                </Link>
+                            </Button>
+                        )}
+                    </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-4">
+                    <div className="inline-flex flex-wrap gap-1 rounded-lg bg-muted p-1">
+                        {statusTabs.map((tab) => (
+                            <button
+                                key={tab.value}
+                                type="button"
+                                onClick={() =>
+                                    updateFilters({ status: tab.value })
+                                }
+                                className={
+                                    filters.status === tab.value
+                                        ? 'rounded-md bg-card px-3.5 py-1.5 text-sm shadow-xs'
+                                        : 'rounded-md px-3.5 py-1.5 text-sm text-muted-foreground hover:bg-accent'
+                                }
+                            >
+                                {tab.label}
+                            </button>
+                        ))}
+                    </div>
+
+                    <Select
+                        value={
+                            filters.customer_id
+                                ? String(filters.customer_id)
+                                : 'all'
+                        }
+                        onValueChange={(value) =>
+                            updateFilters({
+                                customer_id: value === 'all' ? null : value,
+                            })
+                        }
+                    >
+                        <SelectTrigger className="w-48">
+                            <SelectValue placeholder="Customer" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="all">
+                                All customers
+                            </SelectItem>
+                            {customers.map((customer) => (
+                                <SelectItem
+                                    key={customer.id}
+                                    value={String(customer.id)}
+                                >
+                                    {customer.name}
+                                </SelectItem>
+                            ))}
+                        </SelectContent>
+                    </Select>
+
+                    <Select
+                        value={
+                            filters.service_id
+                                ? String(filters.service_id)
+                                : 'all'
+                        }
+                        onValueChange={(value) =>
+                            updateFilters({
+                                service_id: value === 'all' ? null : value,
+                            })
+                        }
+                    >
+                        <SelectTrigger className="w-48">
+                            <SelectValue placeholder="Service" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="all">
+                                All services
+                            </SelectItem>
+                            {services.map((service) => (
+                                <SelectItem
+                                    key={service.id}
+                                    value={String(service.id)}
+                                >
+                                    {service.name}
+                                </SelectItem>
+                            ))}
+                        </SelectContent>
+                    </Select>
+
+                    <Select
+                        value={
+                            filters.organization_member_id
+                                ? String(filters.organization_member_id)
+                                : 'all'
+                        }
+                        onValueChange={(value) =>
+                            updateFilters({
+                                organization_member_id:
+                                    value === 'all' ? null : value,
+                            })
+                        }
+                    >
+                        <SelectTrigger className="w-48">
+                            <SelectValue placeholder="Team member" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="all">
+                                All team members
+                            </SelectItem>
+                            {members.map((member) => (
+                                <SelectItem
+                                    key={member.id}
+                                    value={String(member.id)}
+                                >
+                                    {member.user.name}
+                                </SelectItem>
+                            ))}
+                        </SelectContent>
+                    </Select>
+
+                    <Input
+                        type="date"
+                        className="w-40"
+                        value={filters.date_from}
+                        onChange={(event) =>
+                            updateFilters({ date_from: event.target.value })
+                        }
+                    />
+                    <Input
+                        type="date"
+                        className="w-40"
+                        value={filters.date_to}
+                        onChange={(event) =>
+                            updateFilters({ date_to: event.target.value })
+                        }
+                    />
+                </div>
+
+                <Card>
+                    <CardHeader>
+                        <CardTitle>
+                            {isEmployee ? (
+                                <>
+                                    {appointments.total} mission
+                                    {appointments.total === 1 ? '' : 's'}
+                                </>
+                            ) : (
+                                <>
+                                    {appointments.total} appointment
+                                    {appointments.total === 1 ? '' : 's'}
+                                </>
+                            )}
+                        </CardTitle>
+                    </CardHeader>
+                    <CardContent className="px-0">
+                        {appointments.data.length === 0 && (
+                            <p className="px-6 py-10 text-center text-sm text-muted-foreground">
+                                {isEmployee
+                                    ? "Tu n'as pas de mission pour le moment. Repose-toi."
+                                    : 'No appointments yet.'}
+                            </p>
+                        )}
+
+                        {/* Desktop/tablette : tableau complet. En dessous de `md`, un tableau à 8
+                            colonnes devient illisible — remplacé par des cartes empilées. */}
+                        {appointments.data.length > 0 && (
+                            <div className="hidden xl:block">
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead className="pl-6">
+                                                Date
+                                            </TableHead>
+                                            <TableHead>Time</TableHead>
+                                            <TableHead>Customer</TableHead>
+                                            <TableHead>Service</TableHead>
+                                            <TableHead>Team member</TableHead>
+                                            <TableHead>Duration</TableHead>
+                                            <TableHead>Status</TableHead>
+                                            <TableHead className="pr-6 text-right">
+                                                Actions
+                                            </TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {appointments.data.map(
+                                            (appointment) => (
+                                                <TableRow key={appointment.id}>
+                                                    <TableCell className="pl-6 font-medium">
+                                                        {formatOrgDate(
+                                                            appointment.scheduled_start_at,
+                                                            timezone,
+                                                        )}
+                                                    </TableCell>
+                                                    <TableCell className="text-muted-foreground">
+                                                        {formatOrgTime(
+                                                            appointment.scheduled_start_at,
+                                                            timezone,
+                                                        )}
+                                                    </TableCell>
+                                                    <TableCell className="text-muted-foreground">
+                                                        {appointment.customer
+                                                            ?.name ?? '—'}
+                                                    </TableCell>
+                                                    <TableCell className="text-muted-foreground">
+                                                        {appointment.service
+                                                            ?.name ?? '—'}
+                                                    </TableCell>
+                                                    <TableCell className="text-muted-foreground">
+                                                        {(
+                                                            appointment.assigned_members ??
+                                                            []
+                                                        )
+                                                            .map(
+                                                                (member) =>
+                                                                    member.user
+                                                                        .name,
+                                                            )
+                                                            .join(', ') || '—'}
+                                                    </TableCell>
+                                                    <TableCell className="text-muted-foreground">
+                                                        {formatDuration(
+                                                            appointment.scheduled_start_at,
+                                                            appointment.scheduled_end_at,
+                                                        )}
+                                                    </TableCell>
+                                                    <TableCell>
+                                                        <AppointmentStatusBadge
+                                                            status={
+                                                                appointment.status
+                                                            }
+                                                        />
+                                                    </TableCell>
+                                                    <TableCell className="pr-6">
+                                                        <AppointmentRowActions
+                                                            appointment={
+                                                                appointment
+                                                            }
+                                                        />
+                                                    </TableCell>
+                                                </TableRow>
+                                            ),
+                                        )}
+                                    </TableBody>
+                                </Table>
+                            </div>
+                        )}
+
+                        {/* Mobile : une carte par intervention, informations essentielles en
+                            premier (date/heure, client), actions accessibles sans défilement
+                            horizontal. */}
+                        {appointments.data.length > 0 && (
+                            <ul className="divide-y xl:hidden">
+                                {appointments.data.map((appointment) => (
+                                    <li
+                                        key={appointment.id}
+                                        className="space-y-3 px-4 py-4"
+                                    >
+                                        <div className="flex items-start justify-between gap-2">
+                                            <div>
+                                                <div className="font-medium">
+                                                    {formatOrgDate(
+                                                        appointment.scheduled_start_at,
+                                                        timezone,
+                                                    )}{' '}
+                                                    ·{' '}
+                                                    {formatOrgTime(
+                                                        appointment.scheduled_start_at,
+                                                        timezone,
+                                                    )}
+                                                </div>
+                                                <div className="text-sm text-muted-foreground">
+                                                    {appointment.customer
+                                                        ?.name ?? '—'}
+                                                </div>
+                                            </div>
+                                            <AppointmentStatusBadge
+                                                status={appointment.status}
+                                            />
+                                        </div>
+                                        <div className="grid grid-cols-2 gap-2 text-sm text-muted-foreground">
+                                            <div>
+                                                {appointment.service?.name ??
+                                                    '—'}
+                                            </div>
+                                            <div>
+                                                {formatDuration(
+                                                    appointment.scheduled_start_at,
+                                                    appointment.scheduled_end_at,
+                                                )}
+                                            </div>
+                                            <div className="col-span-2">
+                                                {(
+                                                    appointment.assigned_members ??
+                                                    []
+                                                )
+                                                    .map(
+                                                        (member) =>
+                                                            member.user.name,
+                                                    )
+                                                    .join(', ') ||
+                                                    'No team member assigned'}
+                                            </div>
+                                        </div>
+                                        <AppointmentRowActions
+                                            appointment={appointment}
+                                        />
+                                    </li>
+                                ))}
+                            </ul>
+                        )}
+                    </CardContent>
+                </Card>
+
+                <Pagination links={appointments.links} />
+            </div>
+        </>
+    );
+}
+
+AppointmentsIndex.layout = {
+    breadcrumbs: [{ title: 'Appointments', href: index() }],
+};
