@@ -11,7 +11,7 @@ import type { NavItem } from '@/types';
 
 export function NavMain({
     items,
-    label = 'Général',
+    label = 'General',
 }: {
     items: NavItem[];
     label?: string;

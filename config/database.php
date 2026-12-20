@@ -93,6 +93,14 @@ return [
             'username' => env('DB_USERNAME', 'root'),
             'password' => env('DB_PASSWORD', ''),
             'charset' => env('DB_CHARSET', 'utf8'),
+            // Aligne la session PostgreSQL sur `config('app.timezone')` (UTC) : sans ce réglage,
+            // le serveur utilise son propre fuseau (`Africa/Porto-Novo`, +01, constaté
+            // empiriquement en Phase 7) pour interpréter toute valeur `timestamptz` reçue sans
+            // décalage explicite — un horodatage Carbon « 09:00 UTC » se stockait alors comme
+            // 08:00 UTC. Découvert en implémentant `appointments.scheduled_start_at` (premier usage
+            // du projet de `timestampTz`, aucune autre table/colonne existante concernée : toutes
+            // les autres utilisent `timestamp()`/`date()`, insensibles au fuseau de session).
+            'timezone' => 'UTC',
             'prefix' => '',
             'prefix_indexes' => true,
             'search_path' => 'public',

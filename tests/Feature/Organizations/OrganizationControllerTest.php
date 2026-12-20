@@ -44,6 +44,9 @@ it('lets the owner update organization details', function () {
         'address' => '12 rue des Fleurs',
         'city' => 'Cotonou',
         'postal_code' => '01000',
+        'country_code' => 'BJ',
+        'timezone' => 'Africa/Porto-Novo',
+        'currency' => 'XOF',
     ]);
 
     $response->assertRedirect(route('organization.edit', absolute: false));

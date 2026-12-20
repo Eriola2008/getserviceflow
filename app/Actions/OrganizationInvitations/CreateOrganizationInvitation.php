@@ -10,12 +10,15 @@ use App\Models\Organization;
 use App\Models\OrganizationInvitation;
 use App\Models\User;
 use App\Notifications\OrganizationInvitationNotification;
+use App\Support\SubscriptionLimits;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Str;
 
 class CreateOrganizationInvitation
 {
+    public function __construct(private readonly SubscriptionLimits $limits) {}
+
     public function handle(Organization $organization, User $invitedBy, string $email, OrganizationRole $role): OrganizationInvitation
     {
         if ($role === OrganizationRole::Owner) {
@@ -26,17 +29,24 @@ class CreateOrganizationInvitation
 
         $normalizedEmail = Str::lower($email);
 
-        $alreadyPending = OrganizationInvitation::query()
-            ->where('organization_id', $organization->id)
-            ->where('email', $normalizedEmail)
-            ->pending()
-            ->exists();
-
-        if ($alreadyPending) {
-            throw new PendingInvitationAlreadyExistsException;
-        }
-
         [$invitation, $plainToken] = DB::transaction(function () use ($organization, $invitedBy, $normalizedEmail, $role) {
+            // Verrou unique sur la ligne organisation (même convention que CreateCustomer) : sérialise
+            // la vérification de la limite d'employés (mission, Partie 2.4) et la détection de
+            // doublon face à des invitations concurrentes.
+            Organization::query()->whereKey($organization->id)->lockForUpdate()->firstOrFail();
+
+            $alreadyPending = OrganizationInvitation::query()
+                ->where('organization_id', $organization->id)
+                ->where('email', $normalizedEmail)
+                ->pending()
+                ->exists();
+
+            if ($alreadyPending) {
+                throw new PendingInvitationAlreadyExistsException;
+            }
+
+            $this->limits->assertCanAddEmployee($organization);
+
             $plainToken = Str::random(40);
 
             $invitation = OrganizationInvitation::create([

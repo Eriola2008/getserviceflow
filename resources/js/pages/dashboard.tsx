@@ -1,7 +1,20 @@
 import { Head, Link, usePage } from '@inertiajs/react';
-import { Building2, UserPlus, Users } from 'lucide-react';
+import {
+    Building2,
+    Calendar,
+    CheckCircle2,
+    ClipboardCheck,
+    Clock,
+    FileWarning,
+    Plus,
+    Users,
+} from 'lucide-react';
 import Heading from '@/components/heading';
+import { AppointmentTransitionActions } from '@/components/appointments/appointment-transition-actions';
+import { AppointmentStatusBadge } from '@/components/appointments/appointment-status-badge';
+import { InviteCollaboratorDialog } from '@/components/organization/invite-collaborator-dialog';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
     Card,
@@ -11,9 +24,17 @@ import {
     CardTitle,
 } from '@/components/ui/card';
 import { useInitials } from '@/hooks/use-initials';
+import { useOrganizationTimezone } from '@/hooks/use-organization-timezone';
+import { formatMoney } from '@/lib/currency';
+import { formatOrgDate, formatOrgDateTime } from '@/lib/datetime';
+import { cn } from '@/lib/utils';
 import { dashboard } from '@/routes';
+import { index as appointmentsIndex, create as createAppointment } from '@/routes/appointments';
+import { index as billingIndex } from '@/routes/billing';
+import { index as invoicesIndex } from '@/routes/invoices';
 import { create as createOrganization } from '@/routes/organization';
 import { collaborators, edit as editOrganization } from '@/routes/organization';
+import type { Appointment } from '@/types';
 
 type ActivityEntry = {
     id: number;
@@ -23,33 +44,62 @@ type ActivityEntry = {
     user: { id: number; name: string } | null;
 };
 
+type WelcomeData = {
+    first_name: string;
+    today: string;
+    plan: 'starter' | 'growth' | 'pro' | null;
+    plan_label: string | null;
+    appointments_used: number;
+    appointments_limit: number | null;
+};
+
+type KpiData = {
+    today: number;
+    completed_this_month: number;
+    in_progress: number;
+    to_follow_up: number;
+};
+
+type EmployeeRow = {
+    id: number;
+    role: string;
+    status: string;
+    completed_appointments_count: number;
+    user: { id: number; name: string };
+};
+
+type WeeklyActivityPoint = {
+    date: string;
+    label: string;
+    count: number;
+};
+
 type Props = {
     stats?: {
         members_count: number;
         pending_invitations_count: number;
+        unpaid_invoices_count?: number;
+        revenue_collected_this_month?: string;
+        currency?: string;
     };
     recentActivity?: ActivityEntry[];
+    welcome?: WelcomeData;
+    kpis?: KpiData;
+    todaysAppointments?: Appointment[];
+    employees?: EmployeeRow[];
+    weeklyActivity?: WeeklyActivityPoint[];
 };
 
 const ACTIVITY_LABELS: Record<string, string> = {
-    'organization.created': "a créé l'organisation",
-    'invitation.created': 'a envoyé une invitation',
-    'invitation.resent': 'a renvoyé une invitation',
-    'invitation.revoked': 'a annulé une invitation',
-    'invitation.accepted': 'a rejoint l’organisation',
-    'member.role_updated': 'a modifié un rôle',
-    'member.deactivated': 'a désactivé un collaborateur',
-    'member.reactivated': 'a réactivé un collaborateur',
+    'organization.created': 'created the organization',
+    'invitation.created': 'sent an invitation',
+    'invitation.resent': 'resent an invitation',
+    'invitation.revoked': 'revoked an invitation',
+    'invitation.accepted': 'joined the organization',
+    'member.role_updated': 'updated a role',
+    'member.deactivated': 'deactivated a team member',
+    'member.reactivated': 'reactivated a team member',
 };
-
-function formatDateTime(value: string): string {
-    return new Date(value).toLocaleString('fr-FR', {
-        day: 'numeric',
-        month: 'short',
-        hour: '2-digit',
-        minute: '2-digit',
-    });
-}
 
 function EmptyOrganizationState() {
     return (
@@ -59,16 +109,15 @@ function EmptyOrganizationState() {
             </div>
             <div className="space-y-1">
                 <h2 className="text-lg font-semibold">
-                    Créez votre organisation
+                    Create your organization
                 </h2>
                 <p className="mx-auto max-w-sm text-sm text-muted-foreground">
-                    Vous n'appartenez à aucune organisation pour le moment.
-                    Créez la vôtre pour commencer à inviter votre équipe et
-                    piloter votre activité.
+                    You don't belong to any organization yet. Create yours to
+                    start inviting your team and running your business.
                 </p>
             </div>
             <Button asChild>
-                <Link href={createOrganization()}>Créer mon organisation</Link>
+                <Link href={createOrganization()}>Create my organization</Link>
             </Button>
         </div>
     );
@@ -76,6 +125,7 @@ function EmptyOrganizationState() {
 
 function ActivityRow({ entry }: { entry: ActivityEntry }) {
     const getInitials = useInitials();
+    const timezone = useOrganizationTimezone();
     const label = ACTIVITY_LABELS[entry.action] ?? entry.action;
 
     return (
@@ -88,7 +138,7 @@ function ActivityRow({ entry }: { entry: ActivityEntry }) {
             <div className="min-w-0 flex-1">
                 <p className="text-sm break-words">
                     <span className="font-medium">
-                        {entry.user?.name ?? 'Système'}
+                        {entry.user?.name ?? 'System'}
                     </span>{' '}
                     <span className="text-muted-foreground">{label}</span>
                 </p>
@@ -98,91 +148,379 @@ function ActivityRow({ entry }: { entry: ActivityEntry }) {
                     </p>
                 )}
                 <span className="block text-xs text-muted-foreground sm:hidden">
-                    {formatDateTime(entry.created_at)}
+                    {formatOrgDateTime(entry.created_at, timezone)}
                 </span>
             </div>
             <span className="hidden shrink-0 text-xs text-muted-foreground sm:block">
-                {formatDateTime(entry.created_at)}
+                {formatOrgDateTime(entry.created_at, timezone)}
             </span>
         </div>
     );
 }
 
-export default function Dashboard({ stats, recentActivity = [] }: Props) {
+const PLAN_LIMIT_PROGRESS_COLOR = (used: number, limit: number | null) => {
+    if (limit === null) {
+        return 'bg-success';
+    }
+
+    const ratio = used / limit;
+
+    if (ratio >= 1) {
+        return 'bg-destructive';
+    }
+
+    if (ratio >= 0.8) {
+        return 'bg-warning';
+    }
+
+    return 'bg-success';
+};
+
+function WelcomeBanner({ welcome, timezone }: { welcome: WelcomeData; timezone: string }) {
+    const { appointments_used: used, appointments_limit: limit } = welcome;
+    const atLimit = limit !== null && used >= limit;
+    const progressPercent = limit !== null ? Math.min(100, Math.round((used / limit) * 100)) : 0;
+
+    return (
+        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary via-primary to-indigo-700 p-6 text-primary-foreground shadow-lg sm:p-8">
+            <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-16 -right-16 size-64 rounded-full bg-white/10 blur-2xl"
+            />
+            <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-20 -left-10 size-72 rounded-full bg-white/10 blur-3xl"
+            />
+
+            <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+                <div>
+                    <p className="text-sm text-primary-foreground/80">{formatOrgDate(`${welcome.today}T00:00:00Z`, 'UTC')}</p>
+                    <h1 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">
+                        Hi {welcome.first_name}, here's your day
+                    </h1>
+
+                    {welcome.plan_label && (
+                        <div className="mt-5 max-w-sm">
+                            <div className="flex items-center justify-between text-sm">
+                                <span className="font-medium">
+                                    Plan {welcome.plan_label.toUpperCase()} — {used}
+                                    {limit !== null ? ` / ${limit}` : ''} jobs used
+                                </span>
+                            </div>
+                            {limit !== null && (
+                                <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-white/20">
+                                    <div
+                                        className={cn('h-full rounded-full transition-all', PLAN_LIMIT_PROGRESS_COLOR(used, limit))}
+                                        style={{ width: `${progressPercent}%` }}
+                                    />
+                                </div>
+                            )}
+                            {atLimit && (
+                                <p className="mt-2 text-sm font-medium text-amber-100">
+                                    You've reached your job limit. Discover the other plans.
+                                </p>
+                            )}
+                        </div>
+                    )}
+                </div>
+
+                <Button
+                    size="lg"
+                    variant="secondary"
+                    className="h-12 shrink-0 bg-white text-primary hover:bg-white/90"
+                    asChild
+                >
+                    <Link href={atLimit ? billingIndex() : createAppointment()}>
+                        <Plus />
+                        {atLimit ? 'View plans' : 'Create a job'}
+                    </Link>
+                </Button>
+            </div>
+        </div>
+    );
+}
+
+function KpiCard({
+    title,
+    value,
+    icon: Icon,
+    colorClass,
+    href,
+    showAlert,
+}: {
+    title: string;
+    value: number;
+    icon: typeof Calendar;
+    colorClass: string;
+    href: string;
+    showAlert?: boolean;
+}) {
+    return (
+        <Link
+            href={href}
+            className="group rounded-2xl border bg-card p-5 shadow-sm transition-shadow hover:shadow-md"
+        >
+            <div className="flex items-center justify-between">
+                <span className={cn('flex size-10 items-center justify-center rounded-full', colorClass)}>
+                    <Icon className="size-5" />
+                </span>
+                {showAlert && value > 0 && <span className="size-2.5 rounded-full bg-destructive" />}
+            </div>
+            <p className="mt-4 text-[28px] leading-none font-semibold text-foreground sm:text-[32px]">{value}</p>
+            <p className="mt-1 text-sm text-muted-foreground">{title}</p>
+        </Link>
+    );
+}
+
+const STATUS_DOT: Record<string, string> = {
+    scheduled: 'bg-muted-foreground',
+    confirmed: 'bg-muted-foreground',
+    in_progress: 'bg-warning',
+    completed: 'bg-info',
+    cancelled: 'bg-destructive',
+    no_show: 'bg-destructive',
+};
+
+function TodaysMissionCard({ appointment, timezone }: { appointment: Appointment; timezone: string }) {
+    const assignedMember = appointment.assigned_members?.[0];
+    const getInitials = useInitials();
+
+    return (
+        <div className="rounded-xl border bg-card p-4">
+            <div className="flex items-start justify-between gap-3">
+                <div className="flex items-start gap-3">
+                    <span className={cn('mt-1.5 size-2 shrink-0 rounded-full', STATUS_DOT[appointment.status])} />
+                    <div>
+                        <p className="font-medium text-foreground">{appointment.title}</p>
+                        <p className="text-sm text-muted-foreground">{appointment.customer?.address ?? 'No address on file'}</p>
+                    </div>
+                </div>
+                <AppointmentStatusBadge status={appointment.status} />
+            </div>
+
+            <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
+                <span className="flex items-center gap-1.5">
+                    <Clock className="size-3.5" />
+                    {formatOrgDateTime(appointment.scheduled_start_at, timezone).split(', ')[1]}
+                    {appointment.started_at && ` (started ${formatOrgDateTime(appointment.started_at, timezone).split(', ')[1]})`}
+                </span>
+
+                {assignedMember && (
+                    <span className="flex items-center gap-2">
+                        <Avatar className="size-5">
+                            <AvatarFallback className="text-[10px]">{getInitials(assignedMember.user.name)}</AvatarFallback>
+                        </Avatar>
+                        {assignedMember.user.name}
+                    </span>
+                )}
+            </div>
+
+            <div className="mt-3">
+                <AppointmentTransitionActions appointment={appointment} />
+            </div>
+        </div>
+    );
+}
+
+function WeeklyActivityChart({ data }: { data: WeeklyActivityPoint[] }) {
+    const max = Math.max(1, ...data.map((point) => point.count));
+
+    return (
+        <div className="flex h-40 items-end justify-between gap-2 sm:gap-4">
+            {data.map((point) => (
+                <div key={point.date} className="flex flex-1 flex-col items-center gap-2">
+                    <span className="text-xs font-medium text-muted-foreground">{point.count}</span>
+                    <div className="flex h-28 w-full items-end overflow-hidden rounded-md bg-muted">
+                        <div
+                            className="w-full rounded-md bg-primary transition-all"
+                            style={{ height: `${Math.max(4, (point.count / max) * 100)}%` }}
+                        />
+                    </div>
+                    <span className="text-xs text-muted-foreground">{point.label}</span>
+                </div>
+            ))}
+        </div>
+    );
+}
+
+export default function Dashboard({
+    stats,
+    recentActivity = [],
+    welcome,
+    kpis,
+    todaysAppointments = [],
+    employees = [],
+    weeklyActivity = [],
+}: Props) {
     const { organization } = usePage().props;
+    const timezone = useOrganizationTimezone();
+    const getInitials = useInitials();
 
     return (
         <>
-            <Head title="Tableau de bord" />
+            <Head title="Dashboard" />
 
-            <div className="min-w-0 space-y-8">
-                <Heading
-                    title={
-                        organization
-                            ? `Bonjour, bienvenue sur ${organization.name}`
-                            : 'Bienvenue sur ServiceFlow'
-                    }
-                    description={
-                        organization
-                            ? "Vue d'ensemble de votre organisation"
-                            : undefined
-                    }
-                />
-
+            <div className="min-w-0 space-y-6 bg-[#F6F7FB] -m-4 p-4 sm:-m-6 sm:p-6">
                 {!organization ? (
-                    <EmptyOrganizationState />
+                    <>
+                        <Heading title="Welcome to ServiceFlow" />
+                        <EmptyOrganizationState />
+                    </>
                 ) : (
                     <>
-                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                            <Card className="min-w-0">
-                                <CardHeader className="flex flex-row items-center justify-between">
-                                    <div className="min-w-0">
-                                        <CardDescription>
-                                            Collaborateurs actifs
-                                        </CardDescription>
-                                        <CardTitle className="text-3xl">
-                                            {stats?.members_count ?? 0}
-                                        </CardTitle>
-                                    </div>
-                                    <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                                        <Users className="size-5" />
-                                    </div>
+                        {welcome && <WelcomeBanner welcome={welcome} timezone={timezone} />}
+
+                        {kpis && (
+                            <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+                                <KpiCard
+                                    title="Jobs today"
+                                    value={kpis.today}
+                                    icon={Calendar}
+                                    colorClass="bg-info/15 text-info"
+                                    href={appointmentsIndex({ query: { date_from: welcome?.today, date_to: welcome?.today } }).url}
+                                />
+                                <KpiCard
+                                    title="Completed this month"
+                                    value={kpis.completed_this_month}
+                                    icon={CheckCircle2}
+                                    colorClass="bg-success/15 text-success"
+                                    href={appointmentsIndex({ query: { status: 'completed' } }).url}
+                                />
+                                <KpiCard
+                                    title="In progress"
+                                    value={kpis.in_progress}
+                                    icon={Clock}
+                                    colorClass="bg-warning/15 text-warning"
+                                    href={appointmentsIndex({ query: { status: 'in_progress' } }).url}
+                                />
+                                <KpiCard
+                                    title="Needs a report"
+                                    value={kpis.to_follow_up}
+                                    icon={ClipboardCheck}
+                                    colorClass="bg-violet-500/15 text-violet-600"
+                                    href={appointmentsIndex({ query: { without_report: 1 } }).url}
+                                    showAlert
+                                />
+                            </div>
+                        )}
+
+                        <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
+                            <Card className="min-w-0 rounded-2xl xl:col-span-2">
+                                <CardHeader>
+                                    <CardTitle className="text-xl">Today's jobs</CardTitle>
+                                    <CardDescription>
+                                        {todaysAppointments.length} job{todaysAppointments.length === 1 ? '' : 's'} scheduled today
+                                    </CardDescription>
                                 </CardHeader>
+                                <CardContent className="space-y-3">
+                                    {todaysAppointments.length === 0 ? (
+                                        <p className="py-8 text-center text-sm text-muted-foreground">
+                                            No jobs scheduled today.
+                                        </p>
+                                    ) : (
+                                        todaysAppointments.map((appointment) => (
+                                            <TodaysMissionCard key={appointment.id} appointment={appointment} timezone={timezone} />
+                                        ))
+                                    )}
+                                </CardContent>
                             </Card>
 
-                            <Card className="min-w-0">
+                            <Card className="min-w-0 rounded-2xl">
                                 <CardHeader className="flex flex-row items-center justify-between">
-                                    <div className="min-w-0">
-                                        <CardDescription>
-                                            Invitations en attente
-                                        </CardDescription>
-                                        <CardTitle className="text-3xl">
-                                            {stats?.pending_invitations_count ??
-                                                0}
-                                        </CardTitle>
-                                    </div>
-                                    <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-warning/15 text-warning">
-                                        <UserPlus className="size-5" />
+                                    <div>
+                                        <CardTitle className="text-xl">My employees</CardTitle>
+                                        <CardDescription>{stats?.members_count ?? 0} active</CardDescription>
                                     </div>
                                 </CardHeader>
+                                <CardContent className="space-y-3">
+                                    {employees.length === 0 ? (
+                                        <p className="py-4 text-center text-sm text-muted-foreground">No team members yet.</p>
+                                    ) : (
+                                        employees.map((employee) => (
+                                            <div key={employee.id} className="flex items-center justify-between gap-3 rounded-lg border p-3">
+                                                <div className="flex min-w-0 items-center gap-3">
+                                                    <Avatar className="size-9">
+                                                        <AvatarFallback>{getInitials(employee.user.name)}</AvatarFallback>
+                                                    </Avatar>
+                                                    <div className="min-w-0">
+                                                        <p className="truncate text-sm font-medium">{employee.user.name}</p>
+                                                        <p className="text-xs text-muted-foreground">
+                                                            {employee.completed_appointments_count} completed
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                                <Badge variant={employee.status === 'active' ? 'success' : 'outline'} className="shrink-0">
+                                                    {employee.status}
+                                                </Badge>
+                                            </div>
+                                        ))
+                                    )}
+
+                                    <div className="flex flex-col gap-2 pt-2">
+                                        <Button variant="outline" asChild>
+                                            <Link href={collaborators()}>
+                                                <Users />
+                                                View all
+                                            </Link>
+                                        </Button>
+                                        {organization.canManageCollaborators && <InviteCollaboratorDialog />}
+                                    </div>
+                                </CardContent>
                             </Card>
                         </div>
 
+                        <Card className="rounded-2xl">
+                            <CardHeader>
+                                <CardTitle className="text-xl">Activity over the last 7 days</CardTitle>
+                                <CardDescription>Jobs completed per day</CardDescription>
+                            </CardHeader>
+                            <CardContent>
+                                {weeklyActivity.length > 0 && <WeeklyActivityChart data={weeklyActivity} />}
+                            </CardContent>
+                        </Card>
+
+                        {organization.canManageInvoices && (
+                            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                                <Card className="min-w-0 rounded-2xl">
+                                    <CardHeader className="flex flex-row items-center justify-between">
+                                        <div className="min-w-0">
+                                            <CardDescription>Unpaid invoices</CardDescription>
+                                            <CardTitle className="text-3xl">{stats?.unpaid_invoices_count ?? 0}</CardTitle>
+                                        </div>
+                                        <Link
+                                            href={invoicesIndex()}
+                                            className="flex size-10 shrink-0 items-center justify-center rounded-full bg-destructive/15 text-destructive"
+                                        >
+                                            <FileWarning className="size-5" />
+                                        </Link>
+                                    </CardHeader>
+                                </Card>
+
+                                <Card className="min-w-0 rounded-2xl">
+                                    <CardHeader>
+                                        <CardDescription>Collected this month</CardDescription>
+                                        <CardTitle className="text-3xl">
+                                            {formatMoney(stats?.revenue_collected_this_month ?? 0, stats?.currency ?? 'USD')}
+                                        </CardTitle>
+                                    </CardHeader>
+                                </Card>
+                            </div>
+                        )}
+
                         <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-                            <Card className="min-w-0 lg:col-span-2">
+                            <Card className="min-w-0 rounded-2xl lg:col-span-2">
                                 <CardHeader>
                                     <CardTitle className="text-base">
-                                        Activité récente
+                                        Recent activity
                                     </CardTitle>
                                     <CardDescription>
-                                        Dernières actions sur votre
-                                        organisation
+                                        Latest actions on your organization
                                     </CardDescription>
                                 </CardHeader>
                                 <CardContent>
                                     {recentActivity.length === 0 ? (
                                         <p className="py-8 text-center text-sm text-muted-foreground">
-                                            Aucune activité pour le moment.
+                                            No activity yet.
                                         </p>
                                     ) : (
                                         <div className="divide-y">
@@ -197,10 +535,10 @@ export default function Dashboard({ stats, recentActivity = [] }: Props) {
                                 </CardContent>
                             </Card>
 
-                            <Card className="min-w-0">
+                            <Card className="min-w-0 rounded-2xl">
                                 <CardHeader>
                                     <CardTitle className="text-base">
-                                        Actions rapides
+                                        Quick actions
                                     </CardTitle>
                                 </CardHeader>
                                 <CardContent className="flex flex-col gap-2">
@@ -211,7 +549,7 @@ export default function Dashboard({ stats, recentActivity = [] }: Props) {
                                     >
                                         <Link href={collaborators()}>
                                             <Users />
-                                            Gérer les collaborateurs
+                                            Manage team members
                                         </Link>
                                     </Button>
                                     <Button
@@ -221,7 +559,7 @@ export default function Dashboard({ stats, recentActivity = [] }: Props) {
                                     >
                                         <Link href={editOrganization()}>
                                             <Building2 />
-                                            Paramètres de l'organisation
+                                            Organization settings
                                         </Link>
                                     </Button>
                                 </CardContent>
@@ -237,7 +575,7 @@ export default function Dashboard({ stats, recentActivity = [] }: Props) {
 Dashboard.layout = {
     breadcrumbs: [
         {
-            title: 'Tableau de bord',
+            title: 'Dashboard',
             href: dashboard(),
         },
     ],

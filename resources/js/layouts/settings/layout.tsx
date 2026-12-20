@@ -12,17 +12,17 @@ import type { NavItem } from '@/types';
 
 const sidebarNavItems: NavItem[] = [
     {
-        title: 'Profil',
+        title: 'Profile',
         href: edit(),
         icon: null,
     },
     {
-        title: 'Sécurité',
+        title: 'Security',
         href: editSecurity(),
         icon: null,
     },
     {
-        title: 'Apparence',
+        title: 'Appearance',
         href: editAppearance(),
         icon: null,
     },
@@ -34,8 +34,8 @@ export default function SettingsLayout({ children }: PropsWithChildren) {
     return (
         <div>
             <Heading
-                title="Paramètres"
-                description="Gérez votre profil et les paramètres de votre compte"
+                title="Settings"
+                description="Manage your profile and account settings"
             />
 
             <div className="flex flex-col lg:flex-row lg:space-x-12">

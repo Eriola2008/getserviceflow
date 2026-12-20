@@ -13,6 +13,6 @@ class OrganizationNotActiveException extends RuntimeException
 {
     public function __construct()
     {
-        parent::__construct("Cette organisation n'est plus active : la réactivation du membre est impossible.");
+        parent::__construct('This organization is no longer active: this member cannot be reactivated.');
     }
 }

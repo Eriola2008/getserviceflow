@@ -1,0 +1,151 @@
+import { Link, usePage } from '@inertiajs/react';
+import { Check, X } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
+import { cn } from '@/lib/utils';
+import { formatMoney } from '@/lib/currency';
+import { useLandingLanguage } from '@/lib/landing-i18n';
+import { register } from '@/routes';
+import type { SubscriptionPlanDefinition, SubscriptionPlanId } from '@/types/billing';
+
+/**
+ * Les trois mêmes cartes sont utilisées sur la page d'accueil (aperçu) et sur `/pricing`
+ * (comparaison complète) — les chiffres viennent de la prop Inertia partagée
+ * `subscriptionPlans` (sérialisation de `App\Enums\SubscriptionPlan`), jamais dupliqués en dur ici.
+ */
+export default function PricingPlans() {
+    const { strings } = useLandingLanguage();
+    const { subscriptionPlans, subscriptionTrialDays } = usePage().props;
+    const copy = strings.pricing;
+
+    const byId = (id: SubscriptionPlanId) => subscriptionPlans.find((plan) => plan.id === id);
+    const starter = byId('starter');
+    const growth = byId('growth');
+    const pro = byId('pro');
+
+    if (!starter || !growth || !pro) {
+        return null;
+    }
+
+    const commonIncluded = (plan: SubscriptionPlanDefinition): string[] => {
+        const included = [
+            copy.comparisonRows[0]?.label,
+            copy.comparisonRows[1]?.label,
+            copy.comparisonRows[2]?.label,
+            copy.comparisonRows[3]?.label,
+        ].filter((label): label is string => Boolean(label));
+
+        if (plan.has_financial_dashboard) {
+            included.push(copy.comparisonRows[4]?.label ?? 'Financial dashboard');
+        }
+
+        if (plan.has_full_reports) {
+            included.push(copy.comparisonRows[5]?.label ?? 'Full reports');
+        }
+
+        included.push(`${copy.supportPrefix} (${plan.support_response_time})`);
+
+        return included;
+    };
+
+    const cards: Array<{
+        plan: SubscriptionPlanDefinition;
+        tagline: string;
+        badge?: string;
+        notIncluded: string[];
+    }> = [
+        { plan: starter, tagline: copy.starter.tagline, notIncluded: copy.starter.notIncluded },
+        { plan: growth, tagline: copy.growth.tagline, badge: copy.growth.badge, notIncluded: copy.growth.notIncluded },
+        { plan: pro, tagline: copy.pro.tagline, notIncluded: copy.pro.notIncluded },
+    ];
+
+    return (
+        <div>
+            <div className="mx-auto mb-8 flex justify-center">
+                <Badge variant="outline" className="border-success/30 bg-success/10 text-success">
+                    {copy.trialBadge.replace('14', String(subscriptionTrialDays))}
+                </Badge>
+            </div>
+
+            <div className="mx-auto grid w-full max-w-5xl grid-cols-1 items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {cards.map(({ plan, tagline, badge, notIncluded }) => {
+                    const isPopular = plan.is_most_popular;
+
+                    return (
+                        <Card
+                            key={plan.id}
+                            className={cn(
+                                'relative flex h-full flex-col',
+                                isPopular
+                                    ? 'border-success/40 shadow-lg lg:-translate-y-2 lg:scale-[1.04]'
+                                    : 'border-border/70',
+                            )}
+                        >
+                            {badge && (
+                                <Badge
+                                    variant="success"
+                                    className="absolute -top-3 left-1/2 -translate-x-1/2 shadow-sm"
+                                >
+                                    {badge}
+                                </Badge>
+                            )}
+
+                            <CardHeader>
+                                <p className="text-sm font-semibold text-muted-foreground uppercase">{plan.label}</p>
+                                <div className="flex items-baseline gap-1">
+                                    <span className="text-4xl font-semibold tracking-tight text-foreground">
+                                        {plan.display_price
+                                            ? formatMoney(plan.display_price.amount, plan.display_price.currency)
+                                            : `$${plan.monthly_price_usd}`}
+                                    </span>
+                                    <span className="text-sm text-muted-foreground">{copy.perMonth}</span>
+                                </div>
+                                {plan.display_price && !plan.display_price.is_real_paddle_price && (
+                                    <p className="text-xs text-muted-foreground">{copy.indicativePrice}</p>
+                                )}
+                                <p className="text-sm text-muted-foreground">{tagline}</p>
+                            </CardHeader>
+
+                            <CardContent className="flex flex-1 flex-col gap-4">
+                                <div className="flex flex-wrap gap-2 text-sm">
+                                    <span className="rounded-full bg-muted px-3 py-1 font-medium text-foreground">
+                                        {plan.employee_limit ?? copy.unlimited} {copy.employeesLabel}
+                                    </span>
+                                    <span className="rounded-full bg-muted px-3 py-1 font-medium text-foreground">
+                                        {plan.appointments_per_month_limit ?? copy.unlimited} {copy.appointmentsLabel}
+                                    </span>
+                                </div>
+
+                                <ul className="flex flex-col gap-2">
+                                    {commonIncluded(plan).map((label) => (
+                                        <li key={label} className="flex items-start gap-2 text-sm">
+                                            <Check className="mt-0.5 size-4 shrink-0 text-success" />
+                                            <span className="text-foreground">{label}</span>
+                                        </li>
+                                    ))}
+                                    {notIncluded.map((label) => (
+                                        <li key={label} className="flex items-start gap-2 text-sm text-muted-foreground">
+                                            <X className="mt-0.5 size-4 shrink-0" />
+                                            <span>{label}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </CardContent>
+
+                            <CardFooter>
+                                <Button
+                                    asChild
+                                    className={cn('w-full', isPopular && 'bg-success text-success-foreground hover:bg-success/90')}
+                                    variant={isPopular ? 'default' : 'outline'}
+                                >
+                                    <Link href={register()}>{copy.cta}</Link>
+                                </Button>
+                            </CardFooter>
+                        </Card>
+                    );
+                })}
+            </div>
+        </div>
+    );
+}

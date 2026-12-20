@@ -14,27 +14,27 @@ import PasskeyVerify from '@/components/passkey-verify';
 export default function ConfirmPassword() {
     return (
         <>
-            <Head title="Confirmer le mot de passe" />
+            <Head title="Confirm password" />
 
             <PasskeyVerify
                 routes={{
                     options: confirmOptions(),
                     submit: confirmStore(),
                 }}
-                label="Confirmer avec une clé d'accès"
-                loadingLabel="Confirmation en cours..."
-                separator="Ou confirmez avec le mot de passe"
+                label="Confirm with a passkey"
+                loadingLabel="Confirming..."
+                separator="Or confirm with your password"
             />
 
             <Form {...store.form()} resetOnSuccess={['password']}>
                 {({ processing, errors }) => (
                     <div className="space-y-6">
                         <div className="grid gap-2">
-                            <Label htmlFor="password">Mot de passe</Label>
+                            <Label htmlFor="password">Password</Label>
                             <PasswordInput
                                 id="password"
                                 name="password"
-                                placeholder="Mot de passe"
+                                placeholder="Password"
                                 autoComplete="current-password"
                                 autoFocus
                             />
@@ -49,7 +49,7 @@ export default function ConfirmPassword() {
                                 data-test="confirm-password-button"
                             >
                                 {processing && <Spinner />}
-                                Confirmer le mot de passe
+                                Confirm password
                             </Button>
                         </div>
                     </div>
@@ -60,7 +60,7 @@ export default function ConfirmPassword() {
 }
 
 ConfirmPassword.layout = {
-    title: 'Confirmer le mot de passe',
+    title: 'Confirm password',
     description:
-        "Ceci est une zone sécurisée de l'application. Veuillez confirmer votre mot de passe avant de continuer.",
+        'This is a secure area of the application. Please confirm your password before continuing.',
 };

@@ -1,4 +1,5 @@
 import type { Auth } from '@/types/auth';
+import type { SubscriptionPlanDefinition } from '@/types/billing';
 import type { OrganizationSummary } from '@/types/organization';
 
 declare module 'react' {
@@ -14,6 +15,8 @@ declare module '@inertiajs/core' {
             auth: Auth;
             sidebarOpen: boolean;
             organization: OrganizationSummary | null;
+            subscriptionPlans: SubscriptionPlanDefinition[];
+            subscriptionTrialDays: number;
             [key: string]: unknown;
         };
     }

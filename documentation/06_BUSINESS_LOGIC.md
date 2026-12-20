@@ -275,36 +275,112 @@ Toutes ces données doivent respecter les permissions et l'isolation multi-tenan
 
 ---
 
-# 6. RÈGLES MÉTIER DU MODULE SERVICES
+# 6. RÈGLES MÉTIER DU MODULE SERVICES ET CONTRATS
 
 ## 6.1 Création d'un service
 
 Un service représente une prestation proposée par une entreprise.
 
-Chaque service peut contenir :
+Chaque service contient, en V1 (décision Phase 6, point 3) :
 - Nom.
 - Description.
-- Prix.
-- Durée.
-- Catégorie.
-- TVA applicable.
+- Prix par défaut.
+- Devise (ISO 4217, voir règle de devise ci-dessous).
+- Durée estimée.
+- Taux de TVA.
 - Statut actif ou inactif.
-- Employés autorisés à réaliser la prestation.
+
+Catégorie et habilitation par collaborateur sont reportées en V2 : aucune colonne correspondante en V1 (`03_DATABASE_SCHEMA.md` §5), pas d'anticipation (`DEVELOPMENT_RULES.md` règle 14).
+
+**Devise d'un service (décision Phase 6, point A) :** `services.currency` est pré-remplie depuis `organizations.currency` (devise par défaut de l'organisation) à la création, et reste modifiable. Il n'existe aucune contrainte empêchant un service d'avoir une devise différente de celle de son organisation — ce cas reste rare en pratique mais n'est pas interdit.
 
 ## 6.2 Modification d'un service
 
-La modification d'un service ne doit pas modifier rétroactivement les rendez-vous, devis ou factures existants.
+La modification d'un service ne doit jamais modifier rétroactivement les contrats existants (prix et taux de TVA contractuels conservés tels quels, voir §6.5), ni les rendez-vous ou factures déjà émis.
 
 Lors de la création d'un rendez-vous ou d'un document commercial, les informations nécessaires du service doivent être copiées dans un instantané historique.
 
 ## 6.3 Désactivation d'un service
 
-Un service désactivé :
+Un service désactivé (`is_active = false`) :
 - N'apparaît plus dans les nouvelles réservations.
-- Ne peut plus être sélectionné pour un nouveau devis.
-- Reste visible dans les opérations historiques.
+- Ne peut plus être sélectionné pour un nouveau contrat.
+- Reste visible dans les opérations historiques et sur les contrats existants qui le référencent.
+
+Un service n'est **jamais supprimé physiquement depuis l'interface** — seule la désactivation est possible. Les contrats déjà créés conservent toutes leurs informations, y compris si le service associé est désactivé par la suite.
 
 Les opérations déjà créées restent valides.
+
+## 6.4 Création d'un contrat
+
+Un contrat associe un client existant, un service **actif** existant, une tarification contractuelle et au moins une règle de récurrence.
+
+Champs :
+- Client.
+- Service (actif uniquement — un service désactivé ne peut pas être sélectionné pour un nouveau contrat, §6.3).
+- Titre.
+- Prix contractuel (`unit_price`), taux de TVA (`tax_rate`) et devise (`currency`) — voir §6.5.
+- Date de début, date de fin (optionnelle).
+- Au moins une règle de récurrence (`contract_schedules`, voir §6.7).
+- Notes.
+
+Aucune adresse d'intervention distincte en V1 (décision Phase 6, point 1) : le contrat est directement rattaché au client, cohérent avec l'absence de `customer_addresses` depuis la Phase 4.
+
+## 6.5 Tarification contractuelle
+
+Le prix, le taux de TVA **et la devise** d'un contrat sont des valeurs **propres au contrat** (`unit_price`, `tax_rate`, `currency`), distinctes du catalogue :
+- À la création, ils sont pré-remplis avec `services.default_price`/`default_tax_rate`/`currency` par commodité de saisie, mais modifiables librement avant enregistrement.
+- Une fois le contrat créé, ils ne sont plus jamais recalculés depuis le catalogue.
+- Une modification ultérieure de `services.default_price`/`default_tax_rate`/`currency` n'affecte aucun contrat existant, quelle que soit son ancienneté.
+- Une modification du prix/TVA d'un contrat existant reste possible (ex. renégociation) mais ne doit jamais réécrire rétroactivement des interventions déjà réalisées ou facturées (cohérent avec la règle générale de non-rétroactivité, §6.2 et `01_MVP_SPECIFICATIONS.md` §4).
+
+**Devise du contrat et absence de conversion (décision Phase 6, point A) :**
+- `organizations.currency` est la devise par défaut de toute l'organisation. `services.currency` en hérite à la création d'un service (§6.1). `contracts.currency` hérite à son tour de `services.currency` à la création du contrat.
+- Un contrat **peut** être enregistré dans une devise différente de celle du service choisi, si l'utilisateur la modifie explicitement avant l'enregistrement.
+- **Aucune conversion monétaire automatique n'est jamais effectuée.** Si la devise du contrat diffère de celle du service, le prix et le taux de TVA affichés restent des valeurs numériques brutes, non recalculées : c'est à l'utilisateur de les ajuster pour qu'elles soient cohérentes avec la devise choisie. Aucune table de taux de change, aucune conversion, en V1.
+- Une fois enregistrées, `contracts.currency`, `unit_price` et `tax_rate` sont figées indépendamment du service et de l'organisation, au même titre que le reste de la tarification contractuelle ci-dessus.
+
+## 6.6 Statuts et transitions d'un contrat
+
+Statuts : `active`, `paused`, `ended`, `cancelled`.
+
+Transitions autorisées :
+
+| De | Vers | Déclenché par | Conséquence |
+|---|---|---|---|
+| `active` | `paused` | Owner, Manager | Le contrat cesse de produire de nouvelles interventions tant qu'il reste en pause (effectif dès que la génération existera, Phase 7). Les interventions déjà générées ne sont jamais affectées. |
+| `paused` | `active` | Owner, Manager | Reprise de la génération de nouvelles interventions à partir de la date de réactivation, jamais rétroactive sur la période de pause. |
+| `active` | `ended` | Owner, Manager | Fin normale et planifiée du contrat. `end_date` est renseignée (positionnée à la date de la transition si absente). Aucune nouvelle intervention générée après cette date. |
+| `paused` | `ended` | Owner, Manager | Idem, depuis l'état pause. |
+| `active` | `cancelled` | Owner, Manager | Arrêt anticipé et non planifié (ex. résiliation). Sémantiquement distinct de `ended` : signale une interruption, pas une fin de contrat arrivée à terme. |
+| `paused` | `cancelled` | Owner, Manager | Idem, depuis l'état pause. |
+
+`ended` et `cancelled` sont des statuts **terminaux** : aucune transition sortante. Un contrat terminé ou annulé qui doit reprendre nécessite la création d'un **nouveau** contrat, jamais une réactivation de l'ancien.
+
+Seuls les rôles `owner` et `manager` peuvent déclencher une transition (`04_SECURITY_AND_PERMISSIONS.md` §3.1 : gestion des contrats = FULL pour owner/manager, NONE pour employee ; vérifié via la permission `contracts.update`, §3.2).
+
+## 6.7 Règles de récurrence et validation
+
+Une règle de récurrence (`contract_schedules`) définit la cadence de génération future des interventions. La génération elle-même est hors périmètre Phase 6 (§6.8).
+
+Structure stricte de `recurrence_rule` selon `frequency` (validation serveur, aucune clé additionnelle acceptée) :
+- `once` : `{ "date": "YYYY-MM-DD" }` — date unique obligatoire.
+- `daily` : `{ "interval": N }` — `N` entier ≥ 1 (tous les N jours), défaut 1 si omis.
+- `weekly` : `{ "interval": N, "days_of_week": [...] }` — jours au format ISO-8601 (1 = lundi … 7 = dimanche), liste non vide, valeurs uniques.
+- `monthly` : `{ "interval": N, "day_of_month": J }` — `J` entier entre 1 et 31.
+
+Règle de débordement `monthly` : si le mois cible ne comporte pas le jour `J`, l'intervention est générée le **dernier jour disponible du mois** (ex. une règle fixée au 31 devient le 30 avril, ou le 28/29 février). Règle fixe en V1, non configurable, validée explicitement.
+
+Dates et horaires :
+- `contract_schedules.start_date` ne peut jamais précéder `contracts.start_date`.
+- `contract_schedules.end_date`, si définie, ne peut jamais dépasser `contracts.end_date` (si celui-ci existe) et doit être postérieure ou égale à `start_date`.
+- `contract_schedules.start_time` est une heure locale ; le fuseau horaire appliqué est celui d'`organizations.timezone` (aucune colonne de fuseau horaire propre à la règle, cohérent avec `03_DATABASE_SCHEMA.md` §1).
+
+## 6.8 Limites de la Phase 6
+
+Le module Contrats (Phase 6) couvre exclusivement : le catalogue de services, la gestion des contrats, et la définition des règles de récurrence (`contract_schedules`).
+
+**Aucune intervention (`appointments`) n'est générée en Phase 6.** La génération effective des interventions depuis les règles de récurrence, le planning et les affectations d'employés relèvent exclusivement de la Phase 7 (`IMPLEMENTATION_ROADMAP.md`).
 
 ---
 
@@ -492,6 +568,27 @@ L'historique initial doit rester accessible.
 | rescheduled | confirmed | Non |
 
 Toute transition non prévue doit être refusée par la logique métier.
+
+## 7.10 Checklists et rapports d'intervention (Phase 8, décisions explicites du 2026-12-15)
+
+Section absente de la documentation source — ajoutée ici lors de l'implémentation de la Phase 8 (`03_DATABASE_SCHEMA.md` §7 ne couvrait que le schéma, jamais les règles métier).
+
+**Checklists** : catalogues de contrôle réutilisables, éventuellement liés à un service (`service_id` nullable — une checklist peut être générique ou spécifique). Jamais supprimées, seulement activées/désactivées (même règle que `services`, §6.3). La désactivation n'affecte aucun rapport déjà soumis (voir snapshot ci-dessous).
+
+**Soumission d'un rapport** :
+- Une intervention doit être au statut `completed` pour qu'un rapport puisse y être soumis — aucune soumission sur une intervention `scheduled`/`confirmed`/`in_progress`/`cancelled`/`no_show`.
+- Un owner/manager peut soumettre un rapport pour n'importe quelle intervention `completed` de son organisation. Un employee ne peut soumettre que pour une intervention `completed` à laquelle il est explicitement affecté (`appointment_assignments`).
+- Une checklist est optionnelle : un rapport peut ne contenir que des notes et/ou des photos.
+- Si une checklist est choisie, `checklist_answers` doit couvrir exactement l'ensemble de ses éléments actifs au moment de la soumission — ni réponse manquante, ni réponse surnuméraire, ni doublon, ni élément étranger à la checklist choisie ou à l'organisation.
+- Au moment de la soumission, une copie figée (`checklist_snapshot`) des éléments de la checklist utilisée (libellé, position) est enregistrée aux côtés des réponses. L'affichage ultérieur d'un rapport relit toujours ce snapshot, jamais l'état courant de la checklist.
+- L'auteur (`submitted_by`) et l'horodatage (`submitted_at`) sont systématiquement déterminés côté serveur depuis le contexte authentifié — jamais acceptés depuis le navigateur.
+
+**Immutabilité et corrections (append-only)** :
+- Un rapport soumis ne peut plus jamais être modifié ni supprimé depuis l'interface, quel que soit le rôle — y compris owner.
+- Si une correction est nécessaire, un **nouveau** rapport est soumis, référençant l'ancien via `corrects_report_id`. L'ancien rapport reste intégralement consultable, inchangé.
+- Une intervention peut ainsi porter plusieurs rapports au fil du temps (rapport initial + corrections successives) — aucune contrainte d'unicité sur `appointment_id`.
+
+**Photos de rapport** : les photos associées à un rapport sont les mêmes lignes `appointment_photos` que celles de l'intervention (§6, Phase 7.1) — jamais une table séparée. Une photo peut être prise avant la soumission d'un rapport (pendant l'intervention) et rattachée a posteriori, ou directement au moment de la soumission.
 
 ---
 

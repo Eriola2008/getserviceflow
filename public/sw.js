@@ -1,0 +1,109 @@
+/**
+ * ServiceFlow Service Worker — V1 scope only (02_TECHNICAL_ARCHITECTURE.md §9):
+ * Cache First for static build assets, Network First (never cached) + offline
+ * fallback page for HTML navigations, Network Only (no interception at all)
+ * for sensitive/account routes. No business data, no financial data, and no
+ * API/mutation response is ever cached — this worker never touches non-GET
+ * requests.
+ */
+
+const CACHE_VERSION = 'serviceflow-static-v2';
+
+const PRECACHE_URLS = [
+    '/offline.html',
+    '/manifest.webmanifest',
+    '/icons/icon-192.png',
+    '/icons/icon-512.png',
+    '/favicon.ico',
+    '/favicon-16x16.png',
+    '/favicon-32x32.png',
+    '/favicon-48x48.png',
+    '/apple-touch-icon.png',
+];
+
+const STATIC_ASSET_RE = /^\/(build\/|icons\/|manifest\.webmanifest$|favicon|apple-touch-icon\.png$|offline\.html$)/;
+
+// Sensitive/account routes: never intercepted, always go straight to the
+// network — matches "Network Only" for connexion/déconnexion/paramètres.
+const NEVER_INTERCEPT_RE = /^\/(login|logout|register|forgot-password|reset-password|settings|user|two-factor|passkeys|email\/verify|confirm-password)(\/|$)/;
+
+self.addEventListener('install', (event) => {
+    event.waitUntil(
+        caches
+            .open(CACHE_VERSION)
+            .then((cache) => cache.addAll(PRECACHE_URLS))
+            .then(() => self.skipWaiting()),
+    );
+});
+
+self.addEventListener('activate', (event) => {
+    event.waitUntil(
+        caches
+            .keys()
+            .then((keys) =>
+                Promise.all(
+                    keys
+                        .filter((key) => key !== CACHE_VERSION)
+                        .map((key) => caches.delete(key)),
+                ),
+            )
+            .then(() => self.clients.claim()),
+    );
+});
+
+async function cacheFirst(request) {
+    const cached = await caches.match(request);
+
+    if (cached) {
+        return cached;
+    }
+
+    const response = await fetch(request);
+
+    if (response.ok) {
+        const cache = await caches.open(CACHE_VERSION);
+        cache.put(request, response.clone());
+    }
+
+    return response;
+}
+
+async function networkFirstNavigation(request) {
+    try {
+        // Never cached: dashboard/list HTML can contain organization-scoped
+        // business data, which must never be written to the static cache.
+        return await fetch(request);
+    } catch {
+        const offline = await caches.match('/offline.html');
+
+        return offline ?? Response.error();
+    }
+}
+
+self.addEventListener('fetch', (event) => {
+    const { request } = event;
+
+    if (request.method !== 'GET') {
+        return;
+    }
+
+    const url = new URL(request.url);
+
+    if (url.origin !== self.location.origin) {
+        return;
+    }
+
+    if (STATIC_ASSET_RE.test(url.pathname)) {
+        event.respondWith(cacheFirst(request));
+
+        return;
+    }
+
+    if (NEVER_INTERCEPT_RE.test(url.pathname)) {
+        return;
+    }
+
+    if (request.mode === 'navigate') {
+        event.respondWith(networkFirstNavigation(request));
+    }
+});

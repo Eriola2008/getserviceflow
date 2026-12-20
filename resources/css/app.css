@@ -53,6 +53,10 @@
     --color-info: var(--info);
     --color-info-foreground: var(--info-foreground);
 
+    --color-cyan: var(--cyan);
+    --color-cyan-foreground: var(--cyan-foreground);
+    --color-cyan-strong: var(--cyan-strong);
+
     --color-border: var(--border);
     --color-input: var(--input);
     --color-ring: var(--ring);
@@ -81,6 +85,12 @@
  * #2563EB (actions principales) + vert #16A34A (positif, statuts actifs) + ambre #D97706
  * (attention, statuts en attente) + rouge #DC2626 (destructif/erreur uniquement) + bleu clair
  * #0284C7 (information). Fond légèrement gris-bleu (#F8FAFC), cartes blanches pures.
+ *
+ * Extension « direction artistique premium » (Partie 10, autorisation explicite) : cyan
+ * (#06B6D4, `--cyan`) ajouté comme second accent de marque aux côtés du bleu profond — jamais en
+ * remplacement, uniquement pour les dégradés de marque (`--gradient-brand`), les surfaces vitrées
+ * (`--glass-*`) et quelques accents lumineux ponctuels sur les écrans vitrine/tableau de bord.
+ * Jamais utilisé pour un statut (succès/erreur/avertissement restent inchangés ci-dessus).
  */
 :root {
     --background: oklch(0.984 0.003 247.858);
@@ -116,6 +126,31 @@
 
     --info: oklch(0.588 0.139 241.966);
     --info-foreground: oklch(0.985 0.003 247.858);
+
+    --cyan: oklch(0.715 0.126 215.221);
+    --cyan-foreground: oklch(0.208 0.04 265.755);
+    --cyan-strong: oklch(0.609 0.111 221.723);
+
+    --gradient-brand: linear-gradient(
+        135deg,
+        var(--brand) 0%,
+        var(--cyan-strong) 100%
+    );
+    --gradient-surface: linear-gradient(
+        180deg,
+        oklch(1 0 0) 0%,
+        oklch(0.976 0.006 255 / 0.6) 100%
+    );
+
+    --glass-bg: oklch(1 0 0 / 0.6);
+    --glass-border: oklch(1 0 0 / 0.4);
+
+    --shadow-soft: 0 1px 2px oklch(0.208 0.04 265.755 / 0.04), 0 1px 1px
+        oklch(0.208 0.04 265.755 / 0.03);
+    --shadow-elevated: 0 1px 2px oklch(0.208 0.04 265.755 / 0.04), 0 12px 24px
+        -8px oklch(0.208 0.04 265.755 / 0.12);
+    --shadow-glow: 0 0 0 1px oklch(0.546 0.215 262.881 / 0.08), 0 8px 24px
+        -4px oklch(0.546 0.215 262.881 / 0.18);
 
     --border: oklch(0.929 0.013 255.508);
     --input: oklch(0.929 0.013 255.508);
@@ -173,6 +208,30 @@
 
     --info: oklch(0.68 0.139 241.966);
     --info-foreground: oklch(0.145 0.015 262);
+
+    --cyan: oklch(0.75 0.12 212);
+    --cyan-foreground: oklch(0.145 0.015 262);
+    --cyan-strong: oklch(0.68 0.12 215);
+
+    --gradient-brand: linear-gradient(
+        135deg,
+        var(--brand) 0%,
+        var(--cyan-strong) 100%
+    );
+    --gradient-surface: linear-gradient(
+        180deg,
+        oklch(0.198 0.016 262) 0%,
+        oklch(0.158 0.014 262 / 0.6) 100%
+    );
+
+    --glass-bg: oklch(0.198 0.016 262 / 0.55);
+    --glass-border: oklch(1 0 0 / 0.08);
+
+    --shadow-soft: 0 1px 2px oklch(0 0 0 / 0.3), 0 1px 1px oklch(0 0 0 / 0.2);
+    --shadow-elevated: 0 1px 2px oklch(0 0 0 / 0.3), 0 12px 24px -8px
+        oklch(0 0 0 / 0.5);
+    --shadow-glow: 0 0 0 1px oklch(0.646 0.195 262.4 / 0.15), 0 8px 24px -4px
+        oklch(0.646 0.195 262.4 / 0.3);
 
     --border: oklch(1 0 0 / 10%);
     --input: oklch(1 0 0 / 15%);

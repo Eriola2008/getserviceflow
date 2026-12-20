@@ -6,6 +6,7 @@ use App\Enums\OrganizationRole;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * Volontairement SANS le trait BelongsToOrganization (ni son Global Scope) : ce modèle sert à
@@ -42,6 +43,16 @@ class OrganizationMember extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    /**
+     * Phase 7 : les interventions auxquelles ce collaborateur est affecté. Sans `BelongsToOrganization`
+     * ici (voir note de classe) — tout appelant qui a besoin d'un résultat scopé à une organisation
+     * précise doit filtrer explicitement, cette relation ne le fait pas automatiquement.
+     */
+    public function appointmentAssignments(): HasMany
+    {
+        return $this->hasMany(AppointmentAssignment::class);
     }
 
     public function isActive(): bool

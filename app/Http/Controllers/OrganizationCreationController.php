@@ -25,7 +25,7 @@ class OrganizationCreationController extends Controller
 
         $request->session()->put('current_organization_id', $organization->id);
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => "Organisation « {$organization->name} » créée."]);
+        Inertia::flash('toast', ['type' => 'success', 'message' => "Organization \"{$organization->name}\" created."]);
 
         return to_route('dashboard');
     }

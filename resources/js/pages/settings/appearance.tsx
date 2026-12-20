@@ -6,15 +6,15 @@ import { edit as editAppearance } from '@/routes/appearance';
 export default function Appearance() {
     return (
         <>
-            <Head title="Apparence" />
+            <Head title="Appearance" />
 
-            <h1 className="sr-only">Paramètres d'apparence</h1>
+            <h1 className="sr-only">Appearance settings</h1>
 
             <div className="space-y-6">
                 <Heading
                     variant="small"
-                    title="Apparence"
-                    description="Choisissez le thème de l'interface"
+                    title="Appearance"
+                    description="Choose the interface theme"
                 />
                 <AppearanceTabs />
             </div>
@@ -25,7 +25,7 @@ export default function Appearance() {
 Appearance.layout = {
     breadcrumbs: [
         {
-            title: 'Apparence',
+            title: 'Appearance',
             href: editAppearance(),
         },
     ],

@@ -23,15 +23,15 @@ export default function DeleteUser() {
         <div className="space-y-6">
             <Heading
                 variant="small"
-                title="Supprimer le compte"
-                description="Supprimez votre compte et toutes ses ressources"
+                title="Delete account"
+                description="Delete your account and all of its resources"
             />
             <div className="space-y-4 rounded-lg border border-destructive/20 bg-destructive/5 p-4">
                 <div className="relative space-y-0.5 text-destructive">
-                    <p className="font-medium">Attention</p>
+                    <p className="font-medium">Warning</p>
                     <p className="text-sm">
-                        Veuillez procéder avec prudence, cette action est
-                        irréversible.
+                        Please proceed with caution, this action cannot be
+                        undone.
                     </p>
                 </div>
 
@@ -41,18 +41,18 @@ export default function DeleteUser() {
                             variant="destructive"
                             data-test="delete-user-button"
                         >
-                            Supprimer le compte
+                            Delete account
                         </Button>
                     </DialogTrigger>
                     <DialogContent>
                         <DialogTitle>
-                            Êtes-vous sûr de vouloir supprimer votre compte ?
+                            Are you sure you want to delete your account?
                         </DialogTitle>
                         <DialogDescription>
-                            Une fois votre compte supprimé, toutes ses
-                            ressources et données seront définitivement
-                            effacées. Veuillez entrer votre mot de passe pour
-                            confirmer la suppression définitive de votre compte.
+                            Once your account is deleted, all of its
+                            resources and data will be permanently erased.
+                            Please enter your password to confirm you'd like
+                            to permanently delete your account.
                         </DialogDescription>
 
                         <Form
@@ -71,14 +71,14 @@ export default function DeleteUser() {
                                             htmlFor="password"
                                             className="sr-only"
                                         >
-                                            Mot de passe
+                                            Password
                                         </Label>
 
                                         <PasswordInput
                                             id="password"
                                             name="password"
                                             ref={passwordInput}
-                                            placeholder="Mot de passe"
+                                            placeholder="Password"
                                             autoComplete="current-password"
                                         />
 
@@ -93,7 +93,7 @@ export default function DeleteUser() {
                                                     resetAndClearErrors()
                                                 }
                                             >
-                                                Annuler
+                                                Cancel
                                             </Button>
                                         </DialogClose>
 
@@ -106,7 +106,7 @@ export default function DeleteUser() {
                                                 type="submit"
                                                 data-test="confirm-delete-user-button"
                                             >
-                                                Supprimer le compte
+                                                Delete account
                                             </button>
                                         </Button>
                                     </DialogFooter>

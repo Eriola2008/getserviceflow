@@ -1,58 +1,103 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# ServiceFlow
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+ServiceFlow is a multi-tenant SaaS for professional cleaning companies: customers, contracts/services with recurrence, scheduling/appointments, employee assignment, checklists & reports (with photos), manual invoicing/payment tracking, and a self-service organization/billing model on top of Paddle.
 
-## About Laravel
+Built with Laravel 13 (PHP 8.3+), React 19 + TypeScript + Inertia.js 3 + Tailwind CSS 4, and PostgreSQL 16+.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Documentation
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+This repository is documentation-driven. Before changing anything, read:
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- `PROJECT_MASTER_CONTEXT.md` — product summary and binding architectural decisions.
+- `DEVELOPMENT_RULES.md` — mandatory rules for any contributor (human or AI agent).
+- `IMPLEMENTATION_ROADMAP.md` — phase-by-phase status, what's done, what's deliberately deferred.
+- `documentation/0X_*.md` — detailed specs per domain (database schema, security/permissions, business logic, UI/UX, testing, deployment, etc.).
 
-## Learning Laravel
+`documentation/03_DATABASE_SCHEMA.md` and `documentation/02_TECHNICAL_ARCHITECTURE.md` are the tie-breakers whenever another document disagrees with them.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Requirements
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- PHP 8.3+ with the `pgsql`, `gd` (or `imagick`), and `intl` extensions.
+- Composer.
+- Node.js 20+ and npm.
+- PostgreSQL 16+.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Setup
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Create the database and user referenced by `DB_*` in `.env` (defaults to a local `serviceflow` database/role), then:
 
-## Contributing
+```bash
+php artisan migrate
+npm run build   # or `npm run dev` for local development
+php artisan serve
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### Environment variables
 
-## Code of Conduct
+All required variables are listed in `.env.example` with inline explanations. Notably:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+- `DB_*` — PostgreSQL connection. SQLite works for the test suite but is not the target production database (see Testing below).
+- `MAIL_*` — defaults to the `log` driver; the only transactional email sent in V1 is the team member invitation.
+- `PADDLE_*` — SaaS subscription billing (see below). Safe to leave empty: the billing page explicitly shows a "not configured yet" state rather than a broken or fake checkout.
 
-## Security Vulnerabilities
+Never commit a real `.env` or real secret values.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Subscriptions (Paddle)
 
-## License
+ServiceFlow's own SaaS subscription (what an organization pays ServiceFlow, distinct from the manual invoices an organization issues to *its* customers) is billed through [Paddle](https://www.paddle.com) as Merchant of Record. See `config/paddle.php` and `documentation/11_SUBSCRIPTION_AND_SAAS_BILLING.md` for the full picture; `IMPLEMENTATION_ROADMAP.md` ("Mission Paddle") documents exactly what is implemented.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+To enable it in an environment, set in `.env`:
+
+```
+PADDLE_API_KEY=            # server secret — never exposed to the frontend
+PADDLE_CLIENT_SIDE_TOKEN=  # public, safe to expose to Paddle.js (checkout only)
+PADDLE_WEBHOOK_SECRET=     # used to verify the Paddle-Signature header
+PADDLE_PRODUCT_ID=
+PADDLE_PRICE_ID=
+PADDLE_SANDBOX=true        # keep true until using real production Paddle credentials
+```
+
+Until `PADDLE_CLIENT_SIDE_TOKEN` and `PADDLE_PRICE_ID` are both set, the `/billing` page stays in its explicit "not configured" state and no checkout can be started. Once a real subscription exists (`PADDLE_API_KEY` set and a Paddle customer has paid), the billing page also offers a "Manage subscription" link generated through Paddle's customer portal API — this has only been implemented and tested against a faked HTTP response in this environment; it has not been exercised against a real Paddle account and must be validated with real sandbox/production credentials before launch.
+
+The webhook endpoint is `POST /paddle/webhook` — point your Paddle notification settings at `{APP_URL}/paddle/webhook`.
+
+## Testing
+
+```bash
+php artisan test
+```
+
+Runs against SQLite by default (fast, but a handful of concurrency tests under `tests/Concurrency/` require real row-locking behavior and are skipped on SQLite). To run the **entire** suite, including those, against real PostgreSQL:
+
+```bash
+DB_CONNECTION=pgsql DB_HOST=127.0.0.1 DB_PORT=5432 \
+DB_DATABASE=serviceflow_test DB_USERNAME=serviceflow DB_PASSWORD=your_password \
+php artisan test
+```
+
+Other checks expected to pass before considering any change complete:
+
+```bash
+npx tsc --noEmit         # TypeScript type-check
+npm run build             # production frontend build
+./vendor/bin/pint --test  # PHP code style
+```
+
+## Multi-tenancy & security
+
+Every organization-scoped table carries `organization_id` and is filtered by a global Eloquent scope (`BelongsToOrganization` + `TenantContext`) resolved from the authenticated user's active membership — never from client input. Authorization is enforced through Laravel Policies on every sensitive endpoint, independent of what the frontend shows. See `documentation/04_SECURITY_AND_PERMISSIONS.md` and the isolation test suite under `tests/Feature/MultiTenant/`.
+
+## Progressive Web App
+
+ServiceFlow ships a minimal installable PWA (`public/manifest.webmanifest`, `public/sw.js`, `public/offline.html`): Cache First for static build assets, Network First with an offline fallback page for navigations, Network Only (no interception at all) for authentication/account routes. No business or financial data is ever cached — see `documentation/02_TECHNICAL_ARCHITECTURE.md` §9 for the exact scope boundary (richer offline sync described elsewhere in `documentation/` is V2+, not implemented).
+
+## Deployment
+
+Not yet automated. See `documentation/09_DEPLOYMENT_AND_DEVOPS.md` for the target production architecture (Linux, Nginx, HTTPS, PostgreSQL, a queue worker on the `database` driver, the scheduler, and backups) and `IMPLEMENTATION_ROADMAP.md` for what remains before a pilot deployment.

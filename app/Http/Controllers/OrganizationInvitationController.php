@@ -7,6 +7,7 @@ use App\Actions\OrganizationInvitations\ResendOrganizationInvitation;
 use App\Actions\OrganizationInvitations\RevokeOrganizationInvitation;
 use App\Enums\OrganizationRole;
 use App\Exceptions\OrganizationInvitations\PendingInvitationAlreadyExistsException;
+use App\Exceptions\Subscriptions\EmployeeLimitExceededException;
 use App\Http\Requests\OrganizationInvitations\StoreOrganizationInvitationRequest;
 use App\Models\OrganizationInvitation;
 use Illuminate\Http\RedirectResponse;
@@ -36,7 +37,7 @@ class OrganizationInvitationController extends Controller
                 $request->validated('email'),
                 OrganizationRole::from($request->validated('role')),
             );
-        } catch (PendingInvitationAlreadyExistsException $exception) {
+        } catch (PendingInvitationAlreadyExistsException|EmployeeLimitExceededException $exception) {
             throw ValidationException::withMessages(['email' => $exception->getMessage()]);
         }
 

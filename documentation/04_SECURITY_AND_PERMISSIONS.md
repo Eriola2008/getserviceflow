@@ -56,8 +56,9 @@ Légende : **FULL** (créer/lire/modifier/supprimer dans l'organisation) · **MA
 | Gestion du catalogue de services (`services`) | FULL | MANAGE | READ |
 | Gestion du planning (`appointments`) | FULL | FULL | READ (ses propres interventions) + mise à jour de statut (`in_progress`/`completed`) sur ses interventions assignées |
 | Gestion des affectations (`appointment_assignments`) | FULL | FULL | NONE (consultation de ses propres affectations uniquement) |
-| Gestion des checklists (`checklists`, `checklist_items`) | FULL | MANAGE | READ |
-| Gestion des rapports (`appointment_reports`, `report_photos`) | FULL | FULL | OWN (créer/soumettre un rapport pour une intervention qui lui est assignée uniquement) |
+| Gestion des checklists (`checklists`, `checklist_items`) | FULL (création/modification/activation — jamais de suppression, même patron que `services`) | MANAGE | READ |
+| Gestion des rapports (`appointment_reports`, Phase 8 — décision B, append-only) | FULL (créer pour toute intervention `completed` de l'organisation, consulter tout l'historique) | FULL (idem owner) | OWN (créer/soumettre uniquement pour une intervention `completed` qui lui est assignée ; consulter l'historique de ses propres interventions) — **« FULL » ne signifie ici que la création et la consultation : aucun rôle, y compris owner, ne peut modifier ni supprimer un rapport déjà soumis** (seule une correction, nouveau rapport distinct, est possible) |
+| Gestion des photos d'intervention (`appointment_photos`, Phase 7.1, étendue Phase 8 au rattachement de rapport) | FULL | FULL | OWN (déposer sur ses interventions assignées ; ne supprimer que ses propres dépôts) |
 | Gestion des employés (profils, invitation) | FULL | MANAGE (hors attribution de rôle `owner`) | NONE |
 | Gestion des factures (`invoices`, `invoice_items`) | FULL | FULL | NONE |
 | Gestion des paiements (`payments`) | FULL | FULL | NONE |
@@ -82,6 +83,8 @@ activity_logs.view
 ```
 
 Chaque permission est vérifiée exclusivement via une **Laravel Policy** dédiée à la ressource (`CustomerPolicy`, `AppointmentPolicy`, `InvoicePolicy`, `PaymentPolicy`, `OrganizationMemberPolicy`, etc.), elle-même interrogée via `$this->authorize()` dans les contrôleurs/Form Requests — jamais de vérification de rôle codée en dur dans un contrôleur.
+
+Les transitions de statut d'un contrat (`active`/`paused`/`ended`/`cancelled`, voir `06_BUSINESS_LOGIC.md` §6.6) sont vérifiées via la permission `contracts.update` existante — aucune permission dédiée séparée n'est créée pour les transitions.
 
 ## 4. Super Admin (administration de plateforme)
 

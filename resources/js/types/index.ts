@@ -1,4 +1,11 @@
+export type * from './appointment';
 export type * from './auth';
+export type * from './billing';
+export type * from './checklist';
+export type * from './contract';
+export type * from './customer';
+export type * from './invoice';
 export type * from './navigation';
 export type * from './organization';
+export type * from './service';
 export type * from './ui';

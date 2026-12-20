@@ -21,6 +21,9 @@ it('lets an authenticated user create an organization and become its owner', fun
         'address' => '12 rue des Fleurs',
         'city' => 'Cotonou',
         'postal_code' => '01000',
+        'country_code' => 'BJ',
+        'timezone' => 'Africa/Porto-Novo',
+        'currency' => 'XOF',
     ]);
 
     $response->assertRedirect(route('dashboard', absolute: false));
@@ -47,6 +50,10 @@ it('resolves the newly created organization as the active tenant context on the 
     $this->actingAs($user)->post(route('organization.store'), [
         'name' => 'Clean Co',
         'email' => 'contact@cleanco.test',
+        'city' => 'Cotonou',
+        'country_code' => 'BJ',
+        'timezone' => 'Africa/Porto-Novo',
+        'currency' => 'XOF',
     ]);
 
     $response = $this->actingAs($user)->get(route('organization.edit'));
@@ -59,7 +66,7 @@ it('rejects organization creation without the required fields', function () {
 
     $this->actingAs($user)
         ->post(route('organization.store'), ['name' => '', 'email' => 'not-an-email'])
-        ->assertSessionHasErrors(['name', 'email']);
+        ->assertSessionHasErrors(['name', 'email', 'city', 'country_code', 'timezone', 'currency']);
 
     expect(Organization::count())->toBe(0);
 });
@@ -82,6 +89,10 @@ it('never lets a user join an existing organization by supplying an identifier',
     $this->actingAs($user)->post(route('organization.store'), [
         'name' => 'Ma Nouvelle Entreprise',
         'email' => 'moi@example.com',
+        'city' => 'Cotonou',
+        'country_code' => 'BJ',
+        'timezone' => 'Africa/Porto-Novo',
+        'currency' => 'XOF',
         'organization_id' => $existing->id,
     ]);
 

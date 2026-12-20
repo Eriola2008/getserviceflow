@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\EnsureAccountIsActive;
 use App\Http\Middleware\EnsureOrganizationIsActive;
+use App\Http\Middleware\EnsureSubscriptionAllowsWrites;
 use App\Http\Middleware\HandleAppearance;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\ResolveOrganizationContext;
@@ -25,6 +26,12 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->encryptCookies(except: ['appearance', 'sidebar_state']);
 
+        // Appel serveur-à-serveur (Paddle -> ServiceFlow) : aucun jeton CSRF Laravel n'est jamais
+        // envoyé par Paddle. L'authenticité est garantie par la vérification de signature
+        // (`VerifyPaddleWebhookSignature`), jamais par ce jeton — même principe que tout autre
+        // webhook externe.
+        $middleware->validateCsrfTokens(except: ['paddle/webhook']);
+
         $middleware->web(append: [
             HandleAppearance::class,
             HandleInertiaRequests::class,
@@ -44,6 +51,9 @@ return Application::configure(basePath: dirname(__DIR__))
             ResolveOrganizationContext::class,
             EnsureOrganizationIsActive::class,
             EnsureAccountIsActive::class,
+            // Essai expiré / abonnement non actif (mission de finalisation, Partie 2.3-2.4) :
+            // bloque uniquement les verbes d'écriture, jamais la consultation — voir la classe.
+            EnsureSubscriptionAllowsWrites::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

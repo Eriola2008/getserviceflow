@@ -14,6 +14,6 @@ class LastActiveOwnerException extends RuntimeException
 {
     public function __construct()
     {
-        parent::__construct("Impossible d'effectuer cette action : il doit toujours rester au moins un owner actif dans l'organisation.");
+        parent::__construct('Cannot perform this action: the organization must always keep at least one active owner.');
     }
 }

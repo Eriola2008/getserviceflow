@@ -662,26 +662,28 @@ Si des documents ou transactions sont associés au client, le système doit appl
 
 ---
 
-# 8. MODULE SERVICES
+# 8. MODULE SERVICES ET CONTRATS
 
 ## 8.1. Liste des services
 
 Colonnes :
 
 - Nom.
-- Catégorie.
 - Description.
 - Durée.
 - Prix.
+- Devise.
+- TVA.
 - Statut.
 - Actions.
 
 Filtres :
 
 - Nom.
-- Catégorie.
 - Statut.
 - Fourchette de prix.
+
+> Catégorie et habilitation par collaborateur sont reportées en V2 (décision Phase 6, point 3) — ni colonnes, ni filtres correspondants en V1.
 
 ## 8.2. Création d'un service
 
@@ -689,31 +691,93 @@ Champs :
 
 - Nom.
 - Description.
-- Catégorie.
-- Durée.
-- Prix.
+- Prix par défaut.
+- Durée estimée.
+- Taux de TVA.
 - Devise.
 - Statut actif/inactif.
-
-Champs complémentaires selon le métier :
-
-- Temps de préparation.
-- Temps après prestation.
-- Collaborateurs habilités.
-- Disponibilité.
 
 ## 8.3. Fiche service
 
 Afficher :
 
 - Informations principales.
-- Prix.
-- Durée.
-- Catégorie.
-- Collaborateurs associés.
-- Historique d'utilisation.
+- Prix par défaut.
+- Durée estimée.
+- Taux de TVA.
+- Statut.
+- Historique d'utilisation (contrats l'utilisant).
 
-Un service déjà utilisé dans des transactions historiques ne doit pas être supprimé si cela compromet l'intégrité des données.
+Un service n'est jamais supprimé physiquement depuis l'interface (seule la désactivation est possible, `06_BUSINESS_LOGIC.md` §6.3) — ses contrats existants conservent toutes leurs informations même après désactivation.
+
+## 8.4. Liste des contrats
+
+Colonnes :
+
+- Client.
+- Service.
+- Titre.
+- Prix contractuel.
+- Fréquence.
+- Statut.
+- Date de début.
+- Date de fin.
+- Actions.
+
+Filtres :
+
+- Client.
+- Service.
+- Statut.
+- Fréquence.
+
+## 8.5. Création d'un contrat
+
+Formulaire organisé en sections.
+
+### Section 1 : Client et service
+
+- Sélectionner un client existant.
+- Sélectionner un service **actif** existant (un service désactivé n'apparaît pas dans la liste).
+
+### Section 2 : Tarification contractuelle
+
+- Prix proposé par défaut = prix catalogue du service sélectionné, modifiable (devient le prix contractuel, indépendant du catalogue dès l'enregistrement — `06_BUSINESS_LOGIC.md` §6.5).
+- Taux de TVA proposé par défaut = taux catalogue, modifiable de la même façon.
+- Devise proposée par défaut = devise du service sélectionné, modifiable. Si l'utilisateur change la devise, le prix affiché n'est **jamais converti automatiquement** — un message doit rappeler que le montant doit être ajusté manuellement (`06_BUSINESS_LOGIC.md` §6.5).
+
+### Section 3 : Récurrence
+
+- Fréquence (une fois / quotidien / hebdomadaire / mensuel).
+- Champs dépendants de la fréquence : jours de la semaine (hebdomadaire) ou jour du mois (mensuel).
+- Heure de début.
+- Date de début de la règle, date de fin de la règle (optionnelle).
+
+### Section 4 : Dates et informations complémentaires
+
+- Date de début du contrat.
+- Date de fin du contrat (optionnelle).
+- Notes.
+
+## 8.6. Fiche contrat
+
+Afficher :
+
+- Client et service (lien vers la fiche service, même si désactivé depuis).
+- Prix contractuel et TVA convenus (jamais recalculés depuis le catalogue).
+- Statut courant.
+- Règle de récurrence en langage lisible.
+- Dates de début et de fin.
+- Historique des transitions de statut.
+- Notes.
+
+## 8.7. Transitions de statut d'un contrat
+
+Actions disponibles selon le statut courant, réservées à Owner et Manager (`04_SECURITY_AND_PERMISSIONS.md` §3.1) :
+
+- Statut `Actif` : mettre en pause, terminer, annuler.
+- Statut `En pause` : réactiver, terminer, annuler.
+- Statuts `Terminé` / `Annulé` : aucune action de transition (statuts terminaux).
 
 ---
 
@@ -836,6 +900,41 @@ Actions selon permissions et statut :
 - Marquer comme absent.
 
 Les actions doivent respecter le cycle de vie défini dans BUSINESS_LOGIC_AND_WORKFLOWS.
+
+## 9.5. Module Checklists et rapports d'intervention (Phase 8, section absente de la documentation source — ajoutée lors de l'implémentation)
+
+> Ne pas confondre avec le « MODULE RAPPORTS » (§15) : celui-ci couvre les rapports analytiques/financiers (Phase 9+), un concept entièrement distinct des rapports d'intervention définis ici (`06_BUSINESS_LOGIC.md` §7.10).
+
+### 9.5.1. Liste des checklists
+
+Réservée à owner/manager (employee : lecture seule du catalogue, même pattern que le module Services).
+
+Colonnes : nom, service associé (ou générique), nombre d'éléments, statut (active/inactive), actions.
+
+### 9.5.2. Création et modification d'une checklist
+
+- Nom.
+- Service associé (optionnel).
+- Éléments : libellé + ordre, ajout/suppression/réorganisation dans le formulaire avant enregistrement.
+- Pas de suppression de checklist depuis l'interface — uniquement activation/désactivation.
+
+### 9.5.3. Soumission d'un rapport d'intervention
+
+Accessible depuis la fiche d'une intervention `completed` uniquement (bouton absent/désactivé sinon, avec message explicite).
+
+Formulaire organisé en sections :
+
+- **Checklist** (optionnelle) : sélection parmi les checklists actives de l'organisation (filtrées par service de l'intervention en priorité, les checklists génériques restant disponibles) ; une fois choisie, chaque élément s'affiche avec un contrôle conforme/non conforme et un commentaire optionnel.
+- **Notes** : champ libre.
+- **Photos** : prise/sélection depuis le téléphone (réutilise le composant de photos déjà existant sur la fiche intervention), association automatique au rapport en cours de soumission.
+
+Aucun champ d'auteur ou de date : déterminés côté serveur.
+
+### 9.5.4. Historique des rapports d'une intervention
+
+Affiché sur la fiche intervention : liste chronologique de tous les rapports soumis (initial et corrections), chacun affichant auteur, date, statut des éléments de checklist (au moment de la soumission, jamais recalculé), notes et photos rattachées.
+
+Chaque rapport est en lecture seule après soumission. Une action « Corriger » (si autorisé) ouvre le même formulaire que 9.5.3, pré-rempli à partir du rapport corrigé, et crée un nouveau rapport distinct relié à l'ancien — jamais une modification en place.
 
 ---
 
@@ -2078,6 +2177,8 @@ Une fonctionnalité ne peut être considérée comme terminée que si :
 
 # 34. PRIORITÉS DE DÉVELOPPEMENT UI/UX
 
+> **Clarification (correction Phase 6) :** la numérotation « PHASE 1 » à « PHASE 6 » ci-dessous est un séquencement **indicatif** de priorités de conception UI/UX, propre à ce document et antérieur à la consolidation d'`IMPLEMENTATION_ROADMAP.md`. Elle ne correspond à **aucune** des 11 phases numérotées de ce dernier et ne doit jamais lui être assimilée. Elle couvre aussi, à titre indicatif pour la conception future, des fonctionnalités V2/V3 (ex. Devis, Portail client) : leur présence ici ne vaut pas confirmation de périmètre V1. Seul `01_MVP_SPECIFICATIONS.md` fait foi pour le périmètre V1, et `IMPLEMENTATION_ROADMAP.md` pour l'ordre réel de développement.
+
 Le développement doit être organisé progressivement.
 
 ## PHASE 1 — FONDATIONS
@@ -2171,6 +2272,12 @@ La première version exploitable de ServiceFlow doit impérativement proposer :
 - Création.
 - Modification.
 
+### Contrats
+- Liste.
+- Création.
+- Modification.
+- Transitions de statut (pause, fin, annulation).
+
 ### Rendez-vous
 - Liste.
 - Création.
@@ -2178,12 +2285,7 @@ La première version exploitable de ServiceFlow doit impérativement proposer :
 - Annulation.
 - Calendrier.
 
-### Devis
-- Création.
-- Consultation.
-- Modification autorisée.
-- Prévisualisation.
-- Export PDF.
+> Devis : hors périmètre V1, différé en V2 (`01_MVP_SPECIFICATIONS.md` §3) — volontairement absent de cette liste MVP (correction Phase 6, point B). Ne pas développer avant validation explicite du palier V2.
 
 ### Factures
 - Création.

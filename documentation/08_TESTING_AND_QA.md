@@ -275,6 +275,26 @@ Pour la création d'un rendez-vous :
 - Créneau disponible.
 - Durée conforme au service.
 
+Pour la création d'un service (Phase 6) :
+
+- Nom obligatoire.
+- Prix par défaut et taux de TVA numériques, ≥ 0.
+- Devise au format ISO 4217 (code à 3 lettres), pré-remplie depuis `organizations.currency`.
+- Durée estimée en minutes, entier > 0.
+- Aucune colonne catégorie/habilitation acceptée en V1 (reportées V2, `06_BUSINESS_LOGIC.md` §6.1).
+
+Pour la création d'un contrat (Phase 6) :
+
+- Client valide, appartenant à l'organisation active.
+- Service **actif** existant (un service désactivé doit être rejeté, `06_BUSINESS_LOGIC.md` §6.4).
+- Prix contractuel et taux de TVA numériques, ≥ 0, indépendants du catalogue au moment de l'enregistrement.
+- Devise au format ISO 4217, pré-remplie depuis la devise du service ; aucune conversion automatique si l'utilisateur la modifie (`06_BUSINESS_LOGIC.md` §6.5).
+- `recurrence_rule` strictement conforme à la structure attendue pour la `frequency` choisie — aucune clé additionnelle acceptée, rejet sinon (`06_BUSINESS_LOGIC.md` §6.7).
+- `days_of_week` (hebdomadaire) : valeurs comprises entre 1 et 7, non vide, sans doublon.
+- `day_of_month` (mensuel) : valeur comprise entre 1 et 31 ; vérifier la génération au dernier jour du mois pour un mois ne comportant pas ce jour.
+- Cohérence des dates : `contract_schedules.start_date` ≥ `contracts.start_date` ; `contract_schedules.end_date` (si définie) ≤ `contracts.end_date` (si définie) et ≥ `start_date`.
+- Transition de statut refusée si l'utilisateur est `employee`, ou si le statut courant est terminal (`ended`/`cancelled`).
+
 ## 4.4 Tests de pagination et filtrage
 
 Vérifier :
@@ -299,36 +319,47 @@ Les tests d'intégration vérifieront les interactions entre plusieurs composant
 |---|---|
 | Authentification | Utilisateurs, sessions, permissions |
 | Entreprises | Utilisateurs, abonnements, paramètres |
-| Clients | Rendez-vous, devis, factures |
-| Services | Rendez-vous, devis |
+| Clients | Contrats, rendez-vous (Phase 7), factures |
+| Services | Contrats |
+| Contrats | Clients, services, planning (génération différée en Phase 7) |
 | Rendez-vous | Clients, employés, notifications |
-| Devis | Clients, services, factures |
+| Devis `[V2]` | Clients, services, factures |
 | Factures | Paiements, remboursements |
 | Paiements | Factures, transactions |
 | Notifications | Rendez-vous, factures |
 | Abonnements | Entreprises, paiements |
 | Rapports | Factures, paiements, rendez-vous |
 
-## 5.2 Scénario d'intégration principal
+## 5.2 Scénario d'intégration principal (périmètre V1 — correction Phase 6, point C)
 
-Le scénario suivant devra être entièrement validé :
+> Ce scénario reprend exactement le parcours de bout en bout défini en `01_MVP_SPECIFICATIONS.md` §1. Il **ne comporte aucune étape devis** (V2, hors périmètre, `01_MVP_SPECIFICATIONS.md` §3) et aucun paiement en ligne (exclu du V1) — seul le suivi manuel du statut de paiement d'une facture existe. Chaque étape est annotée de la phase `IMPLEMENTATION_ROADMAP.md` dont elle dépend ; les étapes des phases non encore livrées ne sont pas testables avant leur implémentation.
 
-1. Une entreprise crée son compte.
-2. Elle configure ses informations.
-3. Elle crée un service.
-4. Elle ajoute un employé.
-5. Elle enregistre un client.
-6. Elle crée un rendez-vous.
-7. Elle confirme le rendez-vous.
-8. Elle crée un devis.
-9. Le devis est accepté.
-10. Une facture est générée.
-11. Le client effectue un paiement.
-12. Le paiement est enregistré.
-13. Le solde de la facture est mis à jour.
-14. Les statistiques sont actualisées.
+Le scénario suivant devra être entièrement validé, phase par phase, au fur et à mesure de leur implémentation :
+
+1. Une entreprise crée son compte et configure son organisation (Phase 3).
+2. Elle ajoute un collaborateur (Phase 5).
+3. Elle enregistre un client (Phase 4).
+4. Elle crée un service dans son catalogue (Phase 6).
+5. Elle crée un contrat pour ce client : tarification contractuelle éventuellement différente du prix catalogue (`06_BUSINESS_LOGIC.md` §6.5), règle de récurrence (Phase 6).
+6. Une intervention est générée depuis la règle de récurrence et programmée ; un ou plusieurs employés y sont affectés (Phase 7).
+7. L'intervention est réalisée ; son statut passe à `completed` (Phase 7).
+8. Une checklist est remplie et un rapport est soumis avec photos (Phase 8).
+9. Une facture est enregistrée pour l'intervention, avec suivi manuel de son statut de paiement — aucun encaissement en ligne (Phase 9, `03_DATABASE_SCHEMA.md` §8).
+10. Les statistiques du tableau de bord sont actualisées.
 
 Résultat attendu : toutes les données doivent être cohérentes entre les modules.
+
+## 5.3 Scénarios Phase 8 (Checklists et rapports — décisions explicites du 2026-12-15, absents de la documentation source)
+
+- Une checklist est créée par owner/manager, rejetée pour un employee.
+- Un rapport ne peut pas être soumis tant que l'intervention n'est pas `completed`.
+- Un employee ne peut soumettre un rapport que pour une intervention qui lui est assignée ; un owner/manager peut le faire pour toute intervention `completed` de l'organisation.
+- `checklist_answers` est rejeté si : un élément est manquant, un élément est en trop, un élément appartient à une autre checklist ou à une autre organisation, un doublon existe, une valeur n'est pas strictement booléenne.
+- Un rapport soumis ne peut être modifié ni supprimé par aucune route (y compris owner) — toute tentative doit échouer avant même d'atteindre une quelconque Action de mutation.
+- Une correction crée un second rapport distinct, relié au premier via `corrects_report_id` ; le premier reste inchangé et consultable.
+- La désactivation d'une checklist après soumission d'un rapport ne rend pas ce rapport illisible (relecture via `checklist_snapshot`, jamais `checklist_items` en direct).
+- Une photo déposée en Phase 7.1 (sans rapport) reste valide et consultable après l'implémentation de la Phase 8.
+- Isolation multi-tenant : échec en absence de contexte, identifiant direct d'une autre organisation introuvable, Policy refusant l'accès croisé, FK composite rejetant un `checklist_id`/`appointment_report_id` d'une autre organisation même en contournant la validation applicative.
 
 ---
 

@@ -71,7 +71,7 @@ class OrganizationMemberController extends Controller
             throw ValidationException::withMessages(['role' => $exception->getMessage()]);
         }
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Rôle mis à jour.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Role updated.']);
 
         return back();
     }
@@ -88,7 +88,7 @@ class OrganizationMemberController extends Controller
             throw ValidationException::withMessages(['status' => $exception->getMessage()]);
         }
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Collaborateur désactivé.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Team member deactivated.']);
 
         return back();
     }
@@ -105,7 +105,7 @@ class OrganizationMemberController extends Controller
             throw ValidationException::withMessages(['status' => $exception->getMessage()]);
         }
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Collaborateur réactivé.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Team member reactivated.']);
 
         return back();
     }

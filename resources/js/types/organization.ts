@@ -3,8 +3,15 @@ export type OrganizationRoleValue = 'owner' | 'manager' | 'employee';
 export type OrganizationSummary = {
     id: number;
     name: string;
+    timezone: string;
     role: OrganizationRoleValue | null;
     canManageCollaborators: boolean;
+    canManageCustomers: boolean;
+    canManageServices: boolean;
+    canManageContracts: boolean;
+    canManageAppointments: boolean;
+    canManageChecklists: boolean;
+    canManageInvoices: boolean;
 };
 
 export type Organization = {

@@ -12,6 +12,6 @@ class PendingInvitationAlreadyExistsException extends RuntimeException
 {
     public function __construct()
     {
-        parent::__construct('Une invitation est déjà en attente pour cette adresse e-mail. Utilisez la réémission plutôt que d\'en créer une nouvelle.');
+        parent::__construct('An invitation is already pending for this email address. Resend it instead of creating a new one.');
     }
 }

@@ -23,7 +23,7 @@ Détails complets : `documentation/00_PRODUCT_VISION.md` et `documentation/01_MV
 | RBAC | 3 rôles fixes : `owner` / `manager` / `employee` (enum, pas de table permissions en V1) + guard séparé `Super Admin` plateforme |
 | Identifiants | `BIGINT` par défaut (pas d'UUID sauf besoin public explicite) |
 | Paiements en ligne | Différés en V3+ (suivi manuel uniquement en V1) |
-| Facturation SaaS (abonnement des organisations à ServiceFlow) | Différée en V3+ |
+| Facturation SaaS (abonnement des organisations à ServiceFlow) | Différée en V3+ dans son principe ; un scaffolding Paddle minimal a été implémenté par autorisation explicite hors séquence (« Mission Paddle » — voir `IMPLEMENTATION_ROADMAP.md`), jamais validé avec un compte réel |
 
 Détails et justification complète de chaque décision : `documentation/02_TECHNICAL_ARCHITECTURE.md`.
 

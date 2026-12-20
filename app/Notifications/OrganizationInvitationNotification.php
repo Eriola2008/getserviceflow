@@ -35,11 +35,11 @@ class OrganizationInvitationNotification extends Notification
         $url = route('invitations.show', ['token' => $this->plainToken]);
 
         return (new MailMessage)
-            ->subject("Invitation à rejoindre {$this->organization->name} sur ServiceFlow")
-            ->greeting('Bonjour,')
-            ->line("Vous avez été invité(e) à rejoindre l'organisation « {$this->organization->name} » sur ServiceFlow, avec le rôle {$this->role}.")
-            ->action('Accepter l\'invitation', $url)
-            ->line("Ce lien expirera dans {$this->expirationDays()} jour(s). Si vous n'attendiez pas cette invitation, vous pouvez ignorer cet e-mail.");
+            ->subject("You've been invited to {$this->organization->name} on ServiceFlow")
+            ->greeting('Hello,')
+            ->line("You've been invited to join \"{$this->organization->name}\" on ServiceFlow as a ".ucfirst($this->role).'.')
+            ->action('Accept invitation', $url)
+            ->line("This link expires in {$this->expirationDays()} day(s). If you weren't expecting this invitation, you can safely ignore this email.");
     }
 
     private function expirationDays(): int

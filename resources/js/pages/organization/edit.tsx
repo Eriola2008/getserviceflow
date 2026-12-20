@@ -1,5 +1,6 @@
 import { Form, Head, Link } from '@inertiajs/react';
 import { Users } from 'lucide-react';
+import { useState } from 'react';
 import OrganizationController from '@/actions/App/Http/Controllers/OrganizationController';
 import Heading from '@/components/heading';
 import InputError from '@/components/input-error';
@@ -8,7 +9,10 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { NativeSelect } from '@/components/ui/native-select';
 import { Spinner } from '@/components/ui/spinner';
+import { ALL_CURRENCY_CODES, COUNTRIES, findCountry } from '@/data/countries';
+import { listIanaTimezones } from '@/lib/timezones';
 import { collaborators, edit } from '@/routes/organization';
 import type { Organization } from '@/types';
 
@@ -17,10 +21,12 @@ type Props = {
     canManage: boolean;
 };
 
+const FALLBACK_TIMEZONES = listIanaTimezones();
+
 const STATUS_LABELS: Record<Organization['status'], string> = {
     active: 'Active',
-    suspended: 'Suspendue',
-    archived: 'Archivée',
+    suspended: 'Suspended',
+    archived: 'Archived',
 };
 
 const STATUS_VARIANTS: Record<
@@ -31,6 +37,10 @@ const STATUS_VARIANTS: Record<
     suspended: 'destructive',
     archived: 'outline',
 };
+
+function countryName(code: string): string {
+    return COUNTRIES.find((country) => country.code === code)?.name ?? code;
+}
 
 function Field({
     label,
@@ -47,31 +57,80 @@ function Field({
     );
 }
 
-export default function OrganizationEdit({ organizationDetails, canManage }: Props) {
+export default function OrganizationEdit({
+    organizationDetails,
+    canManage,
+}: Props) {
+    const [countryCode, setCountryCode] = useState(
+        organizationDetails.country_code ?? '',
+    );
+    const [timezone, setTimezone] = useState(organizationDetails.timezone);
+    const [currency, setCurrency] = useState(organizationDetails.currency);
+
+    const selectedCountry = countryCode ? findCountry(countryCode) : undefined;
+    const timezoneOptions = selectedCountry && selectedCountry.timezones.length > 0
+        ? selectedCountry.timezones.map((tz) => ({
+              value: tz.name,
+              label: `${tz.name} — ${tz.mainCities.slice(0, 3).join(', ')}`,
+          }))
+        : FALLBACK_TIMEZONES.map((tz) => ({ value: tz, label: tz }));
+
+    // Changer de pays suggère un nouveau fuseau/devise par défaut, mais ne les impose jamais
+    // silencieusement : le patron reste libre d'ajuster les deux juste en dessous avant
+    // d'enregistrer (retour terrain d'Abiola, Partie 6).
+    function handleCountryChange(code: string) {
+        setCountryCode(code);
+
+        const country = findCountry(code);
+
+        if (!country) {
+            return;
+        }
+
+        if (country.timezones[0]) {
+            setTimezone(country.timezones[0].name);
+        }
+
+        if (country.currency) {
+            setCurrency(country.currency);
+        }
+    }
+
     return (
         <>
-            <Head title="Organisation" />
+            <Head title="Organization" />
 
             <div className="space-y-6">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                     <Heading
-                        title="Organisation"
-                        description="Informations générales de votre organisation"
+                        title="Organization"
+                        description="General information about your organization"
                     />
                     <Button variant="outline" asChild>
                         <Link href={collaborators()}>
                             <Users />
-                            Voir les collaborateurs
+                            View team members
                         </Link>
                     </Button>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
-                    <Badge variant={STATUS_VARIANTS[organizationDetails.status]}>
+                    <Badge
+                        variant={STATUS_VARIANTS[organizationDetails.status]}
+                    >
                         {STATUS_LABELS[organizationDetails.status]}
                     </Badge>
-                    <Badge variant="outline">{organizationDetails.currency}</Badge>
-                    <Badge variant="outline">{organizationDetails.timezone}</Badge>
+                    <Badge variant="outline">
+                        {organizationDetails.currency}
+                    </Badge>
+                    <Badge variant="outline">
+                        {organizationDetails.timezone}
+                    </Badge>
+                    {organizationDetails.country_code && (
+                        <Badge variant="outline">
+                            {countryName(organizationDetails.country_code)}
+                        </Badge>
+                    )}
                 </div>
 
                 <Card className="max-w-xl">
@@ -86,20 +145,22 @@ export default function OrganizationEdit({ organizationDetails, canManage }: Pro
                                     <>
                                         <div className="grid gap-2">
                                             <Label htmlFor="name">
-                                                Nom commercial
+                                                Business name
                                             </Label>
                                             <Input
                                                 id="name"
                                                 name="name"
                                                 required
-                                                defaultValue={organizationDetails.name}
+                                                defaultValue={
+                                                    organizationDetails.name
+                                                }
                                             />
                                             <InputError message={errors.name} />
                                         </div>
 
                                         <div className="grid gap-2">
                                             <Label htmlFor="legal_name">
-                                                Raison sociale
+                                                Legal name
                                             </Label>
                                             <Input
                                                 id="legal_name"
@@ -115,9 +176,7 @@ export default function OrganizationEdit({ organizationDetails, canManage }: Pro
                                         </div>
 
                                         <div className="grid gap-2">
-                                            <Label htmlFor="email">
-                                                E-mail
-                                            </Label>
+                                            <Label htmlFor="email">Email</Label>
                                             <Input
                                                 id="email"
                                                 type="email"
@@ -133,14 +192,13 @@ export default function OrganizationEdit({ organizationDetails, canManage }: Pro
                                         </div>
 
                                         <div className="grid gap-2">
-                                            <Label htmlFor="phone">
-                                                Téléphone
-                                            </Label>
+                                            <Label htmlFor="phone">Phone</Label>
                                             <Input
                                                 id="phone"
                                                 name="phone"
                                                 defaultValue={
-                                                    organizationDetails.phone ?? ''
+                                                    organizationDetails.phone ??
+                                                    ''
                                                 }
                                             />
                                             <InputError
@@ -150,13 +208,14 @@ export default function OrganizationEdit({ organizationDetails, canManage }: Pro
 
                                         <div className="grid gap-2">
                                             <Label htmlFor="address">
-                                                Adresse
+                                                Address
                                             </Label>
                                             <Input
                                                 id="address"
                                                 name="address"
                                                 defaultValue={
-                                                    organizationDetails.address ?? ''
+                                                    organizationDetails.address ??
+                                                    ''
                                                 }
                                             />
                                             <InputError
@@ -166,36 +225,163 @@ export default function OrganizationEdit({ organizationDetails, canManage }: Pro
 
                                         <div className="grid grid-cols-2 gap-4">
                                             <div className="grid gap-2">
+                                                <Label htmlFor="country_code">
+                                                    Country
+                                                </Label>
+                                                <NativeSelect
+                                                    id="country_code"
+                                                    name="country_code"
+                                                    required
+                                                    value={countryCode}
+                                                    onChange={(event) =>
+                                                        handleCountryChange(
+                                                            event.target
+                                                                .value,
+                                                        )
+                                                    }
+                                                >
+                                                    <option value="" disabled>
+                                                        Select a country
+                                                    </option>
+                                                    {COUNTRIES.map(
+                                                        (country) => (
+                                                            <option
+                                                                key={
+                                                                    country.code
+                                                                }
+                                                                value={
+                                                                    country.code
+                                                                }
+                                                            >
+                                                                {country.flag}{' '}
+                                                                {country.name}
+                                                            </option>
+                                                        ),
+                                                    )}
+                                                </NativeSelect>
+                                                <InputError
+                                                    message={
+                                                        errors.country_code
+                                                    }
+                                                />
+                                            </div>
+                                            <div className="grid gap-2">
                                                 <Label htmlFor="city">
-                                                    Ville
+                                                    City
                                                 </Label>
                                                 <Input
                                                     id="city"
                                                     name="city"
+                                                    required
                                                     defaultValue={
-                                                        organizationDetails.city ?? ''
+                                                        organizationDetails.city ??
+                                                        ''
                                                     }
                                                 />
                                                 <InputError
                                                     message={errors.city}
                                                 />
                                             </div>
-                                            <div className="grid gap-2">
-                                                <Label htmlFor="postal_code">
-                                                    Code postal
-                                                </Label>
-                                                <Input
-                                                    id="postal_code"
-                                                    name="postal_code"
-                                                    defaultValue={
-                                                        organizationDetails.postal_code ??
-                                                        ''
-                                                    }
-                                                />
-                                                <InputError
-                                                    message={errors.postal_code}
-                                                />
-                                            </div>
+                                        </div>
+
+                                        <div className="grid gap-2">
+                                            <Label htmlFor="timezone">
+                                                Time zone
+                                            </Label>
+                                            <NativeSelect
+                                                id="timezone"
+                                                name="timezone"
+                                                required
+                                                value={timezone}
+                                                onChange={(event) =>
+                                                    setTimezone(
+                                                        event.target.value,
+                                                    )
+                                                }
+                                            >
+                                                {timezoneOptions.map(
+                                                    (option) => (
+                                                        <option
+                                                            key={option.value}
+                                                            value={
+                                                                option.value
+                                                            }
+                                                        >
+                                                            {option.label}
+                                                        </option>
+                                                    ),
+                                                )}
+                                            </NativeSelect>
+                                            <p className="text-sm text-muted-foreground">
+                                                All appointments for this
+                                                organization are displayed in
+                                                this time zone, regardless of
+                                                where each team member is
+                                                physically located.
+                                                {selectedCountry &&
+                                                    selectedCountry.timezones
+                                                        .length > 1 &&
+                                                    ' This country spans several time zones — pick the one matching your city.'}
+                                            </p>
+                                            <InputError
+                                                message={errors.timezone}
+                                            />
+                                        </div>
+
+                                        <div className="grid gap-2">
+                                            <Label htmlFor="currency">
+                                                Currency
+                                            </Label>
+                                            <NativeSelect
+                                                id="currency"
+                                                name="currency"
+                                                required
+                                                value={currency}
+                                                onChange={(event) =>
+                                                    setCurrency(
+                                                        event.target.value,
+                                                    )
+                                                }
+                                            >
+                                                {ALL_CURRENCY_CODES.map(
+                                                    (code) => (
+                                                        <option
+                                                            key={code}
+                                                            value={code}
+                                                        >
+                                                            {code}
+                                                        </option>
+                                                    ),
+                                                )}
+                                            </NativeSelect>
+                                            <p className="text-sm text-muted-foreground">
+                                                Used for your customer
+                                                invoices. Never the currency
+                                                of your ServiceFlow
+                                                subscription itself, which is
+                                                always billed in USD through
+                                                Paddle.
+                                            </p>
+                                            <InputError
+                                                message={errors.currency}
+                                            />
+                                        </div>
+
+                                        <div className="grid gap-2">
+                                            <Label htmlFor="postal_code">
+                                                Postal code
+                                            </Label>
+                                            <Input
+                                                id="postal_code"
+                                                name="postal_code"
+                                                defaultValue={
+                                                    organizationDetails.postal_code ??
+                                                    ''
+                                                }
+                                            />
+                                            <InputError
+                                                message={errors.postal_code}
+                                            />
                                         </div>
 
                                         <div className="flex items-center gap-4">
@@ -204,7 +390,7 @@ export default function OrganizationEdit({ organizationDetails, canManage }: Pro
                                                 data-test="update-organization-button"
                                             >
                                                 {processing && <Spinner />}
-                                                Enregistrer
+                                                Save
                                             </Button>
                                         </div>
                                     </>
@@ -213,23 +399,23 @@ export default function OrganizationEdit({ organizationDetails, canManage }: Pro
                         ) : (
                             <dl className="space-y-4 text-sm">
                                 <Field
-                                    label="Nom commercial"
+                                    label="Business name"
                                     value={organizationDetails.name}
                                 />
                                 <Field
-                                    label="Raison sociale"
+                                    label="Legal name"
                                     value={organizationDetails.legal_name}
                                 />
                                 <Field
-                                    label="E-mail"
+                                    label="Email"
                                     value={organizationDetails.email}
                                 />
                                 <Field
-                                    label="Téléphone"
+                                    label="Phone"
                                     value={organizationDetails.phone}
                                 />
                                 <Field
-                                    label="Adresse"
+                                    label="Address"
                                     value={[
                                         organizationDetails.address,
                                         organizationDetails.city,
@@ -238,8 +424,25 @@ export default function OrganizationEdit({ organizationDetails, canManage }: Pro
                                         .filter(Boolean)
                                         .join(', ')}
                                 />
+                                <Field
+                                    label="Country"
+                                    value={
+                                        organizationDetails.country_code
+                                            ? countryName(
+                                                  organizationDetails.country_code,
+                                              )
+                                            : null
+                                    }
+                                />
+                                <Field
+                                    label="Time zone"
+                                    value={organizationDetails.timezone}
+                                />
                                 <p className="text-muted-foreground">
-                                    Seul le propriétaire peut modifier ces
+                                    {/* Demande explicite d'Abiola pour ce message précis — le
+                                    reste de l'application reste en anglais, voir le rapport
+                                    final pour la signalisation de cette incohérence volontaire. */}
+                                    Seul le patron peut modifier ces
                                     informations.
                                 </p>
                             </dl>
@@ -252,5 +455,5 @@ export default function OrganizationEdit({ organizationDetails, canManage }: Pro
 }
 
 OrganizationEdit.layout = {
-    breadcrumbs: [{ title: 'Organisation', href: edit() }],
+    breadcrumbs: [{ title: 'Organization', href: edit() }],
 };

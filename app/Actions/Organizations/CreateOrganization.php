@@ -3,9 +3,12 @@
 namespace App\Actions\Organizations;
 
 use App\Enums\OrganizationRole;
+use App\Enums\SubscriptionPlan;
+use App\Enums\SubscriptionStatus;
 use App\Models\ActivityLog;
 use App\Models\Organization;
 use App\Models\OrganizationMember;
+use App\Models\Subscription;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -18,7 +21,7 @@ use Illuminate\Support\Str;
 class CreateOrganization
 {
     /**
-     * @param  array{name: string, email: string, phone?: string|null, address?: string|null, city?: string|null, postal_code?: string|null}  $attributes
+     * @param  array{name: string, email: string, phone?: string|null, address?: string|null, city: string, postal_code?: string|null, country_code: string, timezone: string}  $attributes
      */
     public function handle(User $user, array $attributes): Organization
     {
@@ -44,6 +47,15 @@ class CreateOrganization
                 'subject_type' => Organization::class,
                 'subject_id' => $organization->id,
                 'description' => "Organisation « {$organization->name} » créée par {$user->name}",
+            ]);
+
+            // Essai gratuit automatique de 14 jours, niveau Growth, aucune carte bancaire requise
+            // (mission de finalisation, Partie 2.3) — jamais déclenché par un webhook Paddle,
+            // contrairement à tous les autres statuts de `Subscription` (voir `SubscriptionStatus`).
+            Subscription::create([
+                'organization_id' => $organization->id,
+                'status' => SubscriptionStatus::Trialing,
+                'trial_ends_at' => now()->addDays(SubscriptionPlan::TRIAL_DAYS),
             ]);
 
             return $organization;

@@ -1,5 +1,18 @@
 import { Link, usePage } from '@inertiajs/react';
-import { Building2, ChevronRight, LayoutGrid, Users } from 'lucide-react';
+import {
+    Building2,
+    CalendarClock,
+    CheckSquare,
+    ChevronRight,
+    Contact,
+    CreditCard,
+    FileText,
+    LayoutGrid,
+    Receipt,
+    Users,
+    Wallet,
+    Wrench,
+} from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavMain } from '@/components/nav-main';
 import { NavUser } from '@/components/nav-user';
@@ -13,13 +26,21 @@ import {
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
+import { index as appointmentsIndex } from '@/routes/appointments';
+import { index as billingIndex } from '@/routes/billing';
+import { index as checklistsIndex } from '@/routes/checklists';
+import { index as contractsIndex } from '@/routes/contracts';
+import { index as customersIndex } from '@/routes/customers';
+import { index as invoicesIndex } from '@/routes/invoices';
 import { collaborators, edit as editOrganization } from '@/routes/organization';
+import { index as paymentsIndex } from '@/routes/payments';
+import { index as servicesIndex } from '@/routes/services';
 import type { NavItem } from '@/types';
 
 const ROLE_LABELS: Record<string, string> = {
-    owner: 'Propriétaire',
+    owner: 'Owner',
     manager: 'Manager',
-    employee: 'Employé',
+    employee: 'Employee',
 };
 
 function ActiveOrganization() {
@@ -60,17 +81,84 @@ export function AppSidebar() {
 
     const mainNavItems: NavItem[] = [
         {
-            title: 'Tableau de bord',
+            title: 'Dashboard',
             href: dashboard(),
             icon: LayoutGrid,
         },
     ];
 
+    if (organization?.canManageCustomers) {
+        mainNavItems.push({
+            title: 'Customers',
+            href: customersIndex(),
+            icon: Contact,
+        });
+    }
+
+    if (organization?.canManageServices) {
+        mainNavItems.push({
+            title: 'Services',
+            href: servicesIndex(),
+            icon: Wrench,
+        });
+    }
+
+    if (organization?.canManageContracts) {
+        mainNavItems.push({
+            title: 'Contracts',
+            href: contractsIndex(),
+            icon: FileText,
+        });
+    }
+
+    if (organization?.canManageAppointments) {
+        mainNavItems.push({
+            title: 'Appointments',
+            href: appointmentsIndex(),
+            icon: CalendarClock,
+        });
+    }
+
+    if (organization?.canManageChecklists) {
+        mainNavItems.push({
+            title: 'Checklists',
+            href: checklistsIndex(),
+            icon: CheckSquare,
+        });
+    }
+
+    if (organization?.canManageInvoices) {
+        mainNavItems.push({
+            title: 'Invoices',
+            href: invoicesIndex(),
+            icon: Receipt,
+        });
+
+        // Même permission que les factures (`PaymentPolicy`/`InvoicePolicy` : FULL owner/FULL
+        // manager/NONE employee) — page en lecture seule tous clients/factures confondus.
+        mainNavItems.push({
+            title: 'Payments',
+            href: paymentsIndex(),
+            icon: Wallet,
+        });
+    }
+
     if (organization?.canManageCollaborators) {
         mainNavItems.push({
-            title: 'Collaborateurs',
+            title: 'Team members',
             href: collaborators(),
             icon: Users,
+        });
+    }
+
+    // Même restriction que BillingController (Gate::allows('manage-organization')) — owner
+    // uniquement, jamais dupliquée en dur : le rôle exposé ici fait seulement foi côté
+    // présentation, la Policy/Gate reste la seule autorité réelle côté serveur.
+    if (organization?.role === 'owner') {
+        mainNavItems.push({
+            title: 'Billing',
+            href: billingIndex(),
+            icon: CreditCard,
         });
     }
 
@@ -90,7 +178,7 @@ export function AppSidebar() {
 
             <SidebarContent>
                 <ActiveOrganization />
-                <NavMain items={mainNavItems} label="Général" />
+                <NavMain items={mainNavItems} label="General" />
             </SidebarContent>
 
             <SidebarFooter>
