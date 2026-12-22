@@ -223,23 +223,28 @@ time setup, not something that needs redoing on future deploys.
 ## 7. Deploying to Railway (chosen host — domain-only at Hostinger)
 
 Railway doesn't take a drag-and-drop ZIP upload the way Netlify does — it
-deploys from a GitHub repository (or its CLI). `nixpacks.toml` in this repo
-already tells Railway exactly how to build and run this app (installs PHP +
-Node, builds the frontend, runs migrations safely, starts the server) — you
-don't need to configure that part by hand.
+deploys from a GitHub repository (or its CLI).
 
-**Known first-deploy failure, already fixed in this repo:** the very first
-deploy attempt failed with `mkdir -p /app/node_modules/.cache: no active
-session for ...`. Root cause: the original `nixpacks.toml` fully replaced
-Nixpacks' own auto-detected install steps instead of extending them, which
-drops the Node provider's cache-mount setup for `node_modules/.cache` —
-`npm run build` then fails trying to use a cache mount that was never
-properly initialized. Fixed by using Nixpacks' `"..."` merge syntax
-everywhere (see the comment at the top of `nixpacks.toml`) instead of
-replacing phases outright. If you still see this exact error after pulling
-this fix, also use Railway's deployment "⋮" menu → **Clear build cache**,
-then redeploy — this has resolved the same error for other users even when
-it was a one-off builder-side cache hiccup rather than a config mistake.
+**Builder history (why there's a `Dockerfile`, not a `nixpacks.toml`):** the
+first two deploy attempts used Railway's automatic Nixpacks builder and both
+failed at the exact same build step with `mkdir -p /app/node_modules/.cache:
+no active session for ...`, with the identical session ID recurring across
+attempts even after fixing the `nixpacks.toml` config itself — a strong
+signal this was stuck at the Railway builder/cache level for this specific
+service, not something a config change alone could fix. Switched to a plain
+`Dockerfile` (`railway.json` explicitly forces `"builder": "DOCKERFILE"`,
+since a service that previously built with Nixpacks can keep that setting
+cached even once a Dockerfile is added) to sidestep Nixpacks' build pipeline
+entirely rather than keep chasing the same stuck cache.
+
+One non-obvious thing the Dockerfile has to account for: this app's
+`npm run build` internally runs `php artisan wayfinder:generate`
+(`@laravel/vite-plugin-wayfinder`, verified by reading its source) to
+generate typed routes from Laravel's real route definitions — so PHP, a
+`composer install`, and a bootable Laravel app have to exist *before* the
+frontend build step, which is why the Dockerfile is single-stage (PHP image
+with Node installed into it) rather than a typical clean two-stage
+Node-then-PHP split.
 
 **One-time setup:**
 1. Create a free [GitHub](https://github.com) account if you don't have one,
@@ -261,9 +266,15 @@ it was a one-off builder-side cache hiccup rather than a config mistake.
    (Railway's variable reference syntax — it fills these in automatically from
    the Postgres service you added in step 3).
 5. Also add `PORT` is set automatically by Railway — don't set it yourself.
-6. Deploy. Railway gives you a `*.up.railway.app` URL once it's live — test
+6. **If this is an existing service that previously built with Nixpacks**
+   (not a brand-new "Deploy from GitHub repo"), explicitly confirm the
+   builder switched: service → Settings → Build → "Builder" should read
+   **Dockerfile**. `railway.json` in this repo forces this, but a service's
+   cached builder choice can lag — if it still shows Nixpacks, select
+   Dockerfile manually there before redeploying.
+7. Deploy. Railway gives you a `*.up.railway.app` URL once it's live — test
    the site there first.
-7. Point your domain: in Railway, add `getserviceflow.shop` as a custom
+8. Point your domain: in Railway, add `getserviceflow.shop` as a custom
    domain on the web service — Railway shows you a CNAME/A record to add. Add
    that record in Hostinger's DNS zone for the domain (Hostinger → Domains →
    DNS/Name Servers). Propagation can take up to a few hours.

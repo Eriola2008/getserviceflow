@@ -1,0 +1,27 @@
+# Never baked into the Docker image — real secrets live only in Railway's Variables tab,
+# injected as real environment variables at container start.
+.env
+.env.*
+!.env.example
+
+.git
+vendor
+node_modules
+public/build
+public/hot
+public/storage
+bootstrap/ssr
+resources/js/actions
+resources/js/routes
+resources/js/wayfinder
+
+storage/logs
+storage/framework/cache
+storage/framework/sessions
+storage/framework/views
+storage/pail
+
+*.log
+.phpunit.cache
+.phpunit.result.cache
+.DS_Store
