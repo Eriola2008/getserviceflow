@@ -32,7 +32,20 @@ class SubscriptionLimits
             return; // Illimité (Pro), ou aucun accès réel — l'accès lui-même est vérifié ailleurs.
         }
 
-        $used = OrganizationMember::query()
+        if ($this->employeesUsed($organization) >= $limit) {
+            throw new EmployeeLimitExceededException($subscription->effectivePlan(), $limit);
+        }
+    }
+
+    /**
+     * Correction explicite (bug de limite d'employés signalé) : UNE SEULE source de vérité pour
+     * le nombre d'employés "utilisés" — exposée publiquement (Dashboard, page Équipe) avec
+     * EXACTEMENT le même calcul que celui qui bloque réellement une invitation/réactivation
+     * ci-dessus, jamais un second comptage susceptible de diverger.
+     */
+    public function employeesUsed(Organization $organization): int
+    {
+        return OrganizationMember::query()
             ->where('organization_id', $organization->id)
             ->where('status', 'active')
             ->count()
@@ -40,10 +53,6 @@ class SubscriptionLimits
                 ->where('organization_id', $organization->id)
                 ->pending()
                 ->count();
-
-        if ($used >= $limit) {
-            throw new EmployeeLimitExceededException($subscription->effectivePlan(), $limit);
-        }
     }
 
     /**

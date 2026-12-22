@@ -26,13 +26,16 @@ it('lets an authenticated user create an organization and become its owner', fun
         'currency' => 'XOF',
     ]);
 
-    $response->assertRedirect(route('dashboard', absolute: false));
+    // Correction explicite (audit permissions, Partie 2.1) : plus de redirection directe vers le
+    // tableau de bord — l'owner doit d'abord choisir une formule (`organization.plan.create`).
+    $response->assertRedirect(route('organization.plan.create', absolute: false));
 
     $organization = Organization::where('name', 'Nettoyage Excellence')->first();
 
     expect($organization)->not->toBeNull()
         ->and($organization->status)->toBe('active')
-        ->and($organization->slug)->not->toBeEmpty();
+        ->and($organization->slug)->not->toBeEmpty()
+        ->and($organization->subscription)->toBeNull();
 
     $membership = OrganizationMember::where('organization_id', $organization->id)
         ->where('user_id', $user->id)
@@ -44,7 +47,7 @@ it('lets an authenticated user create an organization and become its owner', fun
         ->and(ActivityLog::where('action', 'organization.created')->where('subject_id', $organization->id)->exists())->toBeTrue();
 });
 
-it('resolves the newly created organization as the active tenant context on the next request', function () {
+it('blocks access to the rest of the product until the owner has chosen a plan for the organization just created', function () {
     $user = User::factory()->create(['email_verified_at' => now()]);
 
     $this->actingAs($user)->post(route('organization.store'), [
@@ -56,9 +59,29 @@ it('resolves the newly created organization as the active tenant context on the 
         'currency' => 'XOF',
     ]);
 
-    $response = $this->actingAs($user)->get(route('organization.edit'));
+    $this->actingAs($user)->get(route('organization.edit'))
+        ->assertRedirect(route('organization.plan.create', absolute: false));
 
-    $response->assertOk();
+    $this->actingAs($user)->get(route('dashboard'))
+        ->assertRedirect(route('organization.plan.create', absolute: false));
+});
+
+it('resolves the newly created organization as the active tenant context once a plan has been chosen', function () {
+    $user = User::factory()->create(['email_verified_at' => now()]);
+
+    $this->actingAs($user)->post(route('organization.store'), [
+        'name' => 'Clean Co',
+        'email' => 'contact@cleanco.test',
+        'city' => 'Cotonou',
+        'country_code' => 'BJ',
+        'timezone' => 'Africa/Porto-Novo',
+        'currency' => 'XOF',
+    ]);
+
+    $this->actingAs($user)->post(route('organization.plan.store'), ['plan' => 'growth'])
+        ->assertRedirect(route('dashboard', absolute: false));
+
+    $this->actingAs($user)->get(route('organization.edit'))->assertOk();
 });
 
 it('rejects organization creation without the required fields', function () {

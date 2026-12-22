@@ -10,7 +10,6 @@ import {
     SheetTitle,
     SheetTrigger,
 } from '@/components/ui/sheet';
-import LanguageSwitcher from '@/components/landing/language-switcher';
 import { useLandingLanguage } from '@/lib/landing-i18n';
 import { dashboard, login, register } from '@/routes';
 import { cn } from '@/lib/utils';
@@ -87,7 +86,6 @@ export default function LandingNavbar() {
                 </nav>
 
                 <div className="hidden items-center gap-3 lg:flex">
-                    <LanguageSwitcher />
                     {isAuthenticated ? (
                         <Button size="sm" asChild>
                             <Link href={dashboard()}>{strings.nav.dashboard}</Link>
@@ -105,7 +103,6 @@ export default function LandingNavbar() {
                 </div>
 
                 <div className="flex items-center gap-2 lg:hidden">
-                    <LanguageSwitcher />
                     <Sheet open={isMobileOpen} onOpenChange={setIsMobileOpen}>
                         <SheetTrigger asChild>
                             <Button variant="outline" size="icon" aria-label={strings.nav.openMenu}>

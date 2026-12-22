@@ -3,6 +3,7 @@
 use App\Http\Middleware\EnsureAccountIsActive;
 use App\Http\Middleware\EnsureOrganizationIsActive;
 use App\Http\Middleware\EnsureSubscriptionAllowsWrites;
+use App\Http\Middleware\EnsureSubscriptionPlanChosen;
 use App\Http\Middleware\HandleAppearance;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\ResolveOrganizationContext;
@@ -45,9 +46,13 @@ return Application::configure(basePath: dirname(__DIR__))
             'tenant.resolve' => ResolveOrganizationContext::class,
             'tenant.active' => EnsureOrganizationIsActive::class,
             'account.active' => EnsureAccountIsActive::class,
+            // Correction explicite (audit permissions, Partie 2.1) : formule obligatoirement
+            // choisie avant tout accès au reste du produit — voir la classe.
+            'subscription.plan.required' => EnsureSubscriptionPlanChosen::class,
         ]);
 
         $middleware->appendToGroup('tenant', [
+            EnsureSubscriptionPlanChosen::class,
             ResolveOrganizationContext::class,
             EnsureOrganizationIsActive::class,
             EnsureAccountIsActive::class,

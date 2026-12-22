@@ -29,7 +29,7 @@ class UpdateAppointment
                 'action' => 'appointment.updated',
                 'subject_type' => Appointment::class,
                 'subject_id' => $appointment->id,
-                'description' => "Intervention « {$appointment->title} » modifiée par {$actor->name}",
+                'description' => "Job \"{$appointment->title}\" updated by {$actor->name}",
             ]);
 
             return $appointment;

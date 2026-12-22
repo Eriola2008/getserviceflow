@@ -57,7 +57,7 @@ trait TransitionsAppointmentStatus
                 'action' => $logAction,
                 'subject_type' => Appointment::class,
                 'subject_id' => $locked->id,
-                'description' => "Intervention « {$locked->title} » {$logVerb} par {$actor->name}",
+                'description' => "Job \"{$locked->title}\" {$logVerb} by {$actor->name}",
             ]);
 
             return $locked->fresh();

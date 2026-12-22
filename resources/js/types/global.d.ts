@@ -13,6 +13,7 @@ declare module '@inertiajs/core' {
         sharedPageProps: {
             name: string;
             auth: Auth;
+            unreadNotificationsCount: number;
             sidebarOpen: boolean;
             organization: OrganizationSummary | null;
             subscriptionPlans: SubscriptionPlanDefinition[];

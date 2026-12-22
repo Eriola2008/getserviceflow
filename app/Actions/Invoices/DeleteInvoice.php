@@ -21,7 +21,7 @@ class DeleteInvoice
             'action' => 'invoice.deleted',
             'subject_type' => Invoice::class,
             'subject_id' => $invoice->id,
-            'description' => "Facture brouillon supprimée par {$actor->name}",
+            'description' => "Draft invoice deleted by {$actor->name}",
         ]);
 
         $invoice->delete();

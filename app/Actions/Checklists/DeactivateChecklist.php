@@ -26,7 +26,7 @@ class DeactivateChecklist
                 'action' => 'checklist.deactivated',
                 'subject_type' => Checklist::class,
                 'subject_id' => $checklist->id,
-                'description' => "Checklist « {$checklist->name} » désactivée par {$actor->name}",
+                'description' => "Checklist \"{$checklist->name}\" deactivated by {$actor->name}",
             ]);
 
             return $checklist;

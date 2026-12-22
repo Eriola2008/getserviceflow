@@ -6,6 +6,7 @@ import {
     DropdownMenuLabel,
     DropdownMenuSeparator,
 } from '@/components/ui/dropdown-menu';
+import { useSidebar } from '@/components/ui/sidebar';
 import { UserInfo } from '@/components/user-info';
 import { useMobileNavigation } from '@/hooks/use-mobile-navigation';
 import { logout } from '@/routes';
@@ -18,9 +19,17 @@ type Props = {
 
 export function UserMenuContent({ user }: Props) {
     const cleanup = useMobileNavigation();
+    const { isMobile, setOpenMobile } = useSidebar();
+
+    // Ce menu vit dans `SidebarFooter`, donc à l'intérieur du Sheet mobile : fermer le menu
+    // déroulant lui-même ne referme jamais ce Sheet parent (même bug que NavMain, voir ce
+    // fichier) — sans ce `setOpenMobile(false)`, le tiroir reste ouvert par-dessus la page
+    // Réglages/après déconnexion.
+    const closeMobileSidebar = () => isMobile && setOpenMobile(false);
 
     const handleLogout = () => {
         cleanup();
+        closeMobileSidebar();
         router.flushAll();
     };
 
@@ -38,7 +47,10 @@ export function UserMenuContent({ user }: Props) {
                         className="block w-full cursor-pointer"
                         href={edit()}
                         prefetch
-                        onClick={cleanup}
+                        onClick={() => {
+                            cleanup();
+                            closeMobileSidebar();
+                        }}
                     >
                         <Settings className="mr-2" />
                         Settings

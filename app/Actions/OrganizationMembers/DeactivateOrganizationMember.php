@@ -37,7 +37,7 @@ class DeactivateOrganizationMember
                 : in_array($actingRole, [OrganizationRole::Owner, OrganizationRole::Manager], true);
 
             if (! $authorized) {
-                throw new AuthorizationException("Cette action n'est plus autorisée.");
+                throw new AuthorizationException('This action is no longer authorized.');
             }
 
             if ($locked->role === OrganizationRole::Owner) {

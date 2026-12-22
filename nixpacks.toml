@@ -1,0 +1,30 @@
+# Railway build config (Nixpacks). Two providers needed: PHP (Laravel itself) and Node (only to
+# compile the Vite frontend assets at build time — nothing Node-based runs at request time, no
+# SSR server is configured in this app, confirmed via resources/js/ having no ssr.tsx entry).
+providers = ["php", "node"]
+
+[phases.setup]
+nixPkgs = ["php84", "php84Extensions.pgsql", "php84Extensions.pdo_pgsql", "nodejs_22"]
+
+[phases.install]
+cmds = [
+    "composer install --no-dev --optimize-autoloader",
+    "npm install",
+]
+
+[phases.build]
+cmds = [
+    "npm run build",
+    "php artisan config:cache",
+    "php artisan route:cache",
+    # Safe by construction (DEPLOYMENT.md §3): only applies new migrations, never fresh/seed —
+    # run at build time so the running container is never serving traffic against a stale schema.
+    "php artisan migrate --force",
+]
+
+# `php artisan serve` is Laravel's own built-in server — reliable and sufficient to get a free
+# Railway deployment live. It's single-process, so it's not the most performance-optimized choice
+# under heavy concurrent traffic; if this site outgrows it, the upgrade path is Laravel Octane or
+# a PHP-FPM + Nginx setup, not a rewrite.
+[start]
+cmd = "php artisan serve --host=0.0.0.0 --port=$PORT"

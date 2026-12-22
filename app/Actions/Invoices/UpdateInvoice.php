@@ -51,7 +51,7 @@ class UpdateInvoice
                 'action' => 'invoice.updated',
                 'subject_type' => Invoice::class,
                 'subject_id' => $invoice->id,
-                'description' => "Facture brouillon modifiée par {$actor->name}",
+                'description' => "Draft invoice updated by {$actor->name}",
             ]);
 
             return $invoice->fresh('items');

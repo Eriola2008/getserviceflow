@@ -20,11 +20,14 @@ class SubscriptionActivatedNotification extends Notification
     public function __construct(private readonly Organization $organization) {}
 
     /**
+     * `database` en plus de `mail` (mission notifications in-app) : l'owner voit aussi cette
+     * confirmation dans la cloche de notifications du site, pas seulement par e-mail.
+     *
      * @return array<int, string>
      */
     public function via(object $notifiable): array
     {
-        return ['mail'];
+        return ['mail', 'database'];
     }
 
     public function toMail(object $notifiable): MailMessage
@@ -34,5 +37,17 @@ class SubscriptionActivatedNotification extends Notification
             ->greeting('Hello,')
             ->line("The ServiceFlow subscription for \"{$this->organization->name}\" is now active. Thank you for subscribing.")
             ->action('View your subscription', route('billing.index'));
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function toArray(object $notifiable): array
+    {
+        return [
+            'title' => 'Subscription active',
+            'body' => "Your ServiceFlow subscription for \"{$this->organization->name}\" is now active.",
+            'url' => route('billing.index'),
+        ];
     }
 }

@@ -439,11 +439,7 @@ export default function OrganizationEdit({
                                     value={organizationDetails.timezone}
                                 />
                                 <p className="text-muted-foreground">
-                                    {/* Demande explicite d'Abiola pour ce message précis — le
-                                    reste de l'application reste en anglais, voir le rapport
-                                    final pour la signalisation de cette incohérence volontaire. */}
-                                    Seul le patron peut modifier ces
-                                    informations.
+                                    Only the owner can change this information.
                                 </p>
                             </dl>
                         )}

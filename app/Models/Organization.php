@@ -8,7 +8,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Notifications\Notification as NotificationClass;
-use Illuminate\Support\Facades\Notification;
 
 class Organization extends Model
 {
@@ -57,19 +56,23 @@ class Organization extends Model
      * Partie 4 : rappel d'essai, paiement échoué, annulation) — source UNIQUE de cette résolution
      * propriétaire(s)/e-mail, pour que chaque notification d'abonnement ne la réimplémente pas.
      */
+    /**
+     * Notifie le/les User réels (jamais `Notification::route('mail', $email)` sur une simple
+     * chaîne) : un notifiable anonyme ne peut pas recevoir le canal `database` (aucune ligne
+     * `notifiable_id`/`notifiable_type` à laquelle l'attacher) — nécessaire depuis que certaines
+     * notifications (ex. `SubscriptionActivatedNotification`) s'affichent aussi dans le site, pas
+     * seulement par email.
+     */
     public function notifyOwners(NotificationClass $notification): void
     {
-        $emails = $this->members()
+        $this->members()
             ->where('role', 'owner')
             ->where('status', 'active')
-            ->with('user:id,email')
+            ->with('user')
             ->get()
-            ->pluck('user.email')
-            ->filter();
-
-        foreach ($emails as $email) {
-            Notification::route('mail', $email)->notify($notification);
-        }
+            ->pluck('user')
+            ->filter()
+            ->each(fn (User $user) => $user->notify($notification));
     }
 
     public function isActive(): bool

@@ -27,6 +27,7 @@ import { useInitials } from '@/hooks/use-initials';
 import { useOrganizationTimezone } from '@/hooks/use-organization-timezone';
 import { formatMoney } from '@/lib/currency';
 import { formatOrgDate, formatOrgDateTime } from '@/lib/datetime';
+import { formatPlanUsage } from '@/lib/plan-limits';
 import { cn } from '@/lib/utils';
 import { dashboard } from '@/routes';
 import { index as appointmentsIndex, create as createAppointment } from '@/routes/appointments';
@@ -51,6 +52,11 @@ type WelcomeData = {
     plan_label: string | null;
     appointments_used: number;
     appointments_limit: number | null;
+    // `null` = masqué (pas d'accès à la page Équipe), jamais "aucune limite" — distinct de
+    // `employees_limit: null` qui, lui, veut bien dire "illimité" (formule Pro).
+    employees_used: number | null;
+    employees_limit: number | null;
+    can_create_appointment: boolean;
 };
 
 type KpiData = {
@@ -220,21 +226,28 @@ function WelcomeBanner({ welcome, timezone }: { welcome: WelcomeData; timezone: 
                                     You've reached your job limit. Discover the other plans.
                                 </p>
                             )}
+                            {welcome.employees_used !== null && (
+                                <p className="mt-2 text-sm text-primary-foreground/90">
+                                    {formatPlanUsage(welcome.employees_used, welcome.employees_limit, 'employees used')}
+                                </p>
+                            )}
                         </div>
                     )}
                 </div>
 
-                <Button
-                    size="lg"
-                    variant="secondary"
-                    className="h-12 shrink-0 bg-white text-primary hover:bg-white/90"
-                    asChild
-                >
-                    <Link href={atLimit ? billingIndex() : createAppointment()}>
-                        <Plus />
-                        {atLimit ? 'View plans' : 'Create a job'}
-                    </Link>
-                </Button>
+                {welcome.can_create_appointment && (
+                    <Button
+                        size="lg"
+                        variant="secondary"
+                        className="h-12 shrink-0 bg-white text-primary hover:bg-white/90"
+                        asChild
+                    >
+                        <Link href={atLimit ? billingIndex() : createAppointment()}>
+                            <Plus />
+                            {atLimit ? 'View plans' : 'Create a job'}
+                        </Link>
+                    </Button>
+                )}
             </div>
         </div>
     );
@@ -405,7 +418,12 @@ export default function Dashboard({
                         )}
 
                         <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
-                            <Card className="min-w-0 rounded-2xl xl:col-span-2">
+                            <Card
+                                className={cn(
+                                    'min-w-0 rounded-2xl',
+                                    organization.canManageCollaborators && 'xl:col-span-2',
+                                )}
+                            >
                                 <CardHeader>
                                     <CardTitle className="text-xl">Today's jobs</CardTitle>
                                     <CardDescription>
@@ -425,48 +443,56 @@ export default function Dashboard({
                                 </CardContent>
                             </Card>
 
-                            <Card className="min-w-0 rounded-2xl">
-                                <CardHeader className="flex flex-row items-center justify-between">
-                                    <div>
-                                        <CardTitle className="text-xl">My employees</CardTitle>
-                                        <CardDescription>{stats?.members_count ?? 0} active</CardDescription>
-                                    </div>
-                                </CardHeader>
-                                <CardContent className="space-y-3">
-                                    {employees.length === 0 ? (
-                                        <p className="py-4 text-center text-sm text-muted-foreground">No team members yet.</p>
-                                    ) : (
-                                        employees.map((employee) => (
-                                            <div key={employee.id} className="flex items-center justify-between gap-3 rounded-lg border p-3">
-                                                <div className="flex min-w-0 items-center gap-3">
-                                                    <Avatar className="size-9">
-                                                        <AvatarFallback>{getInitials(employee.user.name)}</AvatarFallback>
-                                                    </Avatar>
-                                                    <div className="min-w-0">
-                                                        <p className="truncate text-sm font-medium">{employee.user.name}</p>
-                                                        <p className="text-xs text-muted-foreground">
-                                                            {employee.completed_appointments_count} completed
-                                                        </p>
+                            {/* Même Policy que `/organization/collaborators`
+                                (`OrganizationMemberPolicy::viewAny`, owner/manager uniquement) —
+                                le contrôleur n'envoie déjà plus `employees`/`stats.members_count`
+                                à l'employee, ce `canManageCollaborators` (prop globale partagée,
+                                jamais dupliquée) ne fait que décider de l'affichage de la carte,
+                                jamais de la permission elle-même. */}
+                            {organization.canManageCollaborators && (
+                                <Card className="min-w-0 rounded-2xl">
+                                    <CardHeader className="flex flex-row items-center justify-between">
+                                        <div>
+                                            <CardTitle className="text-xl">My employees</CardTitle>
+                                            <CardDescription>{stats?.members_count ?? 0} active</CardDescription>
+                                        </div>
+                                    </CardHeader>
+                                    <CardContent className="space-y-3">
+                                        {employees.length === 0 ? (
+                                            <p className="py-4 text-center text-sm text-muted-foreground">No team members yet.</p>
+                                        ) : (
+                                            employees.map((employee) => (
+                                                <div key={employee.id} className="flex items-center justify-between gap-3 rounded-lg border p-3">
+                                                    <div className="flex min-w-0 items-center gap-3">
+                                                        <Avatar className="size-9">
+                                                            <AvatarFallback>{getInitials(employee.user.name)}</AvatarFallback>
+                                                        </Avatar>
+                                                        <div className="min-w-0">
+                                                            <p className="truncate text-sm font-medium">{employee.user.name}</p>
+                                                            <p className="text-xs text-muted-foreground">
+                                                                {employee.completed_appointments_count} completed
+                                                            </p>
+                                                        </div>
                                                     </div>
+                                                    <Badge variant={employee.status === 'active' ? 'success' : 'outline'} className="shrink-0">
+                                                        {employee.status}
+                                                    </Badge>
                                                 </div>
-                                                <Badge variant={employee.status === 'active' ? 'success' : 'outline'} className="shrink-0">
-                                                    {employee.status}
-                                                </Badge>
-                                            </div>
-                                        ))
-                                    )}
+                                            ))
+                                        )}
 
-                                    <div className="flex flex-col gap-2 pt-2">
-                                        <Button variant="outline" asChild>
-                                            <Link href={collaborators()}>
-                                                <Users />
-                                                View all
-                                            </Link>
-                                        </Button>
-                                        {organization.canManageCollaborators && <InviteCollaboratorDialog />}
-                                    </div>
-                                </CardContent>
-                            </Card>
+                                        <div className="flex flex-col gap-2 pt-2">
+                                            <Button variant="outline" asChild>
+                                                <Link href={collaborators()}>
+                                                    <Users />
+                                                    View all
+                                                </Link>
+                                            </Button>
+                                            {organization.canManageCollaborators && <InviteCollaboratorDialog />}
+                                        </div>
+                                    </CardContent>
+                                </Card>
+                            )}
                         </div>
 
                         <Card className="rounded-2xl">
@@ -542,16 +568,18 @@ export default function Dashboard({
                                     </CardTitle>
                                 </CardHeader>
                                 <CardContent className="flex flex-col gap-2">
-                                    <Button
-                                        variant="outline"
-                                        asChild
-                                        className="justify-start"
-                                    >
-                                        <Link href={collaborators()}>
-                                            <Users />
-                                            Manage team members
-                                        </Link>
-                                    </Button>
+                                    {organization.canManageCollaborators && (
+                                        <Button
+                                            variant="outline"
+                                            asChild
+                                            className="justify-start"
+                                        >
+                                            <Link href={collaborators()}>
+                                                <Users />
+                                                Manage team members
+                                            </Link>
+                                        </Button>
+                                    )}
                                     <Button
                                         variant="outline"
                                         asChild

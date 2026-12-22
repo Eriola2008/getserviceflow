@@ -41,39 +41,44 @@ return [
     // paiement réel ne doit jamais être déclenché pendant les tests ou le développement.
     'sandbox' => env('PADDLE_SANDBOX', true),
 
+    // Correction explicite (audit permissions, Partie 2.3) : abonnements successifs à durée
+    // choisie (1/3/6 mois), PAS un abonnement Paddle récurrent (`price_ids` ci-dessus) — un prix
+    // Paddle DISTINCT (transaction ponctuelle, jamais récurrent) par formule ET par durée, soit 9
+    // `price_id` au total. `ProcessPaddleWebhookEvent` fait le chemin inverse (price_id ->
+    // [plan, mois]) sur `transaction.completed`, jamais sur `subscription.*` — voir
+    // `RenewSubscription` pour la règle d'ancrage de date appliquée une fois ce prix identifié.
+    // Reste à créer côté compte Paddle réel (hors de portée de cet environnement) avant la Phase
+    // Paddle proprement dite : 9 Prices ponctuels, jamais des Prices récurrents.
+    'renewal_price_ids' => [
+        'starter' => [
+            1 => env('PADDLE_PRICE_ID_STARTER_1M'),
+            3 => env('PADDLE_PRICE_ID_STARTER_3M'),
+            6 => env('PADDLE_PRICE_ID_STARTER_6M'),
+        ],
+        'growth' => [
+            1 => env('PADDLE_PRICE_ID_GROWTH_1M'),
+            3 => env('PADDLE_PRICE_ID_GROWTH_3M'),
+            6 => env('PADDLE_PRICE_ID_GROWTH_6M'),
+        ],
+        'pro' => [
+            1 => env('PADDLE_PRICE_ID_PRO_1M'),
+            3 => env('PADDLE_PRICE_ID_PRO_3M'),
+            6 => env('PADDLE_PRICE_ID_PRO_6M'),
+        ],
+    ],
+
     /*
     |--------------------------------------------------------------------
-    | Devises internationales — recherche effectuée (mission de finalisation), PAS inventée
+    | Devises internationales — décision explicite (2026-12-22) : USD uniquement, partout
     |--------------------------------------------------------------------
     |
-    | Paddle Billing ne règle (ne facture) PAS les abonnements en XOF, XAF, GNF, NGN ni GHS —
-    | absentes de sa liste de devises de règlement réelle (vérifié : developer.paddle.com, liste
-    | des pays/devises supportés). Ces pays restent des pays ACHETEURS supportés par Paddle, mais
-    | facturés en USD (conversion/affichage Paddle au moment du checkout, jamais une facturation
-    | FCFA/Naira/Cedi réelle). Ne JAMAIS créer de `price_id` dans ces devises : Paddle les
-    | rejetterait, ou pire, laisserait croire à une facturation qui n'existe pas.
-    |
-    | EUR (France) et CAD (Canada) sont de VRAIES devises de règlement Paddle. Mais Paddle ne gère
-    | PAS ça avec un `price_id` séparé par devise : un même Price Paddle (un seul `price_id` par
-    | formule, DÉJÀ la structure ci-dessus, rien à changer côté code) accepte des
-    | `unit_price_overrides` par pays/devise configurés DIRECTEMENT dans Paddle (dashboard ou API
-    | `PATCH /prices/{id}`), que le checkout applique automatiquement selon le pays détecté du
-    | client — jamais une configuration applicative ici.
-    |
-    | Reste à faire, côté compte Paddle réel (hors de portée de cet environnement, aucun accès
-    | API) :
-    |   - Formule Starter (`price_ids.starter`) : ajouter un `unit_price_override` pays=FR,
-    |     devise=EUR, montant=17.50.
-    |   - Formule Growth (`price_ids.growth`) : ajouter un `unit_price_override` pays=FR,
-    |     devise=EUR, montant=45.
-    |   - Formule Pro (`price_ids.pro`) : AUCUN prix de référence EUR fourni par la mission —
-    |     décision commerciale nécessaire avant toute configuration Paddle.
-    |   - Canada (CAD), toutes formules : AUCUN prix de référence fourni — décision commerciale
-    |     nécessaire avant toute configuration Paddle (CAD est un vrai marché de règlement Paddle,
-    |     contrairement aux devises africaines ci-dessus).
-    |
-    | `App\Enums\SubscriptionPlan::displayPriceFor()` reste la source des équivalents d'AFFICHAGE
-    | (page tarifs, dashboard) dans les devises non réglables par Paddle — distinct et jamais
-    | synchronisé automatiquement avec un `unit_price_override` Paddle réel.
+    | ServiceFlow vend dans le monde entier : les 3 formules sont facturées en USD pour TOUT
+    | visiteur, quel que soit son pays — jamais un équivalent d'affichage en devise locale
+    | (ancien `SubscriptionPlan::displayPriceFor()`, retiré). Paddle ne règle de toute façon pas
+    | les abonnements en XOF/XAF/GNF/NGN/GHS (absentes de sa liste de devises de règlement réelle,
+    | vérifié sur developer.paddle.com) — ces pays restent des pays ACHETEURS supportés par
+    | Paddle, mais facturés en USD par construction, jamais une facturation FCFA/Naira/Cedi
+    | réelle. Ne JAMAIS créer de `price_id` dans ces devises : Paddle les rejetterait, ou pire,
+    | laisserait croire à une facturation qui n'existe pas.
     */
 ];

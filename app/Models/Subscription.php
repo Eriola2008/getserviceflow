@@ -27,9 +27,14 @@ class Subscription extends Model
         'status',
         'plan',
         'price_id',
+        'last_renewal_transaction_id',
+        'current_period_start',
         'current_period_end',
         'trial_ends_at',
         'trial_reminder_sent_at',
+        'expiry_reminder_3d_sent_at',
+        'expiry_reminder_1d_sent_at',
+        'expiry_reminder_0d_sent_at',
     ];
 
     protected function casts(): array
@@ -37,9 +42,13 @@ class Subscription extends Model
         return [
             'status' => SubscriptionStatus::class,
             'plan' => SubscriptionPlan::class,
+            'current_period_start' => 'datetime',
             'current_period_end' => 'datetime',
             'trial_ends_at' => 'datetime',
             'trial_reminder_sent_at' => 'datetime',
+            'expiry_reminder_3d_sent_at' => 'datetime',
+            'expiry_reminder_1d_sent_at' => 'datetime',
+            'expiry_reminder_0d_sent_at' => 'datetime',
         ];
     }
 
@@ -68,17 +77,33 @@ class Subscription extends Model
     }
 
     /**
-     * Essai en cours (mission, Partie 2.3) : toujours Growth, quelle que soit la formule
-     * finalement choisie par l'organisation pour l'après-essai (`plan`) — jamais Pro. Une fois
-     * l'essai terminé, seule une formule active (statut Paddle `active`) donne un accès réel.
+     * Filet de sécurité en profondeur (jamais le mécanisme principal, qui reste le webhook Paddle
+     * `subscription.*`/`transaction.completed` faisant passer `status` à `past_due`/`canceled`) :
+     * si un renouvellement automatique Paddle échoue silencieusement, ou si un webhook est
+     * retardé/perdu, `status` pourrait rester `Active` indéfiniment alors que la période payée
+     * est bel et bien terminée — sans cette vérification de date, l'accès resterait ouvert pour
+     * toujours après un seul paiement. `current_period_end === null` reste permissif (jamais de
+     * blocage rétroactif non prévu explicitement, même principe que `EnsureSubscriptionAllowsWrites`).
+     */
+    public function isPeriodExpired(): bool
+    {
+        return $this->current_period_end !== null && $this->current_period_end->isPast();
+    }
+
+    /**
+     * Essai en cours (correction audit permissions, Partie 2.1) : porte sur la formule RÉELLEMENT
+     * choisie par l'owner à l'inscription (`plan`, voir `StartOrganizationSubscription`), jamais
+     * systématiquement Growth — le repli sur `SubscriptionPlan::trialPlan()` ne couvre plus que les
+     * données antérieures à cette correction, où `plan` pouvait rester `null` pendant l'essai. Une
+     * fois l'essai terminé, seule une formule active (statut Paddle `active`) donne un accès réel.
      */
     public function effectivePlan(): ?SubscriptionPlan
     {
         if ($this->isTrialing()) {
-            return SubscriptionPlan::trialPlan();
+            return $this->plan ?? SubscriptionPlan::trialPlan();
         }
 
-        if ($this->status === SubscriptionStatus::Active) {
+        if ($this->status === SubscriptionStatus::Active && ! $this->isPeriodExpired()) {
             return $this->plan;
         }
 
@@ -86,13 +111,35 @@ class Subscription extends Model
     }
 
     /**
-     * Accès complet au produit : essai en cours OU abonnement Paddle réellement actif. Tout le
-     * reste (essai expiré, `past_due`, `paused`, `canceled`, `none`) retire l'accès aux opérations
-     * de création — jamais la consultation/export, voir `EnsureSubscriptionAllowsWrites`.
+     * Accès complet au produit : essai en cours OU abonnement Paddle réellement actif ET dont la
+     * période payée n'est pas terminée (`isPeriodExpired()`, filet de sécurité). Tout le reste
+     * (essai expiré, période payée expirée, `past_due`, `paused`, `canceled`, `none`) retire
+     * l'accès aux opérations de création — jamais la consultation/export, voir
+     * `EnsureSubscriptionAllowsWrites`.
      */
     public function hasWriteAccess(): bool
     {
-        return $this->isTrialing() || $this->status === SubscriptionStatus::Active;
+        return $this->isTrialing()
+            || ($this->status === SubscriptionStatus::Active && ! $this->isPeriodExpired());
+    }
+
+    /**
+     * `null` si aucune échéance connue. Sinon, un entier SIGNÉ sans ambiguïté — jamais
+     * `diffInDays(..., false)` (convention de signe de Carbon non fiable d'une version à l'autre,
+     * vérifiée empiriquement comme source d'erreurs courante) : positif = jours restants, négatif
+     * = jours de retard, zéro = expire aujourd'hui. Affiché tel quel sur /billing
+     * (`BillingController`), jamais recalculé côté React.
+     */
+    public function daysRemainingInPeriod(): ?int
+    {
+        if ($this->current_period_end === null) {
+            return null;
+        }
+
+        $secondsRemaining = $this->current_period_end->copy()->startOfDay()->timestamp
+            - now()->startOfDay()->timestamp;
+
+        return intdiv($secondsRemaining, 86400);
     }
 
     public function employeeLimit(): ?int

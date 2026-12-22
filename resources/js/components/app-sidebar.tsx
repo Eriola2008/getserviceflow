@@ -24,6 +24,7 @@ import {
     SidebarMenu,
     SidebarMenuButton,
     SidebarMenuItem,
+    useSidebar,
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
 import { index as appointmentsIndex } from '@/routes/appointments';
@@ -45,6 +46,7 @@ const ROLE_LABELS: Record<string, string> = {
 
 function ActiveOrganization() {
     const { organization } = usePage().props;
+    const { isMobile, setOpenMobile } = useSidebar();
 
     if (!organization) {
         return null;
@@ -54,7 +56,11 @@ function ActiveOrganization() {
         <SidebarMenu>
             <SidebarMenuItem>
                 <SidebarMenuButton size="lg" asChild>
-                    <Link href={editOrganization()} prefetch>
+                    <Link
+                        href={editOrganization()}
+                        prefetch
+                        onClick={() => isMobile && setOpenMobile(false)}
+                    >
                         <div className="flex aspect-square size-8 shrink-0 items-center justify-center rounded-md bg-sidebar-accent text-sidebar-accent-foreground">
                             <Building2 className="size-4" />
                         </div>
@@ -78,6 +84,7 @@ function ActiveOrganization() {
 
 export function AppSidebar() {
     const { organization } = usePage().props;
+    const { isMobile, setOpenMobile } = useSidebar();
 
     const mainNavItems: NavItem[] = [
         {
@@ -168,7 +175,11 @@ export function AppSidebar() {
                 <SidebarMenu>
                     <SidebarMenuItem>
                         <SidebarMenuButton size="lg" asChild>
-                            <Link href={dashboard()} prefetch>
+                            <Link
+                                href={dashboard()}
+                                prefetch
+                                onClick={() => isMobile && setOpenMobile(false)}
+                            >
                                 <AppLogo />
                             </Link>
                         </SidebarMenuButton>

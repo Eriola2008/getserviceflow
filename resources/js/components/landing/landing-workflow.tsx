@@ -23,8 +23,6 @@ export default function LandingWorkflow() {
                                 index={index + 1}
                                 title={step.title}
                                 description={step.description}
-                                available={step.available}
-                                comingSoonLabel={strings.features.comingSoonBadge}
                                 isLast={index === strings.workflow.steps.length - 1}
                             />
                         ))}

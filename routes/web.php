@@ -10,6 +10,7 @@ use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\InvitationAcceptanceController;
 use App\Http\Controllers\InvoiceController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\OrganizationController;
 use App\Http\Controllers\OrganizationCreationController;
 use App\Http\Controllers\OrganizationInvitationController;
@@ -17,22 +18,47 @@ use App\Http\Controllers\OrganizationMemberController;
 use App\Http\Controllers\PaddleWebhookController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ServiceController;
+use App\Http\Controllers\SubscriptionPlanSelectionController;
 use Illuminate\Support\Facades\Route;
 
-// `tenant.resolve` (résolution seule, jamais de rejet) ajouté sur ces deux pages publiques
-// (mission de finalisation, devises internationales) : un visiteur déjà connecté avec une
-// organisation doit voir les prix dans SA devise, jamais seulement USD par défaut — mais jamais de
-// middleware `auth`/`tenant` complet, un visiteur anonyme doit toujours pouvoir les consulter.
+// Servi par une route, jamais un fichier statique `public/sw.js` : `CACHE_VERSION` (voir
+// resources/views/sw.blade.php) est dérivée du hash du manifest Vite, afin que les octets de ce
+// fichier changent à chaque `npm run build` — c'est ce qui permet au navigateur de détecter une
+// nouvelle version du Service Worker. Un fichier statique à version codée en dur ne changerait
+// jamais d'octets d'un déploiement à l'autre, et servirait indéfiniment un bundle JS périmé aux
+// navigateurs déjà visités (Cache First sur `/build/`, voir le fichier). `Cache-Control: no-cache`
+// explicite : ce fichier ne doit jamais lui-même être mis en cache HTTP, sous peine de retarder la
+// détection de nouvelle version par le navigateur.
+Route::get('/sw.js', function () {
+    $manifestPath = public_path('build/manifest.json');
+    $version = 'serviceflow-static-'.(file_exists($manifestPath) ? substr(md5_file($manifestPath), 0, 12) : 'dev');
+
+    return response()
+        ->view('sw', ['version' => $version])
+        ->header('Content-Type', 'application/javascript')
+        ->header('Cache-Control', 'no-cache, must-revalidate');
+})->name('service-worker');
+
+// `tenant.resolve` (résolution seule, jamais de rejet) : la sidebar/barre de navigation doit
+// connaître l'organisation active d'un visiteur déjà connecté sur ces deux pages publiques
+// aussi — mais jamais de middleware `auth`/`tenant` complet, un visiteur anonyme doit toujours
+// pouvoir les consulter.
 Route::middleware('tenant.resolve')->group(function () {
     Route::inertia('/', 'welcome')->name('home');
 
     Route::inertia('/pricing', 'pricing')->name('pricing');
 });
 
+// Pages légales exigées par la vérification de compte Paddle (Terms, Privacy, Refund Policy) —
+// statiques, jamais de données d'organisation, aucun middleware tenant nécessaire.
+Route::inertia('/privacy', 'legal/privacy')->name('legal.privacy');
+Route::inertia('/terms', 'legal/terms')->name('legal.terms');
+Route::inertia('/refund-policy', 'legal/refund-policy')->name('legal.refund-policy');
+
 // `tenant.resolve` (résolution seule, jamais de rejet) : permet à la barre latérale de connaître
 // l'organisation active et le rôle de l'utilisateur sur toute page authentifiée, y compris celles
 // qui ne sont pas elles-mêmes tenant-aware.
-Route::middleware(['auth', 'verified', 'tenant.resolve'])->group(function () {
+Route::middleware(['auth', 'verified', 'tenant.resolve', 'subscription.plan.required'])->group(function () {
     Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
 });
 
@@ -42,6 +68,25 @@ Route::middleware(['auth', 'verified', 'tenant.resolve'])->group(function () {
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('organization/new', [OrganizationCreationController::class, 'create'])->name('organization.create');
     Route::post('organization/new', [OrganizationCreationController::class, 'store'])->name('organization.store');
+});
+
+// Cloche de notifications (mission notifications) : accessible dès l'inscription, avant même la
+// création d'une organisation (`WelcomeNotification`) — jamais `tenant`/`tenant.resolve`, une
+// notification appartient à une personne, jamais à un tenant.
+Route::middleware(['auth', 'verified'])->prefix('notifications')->name('notifications.')->group(function () {
+    Route::get('/', [NotificationController::class, 'index'])->name('index');
+    Route::post('{notification}/read', [NotificationController::class, 'markAsRead'])->name('read');
+    Route::post('read-all', [NotificationController::class, 'markAllAsRead'])->name('read-all');
+});
+
+// Choix obligatoire de la formule juste après la création d'une organisation (correction audit
+// permissions, Partie 2.1), avant tout accès au reste du produit — `tenant.resolve` uniquement
+// (jamais `tenant` complet) : l'organisation n'a encore aucun abonnement à ce stade, un `tenant`
+// complet la rejetterait via `EnsureSubscriptionAllowsWrites` pour les écritures. Jamais dans le
+// groupe `subscription.plan.required` ci-dessous, pour ne jamais se rediriger elle-même en boucle.
+Route::middleware(['auth', 'verified', 'tenant.resolve'])->group(function () {
+    Route::get('organization/plan', [SubscriptionPlanSelectionController::class, 'create'])->name('organization.plan.create');
+    Route::post('organization/plan', [SubscriptionPlanSelectionController::class, 'store'])->name('organization.plan.store');
 });
 
 // Acceptation d'une invitation : public par nature (04_SECURITY_AND_PERMISSIONS.md §9), la
@@ -173,7 +218,14 @@ Route::middleware(['auth', 'verified', 'tenant'])->prefix('payments')->name('pay
 });
 
 // Mission Paddle — owner uniquement (même restriction que /organization, Gate::allows('manage-organization')).
-Route::middleware(['auth', 'verified', 'tenant'])->get('billing', [BillingController::class, 'index'])->name('billing.index');
+Route::middleware(['auth', 'verified', 'tenant'])->group(function () {
+    Route::get('billing', [BillingController::class, 'index'])->name('billing.index');
+
+    // Redirection Paddle (`settings.successUrl` du checkout overlay) après un paiement — jamais la
+    // preuve qu'un abonnement est actif : l'activation réelle reste exclusivement le webhook
+    // (`PaddleWebhookController`), potentiellement pas encore livré au moment de cet affichage.
+    Route::get('billing/success', [BillingController::class, 'success'])->name('billing.success');
+});
 
 // Serveur-à-serveur (Paddle -> ServiceFlow) : jamais de session/CSRF (voir bootstrap/app.php),
 // jamais de middleware `tenant` (aucun utilisateur authentifié, organisation retrouvée via

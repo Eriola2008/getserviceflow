@@ -29,7 +29,7 @@ trait BelongsToOrganization
 
             if (! $context->hasContext() || $context->isSystemContext()) {
                 throw new \RuntimeException(
-                    static::class.' : impossible de créer un enregistrement sans organization_id explicite hors d\'un contexte tenant résolu.'
+                    static::class.': cannot create a record without an explicit organization_id outside a resolved tenant context.'
                 );
             }
 

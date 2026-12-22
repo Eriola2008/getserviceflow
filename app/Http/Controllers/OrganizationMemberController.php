@@ -8,9 +8,11 @@ use App\Actions\OrganizationMembers\UpdateOrganizationMemberRole;
 use App\Enums\OrganizationRole;
 use App\Exceptions\OrganizationMembers\LastActiveOwnerException;
 use App\Exceptions\OrganizationMembers\OrganizationNotActiveException;
+use App\Exceptions\Subscriptions\EmployeeLimitExceededException;
 use App\Http\Requests\Organizations\UpdateMemberRoleRequest;
 use App\Models\OrganizationInvitation;
 use App\Models\OrganizationMember;
+use App\Support\SubscriptionLimits;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -20,7 +22,7 @@ use Inertia\Response;
 
 class OrganizationMemberController extends Controller
 {
-    public function index(Request $request): Response
+    public function index(Request $request, SubscriptionLimits $limits): Response
     {
         Gate::authorize('viewAny', OrganizationMember::class);
 
@@ -55,6 +57,12 @@ class OrganizationMemberController extends Controller
         return Inertia::render('organization/collaborators', [
             'members' => $members,
             'invitations' => $invitations,
+            // Correction explicite (bug de limite d'employés signalé) : limite D'EMPLOYÉS de la
+            // formule (2/10/illimité), EXACTEMENT le même calcul (`employeesUsed()`, actifs +
+            // invitations en attente) que celui qui bloque réellement une invitation/réactivation
+            // — jamais `members.length` ci-dessus, qui inclut aussi les membres suspendus/retirés.
+            'employeeLimit' => $organization->subscription?->employeeLimit(),
+            'employeesUsed' => $limits->employeesUsed($organization),
         ]);
     }
 
@@ -101,7 +109,7 @@ class OrganizationMemberController extends Controller
 
         try {
             $action->handle($member, $request->user());
-        } catch (OrganizationNotActiveException $exception) {
+        } catch (OrganizationNotActiveException|EmployeeLimitExceededException $exception) {
             throw ValidationException::withMessages(['status' => $exception->getMessage()]);
         }
 

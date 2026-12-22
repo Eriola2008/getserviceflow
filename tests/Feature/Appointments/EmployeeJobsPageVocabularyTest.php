@@ -7,23 +7,22 @@ use App\Models\User;
 use App\Support\TenantContext;
 
 /**
- * Retour terrain d'Abiola, Partie 1 : vocabulaire simple en français pour l'espace employée sur
- * la page des missions — « Tes missions de ménage », statuts en français, état vide dédié. Le
- * patron garde l'interface anglaise déjà livrée sur la même page (comportement conditionnel au
- * rôle, jamais une traduction globale de l'application).
+ * English-only decision (full site translation pass): the employee view of the appointments page
+ * keeps a simplified vocabulary ("My jobs", a reduced status tab set, a dedicated empty state) —
+ * it used to show this in French, now fully in English like the rest of the app. The owner/manager
+ * view keeps its own (always-English) wording on the same page.
  *
- * Pas de SSR actif dans cet environnement de test (le serveur Vite n'est pas lancé pendant
- * `php artisan test`) : le HTML initial ne contient donc jamais le texte réellement rendu par
- * React (`assertSee` ne verrait que le HTML serveur, pas le JSX) — on vérifie ici la seule donnée
- * dont dépend la bascule française/anglaise (`organization.role`), dont la branche conditionnelle
- * correspondante a été relue et vérifiée par `npx tsc --noEmit` dans
- * `resources/js/pages/appointments/index.tsx`.
+ * No SSR in this test environment (the Vite server isn't running during `php artisan test`): the
+ * initial HTML never contains the text actually rendered by React (`assertSee` would only see
+ * server HTML, never the JSX) — this only verifies the one piece of data the employee/owner
+ * wording branch depends on (`organization.role`); that conditional branch itself was reviewed and
+ * verified via `npx tsc --noEmit` in `resources/js/pages/appointments/index.tsx`.
  */
 afterEach(function () {
     app(TenantContext::class)->markUnresolved();
 });
 
-it('exposes the employee role to the appointments page, which drives the french mission vocabulary', function () {
+it('exposes the employee role to the appointments page, which drives the simplified employee wording', function () {
     [$organization] = makeOwnerWithCustomerAndServiceForAppointments();
 
     $employeeUser = User::factory()->create(['email_verified_at' => now()]);

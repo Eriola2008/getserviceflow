@@ -1,9 +1,11 @@
 <?php
 
 use App\Enums\OrganizationRole;
+use App\Enums\SubscriptionPlan;
 use App\Models\Organization;
 use App\Models\OrganizationInvitation;
 use App\Models\OrganizationMember;
+use App\Models\Subscription;
 use App\Models\User;
 
 function collaboratorUser(Organization $organization, OrganizationRole $role): User
@@ -91,4 +93,42 @@ it('never exposes invitations or members belonging to another organization', fun
 
     expect(collect($page['props']['members'])->pluck('user.id'))->not->toContain($otherMemberUser->id)
         ->and(collect($page['props']['invitations']))->toBeEmpty();
+});
+
+/**
+ * Correction explicite (bug de limite d'employés signalé) : la page Équipe affichait auparavant
+ * (ou plutôt n'affichait pas du tout) de limite cohérente avec celle du Dashboard/de la page
+ * Facturation — `employeeLimit` doit être la limite D'EMPLOYÉS (10 pour Growth), jamais 200
+ * (limite D'INTERVENTIONS de la même formule), et `employeesUsed` le MÊME calcul que celui qui
+ * bloque réellement une invitation (`SubscriptionLimits::employeesUsed()`).
+ */
+it('exposes the real employee limit and usage, matching the Billing page and the invitation guard', function () {
+    Subscription::factory()->active(SubscriptionPlan::Growth)->create(['organization_id' => $this->organization->id]);
+
+    $assetVersion = hash_file('xxh128', public_path('build/manifest.json'));
+
+    $response = $this->actingAs($this->owner)->get(route('organization.collaborators'), [
+        'X-Inertia' => 'true',
+        'X-Inertia-Version' => $assetVersion,
+    ]);
+
+    $page = $response->json();
+
+    // beforeEach() crée 3 membres actifs (owner/manager/employee), aucune invitation en attente.
+    expect($page['props']['employeeLimit'])->toBe(10)
+        ->and($page['props']['employeeLimit'])->not->toBe(200)
+        ->and($page['props']['employeesUsed'])->toBe(3);
+});
+
+it('exposes employeeLimit as null (unlimited) on the Pro plan, never a stand-in number', function () {
+    Subscription::factory()->active(SubscriptionPlan::Pro)->create(['organization_id' => $this->organization->id]);
+
+    $assetVersion = hash_file('xxh128', public_path('build/manifest.json'));
+
+    $response = $this->actingAs($this->owner)->get(route('organization.collaborators'), [
+        'X-Inertia' => 'true',
+        'X-Inertia-Version' => $assetVersion,
+    ]);
+
+    expect($response->json()['props']['employeeLimit'])->toBeNull();
 });

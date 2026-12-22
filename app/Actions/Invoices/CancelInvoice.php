@@ -13,6 +13,6 @@ class CancelInvoice
 
     public function handle(Invoice $invoice, User $actor): Invoice
     {
-        return $this->applyTransition($invoice, InvoiceStatus::Cancelled, $actor, 'invoice.cancelled', 'annulée');
+        return $this->applyTransition($invoice, InvoiceStatus::Cancelled, $actor, 'invoice.cancelled', 'cancelled');
     }
 }

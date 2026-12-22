@@ -43,7 +43,7 @@ class UpdateContract
                 'action' => 'contract.updated',
                 'subject_type' => Contract::class,
                 'subject_id' => $contract->id,
-                'description' => "Contrat « {$contract->title} » modifié par {$actor->name}",
+                'description' => "Contract \"{$contract->title}\" updated by {$actor->name}",
             ]);
 
             return $contract->fresh('activeSchedule');

@@ -1,6 +1,5 @@
 import { Head } from '@inertiajs/react';
 import LandingBenefits from '@/components/landing/landing-benefits';
-import LandingComingSoon from '@/components/landing/landing-coming-soon';
 import LandingDashboardShowcase from '@/components/landing/landing-dashboard-showcase';
 import LandingFaq from '@/components/landing/landing-faq';
 import LandingFeatures from '@/components/landing/landing-features';
@@ -84,10 +83,6 @@ function WelcomeContent() {
 
                     <ScrollReveal>
                         <LandingMobile />
-                    </ScrollReveal>
-
-                    <ScrollReveal>
-                        <LandingComingSoon />
                     </ScrollReveal>
 
                     <ScrollReveal>

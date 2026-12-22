@@ -37,14 +37,11 @@ it('emails the owner at 9am local time the day before the trial ends, exactly on
 
     $this->artisan('subscriptions:send-trial-reminders')->assertSuccessful();
 
-    Notification::assertSentOnDemand(
-        TrialEndingReminderNotification::class,
-        fn ($notification, $channels, $notifiable) => $notifiable->routes['mail'] === 'owner@example.test',
-    );
+    Notification::assertSentTo($owner, TrialEndingReminderNotification::class);
 
     $this->artisan('subscriptions:send-trial-reminders')->assertSuccessful();
 
-    Notification::assertSentOnDemandTimes(TrialEndingReminderNotification::class, 1);
+    Notification::assertSentToTimes($owner, TrialEndingReminderNotification::class, 1);
 });
 
 it('does not email before 9am local time, even on the correct day', function () {
@@ -85,10 +82,7 @@ it('uses each organization own timezone, never the server clock', function () {
 
     $this->artisan('subscriptions:send-trial-reminders')->assertSuccessful();
 
-    Notification::assertSentOnDemand(
-        TrialEndingReminderNotification::class,
-        fn ($notification, $channels, $notifiable) => $notifiable->routes['mail'] === 'lagos-owner@example.test',
-    );
+    Notification::assertSentTo($owner, TrialEndingReminderNotification::class);
 });
 
 it('does not email organizations whose trial ends in more than a day', function () {

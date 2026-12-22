@@ -22,7 +22,7 @@ class EndContract
             ContractStatus::Ended,
             $actor,
             'contract.ended',
-            'terminé',
+            'ended',
             fn (Contract $locked) => $locked->end_date === null
                 ? ['end_date' => now()->toDateString()]
                 : [],

@@ -22,7 +22,7 @@ class SendTrialEndingReminders extends Command
 
     protected $signature = 'subscriptions:send-trial-reminders';
 
-    protected $description = 'Envoie, à 9h heure locale de chaque organisation, un rappel par e-mail aux essais gratuits se terminant demain.';
+    protected $description = 'Sends an email reminder, at 9am local time for each organization, to free trials ending tomorrow.';
 
     public function handle(): int
     {
@@ -59,7 +59,7 @@ class SendTrialEndingReminders extends Command
             $sent++;
         }
 
-        $this->info("{$sent} rappel(s) d'essai envoyé(s).");
+        $this->info("{$sent} trial reminder(s) sent.");
 
         return self::SUCCESS;
     }

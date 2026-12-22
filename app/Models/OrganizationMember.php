@@ -24,6 +24,7 @@ class OrganizationMember extends Model
         'role',
         'job_title',
         'status',
+        'plan_limit_suspended_at',
         'joined_at',
     ];
 
@@ -32,6 +33,7 @@ class OrganizationMember extends Model
         return [
             'role' => OrganizationRole::class,
             'joined_at' => 'datetime',
+            'plan_limit_suspended_at' => 'datetime',
         ];
     }
 
@@ -58,6 +60,16 @@ class OrganizationMember extends Model
     public function isActive(): bool
     {
         return $this->status === 'active';
+    }
+
+    /**
+     * Suspendu automatiquement par une rétrogradation de formule (`SyncEmployeeAccessWithPlanLimit`),
+     * jamais par une désactivation manuelle de l'owner/manager — seuls ces membres-là sont
+     * réactivés automatiquement lors d'un upgrade.
+     */
+    public function isPlanLimitSuspended(): bool
+    {
+        return $this->status === 'suspended' && $this->plan_limit_suspended_at !== null;
     }
 
     public function isOwner(): bool

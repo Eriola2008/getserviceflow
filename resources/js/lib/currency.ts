@@ -31,3 +31,14 @@ export function formatMoney(amount: string | number, currencyCode: string): stri
         currency: currencyCode,
     }).format(Number(amount));
 }
+
+/**
+ * ServiceFlow's own USD-only Paddle subscription billing (/billing page) — always "$XX.XX",
+ * never locale-dependent, unlike `formatMoney()` above (an organization's own invoicing
+ * currency). Single call site for this exact string shape so every price on that page (all 3
+ * plan cards, all 3 durations, the downgrade dialog) is guaranteed identical, never formatted
+ * ad hoc per call site.
+ */
+export function formatUsdPrice(amount: number): string {
+    return `$${amount.toFixed(2)}`;
+}

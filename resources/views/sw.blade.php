@@ -5,9 +5,17 @@
  * for sensitive/account routes. No business data, no financial data, and no
  * API/mutation response is ever cached — this worker never touches non-GET
  * requests.
+ *
+ * Served via a route (routes/web.php), not a static public file: CACHE_VERSION
+ * below is derived from the Vite build manifest hash, never hand-maintained.
+ * Every `npm run build` changes this file's bytes, which is how a service
+ * worker actually detects there's a new version to install — a static file
+ * with a hardcoded version string would silently keep serving stale JS to
+ * already-visited browsers forever, since its own bytes would never change
+ * across deploys.
  */
 
-const CACHE_VERSION = 'serviceflow-static-v2';
+const CACHE_VERSION = '{{ $version }}';
 
 const PRECACHE_URLS = [
     '/offline.html',

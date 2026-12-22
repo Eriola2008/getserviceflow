@@ -16,7 +16,7 @@ class ExpireOrganizationInvitations extends Command
 {
     protected $signature = 'organizations:expire-invitations';
 
-    protected $description = 'Marque comme expirées les invitations en attente dont la date limite est dépassée.';
+    protected $description = 'Marks pending invitations past their deadline as expired.';
 
     public function handle(TenantContext $tenantContext): int
     {
@@ -27,7 +27,7 @@ class ExpireOrganizationInvitations extends Command
                 ->update(['status' => InvitationStatus::Expired])
         );
 
-        $this->info("{$count} invitation(s) marquée(s) comme expirée(s).");
+        $this->info("{$count} invitation(s) marked as expired.");
 
         return self::SUCCESS;
     }

@@ -1,7 +1,6 @@
-import { LayoutGrid, Lock, ShieldCheck, Sparkles, UserPlus } from 'lucide-react';
+import { CheckCircle2, LayoutGrid, Lock, ShieldCheck, Sparkles, UserPlus } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import SectionEyebrow from '@/components/landing/section-eyebrow';
-import { Badge } from '@/components/ui/badge';
 import { useLandingLanguage } from '@/lib/landing-i18n';
 
 const BENEFIT_ICONS: LucideIcon[] = [LayoutGrid, ShieldCheck, Lock, UserPlus];
@@ -19,11 +18,9 @@ export default function LandingBenefits() {
                     </h2>
                     <p className="mt-4 text-lg text-muted-foreground">{strings.benefits.description}</p>
 
-                    <div className="mt-8 flex items-start gap-3 rounded-xl border border-dashed border-info/30 bg-info/5 p-4">
-                        <Badge variant="info" className="mt-0.5 shrink-0">
-                            {strings.features.comingSoonBadge}
-                        </Badge>
-                        <p className="text-sm text-muted-foreground">{strings.benefits.roadmapNote}</p>
+                    <div className="mt-8 flex items-start gap-3 rounded-xl border border-success/30 bg-success/5 p-4">
+                        <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-success" />
+                        <p className="text-sm text-muted-foreground">{strings.benefits.allInOneNote}</p>
                     </div>
 
                     <div className="mt-8 overflow-hidden rounded-2xl">

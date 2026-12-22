@@ -24,7 +24,7 @@ class CreateOrganizationInvitation
         if ($role === OrganizationRole::Owner) {
             // Défense en profondeur : la Policy/le Form Request doivent déjà l'empêcher, la
             // contrainte CHECK SQL aussi — ce garde-fou applicatif est la troisième couche.
-            throw new \InvalidArgumentException('Une invitation ne peut jamais attribuer le rôle owner.');
+            throw new \InvalidArgumentException('An invitation can never grant the owner role.');
         }
 
         $normalizedEmail = Str::lower($email);
@@ -65,7 +65,7 @@ class CreateOrganizationInvitation
                 'action' => 'invitation.created',
                 'subject_type' => OrganizationInvitation::class,
                 'subject_id' => $invitation->id,
-                'description' => "Invitation envoyée à {$normalizedEmail} (rôle : {$role->value})",
+                'description' => "Invitation sent to {$normalizedEmail} (role: {$role->value})",
             ]);
 
             return [$invitation, $plainToken];

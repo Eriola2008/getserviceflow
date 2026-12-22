@@ -97,7 +97,7 @@ it('never assigns the same invoice_number to two concurrently issued invoices in
         // jamais 0001 (collision), puisque l'incrémentation s'exécute après la libération du verrou.
         $issuedA = app(IssueInvoice::class)->handle($invoiceA, $owner);
 
-        expect($issuedA->invoice_number)->toBe(sprintf('FACT-%d-0002', $year));
+        expect($issuedA->invoice_number)->toBe(sprintf('INV-%d-0002', $year));
     } finally {
         if ($second->transactionLevel() > 0) {
             $second->rollBack();
@@ -128,8 +128,8 @@ it('assigns strictly sequential invoice numbers across a realistic sequence with
     $numbers = $invoices->map(fn (Invoice $invoice) => app(IssueInvoice::class)->handle($invoice, $owner)->invoice_number);
 
     expect($numbers->all())->toBe([
-        sprintf('FACT-%d-0001', $year),
-        sprintf('FACT-%d-0002', $year),
-        sprintf('FACT-%d-0003', $year),
+        sprintf('INV-%d-0001', $year),
+        sprintf('INV-%d-0002', $year),
+        sprintf('INV-%d-0003', $year),
     ]);
 });

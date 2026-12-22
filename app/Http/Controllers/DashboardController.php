@@ -48,14 +48,24 @@ class DashboardController extends Controller
         $monthStartUtc = $localNow->copy()->startOfMonth()->utc();
         $monthEndUtc = $localNow->copy()->endOfMonth()->utc();
 
-        $membersCount = OrganizationMember::query()
-            ->where('organization_id', $organization->id)
-            ->where('status', 'active')
-            ->count();
+        // Même Policy que celle qui protège réellement `/organization/collaborators`
+        // (`OrganizationMemberPolicy::viewAny()`, owner FULL / manager READ / employee NONE) —
+        // réutilisée telle quelle pour que la carte "My employees" (compte, liste, invitations en
+        // attente) ne transite jamais dans le payload Inertia d'un rôle qui n'y a pas droit.
+        $canViewCollaborators = $user->can('viewAny', OrganizationMember::class);
 
-        $pendingInvitationsCount = OrganizationInvitation::query()
-            ->where('status', InvitationStatus::Pending)
-            ->count();
+        $membersCount = $canViewCollaborators
+            ? OrganizationMember::query()
+                ->where('organization_id', $organization->id)
+                ->where('status', 'active')
+                ->count()
+            : 0;
+
+        $pendingInvitationsCount = $canViewCollaborators
+            ? OrganizationInvitation::query()
+                ->where('status', InvitationStatus::Pending)
+                ->count()
+            : 0;
 
         $canViewInvoices = $user->can('viewAny', Invoice::class);
 
@@ -96,6 +106,17 @@ class DashboardController extends Controller
         $plan = $subscription?->effectivePlan();
         $appointmentsLimit = $subscription?->appointmentsPerMonthLimit();
         $appointmentsUsed = $plan !== null ? $limits->appointmentsThisMonth($organization) : 0;
+
+        // Correction explicite (bug de limite d'employés signalé) : limite D'EMPLOYÉS
+        // (`employeeLimit()`, 2/10/illimité), jamais celle D'INTERVENTIONS ci-dessus
+        // (`appointmentsPerMonthLimit()`, 30/200/illimité) — un bug précédent affichait la
+        // seconde ici sous l'étiquette "employees used". `SubscriptionLimits::employeesUsed()`
+        // est le MÊME calcul que celui qui bloque réellement une invitation/réactivation
+        // (`assertCanAddEmployee()`), jamais un second comptage. Masqué (`null`) pour quiconque
+        // n'a pas accès à la page Équipe (même garde que `$membersCount` ci-dessus) : un simple
+        // compteur reste une information d'effectif, pas seulement une liste de noms.
+        $employeeLimit = $subscription?->employeeLimit();
+        $employeesUsed = $canViewCollaborators ? $limits->employeesUsed($organization) : null;
 
         $kpis = [
             'today' => Appointment::query()
@@ -141,16 +162,18 @@ class DashboardController extends Controller
                 ],
             ]);
 
-        $employees = OrganizationMember::query()
-            ->where('organization_id', $organization->id)
-            ->where('status', 'active')
-            ->with('user:id,name')
-            ->withCount(['appointmentAssignments as completed_appointments_count' => function ($query) {
-                $query->whereHas('appointment', fn ($sub) => $sub->where('status', AppointmentStatus::Completed));
-            }])
-            ->orderByDesc('completed_appointments_count')
-            ->limit(6)
-            ->get(['id', 'user_id', 'role', 'status']);
+        $employees = $canViewCollaborators
+            ? OrganizationMember::query()
+                ->where('organization_id', $organization->id)
+                ->where('status', 'active')
+                ->with('user:id,name')
+                ->withCount(['appointmentAssignments as completed_appointments_count' => function ($query) {
+                    $query->whereHas('appointment', fn ($sub) => $sub->where('status', AppointmentStatus::Completed));
+                }])
+                ->orderByDesc('completed_appointments_count')
+                ->limit(6)
+                ->get(['id', 'user_id', 'role', 'status'])
+            : collect();
 
         // Graphique 7 jours : missions réellement TERMINÉES par jour civil local, aujourd'hui
         // inclus — jamais une estimation, un seul passage sur les 7 jours (pas de N+1 requêtes).
@@ -182,6 +205,13 @@ class DashboardController extends Controller
                 'plan_label' => $plan?->label(),
                 'appointments_used' => $appointmentsUsed,
                 'appointments_limit' => $appointmentsLimit,
+                'employees_used' => $employeesUsed,
+                'employees_limit' => $employeeLimit,
+                // Même Policy que celle qui protège réellement `/appointments/create` — le bouton
+                // "Create a job" de la bannière ne doit jamais être montré à un rôle qui recevrait
+                // un 403 en le suivant (employee : `AppointmentPolicy::create()` est owner/manager
+                // uniquement), jamais une règle de rôle dupliquée ici.
+                'can_create_appointment' => $user->can('create', Appointment::class),
             ],
             'kpis' => $kpis,
             'todaysAppointments' => $todaysAppointments,

@@ -25,8 +25,14 @@ class OrganizationCreationController extends Controller
 
         $request->session()->put('current_organization_id', $organization->id);
 
+        // Correction explicite (audit permissions, Partie 2.1) : plus de redirection directe vers
+        // le tableau de bord — l'organisation n'a volontairement aucun abonnement tant que l'owner
+        // n'a pas choisi sa formule (`SubscriptionPlanSelectionController`), prochaine étape
+        // obligatoire du parcours d'inscription.
+        $request->session()->put('organization_pending_plan_selection', $organization->id);
+
         Inertia::flash('toast', ['type' => 'success', 'message' => "Organization \"{$organization->name}\" created."]);
 
-        return to_route('dashboard');
+        return to_route('organization.plan.create');
     }
 }

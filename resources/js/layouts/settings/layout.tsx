@@ -1,4 +1,4 @@
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import type { PropsWithChildren } from 'react';
 import Heading from '@/components/heading';
 import { Button } from '@/components/ui/button';
@@ -8,9 +8,10 @@ import { cn, toUrl } from '@/lib/utils';
 import { edit as editAppearance } from '@/routes/appearance';
 import { edit } from '@/routes/profile';
 import { edit as editSecurity } from '@/routes/security';
+import { edit as editMailTest } from '@/routes/settings/mail-test';
 import type { NavItem } from '@/types';
 
-const sidebarNavItems: NavItem[] = [
+const baseSidebarNavItems: NavItem[] = [
     {
         title: 'Profile',
         href: edit(),
@@ -30,6 +31,14 @@ const sidebarNavItems: NavItem[] = [
 
 export default function SettingsLayout({ children }: PropsWithChildren) {
     const { isCurrentOrParentUrl } = useCurrentUrl();
+    const { organization } = usePage().props;
+
+    // Même restriction que `MailTestController` (`Gate::allows('manage-organization')`, owner
+    // uniquement) — jamais affiché à un rôle qui recevrait un 403 en le suivant.
+    const sidebarNavItems: NavItem[] =
+        organization?.role === 'owner'
+            ? [...baseSidebarNavItems, { title: 'Email test', href: editMailTest(), icon: null }]
+            : baseSidebarNavItems;
 
     return (
         <div>

@@ -61,17 +61,15 @@ const STATUS_TABS: { value: string; label: string }[] = [
     { value: 'no_show', label: 'No-shows' },
 ];
 
-// Vue employée simplifiée en français (retour terrain d'Abiola, Partie 1) : seulement ses
-// propres missions, vocabulaire du métier plutôt que le vocabulaire technique, pas de statut
-// « Confirmée »/« Absence » distinct dans ce MVP. Le reste de l'application (patron/manager)
-// garde l'anglais déjà livré — voir le rapport final pour la signalisation de cette
-// incohérence volontaire et limitée à cette page.
+// Simplified tab set for the employee view (field feedback, past mission) — only their own jobs,
+// fewer statuses than the owner/manager view. Kept, but now fully in English like the rest of
+// the app (it used to show French labels here only).
 const EMPLOYEE_STATUS_TABS: { value: string; label: string }[] = [
-    { value: 'all', label: 'Tous' },
-    { value: 'scheduled', label: 'Prévues' },
-    { value: 'in_progress', label: 'En cours' },
-    { value: 'completed', label: 'Terminées' },
-    { value: 'cancelled', label: 'Annulées' },
+    { value: 'all', label: 'All' },
+    { value: 'scheduled', label: 'Scheduled' },
+    { value: 'in_progress', label: 'In progress' },
+    { value: 'completed', label: 'Completed' },
+    { value: 'cancelled', label: 'Cancelled' },
 ];
 
 function formatDuration(start: string, end: string): string {
@@ -105,12 +103,12 @@ export default function AppointmentsIndex({
 
     return (
         <>
-            <Head title={isEmployee ? 'Tes missions de ménage' : 'Appointments'} />
+            <Head title={isEmployee ? 'My jobs' : 'Appointments'} />
 
             <div className="space-y-6">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                     {isEmployee ? (
-                        <Heading title="Tes missions de ménage" />
+                        <Heading title="My jobs" />
                     ) : (
                         <Heading
                             title="Appointments"
@@ -269,7 +267,7 @@ export default function AppointmentsIndex({
                         <CardTitle>
                             {isEmployee ? (
                                 <>
-                                    {appointments.total} mission
+                                    {appointments.total} job
                                     {appointments.total === 1 ? '' : 's'}
                                 </>
                             ) : (
@@ -284,7 +282,7 @@ export default function AppointmentsIndex({
                         {appointments.data.length === 0 && (
                             <p className="px-6 py-10 text-center text-sm text-muted-foreground">
                                 {isEmployee
-                                    ? "Tu n'as pas de mission pour le moment. Repose-toi."
+                                    ? 'No jobs for you right now. Take a break.'
                                     : 'No appointments yet.'}
                             </p>
                         )}

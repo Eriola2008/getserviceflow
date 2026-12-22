@@ -8,6 +8,7 @@ use App\Models\Appointment;
 use App\Models\AppointmentAssignment;
 use App\Models\OrganizationMember;
 use App\Models\User;
+use App\Notifications\AppointmentAssignedNotification;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -21,7 +22,7 @@ class AssignMemberToAppointment
 {
     public function handle(Appointment $appointment, int $organizationMemberId, User $actor): AppointmentAssignment
     {
-        return DB::transaction(function () use ($appointment, $organizationMemberId, $actor) {
+        $assignment = DB::transaction(function () use ($appointment, $organizationMemberId, $actor) {
             OrganizationMember::query()->whereKey($organizationMemberId)->lockForUpdate()->firstOrFail();
 
             $appointment->loadMissing('assignments');
@@ -52,10 +53,18 @@ class AssignMemberToAppointment
                 'action' => 'appointment.assigned',
                 'subject_type' => Appointment::class,
                 'subject_id' => $appointment->id,
-                'description' => "Collaborateur affecté à l'intervention « {$appointment->title} » par {$actor->name}",
+                'description' => "Team member assigned to job \"{$appointment->title}\" by {$actor->name}",
             ]);
 
             return $assignment;
         });
+
+        // Envoyé APRÈS le commit de la transaction (jamais depuis l'intérieur du closure
+        // ci-dessus) — même principe que `ConfirmAppointment` : une notification vers un tiers ne
+        // doit jamais dépendre d'une transaction encore annulable.
+        $assignment->loadMissing('organizationMember.user');
+        $assignment->organizationMember->user?->notify(new AppointmentAssignedNotification($appointment));
+
+        return $assignment;
     }
 }

@@ -18,9 +18,9 @@ use Illuminate\Console\Command;
  */
 class GenerateAppointments extends Command
 {
-    protected $signature = 'appointments:generate {--days=60 : Fenêtre de génération, en jours à partir d\'aujourd\'hui}';
+    protected $signature = 'appointments:generate {--days=60 : Generation window, in days from today}';
 
-    protected $description = 'Génère les interventions à venir depuis les règles de récurrence des contrats actifs.';
+    protected $description = 'Generates upcoming jobs from the recurrence rules of active contracts.';
 
     public function handle(TenantContext $tenantContext, GenerateAppointmentsFromContract $action): int
     {
@@ -44,7 +44,7 @@ class GenerateAppointments extends Command
             $totalCreated += $created;
         }
 
-        $this->info("{$totalCreated} intervention(s) générée(s) sur {$organizationIds->count()} organisation(s) actives.");
+        $this->info("{$totalCreated} job(s) generated across {$organizationIds->count()} active organization(s).");
 
         return self::SUCCESS;
     }

@@ -123,7 +123,7 @@ class GenerateAppointmentsFromContract
                     'action' => 'appointment.generated',
                     'subject_type' => Contract::class,
                     'subject_id' => $locked->id,
-                    'description' => "{$created->count()} intervention(s) générée(s) pour le contrat « {$locked->title} »",
+                    'description' => "{$created->count()} job(s) generated for contract \"{$locked->title}\"",
                 ]);
             }
 

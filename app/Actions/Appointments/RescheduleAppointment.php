@@ -62,7 +62,7 @@ class RescheduleAppointment
             }
 
             $oldStatus = $locked->status;
-            $cancellationReason = $reason ?? 'Reprogrammé à une autre date.';
+            $cancellationReason = $reason ?? 'Rescheduled to another date.';
 
             $locked->update([
                 'status' => AppointmentStatus::Cancelled,
@@ -84,7 +84,7 @@ class RescheduleAppointment
                 'action' => 'appointment.rescheduled',
                 'subject_type' => Appointment::class,
                 'subject_id' => $locked->id,
-                'description' => "Intervention « {$locked->title} » reprogrammée par {$actor->name}",
+                'description' => "Job \"{$locked->title}\" rescheduled by {$actor->name}",
             ]);
 
             return $new;

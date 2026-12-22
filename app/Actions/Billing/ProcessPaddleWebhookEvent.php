@@ -2,6 +2,8 @@
 
 namespace App\Actions\Billing;
 
+use App\Actions\Subscriptions\LockTrialForActiveOwners;
+use App\Actions\Subscriptions\SyncEmployeeAccessWithPlanLimit;
 use App\Enums\SubscriptionPlan;
 use App\Enums\SubscriptionStatus;
 use App\Models\Organization;
@@ -31,6 +33,12 @@ class ProcessPaddleWebhookEvent
         'canceled' => SubscriptionStatus::Canceled,
     ];
 
+    public function __construct(
+        private readonly LockTrialForActiveOwners $lockTrialForActiveOwners,
+        private readonly ApplyPaddleRenewalTransaction $applyRenewalTransaction,
+        private readonly SyncEmployeeAccessWithPlanLimit $syncEmployeeAccess,
+    ) {}
+
     public function handle(array $payload): void
     {
         $eventId = $payload['event_id'] ?? null;
@@ -54,6 +62,21 @@ class ProcessPaddleWebhookEvent
 
             if ($inserted === 0) {
                 return; // déjà traité
+            }
+
+            // Correction explicite (audit permissions, Partie 2.3) : `transaction.completed`
+            // couvre les abonnements successifs à durée choisie (paiement ponctuel, jamais
+            // récurrent). Appliquée par `ApplyPaddleRenewalTransaction`, partagée avec
+            // `BillingController::success()` (vérification directe via l'API Paddle, utile en
+            // local où aucun webhook ne peut être livré vers `127.0.0.1`) — idempotente par
+            // transaction, donc sans risque que les deux chemins traitent deux fois le même
+            // paiement. Totalement distinct du chemin `subscription.*` historique ci-dessous
+            // (abonnement Paddle récurrent classique, incompatible avec la règle d'ancrage de
+            // date de `RenewSubscription`).
+            if ($eventType === 'transaction.completed') {
+                $this->applyRenewalTransaction->handle($payload['data'] ?? []);
+
+                return;
             }
 
             if (! str_starts_with($eventType, 'subscription.')) {
@@ -96,7 +119,14 @@ class ProcessPaddleWebhookEvent
                     // ou désynchronisée), plutôt que de deviner.
                     'plan' => $this->planForPriceId($priceId),
                     'price_id' => $priceId,
+                    'current_period_start' => $data['current_billing_period']['starts_at'] ?? null,
                     'current_period_end' => $data['current_billing_period']['ends_at'] ?? null,
+                    // Nouvelle période Paddle (chemin historique, voir le commentaire de classe) :
+                    // mêmes rappels d'expiration à réarmer que dans `RenewSubscription`, jamais
+                    // ceux déjà envoyés pour la période précédente.
+                    'expiry_reminder_3d_sent_at' => null,
+                    'expiry_reminder_1d_sent_at' => null,
+                    'expiry_reminder_0d_sent_at' => null,
                 ],
             );
 
@@ -104,6 +134,18 @@ class ProcessPaddleWebhookEvent
             // Paddle du même statut) — mission de finalisation, Partie 4 (audit des
             // notifications) : paiement échoué et annulation sont les deux événements explicitement
             // requis au-delà du rappel d'essai (`SendTrialEndingReminders`).
+            if ($previousStatus !== $newStatus && $newStatus === SubscriptionStatus::Active) {
+                $this->lockTrialForActiveOwners->handle($subscription);
+            }
+
+            // Chemin historique (voir le commentaire de classe de `RenewSubscription`, jamais
+            // emprunté par la page Billing actuelle) : synchronisé par défense en profondeur
+            // uniquement quand le `price_id` a pu être résolu en formule connue — `plan` reste
+            // `null` sinon (configuration absente), auquel cas il n'y a rien de fiable à appliquer.
+            if ($subscription->plan !== null && $subscription->organization !== null) {
+                $this->syncEmployeeAccess->handle($subscription->organization, $subscription->plan->employeeLimit());
+            }
+
             if ($previousStatus !== $newStatus && $subscription->organization !== null) {
                 match ($newStatus) {
                     // Couvre à la fois la confirmation du premier paiement et une réactivation

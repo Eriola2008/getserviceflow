@@ -27,12 +27,15 @@ import {
 import { useInitials } from '@/hooks/use-initials';
 import { useOrganizationTimezone } from '@/hooks/use-organization-timezone';
 import { formatOrgDate } from '@/lib/datetime';
+import { formatPlanUsage } from '@/lib/plan-limits';
 import { collaborators, edit } from '@/routes/organization';
 import type { OrganizationInvitation, OrganizationMember } from '@/types';
 
 type Props = {
     members: OrganizationMember[];
     invitations: OrganizationInvitation[];
+    employeeLimit: number | null;
+    employeesUsed: number;
 };
 
 function MemberIdentity({ member }: { member: OrganizationMember }) {
@@ -59,7 +62,12 @@ function formatJoinedAt(value: string | null, timezone: string): string {
     return value ? formatOrgDate(value, timezone) : '—';
 }
 
-export default function Collaborators({ members, invitations }: Props) {
+export default function Collaborators({
+    members,
+    invitations,
+    employeeLimit,
+    employeesUsed,
+}: Props) {
     const timezone = useOrganizationTimezone();
     const { organization } = usePage().props;
     const pendingInvitations = invitations.filter(
@@ -75,14 +83,19 @@ export default function Collaborators({ members, invitations }: Props) {
 
             <div className="space-y-8">
                 <div className="flex flex-wrap items-start justify-between gap-4">
-                    <Heading
-                        title="Team members"
-                        description={
-                            organization
-                                ? `Members and invitations for ${organization.name}`
-                                : undefined
-                        }
-                    />
+                    <div>
+                        <Heading
+                            title="Team members"
+                            description={
+                                organization
+                                    ? `Members and invitations for ${organization.name}`
+                                    : undefined
+                            }
+                        />
+                        <p className="mt-1 text-sm text-muted-foreground" data-test="employee-limit-usage">
+                            {formatPlanUsage(employeesUsed, employeeLimit, 'employees used on your current plan')}
+                        </p>
+                    </div>
                     <InviteCollaboratorDialog />
                 </div>
 

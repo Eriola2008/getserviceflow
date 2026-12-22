@@ -12,7 +12,7 @@ function PricingContent() {
 
     return (
         <>
-            <Head title={`${copy.title} — ServiceFlow`}>
+            <Head title={copy.title}>
                 <meta name="description" content={copy.description} />
             </Head>
 

@@ -44,7 +44,7 @@ class UpdateOrganizationMemberRole
             $locked = OrganizationMember::query()->whereKey($member->id)->lockForUpdate()->firstOrFail();
 
             if ($actor->roleInActiveOrganization() !== OrganizationRole::Owner) {
-                throw new AuthorizationException("Cette action n'est plus autorisée.");
+                throw new AuthorizationException('This action is no longer authorized.');
             }
 
             if ($locked->role === OrganizationRole::Owner && $newRole !== OrganizationRole::Owner) {
@@ -68,7 +68,7 @@ class UpdateOrganizationMemberRole
                 'action' => 'member.role_updated',
                 'subject_type' => OrganizationMember::class,
                 'subject_id' => $locked->id,
-                'description' => "Rôle modifié de {$oldRole->value} à {$newRole->value}",
+                'description' => "Role changed from {$oldRole->value} to {$newRole->value}",
             ]);
 
             return $locked;

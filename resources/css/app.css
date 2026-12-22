@@ -262,3 +262,48 @@
         @apply bg-background text-foreground;
     }
 }
+
+/*
+ * Direction artistique premium, Partie 10 — les jetons `--glass-*`/`--shadow-glow` existaient déjà
+ * dans la palette mais n'étaient jamais exposés comme utilitaires réutilisables. Revue finale avant
+ * mise en production : glassmorphism sur les écrans vitrine/tarifs uniquement (cartes de prix,
+ * héros) — jamais sur les tableaux/listes opérationnels (clients, factures, interventions), où le
+ * flou nuirait à la lisibilité d'une liste dense.
+ */
+@utility glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-glow);
+}
+
+@utility glass-blob {
+    background: var(--gradient-brand);
+    filter: blur(80px);
+}
+
+@utility shadow-glow {
+    box-shadow: var(--shadow-glow);
+}
+
+@keyframes price-pop {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@utility animate-price-pop {
+    animation: price-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-price-pop {
+        animation: none;
+    }
+}

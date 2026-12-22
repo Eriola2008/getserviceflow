@@ -13,6 +13,6 @@ class ResumeContract
 
     public function handle(Contract $contract, User $actor): Contract
     {
-        return $this->applyTransition($contract, ContractStatus::Active, $actor, 'contract.resumed', 'réactivé');
+        return $this->applyTransition($contract, ContractStatus::Active, $actor, 'contract.resumed', 'resumed');
     }
 }

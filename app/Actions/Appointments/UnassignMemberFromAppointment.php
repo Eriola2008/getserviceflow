@@ -21,7 +21,7 @@ class UnassignMemberFromAppointment
                 'action' => 'appointment.unassigned',
                 'subject_type' => Appointment::class,
                 'subject_id' => $appointment->id,
-                'description' => "Collaborateur retiré de l'intervention « {$appointment->title} » par {$actor->name}",
+                'description' => "Team member removed from job \"{$appointment->title}\" by {$actor->name}",
             ]);
         });
     }

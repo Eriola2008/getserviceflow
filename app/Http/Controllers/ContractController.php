@@ -180,8 +180,8 @@ class ContractController extends Controller
         Inertia::flash('toast', [
             'type' => 'success',
             'message' => $created->isEmpty()
-                ? 'Aucune nouvelle intervention à générer pour le moment.'
-                : "{$created->count()} intervention(s) générée(s).",
+                ? 'No new jobs to generate right now.'
+                : "{$created->count()} job(s) generated.",
         ]);
 
         return back();

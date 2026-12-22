@@ -17,7 +17,14 @@ return [
     |
     */
 
-    'default' => env('DB_CONNECTION', 'sqlite'),
+    // Jamais "sqlite" par défaut (le défaut livré par défaut par Laravel) : un environnement de
+    // production où DB_CONNECTION serait mal configuré/absent basculerait alors silencieusement
+    // sur un fichier SQLite local éphémère — recréé vide à chaque déploiement sur un hébergeur à
+    // système de fichiers non persistant, perdant la totalité des données clients sans la moindre
+    // erreur visible. "pgsql" (le seul moteur réellement supporté ici — certaines migrations
+    // ajoutent des contraintes CHECK uniquement sous PostgreSQL) échoue au contraire bruyamment à
+    // la connexion si mal configuré, jamais silencieusement sur un faux magasin de données.
+    'default' => env('DB_CONNECTION', 'pgsql'),
 
     /*
     |--------------------------------------------------------------------------

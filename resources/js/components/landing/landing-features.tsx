@@ -33,7 +33,6 @@ const FEATURE_ICONS: Partial<Record<LandingFeatureIcon, LucideIcon>> = {
 
 export default function LandingFeatures() {
     const { strings } = useLandingLanguage();
-    const available = strings.features.items.filter((item) => item.available);
 
     return (
         <section id="features" className="border-t bg-muted/30 py-20 sm:py-24">
@@ -47,14 +46,12 @@ export default function LandingFeatures() {
                 </div>
 
                 <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2">
-                    {available.map((item) => (
+                    {strings.features.items.map((item) => (
                         <FeatureCard
                             key={item.title}
                             icon={FEATURE_ICONS[item.icon] ?? Users}
                             title={item.title}
                             description={item.description}
-                            available={item.available}
-                            comingSoonLabel={strings.features.comingSoonBadge}
                             spotlight
                         />
                     ))}

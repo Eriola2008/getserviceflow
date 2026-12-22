@@ -1,4 +1,4 @@
-import { router, usePage } from '@inertiajs/react';
+import { router } from '@inertiajs/react';
 import { Ban, CalendarClock, CheckCircle2, PlayCircle, UserX } from 'lucide-react';
 import { useState } from 'react';
 import AppointmentController from '@/actions/App/Http/Controllers/AppointmentController';
@@ -47,11 +47,6 @@ const SIMPLE_CONFIG: Record<
 };
 
 export function AppointmentTransitionActions({ appointment }: { appointment: Appointment }) {
-    const { organization } = usePage().props;
-    // Vocabulaire simple en français pour l'employée (retour terrain d'Abiola) — les autres
-    // actions de ce composant (Confirm/No-show/Cancel/Reschedule) ne sont de toute façon jamais
-    // proposées à un employé par la Policy, inutile de les traduire ici.
-    const isEmployee = organization?.role === 'employee';
     const [pendingSimple, setPendingSimple] = useState<SimpleKey | null>(null);
     const [completing, setCompleting] = useState(false);
     const [cancelling, setCancelling] = useState(false);
@@ -183,14 +178,14 @@ export function AppointmentTransitionActions({ appointment }: { appointment: App
                     data-test={`appointment-start-${appointment.id}`}
                 >
                     {starting ? <Spinner /> : <PlayCircle />}
-                    {isEmployee ? 'Démarrer' : 'Start'}
+                    Start
                 </Button>
             )}
 
             {appointment.can.complete && (
                 <Button type="button" variant="outline" size="sm" onClick={() => setCompleting(true)}>
                     <CheckCircle2 />
-                    {isEmployee ? 'Terminé' : 'Complete'}
+                    Complete
                 </Button>
             )}
 
@@ -237,35 +232,25 @@ export function AppointmentTransitionActions({ appointment }: { appointment: App
             <Dialog open={completing} onOpenChange={setCompleting}>
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>
-                            {isEmployee
-                                ? 'Terminer cette mission ?'
-                                : 'Complete this appointment?'}
-                        </DialogTitle>
-                        <DialogDescription>
-                            {isEmployee
-                                ? 'Ce statut est définitif.'
-                                : 'This status is final.'}
-                        </DialogDescription>
+                        <DialogTitle>Complete this appointment?</DialogTitle>
+                        <DialogDescription>This status is final.</DialogDescription>
                     </DialogHeader>
                     <div className="grid gap-2">
                         <Label htmlFor="complete_notes">
-                            {isEmployee ? 'Notes' : 'Notes'}{' '}
-                            <span className="text-muted-foreground">
-                                {isEmployee ? '(optionnel)' : '(optional)'}
-                            </span>
+                            Notes{' '}
+                            <span className="text-muted-foreground">(optional)</span>
                         </Label>
                         <Textarea id="complete_notes" value={notes} onChange={(event) => setNotes(event.target.value)} />
                     </div>
                     <DialogFooter className="gap-2">
                         <DialogClose asChild>
                             <Button variant="secondary" type="button">
-                                {isEmployee ? 'Retour' : 'Back'}
+                                Back
                             </Button>
                         </DialogClose>
                         <Button disabled={processing} onClick={submitComplete}>
                             {processing && <Spinner />}
-                            {isEmployee ? 'Terminé' : 'Complete'}
+                            Complete
                         </Button>
                     </DialogFooter>
                 </DialogContent>

@@ -73,22 +73,49 @@ it('reports no subscription when none exists yet', function () {
     );
 });
 
-it('flags paddle as not ready when client_side_token or a plan price_id is missing', function () {
+it('flags paddle as not ready when client_side_token or any of the 9 duration price_ids is missing', function () {
     config([
         'paddle.client_side_token' => null,
-        'paddle.price_ids' => ['starter' => 'pri_1', 'growth' => 'pri_2', 'pro' => 'pri_3'],
+        'paddle.renewal_price_ids' => ['growth' => [1 => 'pri_1m', 3 => 'pri_3m', 6 => 'pri_6m']],
     ]);
-    [, $owner] = makeOwnerForBillingController();
+    [$organization, $owner] = makeOwnerForBillingController();
+    Subscription::factory()->create(['organization_id' => $organization->id, 'plan' => 'growth']);
 
     $this->actingAs($owner)->get(route('billing.index'))->assertInertia(fn ($page) => $page
         ->where('paddle.ready', false)
     );
 });
 
-it('flags paddle as ready once client_side_token and all 3 plan price_ids are configured', function () {
+/**
+ * Correction explicite (limites d'employés par formule) : la page Billing permet désormais de
+ * changer de formule, pas seulement de renouveler celle déjà choisie — `paddle.ready` exige donc
+ * les 9 price_id (3 formules x 1/3/6 mois), jamais seulement les 3 de la formule actuelle.
+ */
+it('flags paddle as ready once client_side_token and all 9 duration price_ids (3 plans x 1/3/6 months) are configured', function () {
     config([
         'paddle.client_side_token' => 'live_abc',
-        'paddle.price_ids' => ['starter' => 'pri_1', 'growth' => 'pri_2', 'pro' => 'pri_3'],
+        'paddle.renewal_price_ids' => [
+            'starter' => [1 => 'pri_1m', 3 => 'pri_3m', 6 => 'pri_6m'],
+            'growth' => [1 => 'pri_1m', 3 => 'pri_3m', 6 => 'pri_6m'],
+            'pro' => [1 => 'pri_1m', 3 => 'pri_3m', 6 => 'pri_6m'],
+        ],
+    ]);
+    [$organization, $owner] = makeOwnerForBillingController();
+    Subscription::factory()->create(['organization_id' => $organization->id, 'plan' => 'growth']);
+
+    $this->actingAs($owner)->get(route('billing.index'))->assertInertia(fn ($page) => $page
+        ->where('paddle.ready', true)
+    );
+});
+
+it('flags paddle as ready regardless of whether the organization has chosen a plan yet — all 3 plans are always offered', function () {
+    config([
+        'paddle.client_side_token' => 'live_abc',
+        'paddle.renewal_price_ids' => [
+            'starter' => [1 => 'pri_1m', 3 => 'pri_3m', 6 => 'pri_6m'],
+            'growth' => [1 => 'pri_1m', 3 => 'pri_3m', 6 => 'pri_6m'],
+            'pro' => [1 => 'pri_1m', 3 => 'pri_3m', 6 => 'pri_6m'],
+        ],
     ]);
     [, $owner] = makeOwnerForBillingController();
 

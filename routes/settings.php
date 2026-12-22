@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Settings\MailTestController;
 use App\Http\Controllers\Settings\ProfileController;
 use App\Http\Controllers\Settings\SecurityController;
 use Illuminate\Auth\Middleware\RequirePassword;
@@ -24,6 +25,14 @@ Route::middleware(['auth', 'verified', 'tenant.resolve'])->group(function () {
         ->name('user-password.update');
 
     Route::inertia('settings/appearance', 'settings/appearance')->name('appearance.edit');
+
+    // Owner uniquement (`Gate::allows('manage-organization')`, vérifié dans le contrôleur —
+    // jamais seulement masqué côté navigation) : diagnostic d'envoi d'e-mails réel, pas une page
+    // applicative de l'organisation.
+    Route::get('settings/mail-test', [MailTestController::class, 'edit'])->name('settings.mail-test.edit');
+    Route::post('settings/mail-test', [MailTestController::class, 'send'])
+        ->middleware('throttle:6,1')
+        ->name('settings.mail-test.send');
 });
 
 Route::get('.well-known/passkey-endpoints', function () {

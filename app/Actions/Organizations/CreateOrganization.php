@@ -3,12 +3,9 @@
 namespace App\Actions\Organizations;
 
 use App\Enums\OrganizationRole;
-use App\Enums\SubscriptionPlan;
-use App\Enums\SubscriptionStatus;
 use App\Models\ActivityLog;
 use App\Models\Organization;
 use App\Models\OrganizationMember;
-use App\Models\Subscription;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -17,6 +14,12 @@ use Illuminate\Support\Str;
  * 04_SECURITY_AND_PERMISSIONS.md §9 et 02_TECHNICAL_ARCHITECTURE.md §6.1 : seul ce mécanisme
  * attribue le rôle owner — jamais une invitation. Ne permet jamais de rejoindre une organisation
  * existante par identifiant : ce flux crée toujours une organisation neuve.
+ *
+ * Correction explicite (audit permissions, Partie 2.1) : NE crée plus d'abonnement — l'organisation
+ * créée ici n'a volontairement aucune ligne `Subscription` tant que l'owner n'a pas choisi sa
+ * formule (`StartOrganizationSubscription`, étape obligatoire suivante du parcours d'inscription,
+ * voir `SubscriptionPlanSelectionController`). Avant cette mission, un essai Growth de 14 jours
+ * était démarré automatiquement ici, sans choix ni vérification d'éligibilité par personne.
  */
 class CreateOrganization
 {
@@ -46,16 +49,7 @@ class CreateOrganization
                 'action' => 'organization.created',
                 'subject_type' => Organization::class,
                 'subject_id' => $organization->id,
-                'description' => "Organisation « {$organization->name} » créée par {$user->name}",
-            ]);
-
-            // Essai gratuit automatique de 14 jours, niveau Growth, aucune carte bancaire requise
-            // (mission de finalisation, Partie 2.3) — jamais déclenché par un webhook Paddle,
-            // contrairement à tous les autres statuts de `Subscription` (voir `SubscriptionStatus`).
-            Subscription::create([
-                'organization_id' => $organization->id,
-                'status' => SubscriptionStatus::Trialing,
-                'trial_ends_at' => now()->addDays(SubscriptionPlan::TRIAL_DAYS),
+                'description' => "Organization \"{$organization->name}\" created by {$user->name}",
             ]);
 
             return $organization;

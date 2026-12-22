@@ -1,8 +1,39 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" @class(['dark' => ($appearance ?? 'system') == 'dark'])>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" translate="no" @class(['dark' => ($appearance ?? 'system') == 'dark'])>
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="author" content="Abiola Romdone Eriola">
+        {{-- Site is 100% English by design (never French) and prices must render byte-for-byte
+             as our own code emits them — browser/extension auto-translation (Chrome's
+             "Translate to French?", Google Translate) has been observed silently rewriting
+             rendered prices on /billing (e.g. "$9.99" -> "9,99 $"), which is unacceptable on a
+             billing page. `translate="no"` (W3C attribute) + this meta tag (Google's own
+             non-standard signal, needed because Chrome/Google Translate don't always honor the
+             attribute alone) together tell every major translator to leave this page untouched. --}}
+        <meta name="google" content="notranslate">
+
+        {{-- Founder attribution for search engines (Schema.org Organization/Person, JSON-LD) —
+             not rendered visually, read by crawlers only. --}}
+        <script type="application/ld+json">
+            {!! json_encode([
+                '@@context' => 'https://schema.org',
+                '@type' => 'Organization',
+                'name' => 'GetServiceFlow',
+                'url' => config('app.url'),
+                'founder' => [
+                    '@type' => 'Person',
+                    'name' => 'Abiola Romdone Eriola',
+                    'email' => 'contact.getserviceflow@gmail.com',
+                    'address' => [
+                        '@type' => 'PostalAddress',
+                        'addressLocality' => 'Porto-Novo',
+                        'addressRegion' => 'Ouando',
+                        'addressCountry' => 'BJ',
+                    ],
+                ],
+            ]) !!}
+        </script>
 
         {{-- Inline script to detect system dark mode preference and apply it immediately --}}
         <script>

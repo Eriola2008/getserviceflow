@@ -27,7 +27,7 @@ class EnsureAccountIsActive
         $user = $request->user();
 
         if (! $user || ! $this->context->hasContext()) {
-            abort(403, 'Compte ou contexte invalide.');
+            abort(403, 'Invalid account or context.');
         }
 
         $membership = OrganizationMember::query()
@@ -36,7 +36,7 @@ class EnsureAccountIsActive
             ->first();
 
         if (! $membership || ! $membership->isActive()) {
-            abort(403, 'Votre adhésion à cette organisation n\'est pas active.');
+            abort(403, 'Your membership in this organization is not active.');
         }
 
         return $next($request);

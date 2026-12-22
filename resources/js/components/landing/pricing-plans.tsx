@@ -1,13 +1,16 @@
 import { Link, usePage } from '@inertiajs/react';
 import { Check, X } from 'lucide-react';
+import { useState } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
-import { formatMoney } from '@/lib/currency';
+import { formatUsdPrice } from '@/lib/currency';
 import { useLandingLanguage } from '@/lib/landing-i18n';
 import { register } from '@/routes';
-import type { SubscriptionPlanDefinition, SubscriptionPlanId } from '@/types/billing';
+import type { RenewalDurationMonths, SubscriptionPlanDefinition, SubscriptionPlanId } from '@/types/billing';
+
+const DURATIONS: RenewalDurationMonths[] = [1, 3, 6];
 
 /**
  * Les trois mêmes cartes sont utilisées sur la page d'accueil (aperçu) et sur `/pricing`
@@ -18,6 +21,7 @@ export default function PricingPlans() {
     const { strings } = useLandingLanguage();
     const { subscriptionPlans, subscriptionTrialDays } = usePage().props;
     const copy = strings.pricing;
+    const [months, setMonths] = useState<RenewalDurationMonths>(1);
 
     const byId = (id: SubscriptionPlanId) => subscriptionPlans.find((plan) => plan.id === id);
     const starter = byId('starter');
@@ -62,23 +66,40 @@ export default function PricingPlans() {
 
     return (
         <div>
-            <div className="mx-auto mb-8 flex justify-center">
+            <div className="mx-auto mb-6 flex justify-center">
                 <Badge variant="outline" className="border-success/30 bg-success/10 text-success">
                     {copy.trialBadge.replace('14', String(subscriptionTrialDays))}
                 </Badge>
             </div>
 
+            <div className="mx-auto mb-8 flex justify-center gap-2">
+                {DURATIONS.map((duration) => (
+                    <Button
+                        key={duration}
+                        type="button"
+                        size="sm"
+                        variant={months === duration ? 'default' : 'outline'}
+                        onClick={() => setMonths(duration)}
+                        data-test={`pricing-duration-${duration}`}
+                    >
+                        {copy.durationLabels[duration]}
+                    </Button>
+                ))}
+            </div>
+
             <div className="mx-auto grid w-full max-w-5xl grid-cols-1 items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {cards.map(({ plan, tagline, badge, notIncluded }) => {
                     const isPopular = plan.is_most_popular;
+                    const total = plan.renewal_prices_usd[String(months)];
+                    const perMonthEquivalent = total / months;
 
                     return (
                         <Card
                             key={plan.id}
                             className={cn(
-                                'relative flex h-full flex-col',
+                                'glass-panel relative flex h-full flex-col transition-transform duration-300 hover:-translate-y-1',
                                 isPopular
-                                    ? 'border-success/40 shadow-lg lg:-translate-y-2 lg:scale-[1.04]'
+                                    ? 'border-success/40 shadow-lg lg:-translate-y-2 lg:scale-[1.04] lg:hover:-translate-y-3'
                                     : 'border-border/70',
                             )}
                         >
@@ -94,15 +115,20 @@ export default function PricingPlans() {
                             <CardHeader>
                                 <p className="text-sm font-semibold text-muted-foreground uppercase">{plan.label}</p>
                                 <div className="flex items-baseline gap-1">
-                                    <span className="text-4xl font-semibold tracking-tight text-foreground">
-                                        {plan.display_price
-                                            ? formatMoney(plan.display_price.amount, plan.display_price.currency)
-                                            : `$${plan.monthly_price_usd}`}
+                                    <span
+                                        key={months}
+                                        className="animate-price-pop text-4xl font-semibold tracking-tight text-foreground"
+                                    >
+                                        {formatUsdPrice(total)}
                                     </span>
-                                    <span className="text-sm text-muted-foreground">{copy.perMonth}</span>
+                                    <span className="text-sm text-muted-foreground">
+                                        {months === 1 ? copy.perMonth : copy.billedOnceSuffix}
+                                    </span>
                                 </div>
-                                {plan.display_price && !plan.display_price.is_real_paddle_price && (
-                                    <p className="text-xs text-muted-foreground">{copy.indicativePrice}</p>
+                                {months !== 1 && (
+                                    <p className="text-xs text-muted-foreground">
+                                        {formatUsdPrice(perMonthEquivalent)} {copy.perMonth}
+                                    </p>
                                 )}
                                 <p className="text-sm text-muted-foreground">{tagline}</p>
                             </CardHeader>
@@ -136,7 +162,10 @@ export default function PricingPlans() {
                             <CardFooter>
                                 <Button
                                     asChild
-                                    className={cn('w-full', isPopular && 'bg-success text-success-foreground hover:bg-success/90')}
+                                    className={cn(
+                                        'w-full transition-all duration-300 hover:scale-[1.03] hover:shadow-glow',
+                                        isPopular && 'bg-success text-success-foreground hover:bg-success/90',
+                                    )}
                                     variant={isPopular ? 'default' : 'outline'}
                                 >
                                     <Link href={register()}>{copy.cta}</Link>

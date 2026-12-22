@@ -1,6 +1,5 @@
 import { Link } from '@inertiajs/react';
 import AppLogoFull from '@/components/app-logo-full';
-import LanguageSwitcher from '@/components/landing/language-switcher';
 import { useLandingLanguage } from '@/lib/landing-i18n';
 
 function scrollToSection(id: string) {
@@ -34,7 +33,7 @@ export default function LandingFooter() {
                         </p>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-8 lg:col-span-6">
+                    <div className="grid grid-cols-3 gap-8 lg:col-span-6">
                         <div>
                             <h2 className="text-sm font-semibold text-foreground">
                                 {strings.footer.productHeading}
@@ -71,14 +70,40 @@ export default function LandingFooter() {
                                 ))}
                             </ul>
                         </div>
+
+                        <div>
+                            <h2 className="text-sm font-semibold text-foreground">
+                                {strings.footer.legalHeading}
+                            </h2>
+                            <ul className="mt-4 flex flex-col gap-3">
+                                {strings.footer.legalLinks.map((link) => (
+                                    <li key={link.href}>
+                                        <Link
+                                            href={link.href}
+                                            className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                                        >
+                                            {link.label}
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
                     </div>
                 </div>
 
-                <div className="mt-12 flex flex-col-reverse items-center gap-4 border-t pt-6 sm:flex-row sm:justify-between">
+                <div className="mt-12 flex flex-col-reverse items-center gap-2 border-t pt-6 sm:flex-row sm:justify-between">
                     <p className="text-xs text-muted-foreground">
                         © {new Date().getFullYear()} {strings.footer.copyright}
                     </p>
-                    <LanguageSwitcher />
+                    <div className="flex flex-col items-center gap-1 sm:items-end">
+                        <a
+                            href="mailto:support@getserviceflow.shop"
+                            className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                        >
+                            {strings.footer.contactEmail}
+                        </a>
+                        <p className="text-[10px] text-muted-foreground/50">{strings.footer.founderCredit}</p>
+                    </div>
                 </div>
             </div>
         </footer>

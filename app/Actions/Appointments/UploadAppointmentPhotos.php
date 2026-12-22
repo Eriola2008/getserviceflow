@@ -12,10 +12,15 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 /**
- * Phase 7.1 : dépôt de photos depuis le terrain. Disque `local` (privé, `config/filesystems.php`)
- * exclusivement — jamais `public`, jamais d'URL directement accessible. Nom de fichier TOUJOURS
- * généré côté serveur (UUID) : le nom d'origine n'est conservé qu'à titre d'affichage
- * (`original_filename`), jamais utilisé comme chemin de stockage.
+ * Phase 7.1 : dépôt de photos depuis le terrain. Toujours le disque PAR DÉFAUT de l'application
+ * (`config('filesystems.default')`, jamais un nom de disque en dur) — privé dans les deux cas
+ * (`local` en développement, ou `s3` avec un bucket non public en production sur un hébergeur à
+ * système de fichiers éphémère) : jamais `public`, jamais d'URL directement accessible, servi
+ * uniquement via `AppointmentPhotoController::show()` sous Policy. Chaque photo retient son disque
+ * réel (`disk`, voir ci-dessous) : changer `FILESYSTEM_DISK` plus tard ne casse jamais les photos
+ * déjà stockées sur l'ancien disque. Nom de fichier TOUJOURS généré côté serveur (UUID) : le nom
+ * d'origine n'est conservé qu'à titre d'affichage (`original_filename`), jamais utilisé comme
+ * chemin de stockage.
  */
 class UploadAppointmentPhotos
 {
@@ -25,11 +30,13 @@ class UploadAppointmentPhotos
      */
     public function handle(Appointment $appointment, array $files, User $actor, ?string $photoType = null): Collection
     {
-        $photos = collect($files)->map(function (UploadedFile $file) use ($appointment) {
+        $disk = (string) config('filesystems.default');
+
+        $photos = collect($files)->map(function (UploadedFile $file) use ($appointment, $disk) {
             $path = $file->storeAs(
                 "appointments/{$appointment->organization_id}/{$appointment->id}",
                 Str::uuid()->toString().'.'.$file->extension(),
-                'local',
+                $disk,
             );
 
             return [
@@ -40,11 +47,11 @@ class UploadAppointmentPhotos
             ];
         });
 
-        $created = DB::transaction(function () use ($appointment, $photos, $actor, $photoType) {
+        $created = DB::transaction(function () use ($appointment, $photos, $actor, $photoType, $disk) {
             $created = $photos->map(fn (array $photo) => AppointmentPhoto::create([
                 'appointment_id' => $appointment->id,
                 'uploaded_by' => $actor->id,
-                'disk' => 'local',
+                'disk' => $disk,
                 'photo_type' => $photoType,
                 ...$photo,
             ]));
@@ -55,7 +62,7 @@ class UploadAppointmentPhotos
                 'action' => 'appointment.photo_uploaded',
                 'subject_type' => Appointment::class,
                 'subject_id' => $appointment->id,
-                'description' => "{$created->count()} photo(s) ajoutée(s) à l'intervention « {$appointment->title} » par {$actor->name}",
+                'description' => "{$created->count()} photo(s) added to job \"{$appointment->title}\" by {$actor->name}",
             ]);
 
             return $created;

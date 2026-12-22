@@ -30,7 +30,7 @@ class CreateService
                 'action' => 'service.created',
                 'subject_type' => Service::class,
                 'subject_id' => $service->id,
-                'description' => "Service « {$service->name} » créé par {$user->name}",
+                'description' => "Service \"{$service->name}\" created by {$user->name}",
             ]);
 
             return $service;

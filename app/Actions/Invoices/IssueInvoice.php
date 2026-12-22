@@ -44,7 +44,7 @@ class IssueInvoice
 
             $locked->update([
                 'status' => InvoiceStatus::Issued,
-                'invoice_number' => sprintf('FACT-%d-%04d', $year, $sequence->current_number),
+                'invoice_number' => sprintf('INV-%d-%04d', $year, $sequence->current_number),
                 'issue_date' => now()->toDateString(),
                 'issued_at' => now(),
             ]);
@@ -55,7 +55,7 @@ class IssueInvoice
                 'action' => 'invoice.issued',
                 'subject_type' => Invoice::class,
                 'subject_id' => $locked->id,
-                'description' => "Facture {$locked->invoice_number} émise par {$actor->name}",
+                'description' => "Invoice {$locked->invoice_number} issued by {$actor->name}",
             ]);
 
             return $locked->fresh();

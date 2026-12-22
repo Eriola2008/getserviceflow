@@ -50,6 +50,10 @@ class HandleInertiaRequests extends Middleware
             'auth' => [
                 'user' => $request->user(),
             ],
+            // Léger (COUNT uniquement, jamais la liste elle-même) : la cloche de notifications
+            // affiche ce badge sur chaque page sans requête dédiée, et ne charge la liste complète
+            // qu'à l'ouverture du dropdown (voir NotificationController::index()).
+            'unreadNotificationsCount' => fn () => $request->user()?->unreadNotifications()->count() ?? 0,
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
             // Source UNIQUE des informations d'organisation active pour toute l'interface
             // (sidebar, en-têtes de page, etc.) — les contrôleurs de pages ne doivent jamais
@@ -65,12 +69,11 @@ class HandleInertiaRequests extends Middleware
             // global). Une valeur directe (non différée) verrait toujours un TenantContext non
             // résolu.
             'organization' => fn () => $this->activeOrganizationProp($request),
-            // Source UNIQUE des prix/limites des 3 formules (mission de finalisation, Partie 2,
-            // puis devises internationales) — la page d'accueil et `/pricing` consomment cette
-            // même prop plutôt que de dupliquer les chiffres en TypeScript. Différé en closure
-            // (comme `organization` ci-dessus) : la devise d'affichage dépend de l'organisation
-            // active de l'utilisateur, résolue seulement après le middleware `tenant`/`tenant.resolve`.
-            'subscriptionPlans' => fn () => SubscriptionPlan::catalog($request->user()?->activeOrganization()?->currency),
+            // Source UNIQUE des prix/limites des 3 formules (mission de finalisation, Partie 2)
+            // — la page d'accueil et `/pricing` consomment cette même prop plutôt que de
+            // dupliquer les chiffres en TypeScript. Toujours en USD (voir `SubscriptionPlan::catalog()`),
+            // jamais une conversion dans la devise de facturation propre de l'organisation.
+            'subscriptionPlans' => fn () => SubscriptionPlan::catalog(),
             'subscriptionTrialDays' => SubscriptionPlan::TRIAL_DAYS,
         ];
     }
