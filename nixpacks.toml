@@ -1,30 +1,28 @@
 # Railway build config (Nixpacks). Two providers needed: PHP (Laravel itself) and Node (only to
 # compile the Vite frontend assets at build time — nothing Node-based runs at request time, no
 # SSR server is configured in this app, confirmed via resources/js/ having no ssr.tsx entry).
+#
+# IMPORTANT: every array below uses the "..." merge placeholder, NEVER a full replacement.
+# The first deploy failed with "mkdir -p /app/node_modules/.cache: no active session" — root
+# cause confirmed via Nixpacks' own docs and multiple Railway community reports: fully replacing
+# [phases.setup]/[phases.install] (no "...") drops the node provider's own auto-detected install
+# step and its node_modules cache-mount registration, leaving a stale/never-initialized cache
+# mount that the later `npm run build` step then fails to attach to. Merging with "..." keeps
+# the provider's own (cache-mount-aware) `composer install`/`npm install`/`npm run build` steps
+# intact, and only ADDS what's actually missing (the extra PHP extensions below).
 providers = ["php", "node"]
 
 [phases.setup]
-nixPkgs = ["php84", "php84Extensions.pgsql", "php84Extensions.pdo_pgsql", "nodejs_22"]
-
-[phases.install]
-cmds = [
-    "composer install --no-dev --optimize-autoloader",
-    "npm install",
-]
-
-[phases.build]
-cmds = [
-    "npm run build",
-    "php artisan config:cache",
-    "php artisan route:cache",
-    # Safe by construction (DEPLOYMENT.md §3): only applies new migrations, never fresh/seed —
-    # run at build time so the running container is never serving traffic against a stale schema.
-    "php artisan migrate --force",
-]
+nixPkgs = ["...", "php84Extensions.pgsql", "php84Extensions.pdo_pgsql"]
 
 # `php artisan serve` is Laravel's own built-in server — reliable and sufficient to get a free
 # Railway deployment live. It's single-process, so it's not the most performance-optimized choice
 # under heavy concurrent traffic; if this site outgrows it, the upgrade path is Laravel Octane or
 # a PHP-FPM + Nginx setup, not a rewrite.
+#
+# migrate/config:cache/route:cache deliberately run HERE (container start), never during the
+# build: Railway's environment variables (DB_HOST, APP_KEY, etc., set in the service's Variables
+# tab) are injected at container start, not guaranteed available mid-build — caching config
+# against missing/wrong values at build time would silently bake in the wrong settings.
 [start]
-cmd = "php artisan serve --host=0.0.0.0 --port=$PORT"
+cmd = "php artisan migrate --force && php artisan config:cache && php artisan route:cache && php artisan serve --host=0.0.0.0 --port=$PORT"

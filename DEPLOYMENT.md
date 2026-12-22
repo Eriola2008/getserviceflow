@@ -228,6 +228,19 @@ already tells Railway exactly how to build and run this app (installs PHP +
 Node, builds the frontend, runs migrations safely, starts the server) — you
 don't need to configure that part by hand.
 
+**Known first-deploy failure, already fixed in this repo:** the very first
+deploy attempt failed with `mkdir -p /app/node_modules/.cache: no active
+session for ...`. Root cause: the original `nixpacks.toml` fully replaced
+Nixpacks' own auto-detected install steps instead of extending them, which
+drops the Node provider's cache-mount setup for `node_modules/.cache` —
+`npm run build` then fails trying to use a cache mount that was never
+properly initialized. Fixed by using Nixpacks' `"..."` merge syntax
+everywhere (see the comment at the top of `nixpacks.toml`) instead of
+replacing phases outright. If you still see this exact error after pulling
+this fix, also use Railway's deployment "⋮" menu → **Clear build cache**,
+then redeploy — this has resolved the same error for other users even when
+it was a one-off builder-side cache hiccup rather than a config mistake.
+
 **One-time setup:**
 1. Create a free [GitHub](https://github.com) account if you don't have one,
    create a new **private** repository, and push this code to it (the
