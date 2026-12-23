@@ -69,6 +69,14 @@ Route::get('/__diag', function () {
         'app_config_name' => config('app.name'),
         'app_config_env' => config('app.env'),
         'config_cache_file_exists' => file_exists(base_path('bootstrap/cache/config.php')),
+        'config_cache_mtime' => file_exists(base_path('bootstrap/cache/config.php'))
+            ? date('Y-m-d H:i:s', filemtime(base_path('bootstrap/cache/config.php')))
+            : null,
+        'app_php_mtime' => date('Y-m-d H:i:s', filemtime(base_path('config/app.php'))),
+        'web_php_mtime' => date('Y-m-d H:i:s', filemtime(base_path('routes/web.php'))),
+        'raw_config_app_php_md5' => md5_file(base_path('config/app.php')),
+        'git_head_file_exists' => file_exists(base_path('.git/HEAD')),
+        'container_now' => now()->toDateTimeString(),
     ]);
 });
 
