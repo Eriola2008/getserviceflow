@@ -19,7 +19,6 @@ use App\Http\Controllers\PaddleWebhookController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\SubscriptionPlanSelectionController;
-use Illuminate\Foundation\Vite;
 use Illuminate\Support\Facades\Route;
 
 // Servi par une route, jamais un fichier statique `public/sw.js` : `CACHE_VERSION` (voir
@@ -39,46 +38,6 @@ Route::get('/sw.js', function () {
         ->header('Content-Type', 'application/javascript')
         ->header('Cache-Control', 'no-cache, must-revalidate');
 })->name('service-worker');
-
-// Diagnostic temporaire (déploiement Railway/domaine personnalisé, 2026-12-23) : sera retiré dans
-// le commit qui applique le vrai correctif, une fois les en-têtes réels confirmés.
-Route::get('/__diag', function () {
-    $vite = app(Vite::class);
-
-    return response()->json([
-        'root' => request()->root(),
-        'asset_helper' => asset('build/assets/test.js'),
-        'url_to' => url('/'),
-        'url_generator_asset' => app('url')->asset('build/assets/test.js'),
-        'vite_asset' => rescue(fn () => (string) $vite('resources/js/app.tsx'), 'ERROR: '.'could not resolve'),
-        'host_header' => request()->getHost(),
-        'raw_host_server_var' => request()->server('HTTP_HOST'),
-        'x_forwarded_host' => request()->header('X-Forwarded-Host'),
-        'x_forwarded_proto' => request()->header('X-Forwarded-Proto'),
-        'x_forwarded_for' => request()->header('X-Forwarded-For'),
-        'app_url_config' => config('app.url'),
-        'app_asset_url_config' => config('app.asset_url'),
-        'env_asset_url' => env('ASSET_URL'),
-        'is_secure' => request()->isSecure(),
-        'trusted_proxies' => request()->getTrustedProxies(),
-        'config_cached' => app()->configurationIsCached(),
-        'routes_cached' => app()->routesAreCached(),
-        // Jamais 'key'/'previous_keys' (secret) : uniquement les clés non sensibles utiles au
-        // diagnostic, listées explicitement plutôt qu'un dump complet de config('app').
-        'app_config_keys_present' => array_keys(config('app')),
-        'app_config_name' => config('app.name'),
-        'app_config_env' => config('app.env'),
-        'config_cache_file_exists' => file_exists(base_path('bootstrap/cache/config.php')),
-        'config_cache_mtime' => file_exists(base_path('bootstrap/cache/config.php'))
-            ? date('Y-m-d H:i:s', filemtime(base_path('bootstrap/cache/config.php')))
-            : null,
-        'app_php_mtime' => date('Y-m-d H:i:s', filemtime(base_path('config/app.php'))),
-        'web_php_mtime' => date('Y-m-d H:i:s', filemtime(base_path('routes/web.php'))),
-        'raw_config_app_php_md5' => md5_file(base_path('config/app.php')),
-        'git_head_file_exists' => file_exists(base_path('.git/HEAD')),
-        'container_now' => now()->toDateTimeString(),
-    ]);
-});
 
 // `tenant.resolve` (résolution seule, jamais de rejet) : la sidebar/barre de navigation doit
 // connaître l'organisation active d'un visiteur déjà connecté sur ces deux pages publiques

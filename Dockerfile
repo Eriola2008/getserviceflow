@@ -61,14 +61,19 @@ RUN composer install --no-dev --optimize-autoloader --no-interaction --no-script
 
 # Build-only placeholder environment — NEVER the real one. The real secrets live exclusively in
 # Railway's Variables tab, injected as real environment variables when the container actually
-# starts, never baked into this image. This placeholder exists only so `package:discover` below
-# has a bootable Laravel app to work with — it never touches a database. Laravel's dotenv loader
-# never overrides a REAL environment variable that's already set, so this is always safely
-# superseded by Railway's real variables at runtime; not a security risk to leave in the image.
-# Must come AFTER composer install, never before: `php artisan` itself needs
-# `vendor/autoload.php`, which only exists once composer has actually finished (caught by
-# testing this locally before pushing — an earlier version of this file had this backwards).
-RUN cp .env.example .env && php artisan key:generate --force && php artisan package:discover --ansi
+# starts. This placeholder exists only so `package:discover` below has a bootable Laravel app to
+# work with — it never touches a database. Laravel's dotenv loader never overrides a REAL
+# environment variable that's already set, so in principle this is always safely superseded by
+# Railway's real variables at runtime — but a real production incident (DB_HOST resolving to
+# 127.0.0.1/DB_DATABASE to "serviceflow", EXACTLY this placeholder's values, despite Railway's
+# real DB_* variables being confirmed set) showed that trusting that precedence alone isn't
+# enough: `rm .env` below removes the file from the final image entirely, right after the one
+# command that actually needs it, so there is no placeholder left to ever read, by any means, at
+# runtime — Laravel then has no choice but to rely purely on real environment variables. Must
+# come AFTER composer install, never before: `php artisan` itself needs `vendor/autoload.php`,
+# which only exists once composer has actually finished (caught by testing this locally before
+# pushing — an earlier version of this file had this backwards).
+RUN cp .env.example .env && php artisan key:generate --force && php artisan package:discover --ansi && rm .env
 
 RUN npm ci && WAYFINDER_SKIP=true npm run build && rm -rf node_modules
 
@@ -83,12 +88,22 @@ EXPOSE 8080
 # Laravel-10-shaped) config/app.php's content — `providers`/`aliases`/`asset_url`/`frontend_url`
 # keys that don't exist anywhere in this repository's actual config/app.php (confirmed by hashing
 # the real on-disk file, which matched git exactly) — and `APP_ENV` resolving to the `.env.example`
-# placeholder's `local` default instead of Railway's real variables. Root cause not fully
-# provable without Railway shell access, but matches a leftover/persisted cache file surviving
-# across deploys. No `config:cache`/`route:cache` here anymore: at this app's traffic volume the
-# parse-on-every-request cost is negligible, and it's not worth re-introducing a cache that has
-# already caused a real, hard-to-diagnose production outage once.
+# placeholder's `local` default instead of Railway's real variables. No `config:cache`/
+# `route:cache` here anymore: at this app's traffic volume the parse-on-every-request cost is
+# negligible, and it's not worth re-introducing a cache that has already caused a real,
+# hard-to-diagnose production outage once.
+#
+# The guard right before `migrate` turns "every page 500s with a cryptic Postgres connection
+# error" into an immediate, readable failure IN RAILWAY'S OWN DEPLOY LOGS the moment DB_HOST is
+# missing or still the loopback default — exactly the symptom from the incident above (DB_HOST
+# resolving to 127.0.0.1 despite Railway's dashboard allegedly having a real value set). This
+# can never produce a false positive against a real Postgres: `postgres.railway.internal` (or
+# any real host) never equals "127.0.0.1" or an empty string.
 CMD php artisan config:clear \
     && php artisan route:clear \
+    && if [ -z "$DB_HOST" ] || [ "$DB_HOST" = "127.0.0.1" ]; then \
+        echo "FATAL: DB_HOST is '$DB_HOST' — not a real Postgres host. Set it in Railway's Variables tab for THIS service (not the Postgres service) and redeploy." >&2; \
+        exit 1; \
+    fi \
     && php artisan migrate --force \
     && php artisan serve --host=0.0.0.0 --port=${PORT:-8080}
