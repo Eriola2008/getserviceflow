@@ -8,13 +8,11 @@ use App\Http\Middleware\HandleAppearance;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\ResolveClientTenantContext;
 use App\Http\Middleware\ResolveOrganizationContext;
-use Illuminate\Encryption\Encrypter;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
 
@@ -26,35 +24,6 @@ return Application::configure(basePath: dirname(__DIR__))
         then: function (): void {
             Route::middleware('web')
                 ->group(__DIR__.'/../routes/admin.php');
-
-            // Diagnostic temporaire (incident Railway DB_HOST, 2026-12-23) : volontairement SANS
-            // le groupe 'web' (pas de session/CSRF/cookies chiffrés) pour isoler strictement la
-            // connexion DB, et avec son propre try/catch pour renvoyer l'erreur réelle quel que
-            // soit APP_DEBUG — jamais de mot de passe dans la réponse. À retirer une fois
-            // l'incident résolu.
-            Route::get('/__diag', function () {
-                $result = ['db_host' => env('DB_HOST'), 'db_port' => env('DB_PORT'), 'db_database' => env('DB_DATABASE')];
-
-                try {
-                    DB::connection()->getPdo();
-                    $result['db_connection'] = 'OK';
-                } catch (Throwable $e) {
-                    $result['db_connection'] = 'FAILED';
-                    $result['db_error'] = $e->getMessage();
-                }
-
-                try {
-                    $result['app_key_set'] = ! empty(config('app.key'));
-                    $result['encrypt_test'] = (new Encrypter(
-                        base64_decode(substr(config('app.key'), 7)),
-                        config('app.cipher'),
-                    ))->encrypt('test') !== null ? 'OK' : 'FAILED';
-                } catch (Throwable $e) {
-                    $result['encrypt_test'] = 'FAILED: '.$e->getMessage();
-                }
-
-                return response()->json($result);
-            });
         },
     )
     ->withMiddleware(function (Middleware $middleware): void {
