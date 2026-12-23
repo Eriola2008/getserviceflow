@@ -14,6 +14,9 @@ export type Customer = {
     created_by: number | null;
     created_at: string;
     updated_at: string;
+    // Portail client (2026-12-23) : présent uniquement sur customers/edit (CustomerController::edit()),
+    // jamais sur la liste — `password` lui-même n'est jamais sérialisé (voir Customer::$hidden côté modèle).
+    has_portal_access?: boolean;
     can: {
         update: boolean;
         archive: boolean;

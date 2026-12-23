@@ -219,7 +219,7 @@ store.form = storeForm
 
 /**
 * @see \App\Http\Controllers\CustomerController::edit
-* @see app/Http/Controllers/CustomerController.php:104
+* @see app/Http/Controllers/CustomerController.php:110
 * @route '/customers/{customer}/edit'
 */
 export const edit = (args: { customer: string | number } | [customer: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -234,7 +234,7 @@ edit.definition = {
 
 /**
 * @see \App\Http\Controllers\CustomerController::edit
-* @see app/Http/Controllers/CustomerController.php:104
+* @see app/Http/Controllers/CustomerController.php:110
 * @route '/customers/{customer}/edit'
 */
 edit.url = (args: { customer: string | number } | [customer: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -261,7 +261,7 @@ edit.url = (args: { customer: string | number } | [customer: string | number ] |
 
 /**
 * @see \App\Http\Controllers\CustomerController::edit
-* @see app/Http/Controllers/CustomerController.php:104
+* @see app/Http/Controllers/CustomerController.php:110
 * @route '/customers/{customer}/edit'
 */
 edit.get = (args: { customer: string | number } | [customer: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -271,7 +271,7 @@ edit.get = (args: { customer: string | number } | [customer: string | number ] |
 
 /**
 * @see \App\Http\Controllers\CustomerController::edit
-* @see app/Http/Controllers/CustomerController.php:104
+* @see app/Http/Controllers/CustomerController.php:110
 * @route '/customers/{customer}/edit'
 */
 edit.head = (args: { customer: string | number } | [customer: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -281,7 +281,7 @@ edit.head = (args: { customer: string | number } | [customer: string | number ] 
 
 /**
 * @see \App\Http\Controllers\CustomerController::edit
-* @see app/Http/Controllers/CustomerController.php:104
+* @see app/Http/Controllers/CustomerController.php:110
 * @route '/customers/{customer}/edit'
 */
 const editForm = (args: { customer: string | number } | [customer: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -291,7 +291,7 @@ const editForm = (args: { customer: string | number } | [customer: string | numb
 
 /**
 * @see \App\Http\Controllers\CustomerController::edit
-* @see app/Http/Controllers/CustomerController.php:104
+* @see app/Http/Controllers/CustomerController.php:110
 * @route '/customers/{customer}/edit'
 */
 editForm.get = (args: { customer: string | number } | [customer: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -301,7 +301,7 @@ editForm.get = (args: { customer: string | number } | [customer: string | number
 
 /**
 * @see \App\Http\Controllers\CustomerController::edit
-* @see app/Http/Controllers/CustomerController.php:104
+* @see app/Http/Controllers/CustomerController.php:110
 * @route '/customers/{customer}/edit'
 */
 editForm.head = (args: { customer: string | number } | [customer: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -318,7 +318,7 @@ edit.form = editForm
 
 /**
 * @see \App\Http\Controllers\CustomerController::update
-* @see app/Http/Controllers/CustomerController.php:115
+* @see app/Http/Controllers/CustomerController.php:124
 * @route '/customers/{customer}'
 */
 export const update = (args: { customer: string | number } | [customer: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -333,7 +333,7 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\CustomerController::update
-* @see app/Http/Controllers/CustomerController.php:115
+* @see app/Http/Controllers/CustomerController.php:124
 * @route '/customers/{customer}'
 */
 update.url = (args: { customer: string | number } | [customer: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -360,7 +360,7 @@ update.url = (args: { customer: string | number } | [customer: string | number ]
 
 /**
 * @see \App\Http\Controllers\CustomerController::update
-* @see app/Http/Controllers/CustomerController.php:115
+* @see app/Http/Controllers/CustomerController.php:124
 * @route '/customers/{customer}'
 */
 update.patch = (args: { customer: string | number } | [customer: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -370,7 +370,7 @@ update.patch = (args: { customer: string | number } | [customer: string | number
 
 /**
 * @see \App\Http\Controllers\CustomerController::update
-* @see app/Http/Controllers/CustomerController.php:115
+* @see app/Http/Controllers/CustomerController.php:124
 * @route '/customers/{customer}'
 */
 const updateForm = (args: { customer: string | number } | [customer: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -385,7 +385,7 @@ const updateForm = (args: { customer: string | number } | [customer: string | nu
 
 /**
 * @see \App\Http\Controllers\CustomerController::update
-* @see app/Http/Controllers/CustomerController.php:115
+* @see app/Http/Controllers/CustomerController.php:124
 * @route '/customers/{customer}'
 */
 updateForm.patch = (args: { customer: string | number } | [customer: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -402,7 +402,7 @@ update.form = updateForm
 
 /**
 * @see \App\Http\Controllers\CustomerController::archive
-* @see app/Http/Controllers/CustomerController.php:140
+* @see app/Http/Controllers/CustomerController.php:155
 * @route '/customers/{customer}/archive'
 */
 export const archive = (args: { customer: string | number } | [customer: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -417,7 +417,7 @@ archive.definition = {
 
 /**
 * @see \App\Http\Controllers\CustomerController::archive
-* @see app/Http/Controllers/CustomerController.php:140
+* @see app/Http/Controllers/CustomerController.php:155
 * @route '/customers/{customer}/archive'
 */
 archive.url = (args: { customer: string | number } | [customer: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -444,7 +444,7 @@ archive.url = (args: { customer: string | number } | [customer: string | number 
 
 /**
 * @see \App\Http\Controllers\CustomerController::archive
-* @see app/Http/Controllers/CustomerController.php:140
+* @see app/Http/Controllers/CustomerController.php:155
 * @route '/customers/{customer}/archive'
 */
 archive.post = (args: { customer: string | number } | [customer: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -454,7 +454,7 @@ archive.post = (args: { customer: string | number } | [customer: string | number
 
 /**
 * @see \App\Http\Controllers\CustomerController::archive
-* @see app/Http/Controllers/CustomerController.php:140
+* @see app/Http/Controllers/CustomerController.php:155
 * @route '/customers/{customer}/archive'
 */
 const archiveForm = (args: { customer: string | number } | [customer: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -464,7 +464,7 @@ const archiveForm = (args: { customer: string | number } | [customer: string | n
 
 /**
 * @see \App\Http\Controllers\CustomerController::archive
-* @see app/Http/Controllers/CustomerController.php:140
+* @see app/Http/Controllers/CustomerController.php:155
 * @route '/customers/{customer}/archive'
 */
 archiveForm.post = (args: { customer: string | number } | [customer: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -476,7 +476,7 @@ archive.form = archiveForm
 
 /**
 * @see \App\Http\Controllers\CustomerController::restore
-* @see app/Http/Controllers/CustomerController.php:153
+* @see app/Http/Controllers/CustomerController.php:168
 * @route '/customers/{customer}/restore'
 */
 export const restore = (args: { customer: string | number } | [customer: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -491,7 +491,7 @@ restore.definition = {
 
 /**
 * @see \App\Http\Controllers\CustomerController::restore
-* @see app/Http/Controllers/CustomerController.php:153
+* @see app/Http/Controllers/CustomerController.php:168
 * @route '/customers/{customer}/restore'
 */
 restore.url = (args: { customer: string | number } | [customer: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -518,7 +518,7 @@ restore.url = (args: { customer: string | number } | [customer: string | number 
 
 /**
 * @see \App\Http\Controllers\CustomerController::restore
-* @see app/Http/Controllers/CustomerController.php:153
+* @see app/Http/Controllers/CustomerController.php:168
 * @route '/customers/{customer}/restore'
 */
 restore.post = (args: { customer: string | number } | [customer: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -528,7 +528,7 @@ restore.post = (args: { customer: string | number } | [customer: string | number
 
 /**
 * @see \App\Http\Controllers\CustomerController::restore
-* @see app/Http/Controllers/CustomerController.php:153
+* @see app/Http/Controllers/CustomerController.php:168
 * @route '/customers/{customer}/restore'
 */
 const restoreForm = (args: { customer: string | number } | [customer: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -538,7 +538,7 @@ const restoreForm = (args: { customer: string | number } | [customer: string | n
 
 /**
 * @see \App\Http\Controllers\CustomerController::restore
-* @see app/Http/Controllers/CustomerController.php:153
+* @see app/Http/Controllers/CustomerController.php:168
 * @route '/customers/{customer}/restore'
 */
 restoreForm.post = (args: { customer: string | number } | [customer: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

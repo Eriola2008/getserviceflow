@@ -6,6 +6,7 @@ use App\Http\Middleware\EnsureSubscriptionAllowsWrites;
 use App\Http\Middleware\EnsureSubscriptionPlanChosen;
 use App\Http\Middleware\HandleAppearance;
 use App\Http\Middleware\HandleInertiaRequests;
+use App\Http\Middleware\ResolveClientTenantContext;
 use App\Http\Middleware\ResolveOrganizationContext;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -63,6 +64,10 @@ return Application::configure(basePath: dirname(__DIR__))
             // Correction explicite (audit permissions, Partie 2.1) : formule obligatoirement
             // choisie avant tout accès au reste du produit — voir la classe.
             'subscription.plan.required' => EnsureSubscriptionPlanChosen::class,
+            // Portail client (voir config/auth.php, guard 'customer') : résout le contexte tenant
+            // à partir du Customer connecté lui-même, jamais d'une session organisationnelle
+            // propriétaire/équipe.
+            'tenant.client' => ResolveClientTenantContext::class,
         ]);
 
         $middleware->appendToGroup('tenant', [

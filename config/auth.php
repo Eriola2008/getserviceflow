@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Customer;
 use App\Models\PlatformAdmin;
 use App\Models\User;
 
@@ -50,6 +51,16 @@ return [
             'driver' => 'session',
             'provider' => 'platform_admins',
         ],
+
+        // Portail client (demande du porteur du projet, 2026-12-23) : même principe d'isolation
+        // totale que 'platform' ci-dessus — un `Customer` authentifié sur CE guard ne satisfait
+        // jamais le middleware `auth` par défaut (provider différent), donc ne peut jamais
+        // atteindre une route propriétaire/équipe même en forgeant une session. Réciproquement,
+        // un owner/employé connecté sur 'web' ne satisfait jamais `auth:customer`.
+        'customer' => [
+            'driver' => 'session',
+            'provider' => 'customers',
+        ],
     ],
 
     /*
@@ -78,6 +89,15 @@ return [
         'platform_admins' => [
             'driver' => 'eloquent',
             'model' => PlatformAdmin::class,
+        ],
+
+        // Driver personnalisé (voir AppServiceProvider::configureCustomerAuthProvider et
+        // App\Auth\CustomerUserProvider) : `Customer` applique le même Global Scope fail-closed
+        // que tout autre modèle tenant, un provider 'eloquent' standard ne pourrait donc jamais
+        // retrouver un client, ni au login ni sur les requêtes suivantes.
+        'customers' => [
+            'driver' => 'customer_tenant_aware',
+            'model' => Customer::class,
         ],
 
         // 'users' => [

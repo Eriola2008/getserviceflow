@@ -75,6 +75,12 @@ class CustomerController extends Controller
         // consentement a été recueilli, pas seulement s'il l'a été.
         $attributes['photo_consent_at'] = $request->boolean('photo_consent') ? now() : null;
 
+        // Portail client (2026-12-23) : un champ laissé vide ne doit jamais devenir un mot de
+        // passe hashé vide — absence de clé = `Customer::password` reste `null` (pas d'accès).
+        if (($attributes['password'] ?? '') === '') {
+            unset($attributes['password']);
+        }
+
         try {
             $action->handle($request->user(), $attributes, $request->boolean('confirm_duplicate'));
         } catch (DuplicateCustomerDetectedException $exception) {
@@ -108,7 +114,10 @@ class CustomerController extends Controller
         Gate::authorize('update', $customer);
 
         return Inertia::render('customers/edit', [
-            'customer' => $customer,
+            'customer' => [
+                ...$customer->toArray(),
+                'has_portal_access' => $customer->hasPortalAccess(),
+            ],
         ]);
     }
 
@@ -122,6 +131,12 @@ class CustomerController extends Controller
         $attributes['photo_consent_at'] = $request->boolean('photo_consent')
             ? ($customer->photo_consent_at ?? now())
             : null;
+
+        // Portail client (2026-12-23) : laisser ce champ vide en édition ne retire JAMAIS un accès
+        // déjà accordé — seul un nouveau mot de passe non vide le modifie.
+        if (($attributes['password'] ?? '') === '') {
+            unset($attributes['password']);
+        }
 
         try {
             $action->handle($customer, $attributes, $request->user(), $request->boolean('confirm_duplicate'));

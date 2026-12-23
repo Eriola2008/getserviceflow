@@ -28,7 +28,7 @@ use Illuminate\Support\Facades\DB;
 class CreateCustomer
 {
     /**
-     * @param  array{name: string, email?: string|null, phone?: string|null, address?: string|null, notes?: string|null}  $attributes
+     * @param  array{name: string, email?: string|null, phone?: string|null, address?: string|null, notes?: string|null, password?: string}  $attributes
      */
     public function handle(User $user, array $attributes, bool $confirmDuplicate = false): Customer
     {

@@ -7,6 +7,7 @@ use App\Models\Organization;
 use App\Models\OrganizationMember;
 use App\Models\User;
 use App\Support\TenantContext;
+use Illuminate\Support\Facades\Hash;
 
 function makeOwnerForCustomerController(): array
 {
@@ -88,6 +89,61 @@ it('creates a customer with a sequential customer number and logs the activity',
         ->and($customer->customer_number)->toBe('CL-0001')
         ->and($customer->status->value)->toBe('active')
         ->and(ActivityLog::where('action', 'customer.created')->where('subject_id', $customer->id)->exists())->toBeTrue();
+});
+
+it('grants client portal access when a password is supplied at creation', function () {
+    [, $owner] = makeOwnerForCustomerController();
+
+    $this->actingAs($owner)->post(route('customers.store'), [
+        'name' => 'Clean Partners LLC',
+        'email' => 'contact@cleanpartners.test',
+        'password' => 'a-strong-password',
+    ]);
+
+    $customer = Customer::where('name', 'Clean Partners LLC')->first();
+
+    expect($customer->hasPortalAccess())->toBeTrue()
+        ->and(Hash::check('a-strong-password', $customer->password))->toBeTrue();
+});
+
+it('never grants client portal access when the password field is left blank at creation', function () {
+    [, $owner] = makeOwnerForCustomerController();
+
+    $this->actingAs($owner)->post(route('customers.store'), [
+        'name' => 'Clean Partners LLC',
+    ]);
+
+    expect(Customer::where('name', 'Clean Partners LLC')->first()->hasPortalAccess())->toBeFalse();
+});
+
+it('leaving the password field blank on update never revokes an already-granted portal access', function () {
+    [$organization, $owner] = makeOwnerForCustomerController();
+    $customer = Customer::factory()->create([
+        'organization_id' => $organization->id,
+        'password' => 'the-original-password',
+    ]);
+    $originalHash = $customer->password;
+
+    $this->actingAs($owner)->patch(route('customers.update', $customer->id), [
+        'name' => $customer->name,
+    ])->assertRedirect(route('customers.index'));
+
+    expect($customer->fresh()->password)->toBe($originalHash);
+});
+
+it('updates the client portal password when a new one is supplied', function () {
+    [$organization, $owner] = makeOwnerForCustomerController();
+    $customer = Customer::factory()->create([
+        'organization_id' => $organization->id,
+        'password' => 'the-original-password',
+    ]);
+
+    $this->actingAs($owner)->patch(route('customers.update', $customer->id), [
+        'name' => $customer->name,
+        'password' => 'a-brand-new-password',
+    ])->assertRedirect(route('customers.index'));
+
+    expect(Hash::check('a-brand-new-password', $customer->fresh()->password))->toBeTrue();
 });
 
 it('increments the customer number sequentially within the same organization', function () {

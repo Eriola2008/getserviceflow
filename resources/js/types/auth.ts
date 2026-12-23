@@ -10,8 +10,18 @@ export type User = {
     [key: string]: unknown;
 };
 
+// Portail client (2026-12-23) : forme minimale réellement partagée par HandleInertiaRequests
+// (jamais le type `Customer` complet de resources/js/types/customer.ts, qui porte des champs —
+// `can`, `organization_id` — absents de ce qu'expose `$request->user('customer')`).
+export type AuthenticatedCustomer = {
+    id: number;
+    name: string;
+    email: string | null;
+};
+
 export type Auth = {
     user: User;
+    customer: AuthenticatedCustomer | null;
 };
 
 export type Passkey = {

@@ -1,0 +1,73 @@
+import { Link, router, usePage } from '@inertiajs/react';
+import { LogOut } from 'lucide-react';
+import AppLogoIcon from '@/components/app-logo-icon';
+import { Button } from '@/components/ui/button';
+import appointments from '@/routes/client/appointments';
+import contracts from '@/routes/client/contracts';
+import invoices from '@/routes/client/invoices';
+import { dashboard, logout } from '@/routes/client';
+import { cn } from '@/lib/utils';
+
+const NAV_ITEMS = [
+    { label: 'Dashboard', href: dashboard() },
+    { label: 'Appointments', href: appointments.index() },
+    { label: 'Contracts', href: contracts.index() },
+    { label: 'Invoices', href: invoices.index() },
+];
+
+/**
+ * Portail client (demande du porteur du projet, 2026-12-23) : layout entièrement distinct
+ * d'`AppLayout` (voir resources/js/app.tsx) — pas de sidebar, pas de lien Dashboard propriétaire,
+ * pas de lien Membres de l'équipe, pas d'accès aux autres clients. Un client connecté sur le
+ * guard `customer` ne doit avoir AUCUN chemin de navigation vers l'espace propriétaire/équipe.
+ */
+export default function ClientLayout({ children }: { children: React.ReactNode }) {
+    const page = usePage();
+    const { auth } = page.props;
+    const { url } = page;
+
+    return (
+        <div className="min-h-svh bg-background">
+            <header className="border-b">
+                <div className="mx-auto flex max-w-4xl items-center justify-between gap-4 px-6 py-4">
+                    <div className="flex items-center gap-2 font-medium">
+                        <AppLogoIcon className="size-6" />
+                        <span>Client Portal</span>
+                    </div>
+
+                    <nav className="flex items-center gap-1">
+                        {NAV_ITEMS.map((item) => (
+                            <Link
+                                key={item.label}
+                                href={item.href}
+                                className={cn(
+                                    'rounded-md px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-foreground',
+                                    url === item.href.url && 'bg-accent text-foreground',
+                                )}
+                            >
+                                {item.label}
+                            </Link>
+                        ))}
+                    </nav>
+
+                    <div className="flex items-center gap-3">
+                        <span className="text-sm text-muted-foreground">
+                            {auth.customer?.name}
+                        </span>
+                        <Button
+                            variant="outline"
+                            size="sm"
+                            data-test="client-logout-button"
+                            onClick={() => router.post(logout().url)}
+                        >
+                            <LogOut className="size-4" />
+                            Log out
+                        </Button>
+                    </div>
+                </div>
+            </header>
+
+            <main className="mx-auto max-w-4xl px-6 py-8">{children}</main>
+        </div>
+    );
+}

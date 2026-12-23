@@ -2,10 +2,14 @@
 
 namespace App\Providers;
 
+use App\Auth\CustomerUserProvider;
 use App\Notifications\WelcomeNotification;
 use App\Support\TenantContext;
 use Carbon\CarbonImmutable;
 use Illuminate\Auth\Events\Registered;
+use Illuminate\Auth\Middleware\Authenticate;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
@@ -31,6 +35,36 @@ class AppServiceProvider extends ServiceProvider
         $this->configureDefaults();
         $this->configureTenantGates();
         $this->configureAuthEvents();
+        $this->configureCustomerAuthProvider();
+        $this->configureAuthRedirects();
+    }
+
+    /**
+     * Sans ceci, `Authenticate::redirectTo()` renvoie `null` et le handler d'exceptions par
+     * défaut de Laravel retombe sur `route('login')` EN DUR (la page de connexion propriétaire)
+     * pour n'importe quel guard non authentifié — y compris `customer`. Un client déconnecté
+     * atterrirait alors sur le formulaire de connexion propriétaire au lieu du sien
+     * (`/client/login`), ce qui est à la fois trompeur et jamais ce qui a été demandé.
+     */
+    protected function configureAuthRedirects(): void
+    {
+        Authenticate::redirectUsing(fn (Request $request) => $request->is('client', 'client/*')
+            ? route('client.login')
+            : route('login'));
+    }
+
+    /**
+     * `Customer` (portail client) applique le même Global Scope fail-closed que tout autre modèle
+     * tenant (`BelongsToOrganization`) — sans ce provider dédié, le guard `customer` ne pourrait
+     * jamais retrouver un client ni au login ni sur les requêtes suivantes. Voir
+     * `App\Auth\CustomerUserProvider` pour le détail.
+     */
+    protected function configureCustomerAuthProvider(): void
+    {
+        Auth::provider('customer_tenant_aware', fn ($app, array $config) => new CustomerUserProvider(
+            $app['hash'],
+            $config['model'],
+        ));
     }
 
     /**

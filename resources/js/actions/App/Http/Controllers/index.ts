@@ -18,6 +18,7 @@ import PaymentController from './PaymentController'
 import BillingController from './BillingController'
 import PaddleWebhookController from './PaddleWebhookController'
 import Settings from './Settings'
+import Client from './Client'
 
 const Controllers = {
     DashboardController: Object.assign(DashboardController, DashboardController),
@@ -40,6 +41,7 @@ const Controllers = {
     BillingController: Object.assign(BillingController, BillingController),
     PaddleWebhookController: Object.assign(PaddleWebhookController, PaddleWebhookController),
     Settings: Object.assign(Settings, Settings),
+    Client: Object.assign(Client, Client),
 }
 
 export default Controllers

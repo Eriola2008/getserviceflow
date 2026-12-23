@@ -233,3 +233,4 @@ Route::middleware(['auth', 'tenant'])->group(function () {
 Route::post('paddle/webhook', [PaddleWebhookController::class, 'handle'])->name('paddle.webhook');
 
 require __DIR__.'/settings.php';
+require __DIR__.'/client.php';

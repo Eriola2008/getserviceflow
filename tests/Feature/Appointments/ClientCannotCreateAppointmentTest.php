@@ -8,14 +8,17 @@ use App\Models\OrganizationMember;
 use App\Models\Service;
 use App\Models\User;
 use App\Support\TenantContext;
-use Illuminate\Contracts\Auth\Authenticatable;
 
 /**
- * Audit explicite (priorité 1, mission "audit complet") : ServiceFlow n'a pas de portail client et
- * ne doit jamais en avoir — `Customer` est une fiche enregistrée par l'entreprise, jamais un compte
- * pouvant se connecter. Ce fichier démontre par la preuve (pas par lecture de code) que :
+ * Audit explicite (priorité 1, mission "audit complet"), mis à jour pour le Portail Client
+ * (demande du porteur du projet, 2026-12-23) : `Customer` implémente désormais `Authenticatable`
+ * pour pouvoir se connecter sur son propre guard `customer` (voir `config/auth.php`) — mais cette
+ * capacité reste entièrement cloisonnée du produit propriétaire/équipe. Ce fichier démontre par la
+ * preuve (pas par lecture de code) que :
  *
- *   1. `Customer` ne peut structurellement pas s'authentifier (pas de guard, pas de mot de passe).
+ *   1. Un `Customer` authentifié sur le guard `customer` ne satisfait jamais le middleware `auth`
+ *      par défaut (guard `web`) : aucune route propriétaire/équipe n'est jamais atteignable, même
+ *      en forgeant directement une session sur ce guard.
  *   2. Un utilisateur authentifié SANS aucune adhésion à l'organisation ne peut pas créer de
  *      mission, même par requête HTTP directe (GET du formulaire ET POST du store), avec un 403
  *      propre (jamais une redirection masquant simplement le bouton côté React).
@@ -58,13 +61,25 @@ afterEach(function () {
     app(TenantContext::class)->markUnresolved();
 });
 
-it('cannot authenticate Customer as a user: it is a plain record, not an Authenticatable account', function () {
-    expect(Customer::class)->not->toImplement(Authenticatable::class);
+it('cannot reach owner/team routes as a Customer: the customer guard is fully isolated from the web guard', function () {
+    $customer = Customer::factory()->create(['password' => 'a-portal-password']);
 
-    $customer = Customer::factory()->create();
+    // Même avec le portail client activé sur ce compte, une session authentifiée sur le guard
+    // 'customer' ne doit jamais satisfaire le middleware `auth` par défaut (guard 'web') qui
+    // protège les routes propriétaire/équipe — providers distincts (`config/auth.php`), donc
+    // structurellement impossible, pas seulement une question d'autorisation applicative.
+    // `actingAs($customer, 'customer')` appelle en interne `Auth::shouldUse('customer')`, un pur
+    // raccourci de test qui change le guard PAR DÉFAUT pour le reste du test — jamais ce qui se
+    // passe réellement en production (chaque requête HTTP y repart du guard par défaut 'web'
+    // configuré dans auth.php). On restaure explicitement ce défaut juste après pour que
+    // l'assertion ci-dessous reflète fidèlement le comportement réel.
+    $this->actingAs($customer, 'customer');
+    $this->app['auth']->shouldUse('web');
 
-    expect($customer->getAttributes())->not->toHaveKey('password')
-        ->and(method_exists($customer, 'getAuthPassword'))->toBeFalse();
+    $this->get(route('appointments.create'))->assertRedirect(route('login'));
+
+    expect(auth('web')->check())->toBeFalse()
+        ->and(auth('customer')->check())->toBeTrue();
 });
 
 it('denies an authenticated user with no organization membership from viewing or submitting the appointment creation form', function () {

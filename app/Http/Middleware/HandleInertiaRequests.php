@@ -48,12 +48,23 @@ class HandleInertiaRequests extends Middleware
             ...parent::share($request),
             'name' => config('app.name'),
             'auth' => [
-                'user' => $request->user(),
+                // Portail client (2026-12-23) : TOUJOURS `user('web')` explicite, jamais
+                // `user()` seul. Le middleware `Authenticate` (`auth:customer` sur les routes du
+                // portail) appelle en interne `Auth::shouldUse('customer')` dès que ce guard
+                // s'authentifie — ce qui change le guard PAR DÉFAUT pour le reste de CETTE
+                // requête HTTP réelle (pas seulement un raccourci de test). Un `user()` non
+                // qualifié ici renverrait alors le `Customer`, pas `null`, et ferait planter
+                // `unreadNotifications()` juste en dessous (méthode inexistante sur `Customer`).
+                'user' => $request->user('web'),
+                // Prop partagée distincte de `user` ci-dessus : un Customer connecté sur le
+                // guard `customer` n'est jamais mélangé avec `user`, pour qu'aucune page ne
+                // puisse confondre les deux identités par accident.
+                'customer' => $request->user('customer'),
             ],
             // Léger (COUNT uniquement, jamais la liste elle-même) : la cloche de notifications
             // affiche ce badge sur chaque page sans requête dédiée, et ne charge la liste complète
             // qu'à l'ouverture du dropdown (voir NotificationController::index()).
-            'unreadNotificationsCount' => fn () => $request->user()?->unreadNotifications()->count() ?? 0,
+            'unreadNotificationsCount' => fn () => $request->user('web')?->unreadNotifications()->count() ?? 0,
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
             // Source UNIQUE des informations d'organisation active pour toute l'interface
             // (sidebar, en-têtes de page, etc.) — les contrôleurs de pages ne doivent jamais
@@ -83,7 +94,30 @@ class HandleInertiaRequests extends Middleware
      */
     private function activeOrganizationProp(Request $request): ?array
     {
-        $user = $request->user();
+        $customer = $request->user('customer');
+
+        // Portail client (2026-12-23) : un `Customer` connaît sa propre organisation directement
+        // (`organization_id`), jamais via une adhésion à choisir — `role`/`canManage*` restent
+        // sans objet pour un client, donc `null`/`false`, jamais un concept propriétaire importé
+        // par erreur. Ceci alimente notamment `useOrganizationTimezone()`, consommé par les pages
+        // du portail client comme par celles du propriétaire.
+        if ($customer instanceof Customer) {
+            return [
+                'id' => $customer->organization_id,
+                'name' => $customer->organization->name,
+                'timezone' => $customer->organization->timezone,
+                'role' => null,
+                'canManageCollaborators' => false,
+                'canManageCustomers' => false,
+                'canManageServices' => false,
+                'canManageContracts' => false,
+                'canManageAppointments' => false,
+                'canManageChecklists' => false,
+                'canManageInvoices' => false,
+            ];
+        }
+
+        $user = $request->user('web');
 
         if (! $user instanceof User) {
             return null;

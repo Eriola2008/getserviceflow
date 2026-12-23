@@ -1,10 +1,13 @@
 import { Head, Link, useForm } from '@inertiajs/react';
-import { TriangleAlert } from 'lucide-react';
+import { KeyRound, TriangleAlert } from 'lucide-react';
+import { useState } from 'react';
 import CustomerController from '@/actions/App/Http/Controllers/CustomerController';
 import { CustomerStatusBadge } from '@/components/customers/customer-status-badge';
 import Heading from '@/components/heading';
 import InputError from '@/components/input-error';
+import PasswordInput from '@/components/password-input';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -21,6 +24,8 @@ type Props = {
 };
 
 export default function CustomersEdit({ customer, duplicateWarning }: Props) {
+    const [showPortalAccess, setShowPortalAccess] = useState(customer.has_portal_access ?? false);
+
     const form = useForm({
         name: customer.name,
         email: customer.email ?? '',
@@ -28,6 +33,7 @@ export default function CustomersEdit({ customer, duplicateWarning }: Props) {
         address: customer.address ?? '',
         notes: customer.notes ?? '',
         photo_consent: customer.photo_consent_at !== null,
+        password: '',
     });
 
     function submit(confirmDuplicate: boolean) {
@@ -141,6 +147,49 @@ export default function CustomersEdit({ customer, duplicateWarning }: Props) {
                                     cleaned areas to be taken, to verify the
                                     work performed.
                                 </Label>
+                            </div>
+
+                            <div className="space-y-2 rounded-md border p-4">
+                                {showPortalAccess ? (
+                                    <div className="grid gap-2">
+                                        <div className="flex items-center gap-2">
+                                            <Label htmlFor="password">
+                                                Client portal password
+                                            </Label>
+                                            {customer.has_portal_access && (
+                                                <Badge variant="success">Access enabled</Badge>
+                                            )}
+                                        </div>
+                                        <PasswordInput
+                                            id="password"
+                                            value={form.data.password}
+                                            onChange={(event) =>
+                                                form.setData('password', event.target.value)
+                                            }
+                                            placeholder={
+                                                customer.has_portal_access
+                                                    ? 'Leave blank to keep the current password'
+                                                    : 'At least 8 characters'
+                                            }
+                                        />
+                                        <InputError message={form.errors.password} />
+                                        <p className="text-sm text-muted-foreground">
+                                            {customer.has_portal_access
+                                                ? 'This customer can already sign in at /client/login. Set a new password here to change it.'
+                                                : 'Set a password so this customer can sign in at /client/login with their email to track their own appointments, contracts and invoices.'}
+                                        </p>
+                                    </div>
+                                ) : (
+                                    <Button
+                                        type="button"
+                                        variant="outline"
+                                        onClick={() => setShowPortalAccess(true)}
+                                        data-test="give-customer-access-button"
+                                    >
+                                        <KeyRound />
+                                        Give customer access
+                                    </Button>
+                                )}
                             </div>
 
                             {duplicateWarning && duplicateWarning.matches.length > 0 && (
