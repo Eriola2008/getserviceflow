@@ -1,8 +1,13 @@
-# Single-stage by necessity, not oversight: this app's `npm run build` shells out to
-# `php artisan wayfinder:generate` (@laravel/vite-plugin-wayfinder, verified by reading its
-# source) to generate typed routes from the real Laravel route definitions — so PHP, Composer's
-# installed vendor/, and a bootable app MUST already exist before the frontend build step runs.
-# A clean "Node-only" build stage copied from a multi-stage Dockerfile tutorial would fail here.
+# `npm run build` normally shells out to `php artisan wayfinder:generate --with-form`
+# (@laravel/vite-plugin-wayfinder) to generate typed routes from Laravel's real route
+# definitions — this failed in this exact isolated Docker build step (no DB reachable, unlike a
+# real dev machine or CI with a provisioned Postgres service) even with a placeholder .env/APP_KEY
+# present. Fixed at the source (vite.config.ts, WAYFINDER_SKIP) rather than papering over it here:
+# WAYFINDER_SKIP=true below skips that plugin entirely during this build, relying on
+# resources/js/actions|routes|wayfinder/ already being committed to the repo (removed from
+# .gitignore for exactly this reason) and current as of the last `npm run build` run locally —
+# regenerate and commit them again after any route change, the same way you'd commit any other
+# generated-but-tracked file.
 #
 # If a build on Railway still shows a `composer install` command WITHOUT `--no-dev` (or any
 # step that doesn't appear below at all), Railway is not actually building from this file —
@@ -54,17 +59,16 @@ RUN composer install --no-dev --optimize-autoloader --no-interaction --no-script
 
 # Build-only placeholder environment — NEVER the real one. The real secrets live exclusively in
 # Railway's Variables tab, injected as real environment variables when the container actually
-# starts, never baked into this image. This placeholder exists only so the artisan commands
-# below (package:discover, wayfinder:generate inside `npm run build` next) have a bootable
-# Laravel app to work with — none of them touch a database. Laravel's dotenv loader never
-# overrides a REAL environment variable that's already set, so this is always safely superseded
-# by Railway's real variables at runtime; not a security risk to leave in the image. Must come
-# AFTER composer install, never before: `php artisan` itself needs `vendor/autoload.php`, which
-# only exists once composer has actually finished (caught by testing this locally before
-# pushing — the previous version of this file had this backwards).
+# starts, never baked into this image. This placeholder exists only so `package:discover` below
+# has a bootable Laravel app to work with — it never touches a database. Laravel's dotenv loader
+# never overrides a REAL environment variable that's already set, so this is always safely
+# superseded by Railway's real variables at runtime; not a security risk to leave in the image.
+# Must come AFTER composer install, never before: `php artisan` itself needs
+# `vendor/autoload.php`, which only exists once composer has actually finished (caught by
+# testing this locally before pushing — an earlier version of this file had this backwards).
 RUN cp .env.example .env && php artisan key:generate --force && php artisan package:discover --ansi
 
-RUN npm ci && npm run build && rm -rf node_modules
+RUN npm ci && WAYFINDER_SKIP=true npm run build && rm -rf node_modules
 
 EXPOSE 8080
 

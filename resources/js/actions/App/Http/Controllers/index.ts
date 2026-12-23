@@ -1,0 +1,45 @@
+import DashboardController from './DashboardController'
+import OrganizationCreationController from './OrganizationCreationController'
+import NotificationController from './NotificationController'
+import SubscriptionPlanSelectionController from './SubscriptionPlanSelectionController'
+import InvitationAcceptanceController from './InvitationAcceptanceController'
+import OrganizationController from './OrganizationController'
+import OrganizationMemberController from './OrganizationMemberController'
+import OrganizationInvitationController from './OrganizationInvitationController'
+import CustomerController from './CustomerController'
+import ServiceController from './ServiceController'
+import ChecklistController from './ChecklistController'
+import ContractController from './ContractController'
+import AppointmentController from './AppointmentController'
+import AppointmentPhotoController from './AppointmentPhotoController'
+import AppointmentReportController from './AppointmentReportController'
+import InvoiceController from './InvoiceController'
+import PaymentController from './PaymentController'
+import BillingController from './BillingController'
+import PaddleWebhookController from './PaddleWebhookController'
+import Settings from './Settings'
+
+const Controllers = {
+    DashboardController: Object.assign(DashboardController, DashboardController),
+    OrganizationCreationController: Object.assign(OrganizationCreationController, OrganizationCreationController),
+    NotificationController: Object.assign(NotificationController, NotificationController),
+    SubscriptionPlanSelectionController: Object.assign(SubscriptionPlanSelectionController, SubscriptionPlanSelectionController),
+    InvitationAcceptanceController: Object.assign(InvitationAcceptanceController, InvitationAcceptanceController),
+    OrganizationController: Object.assign(OrganizationController, OrganizationController),
+    OrganizationMemberController: Object.assign(OrganizationMemberController, OrganizationMemberController),
+    OrganizationInvitationController: Object.assign(OrganizationInvitationController, OrganizationInvitationController),
+    CustomerController: Object.assign(CustomerController, CustomerController),
+    ServiceController: Object.assign(ServiceController, ServiceController),
+    ChecklistController: Object.assign(ChecklistController, ChecklistController),
+    ContractController: Object.assign(ContractController, ContractController),
+    AppointmentController: Object.assign(AppointmentController, AppointmentController),
+    AppointmentPhotoController: Object.assign(AppointmentPhotoController, AppointmentPhotoController),
+    AppointmentReportController: Object.assign(AppointmentReportController, AppointmentReportController),
+    InvoiceController: Object.assign(InvoiceController, InvoiceController),
+    PaymentController: Object.assign(PaymentController, PaymentController),
+    BillingController: Object.assign(BillingController, BillingController),
+    PaddleWebhookController: Object.assign(PaddleWebhookController, PaddleWebhookController),
+    Settings: Object.assign(Settings, Settings),
+}
+
+export default Controllers

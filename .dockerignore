@@ -11,9 +11,12 @@ public/build
 public/hot
 public/storage
 bootstrap/ssr
-resources/js/actions
-resources/js/routes
-resources/js/wayfinder
+
+# resources/js/actions|routes|wayfinder deliberately NOT excluded here, unlike .gitignore's
+# equivalent entries which were just removed: the Docker build skips regenerating them (see
+# vite.config.ts, WAYFINDER_SKIP) because running `php artisan wayfinder:generate` mid-build
+# needs more than this isolated build step reliably has (DB reachability, etc.) — it needs these
+# already-committed, already-current files to actually be present in the build context instead.
 
 storage/logs
 storage/framework/cache
