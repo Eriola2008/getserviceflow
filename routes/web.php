@@ -19,6 +19,7 @@ use App\Http\Controllers\PaddleWebhookController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\SubscriptionPlanSelectionController;
+use Illuminate\Foundation\Vite;
 use Illuminate\Support\Facades\Route;
 
 // Servi par une route, jamais un fichier statique `public/sw.js` : `CACHE_VERSION` (voir
@@ -42,7 +43,7 @@ Route::get('/sw.js', function () {
 // Diagnostic temporaire (déploiement Railway/domaine personnalisé, 2026-12-23) : sera retiré dans
 // le commit qui applique le vrai correctif, une fois les en-têtes réels confirmés.
 Route::get('/__diag', function () {
-    $vite = app(\Illuminate\Foundation\Vite::class);
+    $vite = app(Vite::class);
 
     return response()->json([
         'root' => request()->root(),
@@ -62,6 +63,12 @@ Route::get('/__diag', function () {
         'trusted_proxies' => request()->getTrustedProxies(),
         'config_cached' => app()->configurationIsCached(),
         'routes_cached' => app()->routesAreCached(),
+        // Jamais 'key'/'previous_keys' (secret) : uniquement les clés non sensibles utiles au
+        // diagnostic, listées explicitement plutôt qu'un dump complet de config('app').
+        'app_config_keys_present' => array_keys(config('app')),
+        'app_config_name' => config('app.name'),
+        'app_config_env' => config('app.env'),
+        'config_cache_file_exists' => file_exists(base_path('bootstrap/cache/config.php')),
     ]);
 });
 
