@@ -74,12 +74,21 @@ RUN npm ci && WAYFINDER_SKIP=true npm run build && rm -rf node_modules
 
 EXPOSE 8080
 
-# migrate/config:cache/route:cache deliberately run HERE (container start), never during the
-# `docker build` above: Railway's real environment variables (DB_HOST, APP_KEY, etc., set in the
-# service's Variables tab) are only injected when the container starts, never during the
-# isolated build step — caching config against the placeholder .env above would silently bake in
-# the wrong settings if done at build time instead.
-CMD php artisan migrate --force \
-    && php artisan config:cache \
-    && php artisan route:cache \
+# migrate deliberately runs HERE (container start), never during the `docker build` above:
+# Railway's real environment variables (DB_HOST, APP_KEY, etc., set in the service's Variables
+# tab) are only injected when the container starts, never during the isolated build step.
+#
+# `config:clear`/`route:clear` run FIRST, unconditionally, before anything else: a stale
+# `bootstrap/cache/config.php` was found in production containing an entirely different (older,
+# Laravel-10-shaped) config/app.php's content — `providers`/`aliases`/`asset_url`/`frontend_url`
+# keys that don't exist anywhere in this repository's actual config/app.php (confirmed by hashing
+# the real on-disk file, which matched git exactly) — and `APP_ENV` resolving to the `.env.example`
+# placeholder's `local` default instead of Railway's real variables. Root cause not fully
+# provable without Railway shell access, but matches a leftover/persisted cache file surviving
+# across deploys. No `config:cache`/`route:cache` here anymore: at this app's traffic volume the
+# parse-on-every-request cost is negligible, and it's not worth re-introducing a cache that has
+# already caused a real, hard-to-diagnose production outage once.
+CMD php artisan config:clear \
+    && php artisan route:clear \
+    && php artisan migrate --force \
     && php artisan serve --host=0.0.0.0 --port=${PORT:-8080}
