@@ -39,6 +39,23 @@ Route::get('/sw.js', function () {
         ->header('Cache-Control', 'no-cache, must-revalidate');
 })->name('service-worker');
 
+// Diagnostic temporaire (déploiement Railway/domaine personnalisé, 2026-12-23) : sera retiré dans
+// le commit qui applique le vrai correctif, une fois les en-têtes réels confirmés.
+Route::get('/__diag', function () {
+    return response()->json([
+        'root' => request()->root(),
+        'asset' => asset('build/assets/test.js'),
+        'host_header' => request()->getHost(),
+        'raw_host_server_var' => request()->server('HTTP_HOST'),
+        'x_forwarded_host' => request()->header('X-Forwarded-Host'),
+        'x_forwarded_proto' => request()->header('X-Forwarded-Proto'),
+        'x_forwarded_for' => request()->header('X-Forwarded-For'),
+        'app_url_config' => config('app.url'),
+        'is_secure' => request()->isSecure(),
+        'trusted_proxies' => request()->getTrustedProxies(),
+    ]);
+});
+
 // `tenant.resolve` (résolution seule, jamais de rejet) : la sidebar/barre de navigation doit
 // connaître l'organisation active d'un visiteur déjà connecté sur ces deux pages publiques
 // aussi — mais jamais de middleware `auth`/`tenant` complet, un visiteur anonyme doit toujours
