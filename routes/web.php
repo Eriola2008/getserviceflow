@@ -42,17 +42,26 @@ Route::get('/sw.js', function () {
 // Diagnostic temporaire (déploiement Railway/domaine personnalisé, 2026-12-23) : sera retiré dans
 // le commit qui applique le vrai correctif, une fois les en-têtes réels confirmés.
 Route::get('/__diag', function () {
+    $vite = app(\Illuminate\Foundation\Vite::class);
+
     return response()->json([
         'root' => request()->root(),
-        'asset' => asset('build/assets/test.js'),
+        'asset_helper' => asset('build/assets/test.js'),
+        'url_to' => url('/'),
+        'url_generator_asset' => app('url')->asset('build/assets/test.js'),
+        'vite_asset' => rescue(fn () => (string) $vite('resources/js/app.tsx'), 'ERROR: '.'could not resolve'),
         'host_header' => request()->getHost(),
         'raw_host_server_var' => request()->server('HTTP_HOST'),
         'x_forwarded_host' => request()->header('X-Forwarded-Host'),
         'x_forwarded_proto' => request()->header('X-Forwarded-Proto'),
         'x_forwarded_for' => request()->header('X-Forwarded-For'),
         'app_url_config' => config('app.url'),
+        'app_asset_url_config' => config('app.asset_url'),
+        'env_asset_url' => env('ASSET_URL'),
         'is_secure' => request()->isSecure(),
         'trusted_proxies' => request()->getTrustedProxies(),
+        'config_cached' => app()->configurationIsCached(),
+        'routes_cached' => app()->routesAreCached(),
     ]);
 });
 
