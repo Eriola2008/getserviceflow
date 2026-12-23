@@ -13,6 +13,7 @@ use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -25,6 +26,19 @@ return Application::configure(basePath: dirname(__DIR__))
         },
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Railway (comme Heroku/Vercel) termine le TLS sur son propre edge et transmet la requête
+        // en HTTP interne avec un en-tête `X-Forwarded-Proto: https` — sans ceci, Laravel croit
+        // chaque requête non sécurisée (`$request->isSecure()` renvoie `false`), ce qui casse le
+        // flag `Secure` des cookies de session et peut générer des URLs `http://` dans les
+        // réponses. L'adresse IP du edge Railway n'est pas fixe/documentée publiquement (contrairement
+        // à un reverse proxy interne connu), donc on fait confiance à `*` plutôt qu'à une liste
+        // d'IP — standard pour ce type de PaaS.
+        $middleware->trustProxies(at: '*', headers: SymfonyRequest::HEADER_X_FORWARDED_FOR
+            | SymfonyRequest::HEADER_X_FORWARDED_HOST
+            | SymfonyRequest::HEADER_X_FORWARDED_PORT
+            | SymfonyRequest::HEADER_X_FORWARDED_PROTO
+            | SymfonyRequest::HEADER_X_FORWARDED_AWS_ELB);
+
         $middleware->encryptCookies(except: ['appearance', 'sidebar_state']);
 
         // Appel serveur-à-serveur (Paddle -> ServiceFlow) : aucun jeton CSRF Laravel n'est jamais
