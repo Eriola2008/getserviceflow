@@ -163,7 +163,11 @@ return [
     'features' => [
         Features::registration(),
         Features::resetPasswords(),
-        Features::emailVerification(),
+        // Features::emailVerification() retiré (2026-12-23) : voir le commentaire sur
+        // App\Models\User — MAIL_MAILER=log en production ne livrait jamais le lien de
+        // vérification, bloquant tout nouvel utilisateur sur /email/verify. Retirer cette ligne
+        // désactive aussi les routes /email/verify* elles-mêmes (Fortify ne les enregistre que
+        // si cette feature est activée, voir vendor/laravel/fortify/routes/routes.php).
         Features::twoFactorAuthentication([
             'confirm' => true,
             'confirmPassword' => true,

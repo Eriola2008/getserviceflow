@@ -5,7 +5,6 @@ namespace App\Models;
 use App\Enums\OrganizationRole;
 use App\Support\TenantContext;
 use Database\Factories\UserFactory;
-use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -33,7 +32,13 @@ use Laravel\Sanctum\HasApiTokens;
  */
 #[Fillable(['name', 'email', 'password'])]
 #[Hidden(['password', 'two_factor_secret', 'two_factor_recovery_codes', 'remember_token'])]
-class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
+// Correction explicite (demande du porteur du projet, 2026-12-23) : vérification d'email
+// désactivée — MAIL_MAILER=log en production ne livrait jamais le lien de vérification,
+// bloquant tout nouvel utilisateur sur /email/verify sans issue. `implements MustVerifyEmail`
+// retiré (jamais seulement le middleware `verified`, qui resterait sinon appliqué par Fortify
+// via cette interface) — voir aussi config/fortify.php (Features::emailVerification() retiré)
+// et routes/web.php|settings.php (middleware `verified` retiré de tous les groupes de routes).
+class User extends Authenticatable implements PasskeyUser
 {
     /** @use HasFactory<UserFactory> */
     use HasApiTokens, HasFactory, Notifiable, PasskeyAuthenticatable, TwoFactorAuthenticatable;

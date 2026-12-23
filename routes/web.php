@@ -58,14 +58,14 @@ Route::inertia('/refund-policy', 'legal/refund-policy')->name('legal.refund-poli
 // `tenant.resolve` (résolution seule, jamais de rejet) : permet à la barre latérale de connaître
 // l'organisation active et le rôle de l'utilisateur sur toute page authentifiée, y compris celles
 // qui ne sont pas elles-mêmes tenant-aware.
-Route::middleware(['auth', 'verified', 'tenant.resolve', 'subscription.plan.required'])->group(function () {
+Route::middleware(['auth', 'tenant.resolve', 'subscription.plan.required'])->group(function () {
     Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
 });
 
 // Création d'une organisation : volontairement hors du groupe `tenant` (l'utilisateur n'en a pas
 // encore). Ne permet jamais de rejoindre une organisation existante par identifiant — seule une
 // organisation neuve est créée ici, avec l'utilisateur courant comme owner.
-Route::middleware(['auth', 'verified'])->group(function () {
+Route::middleware(['auth'])->group(function () {
     Route::get('organization/new', [OrganizationCreationController::class, 'create'])->name('organization.create');
     Route::post('organization/new', [OrganizationCreationController::class, 'store'])->name('organization.store');
 });
@@ -73,7 +73,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 // Cloche de notifications (mission notifications) : accessible dès l'inscription, avant même la
 // création d'une organisation (`WelcomeNotification`) — jamais `tenant`/`tenant.resolve`, une
 // notification appartient à une personne, jamais à un tenant.
-Route::middleware(['auth', 'verified'])->prefix('notifications')->name('notifications.')->group(function () {
+Route::middleware(['auth'])->prefix('notifications')->name('notifications.')->group(function () {
     Route::get('/', [NotificationController::class, 'index'])->name('index');
     Route::post('{notification}/read', [NotificationController::class, 'markAsRead'])->name('read');
     Route::post('read-all', [NotificationController::class, 'markAllAsRead'])->name('read-all');
@@ -84,7 +84,7 @@ Route::middleware(['auth', 'verified'])->prefix('notifications')->name('notifica
 // (jamais `tenant` complet) : l'organisation n'a encore aucun abonnement à ce stade, un `tenant`
 // complet la rejetterait via `EnsureSubscriptionAllowsWrites` pour les écritures. Jamais dans le
 // groupe `subscription.plan.required` ci-dessous, pour ne jamais se rediriger elle-même en boucle.
-Route::middleware(['auth', 'verified', 'tenant.resolve'])->group(function () {
+Route::middleware(['auth', 'tenant.resolve'])->group(function () {
     Route::get('organization/plan', [SubscriptionPlanSelectionController::class, 'create'])->name('organization.plan.create');
     Route::post('organization/plan', [SubscriptionPlanSelectionController::class, 'store'])->name('organization.plan.store');
 });
@@ -96,7 +96,7 @@ Route::middleware(['throttle:12,1'])->group(function () {
     Route::post('invitations/{token}/accept', [InvitationAcceptanceController::class, 'accept'])->name('invitations.accept');
 });
 
-Route::middleware(['auth', 'verified', 'tenant'])->prefix('organization')->group(function () {
+Route::middleware(['auth', 'tenant'])->prefix('organization')->group(function () {
     Route::get('/', [OrganizationController::class, 'edit'])->name('organization.edit');
     Route::patch('/', [OrganizationController::class, 'update'])->name('organization.update');
 
@@ -118,7 +118,7 @@ Route::middleware(['auth', 'verified', 'tenant'])->prefix('organization')->group
 
 // Phase 4 — Gestion des clients (customers). Groupe distinct de `organization/*` : les clients
 // sont une ressource métier à part entière, pas une sous-ressource de l'organisation.
-Route::middleware(['auth', 'verified', 'tenant'])->prefix('customers')->name('customers.')->group(function () {
+Route::middleware(['auth', 'tenant'])->prefix('customers')->name('customers.')->group(function () {
     Route::get('/', [CustomerController::class, 'index'])->name('index');
     Route::get('create', [CustomerController::class, 'create'])->name('create');
     Route::post('/', [CustomerController::class, 'store'])->name('store');
@@ -130,7 +130,7 @@ Route::middleware(['auth', 'verified', 'tenant'])->prefix('customers')->name('cu
 
 // Phase 6 — Catalogue de services. Groupe distinct de `customers/*` : un service est une
 // ressource métier à part entière (03_DATABASE_SCHEMA.md §5).
-Route::middleware(['auth', 'verified', 'tenant'])->prefix('services')->name('services.')->group(function () {
+Route::middleware(['auth', 'tenant'])->prefix('services')->name('services.')->group(function () {
     Route::get('/', [ServiceController::class, 'index'])->name('index');
     Route::get('create', [ServiceController::class, 'create'])->name('create');
     Route::post('/', [ServiceController::class, 'store'])->name('store');
@@ -142,7 +142,7 @@ Route::middleware(['auth', 'verified', 'tenant'])->prefix('services')->name('ser
 
 // Phase 8 — Catalogue de checklists. Même patron de lecture que `services` : employee en lecture
 // seule, owner/manager en gestion (04_SECURITY_AND_PERMISSIONS.md §3.1).
-Route::middleware(['auth', 'verified', 'tenant'])->prefix('checklists')->name('checklists.')->group(function () {
+Route::middleware(['auth', 'tenant'])->prefix('checklists')->name('checklists.')->group(function () {
     Route::get('/', [ChecklistController::class, 'index'])->name('index');
     Route::get('create', [ChecklistController::class, 'create'])->name('create');
     Route::post('/', [ChecklistController::class, 'store'])->name('store');
@@ -154,7 +154,7 @@ Route::middleware(['auth', 'verified', 'tenant'])->prefix('checklists')->name('c
 
 // Phase 6 — Gestion des contrats. `employee` n'a aucun accès à ce groupe
 // (04_SECURITY_AND_PERMISSIONS.md §3.1), contrairement à `services` qui lui reste lisible.
-Route::middleware(['auth', 'verified', 'tenant'])->prefix('contracts')->name('contracts.')->group(function () {
+Route::middleware(['auth', 'tenant'])->prefix('contracts')->name('contracts.')->group(function () {
     Route::get('/', [ContractController::class, 'index'])->name('index');
     Route::get('create', [ContractController::class, 'create'])->name('create');
     Route::post('/', [ContractController::class, 'store'])->name('store');
@@ -170,7 +170,7 @@ Route::middleware(['auth', 'verified', 'tenant'])->prefix('contracts')->name('co
 // Phase 7 — Planification et interventions. `employee` conserve un accès restreint : lecture
 // limitée à ses propres affectations (filtré en contrôleur) et transitions de statut bornées à
 // in_progress/completed sur ses interventions (04_SECURITY_AND_PERMISSIONS.md, AppointmentPolicy).
-Route::middleware(['auth', 'verified', 'tenant'])->prefix('appointments')->name('appointments.')->group(function () {
+Route::middleware(['auth', 'tenant'])->prefix('appointments')->name('appointments.')->group(function () {
     Route::get('/', [AppointmentController::class, 'index'])->name('index');
     Route::get('calendar', [AppointmentController::class, 'calendar'])->name('calendar');
     Route::get('create', [AppointmentController::class, 'create'])->name('create');
@@ -200,7 +200,7 @@ Route::middleware(['auth', 'verified', 'tenant'])->prefix('appointments')->name(
 
 // Phase 9 — Facturation. `employee` n'a aucun accès à ce groupe (04_SECURITY_AND_PERMISSIONS.md
 // §3.1 « Gestion des factures »/« Gestion des paiements » : FULL owner/FULL manager/NONE employee).
-Route::middleware(['auth', 'verified', 'tenant'])->prefix('invoices')->name('invoices.')->group(function () {
+Route::middleware(['auth', 'tenant'])->prefix('invoices')->name('invoices.')->group(function () {
     Route::get('/', [InvoiceController::class, 'index'])->name('index');
     Route::get('create', [InvoiceController::class, 'create'])->name('create');
     Route::post('/', [InvoiceController::class, 'store'])->name('store');
@@ -213,12 +213,12 @@ Route::middleware(['auth', 'verified', 'tenant'])->prefix('invoices')->name('inv
     Route::post('{invoice}/payments', [InvoiceController::class, 'recordPayment'])->name('payments.store');
 });
 
-Route::middleware(['auth', 'verified', 'tenant'])->prefix('payments')->name('payments.')->group(function () {
+Route::middleware(['auth', 'tenant'])->prefix('payments')->name('payments.')->group(function () {
     Route::get('/', [PaymentController::class, 'index'])->name('index');
 });
 
 // Mission Paddle — owner uniquement (même restriction que /organization, Gate::allows('manage-organization')).
-Route::middleware(['auth', 'verified', 'tenant'])->group(function () {
+Route::middleware(['auth', 'tenant'])->group(function () {
     Route::get('billing', [BillingController::class, 'index'])->name('billing.index');
 
     // Redirection Paddle (`settings.successUrl` du checkout overlay) après un paiement — jamais la

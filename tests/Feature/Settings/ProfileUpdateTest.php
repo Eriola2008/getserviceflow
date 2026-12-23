@@ -40,7 +40,10 @@ class ProfileUpdateTest extends TestCase
 
         $this->assertSame('Test User', $user->name);
         $this->assertSame('test@example.com', $user->email);
-        $this->assertNull($user->email_verified_at);
+        // Email verification is disabled (2026-12-23, see App\Models\User) — changing the email
+        // no longer resets email_verified_at, since there's no re-verification flow to send
+        // the user through anymore.
+        $this->assertNotNull($user->email_verified_at);
     }
 
     public function test_email_is_stored_in_lowercase_so_the_user_can_still_log_in()
