@@ -47,6 +47,8 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 # .dockerignore excludes .env/.env.production/.git/vendor/node_modules/etc — see that file.
 COPY . .
+RUN mkdir -p storage/framework/sessions storage/framework/views storage/framework/cache/data storage/app/public bootstrap/cache \
+    && chmod -R 775 storage bootstrap/cache
 
 # --no-dev: never install Pest/PHPUnit/Larastan/Pint in the production image — this app's own
 # tests already ran in CI before this code was pushed, they have no reason to exist on the
