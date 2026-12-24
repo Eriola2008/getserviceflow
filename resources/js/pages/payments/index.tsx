@@ -40,11 +40,11 @@ type Props = {
 };
 
 const PAYMENT_METHOD_LABELS: Record<PaymentMethodValue, string> = {
-    cash: 'Cash',
-    bank_transfer: 'Bank transfer',
-    cheque: 'Cheque',
+    cash: 'Espèces',
+    bank_transfer: 'Virement bancaire',
+    cheque: 'Chèque',
     mobile_money: 'Mobile Money',
-    other: 'Other',
+    other: 'Autre',
 };
 
 export default function PaymentsIndex({ payments, customers, filters }: Props) {
@@ -60,12 +60,12 @@ export default function PaymentsIndex({ payments, customers, filters }: Props) {
 
     return (
         <>
-            <Head title="Payments" />
+            <Head title="Paiements" />
 
             <div className="space-y-6">
                 <Heading
-                    title="Payments"
-                    description="History of recorded payments, across all invoices"
+                    title="Paiements"
+                    description="Historique des paiements enregistrés, toutes factures confondues"
                 />
 
                 <div className="flex flex-wrap items-center gap-4">
@@ -82,11 +82,11 @@ export default function PaymentsIndex({ payments, customers, filters }: Props) {
                         }
                     >
                         <SelectTrigger className="w-48">
-                            <SelectValue placeholder="Customer" />
+                            <SelectValue placeholder="Client" />
                         </SelectTrigger>
                         <SelectContent>
                             <SelectItem value="all">
-                                All customers
+                                Tous les clients
                             </SelectItem>
                             {customers.map((customer) => (
                                 <SelectItem
@@ -108,10 +108,10 @@ export default function PaymentsIndex({ payments, customers, filters }: Props) {
                         }
                     >
                         <SelectTrigger className="w-48">
-                            <SelectValue placeholder="Payment method" />
+                            <SelectValue placeholder="Méthode de paiement" />
                         </SelectTrigger>
                         <SelectContent>
-                            <SelectItem value="all">All methods</SelectItem>
+                            <SelectItem value="all">Toutes les méthodes</SelectItem>
                             {(
                                 Object.keys(
                                     PAYMENT_METHOD_LABELS,
@@ -128,14 +128,13 @@ export default function PaymentsIndex({ payments, customers, filters }: Props) {
                 <Card>
                     <CardHeader>
                         <CardTitle>
-                            {payments.total} payment
-                            {payments.total === 1 ? '' : 's'}
+                            {payments.total} paiement{payments.total === 1 ? '' : 's'}
                         </CardTitle>
                     </CardHeader>
                     <CardContent className="px-0">
                         {payments.data.length === 0 && (
                             <p className="h-24 content-center text-center text-muted-foreground">
-                                No payments yet.
+                                Aucun paiement pour le moment.
                             </p>
                         )}
 
@@ -144,14 +143,14 @@ export default function PaymentsIndex({ payments, customers, filters }: Props) {
                                 <TableHeader>
                                     <TableRow>
                                         <TableHead className="pl-6">
-                                            Reference
+                                            Référence
                                         </TableHead>
-                                        <TableHead>Customer</TableHead>
-                                        <TableHead>Invoice</TableHead>
+                                        <TableHead>Client</TableHead>
+                                        <TableHead>Facture</TableHead>
                                         <TableHead>Date</TableHead>
-                                        <TableHead>Amount</TableHead>
+                                        <TableHead>Montant</TableHead>
                                         <TableHead className="pr-6">
-                                            Method
+                                            Méthode
                                         </TableHead>
                                     </TableRow>
                                 </TableHeader>
@@ -229,7 +228,7 @@ export default function PaymentsIndex({ payments, customers, filters }: Props) {
                                     <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
                                         <div>
                                             <p className="text-muted-foreground">
-                                                Customer
+                                                Client
                                             </p>
                                             <p>
                                                 {payment.customer?.name ?? '—'}
@@ -237,7 +236,7 @@ export default function PaymentsIndex({ payments, customers, filters }: Props) {
                                         </div>
                                         <div>
                                             <p className="text-muted-foreground">
-                                                Invoice
+                                                Facture
                                             </p>
                                             <p>
                                                 {payment.invoice ? (
@@ -270,7 +269,7 @@ export default function PaymentsIndex({ payments, customers, filters }: Props) {
                                         </div>
                                         <div>
                                             <p className="text-muted-foreground">
-                                                Amount
+                                                Montant
                                             </p>
                                             <p>
                                                 {formatMoney(
@@ -293,5 +292,5 @@ export default function PaymentsIndex({ payments, customers, filters }: Props) {
 }
 
 PaymentsIndex.layout = {
-    breadcrumbs: [{ title: 'Payments', href: index() }],
+    breadcrumbs: [{ title: 'Paiements', href: index() }],
 };

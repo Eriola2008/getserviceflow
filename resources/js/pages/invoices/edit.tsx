@@ -31,11 +31,11 @@ type Props = {
 };
 
 const PAYMENT_METHOD_LABELS: Record<PaymentMethodValue, string> = {
-    cash: 'Cash',
-    bank_transfer: 'Bank transfer',
-    cheque: 'Cheque',
+    cash: 'Espèces',
+    bank_transfer: 'Virement bancaire',
+    cheque: 'Chèque',
     mobile_money: 'Mobile Money',
-    other: 'Other',
+    other: 'Autre',
 };
 
 type ItemForm = {
@@ -102,12 +102,12 @@ export default function InvoicesEdit({ invoice }: Props) {
 
     return (
         <>
-            <Head title={invoice.invoice_number ?? 'Draft invoice'} />
+            <Head title={invoice.invoice_number ?? 'Brouillon de facture'} />
 
             <div className="space-y-6">
                 <div className="flex flex-wrap items-center gap-3">
                     <Heading
-                        title={invoice.invoice_number ?? 'Draft invoice'}
+                        title={invoice.invoice_number ?? 'Brouillon de facture'}
                         description={invoice.customer?.name ?? ''}
                     />
                     <InvoiceStatusBadge
@@ -123,7 +123,7 @@ export default function InvoicesEdit({ invoice }: Props) {
 
                 <Card>
                     <CardHeader>
-                        <CardTitle>Totals</CardTitle>
+                        <CardTitle>Totaux</CardTitle>
                     </CardHeader>
                     <CardContent className="grid grid-cols-2 gap-4 sm:grid-cols-4">
                         <div>
@@ -139,7 +139,7 @@ export default function InvoicesEdit({ invoice }: Props) {
                         </div>
                         <div>
                             <p className="text-sm text-muted-foreground">
-                                Paid
+                                Payé
                             </p>
                             <p className="text-lg font-medium">
                                 {formatMoney(
@@ -150,7 +150,7 @@ export default function InvoicesEdit({ invoice }: Props) {
                         </div>
                         <div>
                             <p className="text-sm text-muted-foreground">
-                                Balance due
+                                Solde dû
                             </p>
                             <p className="text-lg font-medium">
                                 {formatMoney(
@@ -161,7 +161,7 @@ export default function InvoicesEdit({ invoice }: Props) {
                         </div>
                         <div>
                             <p className="text-sm text-muted-foreground">
-                                Due date
+                                Date d'échéance
                             </p>
                             <p className="text-lg font-medium">
                                 {formatDueDate(invoice.due_date)}
@@ -172,10 +172,10 @@ export default function InvoicesEdit({ invoice }: Props) {
 
                 {!isDraft && (
                     <p className="text-sm text-muted-foreground">
-                        This invoice has been issued: its line items and
-                        amounts are frozen and kept for historical record.
-                        Only status transitions and recording payments remain
-                        possible.
+                        Cette facture a été émise : ses lignes et montants
+                        sont figés et conservés pour l'historique. Seuls les
+                        changements de statut et l'enregistrement de
+                        paiements restent possibles.
                     </p>
                 )}
 
@@ -188,14 +188,14 @@ export default function InvoicesEdit({ invoice }: Props) {
                 >
                     <Card>
                         <CardHeader>
-                            <CardTitle>General information</CardTitle>
+                            <CardTitle>Informations générales</CardTitle>
                         </CardHeader>
                         <CardContent className="grid grid-cols-2 gap-4">
                             <div className="grid gap-2">
                                 <Label htmlFor="due_date">
-                                    Due date{' '}
+                                    Date d'échéance{' '}
                                     <span className="text-muted-foreground">
-                                        (optional)
+                                        (facultatif)
                                     </span>
                                 </Label>
                                 <Input
@@ -214,7 +214,7 @@ export default function InvoicesEdit({ invoice }: Props) {
                             </div>
 
                             <div className="grid gap-2">
-                                <Label htmlFor="currency">Currency</Label>
+                                <Label htmlFor="currency">Devise</Label>
                                 <Input
                                     id="currency"
                                     required
@@ -237,7 +237,7 @@ export default function InvoicesEdit({ invoice }: Props) {
                     {isDraft && (
                         <Card>
                             <CardHeader>
-                                <CardTitle>Line items</CardTitle>
+                                <CardTitle>Lignes de facturation</CardTitle>
                             </CardHeader>
                             <CardContent className="space-y-4">
                                 {form.data.items.map((item, itemIndex) => (
@@ -263,7 +263,7 @@ export default function InvoicesEdit({ invoice }: Props) {
 
                                         <div className="col-span-4 grid gap-1 sm:col-span-2">
                                             <Label className="text-xs text-muted-foreground">
-                                                Qty
+                                                Qté
                                             </Label>
                                             <Input
                                                 type="number"
@@ -282,7 +282,7 @@ export default function InvoicesEdit({ invoice }: Props) {
 
                                         <div className="col-span-4 grid gap-1 sm:col-span-2">
                                             <Label className="text-xs text-muted-foreground">
-                                                Unit price
+                                                Prix unitaire
                                             </Label>
                                             <Input
                                                 type="number"
@@ -301,7 +301,7 @@ export default function InvoicesEdit({ invoice }: Props) {
 
                                         <div className="col-span-3 grid gap-1 sm:col-span-2">
                                             <Label className="text-xs text-muted-foreground">
-                                                Tax %
+                                                Taxe %
                                             </Label>
                                             <Input
                                                 type="number"
@@ -333,7 +333,7 @@ export default function InvoicesEdit({ invoice }: Props) {
                                             >
                                                 <Trash2 />
                                                 <span className="sr-only">
-                                                    Remove
+                                                    Retirer
                                                 </span>
                                             </Button>
                                         </div>
@@ -347,7 +347,7 @@ export default function InvoicesEdit({ invoice }: Props) {
                                     onClick={addItem}
                                 >
                                     <Plus />
-                                    Add a line item
+                                    Ajouter une ligne
                                 </Button>
                             </CardContent>
                         </Card>
@@ -362,7 +362,7 @@ export default function InvoicesEdit({ invoice }: Props) {
                                 <Label htmlFor="notes">
                                     Notes{' '}
                                     <span className="text-muted-foreground">
-                                        (optional)
+                                        (facultatif)
                                     </span>
                                 </Label>
                                 <Textarea
@@ -385,10 +385,10 @@ export default function InvoicesEdit({ invoice }: Props) {
                         <div className="flex items-center gap-4">
                             <Button type="submit" disabled={form.processing}>
                                 {form.processing && <Spinner />}
-                                Save
+                                Enregistrer
                             </Button>
                             <Button variant="ghost" type="button" asChild>
-                                <Link href={index()}>Cancel</Link>
+                                <Link href={index()}>Annuler</Link>
                             </Button>
                         </div>
                     )}
@@ -396,12 +396,12 @@ export default function InvoicesEdit({ invoice }: Props) {
 
                 <Card>
                     <CardHeader>
-                        <CardTitle>Payment history</CardTitle>
+                        <CardTitle>Historique des paiements</CardTitle>
                     </CardHeader>
                     <CardContent className="px-0">
                         {(invoice.payments ?? []).length === 0 && (
                             <p className="h-20 content-center text-center text-muted-foreground">
-                                No payments recorded yet.
+                                Aucun paiement enregistré pour le moment.
                             </p>
                         )}
 
@@ -410,11 +410,11 @@ export default function InvoicesEdit({ invoice }: Props) {
                                 <TableHeader>
                                     <TableRow>
                                         <TableHead className="pl-6">Date</TableHead>
-                                        <TableHead>Amount</TableHead>
-                                        <TableHead>Method</TableHead>
-                                        <TableHead>Reference</TableHead>
+                                        <TableHead>Montant</TableHead>
+                                        <TableHead>Méthode</TableHead>
+                                        <TableHead>Référence</TableHead>
                                         <TableHead className="pr-6">
-                                            Recorded by
+                                            Enregistré par
                                         </TableHead>
                                     </TableRow>
                                 </TableHeader>
@@ -475,7 +475,7 @@ export default function InvoicesEdit({ invoice }: Props) {
                                     <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
                                         <div>
                                             <p className="text-muted-foreground">
-                                                Method
+                                                Méthode
                                             </p>
                                             <p>
                                                 {
@@ -487,7 +487,7 @@ export default function InvoicesEdit({ invoice }: Props) {
                                         </div>
                                         <div>
                                             <p className="text-muted-foreground">
-                                                Reference
+                                                Référence
                                             </p>
                                             <p>
                                                 {payment.payment_reference ??
@@ -496,7 +496,7 @@ export default function InvoicesEdit({ invoice }: Props) {
                                         </div>
                                         <div>
                                             <p className="text-muted-foreground">
-                                                Recorded by
+                                                Enregistré par
                                             </p>
                                             <p>
                                                 {payment.received_by?.name ??
@@ -516,7 +516,7 @@ export default function InvoicesEdit({ invoice }: Props) {
 
 InvoicesEdit.layout = {
     breadcrumbs: [
-        { title: 'Invoices', href: index() },
-        { title: 'Detail', href: '#' },
+        { title: 'Factures', href: index() },
+        { title: 'Détail', href: '#' },
     ],
 };

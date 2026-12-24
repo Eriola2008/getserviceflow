@@ -46,16 +46,16 @@ export function InvoiceRowActions({ invoice }: { invoice: Invoice }) {
                             <Pencil />
                             <span className="sr-only">
                                 {invoice.status === 'draft'
-                                    ? 'Edit'
-                                    : 'View'}
+                                    ? 'Modifier'
+                                    : 'Voir'}
                             </span>
                         </Link>
                     </Button>
                 </TooltipTrigger>
                 <TooltipContent>
                     {invoice.status === 'draft'
-                        ? 'Edit this invoice'
-                        : 'View this invoice'}
+                        ? 'Modifier cette facture'
+                        : 'Voir cette facture'}
                 </TooltipContent>
             </Tooltip>
 
@@ -71,10 +71,10 @@ export function InvoiceRowActions({ invoice }: { invoice: Invoice }) {
                                 data-test={`delete-invoice-${invoice.id}`}
                             >
                                 <Trash2 />
-                                <span className="sr-only">Delete</span>
+                                <span className="sr-only">Supprimer</span>
                             </Button>
                         </TooltipTrigger>
-                        <TooltipContent>Delete this draft</TooltipContent>
+                        <TooltipContent>Supprimer ce brouillon</TooltipContent>
                     </Tooltip>
 
                     <Dialog
@@ -84,18 +84,18 @@ export function InvoiceRowActions({ invoice }: { invoice: Invoice }) {
                         <DialogContent>
                             <DialogHeader>
                                 <DialogTitle>
-                                    Delete this draft invoice?
+                                    Supprimer ce brouillon de facture ?
                                 </DialogTitle>
                                 <DialogDescription>
-                                    This action is permanent. Only drafts can
-                                    be deleted — an issued invoice can never
-                                    be.
+                                    Cette action est définitive. Seuls les
+                                    brouillons peuvent être supprimés — une
+                                    facture émise ne le pourra jamais.
                                 </DialogDescription>
                             </DialogHeader>
                             <DialogFooter className="gap-2">
                                 <DialogClose asChild>
                                     <Button variant="secondary" type="button">
-                                        Back
+                                        Retour
                                     </Button>
                                 </DialogClose>
                                 <Button
@@ -105,7 +105,7 @@ export function InvoiceRowActions({ invoice }: { invoice: Invoice }) {
                                     data-test={`confirm-delete-invoice-${invoice.id}`}
                                 >
                                     {deleting && <Spinner />}
-                                    Delete
+                                    Supprimer
                                 </Button>
                             </DialogFooter>
                         </DialogContent>

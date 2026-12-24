@@ -29,29 +29,29 @@ const TRANSITION_CONFIG: Record<
     }
 > = {
     issue: {
-        label: 'Issue',
+        label: 'Émettre',
         icon: Ban,
         action: (id) => InvoiceController.issue.url(id),
-        confirmTitle: 'Issue this invoice?',
+        confirmTitle: 'Émettre cette facture ?',
         confirmDescription:
-            'It will be assigned a final number and can no longer be edited. This action is irreversible.',
+            'Un numéro final lui sera attribué et elle ne pourra plus être modifiée. Cette action est irréversible.',
         variant: 'default',
     },
     send: {
-        label: 'Send',
+        label: 'Envoyer',
         icon: Send,
         action: (id) => InvoiceController.send.url(id),
-        confirmTitle: 'Mark this invoice as sent?',
-        confirmDescription: 'Indicates that the invoice was sent to the customer.',
+        confirmTitle: 'Marquer cette facture comme envoyée ?',
+        confirmDescription: 'Indique que la facture a été envoyée au client.',
         variant: 'default',
     },
     cancel: {
-        label: 'Cancel',
+        label: 'Annuler',
         icon: XCircle,
         action: (id) => InvoiceController.cancel.url(id),
-        confirmTitle: 'Cancel this invoice?',
+        confirmTitle: 'Annuler cette facture ?',
         confirmDescription:
-            'This status is final: it cannot be reactivated, and a new invoice would need to be created if needed.',
+            'Ce statut est définitif : elle ne pourra pas être réactivée, une nouvelle facture devra être créée si besoin.',
         variant: 'destructive',
     },
 };
@@ -139,7 +139,7 @@ export function InvoiceTransitionActions({ invoice }: { invoice: Invoice }) {
                             <DialogFooter className="gap-2">
                                 <DialogClose asChild>
                                     <Button variant="secondary" type="button">
-                                        Back
+                                        Retour
                                     </Button>
                                 </DialogClose>
                                 <Button

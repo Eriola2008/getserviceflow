@@ -2,11 +2,11 @@ import { Badge } from '@/components/ui/badge';
 import type { InvoiceStatusValue } from '@/types';
 
 const STATUS_LABELS: Record<InvoiceStatusValue, string> = {
-    draft: 'Draft',
-    issued: 'Issued',
-    sent: 'Sent',
-    paid: 'Paid',
-    cancelled: 'Cancelled',
+    draft: 'Brouillon',
+    issued: 'Émise',
+    sent: 'Envoyée',
+    paid: 'Payée',
+    cancelled: 'Annulée',
 };
 
 const STATUS_VARIANTS: Record<
@@ -28,7 +28,7 @@ export function InvoiceStatusBadge({
     isOverdue?: boolean;
 }) {
     if (isOverdue) {
-        return <Badge variant="destructive">Overdue</Badge>;
+        return <Badge variant="destructive">En retard</Badge>;
     }
 
     return (
