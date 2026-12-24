@@ -7,7 +7,6 @@ use App\Models\Organization;
 use App\Models\OrganizationMember;
 use App\Models\User;
 use App\Support\TenantContext;
-use Illuminate\Support\Facades\Hash;
 
 function makeOwnerForCustomerController(): array
 {
@@ -91,32 +90,25 @@ it('creates a customer with a sequential customer number and logs the activity',
         ->and(ActivityLog::where('action', 'customer.created')->where('subject_id', $customer->id)->exists())->toBeTrue();
 });
 
-it('grants client portal access when a password is supplied at creation', function () {
+/**
+ * Invitation client par e-mail (2026-12-24) : le propriétaire ne peut plus jamais définir le
+ * mot de passe d'un client lui-même, que ce soit à la création ou à la modification — un champ
+ * `password` envoyé directement (formulaire trafiqué ou appel API manuel) est simplement ignoré
+ * (absent de `StoreCustomerRequest`/`UpdateCustomerRequest`). Le seul chemin possible est
+ * l'invitation par e-mail (voir `tests/Feature/Customers/CustomerInvitationTest.php`).
+ */
+it('ignores a password field submitted directly at creation — portal access is only ever granted through the email invitation', function () {
     [, $owner] = makeOwnerForCustomerController();
 
     $this->actingAs($owner)->post(route('customers.store'), [
         'name' => 'Clean Partners LLC',
-        'email' => 'contact@cleanpartners.test',
         'password' => 'a-strong-password',
-    ]);
-
-    $customer = Customer::where('name', 'Clean Partners LLC')->first();
-
-    expect($customer->hasPortalAccess())->toBeTrue()
-        ->and(Hash::check('a-strong-password', $customer->password))->toBeTrue();
-});
-
-it('never grants client portal access when the password field is left blank at creation', function () {
-    [, $owner] = makeOwnerForCustomerController();
-
-    $this->actingAs($owner)->post(route('customers.store'), [
-        'name' => 'Clean Partners LLC',
     ]);
 
     expect(Customer::where('name', 'Clean Partners LLC')->first()->hasPortalAccess())->toBeFalse();
 });
 
-it('leaving the password field blank on update never revokes an already-granted portal access', function () {
+it('ignores a password field submitted directly on update — portal access can never be changed from the customer form', function () {
     [$organization, $owner] = makeOwnerForCustomerController();
     $customer = Customer::factory()->create([
         'organization_id' => $organization->id,
@@ -126,24 +118,10 @@ it('leaving the password field blank on update never revokes an already-granted 
 
     $this->actingAs($owner)->patch(route('customers.update', $customer->id), [
         'name' => $customer->name,
+        'password' => 'a-different-password',
     ])->assertRedirect(route('customers.index'));
 
     expect($customer->fresh()->password)->toBe($originalHash);
-});
-
-it('updates the client portal password when a new one is supplied', function () {
-    [$organization, $owner] = makeOwnerForCustomerController();
-    $customer = Customer::factory()->create([
-        'organization_id' => $organization->id,
-        'password' => 'the-original-password',
-    ]);
-
-    $this->actingAs($owner)->patch(route('customers.update', $customer->id), [
-        'name' => $customer->name,
-        'password' => 'a-brand-new-password',
-    ])->assertRedirect(route('customers.index'));
-
-    expect(Hash::check('a-brand-new-password', $customer->fresh()->password))->toBeTrue();
 });
 
 it('increments the customer number sequentially within the same organization', function () {

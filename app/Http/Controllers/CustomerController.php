@@ -5,7 +5,9 @@ namespace App\Http\Controllers;
 use App\Actions\Customers\ArchiveCustomer;
 use App\Actions\Customers\CreateCustomer;
 use App\Actions\Customers\RestoreCustomer;
+use App\Actions\Customers\SendCustomerInvitation;
 use App\Actions\Customers\UpdateCustomer;
+use App\Exceptions\Customers\CustomerEmailAlreadyActiveException;
 use App\Exceptions\Customers\DuplicateCustomerDetectedException;
 use App\Http\Requests\Customers\StoreCustomerRequest;
 use App\Http\Requests\Customers\UpdateCustomerRequest;
@@ -75,12 +77,6 @@ class CustomerController extends Controller
         // consentement a été recueilli, pas seulement s'il l'a été.
         $attributes['photo_consent_at'] = $request->boolean('photo_consent') ? now() : null;
 
-        // Portail client (2026-12-23) : un champ laissé vide ne doit jamais devenir un mot de
-        // passe hashé vide — absence de clé = `Customer::password` reste `null` (pas d'accès).
-        if (($attributes['password'] ?? '') === '') {
-            unset($attributes['password']);
-        }
-
         try {
             $action->handle($request->user(), $attributes, $request->boolean('confirm_duplicate'));
         } catch (DuplicateCustomerDetectedException $exception) {
@@ -117,6 +113,10 @@ class CustomerController extends Controller
             'customer' => [
                 ...$customer->toArray(),
                 'has_portal_access' => $customer->hasPortalAccess(),
+                'portal_status' => $customer->portalStatus()->value,
+                'can' => [
+                    'resend_invitation' => Gate::allows('resendInvitation', $customer),
+                ],
             ],
         ]);
     }
@@ -131,12 +131,6 @@ class CustomerController extends Controller
         $attributes['photo_consent_at'] = $request->boolean('photo_consent')
             ? ($customer->photo_consent_at ?? now())
             : null;
-
-        // Portail client (2026-12-23) : laisser ce champ vide en édition ne retire JAMAIS un accès
-        // déjà accordé — seul un nouveau mot de passe non vide le modifie.
-        if (($attributes['password'] ?? '') === '') {
-            unset($attributes['password']);
-        }
 
         try {
             $action->handle($customer, $attributes, $request->user(), $request->boolean('confirm_duplicate'));
@@ -174,6 +168,25 @@ class CustomerController extends Controller
         $action->handle($customer, $request->user());
 
         Inertia::flash('toast', ['type' => 'success', 'message' => 'Customer restored.']);
+
+        return back();
+    }
+
+    public function resendInvitation(int $customer, SendCustomerInvitation $action): RedirectResponse
+    {
+        $customer = Customer::findOrFail($customer);
+
+        Gate::authorize('resendInvitation', $customer);
+
+        try {
+            $action->handle($customer);
+        } catch (CustomerEmailAlreadyActiveException $exception) {
+            Inertia::flash('toast', ['type' => 'error', 'message' => $exception->getMessage()]);
+
+            return back();
+        }
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Invitation sent.']);
 
         return back();
     }

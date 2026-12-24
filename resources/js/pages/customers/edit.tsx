@@ -1,13 +1,11 @@
-import { Head, Link, useForm } from '@inertiajs/react';
-import { KeyRound, TriangleAlert } from 'lucide-react';
-import { useState } from 'react';
+import { Head, Link, router, useForm } from '@inertiajs/react';
+import { TriangleAlert } from 'lucide-react';
 import CustomerController from '@/actions/App/Http/Controllers/CustomerController';
+import { CustomerPortalStatusBadge } from '@/components/customers/customer-portal-status-badge';
 import { CustomerStatusBadge } from '@/components/customers/customer-status-badge';
 import Heading from '@/components/heading';
 import InputError from '@/components/input-error';
-import PasswordInput from '@/components/password-input';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -24,8 +22,6 @@ type Props = {
 };
 
 export default function CustomersEdit({ customer, duplicateWarning }: Props) {
-    const [showPortalAccess, setShowPortalAccess] = useState(customer.has_portal_access ?? false);
-
     const form = useForm({
         name: customer.name,
         email: customer.email ?? '',
@@ -33,12 +29,15 @@ export default function CustomersEdit({ customer, duplicateWarning }: Props) {
         address: customer.address ?? '',
         notes: customer.notes ?? '',
         photo_consent: customer.photo_consent_at !== null,
-        password: '',
     });
 
     function submit(confirmDuplicate: boolean) {
         form.transform((data) => ({ ...data, confirm_duplicate: confirmDuplicate }));
         form.patch(CustomerController.update.url(customer.id), { preserveScroll: true });
+    }
+
+    function resendInvitation() {
+        router.post(CustomerController.resendInvitation.url(customer.id), {}, { preserveScroll: true });
     }
 
     return (
@@ -149,45 +148,33 @@ export default function CustomersEdit({ customer, duplicateWarning }: Props) {
                                 </Label>
                             </div>
 
-                            <div className="space-y-2 rounded-md border p-4">
-                                {showPortalAccess ? (
-                                    <div className="grid gap-2">
-                                        <div className="flex items-center gap-2">
-                                            <Label htmlFor="password">
-                                                Client portal password
-                                            </Label>
-                                            {customer.has_portal_access && (
-                                                <Badge variant="success">Access enabled</Badge>
-                                            )}
-                                        </div>
-                                        <PasswordInput
-                                            id="password"
-                                            value={form.data.password}
-                                            onChange={(event) =>
-                                                form.setData('password', event.target.value)
-                                            }
-                                            placeholder={
-                                                customer.has_portal_access
-                                                    ? 'Leave blank to keep the current password'
-                                                    : 'At least 8 characters'
-                                            }
-                                        />
-                                        <InputError message={form.errors.password} />
-                                        <p className="text-sm text-muted-foreground">
-                                            {customer.has_portal_access
-                                                ? 'This customer can already sign in at /client/login. Set a new password here to change it.'
-                                                : 'Set a password so this customer can sign in at /client/login with their email to track their own appointments, contracts and invoices.'}
-                                        </p>
-                                    </div>
-                                ) : (
+                            <div className="space-y-3 rounded-md border p-4">
+                                <div className="flex items-center justify-between gap-2">
+                                    <Label>Client portal access</Label>
+                                    <CustomerPortalStatusBadge status={customer.portal_status ?? 'not_invited'} />
+                                </div>
+
+                                <p className="text-sm text-muted-foreground">
+                                    {customer.portal_status === 'active' &&
+                                        'This customer can sign in at /client/login with their email to track their own appointments, contracts and invoices.'}
+                                    {customer.portal_status === 'invited' &&
+                                        'An invitation email was sent. The customer can use it to set their own password and sign in.'}
+                                    {(customer.portal_status === undefined || customer.portal_status === 'not_invited') &&
+                                        (customer.email
+                                            ? 'No invitation has been sent yet.'
+                                            : 'Add an email address to invite this customer to the client portal.')}
+                                </p>
+
+                                {customer.portal_status !== 'active' && customer.can.resend_invitation && (
                                     <Button
                                         type="button"
                                         variant="outline"
-                                        onClick={() => setShowPortalAccess(true)}
-                                        data-test="give-customer-access-button"
+                                        size="sm"
+                                        disabled={!customer.email}
+                                        onClick={resendInvitation}
+                                        data-test="resend-invitation-button"
                                     >
-                                        <KeyRound />
-                                        Give customer access
+                                        {customer.portal_status === 'invited' ? 'Resend invitation' : 'Send invitation'}
                                     </Button>
                                 )}
                             </div>

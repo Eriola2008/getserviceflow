@@ -4,6 +4,7 @@ use App\Http\Controllers\Client\ClientAppointmentController;
 use App\Http\Controllers\Client\ClientAuthController;
 use App\Http\Controllers\Client\ClientContractController;
 use App\Http\Controllers\Client\ClientDashboardController;
+use App\Http\Controllers\Client\ClientInvitationController;
 use App\Http\Controllers\Client\ClientInvoiceController;
 use Illuminate\Support\Facades\Route;
 
@@ -15,6 +16,13 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('guest:customer')->prefix('client')->name('client.')->group(function () {
     Route::get('login', [ClientAuthController::class, 'create'])->name('login');
     Route::post('login', [ClientAuthController::class, 'store'])->name('login.store');
+});
+
+// Invitation client par e-mail (2026-12-24) : public par nature (la personne qui clique n'a pas
+// encore de session à résoudre), throttlée comme `invitations/{token}` côté équipe.
+Route::middleware('throttle:12,1')->prefix('client')->name('client.')->group(function () {
+    Route::get('invitations/{token}', [ClientInvitationController::class, 'show'])->name('invitations.show');
+    Route::post('invitations/{token}/accept', [ClientInvitationController::class, 'accept'])->name('invitations.accept');
 });
 
 Route::post('client/logout', [ClientAuthController::class, 'destroy'])

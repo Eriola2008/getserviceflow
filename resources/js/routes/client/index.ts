@@ -1,5 +1,6 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition } from './../../wayfinder'
 import loginDf2c2a from './login'
+import invitations from './invitations'
 import appointments from './appointments'
 import contracts from './contracts'
 import invoices from './invoices'
@@ -223,6 +224,7 @@ dashboard.form = dashboardForm
 
 const client = {
     login: Object.assign(login, loginDf2c2a),
+    invitations: Object.assign(invitations, invitations),
     logout: Object.assign(logout, logout),
     dashboard: Object.assign(dashboard, dashboard),
     appointments: Object.assign(appointments, appointments),

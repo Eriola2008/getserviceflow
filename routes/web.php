@@ -126,6 +126,7 @@ Route::middleware(['auth', 'tenant'])->prefix('customers')->name('customers.')->
     Route::patch('{customer}', [CustomerController::class, 'update'])->name('update');
     Route::post('{customer}/archive', [CustomerController::class, 'archive'])->name('archive');
     Route::post('{customer}/restore', [CustomerController::class, 'restore'])->name('restore');
+    Route::post('{customer}/resend-invitation', [CustomerController::class, 'resendInvitation'])->name('resend-invitation');
 });
 
 // Phase 6 — Catalogue de services. Groupe distinct de `customers/*` : un service est une

@@ -1,10 +1,8 @@
 import { Head, Link, useForm } from '@inertiajs/react';
-import { KeyRound, TriangleAlert } from 'lucide-react';
-import { useState } from 'react';
+import { TriangleAlert } from 'lucide-react';
 import CustomerController from '@/actions/App/Http/Controllers/CustomerController';
 import Heading from '@/components/heading';
 import InputError from '@/components/input-error';
-import PasswordInput from '@/components/password-input';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -21,8 +19,6 @@ type Props = {
 };
 
 export default function CustomersCreate({ duplicateWarning }: Props) {
-    const [showPortalAccess, setShowPortalAccess] = useState(false);
-
     const form = useForm({
         name: '',
         email: '',
@@ -30,7 +26,6 @@ export default function CustomersCreate({ duplicateWarning }: Props) {
         address: '',
         notes: '',
         photo_consent: false,
-        password: '',
     });
 
     function submit(confirmDuplicate: boolean) {
@@ -81,6 +76,10 @@ export default function CustomersCreate({ duplicateWarning }: Props) {
                                     onChange={(event) => form.setData('email', event.target.value)}
                                 />
                                 <InputError message={form.errors.email} />
+                                <p className="text-sm text-muted-foreground">
+                                    If provided, the customer automatically receives an email
+                                    invitation to set up their own client portal account.
+                                </p>
                             </div>
 
                             <div className="grid gap-2">
@@ -141,42 +140,6 @@ export default function CustomersCreate({ duplicateWarning }: Props) {
                                     cleaned areas to be taken, to verify the
                                     work performed.
                                 </Label>
-                            </div>
-
-                            <div className="space-y-2 rounded-md border p-4">
-                                {showPortalAccess ? (
-                                    <div className="grid gap-2">
-                                        <Label htmlFor="password">
-                                            Client portal password{' '}
-                                            <span className="text-muted-foreground">(optional)</span>
-                                        </Label>
-                                        <PasswordInput
-                                            id="password"
-                                            value={form.data.password}
-                                            onChange={(event) =>
-                                                form.setData('password', event.target.value)
-                                            }
-                                            placeholder="At least 8 characters"
-                                        />
-                                        <InputError message={form.errors.password} />
-                                        <p className="text-sm text-muted-foreground">
-                                            Set a password so this customer can sign in at{' '}
-                                            <span className="font-mono">/client/login</span> with
-                                            their email to track their own appointments, contracts
-                                            and invoices.
-                                        </p>
-                                    </div>
-                                ) : (
-                                    <Button
-                                        type="button"
-                                        variant="outline"
-                                        onClick={() => setShowPortalAccess(true)}
-                                        data-test="give-customer-access-button"
-                                    >
-                                        <KeyRound />
-                                        Give customer access
-                                    </Button>
-                                )}
                             </div>
 
                             {duplicateWarning && duplicateWarning.matches.length > 0 && (

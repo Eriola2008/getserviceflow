@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\CustomerPortalStatus;
 use App\Enums\CustomerStatus;
 use App\Models\Concerns\BelongsToOrganization;
 use Illuminate\Auth\Authenticatable;
@@ -21,8 +22,14 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * `web` (propriétaire/équipe) : un client authentifié ne satisfait jamais le middleware `auth`
  * par défaut, et réciproquement. `password` reste `null` tant que l'accès n'a pas été
  * explicitement donné — voir `hasPortalAccess()`.
+ *
+ * Invitation client par e-mail (2026-12-24) : `password` n'est JAMAIS mass-assignable (absent de
+ * `$fillable`) — le propriétaire ne saisit plus jamais le mot de passe d'un client à sa place.
+ * Il n'est écrit que via `forceFill()` dans `ActivateCustomerPortalAccess`, au moment où le
+ * client lui-même clique sur son lien d'invitation et choisit son propre mot de passe. Pareil
+ * pour `invitation_token_hash` : jamais exposé (voir `#[Hidden]` ci-dessous), jamais mass-assigné.
  */
-#[Hidden(['password', 'remember_token'])]
+#[Hidden(['password', 'remember_token', 'invitation_token_hash'])]
 class Customer extends Model implements AuthenticatableContract
 {
     use Authenticatable, BelongsToOrganization, HasFactory, SoftDeletes;
@@ -37,7 +44,6 @@ class Customer extends Model implements AuthenticatableContract
         'photo_consent_at',
         'status',
         'created_by',
-        'password',
     ];
 
     protected function casts(): array
@@ -46,12 +52,34 @@ class Customer extends Model implements AuthenticatableContract
             'status' => CustomerStatus::class,
             'photo_consent_at' => 'datetime',
             'password' => 'hashed',
+            'invitation_expires_at' => 'datetime',
+            'invitation_sent_at' => 'datetime',
         ];
     }
 
     public function hasPortalAccess(): bool
     {
         return $this->password !== null;
+    }
+
+    /**
+     * Les 3 seuls états affichés sur la fiche client (voir `CustomerController::edit()` et le
+     * composant React correspondant) : jamais de distinction "expirée" côté badge — un lien
+     * expiré reste simplement "Invitation envoyée", avec le bouton "Renvoyer" pour la
+     * remplacer. La nuance n'est vérifiée qu'au moment où le client clique dessus
+     * (`ActivateCustomerPortalAccess`).
+     */
+    public function portalStatus(): CustomerPortalStatus
+    {
+        if ($this->hasPortalAccess()) {
+            return CustomerPortalStatus::Active;
+        }
+
+        if ($this->invitation_token_hash !== null) {
+            return CustomerPortalStatus::Invited;
+        }
+
+        return CustomerPortalStatus::NotInvited;
     }
 
     public function createdBy(): BelongsTo

@@ -1,5 +1,7 @@
 export type CustomerStatusValue = 'active' | 'archived';
 
+export type CustomerPortalStatusValue = 'not_invited' | 'invited' | 'active';
+
 export type Customer = {
     id: number;
     organization_id: number;
@@ -17,10 +19,13 @@ export type Customer = {
     // Portail client (2026-12-23) : présent uniquement sur customers/edit (CustomerController::edit()),
     // jamais sur la liste — `password` lui-même n'est jamais sérialisé (voir Customer::$hidden côté modèle).
     has_portal_access?: boolean;
+    // Invitation client par e-mail (2026-12-24) : idem, uniquement sur customers/edit.
+    portal_status?: CustomerPortalStatusValue;
     can: {
-        update: boolean;
-        archive: boolean;
-        restore: boolean;
+        update?: boolean;
+        archive?: boolean;
+        restore?: boolean;
+        resend_invitation?: boolean;
     };
 };
 

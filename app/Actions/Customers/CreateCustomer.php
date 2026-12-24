@@ -3,6 +3,7 @@
 namespace App\Actions\Customers;
 
 use App\Enums\CustomerStatus;
+use App\Exceptions\Customers\CustomerEmailAlreadyActiveException;
 use App\Exceptions\Customers\DuplicateCustomerDetectedException;
 use App\Models\ActivityLog;
 use App\Models\Customer;
@@ -10,6 +11,8 @@ use App\Models\Organization;
 use App\Models\User;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 
 /**
  * Décision Phase 4 point 2 : numérotation séquentielle par organisation (CL-0001, CL-0002, ...).
@@ -27,8 +30,10 @@ use Illuminate\Support\Facades\DB;
  */
 class CreateCustomer
 {
+    public function __construct(private readonly SendCustomerInvitation $invitations) {}
+
     /**
-     * @param  array{name: string, email?: string|null, phone?: string|null, address?: string|null, notes?: string|null, password?: string}  $attributes
+     * @param  array{name: string, email?: string|null, phone?: string|null, address?: string|null, notes?: string|null}  $attributes
      */
     public function handle(User $user, array $attributes, bool $confirmDuplicate = false): Customer
     {
@@ -36,7 +41,7 @@ class CreateCustomer
 
         abort_if($organization === null, 403);
 
-        return DB::transaction(function () use ($organization, $user, $attributes, $confirmDuplicate) {
+        $customer = DB::transaction(function () use ($organization, $user, $attributes, $confirmDuplicate) {
             // Verrou unique sur la ligne organisation : sérialise à la fois la détection de
             // doublon et le calcul du prochain numéro pour cette organisation précise.
             Organization::query()->whereKey($organization->id)->lockForUpdate()->firstOrFail();
@@ -69,6 +74,29 @@ class CreateCustomer
 
             return $customer;
         });
+
+        // Hors transaction, après le commit (même principe que `SendInvoice`/`ConfirmAppointment`) :
+        // un échec d'envoi ne doit JAMAIS annuler ni faire échouer la création du client, déjà
+        // actée en base à ce stade.
+        //   - E-mail déjà utilisé par un autre compte actif de l'organisation : non bloquant, la
+        //     fiche reste "Pas invité(e)", le propriétaire peut résoudre le conflit puis cliquer
+        //     sur "Renvoyer l'invitation" (qui, lui, signale l'échec).
+        //   - Panne d'infrastructure mail (`TransportExceptionInterface`, ex. incident Railway du
+        //     2026-12-24) : sans ce `catch` ici, le gestionnaire GLOBAL de `bootstrap/app.php`
+        //     intercepterait l'exception et renverrait `back()` vers le FORMULAIRE DE CRÉATION —
+        //     alors que le client existe déjà en base, un renvoi du même formulaire créerait un
+        //     doublon. Journalisée ici pour diagnostic, jamais remontée à l'utilisateur.
+        try {
+            $this->invitations->handle($customer);
+        } catch (CustomerEmailAlreadyActiveException) {
+        } catch (TransportExceptionInterface $exception) {
+            Log::error('Customer invitation email transport failure', [
+                'exception' => $exception,
+                'customer_id' => $customer->id,
+            ]);
+        }
+
+        return $customer;
     }
 
     /**
