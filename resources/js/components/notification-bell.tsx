@@ -11,6 +11,7 @@ import {
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { Skeleton } from '@/components/ui/skeleton';
 import { xsrfHeader } from '@/lib/csrf';
 import { cn } from '@/lib/utils';
 
@@ -132,7 +133,14 @@ export function NotificationBell() {
                 <DropdownMenuSeparator />
 
                 {loading && (
-                    <p className="px-2 py-4 text-center text-sm text-muted-foreground">Loading...</p>
+                    <div className="space-y-2 p-2" aria-label="Loading notifications">
+                        {[0, 1, 2].map((i) => (
+                            <div key={i} className="flex flex-col gap-1.5 rounded-md p-2">
+                                <Skeleton className="h-3.5 w-3/4" />
+                                <Skeleton className="h-3 w-1/2" />
+                            </div>
+                        ))}
+                    </div>
                 )}
 
                 {!loading && notifications.length === 0 && (

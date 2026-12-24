@@ -423,6 +423,41 @@ body::before {
     animation: fade-in-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+/* Transition de page (remonte sur chaque navigation Inertia via la clé `url`, voir
+   `app-content.tsx`) : seulement l'opacité, jamais de décalage de position, pour rester discrète
+   et ne pas entrer en concurrence visuelle avec la cascade des cartes (`animate-fade-in-up`). */
+@utility animate-page-in {
+    animation: page-fade-in 0.22s ease both;
+}
+
+@keyframes page-fade-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Skeleton loader « en verre » : un reflet qui balaie la carte en boucle, en `transform`
+   uniquement (jamais `background-position`, plus coûteux à repeindre à chaque frame). */
+@utility skeleton-shimmer {
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        transform: translateX(-100%);
+        background: linear-gradient(90deg, transparent, oklch(1 0 0 / 0.35), transparent);
+        animation: skeleton-sweep 1.6s ease-in-out infinite;
+    }
+}
+
+@keyframes skeleton-sweep {
+    100% {
+        transform: translateX(100%);
+    }
+}
+
 @keyframes fade-in-up {
     from {
         opacity: 0;
@@ -436,7 +471,8 @@ body::before {
 
 @media (prefers-reduced-motion: reduce) {
     .animate-price-pop,
-    .animate-fade-in-up {
+    .animate-fade-in-up,
+    .animate-page-in {
         animation: none;
     }
 
@@ -452,7 +488,9 @@ body::before {
         animation: none;
     }
 
-    * {
+    *,
+    *::before,
+    *::after {
         animation-duration: 0.001ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.001ms !important;

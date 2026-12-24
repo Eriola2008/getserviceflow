@@ -10,6 +10,7 @@ import {
     Users,
 } from 'lucide-react';
 import Heading from '@/components/heading';
+import { AnimatedCounter } from '@/components/animated-counter';
 import { AppointmentTransitionActions } from '@/components/appointments/appointment-transition-actions';
 import { AppointmentStatusBadge } from '@/components/appointments/appointment-status-badge';
 import { InviteCollaboratorDialog } from '@/components/organization/invite-collaborator-dialog';
@@ -188,7 +189,7 @@ function WelcomeBanner({ welcome, timezone }: { welcome: WelcomeData; timezone: 
     const progressPercent = limit !== null ? Math.min(100, Math.round((used / limit) * 100)) : 0;
 
     return (
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary via-primary to-indigo-700 p-6 text-primary-foreground shadow-lg sm:p-8">
+        <div className="animate-fade-in-up relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary via-primary to-indigo-700 p-6 text-primary-foreground shadow-lg sm:p-8">
             <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -top-16 -right-16 size-64 rounded-full bg-white/10 blur-2xl"
@@ -260,6 +261,7 @@ function KpiCard({
     colorClass,
     href,
     showAlert,
+    staggerIndex = 0,
 }: {
     title: string;
     value: number;
@@ -267,11 +269,13 @@ function KpiCard({
     colorClass: string;
     href: string;
     showAlert?: boolean;
+    staggerIndex?: number;
 }) {
     return (
         <Link
             href={href}
-            className="group rounded-2xl border bg-card p-5 shadow-sm transition-shadow hover:shadow-md"
+            className="glass-surface press-scale animate-fade-in-up group rounded-2xl p-5 transition-shadow hover:shadow-md"
+            style={{ animationDelay: `${staggerIndex * 80}ms` }}
         >
             <div className="flex items-center justify-between">
                 <span className={cn('flex size-10 items-center justify-center rounded-full', colorClass)}>
@@ -279,7 +283,9 @@ function KpiCard({
                 </span>
                 {showAlert && value > 0 && <span className="size-2.5 rounded-full bg-destructive" />}
             </div>
-            <p className="mt-4 text-[28px] leading-none font-semibold text-foreground sm:text-[32px]">{value}</p>
+            <p className="mt-4 text-[28px] leading-none font-semibold text-foreground sm:text-[32px]">
+                <AnimatedCounter value={value} />
+            </p>
             <p className="mt-1 text-sm text-muted-foreground">{title}</p>
         </Link>
     );
@@ -386,6 +392,7 @@ export default function Dashboard({
                         {kpis && (
                             <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
                                 <KpiCard
+                                    staggerIndex={0}
                                     title="Jobs today"
                                     value={kpis.today}
                                     icon={Calendar}
@@ -393,6 +400,7 @@ export default function Dashboard({
                                     href={appointmentsIndex({ query: { date_from: welcome?.today, date_to: welcome?.today } }).url}
                                 />
                                 <KpiCard
+                                    staggerIndex={1}
                                     title="Completed this month"
                                     value={kpis.completed_this_month}
                                     icon={CheckCircle2}
@@ -400,6 +408,7 @@ export default function Dashboard({
                                     href={appointmentsIndex({ query: { status: 'completed' } }).url}
                                 />
                                 <KpiCard
+                                    staggerIndex={2}
                                     title="In progress"
                                     value={kpis.in_progress}
                                     icon={Clock}
@@ -407,6 +416,7 @@ export default function Dashboard({
                                     href={appointmentsIndex({ query: { status: 'in_progress' } }).url}
                                 />
                                 <KpiCard
+                                    staggerIndex={3}
                                     title="Needs a report"
                                     value={kpis.to_follow_up}
                                     icon={ClipboardCheck}
@@ -420,9 +430,10 @@ export default function Dashboard({
                         <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
                             <Card
                                 className={cn(
-                                    'min-w-0 rounded-2xl',
+                                    'animate-fade-in-up min-w-0 rounded-2xl',
                                     organization.canManageCollaborators && 'xl:col-span-2',
                                 )}
+                                style={{ animationDelay: '320ms' }}
                             >
                                 <CardHeader>
                                     <CardTitle className="text-xl">Today's jobs</CardTitle>
@@ -450,7 +461,7 @@ export default function Dashboard({
                                 jamais dupliquée) ne fait que décider de l'affichage de la carte,
                                 jamais de la permission elle-même. */}
                             {organization.canManageCollaborators && (
-                                <Card className="min-w-0 rounded-2xl">
+                                <Card className="animate-fade-in-up min-w-0 rounded-2xl" style={{ animationDelay: '400ms' }}>
                                     <CardHeader className="flex flex-row items-center justify-between">
                                         <div>
                                             <CardTitle className="text-xl">My employees</CardTitle>
@@ -495,7 +506,7 @@ export default function Dashboard({
                             )}
                         </div>
 
-                        <Card className="rounded-2xl">
+                        <Card className="animate-fade-in-up rounded-2xl" style={{ animationDelay: '480ms' }}>
                             <CardHeader>
                                 <CardTitle className="text-xl">Activity over the last 7 days</CardTitle>
                                 <CardDescription>Jobs completed per day</CardDescription>
@@ -507,11 +518,13 @@ export default function Dashboard({
 
                         {organization.canManageInvoices && (
                             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                                <Card className="min-w-0 rounded-2xl">
+                                <Card className="animate-fade-in-up min-w-0 rounded-2xl" style={{ animationDelay: '480ms' }}>
                                     <CardHeader className="flex flex-row items-center justify-between">
                                         <div className="min-w-0">
                                             <CardDescription>Unpaid invoices</CardDescription>
-                                            <CardTitle className="text-3xl">{stats?.unpaid_invoices_count ?? 0}</CardTitle>
+                                            <CardTitle className="text-3xl">
+                                                <AnimatedCounter value={stats?.unpaid_invoices_count ?? 0} />
+                                            </CardTitle>
                                         </div>
                                         <Link
                                             href={invoicesIndex()}
@@ -522,7 +535,7 @@ export default function Dashboard({
                                     </CardHeader>
                                 </Card>
 
-                                <Card className="min-w-0 rounded-2xl">
+                                <Card className="animate-fade-in-up min-w-0 rounded-2xl" style={{ animationDelay: '540ms' }}>
                                     <CardHeader>
                                         <CardDescription>Collected this month</CardDescription>
                                         <CardTitle className="text-3xl">
@@ -534,7 +547,7 @@ export default function Dashboard({
                         )}
 
                         <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-                            <Card className="min-w-0 rounded-2xl lg:col-span-2">
+                            <Card className="animate-fade-in-up min-w-0 rounded-2xl lg:col-span-2" style={{ animationDelay: '600ms' }}>
                                 <CardHeader>
                                     <CardTitle className="text-base">
                                         Recent activity
@@ -561,7 +574,7 @@ export default function Dashboard({
                                 </CardContent>
                             </Card>
 
-                            <Card className="min-w-0 rounded-2xl">
+                            <Card className="animate-fade-in-up min-w-0 rounded-2xl" style={{ animationDelay: '660ms' }}>
                                 <CardHeader>
                                     <CardTitle className="text-base">
                                         Quick actions

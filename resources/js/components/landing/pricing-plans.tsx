@@ -88,7 +88,7 @@ export default function PricingPlans() {
             </div>
 
             <div className="mx-auto grid w-full max-w-5xl grid-cols-1 items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {cards.map(({ plan, tagline, badge, notIncluded }) => {
+                {cards.map(({ plan, tagline, badge, notIncluded }, index) => {
                     const isPopular = plan.is_most_popular;
                     const total = plan.renewal_prices_usd[String(months)];
                     const perMonthEquivalent = total / months;
@@ -98,11 +98,12 @@ export default function PricingPlans() {
                             key={plan.id}
                             variant="panel"
                             className={cn(
-                                'relative flex h-full flex-col transition-transform duration-300 hover:-translate-y-1',
+                                'animate-fade-in-up relative flex h-full flex-col transition-transform duration-300 hover:-translate-y-1',
                                 isPopular
                                     ? 'border-success/40 shadow-lg lg:-translate-y-2 lg:scale-[1.04] lg:hover:-translate-y-3'
                                     : 'border-border/70',
                             )}
+                            style={{ animationDelay: `${index * 90}ms` }}
                         >
                             {badge && (
                                 <Badge

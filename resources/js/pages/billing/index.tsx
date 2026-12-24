@@ -368,7 +368,7 @@ export default function BillingIndex({
                     )}
 
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                        {subscriptionPlans.map((plan) => {
+                        {subscriptionPlans.map((plan, index) => {
                             const total = totalPriceFor(plan, months);
                             const perMonth = total / months;
                             const isCurrentPlan = plan.id === subscription.plan;
@@ -379,11 +379,12 @@ export default function BillingIndex({
                                     key={plan.id}
                                     variant="panel"
                                     className={cn(
-                                        'flex flex-col transition-transform duration-300 hover:-translate-y-1',
+                                        'animate-fade-in-up flex flex-col transition-transform duration-300 hover:-translate-y-1',
                                         isCurrentPlan
                                             ? 'border-primary ring-1 ring-primary'
                                             : plan.is_most_popular && 'border-success/40 shadow-md',
                                     )}
+                                    style={{ animationDelay: `${index * 90}ms` }}
                                     data-test={`billing-plan-${plan.id}`}
                                 >
                                     <CardHeader>
