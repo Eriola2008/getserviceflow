@@ -34,15 +34,15 @@ export function InviteCollaboratorDialog() {
             <DialogTrigger asChild>
                 <Button data-test="invite-collaborator-button">
                     <UserPlus />
-                    Invite a team member
+                    Inviter un membre
                 </Button>
             </DialogTrigger>
             <DialogContent>
                 <DialogHeader>
-                    <DialogTitle>Invite a team member</DialogTitle>
+                    <DialogTitle>Inviter un membre de l'équipe</DialogTitle>
                     <DialogDescription>
-                        A real invitation email is sent to this address. The
-                        link expires automatically after a few days.
+                        Un véritable e-mail d'invitation est envoyé à cette adresse. Le lien
+                        expire automatiquement après quelques jours.
                     </DialogDescription>
                 </DialogHeader>
 
@@ -56,7 +56,7 @@ export function InviteCollaboratorDialog() {
                         <>
                             <div className="grid gap-2">
                                 <Label htmlFor="invite-email">
-                                    Email address
+                                    Adresse e-mail
                                 </Label>
                                 <Input
                                     id="invite-email"
@@ -64,13 +64,13 @@ export function InviteCollaboratorDialog() {
                                     name="email"
                                     required
                                     autoFocus
-                                    placeholder="colleague@example.com"
+                                    placeholder="collegue@exemple.com"
                                 />
                                 <InputError message={errors.email} />
                             </div>
 
                             <div className="grid gap-2">
-                                <Label htmlFor="invite-role">Role</Label>
+                                <Label htmlFor="invite-role">Rôle</Label>
                                 <Select
                                     name="role"
                                     value={role}
@@ -87,7 +87,7 @@ export function InviteCollaboratorDialog() {
                                             Manager
                                         </SelectItem>
                                         <SelectItem value="employee">
-                                            Employee
+                                            Employé
                                         </SelectItem>
                                     </SelectContent>
                                 </Select>
@@ -97,7 +97,7 @@ export function InviteCollaboratorDialog() {
                             <DialogFooter className="gap-2">
                                 <DialogClose asChild>
                                     <Button variant="secondary" type="button">
-                                        Cancel
+                                        Annuler
                                     </Button>
                                 </DialogClose>
                                 <Button
@@ -105,7 +105,7 @@ export function InviteCollaboratorDialog() {
                                     data-test="send-invitation-button"
                                 >
                                     {processing && <Spinner />}
-                                    Send invitation
+                                    Envoyer l'invitation
                                 </Button>
                             </DialogFooter>
                         </>

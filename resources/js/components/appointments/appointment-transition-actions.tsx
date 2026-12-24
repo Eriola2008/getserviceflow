@@ -31,18 +31,18 @@ const SIMPLE_CONFIG: Record<
     }
 > = {
     confirm: {
-        label: 'Confirm',
-        confirmTitle: 'Confirm this appointment?',
+        label: 'Confirmer',
+        confirmTitle: 'Confirmer cette mission ?',
         icon: CheckCircle2,
         action: (id) => AppointmentController.confirm.url(id),
-        confirmDescription: 'The customer and the team member are notified that the appointment is confirmed.',
+        confirmDescription: 'Le client et le membre de l’équipe sont informés que la mission est confirmée.',
     },
     noShow: {
-        label: 'No-show',
-        confirmTitle: 'Mark this appointment as a no-show?',
+        label: 'Absence client',
+        confirmTitle: 'Marquer cette mission comme une absence client ?',
         icon: UserX,
         action: (id) => AppointmentController.noShow.url(id),
-        confirmDescription: 'The customer did not show up. This status is final.',
+        confirmDescription: 'Le client ne s’est pas présenté. Ce statut est définitif.',
     },
 };
 
@@ -178,28 +178,28 @@ export function AppointmentTransitionActions({ appointment }: { appointment: App
                     data-test={`appointment-start-${appointment.id}`}
                 >
                     {starting ? <Spinner /> : <PlayCircle />}
-                    Start
+                    Démarrer
                 </Button>
             )}
 
             {appointment.can.complete && (
                 <Button type="button" variant="outline" size="sm" onClick={() => setCompleting(true)}>
                     <CheckCircle2 />
-                    Complete
+                    Terminer
                 </Button>
             )}
 
             {appointment.can.reschedule && (
                 <Button type="button" variant="outline" size="sm" onClick={() => setRescheduling(true)}>
                     <CalendarClock />
-                    Reschedule
+                    Replanifier
                 </Button>
             )}
 
             {appointment.can.cancel && (
                 <Button type="button" variant="outline" size="sm" onClick={() => setCancelling(true)}>
                     <Ban />
-                    Cancel
+                    Annuler
                 </Button>
             )}
 
@@ -216,7 +216,7 @@ export function AppointmentTransitionActions({ appointment }: { appointment: App
                             <DialogFooter className="gap-2">
                                 <DialogClose asChild>
                                     <Button variant="secondary" type="button">
-                                        Back
+                                        Retour
                                     </Button>
                                 </DialogClose>
                                 <Button disabled={processing} onClick={confirmSimple}>
@@ -232,25 +232,25 @@ export function AppointmentTransitionActions({ appointment }: { appointment: App
             <Dialog open={completing} onOpenChange={setCompleting}>
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>Complete this appointment?</DialogTitle>
-                        <DialogDescription>This status is final.</DialogDescription>
+                        <DialogTitle>Terminer cette mission ?</DialogTitle>
+                        <DialogDescription>Ce statut est définitif.</DialogDescription>
                     </DialogHeader>
                     <div className="grid gap-2">
                         <Label htmlFor="complete_notes">
                             Notes{' '}
-                            <span className="text-muted-foreground">(optional)</span>
+                            <span className="text-muted-foreground">(facultatif)</span>
                         </Label>
                         <Textarea id="complete_notes" value={notes} onChange={(event) => setNotes(event.target.value)} />
                     </div>
                     <DialogFooter className="gap-2">
                         <DialogClose asChild>
                             <Button variant="secondary" type="button">
-                                Back
+                                Retour
                             </Button>
                         </DialogClose>
                         <Button disabled={processing} onClick={submitComplete}>
                             {processing && <Spinner />}
-                            Complete
+                            Terminer
                         </Button>
                     </DialogFooter>
                 </DialogContent>
@@ -259,12 +259,12 @@ export function AppointmentTransitionActions({ appointment }: { appointment: App
             <Dialog open={cancelling} onOpenChange={setCancelling}>
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>Cancel this appointment?</DialogTitle>
-                        <DialogDescription>This status is final.</DialogDescription>
+                        <DialogTitle>Annuler cette mission ?</DialogTitle>
+                        <DialogDescription>Ce statut est définitif.</DialogDescription>
                     </DialogHeader>
                     <div className="grid gap-2">
                         <Label htmlFor="cancel_reason">
-                            Reason <span className="text-muted-foreground">(optional)</span>
+                            Motif <span className="text-muted-foreground">(facultatif)</span>
                         </Label>
                         <Textarea
                             id="cancel_reason"
@@ -275,12 +275,12 @@ export function AppointmentTransitionActions({ appointment }: { appointment: App
                     <DialogFooter className="gap-2">
                         <DialogClose asChild>
                             <Button variant="secondary" type="button">
-                                Back
+                                Retour
                             </Button>
                         </DialogClose>
                         <Button variant="destructive" disabled={processing} onClick={submitCancel}>
                             {processing && <Spinner />}
-                            Cancel appointment
+                            Annuler la mission
                         </Button>
                     </DialogFooter>
                 </DialogContent>
@@ -289,15 +289,15 @@ export function AppointmentTransitionActions({ appointment }: { appointment: App
             <Dialog open={rescheduling} onOpenChange={setRescheduling}>
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>Reschedule the appointment</DialogTitle>
+                        <DialogTitle>Replanifier la mission</DialogTitle>
                         <DialogDescription>
-                            The current appointment will be cancelled and replaced by a new one, with the
-                            same assignments.
+                            La mission actuelle sera annulée et remplacée par une nouvelle, avec les mêmes
+                            affectations.
                         </DialogDescription>
                     </DialogHeader>
                     <div className="space-y-4">
                         <div className="grid gap-2">
-                            <Label htmlFor="reschedule_date">New date and time</Label>
+                            <Label htmlFor="reschedule_date">Nouvelle date et heure</Label>
                             <Input
                                 id="reschedule_date"
                                 type="datetime-local"
@@ -307,7 +307,7 @@ export function AppointmentTransitionActions({ appointment }: { appointment: App
                         </div>
                         <div className="grid gap-2">
                             <Label htmlFor="reschedule_reason">
-                                Reason <span className="text-muted-foreground">(optional)</span>
+                                Motif <span className="text-muted-foreground">(facultatif)</span>
                             </Label>
                             <Textarea
                                 id="reschedule_reason"
@@ -319,12 +319,12 @@ export function AppointmentTransitionActions({ appointment }: { appointment: App
                     <DialogFooter className="gap-2">
                         <DialogClose asChild>
                             <Button variant="secondary" type="button">
-                                Back
+                                Retour
                             </Button>
                         </DialogClose>
                         <Button disabled={processing} onClick={submitReschedule}>
                             {processing && <Spinner />}
-                            Reschedule
+                            Replanifier
                         </Button>
                     </DialogFooter>
                 </DialogContent>

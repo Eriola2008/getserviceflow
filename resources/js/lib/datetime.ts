@@ -14,20 +14,20 @@
  */
 
 /**
- * International display format (mission de finalisation, devises internationales, Partie 6) :
- * dates as `DD/MM/YYYY`, times as 24h `HH:mm` — never locale-dependent ordering/AM-PM, regardless
- * of the viewer's browser locale. `'en-GB'` is a deliberate trick here (like `'en-CA'` below): with
- * explicit `day`/`month`/`year`/`hour`/`minute` components (never `dateStyle`/`timeStyle` shorthand,
- * which stays locale-dependent), it reliably renders `DD/MM/YYYY, HH:mm` — verified empirically,
- * not assumed. This changes ONLY the display format, never the timezone logic below (still the
- * organization's real timezone, never UTC/the browser's).
+ * Format d'affichage français (demande explicite du porteur du projet, finition "produit payant",
+ * 2026-12-24) : "24 déc. 2026", heures en 24h `HH:mm` — jamais d'AM/PM ambigu, `'fr-FR'` donne ce
+ * format nativement avec des composants explicites (`day`/`month: 'short'`/`year`/`hour`/`minute`,
+ * jamais `dateStyle`/`timeStyle` qui resterait dépendant de la locale du navigateur). Ne concerne
+ * que CET affichage — jamais la devise propre à chaque organisation (`lib/currency.ts`, qui reste
+ * `fr-FR`/`en-US`/... selon la devise réelle choisie par l'organisation, pas une préférence de
+ * langue) ni les prix USD de l'abonnement ServiceFlow lui-même (`formatUsdPrice`).
  */
-const LOCALE = 'en-GB';
+const LOCALE = 'fr-FR';
 
 export function formatOrgDateTime(value: string, timeZone: string): string {
     return new Intl.DateTimeFormat(LOCALE, {
-        day: '2-digit',
-        month: '2-digit',
+        day: 'numeric',
+        month: 'short',
         year: 'numeric',
         hour: '2-digit',
         minute: '2-digit',
@@ -38,8 +38,8 @@ export function formatOrgDateTime(value: string, timeZone: string): string {
 
 export function formatOrgDate(value: string, timeZone: string): string {
     return new Intl.DateTimeFormat(LOCALE, {
-        day: '2-digit',
-        month: '2-digit',
+        day: 'numeric',
+        month: 'short',
         year: 'numeric',
         timeZone,
     }).format(new Date(value));
@@ -56,8 +56,8 @@ export function formatOrgTime(value: string, timeZone: string): string {
 
 export function formatCalendarDate(value: string): string {
     return new Intl.DateTimeFormat(LOCALE, {
-        day: '2-digit',
-        month: '2-digit',
+        day: 'numeric',
+        month: 'short',
         year: 'numeric',
         timeZone: 'UTC',
     }).format(new Date(value));

@@ -190,7 +190,10 @@ class DashboardController extends Controller
 
             return [
                 'date' => $key,
-                'label' => $day->isoFormat('ddd'),
+                // Libellé affiché en français (finition "produit payant", 2026-12-24) — `.locale('fr')`
+                // ici seulement, jamais `config('app.locale')` globalement : ne change que ce
+                // libellé, sans aucun effet sur les messages de validation/le reste de l'app.
+                'label' => $day->locale('fr')->isoFormat('ddd'),
                 'count' => $completedLast7Days->get($key, collect())->count(),
             ];
         })->values();

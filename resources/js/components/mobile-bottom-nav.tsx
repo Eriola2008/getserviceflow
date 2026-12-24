@@ -44,7 +44,7 @@ export function MobileBottomNav() {
                         )}
                     >
                         {item.icon && <item.icon className="size-5" />}
-                        <span className="truncate px-1">{item.title}</span>
+                        <span className="truncate px-1">{item.shortTitle ?? item.title}</span>
                     </Link>
                 );
             })}
@@ -57,7 +57,7 @@ export function MobileBottomNav() {
                     className="press-scale flex min-h-16 flex-1 flex-col items-center justify-center gap-1 text-xs text-muted-foreground"
                 >
                     <Menu className="size-5" />
-                    <span>More</span>
+                    <span>Plus</span>
                 </button>
             )}
         </nav>

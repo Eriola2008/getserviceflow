@@ -4,14 +4,14 @@
  * limit's value). Backend-side, the single source of truth is `App\Enums\SubscriptionPlan`.
  */
 export function formatPlanLimit(limit: number | null): string {
-    return limit === null ? 'Unlimited' : String(limit);
+    return limit === null ? 'Illimité' : String(limit);
 }
 
 /**
- * "{used} / {limit} {noun}" or "{used} {noun} (unlimited)" when `limit` is `null`.
+ * "{used} / {limit} {noun}" or "{used} {noun} (illimité)" when `limit` is `null`.
  */
 export function formatPlanUsage(used: number, limit: number | null, noun: string): string {
     return limit === null
-        ? `${used} ${noun} (unlimited)`
+        ? `${used} ${noun} (illimité)`
         : `${used} / ${limit} ${noun}`;
 }
