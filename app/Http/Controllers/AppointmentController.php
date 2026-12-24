@@ -246,7 +246,7 @@ class AppointmentController extends Controller
             return back()->withInput();
         }
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Appointment created.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Mission créée.']);
 
         return to_route('appointments.index');
     }
@@ -330,7 +330,7 @@ class AppointmentController extends Controller
 
         $action->handle($appointment, $request->validated(), $request->user());
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Appointment updated.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Mission mise à jour.']);
 
         return to_route('appointments.index');
     }
@@ -351,7 +351,7 @@ class AppointmentController extends Controller
             return back();
         }
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Appointment cancelled.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Mission annulée.']);
 
         return back();
     }
@@ -375,7 +375,7 @@ class AppointmentController extends Controller
             return back();
         }
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Appointment rescheduled.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Mission replanifiée.']);
 
         return back();
     }
@@ -394,7 +394,7 @@ class AppointmentController extends Controller
             return back();
         }
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Team member assigned.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Membre affecté.']);
 
         return back();
     }
@@ -409,7 +409,7 @@ class AppointmentController extends Controller
 
         $action->handle($appointment, $assignment, $request->user());
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Team member removed.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Membre retiré.']);
 
         return back();
     }
@@ -462,7 +462,7 @@ class AppointmentController extends Controller
             return back();
         }
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Appointment completed.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Mission terminée.']);
 
         return back();
     }

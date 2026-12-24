@@ -96,7 +96,7 @@ class CreateAppointment
                 'action' => 'appointment.created',
                 'subject_type' => Appointment::class,
                 'subject_id' => $appointment->id,
-                'description' => "Job \"{$appointment->title}\" created by {$user->name}",
+                'description' => "Mission « {$appointment->title} » créée par {$user->name}",
             ]);
 
             return $appointment->fresh(['assignments']);

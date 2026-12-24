@@ -28,7 +28,7 @@ class UpdateService
                 'action' => 'service.updated',
                 'subject_type' => Service::class,
                 'subject_id' => $service->id,
-                'description' => "Service \"{$service->name}\" updated by {$actor->name}",
+                'description' => "Service « {$service->name} » modifié par {$actor->name}",
             ]);
 
             return $service;

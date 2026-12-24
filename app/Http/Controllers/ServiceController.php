@@ -74,7 +74,7 @@ class ServiceController extends Controller
     {
         $action->handle($request->user(), $request->validated());
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Service created.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Service créé.']);
 
         return to_route('services.index');
     }
@@ -103,7 +103,7 @@ class ServiceController extends Controller
 
         $action->handle($service, $request->validated(), $request->user());
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Service updated.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Service mis à jour.']);
 
         return to_route('services.index');
     }
@@ -116,7 +116,7 @@ class ServiceController extends Controller
 
         $action->handle($service, $request->user());
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Service deactivated.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Service désactivé.']);
 
         return back();
     }
@@ -129,7 +129,7 @@ class ServiceController extends Controller
 
         $action->handle($service, $request->user());
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Service reactivated.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Service réactivé.']);
 
         return back();
     }

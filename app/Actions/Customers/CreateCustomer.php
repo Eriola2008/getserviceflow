@@ -69,7 +69,7 @@ class CreateCustomer
                 'action' => 'customer.created',
                 'subject_type' => Customer::class,
                 'subject_id' => $customer->id,
-                'description' => "Client \"{$customer->name}\" ({$customer->customer_number}) created by {$user->name}",
+                'description' => "Client « {$customer->name} » ({$customer->customer_number}) créé par {$user->name}",
             ]);
 
             return $customer;

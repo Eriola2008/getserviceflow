@@ -19,6 +19,6 @@ class DuplicateCustomerDetectedException extends RuntimeException
      */
     public function __construct(public readonly Collection $matches)
     {
-        parent::__construct('One or more existing customers share the same email or phone number.');
+        parent::__construct('Un ou plusieurs clients existants partagent la même adresse e-mail ou le même numéro de téléphone.');
     }
 }

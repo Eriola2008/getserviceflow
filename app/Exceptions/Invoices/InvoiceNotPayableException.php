@@ -14,6 +14,6 @@ class InvoiceNotPayableException extends RuntimeException
 {
     public function __construct(public readonly InvoiceStatus $status)
     {
-        parent::__construct("Cannot record a payment on an invoice that is \"{$status->label()}\".");
+        parent::__construct("Impossible d'enregistrer un paiement sur une facture au statut « {$status->label()} ».");
     }
 }

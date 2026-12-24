@@ -54,7 +54,7 @@ it('blocks inviting beyond the starter plan employee limit with a clear upgrade 
     ]);
 
     $response->assertSessionHasErrors('email');
-    expect(session('errors')->get('email')[0])->toContain('Starter')->toContain('2 employees');
+    expect(session('errors')->get('email')[0])->toContain('Starter')->toContain('2 employés');
 
     expect(OrganizationInvitation::where('email', 'second@example.test')->exists())->toBeFalse();
 });
@@ -76,12 +76,12 @@ it('does not block invitations once the organization upgrades to growth', functi
 
 it('names the next plan and its price in the limit message, never a generic "upgrade your plan"', function () {
     expect((new EmployeeLimitExceededException(SubscriptionPlan::Starter, 2))->getMessage())
-        ->toContain('Starter')->toContain('2 employees')
-        ->toContain('Growth')->toContain('$9.99')->toContain('10 employees');
+        ->toContain('Starter')->toContain('2 employés')
+        ->toContain('Growth')->toContain('9.99')->toContain('10 employés');
 
     expect((new EmployeeLimitExceededException(SubscriptionPlan::Growth, 10))->getMessage())
-        ->toContain('Growth')->toContain('10 employees')
-        ->toContain('Pro')->toContain('$19.99');
+        ->toContain('Growth')->toContain('10 employés')
+        ->toContain('Pro')->toContain('19.99');
 });
 
 it('blocks reactivating a suspended member beyond the current plan employee limit, with the same upgrade message', function () {

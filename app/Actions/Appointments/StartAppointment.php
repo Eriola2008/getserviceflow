@@ -28,7 +28,7 @@ class StartAppointment
             AppointmentStatus::InProgress,
             $actor,
             'appointment.started',
-            'started',
+            'démarrée',
             // Horodatage réel, fixé côté serveur. `??` au lieu d'une écrasement inconditionnel :
             // défense en profondeur si cette Action était un jour invoquée plus d'une fois sur la
             // même intervention (la machine d'état l'empêche déjà via `canTransitionTo()`).

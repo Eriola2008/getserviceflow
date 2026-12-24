@@ -33,10 +33,10 @@ class SubscriptionActivatedNotification extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-            ->subject('Your ServiceFlow subscription is active')
-            ->greeting('Hello,')
-            ->line("The ServiceFlow subscription for \"{$this->organization->name}\" is now active. Thank you for subscribing.")
-            ->action('View your subscription', route('billing.index'));
+            ->subject('Votre abonnement ServiceFlow est actif')
+            ->greeting('Bonjour,')
+            ->line("L'abonnement ServiceFlow de « {$this->organization->name} » est désormais actif. Merci de votre confiance.")
+            ->action('Voir mon abonnement', route('billing.index'));
     }
 
     /**
@@ -45,8 +45,8 @@ class SubscriptionActivatedNotification extends Notification
     public function toArray(object $notifiable): array
     {
         return [
-            'title' => 'Subscription active',
-            'body' => "Your ServiceFlow subscription for \"{$this->organization->name}\" is now active.",
+            'title' => 'Abonnement actif',
+            'body' => "L'abonnement ServiceFlow de « {$this->organization->name} » est désormais actif.",
             'url' => route('billing.index'),
         ];
     }

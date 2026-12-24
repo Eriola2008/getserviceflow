@@ -53,7 +53,7 @@ class AssignMemberToAppointment
                 'action' => 'appointment.assigned',
                 'subject_type' => Appointment::class,
                 'subject_id' => $appointment->id,
-                'description' => "Team member assigned to job \"{$appointment->title}\" by {$actor->name}",
+                'description' => "Membre de l'équipe affecté à la mission « {$appointment->title} » par {$actor->name}",
             ]);
 
             return $assignment;

@@ -34,21 +34,21 @@ class InvoiceSentNotification extends Notification
         $organization = $this->invoice->organization;
 
         $message = (new MailMessage)
-            ->subject("Invoice {$this->invoice->invoice_number} from {$organization?->name}")
-            ->greeting('Hello,')
-            ->line("Here is invoice {$this->invoice->invoice_number} from {$organization?->name}.");
+            ->subject("Facture {$this->invoice->invoice_number} de {$organization?->name}")
+            ->greeting('Bonjour,')
+            ->line("Voici la facture {$this->invoice->invoice_number} de {$organization?->name}.");
 
         foreach ($this->invoice->items as $item) {
-            $message->line("- {$item->description}: {$item->quantity} x {$this->formatAmount($item->unit_price)} = {$this->formatAmount($item->line_total)}");
+            $message->line("- {$item->description} : {$item->quantity} x {$this->formatAmount($item->unit_price)} = {$this->formatAmount($item->line_total)}");
         }
 
-        $message->line("Total due: {$this->formatAmount($this->invoice->total_amount)}");
+        $message->line("Total dû : {$this->formatAmount($this->invoice->total_amount)}");
 
         if ($this->invoice->due_date !== null) {
-            $message->line('Due date: '.$this->invoice->due_date->isoFormat('MMMM D, YYYY'));
+            $message->line('Date d\'échéance : '.$this->invoice->due_date->locale('fr')->isoFormat('D MMMM YYYY'));
         }
 
-        return $message->line('Please contact us directly if you have any questions about this invoice.');
+        return $message->line('Contactez-nous directement si vous avez des questions concernant cette facture.');
     }
 
     private function formatAmount(string $amount): string

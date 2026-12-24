@@ -62,7 +62,7 @@ class UploadAppointmentPhotos
                 'action' => 'appointment.photo_uploaded',
                 'subject_type' => Appointment::class,
                 'subject_id' => $appointment->id,
-                'description' => "{$created->count()} photo(s) added to job \"{$appointment->title}\" by {$actor->name}",
+                'description' => "{$created->count()} photo(s) ajoutée(s) à la mission « {$appointment->title} » par {$actor->name}",
             ]);
 
             return $created;

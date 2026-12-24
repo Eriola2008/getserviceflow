@@ -33,8 +33,8 @@ class WelcomeNotification extends Notification
     public function toArray(object $notifiable): array
     {
         return [
-            'title' => 'Welcome to ServiceFlow',
-            'body' => 'Your account is ready — create your organization to get started.',
+            'title' => 'Bienvenue sur ServiceFlow',
+            'body' => 'Votre compte est prêt — créez votre organisation pour commencer.',
             'url' => null,
         ];
     }
@@ -42,11 +42,11 @@ class WelcomeNotification extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-            ->subject('Welcome to ServiceFlow')
-            ->greeting("Hi {$notifiable->name},")
-            ->line('Your ServiceFlow account is ready.')
-            ->line('Create your organization to start managing your clients, your team and your jobs in one place.')
-            ->action('Create my organization', route('organization.create'))
-            ->line('If you did not create this account, you can safely ignore this email.');
+            ->subject('Bienvenue sur ServiceFlow')
+            ->greeting("Bonjour {$notifiable->name},")
+            ->line('Votre compte ServiceFlow est prêt.')
+            ->line('Créez votre organisation pour commencer à gérer vos clients, votre équipe et vos missions au même endroit.')
+            ->action('Créer mon organisation', route('organization.create'))
+            ->line('Si vous n\'êtes pas à l\'origine de la création de ce compte, vous pouvez ignorer cet e-mail en toute sécurité.');
     }
 }

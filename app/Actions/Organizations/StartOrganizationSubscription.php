@@ -51,8 +51,8 @@ class StartOrganizationSubscription
                 'subject_type' => Subscription::class,
                 'subject_id' => $subscription->id,
                 'description' => $eligibleForTrial
-                    ? "Plan \"{$plan->label()}\" chosen by {$user->name}, 14-day free trial started"
-                    : "Plan \"{$plan->label()}\" chosen by {$user->name}, no trial remaining — payment required",
+                    ? "Offre « {$plan->label()} » choisie par {$user->name}, essai gratuit de 14 jours démarré"
+                    : "Offre « {$plan->label()} » choisie par {$user->name}, aucun essai restant — paiement requis",
             ]);
 
             return $subscription;

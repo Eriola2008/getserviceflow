@@ -84,7 +84,7 @@ class RescheduleAppointment
                 'action' => 'appointment.rescheduled',
                 'subject_type' => Appointment::class,
                 'subject_id' => $locked->id,
-                'description' => "Job \"{$locked->title}\" rescheduled by {$actor->name}",
+                'description' => "Mission « {$locked->title} » reprogrammée par {$actor->name}",
             ]);
 
             return $new;

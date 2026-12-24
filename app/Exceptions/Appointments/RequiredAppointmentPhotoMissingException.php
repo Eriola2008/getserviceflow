@@ -14,8 +14,8 @@ class RequiredAppointmentPhotoMissingException extends RuntimeException
 {
     public function __construct(public readonly string $photoType)
     {
-        $label = $photoType === 'before' ? 'a "Before" photo' : 'an "After" photo';
+        $label = $photoType === 'before' ? 'une photo « Avant »' : 'une photo « Après »';
 
-        parent::__construct("This appointment needs {$label} before it can move to this status.");
+        parent::__construct("Cette mission nécessite {$label} avant de pouvoir passer à ce statut.");
     }
 }

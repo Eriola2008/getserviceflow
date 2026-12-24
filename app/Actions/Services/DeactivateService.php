@@ -26,7 +26,7 @@ class DeactivateService
                 'action' => 'service.deactivated',
                 'subject_type' => Service::class,
                 'subject_id' => $service->id,
-                'description' => "Service \"{$service->name}\" deactivated by {$actor->name}",
+                'description' => "Service « {$service->name} » désactivé par {$actor->name}",
             ]);
 
             return $service;

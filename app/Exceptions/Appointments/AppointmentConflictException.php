@@ -15,6 +15,6 @@ class AppointmentConflictException extends RuntimeException
 {
     public function __construct()
     {
-        parent::__construct('This team member already has an appointment during this time slot.');
+        parent::__construct('Ce membre de l\'équipe a déjà une mission sur ce créneau horaire.');
     }
 }

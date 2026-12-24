@@ -41,7 +41,7 @@ class UpdateChecklist
                 'action' => 'checklist.updated',
                 'subject_type' => Checklist::class,
                 'subject_id' => $checklist->id,
-                'description' => "Checklist \"{$checklist->name}\" updated by {$actor->name}",
+                'description' => "Checklist « {$checklist->name} » modifiée par {$actor->name}",
             ]);
 
             return $checklist->fresh('items');

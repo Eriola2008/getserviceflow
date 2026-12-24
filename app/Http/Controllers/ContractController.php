@@ -83,7 +83,7 @@ class ContractController extends Controller
     {
         $action->handle($request->user(), $request->validated());
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Contract created.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Contrat créé.']);
 
         return to_route('contracts.index');
     }
@@ -117,7 +117,7 @@ class ContractController extends Controller
 
         $action->handle($contract, $request->validated(), $request->user());
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Contract updated.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Contrat mis à jour.']);
 
         return to_route('contracts.index');
     }

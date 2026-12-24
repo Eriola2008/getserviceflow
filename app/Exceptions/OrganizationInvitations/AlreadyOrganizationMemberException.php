@@ -12,6 +12,6 @@ class AlreadyOrganizationMemberException extends RuntimeException
 {
     public function __construct()
     {
-        parent::__construct('You are already a member of this organization.');
+        parent::__construct('Vous êtes déjà membre de cette organisation.');
     }
 }

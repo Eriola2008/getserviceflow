@@ -18,14 +18,14 @@ class EmployeeLimitExceededException extends RuntimeException
     {
         $next = $plan->nextPlan();
 
-        $message = "You've reached the {$plan->label()} plan's limit of {$limit} employees.";
+        $message = "Vous avez atteint la limite de {$limit} employés de l'offre {$plan->label()}.";
 
         // `nextPlan()` n'est `null` que pour Pro, dont la limite elle-même est `null` — cette
         // exception n'est alors jamais levée (voir `SubscriptionLimits::assertCanAddEmployee()`),
         // mais le repli générique reste correct si jamais ce invariant changeait.
         $message .= $next !== null
-            ? " Upgrade to the {$next->label()} plan at \${$next->monthlyPriceUsd()} to add up to {$next->employeeLimit()} employees."
-            : ' Upgrade your plan to add more.';
+            ? " Passez à l'offre {$next->label()} à {$next->monthlyPriceUsd()} \$ pour ajouter jusqu'à {$next->employeeLimit()} employés."
+            : ' Changez de formule pour en ajouter davantage.';
 
         parent::__construct($message);
     }

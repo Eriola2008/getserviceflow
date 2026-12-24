@@ -40,7 +40,7 @@ class CreateChecklist
                 'action' => 'checklist.created',
                 'subject_type' => Checklist::class,
                 'subject_id' => $checklist->id,
-                'description' => "Checklist \"{$checklist->name}\" created by {$user->name}",
+                'description' => "Checklist « {$checklist->name} » créée par {$user->name}",
             ]);
 
             return $checklist->fresh('items');

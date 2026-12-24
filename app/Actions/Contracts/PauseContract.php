@@ -13,6 +13,6 @@ class PauseContract
 
     public function handle(Contract $contract, User $actor): Contract
     {
-        return $this->applyTransition($contract, ContractStatus::Paused, $actor, 'contract.paused', 'paused');
+        return $this->applyTransition($contract, ContractStatus::Paused, $actor, 'contract.paused', 'mis en pause');
     }
 }

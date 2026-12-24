@@ -20,7 +20,7 @@ class ReactivateChecklist
                 'action' => 'checklist.reactivated',
                 'subject_type' => Checklist::class,
                 'subject_id' => $checklist->id,
-                'description' => "Checklist \"{$checklist->name}\" reactivated by {$actor->name}",
+                'description' => "Checklist « {$checklist->name} » réactivée par {$actor->name}",
             ]);
 
             return $checklist;

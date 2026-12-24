@@ -33,7 +33,7 @@ class UpdateCustomer
                 'action' => 'customer.updated',
                 'subject_type' => Customer::class,
                 'subject_id' => $customer->id,
-                'description' => "Client \"{$customer->name}\" ({$customer->customer_number}) updated by {$actor->name}",
+                'description' => "Client « {$customer->name} » ({$customer->customer_number}) modifié par {$actor->name}",
             ]);
 
             return $customer;

@@ -30,10 +30,10 @@ class TestEmailNotification extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-            ->subject('ServiceFlow — test email')
-            ->greeting('Hello,')
-            ->line('This is a test email sent from your ServiceFlow installation to confirm outgoing mail is really working.')
-            ->line("Mailer: {$this->mailer}".($this->host !== null ? " ({$this->host})" : ''))
-            ->line('If you received this, password reset emails, appointment confirmations, invoices, invitations and subscription notifications will all reach your customers and team the same way.');
+            ->subject('ServiceFlow — e-mail de test')
+            ->greeting('Bonjour,')
+            ->line('Ceci est un e-mail de test envoyé depuis votre installation ServiceFlow pour confirmer que l\'envoi de courrier fonctionne réellement.')
+            ->line("Expéditeur : {$this->mailer}".($this->host !== null ? " ({$this->host})" : ''))
+            ->line('Si vous avez reçu cet e-mail, les e-mails de réinitialisation de mot de passe, confirmations de rendez-vous, factures, invitations et notifications d\'abonnement atteindront tous vos clients et votre équipe de la même façon.');
     }
 }

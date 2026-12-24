@@ -31,10 +31,10 @@ class TrialEndingReminderNotification extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-            ->subject('Your ServiceFlow free trial ends tomorrow')
-            ->greeting('Hello,')
-            ->line("Your free trial for \"{$this->organization->name}\" ends tomorrow.")
-            ->line('Choose a plan now to keep uninterrupted access — your clients, appointments, invoices and all your other data will always stay safe, whatever you decide.')
-            ->action('Choose my plan', route('billing.index'));
+            ->subject('Votre essai gratuit ServiceFlow se termine demain')
+            ->greeting('Bonjour,')
+            ->line("Votre essai gratuit pour « {$this->organization->name} » se termine demain.")
+            ->line('Choisissez une offre dès maintenant pour conserver un accès ininterrompu — vos clients, missions, factures et toutes vos autres données resteront toujours en sécurité, quelle que soit votre décision.')
+            ->action('Choisir mon offre', route('billing.index'));
     }
 }

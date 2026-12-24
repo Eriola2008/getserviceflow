@@ -76,7 +76,7 @@ class InvoiceController extends Controller
     {
         $invoice = $action->handle($request->user(), $request->validated());
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Invoice created.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Facture créée.']);
 
         return to_route('invoices.edit', $invoice->id);
     }
@@ -111,7 +111,7 @@ class InvoiceController extends Controller
 
         $action->handle($invoice, $request->validated(), $request->user());
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Invoice updated.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Facture mise à jour.']);
 
         return to_route('invoices.edit', $invoice->id);
     }
@@ -124,7 +124,7 @@ class InvoiceController extends Controller
 
         $action->handle($invoice, $request->user());
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Invoice deleted.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Facture supprimée.']);
 
         return to_route('invoices.index');
     }
@@ -180,7 +180,7 @@ class InvoiceController extends Controller
             return back();
         }
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Payment recorded.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Paiement enregistré.']);
 
         return back();
     }

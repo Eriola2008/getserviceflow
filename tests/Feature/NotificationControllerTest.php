@@ -19,7 +19,7 @@ it('lists only the current user own notifications with an unread count', functio
     $response->assertOk();
     expect($response->json('notifications'))->toHaveCount(1)
         ->and($response->json('unread_count'))->toBe(1)
-        ->and($response->json('notifications.0.title'))->toBe('Welcome to ServiceFlow');
+        ->and($response->json('notifications.0.title'))->toBe('Bienvenue sur ServiceFlow');
 });
 
 it('marks a notification as read, only for the owning user', function () {

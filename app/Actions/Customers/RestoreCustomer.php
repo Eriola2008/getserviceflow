@@ -19,7 +19,7 @@ class RestoreCustomer
             'action' => 'customer.restored',
             'subject_type' => Customer::class,
             'subject_id' => $customer->id,
-            'description' => "Client \"{$customer->name}\" ({$customer->customer_number}) restored by {$actor->name}",
+            'description' => "Client « {$customer->name} » ({$customer->customer_number}) restauré par {$actor->name}",
         ]);
 
         return $customer;

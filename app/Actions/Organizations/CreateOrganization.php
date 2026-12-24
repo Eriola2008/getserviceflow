@@ -49,7 +49,7 @@ class CreateOrganization
                 'action' => 'organization.created',
                 'subject_type' => Organization::class,
                 'subject_id' => $organization->id,
-                'description' => "Organization \"{$organization->name}\" created by {$user->name}",
+                'description' => "Organisation « {$organization->name} » créée par {$user->name}",
             ]);
 
             return $organization;

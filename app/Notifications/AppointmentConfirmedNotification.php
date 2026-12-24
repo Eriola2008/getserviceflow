@@ -33,21 +33,21 @@ class AppointmentConfirmedNotification extends Notification
     {
         $organization = $this->appointment->organization;
         $timezone = $organization?->timezone ?? 'UTC';
-        $when = $this->appointment->scheduled_start_at->copy()->setTimezone($timezone)->isoFormat('dddd, MMMM D, YYYY [at] h:mm A');
+        $when = $this->appointment->scheduled_start_at->copy()->setTimezone($timezone)->locale('fr')->isoFormat('dddd D MMMM YYYY [à] HH:mm');
 
         $message = (new MailMessage)
-            ->subject('Your appointment is confirmed')
-            ->greeting('Hello,')
-            ->line("Your appointment \"{$this->appointment->title}\" with {$organization?->name} is confirmed for {$when}.");
+            ->subject('Votre rendez-vous est confirmé')
+            ->greeting('Bonjour,')
+            ->line("Votre rendez-vous « {$this->appointment->title} » avec {$organization?->name} est confirmé pour le {$when}.");
 
         if ($this->appointment->service !== null) {
-            $message->line("Service: {$this->appointment->service->name}");
+            $message->line("Service : {$this->appointment->service->name}");
         }
 
         if ($this->appointment->customer?->address) {
-            $message->line("Address: {$this->appointment->customer->address}");
+            $message->line("Adresse : {$this->appointment->customer->address}");
         }
 
-        return $message->line('If you need to reschedule or have any questions, please contact us directly.');
+        return $message->line('Si vous devez reprogrammer ou si vous avez des questions, contactez-nous directement.');
     }
 }

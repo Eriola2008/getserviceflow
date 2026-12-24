@@ -35,7 +35,7 @@ class CreateContract
                 'action' => 'contract.created',
                 'subject_type' => Contract::class,
                 'subject_id' => $contract->id,
-                'description' => "Contract \"{$contract->title}\" created by {$user->name}",
+                'description' => "Contrat « {$contract->title} » créé par {$user->name}",
             ]);
 
             return $contract->fresh('activeSchedule');

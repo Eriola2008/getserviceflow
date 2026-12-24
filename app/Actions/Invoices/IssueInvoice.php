@@ -55,7 +55,7 @@ class IssueInvoice
                 'action' => 'invoice.issued',
                 'subject_type' => Invoice::class,
                 'subject_id' => $locked->id,
-                'description' => "Invoice {$locked->invoice_number} issued by {$actor->name}",
+                'description' => "Facture {$locked->invoice_number} émise par {$actor->name}",
             ]);
 
             return $locked->fresh();

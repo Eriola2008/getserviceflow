@@ -46,7 +46,7 @@ trait TransitionsInvoiceStatus
                 'action' => $logAction,
                 'subject_type' => Invoice::class,
                 'subject_id' => $locked->id,
-                'description' => "Invoice {$locked->invoice_number} {$logVerb} by {$actor->name}",
+                'description' => "Facture {$locked->invoice_number} {$logVerb} par {$actor->name}",
             ]);
 
             return $locked->fresh();

@@ -13,6 +13,6 @@ class MarkAppointmentNoShow
 
     public function handle(Appointment $appointment, User $actor): Appointment
     {
-        return $this->applyTransition($appointment, AppointmentStatus::NoShow, $actor, 'appointment.no_show', 'marked as a no-show');
+        return $this->applyTransition($appointment, AppointmentStatus::NoShow, $actor, 'appointment.no_show', 'marquée comme absence client');
     }
 }

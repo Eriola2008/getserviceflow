@@ -22,7 +22,7 @@ class CancelAppointment
             AppointmentStatus::Cancelled,
             $actor,
             'appointment.cancelled',
-            'cancelled',
+            'annulée',
             ['cancellation_reason' => $reason],
             comment: $reason,
         );

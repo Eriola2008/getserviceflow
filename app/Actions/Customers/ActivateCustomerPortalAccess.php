@@ -45,7 +45,7 @@ class ActivateCustomerPortalAccess
                 'action' => 'customer.portal_activated',
                 'subject_type' => Customer::class,
                 'subject_id' => $customer->id,
-                'description' => "Customer \"{$customer->name}\" ({$customer->customer_number}) activated their portal account",
+                'description' => "Client « {$customer->name} » ({$customer->customer_number}) a activé son espace client",
             ]);
 
             return $customer;
