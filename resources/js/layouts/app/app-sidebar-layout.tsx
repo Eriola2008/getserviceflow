@@ -3,6 +3,7 @@ import { AppContent } from '@/components/app-content';
 import { AppShell } from '@/components/app-shell';
 import { AppSidebar } from '@/components/app-sidebar';
 import { AppSidebarHeader } from '@/components/app-sidebar-header';
+import { MobileBottomNav } from '@/components/mobile-bottom-nav';
 import type { AppLayoutProps } from '@/types';
 
 export default function AppSidebarLayout({
@@ -19,10 +20,14 @@ export default function AppSidebarLayout({
                 {/* `key={url}` force un remount à chaque navigation Inertia, ce qui relance
                     `animate-page-in` (fondu discret, jamais de décalage de position) pour une
                     transition de page fluide sans toucher au contenu lui-même. */}
-                <div key={url} className="animate-page-in mx-auto w-full max-w-6xl flex-1 px-4 py-6 md:px-8 md:py-8">
+                <div
+                    key={url}
+                    className="animate-page-in mx-auto w-full max-w-6xl flex-1 px-4 pt-6 pb-24 md:px-8 md:py-8"
+                >
                     {children}
                 </div>
             </AppContent>
+            <MobileBottomNav />
         </AppShell>
     );
 }
