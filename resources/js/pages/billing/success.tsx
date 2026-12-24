@@ -21,12 +21,12 @@ export default function BillingSuccess({ verified, plan }: Props) {
 
     return (
         <>
-            <Head title="Payment received" />
+            <Head title="Paiement reçu" />
 
             <div className="max-w-xl space-y-6">
                 <Heading
-                    title="Payment received"
-                    description="Thank you for your payment"
+                    title="Paiement reçu"
+                    description="Merci pour votre paiement"
                 />
 
                 <Card>
@@ -35,29 +35,28 @@ export default function BillingSuccess({ verified, plan }: Props) {
                         <div className="space-y-2">
                             {verified ? (
                                 <p className="font-medium" data-test="billing-success-verified">
-                                    Payment confirmed with Paddle — your
-                                    {planLabel ? ` ${planLabel}` : ''} plan is
-                                    now active.
+                                    Paiement confirmé par Paddle — votre offre
+                                    {planLabel ? ` ${planLabel}` : ''} est
+                                    désormais active.
                                 </p>
                             ) : (
                                 <>
                                     <p className="font-medium" data-test="billing-success-pending">
-                                        Payment received, activation in
-                                        progress...
+                                        Paiement reçu, activation en cours...
                                     </p>
                                     <p className="text-sm text-muted-foreground">
-                                        Your subscription is extended as soon
-                                        as Paddle notifies our server — this
-                                        usually happens within a few seconds,
-                                        but can occasionally take a little
-                                        longer. Check your billing page for
-                                        the up-to-date status.
+                                        Votre abonnement est prolongé dès que
+                                        Paddle notifie notre serveur — cela se
+                                        produit généralement en quelques
+                                        secondes, mais peut parfois prendre un
+                                        peu plus de temps. Consultez votre page
+                                        de facturation pour le statut à jour.
                                     </p>
                                 </>
                             )}
                         </div>
                         <Button asChild>
-                            <Link href={billingIndex()}>Back to Billing</Link>
+                            <Link href={billingIndex()}>Retour à la facturation</Link>
                         </Button>
                     </CardContent>
                 </Card>
@@ -67,5 +66,5 @@ export default function BillingSuccess({ verified, plan }: Props) {
 }
 
 BillingSuccess.layout = {
-    breadcrumbs: [{ title: 'Billing', href: billingIndex() }],
+    breadcrumbs: [{ title: 'Facturation', href: billingIndex() }],
 };

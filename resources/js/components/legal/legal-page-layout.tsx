@@ -23,7 +23,7 @@ function LegalPageContent({ title, lastUpdated, children }: Props) {
                 <main className="flex-1">
                     <div className="mx-auto w-full max-w-3xl px-4 py-16 sm:px-6 sm:py-20">
                         <h1 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{title}</h1>
-                        <p className="mt-2 text-sm text-muted-foreground">Last updated: {lastUpdated}</p>
+                        <p className="mt-2 text-sm text-muted-foreground">Dernière mise à jour : {lastUpdated}</p>
 
                         <div className="mt-10 flex flex-col gap-6 text-sm leading-relaxed text-muted-foreground sm:text-base [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-2 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-foreground [&_li]:ml-5 [&_li]:list-disc [&_ul]:flex [&_ul]:flex-col [&_ul]:gap-2">
                             {children}
