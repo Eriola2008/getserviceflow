@@ -88,11 +88,11 @@ export function MemberRowActions({ member }: { member: OrganizationMember }) {
                     disabled={updatingRole}
                 >
                     <SelectTrigger size="sm" className="w-[115px]">
-                        <SelectValue placeholder="Owner" />
+                        <SelectValue placeholder="Propriétaire" />
                     </SelectTrigger>
                     <SelectContent>
                         <SelectItem value="manager">Manager</SelectItem>
-                        <SelectItem value="employee">Employee</SelectItem>
+                        <SelectItem value="employee">Employé</SelectItem>
                     </SelectContent>
                 </Select>
             )}
@@ -115,15 +115,15 @@ export function MemberRowActions({ member }: { member: OrganizationMember }) {
                                 )}
                                 <span className="sr-only">
                                     {member.status === 'active'
-                                        ? 'Deactivate'
-                                        : 'Reactivate'}
+                                        ? 'Désactiver'
+                                        : 'Réactiver'}
                                 </span>
                             </Button>
                         </TooltipTrigger>
                         <TooltipContent>
                             {member.status === 'active'
-                                ? 'Deactivate this team member'
-                                : 'Reactivate this team member'}
+                                ? 'Désactiver ce membre de l’équipe'
+                                : 'Réactiver ce membre de l’équipe'}
                         </TooltipContent>
                     </Tooltip>
 
@@ -135,19 +135,19 @@ export function MemberRowActions({ member }: { member: OrganizationMember }) {
                             <DialogHeader>
                                 <DialogTitle>
                                     {member.status === 'active'
-                                        ? `Deactivate ${member.user.name}?`
-                                        : `Reactivate ${member.user.name}?`}
+                                        ? `Désactiver ${member.user.name} ?`
+                                        : `Réactiver ${member.user.name} ?`}
                                 </DialogTitle>
                                 <DialogDescription>
                                     {member.status === 'active'
-                                        ? 'This team member will immediately lose access to the organization until reactivated.'
-                                        : 'This team member will regain access to the organization.'}
+                                        ? 'Ce membre de l’équipe perdra immédiatement l’accès à l’organisation jusqu’à sa réactivation.'
+                                        : 'Ce membre de l’équipe retrouvera l’accès à l’organisation.'}
                                 </DialogDescription>
                             </DialogHeader>
                             <DialogFooter className="gap-2">
                                 <DialogClose asChild>
                                     <Button variant="secondary" type="button">
-                                        Back
+                                        Retour
                                     </Button>
                                 </DialogClose>
                                 <Button
@@ -162,8 +162,8 @@ export function MemberRowActions({ member }: { member: OrganizationMember }) {
                                 >
                                     {togglingStatus && <Spinner />}
                                     {member.status === 'active'
-                                        ? 'Deactivate'
-                                        : 'Reactivate'}
+                                        ? 'Désactiver'
+                                        : 'Réactiver'}
                                 </Button>
                             </DialogFooter>
                         </DialogContent>
