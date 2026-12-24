@@ -1,9 +1,11 @@
 import { Head } from '@inertiajs/react';
-import { Receipt } from 'lucide-react';
+import { Download, Receipt } from 'lucide-react';
 import { InvoiceStatusBadge } from '@/components/invoices/invoice-status-badge';
+import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { formatCalendarDate } from '@/lib/datetime';
 import { formatMoney } from '@/lib/currency';
+import { pdf } from '@/routes/client/invoices';
 import type { InvoiceStatusValue } from '@/types';
 
 type ClientInvoice = {
@@ -17,8 +19,15 @@ type ClientInvoice = {
     currency: string;
 };
 
+type PaymentDetails = {
+    mobile_money_number: string | null;
+    beneficiary_name: string | null;
+    instructions: string | null;
+};
+
 type Props = {
     invoices: ClientInvoice[];
+    paymentDetails: PaymentDetails;
 };
 
 function isOverdue(invoice: ClientInvoice): boolean {
@@ -29,7 +38,11 @@ function isOverdue(invoice: ClientInvoice): boolean {
     return invoice.due_date !== null && new Date(invoice.due_date) < new Date();
 }
 
-export default function ClientInvoicesIndex({ invoices }: Props) {
+export default function ClientInvoicesIndex({ invoices, paymentDetails }: Props) {
+    const hasPaymentDetails = Boolean(
+        paymentDetails.mobile_money_number || paymentDetails.beneficiary_name || paymentDetails.instructions,
+    );
+
     return (
         <>
             <Head title="Invoices" />
@@ -71,12 +84,51 @@ export default function ClientInvoicesIndex({ invoices }: Props) {
                                             <span className="text-lg font-bold text-foreground">
                                                 {formatMoney(invoice.total_amount, invoice.currency)}
                                             </span>
-                                            {unpaid && (
-                                                <span className="text-xs text-muted-foreground">
-                                                    Please contact us to arrange payment
-                                                </span>
-                                            )}
+                                            <Button variant="outline" size="sm" asChild>
+                                                <a href={pdf(invoice.id).url}>
+                                                    <Download />
+                                                    PDF
+                                                </a>
+                                            </Button>
                                         </div>
+                                        {unpaid && (
+                                            <div className="rounded-lg bg-secondary/60 p-3 text-sm">
+                                                {hasPaymentDetails ? (
+                                                    <>
+                                                        <p className="font-medium text-foreground">How to pay</p>
+                                                        {paymentDetails.mobile_money_number && (
+                                                            <p className="text-muted-foreground">
+                                                                Mobile Money:{' '}
+                                                                <span className="font-medium text-foreground">
+                                                                    {paymentDetails.mobile_money_number}
+                                                                </span>
+                                                            </p>
+                                                        )}
+                                                        {paymentDetails.beneficiary_name && (
+                                                            <p className="text-muted-foreground">
+                                                                Beneficiary:{' '}
+                                                                <span className="font-medium text-foreground">
+                                                                    {paymentDetails.beneficiary_name}
+                                                                </span>
+                                                            </p>
+                                                        )}
+                                                        {paymentDetails.instructions && (
+                                                            <p className="mt-1 text-muted-foreground">
+                                                                {paymentDetails.instructions}
+                                                            </p>
+                                                        )}
+                                                        <p className="mt-1 text-xs text-muted-foreground">
+                                                            Already paid? Contact us with your payment details and
+                                                            we'll confirm it.
+                                                        </p>
+                                                    </>
+                                                ) : (
+                                                    <p className="text-muted-foreground">
+                                                        Please contact us to arrange payment.
+                                                    </p>
+                                                )}
+                                            </div>
+                                        )}
                                     </CardContent>
                                 </Card>
                             );

@@ -384,6 +384,63 @@ export default function OrganizationEdit({
                                             />
                                         </div>
 
+                                        <div className="space-y-4 border-t pt-6">
+                                            <div>
+                                                <h3 className="font-medium">Payment details for customers</h3>
+                                                <p className="text-sm text-muted-foreground">
+                                                    Shown on invoices when a customer pays you
+                                                    directly instead of handing cash to the team
+                                                    member on site. All optional.
+                                                </p>
+                                            </div>
+
+                                            <div className="grid gap-2">
+                                                <Label htmlFor="payment_mobile_money_number">
+                                                    Mobile Money number{' '}
+                                                    <span className="text-muted-foreground">(optional)</span>
+                                                </Label>
+                                                <Input
+                                                    id="payment_mobile_money_number"
+                                                    name="payment_mobile_money_number"
+                                                    defaultValue={
+                                                        organizationDetails.payment_mobile_money_number ?? ''
+                                                    }
+                                                />
+                                                <InputError message={errors.payment_mobile_money_number} />
+                                            </div>
+
+                                            <div className="grid gap-2">
+                                                <Label htmlFor="payment_beneficiary_name">
+                                                    Beneficiary name{' '}
+                                                    <span className="text-muted-foreground">(optional)</span>
+                                                </Label>
+                                                <Input
+                                                    id="payment_beneficiary_name"
+                                                    name="payment_beneficiary_name"
+                                                    defaultValue={
+                                                        organizationDetails.payment_beneficiary_name ?? ''
+                                                    }
+                                                />
+                                                <InputError message={errors.payment_beneficiary_name} />
+                                            </div>
+
+                                            <div className="grid gap-2">
+                                                <Label htmlFor="payment_instructions">
+                                                    Payment instructions{' '}
+                                                    <span className="text-muted-foreground">(optional)</span>
+                                                </Label>
+                                                <textarea
+                                                    id="payment_instructions"
+                                                    name="payment_instructions"
+                                                    defaultValue={organizationDetails.payment_instructions ?? ''}
+                                                    rows={3}
+                                                    className="flex w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-xs outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+                                                    placeholder="e.g. Please include your invoice number as the payment reference."
+                                                />
+                                                <InputError message={errors.payment_instructions} />
+                                            </div>
+                                        </div>
+
                                         <div className="flex items-center gap-4">
                                             <Button
                                                 disabled={processing}
@@ -437,6 +494,18 @@ export default function OrganizationEdit({
                                 <Field
                                     label="Time zone"
                                     value={organizationDetails.timezone}
+                                />
+                                <Field
+                                    label="Mobile Money number"
+                                    value={organizationDetails.payment_mobile_money_number}
+                                />
+                                <Field
+                                    label="Beneficiary name"
+                                    value={organizationDetails.payment_beneficiary_name}
+                                />
+                                <Field
+                                    label="Payment instructions"
+                                    value={organizationDetails.payment_instructions}
                                 />
                                 <p className="text-muted-foreground">
                                     Only the owner can change this information.

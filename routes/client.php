@@ -52,6 +52,7 @@ Route::middleware(['auth:customer', 'tenant.client'])->prefix('client')->name('c
     Route::post('contracts/{contract}/sign', [ClientContractController::class, 'sign'])->name('contracts.sign');
 
     Route::get('invoices', [ClientInvoiceController::class, 'index'])->name('invoices.index');
+    Route::get('invoices/{invoice}/pdf', [ClientInvoiceController::class, 'downloadPdf'])->name('invoices.pdf');
 
     Route::get('messages', [ClientMessagesController::class, 'index'])->name('messages.index');
 

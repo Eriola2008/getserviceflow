@@ -26,6 +26,9 @@ class Organization extends Model
         'currency',
         'timezone',
         'status',
+        'payment_mobile_money_number',
+        'payment_beneficiary_name',
+        'payment_instructions',
     ];
 
     /**

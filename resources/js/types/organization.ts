@@ -28,6 +28,9 @@ export type Organization = {
     currency: string;
     timezone: string;
     status: 'active' | 'suspended' | 'archived';
+    payment_mobile_money_number: string | null;
+    payment_beneficiary_name: string | null;
+    payment_instructions: string | null;
 };
 
 export type OrganizationMemberStatus = 'active' | 'suspended' | 'removed';
