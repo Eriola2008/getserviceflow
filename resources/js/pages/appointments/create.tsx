@@ -121,12 +121,12 @@ export default function AppointmentsCreate({
 
     return (
         <>
-            <Head title="Add an appointment" />
+            <Head title="Ajouter une mission" />
 
             <div className="space-y-6">
                 <Heading
-                    title="Add an appointment"
-                    description="Schedule an appointment for a customer"
+                    title="Ajouter une mission"
+                    description="Planifiez une mission pour un client"
                 />
 
                 <form
@@ -138,15 +138,15 @@ export default function AppointmentsCreate({
                 >
                     <Card>
                         <CardHeader>
-                            <CardTitle>Customer and service</CardTitle>
+                            <CardTitle>Client et service</CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-4">
                             {contracts.length > 0 && (
                                 <div className="grid gap-2">
                                     <Label htmlFor="contract_id">
-                                        Linked contract{' '}
+                                        Contrat lié{' '}
                                         <span className="text-muted-foreground">
-                                            (optional)
+                                            (facultatif)
                                         </span>
                                     </Label>
                                     <Select
@@ -154,7 +154,7 @@ export default function AppointmentsCreate({
                                         onValueChange={selectContract}
                                     >
                                         <SelectTrigger id="contract_id">
-                                            <SelectValue placeholder="No contract — one-off appointment" />
+                                            <SelectValue placeholder="Aucun contrat — mission ponctuelle" />
                                         </SelectTrigger>
                                         <SelectContent>
                                             {contracts.map((contract) => (
@@ -175,7 +175,7 @@ export default function AppointmentsCreate({
                             )}
 
                             <div className="grid gap-2">
-                                <Label htmlFor="customer_id">Customer</Label>
+                                <Label htmlFor="customer_id">Client</Label>
                                 <Select
                                     value={form.data.customer_id}
                                     onValueChange={(value) =>
@@ -184,7 +184,7 @@ export default function AppointmentsCreate({
                                     disabled={form.data.contract_id !== ''}
                                 >
                                     <SelectTrigger id="customer_id">
-                                        <SelectValue placeholder="Select a customer" />
+                                        <SelectValue placeholder="Sélectionnez un client" />
                                     </SelectTrigger>
                                     <SelectContent>
                                         {customers.map((customer) => (
@@ -210,7 +210,7 @@ export default function AppointmentsCreate({
                                     disabled={form.data.contract_id !== ''}
                                 >
                                     <SelectTrigger id="service_id">
-                                        <SelectValue placeholder="Select an active service" />
+                                        <SelectValue placeholder="Sélectionnez un service actif" />
                                     </SelectTrigger>
                                     <SelectContent>
                                         {services.map((service) => (
@@ -240,7 +240,7 @@ export default function AppointmentsCreate({
                             </div>
 
                             <div className="grid gap-2">
-                                <Label htmlFor="title">Title</Label>
+                                <Label htmlFor="title">Titre</Label>
                                 <Input
                                     id="title"
                                     required
@@ -259,12 +259,12 @@ export default function AppointmentsCreate({
 
                     <Card>
                         <CardHeader>
-                            <CardTitle>Scheduling</CardTitle>
+                            <CardTitle>Planification</CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-4">
                             <div className="grid gap-2">
                                 <Label htmlFor="scheduled_start_at">
-                                    Start date and time
+                                    Date et heure de début
                                 </Label>
                                 <Input
                                     id="scheduled_start_at"
@@ -284,27 +284,27 @@ export default function AppointmentsCreate({
                             </div>
 
                             <div className="grid gap-2">
-                                <Label>Estimated end time</Label>
+                                <Label>Heure de fin estimée</Label>
                                 <p className="text-sm text-muted-foreground">
                                     {estimatedEnd
-                                        ? estimatedEnd.toLocaleString('en-GB', {
-                                              day: '2-digit',
-                                              month: '2-digit',
+                                        ? estimatedEnd.toLocaleString('fr-FR', {
+                                              day: 'numeric',
+                                              month: 'short',
                                               year: 'numeric',
                                               hour: '2-digit',
                                               minute: '2-digit',
                                               hour12: false,
                                           })
-                                        : 'Select a service and a start date.'}
+                                        : 'Sélectionnez un service et une date de début.'}
                                 </p>
                             </div>
 
                             {members.length > 0 && (
                                 <div className="grid gap-2">
                                     <Label htmlFor="organization_member_id">
-                                        Team member{' '}
+                                        Membre de l'équipe{' '}
                                         <span className="text-muted-foreground">
-                                            (optional)
+                                            (facultatif)
                                         </span>
                                     </Label>
                                     <Select
@@ -319,7 +319,7 @@ export default function AppointmentsCreate({
                                         onValueChange={selectSingleMember}
                                     >
                                         <SelectTrigger id="organization_member_id">
-                                            <SelectValue placeholder="Not assigned yet" />
+                                            <SelectValue placeholder="Pas encore affecté" />
                                         </SelectTrigger>
                                         <SelectContent>
                                             {members.map((member) => (
@@ -333,9 +333,9 @@ export default function AppointmentsCreate({
                                         </SelectContent>
                                     </Select>
                                     <p className="text-sm text-muted-foreground">
-                                        One team member per appointment for
-                                        now — availability conflicts are
-                                        checked by the server when saving.
+                                        Un seul membre par mission pour
+                                        l'instant — les conflits de disponibilité
+                                        sont vérifiés par le serveur à l'enregistrement.
                                     </p>
                                 </div>
                             )}
@@ -344,14 +344,14 @@ export default function AppointmentsCreate({
 
                     <Card>
                         <CardHeader>
-                            <CardTitle>Additional information</CardTitle>
+                            <CardTitle>Informations complémentaires</CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-4">
                             <div className="grid gap-2">
                                 <Label htmlFor="description">
                                     Notes{' '}
                                     <span className="text-muted-foreground">
-                                        (optional)
+                                        (facultatif)
                                     </span>
                                 </Label>
                                 <Textarea
@@ -372,10 +372,10 @@ export default function AppointmentsCreate({
                     <div className="flex items-center gap-4">
                         <Button type="submit" disabled={form.processing}>
                             {form.processing && <Spinner />}
-                            Create appointment
+                            Créer la mission
                         </Button>
                         <Button variant="ghost" type="button" asChild>
-                            <Link href={index()}>Cancel</Link>
+                            <Link href={index()}>Annuler</Link>
                         </Button>
                     </div>
                 </form>
@@ -386,7 +386,7 @@ export default function AppointmentsCreate({
 
 AppointmentsCreate.layout = {
     breadcrumbs: [
-        { title: 'Appointments', href: index() },
-        { title: 'Add', href: '#' },
+        { title: 'Missions', href: index() },
+        { title: 'Ajouter', href: '#' },
     ],
 };

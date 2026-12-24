@@ -60,7 +60,7 @@ export function AppointmentAssignments({ appointment, members }: Props) {
     return (
         <div className="space-y-4">
             {assignedMembers.length === 0 && (
-                <p className="text-sm text-muted-foreground">No team member assigned yet.</p>
+                <p className="text-sm text-muted-foreground">Aucun membre affecté pour le moment.</p>
             )}
 
             {assignedMembers.length > 0 && (
@@ -78,7 +78,7 @@ export function AppointmentAssignments({ appointment, members }: Props) {
                                     data-test={`unassign-${appointment.id}-${member.id}`}
                                 >
                                     {removingId === member.id ? <Spinner /> : <UserMinus />}
-                                    <span className="sr-only">Remove</span>
+                                    <span className="sr-only">Retirer</span>
                                 </Button>
                             )}
                         </li>
@@ -90,7 +90,7 @@ export function AppointmentAssignments({ appointment, members }: Props) {
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
                     <Select value={selected} onValueChange={setSelected}>
                         <SelectTrigger className="w-full sm:w-64">
-                            <SelectValue placeholder="Assign a team member" />
+                            <SelectValue placeholder="Affecter un membre" />
                         </SelectTrigger>
                         <SelectContent>
                             {availableMembers.map((member) => (
@@ -102,7 +102,7 @@ export function AppointmentAssignments({ appointment, members }: Props) {
                     </Select>
                     <Button type="button" variant="outline" disabled={!selected || assigning} onClick={assign}>
                         {assigning ? <Spinner /> : <UserPlus />}
-                        Assign
+                        Affecter
                     </Button>
                 </div>
             )}

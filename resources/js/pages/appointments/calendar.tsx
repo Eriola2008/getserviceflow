@@ -36,12 +36,12 @@ type Props = {
 };
 
 const VIEW_LABELS: Record<AppointmentCalendarView, string> = {
-    day: 'Day',
-    week: 'Week',
-    month: 'Month',
+    day: 'Jour',
+    week: 'Semaine',
+    month: 'Mois',
 };
 
-const WEEKDAY_LABELS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const WEEKDAY_LABELS = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
 
 function enumerateDays(start: string, end: string): string[] {
     const days: string[] = [];
@@ -140,26 +140,26 @@ export default function AppointmentsCalendar({
 
     return (
         <>
-            <Head title="Appointment calendar" />
+            <Head title="Calendrier des missions" />
 
             <div className="space-y-6">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                     <Heading
-                        title="Calendar"
-                        description="Schedule view of your organization's appointments"
+                        title="Calendrier"
+                        description="Vue planning des missions de votre organisation"
                     />
                     <div className="flex items-center gap-2">
                         <Button variant="outline" asChild>
                             <Link href={index()}>
                                 <List />
-                                List
+                                Liste
                             </Link>
                         </Button>
                         {can.create && (
                             <Button asChild>
                                 <Link href={create()}>
                                     <Plus />
-                                    Add an appointment
+                                    Ajouter une mission
                                 </Link>
                             </Button>
                         )}
@@ -183,7 +183,7 @@ export default function AppointmentsCalendar({
                                 navigate(range, 0, filters, timezone)
                             }
                         >
-                            Today
+                            Aujourd'hui
                         </Button>
                         <Button
                             variant="outline"
@@ -197,7 +197,7 @@ export default function AppointmentsCalendar({
                         <span className="ml-2 text-sm font-medium">
                             {new Date(
                                 `${range.date}T00:00:00`,
-                            ).toLocaleDateString('en-US', {
+                            ).toLocaleDateString('fr-FR', {
                                 month: 'long',
                                 year: 'numeric',
                             })}
@@ -242,11 +242,11 @@ export default function AppointmentsCalendar({
                             }
                         >
                             <SelectTrigger className="w-48">
-                                <SelectValue placeholder="Team member" />
+                                <SelectValue placeholder="Membre de l'équipe" />
                             </SelectTrigger>
                             <SelectContent>
                                 <SelectItem value="all">
-                                    All team members
+                                    Toute l'équipe
                                 </SelectItem>
                                 {members.map((member) => (
                                     <SelectItem
@@ -268,29 +268,29 @@ export default function AppointmentsCalendar({
                             }
                         >
                             <SelectTrigger className="w-40">
-                                <SelectValue placeholder="Status" />
+                                <SelectValue placeholder="Statut" />
                             </SelectTrigger>
                             <SelectContent>
                                 <SelectItem value="all">
-                                    All statuses
+                                    Tous les statuts
                                 </SelectItem>
                                 <SelectItem value="scheduled">
-                                    Scheduled
+                                    Planifiées
                                 </SelectItem>
                                 <SelectItem value="confirmed">
-                                    Confirmed
+                                    Confirmées
                                 </SelectItem>
                                 <SelectItem value="in_progress">
-                                    In progress
+                                    En cours
                                 </SelectItem>
                                 <SelectItem value="completed">
-                                    Completed
+                                    Terminées
                                 </SelectItem>
                                 <SelectItem value="cancelled">
-                                    Cancelled
+                                    Annulées
                                 </SelectItem>
                                 <SelectItem value="no_show">
-                                    No-shows
+                                    Absences client
                                 </SelectItem>
                             </SelectContent>
                         </Select>
@@ -391,7 +391,7 @@ export default function AppointmentsCalendar({
                                                             +
                                                             {dayAppointments.length -
                                                                 3}{' '}
-                                                            more
+                                                            autre(s)
                                                         </div>
                                                     )}
                                                 </div>
@@ -410,7 +410,7 @@ export default function AppointmentsCalendar({
                                 (day) => (byDay.get(day) ?? []).length === 0,
                             ) && (
                                 <p className="px-1 text-sm text-muted-foreground">
-                                    No appointments this month.
+                                    Aucune mission ce mois-ci.
                                 </p>
                             )}
                             {days.map((day) => {
@@ -437,7 +437,7 @@ export default function AppointmentsCalendar({
                                                     {new Date(
                                                         `${day}T00:00:00`,
                                                     ).toLocaleDateString(
-                                                        'en-US',
+                                                        'fr-FR',
                                                         {
                                                             weekday: 'long',
                                                             day: 'numeric',
@@ -513,7 +513,7 @@ export default function AppointmentsCalendar({
                                             <span className="text-sm font-medium">
                                                 {new Date(
                                                     `${day}T00:00:00`,
-                                                ).toLocaleDateString('en-US', {
+                                                ).toLocaleDateString('fr-FR', {
                                                     weekday: 'short',
                                                     day: 'numeric',
                                                 })}
@@ -533,7 +533,7 @@ export default function AppointmentsCalendar({
                                         </div>
                                         {dayAppointments.length === 0 && (
                                             <p className="text-xs text-muted-foreground">
-                                                Nothing scheduled
+                                                Rien de planifié
                                             </p>
                                         )}
                                         {dayAppointments.map((appointment) => (
@@ -568,7 +568,7 @@ export default function AppointmentsCalendar({
                                 <span className="font-medium">
                                     {new Date(
                                         `${range.date}T00:00:00`,
-                                    ).toLocaleDateString('en-US', {
+                                    ).toLocaleDateString('fr-FR', {
                                         weekday: 'long',
                                         day: 'numeric',
                                         month: 'long',
@@ -584,7 +584,7 @@ export default function AppointmentsCalendar({
                                             })}
                                         >
                                             <Plus />
-                                            Add
+                                            Ajouter
                                         </Link>
                                     </Button>
                                 )}
@@ -592,7 +592,7 @@ export default function AppointmentsCalendar({
 
                             {(byDay.get(range.date) ?? []).length === 0 && (
                                 <p className="text-sm text-muted-foreground">
-                                    No appointments on this day.
+                                    Aucune mission ce jour-là.
                                 </p>
                             )}
 
@@ -659,7 +659,7 @@ export default function AppointmentsCalendar({
 
 AppointmentsCalendar.layout = {
     breadcrumbs: [
-        { title: 'Appointments', href: index() },
-        { title: 'Calendar', href: '#' },
+        { title: 'Missions', href: index() },
+        { title: 'Calendrier', href: '#' },
     ],
 };

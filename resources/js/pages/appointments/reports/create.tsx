@@ -134,8 +134,8 @@ export default function AppointmentReportsCreate({
             <Head
                 title={
                     correctedReport
-                        ? 'Correct report'
-                        : 'Submit a report'
+                        ? 'Corriger le rapport'
+                        : 'Soumettre un rapport'
                 }
             />
 
@@ -143,17 +143,17 @@ export default function AppointmentReportsCreate({
                 <Heading
                     title={
                         correctedReport
-                            ? 'Correct the report'
-                            : 'Submit an appointment report'
+                            ? 'Corriger le rapport'
+                            : 'Soumettre un rapport de mission'
                     }
                     description={`${appointment.title}${appointment.service ? ` — ${appointment.service.name}` : ''}`}
                 />
 
                 {correctedReport && (
                     <p className="text-sm text-muted-foreground">
-                        This submission creates a new, separate report linked
-                        to the corrected report. The original report stays
-                        unchanged and remains viewable.
+                        Cette soumission crée un nouveau rapport distinct, lié
+                        au rapport corrigé. Le rapport original reste
+                        inchangé et consultable.
                     </p>
                 )}
 
@@ -173,7 +173,7 @@ export default function AppointmentReportsCreate({
                                 <Label htmlFor="checklist_id">
                                     Checklist{' '}
                                     <span className="text-muted-foreground">
-                                        (optional)
+                                        (facultatif)
                                     </span>
                                 </Label>
                                 <Select
@@ -181,7 +181,7 @@ export default function AppointmentReportsCreate({
                                     onValueChange={selectChecklist}
                                 >
                                     <SelectTrigger id="checklist_id">
-                                        <SelectValue placeholder="No checklist — notes and photos only" />
+                                        <SelectValue placeholder="Aucune checklist — notes et photos uniquement" />
                                     </SelectTrigger>
                                     <SelectContent>
                                         {checklists.map((checklist) => (
@@ -237,12 +237,12 @@ export default function AppointmentReportsCreate({
                                                                 )
                                                             }
                                                         />
-                                                        Compliant
+                                                        Conforme
                                                     </label>
                                                 </div>
                                                 <Textarea
                                                     className="mt-2"
-                                                    placeholder="Comment (optional)"
+                                                    placeholder="Commentaire (facultatif)"
                                                     value={
                                                         answer?.comment ?? ''
                                                     }
@@ -276,7 +276,7 @@ export default function AppointmentReportsCreate({
                                 onChange={(event) =>
                                     form.setData('notes', event.target.value)
                                 }
-                                placeholder="Observations, notes for the customer or the team..."
+                                placeholder="Observations, notes pour le client ou l'équipe..."
                             />
                             <InputError message={form.errors.notes} />
                         </CardContent>
@@ -288,9 +288,9 @@ export default function AppointmentReportsCreate({
                         </CardHeader>
                         <CardContent className="space-y-3">
                             <p className="text-sm text-muted-foreground">
-                                Photos already taken during the appointment are
-                                automatically attached to the report when it's
-                                submitted.
+                                Les photos déjà prises pendant la mission sont
+                                automatiquement jointes au rapport lors de sa
+                                soumission.
                             </p>
                             <AppointmentPhotos
                                 appointmentId={appointment.id}
@@ -304,12 +304,12 @@ export default function AppointmentReportsCreate({
                         <Button type="submit" disabled={form.processing}>
                             {form.processing && <Spinner />}
                             {correctedReport
-                                ? 'Submit correction'
-                                : 'Submit report'}
+                                ? 'Soumettre la correction'
+                                : 'Soumettre le rapport'}
                         </Button>
                         <Button variant="ghost" type="button" asChild>
                             <Link href={editAppointment(appointment.id)}>
-                                Cancel
+                                Annuler
                             </Link>
                         </Button>
                     </div>
@@ -321,7 +321,7 @@ export default function AppointmentReportsCreate({
 
 AppointmentReportsCreate.layout = {
     breadcrumbs: [
-        { title: 'Appointments', href: '#' },
-        { title: 'Report', href: '#' },
+        { title: 'Missions', href: '#' },
+        { title: 'Rapport', href: '#' },
     ],
 };

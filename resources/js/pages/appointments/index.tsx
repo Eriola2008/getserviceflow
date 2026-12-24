@@ -52,24 +52,23 @@ type Props = {
 };
 
 const STATUS_TABS: { value: string; label: string }[] = [
-    { value: 'all', label: 'All' },
-    { value: 'scheduled', label: 'Scheduled' },
-    { value: 'confirmed', label: 'Confirmed' },
-    { value: 'in_progress', label: 'In progress' },
-    { value: 'completed', label: 'Completed' },
-    { value: 'cancelled', label: 'Cancelled' },
-    { value: 'no_show', label: 'No-shows' },
+    { value: 'all', label: 'Toutes' },
+    { value: 'scheduled', label: 'Planifiées' },
+    { value: 'confirmed', label: 'Confirmées' },
+    { value: 'in_progress', label: 'En cours' },
+    { value: 'completed', label: 'Terminées' },
+    { value: 'cancelled', label: 'Annulées' },
+    { value: 'no_show', label: 'Absences client' },
 ];
 
-// Simplified tab set for the employee view (field feedback, past mission) — only their own jobs,
-// fewer statuses than the owner/manager view. Kept, but now fully in English like the rest of
-// the app (it used to show French labels here only).
+// Jeu d'onglets simplifié pour la vue employé (retour terrain, mission passée) — seulement ses
+// propres missions, moins de statuts que la vue propriétaire/manager.
 const EMPLOYEE_STATUS_TABS: { value: string; label: string }[] = [
-    { value: 'all', label: 'All' },
-    { value: 'scheduled', label: 'Scheduled' },
-    { value: 'in_progress', label: 'In progress' },
-    { value: 'completed', label: 'Completed' },
-    { value: 'cancelled', label: 'Cancelled' },
+    { value: 'all', label: 'Toutes' },
+    { value: 'scheduled', label: 'Planifiées' },
+    { value: 'in_progress', label: 'En cours' },
+    { value: 'completed', label: 'Terminées' },
+    { value: 'cancelled', label: 'Annulées' },
 ];
 
 function formatDuration(start: string, end: string): string {
@@ -103,30 +102,30 @@ export default function AppointmentsIndex({
 
     return (
         <>
-            <Head title={isEmployee ? 'My jobs' : 'Appointments'} />
+            <Head title={isEmployee ? 'Mes missions' : 'Missions'} />
 
             <div className="space-y-6">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                     {isEmployee ? (
-                        <Heading title="My jobs" />
+                        <Heading title="Mes missions" />
                     ) : (
                         <Heading
-                            title="Appointments"
-                            description="Your organization's appointment schedule"
+                            title="Missions"
+                            description="Le planning des missions de votre organisation"
                         />
                     )}
                     <div className="flex items-center gap-2">
                         <Button variant="outline" asChild>
                             <Link href={calendar()}>
                                 <CalendarDays />
-                                Calendar
+                                Calendrier
                             </Link>
                         </Button>
                         {can.create && (
                             <Button asChild>
                                 <Link href={create()}>
                                     <Plus />
-                                    Add an appointment
+                                    Ajouter une mission
                                 </Link>
                             </Button>
                         )}
@@ -166,11 +165,11 @@ export default function AppointmentsIndex({
                         }
                     >
                         <SelectTrigger className="w-48">
-                            <SelectValue placeholder="Customer" />
+                            <SelectValue placeholder="Client" />
                         </SelectTrigger>
                         <SelectContent>
                             <SelectItem value="all">
-                                All customers
+                                Tous les clients
                             </SelectItem>
                             {customers.map((customer) => (
                                 <SelectItem
@@ -200,7 +199,7 @@ export default function AppointmentsIndex({
                         </SelectTrigger>
                         <SelectContent>
                             <SelectItem value="all">
-                                All services
+                                Tous les services
                             </SelectItem>
                             {services.map((service) => (
                                 <SelectItem
@@ -227,11 +226,11 @@ export default function AppointmentsIndex({
                         }
                     >
                         <SelectTrigger className="w-48">
-                            <SelectValue placeholder="Team member" />
+                            <SelectValue placeholder="Membre de l'équipe" />
                         </SelectTrigger>
                         <SelectContent>
                             <SelectItem value="all">
-                                All team members
+                                Toute l'équipe
                             </SelectItem>
                             {members.map((member) => (
                                 <SelectItem
@@ -265,25 +264,15 @@ export default function AppointmentsIndex({
                 <Card>
                     <CardHeader>
                         <CardTitle>
-                            {isEmployee ? (
-                                <>
-                                    {appointments.total} job
-                                    {appointments.total === 1 ? '' : 's'}
-                                </>
-                            ) : (
-                                <>
-                                    {appointments.total} appointment
-                                    {appointments.total === 1 ? '' : 's'}
-                                </>
-                            )}
+                            {appointments.total} mission{appointments.total === 1 ? '' : 's'}
                         </CardTitle>
                     </CardHeader>
                     <CardContent className="px-0">
                         {appointments.data.length === 0 && (
                             <p className="px-6 py-10 text-center text-sm text-muted-foreground">
                                 {isEmployee
-                                    ? 'No jobs for you right now. Take a break.'
-                                    : 'No appointments yet.'}
+                                    ? 'Aucune mission pour vous en ce moment. Profitez-en pour souffler.'
+                                    : 'Aucune mission pour le moment.'}
                             </p>
                         )}
 
@@ -297,12 +286,12 @@ export default function AppointmentsIndex({
                                             <TableHead className="pl-6">
                                                 Date
                                             </TableHead>
-                                            <TableHead>Time</TableHead>
-                                            <TableHead>Customer</TableHead>
+                                            <TableHead>Heure</TableHead>
+                                            <TableHead>Client</TableHead>
                                             <TableHead>Service</TableHead>
-                                            <TableHead>Team member</TableHead>
-                                            <TableHead>Duration</TableHead>
-                                            <TableHead>Status</TableHead>
+                                            <TableHead>Membre de l'équipe</TableHead>
+                                            <TableHead>Durée</TableHead>
+                                            <TableHead>Statut</TableHead>
                                             <TableHead className="pr-6 text-right">
                                                 Actions
                                             </TableHead>
@@ -425,7 +414,7 @@ export default function AppointmentsIndex({
                                                             member.user.name,
                                                     )
                                                     .join(', ') ||
-                                                    'No team member assigned'}
+                                                    'Aucun membre affecté'}
                                             </div>
                                         </div>
                                         <AppointmentRowActions
@@ -445,5 +434,5 @@ export default function AppointmentsIndex({
 }
 
 AppointmentsIndex.layout = {
-    breadcrumbs: [{ title: 'Appointments', href: index() }],
+    breadcrumbs: [{ title: 'Missions', href: index() }],
 };

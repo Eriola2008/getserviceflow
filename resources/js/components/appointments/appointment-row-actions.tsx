@@ -17,11 +17,11 @@ export function AppointmentRowActions({ appointment }: { appointment: Appointmen
                         <Button variant="ghost" size="icon" asChild>
                             <Link href={edit(appointment.id)}>
                                 <Pencil />
-                                <span className="sr-only">Edit</span>
+                                <span className="sr-only">Modifier</span>
                             </Link>
                         </Button>
                     </TooltipTrigger>
-                    <TooltipContent>Edit this appointment</TooltipContent>
+                    <TooltipContent>Modifier cette mission</TooltipContent>
                 </Tooltip>
             )}
         </div>
