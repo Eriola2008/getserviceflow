@@ -2,10 +2,10 @@ import { Badge } from '@/components/ui/badge';
 import type { ContractStatusValue } from '@/types';
 
 const STATUS_LABELS: Record<ContractStatusValue, string> = {
-    active: 'Active',
-    paused: 'Paused',
-    ended: 'Ended',
-    cancelled: 'Cancelled',
+    active: 'Actif',
+    paused: 'En pause',
+    ended: 'Terminé',
+    cancelled: 'Annulé',
 };
 
 const STATUS_VARIANTS: Record<

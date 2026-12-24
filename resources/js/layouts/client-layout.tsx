@@ -9,10 +9,10 @@ import { dashboard, logout } from '@/routes/client';
 import { cn } from '@/lib/utils';
 
 const NAV_ITEMS = [
-    { label: 'Dashboard', href: dashboard() },
-    { label: 'Appointments', href: appointments.index() },
-    { label: 'Contracts', href: contracts.index() },
-    { label: 'Invoices', href: invoices.index() },
+    { label: 'Tableau de bord', href: dashboard() },
+    { label: 'Missions', href: appointments.index() },
+    { label: 'Contrats', href: contracts.index() },
+    { label: 'Factures', href: invoices.index() },
 ];
 
 /**
@@ -31,19 +31,22 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
         // `body::before` (app.css) traverser derrière le portail client.
         <div className="min-h-svh">
             <header className="glass-panel rounded-none">
-                <div className="mx-auto flex max-w-4xl items-center justify-between gap-4 px-6 py-4">
+                <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:gap-4 sm:px-6 sm:py-4">
                     <div className="flex items-center gap-2 font-medium">
                         <AppLogoIcon className="size-6" />
-                        <span>Client Portal</span>
+                        <span className="hidden sm:inline">Espace client</span>
                     </div>
 
-                    <nav className="flex items-center gap-1">
+                    {/* Mobile : passe sur sa propre ligne en dessous (zéro défilement horizontal,
+                        jamais de libellé coupé) — desktop : reprend sa place entre le logo et le
+                        bouton de déconnexion sur une seule ligne. */}
+                    <nav className="order-3 flex w-full flex-wrap items-center justify-center gap-1 sm:order-none sm:w-auto sm:flex-1">
                         {NAV_ITEMS.map((item) => (
                             <Link
                                 key={item.label}
                                 href={item.href}
                                 className={cn(
-                                    'rounded-md px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-foreground',
+                                    'shrink-0 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-foreground',
                                     url === item.href.url && 'bg-accent text-foreground',
                                 )}
                             >
@@ -53,7 +56,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
                     </nav>
 
                     <div className="flex items-center gap-3">
-                        <span className="text-sm text-muted-foreground">
+                        <span className="hidden text-sm text-muted-foreground sm:inline">
                             {auth.customer?.name}
                         </span>
                         <Button
@@ -63,13 +66,13 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
                             onClick={() => router.post(logout().url)}
                         >
                             <LogOut className="size-4" />
-                            Log out
+                            <span className="hidden sm:inline">Se déconnecter</span>
                         </Button>
                     </div>
                 </div>
             </header>
 
-            <main className="mx-auto max-w-4xl px-6 py-8">{children}</main>
+            <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6">{children}</main>
         </div>
     );
 }

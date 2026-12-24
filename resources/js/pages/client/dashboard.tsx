@@ -38,12 +38,12 @@ export default function ClientDashboard({
 
     return (
         <>
-            <Head title="Dashboard" />
+            <Head title="Tableau de bord" />
 
             <div className="space-y-6">
                 <Heading
-                    title={`Welcome, ${customer.name}`}
-                    description="Track your appointments, contracts and invoices here."
+                    title={`Bienvenue, ${customer.name}`}
+                    description="Suivez ici vos missions, contrats et factures."
                 />
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -51,7 +51,7 @@ export default function ClientDashboard({
                         <Card className="transition-colors hover:bg-accent/50">
                             <CardHeader className="flex flex-row items-center justify-between pb-2">
                                 <CardTitle className="text-sm font-medium">
-                                    Upcoming appointments
+                                    Missions à venir
                                 </CardTitle>
                                 <Calendar className="size-4 text-muted-foreground" />
                             </CardHeader>
@@ -67,7 +67,7 @@ export default function ClientDashboard({
                         <Card className="transition-colors hover:bg-accent/50">
                             <CardHeader className="flex flex-row items-center justify-between pb-2">
                                 <CardTitle className="text-sm font-medium">
-                                    Active contracts
+                                    Contrats actifs
                                 </CardTitle>
                                 <FileText className="size-4 text-muted-foreground" />
                             </CardHeader>
@@ -83,7 +83,7 @@ export default function ClientDashboard({
                         <Card className="transition-colors hover:bg-accent/50">
                             <CardHeader className="flex flex-row items-center justify-between pb-2">
                                 <CardTitle className="text-sm font-medium">
-                                    Unpaid invoices
+                                    Factures impayées
                                 </CardTitle>
                                 <Receipt className="size-4 text-muted-foreground" />
                             </CardHeader>
@@ -99,7 +99,7 @@ export default function ClientDashboard({
                 {nextAppointment && (
                     <Card>
                         <CardHeader>
-                            <CardTitle>Next appointment</CardTitle>
+                            <CardTitle>Prochaine mission</CardTitle>
                             <CardDescription>
                                 {formatOrgDateTime(nextAppointment.scheduled_start_at, timezone)}
                             </CardDescription>

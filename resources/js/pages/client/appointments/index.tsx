@@ -33,23 +33,23 @@ export default function ClientAppointmentsIndex({ appointments }: Props) {
 
     return (
         <>
-            <Head title="Appointments" />
+            <Head title="Missions" />
 
             <div className="space-y-6">
                 <Heading
-                    title="Appointments"
-                    description="Your appointments with us"
+                    title="Missions"
+                    description="Vos missions avec nous"
                 />
 
                 <Card>
-                    <CardContent className="p-0">
+                    <CardContent className="overflow-x-auto p-0">
                         <Table>
                             <TableHeader>
                                 <TableRow>
                                     <TableHead>Date</TableHead>
-                                    <TableHead>Title</TableHead>
+                                    <TableHead>Titre</TableHead>
                                     <TableHead>Service</TableHead>
-                                    <TableHead>Status</TableHead>
+                                    <TableHead>Statut</TableHead>
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
@@ -59,7 +59,7 @@ export default function ClientAppointmentsIndex({ appointments }: Props) {
                                             colSpan={4}
                                             className="py-8 text-center text-muted-foreground"
                                         >
-                                            No appointments yet.
+                                            Aucune mission pour le moment.
                                         </TableCell>
                                     </TableRow>
                                 )}
