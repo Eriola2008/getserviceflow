@@ -1,5 +1,15 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" translate="no" @class(['dark' => ($appearance ?? 'system') == 'dark'])>
+{{--
+    Mode sombre désactivé partout (demande explicite du porteur du projet, 2026-12-24) : la
+    production affichait un rendu "à moitié sombre" (sidebar/cartes sombres, fond principal
+    resté clair) sur les machines dont les préférences système sont en mode sombre — le logo
+    plein format (`AppLogoFull`) n'a d'ailleurs jamais eu de variante fond sombre (voir son
+    propre commentaire), preuve que le mode sombre n'a jamais été entièrement conçu/testé sur
+    tout le produit. Toujours `light`, quelle que soit la préférence système ou l'ancien cookie
+    `appearance` d'un visiteur — voir aussi `use-appearance.tsx` (jamais réintroduire `.dark` ici
+    sans l'avoir retiré là aussi, et inversement).
+--}}
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" translate="no">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -35,29 +45,10 @@
             ]) !!}
         </script>
 
-        {{-- Inline script to detect system dark mode preference and apply it immediately --}}
-        <script>
-            (function() {
-                const appearance = '{{ $appearance ?? "system" }}';
-
-                if (appearance === 'system') {
-                    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-
-                    if (prefersDark) {
-                        document.documentElement.classList.add('dark');
-                    }
-                }
-            })();
-        </script>
-
-        {{-- Inline style to set the HTML background color based on our theme in app.css --}}
+        {{-- Inline style to set the HTML background color before app.css loads (never dark, see above) --}}
         <style>
             html {
                 background-color: oklch(1 0 0);
-            }
-
-            html.dark {
-                background-color: oklch(0.145 0 0);
             }
         </style>
 

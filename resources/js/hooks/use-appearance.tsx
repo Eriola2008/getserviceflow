@@ -12,14 +12,6 @@ export type UseAppearanceReturn = {
 const listeners = new Set<() => void>();
 let currentAppearance: Appearance = 'system';
 
-const prefersDark = (): boolean => {
-    if (typeof window === 'undefined') {
-        return false;
-    }
-
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
-};
-
 const setCookie = (name: string, value: string, days = 365): void => {
     if (typeof document === 'undefined') {
         return;
@@ -37,8 +29,13 @@ const getStoredAppearance = (): Appearance => {
     return (localStorage.getItem('appearance') as Appearance) || 'system';
 };
 
-const isDarkMode = (appearance: Appearance): boolean => {
-    return appearance === 'dark' || (appearance === 'system' && prefersDark());
+// Mode sombre désactivé partout (demande explicite du porteur du projet, 2026-12-24) : la
+// production affichait un rendu "à moitié sombre" selon les préférences système du visiteur —
+// certains éléments (logo plein format, certaines pages) n'ont jamais eu de variante sombre
+// conçue/testée. Toujours `false`, quelle que soit la valeur stockée — voir aussi app.blade.php
+// (ne jamais réintroduire `.dark` là-bas sans l'avoir retiré ici aussi, et inversement).
+const isDarkMode = (_appearance: Appearance): boolean => {
+    return false;
 };
 
 const applyTheme = (appearance: Appearance): void => {
@@ -60,16 +57,6 @@ const subscribe = (callback: () => void) => {
 
 const notify = (): void => listeners.forEach((listener) => listener());
 
-const mediaQuery = (): MediaQueryList | null => {
-    if (typeof window === 'undefined') {
-        return null;
-    }
-
-    return window.matchMedia('(prefers-color-scheme: dark)');
-};
-
-const handleSystemThemeChange = (): void => applyTheme(currentAppearance);
-
 export function initializeTheme(): void {
     if (typeof window === 'undefined') {
         return;
@@ -82,9 +69,6 @@ export function initializeTheme(): void {
 
     currentAppearance = getStoredAppearance();
     applyTheme(currentAppearance);
-
-    // Set up system theme change listener
-    mediaQuery()?.addEventListener('change', handleSystemThemeChange);
 }
 
 export function useAppearance(): UseAppearanceReturn {
