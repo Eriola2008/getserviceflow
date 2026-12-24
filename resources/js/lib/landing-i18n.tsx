@@ -20,16 +20,16 @@ const isLandingLanguage = (value: string | null): value is LandingLanguage =>
 
 const getStoredLanguage = (): LandingLanguage => {
     if (typeof window === 'undefined') {
-        return 'en';
+        return 'fr';
     }
 
     const stored = window.localStorage.getItem(LANDING_LANGUAGE_STORAGE_KEY);
 
-    return isLandingLanguage(stored) ? stored : 'en';
+    return isLandingLanguage(stored) ? stored : 'fr';
 };
 
 export function LandingLanguageProvider({ children }: { children: ReactNode }) {
-    const [language, setLanguageState] = useState<LandingLanguage>('en');
+    const [language, setLanguageState] = useState<LandingLanguage>('fr');
 
     // Lu après le premier rendu (valeur par défaut `en` stable côté serveur/SSR), pour éviter tout
     // flash de contenu différent entre le HTML initial et l'hydratation.

@@ -1,4 +1,4 @@
-export const LANDING_LANGUAGES = ['en'] as const;
+export const LANDING_LANGUAGES = ['fr'] as const;
 
 export type LandingLanguage = (typeof LANDING_LANGUAGES)[number];
 
@@ -195,399 +195,399 @@ export type LandingStrings = {
 };
 
 export const landingTranslations: Record<LandingLanguage, LandingStrings> = {
-    en: {
+    fr: {
         meta: {
-            title: 'Cleaning business management software',
+            title: 'Logiciel de gestion pour entreprises de nettoyage',
             description:
-                'ServiceFlow helps professional cleaning companies manage clients, teams, schedules and jobs from one single platform.',
+                'ServiceFlow aide les entreprises de nettoyage professionnelles à gérer leurs clients, leurs équipes, leurs plannings et leurs missions depuis une seule plateforme.',
         },
         nav: {
-            features: 'Features',
-            benefits: 'Benefits',
-            product: 'Product',
-            pricing: 'Pricing',
+            features: 'Fonctionnalités',
+            benefits: 'Avantages',
+            product: 'Produit',
+            pricing: 'Tarifs',
             faq: 'FAQ',
-            login: 'Log in',
-            signUp: 'Sign up',
-            dashboard: 'Dashboard',
-            openMenu: 'Open menu',
-            closeMenu: 'Close menu',
+            login: 'Se connecter',
+            signUp: "S'inscrire",
+            dashboard: 'Tableau de bord',
+            openMenu: 'Ouvrir le menu',
+            closeMenu: 'Fermer le menu',
         },
         hero: {
-            eyebrow: 'Built for professional cleaning companies',
-            titleBefore: 'Your cleaning business, finally',
-            titleHighlight: 'organized',
-            titleAfter: 'in one place.',
+            eyebrow: 'Conçu pour les entreprises de nettoyage professionnelles',
+            titleBefore: 'Votre entreprise de nettoyage, enfin',
+            titleHighlight: 'organisée',
+            titleAfter: 'en un seul endroit.',
             description:
-                'Manage your clients, your team, your schedules and your jobs from one single platform. Less mess, less forgotten tasks, more time to grow your business.',
-            primaryCta: 'Discover ServiceFlow',
-            secondaryCta: 'Log in',
+                'Gérez vos clients, votre équipe, vos plannings et vos missions depuis une seule plateforme. Moins de désordre, moins de tâches oubliées, plus de temps pour développer votre activité.',
+            primaryCta: 'Découvrir ServiceFlow',
+            secondaryCta: 'Se connecter',
             trust: [
-                { label: 'Team roles & permissions' },
-                { label: 'One workspace per organization' },
-                { label: 'Secure, isolated company data' },
+                { label: 'Rôles et permissions par équipe' },
+                { label: 'Un espace de travail par organisation' },
+                { label: 'Données de l’entreprise sécurisées et isolées' },
             ],
-            screenshotAlt: 'ServiceFlow dashboard showing active team members, pending invitations, unpaid invoices and monthly revenue',
+            screenshotAlt: 'Tableau de bord ServiceFlow affichant les membres actifs, les invitations en attente, les factures impayées et le chiffre d’affaires mensuel',
         },
         trust: {
             items: [
                 {
-                    title: 'Role-based access',
-                    description: 'Owners, managers and employees each get exactly the access their role allows.',
+                    title: 'Accès basé sur les rôles',
+                    description: "Propriétaires, managers et employés n'ont accès qu'à ce que leur rôle autorise.",
                 },
                 {
-                    title: 'Isolated company workspace',
+                    title: 'Espace de travail isolé par entreprise',
                     description:
-                        'Your organization’s data lives in its own secure space, never shared with other companies.',
+                        'Les données de votre organisation vivent dans leur propre espace sécurisé, jamais partagé avec d’autres entreprises.',
                 },
                 {
-                    title: 'Invitations that expire automatically',
+                    title: 'Invitations à expiration automatique',
                     description:
-                        'Unused invitations expire on their own, so access never lingers longer than it should.',
+                        "Les invitations non utilisées expirent d'elles-mêmes, pour que l'accès ne traîne jamais plus longtemps que nécessaire.",
                 },
                 {
-                    title: 'Two-factor authentication & passkeys',
+                    title: 'Authentification à deux facteurs et clés d’accès',
                     description:
-                        'Sign in safely with an authenticator app or a passkey, in addition to your password.',
+                        'Connectez-vous en toute sécurité avec une application d’authentification ou une clé d’accès, en plus de votre mot de passe.',
                 },
             ],
         },
         problems: {
-            eyebrow: 'The problem with running on spreadsheets',
-            title: 'Cleaning businesses don’t lose clients — they lose track of them',
+            eyebrow: 'Le problème des tableurs',
+            title: 'Les entreprises de nettoyage ne perdent pas leurs clients — elles en perdent le suivi',
             description:
-                'Most cleaning companies still run on a mix of Excel, text messages and paper notebooks. It works, until it doesn’t.',
+                "La plupart des entreprises de nettoyage fonctionnent encore avec un mélange d'Excel, de SMS et de cahiers papier. Ça marche, jusqu'au jour où ça ne marche plus.",
             problems: [
                 {
-                    title: 'Missed or double-booked jobs',
+                    title: 'Missions oubliées ou doublées',
                     description:
-                        'Schedules live in someone’s head or a shared spreadsheet, so conflicts and no-shows only get caught after the client calls.',
+                        "Les plannings vivent dans la tête de quelqu'un ou dans un tableur partagé : les conflits et les absences ne sont découverts qu'après l'appel du client.",
                 },
                 {
-                    title: 'No proof of work',
+                    title: 'Aucune preuve du travail effectué',
                     description:
-                        'Without before/after photos or a report, a client dispute over quality comes down to he-said-she-said.',
+                        "Sans photos avant/après ni rapport, un litige client sur la qualité se résume à la parole de l'un contre celle de l'autre.",
                 },
                 {
-                    title: 'Invoices that fall through the cracks',
+                    title: 'Des factures qui passent à la trappe',
                     description:
-                        'Completed jobs don’t automatically turn into invoices, so unpaid work piles up unnoticed.',
+                        'Les missions terminées ne se transforment pas automatiquement en factures : les impayés s’accumulent sans qu’on s’en rende compte.',
                 },
                 {
-                    title: 'No visibility for the owner',
+                    title: 'Aucune visibilité pour le dirigeant',
                     description:
-                        'Without a single dashboard, knowing who’s working today or how much revenue came in this month means digging through messages.',
+                        "Sans tableau de bord unique, savoir qui travaille aujourd'hui ou combien de chiffre d'affaires est rentré ce mois-ci veut dire fouiller dans des messages.",
                 },
             ],
-            solutionsTitle: 'How ServiceFlow fixes it',
+            solutionsTitle: 'Comment ServiceFlow règle ça',
             solutions: [
                 {
-                    title: 'One shared calendar',
-                    description: 'Every job, every assignment, visible to the right person — no double-booking.',
+                    title: 'Un calendrier partagé',
+                    description: 'Chaque mission, chaque affectation, visible par la bonne personne — plus aucun double-booking.',
                 },
                 {
-                    title: 'Required before/after photos',
-                    description: 'Every completed job is documented automatically, with checklists and a report.',
+                    title: 'Photos avant/après obligatoires',
+                    description: 'Chaque mission terminée est documentée automatiquement, avec checklist et rapport.',
                 },
                 {
-                    title: 'Invoicing tied to the job',
-                    description: 'Issue an invoice straight from a completed job and track every payment.',
+                    title: 'Facturation liée à la mission',
+                    description: 'Émettez une facture directement depuis une mission terminée et suivez chaque paiement.',
                 },
                 {
-                    title: 'One dashboard for everything',
-                    description: 'Team activity, upcoming jobs and revenue, in one place the moment you sign in.',
+                    title: 'Un tableau de bord pour tout',
+                    description: "L'activité de l'équipe, les missions à venir et le chiffre d'affaires, au même endroit dès la connexion.",
                 },
             ],
         },
         features: {
-            eyebrow: 'Everything your cleaning business needs',
-            title: 'One platform for your whole cleaning business',
+            eyebrow: 'Tout ce dont votre entreprise de nettoyage a besoin',
+            title: 'Une seule plateforme pour toute votre activité',
             description:
-                'From your first client to your last invoice, ServiceFlow covers the full day-to-day of running a cleaning company.',
+                'De votre premier client à votre dernière facture, ServiceFlow couvre tout le quotidien d’une entreprise de nettoyage.',
             items: [
                 {
                     icon: 'clients',
                     title: 'Clients',
                     description:
-                        'Keep every customer’s contact details, address and history in one searchable place.',
+                        'Gardez les coordonnées, l’adresse et l’historique de chaque client dans un seul endroit consultable.',
                 },
                 {
                     icon: 'team',
-                    title: 'Team members',
+                    title: 'Équipe',
                     description:
-                        'Invite your collaborators, assign clear roles — owner, manager, employee — and keep control over who can do what.',
+                        'Invitez vos collaborateurs, attribuez des rôles clairs — propriétaire, manager, employé — et gardez le contrôle sur qui peut faire quoi.',
                 },
                 {
                     icon: 'scheduling',
-                    title: 'Scheduling & calendar',
+                    title: 'Planning & calendrier',
                     description:
-                        'Plan every job on a clear calendar, assign it to the right collaborator, and track it from scheduled to completed.',
+                        'Planifiez chaque mission sur un calendrier clair, affectez-la au bon collaborateur, et suivez-la de planifiée à terminée.',
                 },
                 {
                     icon: 'contracts',
-                    title: 'Services & contracts',
+                    title: 'Services & contrats',
                     description:
-                        'Define your service catalog and set up recurring contracts that generate upcoming jobs automatically.',
+                        'Définissez votre catalogue de services et mettez en place des contrats récurrents qui génèrent automatiquement les prochaines missions.',
                 },
                 {
                     icon: 'checklists',
                     title: 'Checklists',
-                    description: 'Build reusable checklists so every job meets the same quality standard, every time.',
+                    description: 'Créez des checklists réutilisables pour que chaque mission respecte le même niveau de qualité, à chaque fois.',
                 },
                 {
                     icon: 'photos',
-                    title: 'Before & after photos',
+                    title: 'Photos avant/après',
                     description:
-                        'Every completed job is documented with required before and after photos — clear proof of work for you and your client.',
+                        'Chaque mission terminée est documentée avec des photos avant et après obligatoires — une preuve claire du travail effectué pour vous et votre client.',
                 },
                 {
                     icon: 'reports',
-                    title: 'Job reports',
-                    description: 'Collect a complete completion report for every job, checklist results and photos included.',
+                    title: 'Rapports de mission',
+                    description: 'Récoltez un rapport de fin de mission complet, résultats de checklist et photos inclus.',
                 },
                 {
                     icon: 'invoices',
-                    title: 'Invoices',
-                    description: 'Create invoices from completed jobs and track their status from issued to paid.',
+                    title: 'Factures',
+                    description: 'Créez des factures depuis les missions terminées et suivez leur statut, d’émise à payée.',
                 },
                 {
                     icon: 'payments',
-                    title: 'Payments',
-                    description: 'Record payments against your invoices and always know what’s outstanding.',
+                    title: 'Paiements',
+                    description: 'Enregistrez les paiements sur vos factures et sachez toujours ce qu’il reste à encaisser.',
                 },
                 {
                     icon: 'dashboard',
-                    title: 'Dashboard',
-                    description: 'See your team activity, upcoming jobs and revenue at a glance, the moment you sign in.',
+                    title: 'Tableau de bord',
+                    description: "Visualisez l'activité de votre équipe, les missions à venir et le chiffre d'affaires en un coup d'œil, dès la connexion.",
                 },
                 {
                     icon: 'organization',
-                    title: 'Organization',
+                    title: 'Organisation',
                     description:
-                        "Manage your company's core information — timezone, country, locations — in one dedicated, secure space.",
+                        'Gérez les informations essentielles de votre entreprise — fuseau horaire, pays, sites — dans un espace dédié et sécurisé.',
                 },
             ],
         },
         benefits: {
-            eyebrow: 'Why cleaning companies choose ServiceFlow',
-            title: 'Less chasing, more running your business',
+            eyebrow: 'Pourquoi les entreprises de nettoyage choisissent ServiceFlow',
+            title: 'Moins de course après l’information, plus de temps pour votre activité',
             description:
-                'ServiceFlow replaces scattered spreadsheets, text messages and paper notebooks with one organized space for your team.',
+                'ServiceFlow remplace les tableurs éparpillés, les SMS et les cahiers papier par un espace organisé unique pour votre équipe.',
             items: [
                 {
-                    title: 'Everything in one place',
+                    title: 'Tout au même endroit',
                     description:
-                        'Your team and your organization’s information live in a single, organized workspace instead of scattered spreadsheets and chat threads.',
+                        'Les informations de votre équipe et de votre organisation vivent dans un seul espace de travail organisé, plutôt que dans des tableurs et des fils de discussion éparpillés.',
                 },
                 {
-                    title: 'Clear roles for your team',
+                    title: 'Des rôles clairs pour votre équipe',
                     description:
-                        'Owners, managers and employees each see exactly what they’re supposed to, so responsibilities stay clear as your team grows.',
+                        'Propriétaires, managers et employés voient chacun exactement ce qu’ils doivent voir, pour que les responsabilités restent claires à mesure que votre équipe grandit.',
                 },
                 {
-                    title: 'Your company data stays yours',
+                    title: 'Les données de votre entreprise restent les vôtres',
                     description:
-                        'Each organization has its own secure, separate workspace — your business information is never mixed with anyone else’s.',
+                        'Chaque organisation dispose de son propre espace sécurisé et distinct — les informations de votre entreprise ne sont jamais mélangées avec celles d’une autre.',
                 },
                 {
-                    title: 'Faster onboarding',
+                    title: 'Un démarrage plus rapide',
                     description:
-                        'Invite a new collaborator by email in seconds and get them set up with the right role from day one.',
+                        'Invitez un nouveau collaborateur par e-mail en quelques secondes et donnez-lui le bon rôle dès le premier jour.',
                 },
             ],
             allInOneNote:
-                'Clients, scheduling, contracts, checklists, photo proof, reports, invoices and payments are already built in — your whole business runs from the same place today.',
-            photoAlt: 'Professional cleaning team working together in a modern home',
+                'Clients, planning, contrats, checklists, preuve photo, rapports, factures et paiements sont déjà intégrés — toute votre activité tourne déjà au même endroit.',
+            photoAlt: 'Équipe de nettoyage professionnelle travaillant ensemble dans une maison moderne',
         },
         product: {
-            eyebrow: 'See it for yourself',
-            title: 'A real look at ServiceFlow',
-            description: 'These are actual screens from the product, not mockups.',
+            eyebrow: 'Voyez par vous-même',
+            title: 'Un vrai aperçu de ServiceFlow',
+            description: 'Ce sont de vrais écrans du produit, pas des maquettes.',
             items: [
                 {
                     imageKey: 'dashboard',
-                    title: 'Dashboard',
+                    title: 'Tableau de bord',
                     description:
-                        'A clear overview of your organization: team activity, pending invitations, unpaid invoices and revenue collected this month.',
-                    alt: 'ServiceFlow dashboard showing active team members, pending invitations, unpaid invoices and monthly revenue',
+                        'Une vue d’ensemble claire de votre organisation : activité de l’équipe, invitations en attente, factures impayées et chiffre d’affaires encaissé ce mois-ci.',
+                    alt: 'Tableau de bord ServiceFlow affichant les membres actifs, les invitations en attente, les factures impayées et le chiffre d’affaires mensuel',
                 },
                 {
                     imageKey: 'collaborators',
-                    title: 'Team management',
+                    title: 'Gestion d’équipe',
                     description:
-                        'See every collaborator, their role and their status, and invite new ones in a couple of clicks.',
-                    alt: 'ServiceFlow team members page listing collaborators, their roles and pending invitations',
+                        'Visualisez chaque collaborateur, son rôle et son statut, et invitez-en de nouveaux en quelques clics.',
+                    alt: 'Page équipe ServiceFlow listant les collaborateurs, leurs rôles et les invitations en attente',
                 },
                 {
                     imageKey: 'organization',
-                    title: 'Organization settings',
-                    description: 'Keep your company’s core information accurate and up to date.',
-                    alt: 'ServiceFlow organization settings page with company details',
+                    title: 'Paramètres de l’organisation',
+                    description: 'Gardez les informations essentielles de votre entreprise exactes et à jour.',
+                    alt: 'Page des paramètres de l’organisation ServiceFlow avec les informations de l’entreprise',
                 },
                 {
                     imageKey: 'calendar',
-                    title: 'Scheduling calendar',
-                    description: 'Every job on a month, week or day view, filterable by team member and status.',
-                    alt: 'ServiceFlow calendar showing jobs scheduled across a month for a cleaning company',
+                    title: 'Calendrier de planning',
+                    description: 'Chaque mission en vue mois, semaine ou jour, filtrable par membre d’équipe et par statut.',
+                    alt: 'Calendrier ServiceFlow affichant les missions planifiées sur un mois pour une entreprise de nettoyage',
                 },
             ],
         },
         workflow: {
-            eyebrow: 'How it works',
-            title: 'From a scheduled job to a paid invoice',
-            description: 'Here is exactly how a cleaning company runs a job with ServiceFlow, start to finish.',
+            eyebrow: 'Comment ça marche',
+            title: 'D’une mission planifiée à une facture payée',
+            description: 'Voici exactement comment une entreprise de nettoyage gère une mission avec ServiceFlow, du début à la fin.',
             steps: [
                 {
-                    title: 'Set up your clients, services & team',
+                    title: 'Configurez vos clients, services et équipe',
                     description:
-                        'Create your organization, invite your collaborators and add your clients, your service catalog and your recurring contracts.',
+                        'Créez votre organisation, invitez vos collaborateurs et ajoutez vos clients, votre catalogue de services et vos contrats récurrents.',
                 },
                 {
-                    title: 'Schedule & assign the job',
+                    title: 'Planifiez et affectez la mission',
                     description:
-                        'Plan the job on your calendar — on its own or generated automatically from a recurring contract — and assign it to a collaborator.',
+                        'Planifiez la mission sur votre calendrier — seule ou générée automatiquement depuis un contrat récurrent — et affectez-la à un collaborateur.',
                 },
                 {
-                    title: 'Complete it with proof',
+                    title: 'Réalisez-la avec preuve à l’appui',
                     description:
-                        'Your team confirms, starts and completes the job, checking off the checklist and capturing required before/after photos along the way.',
+                        'Votre équipe confirme, démarre et termine la mission, en cochant la checklist et en prenant les photos avant/après obligatoires en chemin.',
                 },
                 {
-                    title: 'Report, invoice & get paid',
+                    title: 'Rapport, facture et paiement',
                     description:
-                        'A completion report is collected automatically, then you invoice the client and record the payment once it’s settled.',
+                        'Un rapport de fin de mission est récolté automatiquement, puis vous facturez le client et enregistrez le paiement une fois réglé.',
                 },
             ],
-            photoAlt: 'Organized cleaning team walking together with their equipment',
+            photoAlt: 'Équipe de nettoyage organisée marchant ensemble avec son équipement',
         },
         dashboardShowcase: {
-            eyebrow: 'Your daily starting point',
-            title: 'Everything important, on one screen',
+            eyebrow: 'Votre point de départ quotidien',
+            title: 'Tout l’essentiel, sur un seul écran',
             description:
-                'The dashboard is the first thing you see when you sign in: who’s active on your team, which invoices are still unpaid, and how much revenue came in this month.',
+                'Le tableau de bord est la première chose que vous voyez en vous connectant : qui est actif dans votre équipe, quelles factures restent impayées, et combien de chiffre d’affaires est rentré ce mois-ci.',
         },
         pricing: {
-            eyebrow: 'Simple, transparent pricing',
-            title: 'A plan for every stage of your business',
-            description: 'All plans are billed monthly. No annual contract, no setup fee.',
-            trialBadge: '14-day free trial — no card required',
-            perMonth: '/ month',
-            employeesLabel: 'employees',
-            appointmentsLabel: 'jobs / month',
-            unlimited: 'Unlimited',
-            cta: 'Start my free trial',
-            durationLabels: { 1: '1 month', 3: '3 months', 6: '6 months' },
-            billedOnceSuffix: 'billed once',
-            comparePageCta: 'Compare all plans',
+            eyebrow: 'Des tarifs simples et transparents',
+            title: 'Une offre pour chaque étape de votre activité',
+            description: 'Toutes les offres sont facturées mensuellement. Aucun engagement annuel, aucuns frais de mise en service.',
+            trialBadge: '14 jours d’essai gratuit — aucune carte requise',
+            perMonth: '/ mois',
+            employeesLabel: 'employés',
+            appointmentsLabel: 'missions / mois',
+            unlimited: 'Illimité',
+            cta: 'Démarrer mon essai gratuit',
+            durationLabels: { 1: '1 mois', 3: '3 mois', 6: '6 mois' },
+            billedOnceSuffix: 'facturé en une fois',
+            comparePageCta: 'Comparer toutes les offres',
             supportPrefix: 'Support',
-            featuresTitle: 'Included',
-            notIncludedTitle: 'Not included',
+            featuresTitle: 'Inclus',
+            notIncludedTitle: 'Non inclus',
             starter: {
-                tagline: 'For small teams just getting started.',
-                notIncluded: ['Financial dashboard', 'WhatsApp support'],
+                tagline: 'Pour les petites équipes qui démarrent.',
+                notIncluded: ['Tableau de bord financier', 'Support WhatsApp'],
             },
             growth: {
-                tagline: 'Our most popular plan, for growing teams.',
-                badge: 'Most popular',
-                notIncluded: ['Full reports'],
+                tagline: 'Notre offre la plus populaire, pour les équipes en croissance.',
+                badge: 'Le plus populaire',
+                notIncluded: ['Rapports complets'],
             },
             pro: {
-                tagline: 'For larger teams with no limits.',
+                tagline: 'Pour les grandes équipes, sans limites.',
                 notIncluded: [],
             },
-            comparisonTitle: 'Compare plans in detail',
+            comparisonTitle: 'Comparer les offres en détail',
             comparisonRows: [
-                { label: 'Calendar & scheduling', starter: true, growth: true, pro: true },
-                { label: 'Required before/after photos', starter: true, growth: true, pro: true },
+                { label: 'Planning & calendrier', starter: true, growth: true, pro: true },
+                { label: 'Photos avant/après obligatoires', starter: true, growth: true, pro: true },
                 { label: 'Checklists', starter: true, growth: true, pro: true },
-                { label: 'Email notifications', starter: true, growth: true, pro: true },
-                { label: 'Financial dashboard', starter: false, growth: true, pro: true },
-                { label: 'Full reports', starter: false, growth: false, pro: true },
-                { label: 'Email support (48h)', starter: true, growth: true, pro: true },
-                { label: 'WhatsApp support (24h)', starter: false, growth: true, pro: true },
-                { label: 'Priority WhatsApp support (2h)', starter: false, growth: false, pro: true },
+                { label: 'Notifications par e-mail', starter: true, growth: true, pro: true },
+                { label: 'Tableau de bord financier', starter: false, growth: true, pro: true },
+                { label: 'Rapports complets', starter: false, growth: false, pro: true },
+                { label: 'Support e-mail (48h)', starter: true, growth: true, pro: true },
+                { label: 'Support WhatsApp (24h)', starter: false, growth: true, pro: true },
+                { label: 'Support WhatsApp prioritaire (2h)', starter: false, growth: false, pro: true },
             ],
         },
         faq: {
-            eyebrow: 'Questions & answers',
-            title: 'Frequently asked questions',
-            description: 'Everything you need to know before getting started.',
+            eyebrow: 'Questions & réponses',
+            title: 'Questions fréquentes',
+            description: 'Tout ce qu’il faut savoir avant de commencer.',
             items: [
                 {
-                    question: 'Who is ServiceFlow for?',
+                    question: 'À qui s’adresse ServiceFlow ?',
                     answer:
-                        'ServiceFlow is built for professional cleaning companies that want to organize their clients, their team and their day-to-day operations from one place instead of spreadsheets, text messages and paper notebooks.',
+                        'ServiceFlow est conçu pour les entreprises de nettoyage professionnelles qui veulent organiser leurs clients, leur équipe et leur quotidien depuis un seul endroit, plutôt que des tableurs, des SMS et des cahiers papier.',
                 },
                 {
-                    question: 'What can I manage with ServiceFlow?',
+                    question: 'Que puis-je gérer avec ServiceFlow ?',
                     answer:
-                        'Your whole day-to-day: clients, your team and their roles, your service catalog and recurring contracts, scheduling and job completion with checklists and required before/after photos, completion reports, invoices and payments — all from one dashboard.',
+                        'Tout votre quotidien : les clients, votre équipe et ses rôles, votre catalogue de services et vos contrats récurrents, la planification et la réalisation des missions avec checklists et photos avant/après obligatoires, les rapports de fin de mission, les factures et les paiements — tout depuis un seul tableau de bord.',
                 },
                 {
-                    question: 'Can I invite my team?',
+                    question: 'Puis-je inviter mon équipe ?',
                     answer:
-                        'Yes. As an owner or manager, you can invite collaborators by email, assign them a role, and manage their status. Invitations expire automatically after a set period if not accepted.',
+                        'Oui. En tant que propriétaire ou manager, vous pouvez inviter des collaborateurs par e-mail, leur attribuer un rôle, et gérer leur statut. Les invitations expirent automatiquement après un certain délai si elles ne sont pas acceptées.',
                 },
                 {
-                    question: 'Is my business data protected?',
+                    question: 'Les données de mon entreprise sont-elles protégées ?',
                     answer:
-                        'Yes. Each organization has its own secure, separate workspace. Your clients, your team and your company information are never mixed with those of another business using ServiceFlow.',
+                        'Oui. Chaque organisation dispose de son propre espace sécurisé et distinct. Vos clients, votre équipe et les informations de votre entreprise ne sont jamais mélangés avec ceux d’une autre entreprise utilisant ServiceFlow.',
                 },
                 {
-                    question: 'Can I use ServiceFlow on my phone?',
+                    question: 'Puis-je utiliser ServiceFlow sur mon téléphone ?',
                     answer:
-                        'Yes. ServiceFlow works directly in your phone’s web browser — there is nothing to install. The interface automatically adapts to smaller screens.',
+                        'Oui. ServiceFlow fonctionne directement dans le navigateur de votre téléphone — il n’y a rien à installer. L’interface s’adapte automatiquement aux petits écrans.',
                 },
                 {
-                    question: 'How do I create my organization?',
+                    question: 'Comment créer mon organisation ?',
                     answer:
-                        'Sign up for a ServiceFlow account, then create your organization in a few steps. You are automatically set as the owner, and you can start inviting your team right away.',
+                        'Créez un compte ServiceFlow, puis créez votre organisation en quelques étapes. Vous êtes automatiquement désigné comme propriétaire, et vous pouvez commencer à inviter votre équipe immédiatement.',
                 },
             ],
         },
         mobile: {
-            eyebrow: 'Works on the go',
-            title: 'Your workspace, right in your phone’s browser',
+            eyebrow: 'Fonctionne en déplacement',
+            title: 'Votre espace de travail, directement dans le navigateur de votre téléphone',
             description:
-                'ServiceFlow runs directly in your phone’s web browser — there is no separate app to install. The same screens you use on desktop adapt automatically to a smaller screen.',
+                'ServiceFlow fonctionne directement dans le navigateur de votre téléphone — il n’y a aucune application séparée à installer. Les mêmes écrans que sur ordinateur s’adaptent automatiquement à un écran plus petit.',
             bullets: [
-                'Check your dashboard from anywhere',
-                'Manage your team on the go',
-                'No native app or install required — just open your browser',
+                'Consultez votre tableau de bord depuis n’importe où',
+                'Gérez votre équipe en déplacement',
+                'Aucune application native ni installation nécessaire — ouvrez simplement votre navigateur',
             ],
-            screenshotAlt: 'ServiceFlow dashboard displayed on a phone-sized browser screen',
+            screenshotAlt: 'Tableau de bord ServiceFlow affiché sur un écran de navigateur taille téléphone',
         },
         finalCta: {
-            title: 'Ready to better organize your cleaning business?',
-            description: 'Create your organization and invite your team in a few minutes.',
-            cta: 'Discover ServiceFlow',
-            photoAlt: 'Confident cleaning business professional in front of a service vehicle',
+            title: 'Prêt à mieux organiser votre entreprise de nettoyage ?',
+            description: 'Créez votre organisation et invitez votre équipe en quelques minutes.',
+            cta: 'Découvrir ServiceFlow',
+            photoAlt: 'Professionnel du nettoyage confiant devant un véhicule de service',
         },
         footer: {
             mission:
-                'ServiceFlow is the all-in-one software platform that helps professional cleaning companies organize their clients, their team and their day-to-day operations in one place.',
-            productHeading: 'Product',
-            accountHeading: 'Account',
+                'ServiceFlow est la plateforme logicielle tout-en-un qui aide les entreprises de nettoyage professionnelles à organiser leurs clients, leur équipe et leur quotidien en un seul endroit.',
+            productHeading: 'Produit',
+            accountHeading: 'Compte',
             productLinks: [
-                { label: 'Features', href: '/#features' },
-                { label: 'Benefits', href: '/#benefits' },
-                { label: 'Product', href: '/#product' },
-                { label: 'Pricing', href: '/pricing' },
+                { label: 'Fonctionnalités', href: '/#features' },
+                { label: 'Avantages', href: '/#benefits' },
+                { label: 'Produit', href: '/#product' },
+                { label: 'Tarifs', href: '/pricing' },
                 { label: 'FAQ', href: '/#faq' },
             ],
             accountLinks: [
-                { label: 'Log in', href: '/login' },
-                { label: 'Sign up', href: '/register' },
+                { label: 'Se connecter', href: '/login' },
+                { label: "S'inscrire", href: '/register' },
             ],
-            legalHeading: 'Legal',
+            legalHeading: 'Légal',
             legalLinks: [
-                { label: 'Privacy Policy', href: '/privacy' },
-                { label: 'Terms of Service', href: '/terms' },
-                { label: 'Refund Policy', href: '/refund-policy' },
+                { label: 'Politique de confidentialité', href: '/privacy' },
+                { label: 'Conditions d’utilisation', href: '/terms' },
+                { label: 'Politique de remboursement', href: '/refund-policy' },
             ],
-            contactEmail: 'Contact: support@getserviceflow.shop',
-            copyright: 'ServiceFlow. All rights reserved.',
-            founderCredit: 'Founded by Abiola Romdone Eriola',
+            contactEmail: 'Contact : support@getserviceflow.shop',
+            copyright: 'ServiceFlow. Tous droits réservés.',
+            founderCredit: 'Fondé par Abiola Romdone Eriola',
         },
     },
 };
