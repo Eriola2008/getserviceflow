@@ -33,6 +33,9 @@ class Appointment extends Model
         'cancellation_reason',
         'rescheduled_to_appointment_id',
         'created_by',
+        'validated_at',
+        'validated_by',
+        'correction_reason',
     ];
 
     protected function casts(): array
@@ -45,6 +48,7 @@ class Appointment extends Model
             'scheduled_end_at' => 'datetime',
             'started_at' => 'datetime',
             'completed_at' => 'datetime',
+            'validated_at' => 'datetime',
         ];
     }
 

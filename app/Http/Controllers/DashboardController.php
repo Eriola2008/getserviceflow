@@ -129,11 +129,11 @@ class DashboardController extends Controller
             'in_progress' => Appointment::query()
                 ->where('status', AppointmentStatus::InProgress)
                 ->count(),
-            // Aucun statut "en révision" n'existe (décision déjà documentée, Phase 7 — la
-            // complétion est terminale) : plutôt que d'inventer une étape de validation, ce
-            // compteur repère les missions réellement terminées mais pour lesquelles aucun
-            // rapport n'a encore été soumis — un signal honnête, pas une fausse promesse de
-            // workflow (voir le conflit déjà signalé dans le rapport d'audit précédent).
+            // Ce compteur repère les missions réellement terminées ET validées (`completed`,
+            // Lot 1) mais pour lesquelles aucun rapport n'a encore été soumis — distinct des
+            // missions encore `awaiting_validation`, qui ont leur propre compteur dédié
+            // (`awaitingValidationCount`, voir `AppointmentController::index()`), jamais mélangé
+            // ici.
             'to_follow_up' => Appointment::query()
                 ->where('status', AppointmentStatus::Completed)
                 ->doesntHave('reports')

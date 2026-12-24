@@ -67,6 +67,31 @@ class AppointmentPolicy
     }
 
     /**
+     * Lot 1 (validation finale isolée, 2026-12-25) : owner/manager seulement, et uniquement
+     * depuis `awaiting_validation` — jamais un employé, jamais depuis un autre statut (même si
+     * `AppointmentStatus::canTransitionTo()` l'autoriserait techniquement ailleurs dans le code,
+     * cette action métier n'a de sens que dans ce seul cas).
+     */
+    public function validateCompletion(User $user, Appointment $appointment): bool
+    {
+        return $this->belongsToActiveOrganization($user, $appointment)
+            && $this->isOwnerOrManager($user)
+            && $appointment->status === AppointmentStatus::AwaitingValidation;
+    }
+
+    /**
+     * Lot 1 : owner/manager seulement, et uniquement depuis `awaiting_validation` — jamais
+     * confondu avec `updateStatus(..., InProgress)` générique, qui autorise AUSSI
+     * `scheduled -> in_progress` (l'action "Start"), un cas totalement différent.
+     */
+    public function requestCorrection(User $user, Appointment $appointment): bool
+    {
+        return $this->belongsToActiveOrganization($user, $appointment)
+            && $this->isOwnerOrManager($user)
+            && $appointment->status === AppointmentStatus::AwaitingValidation;
+    }
+
+    /**
      * owner/manager : autorisés pour toute cible RÉELLEMENT atteignable depuis le statut actuel
      * (`AppointmentStatus::canTransitionTo()`, vérifié ci-dessous — jamais pour une cible
      * impossible, même si le rôle le permettrait). employee : uniquement vers `in_progress`/
@@ -93,7 +118,10 @@ class AppointmentPolicy
             return true;
         }
 
-        $employeeAllowedTargets = [AppointmentStatus::InProgress, AppointmentStatus::Completed];
+        // Lot 1 (validation finale isolée, 2026-12-25) : un employé ne peut plus jamais atteindre
+        // `completed` directement — seul `awaiting_validation`, en attendant la validation d'un
+        // owner/manager (`validateCompletion()` ci-dessus).
+        $employeeAllowedTargets = [AppointmentStatus::InProgress, AppointmentStatus::AwaitingValidation];
 
         return in_array($target, $employeeAllowedTargets, true) && $this->isAssignedEmployee($user, $appointment);
     }

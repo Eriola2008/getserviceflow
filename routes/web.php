@@ -194,6 +194,8 @@ Route::middleware(['auth', 'tenant'])->prefix('appointments')->name('appointment
     Route::post('{appointment}/confirm', [AppointmentController::class, 'confirm'])->name('confirm');
     Route::post('{appointment}/start', [AppointmentController::class, 'start'])->name('start');
     Route::post('{appointment}/complete', [AppointmentController::class, 'complete'])->name('complete');
+    Route::post('{appointment}/validate', [AppointmentController::class, 'validateCompletion'])->name('validate');
+    Route::post('{appointment}/request-correction', [AppointmentController::class, 'requestCorrection'])->name('request-correction');
     Route::post('{appointment}/no-show', [AppointmentController::class, 'noShow'])->name('no-show');
 
     // Photos d'intervention (Phase 7.1) — `show` sert les octets eux-mêmes, jamais une URL

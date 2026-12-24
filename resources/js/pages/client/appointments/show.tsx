@@ -81,6 +81,17 @@ const TIMELINE_STEPS: { status: string; label: string }[] = [
     { status: 'completed', label: 'Completed' },
 ];
 
+/**
+ * The client's mental model stays the simple 4-step timeline above — `awaiting_validation`
+ * (Lot 1, 2026-12-25) is an internal admin-review state between the employee finishing and the
+ * owner/manager signing off, never surfaced to the client as a distinct step or status label:
+ * it displays identically to `in_progress` until validated, at which point it jumps straight to
+ * `completed` (and only then does the client get notified).
+ */
+function clientDisplayStatus(status: AppointmentStatusValue): AppointmentStatusValue {
+    return status === 'awaiting_validation' ? 'in_progress' : status;
+}
+
 export default function ClientAppointmentShow({ appointment }: Props) {
     const timezone = useOrganizationTimezone();
     const [rescheduling, setRescheduling] = useState(false);
@@ -90,7 +101,8 @@ export default function ClientAppointmentShow({ appointment }: Props) {
     const [messageBody, setMessageBody] = useState('');
     const [processing, setProcessing] = useState(false);
 
-    const currentStepIndex = TIMELINE_STEPS.findIndex((step) => step.status === appointment.status);
+    const displayStatus = clientDisplayStatus(appointment.status);
+    const currentStepIndex = TIMELINE_STEPS.findIndex((step) => step.status === displayStatus);
     const isCancelledOrNoShow = appointment.status === 'cancelled' || appointment.status === 'no_show';
 
     function submitConfirm() {
@@ -165,7 +177,7 @@ export default function ClientAppointmentShow({ appointment }: Props) {
                                 {formatJobCardDateTime(appointment.scheduled_start_at, timezone)}
                             </p>
                         </div>
-                        <AppointmentStatusBadge status={appointment.status} />
+                        <AppointmentStatusBadge status={displayStatus} />
                     </div>
                 </div>
 

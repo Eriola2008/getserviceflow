@@ -51,6 +51,7 @@ type Props = {
         create: boolean;
     };
     pendingRequestsCount: number;
+    awaitingValidationCount: number;
 };
 
 const STATUS_TABS: { value: string; label: string }[] = [
@@ -58,6 +59,7 @@ const STATUS_TABS: { value: string; label: string }[] = [
     { value: 'scheduled', label: 'Scheduled' },
     { value: 'confirmed', label: 'Confirmed' },
     { value: 'in_progress', label: 'In progress' },
+    { value: 'awaiting_validation', label: 'Awaiting validation' },
     { value: 'completed', label: 'Completed' },
     { value: 'cancelled', label: 'Cancelled' },
     { value: 'no_show', label: 'No-shows' },
@@ -70,6 +72,7 @@ const EMPLOYEE_STATUS_TABS: { value: string; label: string }[] = [
     { value: 'all', label: 'All' },
     { value: 'scheduled', label: 'Scheduled' },
     { value: 'in_progress', label: 'In progress' },
+    { value: 'awaiting_validation', label: 'Awaiting validation' },
     { value: 'completed', label: 'Completed' },
     { value: 'cancelled', label: 'Cancelled' },
 ];
@@ -90,6 +93,7 @@ export default function AppointmentsIndex({
     filters,
     can,
     pendingRequestsCount,
+    awaitingValidationCount,
 }: Props) {
     const timezone = useOrganizationTimezone();
     const { organization } = usePage().props;
@@ -143,6 +147,19 @@ export default function AppointmentsIndex({
                     >
                         <span>
                             {pendingRequestsCount} pending job request{pendingRequestsCount === 1 ? '' : 's'} from customers
+                        </span>
+                        <span className="text-warning">Review →</span>
+                    </Link>
+                )}
+
+                {awaitingValidationCount > 0 && (
+                    <Link
+                        href={index({ query: { status: 'awaiting_validation' } })}
+                        className="flex items-center justify-between rounded-lg border border-warning/40 bg-warning/10 px-4 py-3 text-sm font-medium hover:bg-warning/15"
+                        data-test="awaiting-validation-banner"
+                    >
+                        <span>
+                            {awaitingValidationCount} job{awaitingValidationCount === 1 ? '' : 's'} awaiting your validation
                         </span>
                         <span className="text-warning">Review →</span>
                     </Link>

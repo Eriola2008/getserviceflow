@@ -10,7 +10,9 @@ use App\Models\Organization;
 use App\Models\OrganizationMember;
 use App\Models\Service;
 use App\Models\User;
+use App\Notifications\JobCompletedNotification;
 use App\Support\TenantContext;
+use Illuminate\Support\Facades\Notification;
 
 /**
  * Photos Avant/Après obligatoires (retour terrain d'Abiola, Partie 4) : helper partagé pour les
@@ -286,7 +288,7 @@ it('only allows editing title and description through the update endpoint, never
         ->and((float) $appointment->unit_price)->toBe(100.0);
 });
 
-it('transitions an appointment through confirmed, in_progress and completed', function () {
+it('transitions an appointment through confirmed, in_progress, awaiting_validation and completed', function () {
     [$organization, $owner, $customer, $service] = makeOwnerWithCustomerAndServiceForAppointments();
 
     $this->actingAs($owner)->post(route('appointments.store'), validAppointmentPayload($customer, $service));
@@ -300,8 +302,96 @@ it('transitions an appointment through confirmed, in_progress and completed', fu
     expect($appointment->refresh()->status->value)->toBe('in_progress');
 
     $this->actingAs($owner)->post(route('appointments.complete', $appointment), ['notes' => 'Tout est en ordre'])->assertRedirect();
+    expect($appointment->refresh()->status->value)->toBe('awaiting_validation')
+        ->and($appointment->statusHistory()->where('new_status', 'awaiting_validation')->first()->comment)->toBe('Tout est en ordre');
+
+    // Lot 1 : seule `ValidateAppointment` fait passer à `completed` — jamais directement
+    // `CompleteAppointment`.
+    $this->actingAs($owner)->post(route('appointments.validate', $appointment))->assertRedirect();
     expect($appointment->refresh()->status->value)->toBe('completed')
-        ->and($appointment->statusHistory()->where('new_status', 'completed')->first()->comment)->toBe('Tout est en ordre');
+        ->and($appointment->validated_at)->not->toBeNull()
+        ->and($appointment->validated_by)->toBe($owner->id);
+});
+
+it('lets an owner send an awaiting_validation job back to in_progress with a mandatory reason, never notifying the customer', function () {
+    Notification::fake();
+    [$organization, $owner, $customer, $service] = makeOwnerWithCustomerAndServiceForAppointments();
+    $customer->update(['email' => 'client@example.test']);
+
+    $this->actingAs($owner)->post(route('appointments.store'), validAppointmentPayload($customer, $service));
+    $appointment = Appointment::where('title', 'Intervention de test')->first();
+    giveRequiredBeforeAfterPhotos($organization->id, $appointment);
+
+    $this->actingAs($owner)->post(route('appointments.confirm', $appointment));
+    $this->actingAs($owner)->post(route('appointments.start', $appointment));
+    $this->actingAs($owner)->post(route('appointments.complete', $appointment));
+
+    $this->actingAs($owner)->post(route('appointments.request-correction', $appointment), [
+        'reason' => 'Missed a room, please redo the kitchen.',
+    ])->assertRedirect();
+
+    expect($appointment->refresh()->status->value)->toBe('in_progress')
+        ->and($appointment->correction_reason)->toBe('Missed a room, please redo the kitchen.')
+        ->and($appointment->validated_at)->toBeNull();
+
+    // Le client reçoit légitimement "Job confirmed" plus tôt dans la séquence (confirm) — ce que
+    // ce test vérifie précisément, c'est qu'il n'a JAMAIS reçu "votre service est terminé" tant
+    // que la validation n'a pas eu lieu, même après un aller-retour complet/correction.
+    Notification::assertNotSentTo($customer, JobCompletedNotification::class);
+});
+
+it('requires a reason to send a job back for correction', function () {
+    [$organization, $owner, $customer, $service] = makeOwnerWithCustomerAndServiceForAppointments();
+
+    $this->actingAs($owner)->post(route('appointments.store'), validAppointmentPayload($customer, $service));
+    $appointment = Appointment::where('title', 'Intervention de test')->first();
+    giveRequiredBeforeAfterPhotos($organization->id, $appointment);
+    $this->actingAs($owner)->post(route('appointments.confirm', $appointment));
+    $this->actingAs($owner)->post(route('appointments.start', $appointment));
+    $this->actingAs($owner)->post(route('appointments.complete', $appointment));
+
+    $this->actingAs($owner)->post(route('appointments.request-correction', $appointment), [])
+        ->assertSessionHasErrors('reason');
+
+    expect($appointment->refresh()->status->value)->toBe('awaiting_validation');
+});
+
+it('never lets a validate/request-correction action run outside awaiting_validation', function () {
+    [, $owner, $customer, $service] = makeOwnerWithCustomerAndServiceForAppointments();
+
+    $this->actingAs($owner)->post(route('appointments.store'), validAppointmentPayload($customer, $service));
+    $appointment = Appointment::where('title', 'Intervention de test')->first();
+
+    $this->actingAs($owner)->post(route('appointments.validate', $appointment))->assertForbidden();
+    $this->actingAs($owner)->post(route('appointments.request-correction', $appointment), ['reason' => 'x'])->assertForbidden();
+
+    expect($appointment->refresh()->status->value)->toBe('scheduled');
+});
+
+it('never lets an employee validate or request a correction, even on their own assigned job', function () {
+    [$organization, $owner, $customer, $service] = makeOwnerWithCustomerAndServiceForAppointments();
+    $employee = User::factory()->create(['email_verified_at' => now()]);
+    $member = OrganizationMember::factory()->create([
+        'organization_id' => $organization->id,
+        'user_id' => $employee->id,
+        'role' => OrganizationRole::Employee,
+    ]);
+
+    $this->actingAs($owner)->post(route('appointments.store'), validAppointmentPayload($customer, $service, [
+        'organization_member_ids' => [$member->id],
+    ]));
+    $appointment = Appointment::where('title', 'Intervention de test')->first();
+    giveRequiredBeforeAfterPhotos($organization->id, $appointment);
+    $this->actingAs($owner)->post(route('appointments.confirm', $appointment));
+    $this->actingAs($employee)->post(route('appointments.start', $appointment));
+    $this->actingAs($employee)->post(route('appointments.complete', $appointment));
+
+    expect($appointment->refresh()->status->value)->toBe('awaiting_validation');
+
+    $this->actingAs($employee)->post(route('appointments.validate', $appointment))->assertForbidden();
+    $this->actingAs($employee)->post(route('appointments.request-correction', $appointment), ['reason' => 'x'])->assertForbidden();
+
+    expect($appointment->refresh()->status->value)->toBe('awaiting_validation');
 });
 
 it('rejects an invalid status transition with a clean 403, never a raw exception', function () {
@@ -448,7 +538,7 @@ it('allows an assigned employee to start and complete their own appointment, but
     expect($appointment->refresh()->status->value)->toBe('in_progress');
 
     $this->actingAs($employeeUser)->post(route('appointments.complete', $appointment))->assertRedirect();
-    expect($appointment->refresh()->status->value)->toBe('completed');
+    expect($appointment->refresh()->status->value)->toBe('awaiting_validation');
 
     $this->actingAs($employeeUser)->post(route('appointments.cancel', $appointment))->assertForbidden();
     $this->actingAs($employeeUser)->post(route('appointments.reschedule', $appointment), ['scheduled_start_at' => now()->addDay()])->assertForbidden();

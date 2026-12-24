@@ -51,10 +51,13 @@ export function AppointmentTransitionActions({ appointment }: { appointment: App
     const [completing, setCompleting] = useState(false);
     const [cancelling, setCancelling] = useState(false);
     const [rescheduling, setRescheduling] = useState(false);
+    const [validating, setValidating] = useState(false);
+    const [correcting, setCorrecting] = useState(false);
     const [notes, setNotes] = useState('');
     const [cancelReason, setCancelReason] = useState('');
     const [rescheduleDate, setRescheduleDate] = useState(appointment.scheduled_start_at.slice(0, 16));
     const [rescheduleReason, setRescheduleReason] = useState('');
+    const [correctionReason, setCorrectionReason] = useState('');
     const [processing, setProcessing] = useState(false);
     const [starting, setStarting] = useState(false);
 
@@ -144,6 +147,39 @@ export function AppointmentTransitionActions({ appointment }: { appointment: App
         );
     }
 
+    function submitValidate() {
+        setProcessing(true);
+
+        router.post(
+            AppointmentController.validateCompletion.url(appointment.id),
+            {},
+            {
+                preserveScroll: true,
+                onFinish: () => {
+                    setProcessing(false);
+                    setValidating(false);
+                },
+            },
+        );
+    }
+
+    function submitCorrection() {
+        setProcessing(true);
+
+        router.post(
+            AppointmentController.requestCorrection.url(appointment.id),
+            { reason: correctionReason },
+            {
+                preserveScroll: true,
+                onFinish: () => {
+                    setProcessing(false);
+                    setCorrecting(false);
+                    setCorrectionReason('');
+                },
+            },
+        );
+    }
+
     const simpleKeys: SimpleKey[] = (['confirm', 'noShow'] as SimpleKey[]).filter(
         (key) => appointment.can[key],
     );
@@ -186,6 +222,30 @@ export function AppointmentTransitionActions({ appointment }: { appointment: App
                 <Button type="button" variant="outline" size="sm" onClick={() => setCompleting(true)}>
                     <CheckCircle2 />
                     Complete
+                </Button>
+            )}
+
+            {appointment.can.validate && (
+                <Button
+                    type="button"
+                    size="sm"
+                    onClick={() => setValidating(true)}
+                    data-test={`appointment-validate-${appointment.id}`}
+                >
+                    <CheckCircle2 />
+                    Validate
+                </Button>
+            )}
+
+            {appointment.can.requestCorrection && (
+                <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setCorrecting(true)}
+                    data-test={`appointment-request-correction-${appointment.id}`}
+                >
+                    Send back for correction
                 </Button>
             )}
 
@@ -232,8 +292,11 @@ export function AppointmentTransitionActions({ appointment }: { appointment: App
             <Dialog open={completing} onOpenChange={setCompleting}>
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>Complete this job?</DialogTitle>
-                        <DialogDescription>This status is final.</DialogDescription>
+                        <DialogTitle>Mark this job as done?</DialogTitle>
+                        <DialogDescription>
+                            An owner or manager will review and validate it before the customer is
+                            notified that the service is complete.
+                        </DialogDescription>
                     </DialogHeader>
                     <div className="grid gap-2">
                         <Label htmlFor="complete_notes">
@@ -325,6 +388,66 @@ export function AppointmentTransitionActions({ appointment }: { appointment: App
                         <Button disabled={processing} onClick={submitReschedule}>
                             {processing && <Spinner />}
                             Reschedule
+                        </Button>
+                    </DialogFooter>
+                </DialogContent>
+            </Dialog>
+
+            <Dialog open={validating} onOpenChange={setValidating}>
+                <DialogContent>
+                    <DialogHeader>
+                        <DialogTitle>Validate this job?</DialogTitle>
+                        <DialogDescription>
+                            The customer will be notified right away that their service is
+                            complete, with the before/after photos. This status is final.
+                        </DialogDescription>
+                    </DialogHeader>
+                    <DialogFooter className="gap-2">
+                        <DialogClose asChild>
+                            <Button variant="secondary" type="button">
+                                Back
+                            </Button>
+                        </DialogClose>
+                        <Button disabled={processing} onClick={submitValidate}>
+                            {processing && <Spinner />}
+                            Validate
+                        </Button>
+                    </DialogFooter>
+                </DialogContent>
+            </Dialog>
+
+            <Dialog open={correcting} onOpenChange={setCorrecting}>
+                <DialogContent>
+                    <DialogHeader>
+                        <DialogTitle>Send back for correction</DialogTitle>
+                        <DialogDescription>
+                            The job goes back to "In progress" for the assigned team member. The
+                            customer is never notified of this — they only hear from us once the
+                            job is validated.
+                        </DialogDescription>
+                    </DialogHeader>
+                    <div className="grid gap-2">
+                        <Label htmlFor="correction_reason">Reason</Label>
+                        <Textarea
+                            id="correction_reason"
+                            required
+                            value={correctionReason}
+                            onChange={(event) => setCorrectionReason(event.target.value)}
+                        />
+                    </div>
+                    <DialogFooter className="gap-2">
+                        <DialogClose asChild>
+                            <Button variant="secondary" type="button">
+                                Back
+                            </Button>
+                        </DialogClose>
+                        <Button
+                            variant="destructive"
+                            disabled={processing || correctionReason.trim() === ''}
+                            onClick={submitCorrection}
+                        >
+                            {processing && <Spinner />}
+                            Send back
                         </Button>
                     </DialogFooter>
                 </DialogContent>

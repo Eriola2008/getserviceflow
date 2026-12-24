@@ -2,6 +2,7 @@ export type AppointmentStatusValue =
     | 'scheduled'
     | 'confirmed'
     | 'in_progress'
+    | 'awaiting_validation'
     | 'completed'
     | 'cancelled'
     | 'no_show';
@@ -67,6 +68,8 @@ export type Appointment = {
         confirm: boolean;
         start: boolean;
         complete: boolean;
+        validate: boolean;
+        requestCorrection: boolean;
         noShow: boolean;
         managePhotos: boolean;
         submitReport: boolean;

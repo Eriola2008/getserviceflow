@@ -84,6 +84,17 @@ const TIMELINE_STEPS: { status: string; label: string }[] = [
     { status: 'completed', label: 'Completed' },
 ];
 
+/**
+ * The client's mental model stays the simple 4-step timeline above — `awaiting_validation`
+ * (Lot 1, 2026-12-25) is an internal admin-review state between the employee finishing and the
+ * owner/manager signing off, never surfaced to the client as a distinct step or status label: it
+ * displays identically to `in_progress` until validated, at which point it jumps straight to
+ * `completed` (and only then does the client get notified).
+ */
+function clientDisplayStatus(status: AppointmentStatusValue): AppointmentStatusValue {
+    return status === 'awaiting_validation' ? 'in_progress' : status;
+}
+
 const QUICK_LINKS = [
     { label: 'My Services', href: appointmentRoutes.index(), icon: Wrench },
     { label: 'Contracts', href: contracts.index(), icon: FileText },
@@ -115,8 +126,9 @@ export default function ClientDashboard({
     };
 
     const requiredActionsCount = unpaidInvoicesCount + awaitingConfirmationCount;
-    const currentStepIndex = nextAppointment
-        ? TIMELINE_STEPS.findIndex((step) => step.status === nextAppointment.status)
+    const nextAppointmentDisplayStatus = nextAppointment ? clientDisplayStatus(nextAppointment.status) : null;
+    const currentStepIndex = nextAppointmentDisplayStatus
+        ? TIMELINE_STEPS.findIndex((step) => step.status === nextAppointmentDisplayStatus)
         : -1;
     const initial = customer.first_name.charAt(0).toUpperCase();
 
@@ -214,7 +226,7 @@ export default function ClientDashboard({
                                         {formatJobCardDateTime(nextAppointment.scheduled_start_at, timezone)}
                                     </p>
                                 </div>
-                                <AppointmentStatusBadge status={nextAppointment.status} />
+                                <AppointmentStatusBadge status={nextAppointmentDisplayStatus ?? nextAppointment.status} />
                             </div>
 
                             {currentStepIndex >= 0 && (
