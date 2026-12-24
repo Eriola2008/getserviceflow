@@ -1,13 +1,18 @@
 {
+    "id": "/dashboard",
     "name": "ServiceFlow",
     "short_name": "ServiceFlow",
     "description": "ServiceFlow — Field Operations Management for professional cleaning companies.",
     "start_url": "/dashboard",
     "scope": "/",
     "display": "standalone",
+    "display_override": ["standalone", "minimal-ui"],
     "background_color": "#f8fafc",
     "theme_color": "#2563eb",
     "orientation": "portrait-primary",
+    "lang": "en",
+    "dir": "ltr",
+    "categories": ["business", "productivity"],
     "icons": [
         {
             "src": "/icons/icon-192.png",
@@ -20,6 +25,26 @@
             "sizes": "512x512",
             "type": "image/png",
             "purpose": "any"
+        },
+        {
+            "src": "/icons/icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ],
+    "shortcuts": [
+        {
+            "name": "New appointment",
+            "short_name": "Appointment",
+            "url": "/appointments/create",
+            "description": "Schedule a new appointment"
+        },
+        {
+            "name": "Add a customer",
+            "short_name": "Customer",
+            "url": "/customers/create",
+            "description": "Save a new customer"
         }
     ]
 }

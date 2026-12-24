@@ -14,6 +14,7 @@ import {
     Wrench,
 } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
+import { InstallAppButton } from '@/components/install-app-button';
 import { NavMain } from '@/components/nav-main';
 import { NavUser } from '@/components/nav-user';
 import {
@@ -193,6 +194,9 @@ export function AppSidebar() {
             </SidebarContent>
 
             <SidebarFooter>
+                <SidebarMenu>
+                    <InstallAppButton />
+                </SidebarMenu>
                 <NavUser />
             </SidebarFooter>
         </Sidebar>

@@ -2,8 +2,24 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" translate="no" @class(['dark' => ($appearance ?? 'system') == 'dark'])>
     <head>
         <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
+        {{-- `viewport-fit=cover` + the `env(safe-area-inset-*)` CSS variables it unlocks (see
+             app.css) let content/the mobile bottom nav extend edge-to-edge behind the iOS
+             notch/home indicator instead of leaving a dead black bar — part of the installable,
+             app-like feel (PWA mission, 2026-12-24), never applied without matching safe-area
+             padding wherever it matters. --}}
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
         <meta name="author" content="Abiola Romdone Eriola">
+
+        {{-- PWA / "Add to Home Screen" (iOS reads these in addition to manifest.webmanifest;
+             Android/desktop Chrome rely on the manifest alone, these are harmless no-ops there).
+             `status-bar-style=default` deliberately, never `black-translucent`: this app supports
+             both light AND dark themes, and a translucent bar would make the native status bar
+             icons unreadable against a light background — accessibility/contrast takes priority
+             over a more "immersive" look here. --}}
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-status-bar-style" content="default">
+        <meta name="apple-mobile-web-app-title" content="ServiceFlow">
         {{-- Site is 100% English by design (never French) and prices must render byte-for-byte
              as our own code emits them — browser/extension auto-translation (Chrome's
              "Translate to French?", Google Translate) has been observed silently rewriting
@@ -66,9 +82,13 @@
         <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
         <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-        {{-- PWA (02_TECHNICAL_ARCHITECTURE.md §9): installable manifest + theme color. --}}
+        {{-- PWA (02_TECHNICAL_ARCHITECTURE.md §9): installable manifest + theme color. Two
+             `theme-color` tags (browsers pick whichever `media` query matches, standard behavior)
+             so the OS chrome/status bar matches whichever theme is actually showing, never a
+             fixed blue clashing with the dark background. --}}
         <link rel="manifest" href="/manifest.webmanifest">
-        <meta name="theme-color" content="#2563eb">
+        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8fafc">
+        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#15171c">
 
         <script>
             if ('serviceWorker' in navigator) {

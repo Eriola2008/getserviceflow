@@ -41,6 +41,14 @@ const isDarkMode = (appearance: Appearance): boolean => {
     return appearance === 'dark' || (appearance === 'system' && prefersDark());
 };
 
+// Garde ces 2 valeurs synchronisées avec les `<meta name="theme-color" media="...">` statiques
+// de app.blade.php (PWA, 2026-12-24) : celles-ci ne suivent que la préférence SYSTÈME, jamais le
+// choix explicite Clair/Sombre de l'utilisateur dans Paramètres — sans cette synchronisation JS,
+// la barre d'état/barre d'outils du navigateur resterait sur la couleur du thème système même
+// après un choix manuel contraire.
+const THEME_COLOR_LIGHT = '#f8fafc';
+const THEME_COLOR_DARK = '#15171c';
+
 const applyTheme = (appearance: Appearance): void => {
     if (typeof document === 'undefined') {
         return;
@@ -50,6 +58,10 @@ const applyTheme = (appearance: Appearance): void => {
 
     document.documentElement.classList.toggle('dark', isDark);
     document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+
+    document
+        .querySelectorAll('meta[name="theme-color"]')
+        .forEach((meta) => meta.setAttribute('content', isDark ? THEME_COLOR_DARK : THEME_COLOR_LIGHT));
 };
 
 const subscribe = (callback: () => void) => {

@@ -14,11 +14,60 @@ it('ships a valid web app manifest', function () {
 
     expect($manifest)->toHaveKeys(['name', 'short_name', 'start_url', 'display', 'icons'])
         ->and($manifest['display'])->toBe('standalone')
-        ->and($manifest['icons'])->toHaveCount(2);
+        ->and($manifest['icons'])->toHaveCount(3);
 
     foreach ($manifest['icons'] as $icon) {
         expect(public_path(ltrim($icon['src'], '/')))->toBeFile();
     }
+});
+
+/**
+ * Icône "maskable" (mission PWA, 2026-12-24) : Android applique sa propre forme de masque
+ * (cercle/squircle/carré arrondi selon le lanceur) sur une icône maskable — sans marge de
+ * sécurité suffisante autour du contenu réel, ce masque rogne visuellement le logo. Le fond de
+ * ce fichier est blanc PLEIN (jamais transparent, contrairement à l'icône "any") : le vrai
+ * contenu à mesurer est l'étendue du logo bleu lui-même, détecté ici par écart de couleur par
+ * rapport au blanc de fond, jamais par le canal alpha (toujours opaque partout sur ce fichier).
+ */
+it('ships a maskable icon with enough safe-zone padding to survive Android icon masking', function () {
+    $manifest = json_decode(file_get_contents(public_path('manifest.webmanifest')), true);
+
+    $maskable = collect($manifest['icons'])->first(fn ($icon) => str_contains($icon['purpose'] ?? '', 'maskable'));
+    expect($maskable)->not->toBeNull();
+
+    $path = public_path(ltrim($maskable['src'], '/'));
+    [$width, $height] = getimagesize($path);
+    $image = imagecreatefrompng($path);
+
+    $minX = $width;
+    $minY = $height;
+    $maxX = 0;
+    $maxY = 0;
+
+    for ($x = 0; $x < $width; $x += 2) {
+        for ($y = 0; $y < $height; $y += 2) {
+            $rgb = imagecolorat($image, $x, $y);
+            $r = ($rgb >> 16) & 0xFF;
+            $g = ($rgb >> 8) & 0xFF;
+            $b = $rgb & 0xFF;
+
+            // Un pixel proche du blanc pur (fond) n'est jamais compté comme "contenu".
+            $isNearWhite = $r > 240 && $g > 240 && $b > 240;
+
+            if (! $isNearWhite) {
+                $minX = min($minX, $x);
+                $maxX = max($maxX, $x);
+                $minY = min($minY, $y);
+                $maxY = max($maxY, $y);
+            }
+        }
+    }
+
+    $contentWidthRatio = ($maxX - $minX) / $width;
+    $contentHeightRatio = ($maxY - $minY) / $height;
+
+    expect($contentWidthRatio)->toBeLessThan(0.85)
+        ->and($contentHeightRatio)->toBeLessThan(0.85);
 });
 
 it('serves a service worker script at the origin root so it can control the whole app', function () {
