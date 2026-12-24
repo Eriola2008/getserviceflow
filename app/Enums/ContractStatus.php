@@ -17,10 +17,10 @@ enum ContractStatus: string
     public function label(): string
     {
         return match ($this) {
-            self::Active => 'Actif',
-            self::Paused => 'En pause',
-            self::Ended => 'Terminé',
-            self::Cancelled => 'Annulé',
+            self::Active => 'Active',
+            self::Paused => 'Paused',
+            self::Ended => 'Ended',
+            self::Cancelled => 'Cancelled',
         };
     }
 

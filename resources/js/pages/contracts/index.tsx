@@ -46,11 +46,11 @@ type Props = {
 };
 
 const STATUS_TABS: { value: string; label: string }[] = [
-    { value: 'all', label: 'Tous' },
-    { value: 'active', label: 'Actifs' },
-    { value: 'paused', label: 'En pause' },
-    { value: 'ended', label: 'Terminés' },
-    { value: 'cancelled', label: 'Annulés' },
+    { value: 'all', label: 'All' },
+    { value: 'active', label: 'Active' },
+    { value: 'paused', label: 'Paused' },
+    { value: 'ended', label: 'Ended' },
+    { value: 'cancelled', label: 'Cancelled' },
 ];
 
 function formatDate(value: string | null): string {
@@ -73,18 +73,18 @@ export default function ContractsIndex({
 
     return (
         <>
-            <Head title="Contrats" />
+            <Head title="Contracts" />
 
             <div className="space-y-6">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                     <Heading
-                        title="Contrats"
-                        description="Les contrats et récurrences de votre organisation"
+                        title="Contracts"
+                        description="Your organization's contracts and recurrences"
                     />
                     <Button asChild>
                         <Link href={create()}>
                             <Plus />
-                            Ajouter un contrat
+                            Add a contract
                         </Link>
                     </Button>
                 </div>
@@ -122,11 +122,11 @@ export default function ContractsIndex({
                         }
                     >
                         <SelectTrigger className="w-48">
-                            <SelectValue placeholder="Client" />
+                            <SelectValue placeholder="Customer" />
                         </SelectTrigger>
                         <SelectContent>
                             <SelectItem value="all">
-                                Tous les clients
+                                All customers
                             </SelectItem>
                             {customers.map((customer) => (
                                 <SelectItem
@@ -156,7 +156,7 @@ export default function ContractsIndex({
                         </SelectTrigger>
                         <SelectContent>
                             <SelectItem value="all">
-                                Tous les services
+                                All services
                             </SelectItem>
                             {services.map((service) => (
                                 <SelectItem
@@ -178,11 +178,11 @@ export default function ContractsIndex({
                         }
                     >
                         <SelectTrigger className="w-48">
-                            <SelectValue placeholder="Fréquence" />
+                            <SelectValue placeholder="Frequency" />
                         </SelectTrigger>
                         <SelectContent>
                             <SelectItem value="all">
-                                Toutes les fréquences
+                                All frequencies
                             </SelectItem>
                             {(
                                 Object.keys(
@@ -200,14 +200,14 @@ export default function ContractsIndex({
                 <Card>
                     <CardHeader>
                         <CardTitle>
-                            {contracts.total} contrat
+                            {contracts.total} contract
                             {contracts.total === 1 ? '' : 's'}
                         </CardTitle>
                     </CardHeader>
                     <CardContent className="px-0">
                         {contracts.data.length === 0 && (
                             <p className="h-24 content-center text-center text-muted-foreground">
-                                Aucun contrat pour l'instant.
+                                No contracts yet.
                             </p>
                         )}
 
@@ -216,15 +216,15 @@ export default function ContractsIndex({
                                 <TableHeader>
                                     <TableRow>
                                         <TableHead className="pl-6">
-                                            Client
+                                            Customer
                                         </TableHead>
                                         <TableHead>Service</TableHead>
-                                        <TableHead>Titre</TableHead>
-                                        <TableHead>Prix</TableHead>
-                                        <TableHead>Fréquence</TableHead>
-                                        <TableHead>Statut</TableHead>
-                                        <TableHead>Début</TableHead>
-                                        <TableHead>Fin</TableHead>
+                                        <TableHead>Title</TableHead>
+                                        <TableHead>Price</TableHead>
+                                        <TableHead>Frequency</TableHead>
+                                        <TableHead>Status</TableHead>
+                                        <TableHead>Start</TableHead>
+                                        <TableHead>End</TableHead>
                                         <TableHead className="pr-6 text-right">
                                             Actions
                                         </TableHead>
@@ -307,13 +307,13 @@ export default function ContractsIndex({
                                         </div>
                                         <div>
                                             <p className="text-muted-foreground">
-                                                Titre
+                                                Title
                                             </p>
                                             <p>{contract.title}</p>
                                         </div>
                                         <div>
                                             <p className="text-muted-foreground">
-                                                Prix
+                                                Price
                                             </p>
                                             <p>
                                                 {formatMoney(
@@ -324,7 +324,7 @@ export default function ContractsIndex({
                                         </div>
                                         <div>
                                             <p className="text-muted-foreground">
-                                                Fréquence
+                                                Frequency
                                             </p>
                                             <p>
                                                 {contract.active_schedule
@@ -338,7 +338,7 @@ export default function ContractsIndex({
                                         </div>
                                         <div>
                                             <p className="text-muted-foreground">
-                                                Début
+                                                Start
                                             </p>
                                             <p>
                                                 {formatDate(
@@ -348,7 +348,7 @@ export default function ContractsIndex({
                                         </div>
                                         <div>
                                             <p className="text-muted-foreground">
-                                                Fin
+                                                End
                                             </p>
                                             <p>
                                                 {formatDate(contract.end_date)}
@@ -374,5 +374,5 @@ export default function ContractsIndex({
 }
 
 ContractsIndex.layout = {
-    breadcrumbs: [{ title: 'Contrats', href: index() }],
+    breadcrumbs: [{ title: 'Contracts', href: index() }],
 };

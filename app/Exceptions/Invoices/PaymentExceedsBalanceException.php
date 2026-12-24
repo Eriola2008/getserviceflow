@@ -15,6 +15,6 @@ class PaymentExceedsBalanceException extends RuntimeException
 {
     public function __construct(public readonly string $balanceDue)
     {
-        parent::__construct("Le montant dépasse le solde restant dû ({$balanceDue}).");
+        parent::__construct("The amount exceeds the remaining balance due ({$balanceDue}).");
     }
 }

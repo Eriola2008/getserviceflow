@@ -24,15 +24,15 @@ export default function Security(props: Props) {
 
     return (
         <>
-            <Head title="Sécurité" />
+            <Head title="Security" />
 
-            <h1 className="sr-only">Paramètres de sécurité</h1>
+            <h1 className="sr-only">Security settings</h1>
 
             <div className="space-y-6">
                 <Heading
                     variant="small"
-                    title="Mettre à jour le mot de passe"
-                    description="Utilisez un mot de passe long et aléatoire pour protéger votre compte"
+                    title="Update password"
+                    description="Use a long, random password to keep your account secure"
                 />
 
                 <Form
@@ -61,7 +61,7 @@ export default function Security(props: Props) {
                         <>
                             <div className="grid gap-2">
                                 <Label htmlFor="current_password">
-                                    Mot de passe actuel
+                                    Current password
                                 </Label>
 
                                 <PasswordInput
@@ -70,7 +70,7 @@ export default function Security(props: Props) {
                                     name="current_password"
                                     className="mt-1 block w-full"
                                     autoComplete="current-password"
-                                    placeholder="Mot de passe actuel"
+                                    placeholder="Current password"
                                 />
 
                                 <InputError message={errors.current_password} />
@@ -78,7 +78,7 @@ export default function Security(props: Props) {
 
                             <div className="grid gap-2">
                                 <Label htmlFor="password">
-                                    Nouveau mot de passe
+                                    New password
                                 </Label>
 
                                 <PasswordInput
@@ -87,7 +87,7 @@ export default function Security(props: Props) {
                                     name="password"
                                     className="mt-1 block w-full"
                                     autoComplete="new-password"
-                                    placeholder="Nouveau mot de passe"
+                                    placeholder="New password"
                                     passwordrules={props.passwordRules}
                                 />
 
@@ -96,7 +96,7 @@ export default function Security(props: Props) {
 
                             <div className="grid gap-2">
                                 <Label htmlFor="password_confirmation">
-                                    Confirmer le mot de passe
+                                    Confirm password
                                 </Label>
 
                                 <PasswordInput
@@ -104,7 +104,7 @@ export default function Security(props: Props) {
                                     name="password_confirmation"
                                     className="mt-1 block w-full"
                                     autoComplete="new-password"
-                                    placeholder="Confirmer le mot de passe"
+                                    placeholder="Confirm password"
                                     passwordrules={props.passwordRules}
                                 />
 
@@ -118,7 +118,7 @@ export default function Security(props: Props) {
                                     disabled={processing}
                                     data-test="update-password-button"
                                 >
-                                    Enregistrer
+                                    Save
                                 </Button>
                             </div>
                         </>
@@ -143,7 +143,7 @@ export default function Security(props: Props) {
 Security.layout = {
     breadcrumbs: [
         {
-            title: 'Sécurité',
+            title: 'Security',
             href: edit(),
         },
     ],

@@ -32,11 +32,11 @@ export default function ServicesEdit({ service }: Props) {
 
     return (
         <>
-            <Head title={`Modifier ${service.name}`} />
+            <Head title={`Edit ${service.name}`} />
 
             <div className="space-y-6">
                 <div className="flex flex-wrap items-center gap-3">
-                    <Heading title={service.name} description="Modifier ce service" />
+                    <Heading title={service.name} description="Edit this service" />
                     <ServiceStatusBadge isActive={service.is_active} />
                 </div>
 
@@ -50,7 +50,7 @@ export default function ServicesEdit({ service }: Props) {
                             className="space-y-6"
                         >
                             <div className="grid gap-2">
-                                <Label htmlFor="name">Nom</Label>
+                                <Label htmlFor="name">Name</Label>
                                 <Input
                                     id="name"
                                     required
@@ -64,7 +64,7 @@ export default function ServicesEdit({ service }: Props) {
                             <div className="grid gap-2">
                                 <Label htmlFor="description">
                                     Description{' '}
-                                    <span className="text-muted-foreground">(facultatif)</span>
+                                    <span className="text-muted-foreground">(optional)</span>
                                 </Label>
                                 <Textarea
                                     id="description"
@@ -78,7 +78,7 @@ export default function ServicesEdit({ service }: Props) {
 
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="grid gap-2">
-                                    <Label htmlFor="default_price">Prix par défaut</Label>
+                                    <Label htmlFor="default_price">Default price</Label>
                                     <Input
                                         id="default_price"
                                         type="number"
@@ -94,7 +94,7 @@ export default function ServicesEdit({ service }: Props) {
                                 </div>
 
                                 <div className="grid gap-2">
-                                    <Label htmlFor="currency">Devise</Label>
+                                    <Label htmlFor="currency">Currency</Label>
                                     <Input
                                         id="currency"
                                         required
@@ -114,7 +114,7 @@ export default function ServicesEdit({ service }: Props) {
 
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="grid gap-2">
-                                    <Label htmlFor="default_tax_rate">Taux de taxe (%)</Label>
+                                    <Label htmlFor="default_tax_rate">Tax rate (%)</Label>
                                     <Input
                                         id="default_tax_rate"
                                         type="number"
@@ -132,7 +132,7 @@ export default function ServicesEdit({ service }: Props) {
 
                                 <div className="grid gap-2">
                                     <Label htmlFor="estimated_duration_minutes">
-                                        Durée estimée (minutes)
+                                        Estimated duration (minutes)
                                     </Label>
                                     <Input
                                         id="estimated_duration_minutes"
@@ -155,18 +155,18 @@ export default function ServicesEdit({ service }: Props) {
                             </div>
 
                             <p className="text-sm text-muted-foreground">
-                                Le statut actif/inactif se gère depuis la liste des services.
-                                Modifier ces informations n'affecte jamais les contrats déjà créés
-                                avec ce service.
+                                The active/inactive status is managed from the services list.
+                                Editing this information never affects contracts already created
+                                with this service.
                             </p>
 
                             <div className="flex items-center gap-4">
                                 <Button type="submit" disabled={form.processing}>
                                     {form.processing && <Spinner />}
-                                    Enregistrer
+                                    Save
                                 </Button>
                                 <Button variant="ghost" type="button" asChild>
-                                    <Link href={index()}>Annuler</Link>
+                                    <Link href={index()}>Cancel</Link>
                                 </Button>
                             </div>
                         </form>
@@ -180,6 +180,6 @@ export default function ServicesEdit({ service }: Props) {
 ServicesEdit.layout = {
     breadcrumbs: [
         { title: 'Services', href: index() },
-        { title: 'Modifier', href: '#' },
+        { title: 'Edit', href: '#' },
     ],
 };

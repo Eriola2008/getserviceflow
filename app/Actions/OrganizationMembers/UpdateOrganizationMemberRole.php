@@ -68,7 +68,7 @@ class UpdateOrganizationMemberRole
                 'action' => 'member.role_updated',
                 'subject_type' => OrganizationMember::class,
                 'subject_id' => $locked->id,
-                'description' => "Rôle changé de {$oldRole->label()} à {$newRole->label()}",
+                'description' => "Role changed from {$oldRole->value} to {$newRole->value}",
             ]);
 
             return $locked;

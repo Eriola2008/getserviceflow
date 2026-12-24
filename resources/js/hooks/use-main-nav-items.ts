@@ -33,15 +33,15 @@ export function useMainNavItems(): NavItem[] {
 
     const items: NavItem[] = [
         {
-            title: 'Tableau de bord',
-            shortTitle: 'Accueil',
+            title: 'Dashboard',
+            shortTitle: 'Home',
             href: dashboard(),
             icon: LayoutGrid,
         },
     ];
 
     if (organization?.canManageCustomers) {
-        items.push({ title: 'Clients', href: customersIndex(), icon: Contact });
+        items.push({ title: 'Customers', href: customersIndex(), icon: Contact });
     }
 
     if (organization?.canManageServices) {
@@ -49,11 +49,11 @@ export function useMainNavItems(): NavItem[] {
     }
 
     if (organization?.canManageContracts) {
-        items.push({ title: 'Contrats', href: contractsIndex(), icon: FileText });
+        items.push({ title: 'Contracts', href: contractsIndex(), icon: FileText });
     }
 
     if (organization?.canManageAppointments) {
-        items.push({ title: 'Missions', href: appointmentsIndex(), icon: CalendarClock });
+        items.push({ title: 'Jobs', href: appointmentsIndex(), icon: CalendarClock });
     }
 
     if (organization?.canManageChecklists) {
@@ -61,16 +61,16 @@ export function useMainNavItems(): NavItem[] {
     }
 
     if (organization?.canManageInvoices) {
-        items.push({ title: 'Factures', href: invoicesIndex(), icon: Receipt });
-        items.push({ title: 'Paiements', href: paymentsIndex(), icon: Wallet });
+        items.push({ title: 'Invoices', href: invoicesIndex(), icon: Receipt });
+        items.push({ title: 'Payments', href: paymentsIndex(), icon: Wallet });
     }
 
     if (organization?.canManageCollaborators) {
-        items.push({ title: 'Équipe', href: collaborators(), icon: Users });
+        items.push({ title: 'Team members', href: collaborators(), icon: Users });
     }
 
     if (organization?.role === 'owner') {
-        items.push({ title: 'Facturation', href: billingIndex(), icon: CreditCard });
+        items.push({ title: 'Billing', href: billingIndex(), icon: CreditCard });
     }
 
     return items;

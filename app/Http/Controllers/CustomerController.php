@@ -90,7 +90,7 @@ class CustomerController extends Controller
             ]);
         }
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Client créé.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Customer created.']);
 
         return to_route('customers.index');
     }
@@ -141,7 +141,7 @@ class CustomerController extends Controller
             ]);
         }
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Client mis à jour.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Customer updated.']);
 
         return to_route('customers.index');
     }
@@ -154,7 +154,7 @@ class CustomerController extends Controller
 
         $action->handle($customer, $request->user());
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Client archivé.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Customer archived.']);
 
         return back();
     }
@@ -167,7 +167,7 @@ class CustomerController extends Controller
 
         $action->handle($customer, $request->user());
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Client restauré.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Customer restored.']);
 
         return back();
     }
@@ -186,7 +186,7 @@ class CustomerController extends Controller
             return back();
         }
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Invitation envoyée.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Invitation sent.']);
 
         return back();
     }

@@ -62,8 +62,8 @@ class CreateAppointmentReport
                 'subject_type' => Appointment::class,
                 'subject_id' => $appointment->id,
                 'description' => $report->corrects_report_id !== null
-                    ? "Rapport corrigé pour la mission « {$appointment->title} » par {$actor->name}"
-                    : "Rapport soumis pour la mission « {$appointment->title} » par {$actor->name}",
+                    ? "Report corrected for job \"{$appointment->title}\" by {$actor->name}"
+                    : "Report submitted for job \"{$appointment->title}\" by {$actor->name}",
             ]);
 
             return $report->fresh(['checklist', 'submittedBy', 'photos']);

@@ -29,10 +29,10 @@ class SubscriptionCanceledNotification extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-            ->subject('Votre abonnement ServiceFlow a été annulé')
-            ->greeting('Bonjour,')
-            ->line("L'abonnement ServiceFlow de « {$this->organization->name} » a été annulé.")
-            ->line('Vos clients, missions, factures et toutes vos autres données sont en sécurité et n\'ont pas été supprimées. Vous pouvez vous réabonner à tout moment pour retrouver un accès complet.')
-            ->action('Me réabonner', route('billing.index'));
+            ->subject('Your ServiceFlow subscription has been canceled')
+            ->greeting('Hello,')
+            ->line("The ServiceFlow subscription for \"{$this->organization->name}\" has been canceled.")
+            ->line('Your clients, jobs, invoices and all your other data are safe and have not been deleted. You can resubscribe at any time to restore full access.')
+            ->action('Resubscribe', route('billing.index'));
     }
 }

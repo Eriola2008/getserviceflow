@@ -19,11 +19,11 @@ enum InvoiceStatus: string
     public function label(): string
     {
         return match ($this) {
-            self::Draft => 'Brouillon',
-            self::Issued => 'Émise',
-            self::Sent => 'Envoyée',
-            self::Paid => 'Payée',
-            self::Cancelled => 'Annulée',
+            self::Draft => 'Draft',
+            self::Issued => 'Issued',
+            self::Sent => 'Sent',
+            self::Paid => 'Paid',
+            self::Cancelled => 'Cancelled',
         };
     }
 

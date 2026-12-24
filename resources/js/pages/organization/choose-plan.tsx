@@ -21,23 +21,22 @@ export default function ChoosePlan({ pendingOrganizationName, eligibleForTrial }
 
     return (
         <>
-            <Head title="Choisissez votre offre" />
+            <Head title="Choose your plan" />
 
             <div className="flex flex-col gap-6">
                 {eligibleForTrial ? (
                     <p className="flex items-start gap-2 rounded-md border border-dashed border-info/30 bg-info/5 p-3 text-sm text-muted-foreground">
                         <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-info" />
-                        « {pendingOrganizationName} » bénéficie de {subscriptionTrialDays} jours d'essai
-                        gratuit sur l'offre choisie ci-dessous — aucune carte requise. Vous ne serez
-                        facturé qu'une fois l'essai terminé.
+                        "{pendingOrganizationName}" gets a {subscriptionTrialDays}-day free trial on
+                        the plan you pick below — no card required. You'll only be charged for this
+                        plan once the trial ends.
                     </p>
                 ) : (
                     <p className="flex items-start gap-2 rounded-md border border-dashed border-destructive/30 bg-destructive/5 p-3 text-sm text-muted-foreground">
                         <TriangleAlert className="mt-0.5 size-4 shrink-0 text-destructive" />
-                        Vous avez déjà utilisé votre essai gratuit sur une précédente organisation,
-                        celle-ci n'en bénéficiera donc pas. Choisissez une offre ci-dessous — un
-                        paiement vous sera demandé sur la page Facturation avant de pouvoir créer des
-                        missions.
+                        You've already used your free trial on a previous organization, so this one
+                        won't get a second one. Pick a plan below — you'll be asked to pay for it on
+                        the Billing page before you can start creating jobs.
                     </p>
                 )}
 
@@ -77,7 +76,7 @@ export default function ChoosePlan({ pendingOrganizationName, eligibleForTrial }
                                                     variant="success"
                                                     className="absolute -top-3 left-1/2 -translate-x-1/2 shadow-sm"
                                                 >
-                                                    Le plus populaire
+                                                    Most popular
                                                 </Badge>
                                             )}
 
@@ -93,13 +92,13 @@ export default function ChoosePlan({ pendingOrganizationName, eligibleForTrial }
                                                     <span className="text-2xl font-semibold tracking-tight">
                                                         ${plan.monthly_price_usd}
                                                     </span>
-                                                    <span className="text-sm text-muted-foreground">/ mois</span>
+                                                    <span className="text-sm text-muted-foreground">/ month</span>
                                                 </div>
                                                 <p className="text-sm text-muted-foreground">
-                                                    {plan.employee_limit ?? 'Illimité'} membres de l'équipe
+                                                    {plan.employee_limit ?? 'Unlimited'} team members
                                                 </p>
                                                 <p className="text-sm text-muted-foreground">
-                                                    {plan.appointments_per_month_limit ?? 'Illimité'} missions / mois
+                                                    {plan.appointments_per_month_limit ?? 'Unlimited'} jobs / month
                                                 </p>
                                             </CardContent>
                                         </Card>
@@ -111,7 +110,7 @@ export default function ChoosePlan({ pendingOrganizationName, eligibleForTrial }
 
                             <Button type="submit" className="w-full" disabled={processing || !selectedPlan} data-test="choose-plan-submit">
                                 {processing && <Spinner />}
-                                {eligibleForTrial ? `Démarrer mon essai gratuit de ${subscriptionTrialDays} jours` : 'Continuer'}
+                                {eligibleForTrial ? `Start my ${subscriptionTrialDays}-day free trial` : 'Continue'}
                             </Button>
                         </>
                     )}
@@ -122,6 +121,6 @@ export default function ChoosePlan({ pendingOrganizationName, eligibleForTrial }
 }
 
 ChoosePlan.layout = {
-    title: 'Choisissez votre offre',
-    description: 'Une dernière étape avant votre tableau de bord',
+    title: 'Choose your plan',
+    description: 'One last step before your dashboard',
 };

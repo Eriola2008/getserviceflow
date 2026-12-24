@@ -43,13 +43,13 @@ export default function PasskeyItem({ passkey, onDelete }: Props) {
                         )}
                     </div>
                     <p className="text-sm text-muted-foreground">
-                        Ajoutée {passkey.created_at_diff}
+                        Added {passkey.created_at_diff}
                         {passkey.last_used_at_diff && (
                             <>
                                 <span className="mx-1 text-muted-foreground/50">
                                     /
                                 </span>
-                                Dernière utilisation {passkey.last_used_at_diff}
+                                Last used {passkey.last_used_at_diff}
                             </>
                         )}
                     </p>
@@ -64,26 +64,26 @@ export default function PasskeyItem({ passkey, onDelete }: Props) {
                         className="text-destructive hover:bg-destructive/10 hover:text-destructive"
                     >
                         <Trash2 className="h-4 w-4" />
-                        <span className="sr-only">Retirer</span>
+                        <span className="sr-only">Remove</span>
                     </Button>
                 </DialogTrigger>
                 <DialogContent>
-                    <DialogTitle>Retirer la clé d'accès</DialogTitle>
+                    <DialogTitle>Remove passkey</DialogTitle>
                     <DialogDescription>
-                        Êtes-vous sûr de vouloir retirer la clé d'accès «{' '}
-                        {passkey.name} » ? Vous ne pourrez plus l'utiliser pour
-                        vous connecter.
+                        Are you sure you want to remove the "{passkey.name}"
+                        passkey? You will no longer be able to use it to sign
+                        in.
                     </DialogDescription>
                     <DialogFooter className="gap-2">
                         <DialogClose asChild>
-                            <Button variant="secondary">Annuler</Button>
+                            <Button variant="secondary">Cancel</Button>
                         </DialogClose>
                         <Button
                             variant="destructive"
                             onClick={handleDelete}
                             disabled={isDeleting}
                         >
-                            {isDeleting ? 'Suppression...' : "Retirer la clé d'accès"}
+                            {isDeleting ? 'Removing...' : 'Remove passkey'}
                         </Button>
                     </DialogFooter>
                 </DialogContent>

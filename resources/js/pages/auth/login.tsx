@@ -20,12 +20,12 @@ type Props = {
 export default function Login({ status, canResetPassword }: Props) {
     return (
         <>
-            <Head title="Connexion" />
+            <Head title="Sign in" />
 
             <PasskeyVerify
-                label="Se connecter avec une clé d'accès"
-                loadingLabel="Authentification..."
-                separator="Ou continuer avec l'e-mail"
+                label="Sign in with a passkey"
+                loadingLabel="Authenticating..."
+                separator="Or continue with email"
             />
 
             <Form
@@ -37,7 +37,7 @@ export default function Login({ status, canResetPassword }: Props) {
                     <>
                         <div className="grid gap-6">
                             <div className="grid gap-2">
-                                <Label htmlFor="email">Adresse e-mail</Label>
+                                <Label htmlFor="email">Email address</Label>
                                 <Input
                                     id="email"
                                     type="email"
@@ -46,7 +46,7 @@ export default function Login({ status, canResetPassword }: Props) {
                                     autoFocus
                                     tabIndex={1}
                                     autoComplete="email"
-                                    placeholder="vous@exemple.com"
+                                    placeholder="you@example.com"
                                 />
                                 <InputError message={errors.email} />
                             </div>
@@ -54,7 +54,7 @@ export default function Login({ status, canResetPassword }: Props) {
                             <div className="grid gap-2">
                                 <div className="flex items-center">
                                     <Label htmlFor="password">
-                                        Mot de passe
+                                        Password
                                     </Label>
                                     {canResetPassword && (
                                         <TextLink
@@ -62,7 +62,7 @@ export default function Login({ status, canResetPassword }: Props) {
                                             className="ml-auto text-sm"
                                             tabIndex={5}
                                         >
-                                            Mot de passe oublié ?
+                                            Forgot password?
                                         </TextLink>
                                     )}
                                 </div>
@@ -72,7 +72,7 @@ export default function Login({ status, canResetPassword }: Props) {
                                     required
                                     tabIndex={2}
                                     autoComplete="current-password"
-                                    placeholder="Mot de passe"
+                                    placeholder="Password"
                                 />
                                 <InputError message={errors.password} />
                             </div>
@@ -84,7 +84,7 @@ export default function Login({ status, canResetPassword }: Props) {
                                     tabIndex={3}
                                 />
                                 <Label htmlFor="remember">
-                                    Se souvenir de moi
+                                    Remember me
                                 </Label>
                             </div>
 
@@ -96,14 +96,14 @@ export default function Login({ status, canResetPassword }: Props) {
                                 data-test="login-button"
                             >
                                 {processing && <Spinner />}
-                                Se connecter
+                                Sign in
                             </Button>
                         </div>
 
                         <div className="text-center text-sm text-muted-foreground">
-                            Pas encore de compte ?{' '}
+                            Don't have an account?{' '}
                             <TextLink href={register()} tabIndex={5}>
-                                Créer un compte
+                                Create an account
                             </TextLink>
                         </div>
                     </>
@@ -120,6 +120,6 @@ export default function Login({ status, canResetPassword }: Props) {
 }
 
 Login.layout = {
-    title: 'Connectez-vous à votre compte',
-    description: 'Entrez votre e-mail et votre mot de passe pour continuer',
+    title: 'Sign in to your account',
+    description: 'Enter your email and password to continue',
 };

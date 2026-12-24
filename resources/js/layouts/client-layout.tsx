@@ -9,10 +9,10 @@ import { dashboard, logout } from '@/routes/client';
 import { cn } from '@/lib/utils';
 
 const NAV_ITEMS = [
-    { label: 'Tableau de bord', href: dashboard() },
-    { label: 'Missions', href: appointments.index() },
-    { label: 'Contrats', href: contracts.index() },
-    { label: 'Factures', href: invoices.index() },
+    { label: 'Dashboard', href: dashboard() },
+    { label: 'Jobs', href: appointments.index() },
+    { label: 'Contracts', href: contracts.index() },
+    { label: 'Invoices', href: invoices.index() },
 ];
 
 /**
@@ -34,7 +34,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
                 <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:gap-4 sm:px-6 sm:py-4">
                     <div className="flex items-center gap-2 font-medium">
                         <AppLogoIcon className="size-6" />
-                        <span className="hidden sm:inline">Espace client</span>
+                        <span className="hidden sm:inline">Client Portal</span>
                     </div>
 
                     {/* Mobile : passe sur sa propre ligne en dessous (zéro défilement horizontal,
@@ -66,7 +66,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
                             onClick={() => router.post(logout().url)}
                         >
                             <LogOut className="size-4" />
-                            <span className="hidden sm:inline">Se déconnecter</span>
+                            <span className="hidden sm:inline">Log out</span>
                         </Button>
                     </div>
                 </div>

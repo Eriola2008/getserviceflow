@@ -19,19 +19,19 @@ export default function AcceptCustomerInvitation({ token, valid, customerName }:
     if (!valid) {
         return (
             <>
-                <Head title="Invitation invalide" />
+                <Head title="Invalid invitation" />
 
                 <Alert variant="destructive">
                     <AlertTriangle />
-                    <AlertTitle>Ce lien d'invitation n'est plus valable</AlertTitle>
+                    <AlertTitle>This invitation link is no longer valid</AlertTitle>
                     <AlertDescription>
-                        Il a peut-être déjà été utilisé ou a expiré. Demandez à l'entreprise qui
-                        vous a invité de renvoyer l'invitation depuis votre fiche client.
+                        It may have already been used or expired. Ask the company that invited
+                        you to resend the invitation from your customer record.
                     </AlertDescription>
                 </Alert>
 
                 <Button variant="outline" asChild className="mt-6 w-full">
-                    <Link href={clientLogin()}>Retour à la connexion client</Link>
+                    <Link href={clientLogin()}>Back to client sign in</Link>
                 </Button>
             </>
         );
@@ -39,12 +39,12 @@ export default function AcceptCustomerInvitation({ token, valid, customerName }:
 
     return (
         <>
-            <Head title="Configurez votre accès à l'espace client" />
+            <Head title="Set up your client portal access" />
 
             {customerName && (
                 <div className="mb-2 text-center text-sm text-muted-foreground">
-                    Bienvenue, <span className="font-medium text-foreground">{customerName}</span>.
-                    Choisissez un mot de passe pour terminer la configuration de votre compte.
+                    Welcome, <span className="font-medium text-foreground">{customerName}</span>.
+                    Choose a password to finish setting up your account.
                 </div>
             )}
 
@@ -58,33 +58,33 @@ export default function AcceptCustomerInvitation({ token, valid, customerName }:
                         <InputError message={errors.token} />
 
                         <div className="grid gap-2">
-                            <Label htmlFor="password">Mot de passe</Label>
+                            <Label htmlFor="password">Password</Label>
                             <PasswordInput
                                 id="password"
                                 name="password"
                                 required
                                 autoFocus
                                 autoComplete="new-password"
-                                placeholder="Au moins 8 caractères"
+                                placeholder="At least 8 characters"
                             />
                             <InputError message={errors.password} />
                         </div>
 
                         <div className="grid gap-2">
-                            <Label htmlFor="password_confirmation">Confirmer le mot de passe</Label>
+                            <Label htmlFor="password_confirmation">Confirm password</Label>
                             <PasswordInput
                                 id="password_confirmation"
                                 name="password_confirmation"
                                 required
                                 autoComplete="new-password"
-                                placeholder="Répétez votre mot de passe"
+                                placeholder="Repeat your password"
                             />
                             <InputError message={errors.password_confirmation} />
                         </div>
 
                         <Button type="submit" className="w-full" disabled={processing} data-test="accept-customer-invitation-button">
                             {processing && <Spinner />}
-                            Activer mon compte
+                            Activate my account
                         </Button>
                     </>
                 )}
@@ -94,6 +94,6 @@ export default function AcceptCustomerInvitation({ token, valid, customerName }:
 }
 
 AcceptCustomerInvitation.layout = {
-    title: 'Espace client',
-    description: 'Configurez votre mot de passe pour accéder à votre espace client',
+    title: 'Client portal',
+    description: 'Set up your password to access your client portal account',
 };

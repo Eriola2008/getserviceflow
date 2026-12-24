@@ -19,9 +19,9 @@ import { dashboard } from '@/routes';
 import { edit as editOrganization } from '@/routes/organization';
 
 const ROLE_LABELS: Record<string, string> = {
-    owner: 'Propriétaire',
+    owner: 'Owner',
     manager: 'Manager',
-    employee: 'Employé',
+    employee: 'Employee',
 };
 
 function ActiveOrganization() {
@@ -88,7 +88,7 @@ export function AppSidebar() {
 
             <SidebarContent>
                 <ActiveOrganization />
-                <NavMain items={mainNavItems} label="Général" />
+                <NavMain items={mainNavItems} label="General" />
             </SidebarContent>
 
             <SidebarFooter>

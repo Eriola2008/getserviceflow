@@ -24,7 +24,7 @@ class ArchiveCustomer
             'action' => 'customer.archived',
             'subject_type' => Customer::class,
             'subject_id' => $customer->id,
-            'description' => "Client « {$customer->name} » ({$customer->customer_number}) archivé par {$actor->name}",
+            'description' => "Client \"{$customer->name}\" ({$customer->customer_number}) archived by {$actor->name}",
         ]);
 
         return $customer;

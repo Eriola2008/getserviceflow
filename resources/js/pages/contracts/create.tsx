@@ -31,13 +31,13 @@ type Props = {
 };
 
 const WEEKDAYS: { value: number; label: string }[] = [
-    { value: 1, label: 'Lun' },
-    { value: 2, label: 'Mar' },
-    { value: 3, label: 'Mer' },
-    { value: 4, label: 'Jeu' },
-    { value: 5, label: 'Ven' },
-    { value: 6, label: 'Sam' },
-    { value: 7, label: 'Dim' },
+    { value: 1, label: 'Mon' },
+    { value: 2, label: 'Tue' },
+    { value: 3, label: 'Wed' },
+    { value: 4, label: 'Thu' },
+    { value: 5, label: 'Fri' },
+    { value: 6, label: 'Sat' },
+    { value: 7, label: 'Sun' },
 ];
 
 function defaultRuleFor(frequency: ContractFrequencyValue): RecurrenceRule {
@@ -133,12 +133,12 @@ export default function ContractsCreate({ customers, services, defaultCurrency }
 
     return (
         <>
-            <Head title="Ajouter un contrat" />
+            <Head title="Add a contract" />
 
             <div className="space-y-6">
                 <Heading
-                    title="Ajouter un contrat"
-                    description="Associez un client, un service et une règle de récurrence"
+                    title="Add a contract"
+                    description="Link a customer, a service, and a recurrence rule"
                 />
 
                 <form
@@ -150,17 +150,17 @@ export default function ContractsCreate({ customers, services, defaultCurrency }
                 >
                     <Card>
                         <CardHeader>
-                            <CardTitle>Client et service</CardTitle>
+                            <CardTitle>Customer and service</CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-4">
                             <div className="grid gap-2">
-                                <Label htmlFor="customer_id">Client</Label>
+                                <Label htmlFor="customer_id">Customer</Label>
                                 <Select
                                     value={form.data.customer_id}
                                     onValueChange={(value) => form.setData('customer_id', value)}
                                 >
                                     <SelectTrigger id="customer_id">
-                                        <SelectValue placeholder="Sélectionner un client" />
+                                        <SelectValue placeholder="Select a customer" />
                                     </SelectTrigger>
                                     <SelectContent>
                                         {customers.map((customer) => (
@@ -180,7 +180,7 @@ export default function ContractsCreate({ customers, services, defaultCurrency }
                                 <Label htmlFor="service_id">Service</Label>
                                 <Select value={form.data.service_id} onValueChange={selectService}>
                                     <SelectTrigger id="service_id">
-                                        <SelectValue placeholder="Sélectionner un service actif" />
+                                        <SelectValue placeholder="Select an active service" />
                                     </SelectTrigger>
                                     <SelectContent>
                                         {services.map((service) => (
@@ -194,7 +194,7 @@ export default function ContractsCreate({ customers, services, defaultCurrency }
                             </div>
 
                             <div className="grid gap-2">
-                                <Label htmlFor="title">Titre</Label>
+                                <Label htmlFor="title">Title</Label>
                                 <Input
                                     id="title"
                                     required
@@ -208,12 +208,12 @@ export default function ContractsCreate({ customers, services, defaultCurrency }
 
                     <Card>
                         <CardHeader>
-                            <CardTitle>Tarification du contrat</CardTitle>
+                            <CardTitle>Contract pricing</CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-4">
                             <div className="grid grid-cols-3 gap-4">
                                 <div className="grid gap-2">
-                                    <Label htmlFor="unit_price">Prix</Label>
+                                    <Label htmlFor="unit_price">Price</Label>
                                     <Input
                                         id="unit_price"
                                         type="number"
@@ -229,7 +229,7 @@ export default function ContractsCreate({ customers, services, defaultCurrency }
                                 </div>
 
                                 <div className="grid gap-2">
-                                    <Label htmlFor="tax_rate">Taux de taxe (%)</Label>
+                                    <Label htmlFor="tax_rate">Tax rate (%)</Label>
                                     <Input
                                         id="tax_rate"
                                         type="number"
@@ -246,7 +246,7 @@ export default function ContractsCreate({ customers, services, defaultCurrency }
                                 </div>
 
                                 <div className="grid gap-2">
-                                    <Label htmlFor="currency">Devise</Label>
+                                    <Label htmlFor="currency">Currency</Label>
                                     <Input
                                         id="currency"
                                         required
@@ -264,30 +264,30 @@ export default function ContractsCreate({ customers, services, defaultCurrency }
                                 </div>
                             </div>
                             <p className="text-sm text-muted-foreground">
-                                Pré-rempli à partir du service sélectionné — librement modifiable.
-                                Une fois le contrat créé, ces valeurs ne sont plus jamais recalculées
-                                depuis le catalogue. Si vous changez la devise, le prix n'est jamais
-                                converti automatiquement.
+                                Pre-filled from the selected service — freely editable. Once the
+                                contract is created, these values are never recalculated from the
+                                catalog again. If you change the currency, the price is never
+                                converted automatically.
                             </p>
                         </CardContent>
                     </Card>
 
                     <Card>
                         <CardHeader>
-                            <CardTitle>Récurrence</CardTitle>
+                            <CardTitle>Recurrence</CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-4">
                             <div className="grid gap-2">
-                                <Label htmlFor="frequency">Fréquence</Label>
+                                <Label htmlFor="frequency">Frequency</Label>
                                 <Select value={frequency} onValueChange={selectFrequency}>
                                     <SelectTrigger id="frequency">
                                         <SelectValue />
                                     </SelectTrigger>
                                     <SelectContent>
-                                        <SelectItem value="once">Ponctuel</SelectItem>
-                                        <SelectItem value="daily">Quotidien</SelectItem>
-                                        <SelectItem value="weekly">Hebdomadaire</SelectItem>
-                                        <SelectItem value="monthly">Mensuel</SelectItem>
+                                        <SelectItem value="once">One time</SelectItem>
+                                        <SelectItem value="daily">Daily</SelectItem>
+                                        <SelectItem value="weekly">Weekly</SelectItem>
+                                        <SelectItem value="monthly">Monthly</SelectItem>
                                     </SelectContent>
                                 </Select>
                                 <InputError message={form.errors['schedule.frequency']} />
@@ -295,7 +295,7 @@ export default function ContractsCreate({ customers, services, defaultCurrency }
 
                             {frequency === 'once' && (
                                 <div className="grid gap-2">
-                                    <Label htmlFor="rule_date">Date de la mission</Label>
+                                    <Label htmlFor="rule_date">Job date</Label>
                                     <Input
                                         id="rule_date"
                                         type="date"
@@ -316,12 +316,12 @@ export default function ContractsCreate({ customers, services, defaultCurrency }
                                 frequency === 'monthly') && (
                                 <div className="grid gap-2">
                                     <Label htmlFor="rule_interval">
-                                        Intervalle (tous les combien de{' '}
+                                        Interval (every how many{' '}
                                         {frequency === 'daily'
-                                            ? 'jours'
+                                            ? 'days'
                                             : frequency === 'weekly'
-                                              ? 'semaines'
-                                              : 'mois'}
+                                              ? 'weeks'
+                                              : 'months'}
                                         )
                                     </Label>
                                     <Input
@@ -345,7 +345,7 @@ export default function ContractsCreate({ customers, services, defaultCurrency }
 
                             {frequency === 'weekly' && (
                                 <div className="grid gap-2">
-                                    <Label>Jours de la semaine</Label>
+                                    <Label>Days of the week</Label>
                                     <div className="flex flex-wrap gap-3">
                                         {WEEKDAYS.map((day) => (
                                             <label
@@ -376,7 +376,7 @@ export default function ContractsCreate({ customers, services, defaultCurrency }
 
                             {frequency === 'monthly' && (
                                 <div className="grid gap-2">
-                                    <Label htmlFor="rule_day_of_month">Jour du mois</Label>
+                                    <Label htmlFor="rule_day_of_month">Day of the month</Label>
                                     <Input
                                         id="rule_day_of_month"
                                         type="number"
@@ -394,15 +394,15 @@ export default function ContractsCreate({ customers, services, defaultCurrency }
                                         }
                                     />
                                     <p className="text-sm text-muted-foreground">
-                                        Si le mois ne comporte pas ce jour, la mission sera générée
-                                        au dernier jour disponible du mois.
+                                        If the month doesn't have this day, the job will be
+                                        generated on the last available day of the month.
                                     </p>
                                 </div>
                             )}
 
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="grid gap-2">
-                                    <Label htmlFor="schedule_start_time">Heure de début</Label>
+                                    <Label htmlFor="schedule_start_time">Start time</Label>
                                     <Input
                                         id="schedule_start_time"
                                         type="time"
@@ -422,7 +422,7 @@ export default function ContractsCreate({ customers, services, defaultCurrency }
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="grid gap-2">
                                     <Label htmlFor="schedule_start_date">
-                                        Date de début de la règle
+                                        Rule start date
                                     </Label>
                                     <Input
                                         id="schedule_start_date"
@@ -441,8 +441,8 @@ export default function ContractsCreate({ customers, services, defaultCurrency }
 
                                 <div className="grid gap-2">
                                     <Label htmlFor="schedule_end_date">
-                                        Date de fin de la règle{' '}
-                                        <span className="text-muted-foreground">(facultatif)</span>
+                                        Rule end date{' '}
+                                        <span className="text-muted-foreground">(optional)</span>
                                     </Label>
                                     <Input
                                         id="schedule_end_date"
@@ -463,12 +463,12 @@ export default function ContractsCreate({ customers, services, defaultCurrency }
 
                     <Card>
                         <CardHeader>
-                            <CardTitle>Dates du contrat et notes</CardTitle>
+                            <CardTitle>Contract dates and notes</CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-4">
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="grid gap-2">
-                                    <Label htmlFor="start_date">Date de début du contrat</Label>
+                                    <Label htmlFor="start_date">Contract start date</Label>
                                     <Input
                                         id="start_date"
                                         type="date"
@@ -483,8 +483,8 @@ export default function ContractsCreate({ customers, services, defaultCurrency }
 
                                 <div className="grid gap-2">
                                     <Label htmlFor="end_date">
-                                        Date de fin{' '}
-                                        <span className="text-muted-foreground">(facultatif)</span>
+                                        End date{' '}
+                                        <span className="text-muted-foreground">(optional)</span>
                                     </Label>
                                     <Input
                                         id="end_date"
@@ -500,7 +500,7 @@ export default function ContractsCreate({ customers, services, defaultCurrency }
 
                             <div className="grid gap-2">
                                 <Label htmlFor="notes">
-                                    Notes <span className="text-muted-foreground">(facultatif)</span>
+                                    Notes <span className="text-muted-foreground">(optional)</span>
                                 </Label>
                                 <Textarea
                                     id="notes"
@@ -515,10 +515,10 @@ export default function ContractsCreate({ customers, services, defaultCurrency }
                     <div className="flex items-center gap-4">
                         <Button type="submit" disabled={form.processing}>
                             {form.processing && <Spinner />}
-                            Créer le contrat
+                            Create contract
                         </Button>
                         <Button variant="ghost" type="button" asChild>
-                            <Link href={index()}>Annuler</Link>
+                            <Link href={index()}>Cancel</Link>
                         </Button>
                     </div>
                 </form>
@@ -529,7 +529,7 @@ export default function ContractsCreate({ customers, services, defaultCurrency }
 
 ContractsCreate.layout = {
     breadcrumbs: [
-        { title: 'Contrats', href: index() },
-        { title: 'Ajouter', href: '#' },
+        { title: 'Contracts', href: index() },
+        { title: 'Add', href: '#' },
     ],
 };

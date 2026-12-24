@@ -30,9 +30,9 @@ type Props = {
 };
 
 const STATUS_TABS: { value: string; label: string }[] = [
-    { value: 'active', label: 'Actifs' },
-    { value: 'archived', label: 'Archivés' },
-    { value: 'all', label: 'Tous' },
+    { value: 'active', label: 'Active' },
+    { value: 'archived', label: 'Archived' },
+    { value: 'all', label: 'All' },
 ];
 
 export default function CustomersIndex({ customers, filters }: Props) {
@@ -69,18 +69,18 @@ export default function CustomersIndex({ customers, filters }: Props) {
 
     return (
         <>
-            <Head title="Clients" />
+            <Head title="Customers" />
 
             <div className="space-y-6">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                     <Heading
-                        title="Clients"
-                        description="Les clients de votre organisation"
+                        title="Customers"
+                        description="Your organization's customers"
                     />
                     <Button asChild>
                         <Link href={create()}>
                             <Plus />
-                            Ajouter un client
+                            Add a customer
                         </Link>
                     </Button>
                 </div>
@@ -108,7 +108,7 @@ export default function CustomersIndex({ customers, filters }: Props) {
                         <Input
                             value={search}
                             onChange={(event) => setSearch(event.target.value)}
-                            placeholder="Nom, e-mail, téléphone, numéro..."
+                            placeholder="Name, email, phone, number..."
                             className="pl-8"
                         />
                     </div>
@@ -117,7 +117,8 @@ export default function CustomersIndex({ customers, filters }: Props) {
                 <Card>
                     <CardHeader>
                         <CardTitle>
-                            {customers.total} client{customers.total === 1 ? '' : 's'}
+                            {customers.total} customer
+                            {customers.total === 1 ? '' : 's'}
                         </CardTitle>
                     </CardHeader>
                     <CardContent className="px-0">
@@ -126,13 +127,13 @@ export default function CustomersIndex({ customers, filters }: Props) {
                                 <TableHeader>
                                     <TableRow>
                                         <TableHead className="pl-6">
-                                            Client
+                                            Customer
                                         </TableHead>
-                                        <TableHead>N°</TableHead>
-                                        <TableHead>Téléphone</TableHead>
-                                        <TableHead>E-mail</TableHead>
-                                        <TableHead>Statut</TableHead>
-                                        <TableHead>Créé le</TableHead>
+                                        <TableHead>No.</TableHead>
+                                        <TableHead>Phone</TableHead>
+                                        <TableHead>Email</TableHead>
+                                        <TableHead>Status</TableHead>
+                                        <TableHead>Created on</TableHead>
                                         <TableHead className="pr-6 text-right">
                                             Actions
                                         </TableHead>
@@ -146,8 +147,8 @@ export default function CustomersIndex({ customers, filters }: Props) {
                                                 className="h-24 text-center text-muted-foreground"
                                             >
                                                 {filters.search
-                                                    ? 'Aucun client ne correspond à votre recherche.'
-                                                    : 'Aucun client pour le moment.'}
+                                                    ? 'No customer matches your search.'
+                                                    : 'No customers yet.'}
                                             </TableCell>
                                         </TableRow>
                                     )}
@@ -190,8 +191,8 @@ export default function CustomersIndex({ customers, filters }: Props) {
                         {customers.data.length === 0 && (
                             <p className="p-4 text-center text-sm text-muted-foreground xl:hidden">
                                 {filters.search
-                                    ? 'Aucun client ne correspond à votre recherche.'
-                                    : 'Aucun client pour le moment.'}
+                                    ? 'No customer matches your search.'
+                                    : 'No customers yet.'}
                             </p>
                         )}
 
@@ -212,19 +213,19 @@ export default function CustomersIndex({ customers, filters }: Props) {
                                     <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
                                         <div>
                                             <p className="text-muted-foreground">
-                                                N°
+                                                No.
                                             </p>
                                             <p>{customer.customer_number}</p>
                                         </div>
                                         <div>
                                             <p className="text-muted-foreground">
-                                                Téléphone
+                                                Phone
                                             </p>
                                             <p>{customer.phone ?? '—'}</p>
                                         </div>
                                         <div>
                                             <p className="text-muted-foreground">
-                                                E-mail
+                                                Email
                                             </p>
                                             <p className="truncate">
                                                 {customer.email ?? '—'}
@@ -232,7 +233,7 @@ export default function CustomersIndex({ customers, filters }: Props) {
                                         </div>
                                         <div>
                                             <p className="text-muted-foreground">
-                                                Créé le
+                                                Created on
                                             </p>
                                             <p>
                                                 {formatOrgDate(
@@ -260,5 +261,5 @@ export default function CustomersIndex({ customers, filters }: Props) {
 }
 
 CustomersIndex.layout = {
-    breadcrumbs: [{ title: 'Clients', href: index() }],
+    breadcrumbs: [{ title: 'Customers', href: index() }],
 };

@@ -76,7 +76,7 @@ class SyncEmployeeAccessWithPlanLimit
             'action' => 'member.plan_limit_suspended',
             'subject_type' => OrganizationMember::class,
             'subject_id' => $member->id,
-            'description' => "Bloqué car l'offre a été rétrogradée en dessous du nombre d'employés actifs.",
+            'description' => 'Blocked because the plan was downgraded below the number of active employees.',
         ]);
     }
 
@@ -105,7 +105,7 @@ class SyncEmployeeAccessWithPlanLimit
                     'action' => 'member.plan_limit_reactivated',
                     'subject_type' => OrganizationMember::class,
                     'subject_id' => $member->id,
-                    'description' => "Réactivé après la mise à niveau de l'offre.",
+                    'description' => 'Reactivated after the plan was upgraded.',
                 ]);
             });
     }

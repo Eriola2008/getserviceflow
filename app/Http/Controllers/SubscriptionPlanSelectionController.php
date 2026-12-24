@@ -60,7 +60,7 @@ class SubscriptionPlanSelectionController extends Controller
 
         $request->session()->forget('organization_pending_plan_selection');
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Tout est prêt — bienvenue sur ServiceFlow.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => "You're all set — welcome to ServiceFlow."]);
 
         return to_route('dashboard');
     }

@@ -11,9 +11,9 @@ enum OrganizationRole: string
     public function label(): string
     {
         return match ($this) {
-            self::Owner => 'Propriétaire',
+            self::Owner => 'Owner',
             self::Manager => 'Manager',
-            self::Employee => 'Employé',
+            self::Employee => 'Employee',
         };
     }
 

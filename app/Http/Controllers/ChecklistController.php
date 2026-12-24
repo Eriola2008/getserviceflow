@@ -62,7 +62,7 @@ class ChecklistController extends Controller
     {
         $action->handle($request->user(), $request->validated());
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Checklist créée.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Checklist created.']);
 
         return to_route('checklists.index');
     }
@@ -98,7 +98,7 @@ class ChecklistController extends Controller
 
         $action->handle($checklist, $request->validated(), $request->user());
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Checklist mise à jour.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Checklist updated.']);
 
         return to_route('checklists.index');
     }
@@ -111,7 +111,7 @@ class ChecklistController extends Controller
 
         $action->handle($checklist, $request->user());
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Checklist désactivée.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Checklist deactivated.']);
 
         return back();
     }
@@ -124,7 +124,7 @@ class ChecklistController extends Controller
 
         $action->handle($checklist, $request->user());
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Checklist réactivée.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Checklist reactivated.']);
 
         return back();
     }

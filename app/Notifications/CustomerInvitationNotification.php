@@ -8,11 +8,11 @@ use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
 /**
- * Invitation client par e-mail (demande du porteur du projet, 2026-12-24) : seule notification
- * du projet rédigée en français — son destinataire est un client final de l'organisation, pas
- * un utilisateur de l'interface ServiceFlow elle-même (le reste de l'app reste en anglais). Le
- * jeton en clair ne transite que dans ce message, jamais stocké ni journalisé ailleurs (même
- * convention que `OrganizationInvitationNotification`).
+ * Invitation client par e-mail (demande du porteur du projet) : destinataire un client final de
+ * l'organisation, jamais un utilisateur de l'interface ServiceFlow elle-même. Rédigée en anglais
+ * comme le reste de l'app (décision du porteur de projet, 2026-12-24 : plus d'exception
+ * bilingue). Le jeton en clair ne transite que dans ce message, jamais stocké ni journalisé
+ * ailleurs (même convention que `OrganizationInvitationNotification`).
  */
 class CustomerInvitationNotification extends Notification
 {
@@ -36,12 +36,12 @@ class CustomerInvitationNotification extends Notification
         $url = route('client.invitations.show', ['token' => $this->plainToken]);
 
         return (new MailMessage)
-            ->subject('Accédez à votre espace client ServiceFlow')
-            ->greeting("Bonjour {$this->customer->name},")
-            ->line("{$this->customer->organization->name} vous invite à accéder à votre espace client ServiceFlow.")
-            ->line('Depuis cet espace, vous pourrez suivre vos rendez-vous, vos contrats et vos factures.')
-            ->action('Définir mon mot de passe', $url)
-            ->line("Ce lien expire dans {$this->expirationHours()} heures. Si vous n'attendiez pas cet e-mail, vous pouvez l'ignorer en toute sécurité.");
+            ->subject('Access your ServiceFlow client portal')
+            ->greeting("Hello {$this->customer->name},")
+            ->line("{$this->customer->organization->name} is inviting you to access your ServiceFlow client portal.")
+            ->line('From there, you can track your jobs, contracts and invoices.')
+            ->action('Set my password', $url)
+            ->line("This link expires in {$this->expirationHours()} hours. If you weren't expecting this email, you can safely ignore it.");
     }
 
     private function expirationHours(): int

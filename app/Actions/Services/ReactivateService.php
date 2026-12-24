@@ -20,7 +20,7 @@ class ReactivateService
                 'action' => 'service.reactivated',
                 'subject_type' => Service::class,
                 'subject_id' => $service->id,
-                'description' => "Service « {$service->name} » réactivé par {$actor->name}",
+                'description' => "Service \"{$service->name}\" reactivated by {$actor->name}",
             ]);
 
             return $service;

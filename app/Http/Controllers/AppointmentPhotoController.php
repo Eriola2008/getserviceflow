@@ -29,7 +29,7 @@ class AppointmentPhotoController extends Controller
 
         $action->handle($appointment, $request->file('photos'), $request->user(), $request->validated('photo_type'));
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Photo(s) ajoutée(s).']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Photo(s) added.']);
 
         return back();
     }
@@ -56,7 +56,7 @@ class AppointmentPhotoController extends Controller
 
         $action->handle($photo, $request->user());
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Photo supprimée.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Photo deleted.']);
 
         return back();
     }

@@ -23,18 +23,18 @@ export default function TwoFactorChallenge() {
     }>(() => {
         if (showRecoveryInput) {
             return {
-                title: 'Code de récupération',
+                title: 'Recovery code',
                 description:
-                    "Confirmez l'accès à votre compte en saisissant l'un de vos codes de récupération d'urgence.",
-                toggleText: "utiliser un code d'authentification",
+                    'Please confirm access to your account by entering one of your emergency recovery codes.',
+                toggleText: 'use an authentication code',
             };
         }
 
         return {
-            title: "Code d'authentification",
+            title: 'Authentication code',
             description:
-                "Entrez le code d'authentification fourni par votre application d'authentification.",
-            toggleText: 'utiliser un code de récupération',
+                'Enter the authentication code provided by your authenticator app.',
+            toggleText: 'use a recovery code',
         };
     }, [showRecoveryInput]);
 
@@ -51,7 +51,7 @@ export default function TwoFactorChallenge() {
 
     return (
         <>
-            <Head title="Authentification à deux facteurs" />
+            <Head title="Two-factor authentication" />
 
             <div className="space-y-6">
                 <Form
@@ -67,7 +67,7 @@ export default function TwoFactorChallenge() {
                                     <Input
                                         name="recovery_code"
                                         type="text"
-                                        placeholder="Entrez le code de récupération"
+                                        placeholder="Enter the recovery code"
                                         autoFocus={showRecoveryInput}
                                         required
                                     />
@@ -109,11 +109,11 @@ export default function TwoFactorChallenge() {
                                 className="w-full"
                                 disabled={processing}
                             >
-                                Continuer
+                                Continue
                             </Button>
 
                             <div className="text-center text-sm text-muted-foreground">
-                                <span>ou vous pouvez </span>
+                                <span>or you can </span>
                                 <button
                                     type="button"
                                     className="cursor-pointer text-foreground underline decoration-neutral-300 underline-offset-4 transition-colors duration-300 ease-out hover:decoration-current! dark:decoration-neutral-500"

@@ -48,7 +48,7 @@ class MailTestController extends Controller
         } catch (\Throwable $exception) {
             Inertia::flash('toast', [
                 'type' => 'error',
-                'message' => "Envoi impossible : {$exception->getMessage()}",
+                'message' => "Could not send: {$exception->getMessage()}",
             ]);
 
             return to_route('settings.mail-test.edit');
@@ -56,7 +56,7 @@ class MailTestController extends Controller
 
         Inertia::flash('toast', [
             'type' => 'success',
-            'message' => "E-mail de test accepté par l'expéditeur {$mailer} pour {$validated['email']} — vérifiez cette boîte de réception (et son dossier spam).",
+            'message' => "Test email accepted by the {$mailer} mailer for {$validated['email']} — check that inbox (and spam folder).",
         ]);
 
         return to_route('settings.mail-test.edit');

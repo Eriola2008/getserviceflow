@@ -25,12 +25,11 @@ type NotificationItem = {
 };
 
 function formatWhen(value: string): string {
-    return new Intl.DateTimeFormat('fr-FR', {
+    return new Intl.DateTimeFormat('en-US', {
         month: 'short',
         day: 'numeric',
-        hour: '2-digit',
+        hour: 'numeric',
         minute: '2-digit',
-        hour12: false,
     }).format(new Date(value));
 }
 
@@ -127,14 +126,14 @@ export function NotificationBell() {
                             onClick={handleMarkAllAsRead}
                             className="text-xs text-muted-foreground hover:text-foreground"
                         >
-                            Tout marquer comme lu
+                            Mark all as read
                         </button>
                     )}
                 </div>
                 <DropdownMenuSeparator />
 
                 {loading && (
-                    <div className="space-y-2 p-2" aria-label="Chargement des notifications">
+                    <div className="space-y-2 p-2" aria-label="Loading notifications">
                         {[0, 1, 2].map((i) => (
                             <div key={i} className="flex flex-col gap-1.5 rounded-md p-2">
                                 <Skeleton className="h-3.5 w-3/4" />
@@ -145,7 +144,7 @@ export function NotificationBell() {
                 )}
 
                 {!loading && notifications.length === 0 && (
-                    <p className="px-2 py-4 text-center text-sm text-muted-foreground">Aucune notification pour le moment.</p>
+                    <p className="px-2 py-4 text-center text-sm text-muted-foreground">No notifications yet.</p>
                 )}
 
                 {!loading &&

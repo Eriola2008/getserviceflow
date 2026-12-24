@@ -63,8 +63,8 @@ it('sends the 1-day reminder, separately from the 3-day one, as the period gets 
     Carbon::setTestNow(Carbon::parse('2027-03-12 09:00:00', 'UTC'));
     $this->artisan('subscriptions:send-expiration-reminders')->assertSuccessful();
 
-    Notification::assertSentTo($owner, SubscriptionExpiringNotification::class, fn ($n) => $n->toArray(new stdClass)['title'] === 'Votre abonnement expire dans 3 jours');
-    Notification::assertSentTo($owner, SubscriptionExpiringNotification::class, fn ($n) => $n->toArray(new stdClass)['title'] === 'Votre abonnement expire demain');
+    Notification::assertSentTo($owner, SubscriptionExpiringNotification::class, fn ($n) => $n->toArray(new stdClass)['title'] === 'Your subscription expires in 3 days');
+    Notification::assertSentTo($owner, SubscriptionExpiringNotification::class, fn ($n) => $n->toArray(new stdClass)['title'] === 'Your subscription expires tomorrow');
 
     expect($subscription->fresh()->expiry_reminder_3d_sent_at)->not->toBeNull()
         ->and($subscription->fresh()->expiry_reminder_1d_sent_at)->not->toBeNull()
@@ -90,7 +90,7 @@ it('sends the "has expired" reminder on the day the period actually ends', funct
     Notification::assertSentTo(
         $owner,
         SubscriptionExpiringNotification::class,
-        fn (SubscriptionExpiringNotification $n) => $n->toArray(new stdClass)['title'] === 'Votre abonnement a expiré',
+        fn (SubscriptionExpiringNotification $n) => $n->toArray(new stdClass)['title'] === 'Your subscription has expired',
     );
 });
 

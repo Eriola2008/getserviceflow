@@ -32,21 +32,21 @@ type Props = {
 export default function ClientInvoicesIndex({ invoices }: Props) {
     return (
         <>
-            <Head title="Factures" />
+            <Head title="Invoices" />
 
             <div className="space-y-6">
-                <Heading title="Factures" description="Vos factures avec nous" />
+                <Heading title="Invoices" description="Your invoices with us" />
 
                 <Card>
                     <CardContent className="overflow-x-auto p-0">
                         <Table>
                             <TableHeader>
                                 <TableRow>
-                                    <TableHead>N° de facture</TableHead>
-                                    <TableHead>Date d'émission</TableHead>
-                                    <TableHead>Date d'échéance</TableHead>
+                                    <TableHead>Invoice #</TableHead>
+                                    <TableHead>Issue date</TableHead>
+                                    <TableHead>Due date</TableHead>
                                     <TableHead>Total</TableHead>
-                                    <TableHead>Statut</TableHead>
+                                    <TableHead>Status</TableHead>
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
@@ -56,7 +56,7 @@ export default function ClientInvoicesIndex({ invoices }: Props) {
                                             colSpan={5}
                                             className="py-8 text-center text-muted-foreground"
                                         >
-                                            Aucune facture pour le moment.
+                                            No invoices yet.
                                         </TableCell>
                                     </TableRow>
                                 )}

@@ -25,8 +25,8 @@ const FALLBACK_TIMEZONES = listIanaTimezones();
 
 const STATUS_LABELS: Record<Organization['status'], string> = {
     active: 'Active',
-    suspended: 'Suspendue',
-    archived: 'Archivée',
+    suspended: 'Suspended',
+    archived: 'Archived',
 };
 
 const STATUS_VARIANTS: Record<
@@ -98,18 +98,18 @@ export default function OrganizationEdit({
 
     return (
         <>
-            <Head title="Organisation" />
+            <Head title="Organization" />
 
             <div className="space-y-6">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                     <Heading
-                        title="Organisation"
-                        description="Informations générales sur votre organisation"
+                        title="Organization"
+                        description="General information about your organization"
                     />
                     <Button variant="outline" asChild>
                         <Link href={collaborators()}>
                             <Users />
-                            Voir l'équipe
+                            View team members
                         </Link>
                     </Button>
                 </div>
@@ -145,7 +145,7 @@ export default function OrganizationEdit({
                                     <>
                                         <div className="grid gap-2">
                                             <Label htmlFor="name">
-                                                Nom de l'entreprise
+                                                Business name
                                             </Label>
                                             <Input
                                                 id="name"
@@ -160,7 +160,7 @@ export default function OrganizationEdit({
 
                                         <div className="grid gap-2">
                                             <Label htmlFor="legal_name">
-                                                Raison sociale
+                                                Legal name
                                             </Label>
                                             <Input
                                                 id="legal_name"
@@ -176,7 +176,7 @@ export default function OrganizationEdit({
                                         </div>
 
                                         <div className="grid gap-2">
-                                            <Label htmlFor="email">E-mail</Label>
+                                            <Label htmlFor="email">Email</Label>
                                             <Input
                                                 id="email"
                                                 type="email"
@@ -192,7 +192,7 @@ export default function OrganizationEdit({
                                         </div>
 
                                         <div className="grid gap-2">
-                                            <Label htmlFor="phone">Téléphone</Label>
+                                            <Label htmlFor="phone">Phone</Label>
                                             <Input
                                                 id="phone"
                                                 name="phone"
@@ -208,7 +208,7 @@ export default function OrganizationEdit({
 
                                         <div className="grid gap-2">
                                             <Label htmlFor="address">
-                                                Adresse
+                                                Address
                                             </Label>
                                             <Input
                                                 id="address"
@@ -226,7 +226,7 @@ export default function OrganizationEdit({
                                         <div className="grid grid-cols-2 gap-4">
                                             <div className="grid gap-2">
                                                 <Label htmlFor="country_code">
-                                                    Pays
+                                                    Country
                                                 </Label>
                                                 <NativeSelect
                                                     id="country_code"
@@ -241,7 +241,7 @@ export default function OrganizationEdit({
                                                     }
                                                 >
                                                     <option value="" disabled>
-                                                        Sélectionnez un pays
+                                                        Select a country
                                                     </option>
                                                     {COUNTRIES.map(
                                                         (country) => (
@@ -267,7 +267,7 @@ export default function OrganizationEdit({
                                             </div>
                                             <div className="grid gap-2">
                                                 <Label htmlFor="city">
-                                                    Ville
+                                                    City
                                                 </Label>
                                                 <Input
                                                     id="city"
@@ -286,7 +286,7 @@ export default function OrganizationEdit({
 
                                         <div className="grid gap-2">
                                             <Label htmlFor="timezone">
-                                                Fuseau horaire
+                                                Time zone
                                             </Label>
                                             <NativeSelect
                                                 id="timezone"
@@ -313,15 +313,15 @@ export default function OrganizationEdit({
                                                 )}
                                             </NativeSelect>
                                             <p className="text-sm text-muted-foreground">
-                                                Toutes les missions de cette
-                                                organisation sont affichées dans
-                                                ce fuseau horaire, quel que soit
-                                                l'emplacement physique de chaque
-                                                membre de l'équipe.
+                                                All jobs for this
+                                                organization are displayed in
+                                                this time zone, regardless of
+                                                where each team member is
+                                                physically located.
                                                 {selectedCountry &&
                                                     selectedCountry.timezones
                                                         .length > 1 &&
-                                                    ' Ce pays s’étend sur plusieurs fuseaux horaires — choisissez celui qui correspond à votre ville.'}
+                                                    ' This country spans several time zones — pick the one matching your city.'}
                                             </p>
                                             <InputError
                                                 message={errors.timezone}
@@ -330,7 +330,7 @@ export default function OrganizationEdit({
 
                                         <div className="grid gap-2">
                                             <Label htmlFor="currency">
-                                                Devise
+                                                Currency
                                             </Label>
                                             <NativeSelect
                                                 id="currency"
@@ -355,11 +355,12 @@ export default function OrganizationEdit({
                                                 )}
                                             </NativeSelect>
                                             <p className="text-sm text-muted-foreground">
-                                                Utilisée pour les factures de
-                                                vos clients. Jamais la devise
-                                                de votre abonnement ServiceFlow
-                                                lui-même, toujours facturé en
-                                                USD via Paddle.
+                                                Used for your customer
+                                                invoices. Never the currency
+                                                of your ServiceFlow
+                                                subscription itself, which is
+                                                always billed in USD through
+                                                Paddle.
                                             </p>
                                             <InputError
                                                 message={errors.currency}
@@ -368,7 +369,7 @@ export default function OrganizationEdit({
 
                                         <div className="grid gap-2">
                                             <Label htmlFor="postal_code">
-                                                Code postal
+                                                Postal code
                                             </Label>
                                             <Input
                                                 id="postal_code"
@@ -389,7 +390,7 @@ export default function OrganizationEdit({
                                                 data-test="update-organization-button"
                                             >
                                                 {processing && <Spinner />}
-                                                Enregistrer
+                                                Save
                                             </Button>
                                         </div>
                                     </>
@@ -398,23 +399,23 @@ export default function OrganizationEdit({
                         ) : (
                             <dl className="space-y-4 text-sm">
                                 <Field
-                                    label="Nom de l'entreprise"
+                                    label="Business name"
                                     value={organizationDetails.name}
                                 />
                                 <Field
-                                    label="Raison sociale"
+                                    label="Legal name"
                                     value={organizationDetails.legal_name}
                                 />
                                 <Field
-                                    label="E-mail"
+                                    label="Email"
                                     value={organizationDetails.email}
                                 />
                                 <Field
-                                    label="Téléphone"
+                                    label="Phone"
                                     value={organizationDetails.phone}
                                 />
                                 <Field
-                                    label="Adresse"
+                                    label="Address"
                                     value={[
                                         organizationDetails.address,
                                         organizationDetails.city,
@@ -424,7 +425,7 @@ export default function OrganizationEdit({
                                         .join(', ')}
                                 />
                                 <Field
-                                    label="Pays"
+                                    label="Country"
                                     value={
                                         organizationDetails.country_code
                                             ? countryName(
@@ -434,11 +435,11 @@ export default function OrganizationEdit({
                                     }
                                 />
                                 <Field
-                                    label="Fuseau horaire"
+                                    label="Time zone"
                                     value={organizationDetails.timezone}
                                 />
                                 <p className="text-muted-foreground">
-                                    Seul le propriétaire peut modifier ces informations.
+                                    Only the owner can change this information.
                                 </p>
                             </dl>
                         )}
@@ -450,5 +451,5 @@ export default function OrganizationEdit({
 }
 
 OrganizationEdit.layout = {
-    breadcrumbs: [{ title: 'Organisation', href: edit() }],
+    breadcrumbs: [{ title: 'Organization', href: edit() }],
 };

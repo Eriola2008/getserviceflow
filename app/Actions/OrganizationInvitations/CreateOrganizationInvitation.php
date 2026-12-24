@@ -65,7 +65,7 @@ class CreateOrganizationInvitation
                 'action' => 'invitation.created',
                 'subject_type' => OrganizationInvitation::class,
                 'subject_id' => $invitation->id,
-                'description' => "Invitation envoyée à {$normalizedEmail} (rôle : {$role->label()})",
+                'description' => "Invitation sent to {$normalizedEmail} (role: {$role->value})",
             ]);
 
             return [$invitation, $plainToken];

@@ -57,12 +57,11 @@ export default function TwoFactorRecoveryCodes({
             <CardHeader>
                 <CardTitle className="flex gap-3">
                     <LockKeyhole className="size-4" aria-hidden="true" />
-                    Codes de récupération 2FA
+                    2FA recovery codes
                 </CardTitle>
                 <CardDescription>
-                    Les codes de récupération vous permettent de retrouver
-                    l'accès si vous perdez votre appareil 2FA. Conservez-les
-                    dans un gestionnaire de mots de passe sécurisé.
+                    Recovery codes let you regain access if you lose your 2FA
+                    device. Store them in a secure password manager.
                 </CardDescription>
             </CardHeader>
             <CardContent>
@@ -77,7 +76,7 @@ export default function TwoFactorRecoveryCodes({
                             className="size-4"
                             aria-hidden="true"
                         />
-                        {codesAreVisible ? 'Masquer' : 'Afficher'} les codes de récupération
+                        {codesAreVisible ? 'Hide' : 'View'} recovery codes
                     </Button>
 
                     {canRegenerateCodes && (
@@ -93,7 +92,7 @@ export default function TwoFactorRecoveryCodes({
                                     disabled={processing}
                                     aria-describedby="regenerate-warning"
                                 >
-                                    <RefreshCw /> Régénérer les codes
+                                    <RefreshCw /> Regenerate codes
                                 </Button>
                             )}
                         </Form>
@@ -146,15 +145,13 @@ export default function TwoFactorRecoveryCodes({
 
                                 <div className="text-xs text-muted-foreground select-none">
                                     <p id="regenerate-warning">
-                                        Chaque code de récupération ne peut
-                                        être utilisé qu'une fois pour accéder
-                                        à votre compte, puis il est supprimé.
-                                        Si vous en avez besoin de plus,
-                                        cliquez sur{' '}
+                                        Each recovery code can be used once to
+                                        access your account and will be removed
+                                        after use. If you need more, click{' '}
                                         <span className="font-bold">
-                                            Régénérer les codes
+                                            Regenerate codes
                                         </span>{' '}
-                                        ci-dessus.
+                                        above.
                                     </p>
                                 </div>
                             </>

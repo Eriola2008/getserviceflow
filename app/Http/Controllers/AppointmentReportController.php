@@ -86,7 +86,7 @@ class AppointmentReportController extends Controller
 
         $action->handle($appointment, $request->validated(), $request->user());
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Rapport soumis.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Report submitted.']);
 
         return to_route('appointments.edit', $appointment);
     }

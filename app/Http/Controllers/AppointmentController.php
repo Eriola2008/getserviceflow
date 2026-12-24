@@ -246,7 +246,7 @@ class AppointmentController extends Controller
             return back()->withInput();
         }
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Mission créée.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Job created.']);
 
         return to_route('appointments.index');
     }
@@ -330,7 +330,7 @@ class AppointmentController extends Controller
 
         $action->handle($appointment, $request->validated(), $request->user());
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Mission mise à jour.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Job updated.']);
 
         return to_route('appointments.index');
     }
@@ -351,7 +351,7 @@ class AppointmentController extends Controller
             return back();
         }
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Mission annulée.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Job cancelled.']);
 
         return back();
     }
@@ -375,7 +375,7 @@ class AppointmentController extends Controller
             return back();
         }
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Mission replanifiée.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Job rescheduled.']);
 
         return back();
     }
@@ -394,7 +394,7 @@ class AppointmentController extends Controller
             return back();
         }
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Membre affecté.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Team member assigned.']);
 
         return back();
     }
@@ -409,7 +409,7 @@ class AppointmentController extends Controller
 
         $action->handle($appointment, $assignment, $request->user());
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Membre retiré.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Team member removed.']);
 
         return back();
     }
@@ -438,12 +438,12 @@ class AppointmentController extends Controller
 
     public function confirm(Request $request, int $appointment, ConfirmAppointment $action): RedirectResponse
     {
-        return $this->transition($request, $appointment, AppointmentStatus::Confirmed, $action, 'Appointment confirmed.');
+        return $this->transition($request, $appointment, AppointmentStatus::Confirmed, $action, 'Job confirmed.');
     }
 
     public function start(Request $request, int $appointment, StartAppointment $action): RedirectResponse
     {
-        return $this->transition($request, $appointment, AppointmentStatus::InProgress, $action, 'Appointment started.');
+        return $this->transition($request, $appointment, AppointmentStatus::InProgress, $action, 'Job started.');
     }
 
     public function complete(Request $request, int $appointment, CompleteAppointment $action): RedirectResponse
@@ -462,7 +462,7 @@ class AppointmentController extends Controller
             return back();
         }
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Mission terminée.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Job completed.']);
 
         return back();
     }

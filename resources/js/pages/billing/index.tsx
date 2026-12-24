@@ -54,12 +54,12 @@ type Props = {
 };
 
 const STATUS_LABELS: Record<SubscriptionStatusValue, string> = {
-    none: 'Aucun abonnement actif',
-    trialing: 'Essai gratuit',
-    active: 'Actif',
-    past_due: 'Paiement en retard',
-    paused: 'En pause',
-    canceled: 'Annulé',
+    none: 'No active subscription',
+    trialing: 'Free trial',
+    active: 'Active',
+    past_due: 'Past due',
+    paused: 'Paused',
+    canceled: 'Canceled',
 };
 
 const STATUS_VARIANTS: Record<
@@ -161,10 +161,10 @@ export default function BillingIndex({
     // à l'avance sans attendre l'échéance, sur la formule déjà choisie (essai ou payante).
     function buttonLabel(plan: SubscriptionPlanDefinition): string {
         if (plan.id === subscription.plan) {
-            return 'Prolonger mon abonnement';
+            return 'Extend my subscription';
         }
 
-        return subscription.plan ? 'Passer à cette offre' : 'Choisir cette offre';
+        return subscription.plan ? 'Switch to this plan' : 'Choose this plan';
     }
 
     const daysRemaining = subscription.days_remaining;
@@ -182,9 +182,9 @@ export default function BillingIndex({
             : null;
 
     const PERIOD_STATUS_LABELS = {
-        active: 'Actif',
-        expiring_soon: 'Expire bientôt',
-        expired: 'Expiré',
+        active: 'Active',
+        expiring_soon: 'Expiring soon',
+        expired: 'Expired',
     } as const;
 
     const PERIOD_STATUS_VARIANTS = {
@@ -205,22 +205,21 @@ export default function BillingIndex({
 
     return (
         <>
-            <Head title="Facturation" />
+            <Head title="Billing" />
 
             <div className="max-w-5xl space-y-6">
                 <Heading
-                    title="Facturation"
-                    description="Votre abonnement ServiceFlow"
+                    title="Billing"
+                    description="Your ServiceFlow subscription"
                 />
 
                 <Card>
                     <CardHeader>
-                        <CardTitle>Offre ServiceFlow</CardTitle>
+                        <CardTitle>ServiceFlow plan</CardTitle>
                         <CardDescription>
-                            Toutes les offres sont facturées par Paddle, notre
-                            prestataire de paiement et revendeur officiel. La
-                            conversion de devise et le calcul des taxes sont
-                            entièrement gérés par Paddle.
+                            All plans are billed by Paddle, our payment
+                            provider and merchant of record. Currency conversion
+                            and tax calculation are handled entirely by Paddle.
                         </CardDescription>
                     </CardHeader>
                     <CardContent className="space-y-4">
@@ -236,7 +235,7 @@ export default function BillingIndex({
                                 </Badge>
                             )}
                             {paddle.sandbox && (
-                                <Badge variant="outline">Mode bac à sable</Badge>
+                                <Badge variant="outline">Sandbox mode</Badge>
                             )}
                             {periodDisplayStatus && (
                                 <Badge variant={PERIOD_STATUS_VARIANTS[periodDisplayStatus]} data-test="billing-period-status">
@@ -255,15 +254,15 @@ export default function BillingIndex({
                                 data-test="billing-period-details"
                             >
                                 <div>
-                                    <dt className="text-muted-foreground">Date de début</dt>
+                                    <dt className="text-muted-foreground">Start date</dt>
                                     <dd className="font-medium">{formatOrgDate(subscription.display_period_start, timezone)}</dd>
                                 </div>
                                 <div>
-                                    <dt className="text-muted-foreground">Date d'expiration</dt>
+                                    <dt className="text-muted-foreground">Expiration date</dt>
                                     <dd className="font-medium">{formatOrgDate(subscription.display_period_end, timezone)}</dd>
                                 </div>
                                 <div>
-                                    <dt className="text-muted-foreground">Jours restants</dt>
+                                    <dt className="text-muted-foreground">Days remaining</dt>
                                     <dd className="font-medium">
                                         {subscription.display_days_remaining !== null
                                             ? Math.max(0, subscription.display_days_remaining)
@@ -271,7 +270,7 @@ export default function BillingIndex({
                                     </dd>
                                 </div>
                                 <div>
-                                    <dt className="text-muted-foreground">Statut</dt>
+                                    <dt className="text-muted-foreground">Status</dt>
                                     <dd className="font-medium">{periodDisplayStatus ? PERIOD_STATUS_LABELS[periodDisplayStatus] : STATUS_LABELS[subscription.status]}</dd>
                                 </div>
                             </dl>
@@ -280,44 +279,42 @@ export default function BillingIndex({
                         {subscription.is_trialing && (
                             <p className="flex items-start gap-2 rounded-md border border-dashed border-info/30 bg-info/5 p-3 text-sm text-muted-foreground">
                                 <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-info" />
-                                Il vous reste {trialDaysLeft} jour{trialDaysLeft === 1 ? '' : 's'}{' '}
-                                d'essai gratuit sur l'offre {currentPlan?.label ?? subscription.plan}.
-                                Payez à tout moment ci-dessous pour conserver votre
-                                offre — votre essai continue jusqu'à son terme ou
-                                jusqu'à votre paiement.
+                                {trialDaysLeft} day{trialDaysLeft === 1 ? '' : 's'}{' '}
+                                left in your free trial on the {currentPlan?.label ?? subscription.plan} plan.
+                                Pay any time below to lock in your plan — your trial
+                                continues until it ends or you pay.
                             </p>
                         )}
 
                         {subscription.is_trial_expired && (
                             <p className="flex items-start gap-2 rounded-md border border-dashed border-destructive/30 bg-destructive/5 p-3 text-sm text-muted-foreground">
                                 <TriangleAlert className="mt-0.5 size-4 shrink-0 text-destructive" />
-                                Votre essai gratuit est terminé. Payez ci-dessous
-                                pour débloquer votre compte — vos clients, missions,
-                                factures et toutes vos autres données sont en
-                                sécurité et n'ont pas été supprimées.
+                                Your free trial has ended. Pay below to unlock your
+                                account — your clients, jobs, invoices and
+                                all your other data are safe and have not been
+                                deleted.
                             </p>
                         )}
 
                         {subscription.status === 'active' && (
                             <p className="flex items-center gap-2 text-sm text-muted-foreground">
                                 <CheckCircle2 className="size-4 text-success" />
-                                Votre abonnement est actif. Merci d'utiliser
-                                ServiceFlow. Vous pouvez payer à l'avance à tout
-                                moment ci-dessous — vos jours restants ne sont
-                                jamais perdus.
+                                Your subscription is active. Thank you for using
+                                ServiceFlow. You can pay in advance any time below
+                                — your remaining days are never lost.
                             </p>
                         )}
 
                         {(subscription.status === 'past_due' || subscription.status === 'paused') && (
                             <p className="flex items-start gap-2 rounded-md border border-dashed p-3 text-sm text-muted-foreground">
                                 <TriangleAlert className="mt-0.5 size-4 shrink-0 text-destructive" />
-                                Un problème est survenu avec votre dernier paiement.
-                                Payez ci-dessous pour réactiver votre abonnement.
+                                There's a problem with your last payment. Pay below
+                                to reactivate your subscription.
                             </p>
                         )}
 
                         {manageSubscriptionUrl && (
-                            <ManageSubscriptionLink url={manageSubscriptionUrl} label="Gérer l'abonnement" />
+                            <ManageSubscriptionLink url={manageSubscriptionUrl} label="Manage subscription" />
                         )}
                     </CardContent>
                 </Card>
@@ -332,18 +329,17 @@ export default function BillingIndex({
                         <p className="text-sm text-muted-foreground">
                             {paddle.ready ? (
                                 <>
-                                    Vous serez redirigé vers le paiement sécurisé
-                                    Paddle — nous ne voyons ni ne stockons jamais vos
-                                    coordonnées bancaires, et tout changement d'offre
-                                    n'est appliqué qu'une fois le paiement confirmé
-                                    par Paddle. La facturation se renouvelle
-                                    automatiquement tous les {months} mois au prix
-                                    affiché jusqu'à annulation — vous pouvez gérer ou
-                                    annuler à tout moment une fois votre abonnement
-                                    actif.
+                                    You'll be redirected to Paddle's secure checkout —
+                                    we never see or store your card details, and any
+                                    plan change is only applied once Paddle confirms
+                                    the payment to our server. Billing renews
+                                    automatically every {months} month
+                                    {months === 1 ? '' : 's'} at the price shown until
+                                    you cancel — you can manage or cancel anytime
+                                    once your subscription is active.
                                 </>
                             ) : (
-                                'Comparez les 3 offres et choisissez celle qui vous convient — le paiement en ligne est en cours de mise en place et sera bientôt disponible.'
+                                'Compare the 3 plans and pick the one that fits — online payment is being set up and will be available shortly.'
                             )}
                         </p>
                         <div className="flex gap-2">
@@ -356,7 +352,7 @@ export default function BillingIndex({
                                     onClick={() => setMonths(duration)}
                                     data-test={`billing-duration-${duration}`}
                                 >
-                                    {duration} mois
+                                    {duration} month{duration === 1 ? '' : 's'}
                                 </Button>
                             ))}
                         </div>
@@ -365,10 +361,9 @@ export default function BillingIndex({
                     {!paddle.ready && (
                         <p className="flex items-start gap-2 rounded-md border border-dashed p-3 text-sm text-muted-foreground">
                             <TriangleAlert className="mt-0.5 size-4 shrink-0" />
-                            Le paiement en ligne n'est pas encore configuré pour cet
-                            environnement. Les tarifs ci-dessous sont exacts et
-                            prêts — aucun paiement ne peut être démarré avant la
-                            mise en place de Paddle.
+                            Online payment isn't configured yet for this
+                            environment. Pricing below is accurate and ready —
+                            no payment can be started until Paddle is set up.
                         </p>
                     )}
 
@@ -396,15 +391,15 @@ export default function BillingIndex({
                                         <CardTitle className="flex items-center justify-between text-base">
                                             {plan.label}
                                             {isCurrentPlan ? (
-                                                <Badge variant="success">Offre actuelle</Badge>
+                                                <Badge variant="success">Current plan</Badge>
                                             ) : (
-                                                plan.is_most_popular && <Badge variant="outline">Le plus populaire</Badge>
+                                                plan.is_most_popular && <Badge variant="outline">Most popular</Badge>
                                             )}
                                         </CardTitle>
                                         <CardDescription>
                                             {plan.employee_limit === null
-                                                ? 'Employés illimités'
-                                                : `Jusqu'à ${plan.employee_limit} employé${plan.employee_limit === 1 ? '' : 's'}`}
+                                                ? 'Unlimited employees'
+                                                : `Up to ${plan.employee_limit} employee${plan.employee_limit === 1 ? '' : 's'}`}
                                         </CardDescription>
                                     </CardHeader>
                                     <CardContent className="flex flex-1 flex-col gap-4">
@@ -418,12 +413,12 @@ export default function BillingIndex({
                                                     {formatUsdPrice(total)}
                                                 </span>
                                                 <span className="text-sm text-muted-foreground">
-                                                    total / {months} mois
+                                                    total / {months} month{months === 1 ? '' : 's'}
                                                 </span>
                                             </div>
                                             {months !== 1 && (
                                                 <p className="text-xs text-muted-foreground">
-                                                    ({formatUsdPrice(perMonth)} / mois)
+                                                    ({formatUsdPrice(perMonth)} / month)
                                                 </p>
                                             )}
                                         </div>
@@ -452,7 +447,7 @@ export default function BillingIndex({
                                             data-test={`billing-choose-${plan.id}`}
                                         >
                                             <CreditCard />
-                                            {paddle.ready ? buttonLabel(plan) : 'Paiement bientôt disponible'}
+                                            {paddle.ready ? buttonLabel(plan) : 'Payment coming soon'}
                                         </Button>
                                     </CardFooter>
                                 </Card>
@@ -469,29 +464,29 @@ export default function BillingIndex({
                 <DialogContent data-test="downgrade-warning-dialog">
                     <DialogHeader>
                         <DialogTitle>
-                            Vous avez {employeesActiveCount} employé{employeesActiveCount === 1 ? '' : 's'} actif{employeesActiveCount === 1 ? '' : 's'}
+                            You have {employeesActiveCount} active employee
+                            {employeesActiveCount === 1 ? '' : 's'}
                         </DialogTitle>
                         <DialogDescription>
-                            Pour passer à l'offre {pendingSwitch?.plan.label} à{' '}
+                            To switch to the {pendingSwitch?.plan.label} plan at{' '}
                             {pendingSwitch && formatUsdPrice(totalPriceFor(pendingSwitch.plan, pendingSwitch.months))}{' '}
-                            ({pendingSwitch?.months} mois), vous devez d'abord
-                            retirer des employés pour n'en garder que{' '}
-                            {pendingSwitch?.plan.employee_limit}, ou rester sur
-                            votre offre actuelle.
+                            ({pendingSwitch?.months} month{pendingSwitch?.months === 1 ? '' : 's'}), you must
+                            first remove employees to keep only {pendingSwitch?.plan.employee_limit}, or
+                            stay on your current plan.
                         </DialogDescription>
                     </DialogHeader>
 
                     <DialogFooter className="flex-col gap-2 sm:flex-col">
                         <div className="flex w-full flex-col gap-2 sm:flex-row">
                             <Button asChild variant="outline" className="flex-1">
-                                <Link href={collaborators()}>Retirer des employés</Link>
+                                <Link href={collaborators()}>Remove employees</Link>
                             </Button>
                             <Button
                                 variant="default"
                                 className="flex-1"
                                 onClick={() => setPendingSwitch(null)}
                             >
-                                Rester sur mon offre actuelle
+                                Stay on my current plan
                             </Button>
                         </div>
                         <button
@@ -500,9 +495,8 @@ export default function BillingIndex({
                             className="text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground"
                             data-test="confirm-forced-downgrade"
                         >
-                            Continuer quand même et rétrograder — les employés
-                            au-delà de la nouvelle limite seront bloqués
-                            jusqu'à une nouvelle mise à niveau
+                            Continue anyway and downgrade — employees over the
+                            new limit will be blocked until you upgrade again
                         </button>
                     </DialogFooter>
                 </DialogContent>
@@ -513,7 +507,7 @@ export default function BillingIndex({
 
 function ManageSubscriptionLink({
     url,
-    label = "Gérer l'abonnement",
+    label = 'Manage subscription',
 }: {
     url: string;
     label?: string;
@@ -529,5 +523,5 @@ function ManageSubscriptionLink({
 }
 
 BillingIndex.layout = {
-    breadcrumbs: [{ title: 'Facturation', href: billingIndex() }],
+    breadcrumbs: [{ title: 'Billing', href: billingIndex() }],
 };

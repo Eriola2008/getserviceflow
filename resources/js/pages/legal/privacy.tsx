@@ -2,80 +2,76 @@ import LegalPageLayout from '@/components/legal/legal-page-layout';
 
 export default function PrivacyPolicy() {
     return (
-        <LegalPageLayout title="Politique de confidentialité" lastUpdated="24 décembre 2026">
+        <LegalPageLayout title="Privacy Policy" lastUpdated="December 22, 2026">
             <p>
-                ServiceFlow (« nous », « notre ») propose un logiciel qui aide les entreprises de
-                nettoyage professionnel à gérer leurs clients, leur équipe et leurs opérations
-                quotidiennes. Cette politique explique quelles informations nous collectons,
-                pourquoi, et comment elles sont traitées.
+                ServiceFlow ("we", "us", "our") provides software that helps professional cleaning
+                companies manage their clients, team and day-to-day operations. This policy
+                explains what information we collect, why, and how it's handled.
             </p>
 
-            <h2>Informations que nous collectons</h2>
+            <h2>Information we collect</h2>
             <ul>
                 <li>
-                    <strong>Informations de compte</strong> que vous fournissez lors de votre
-                    inscription : votre nom, votre adresse e-mail et votre mot de passe.
+                    <strong>Account information</strong> you provide when you sign up: your name,
+                    email address, and password.
                 </li>
                 <li>
-                    <strong>Informations sur l'organisation</strong> : le nom de votre entreprise,
-                    ses coordonnées et son pays/ville, utilisés pour faire fonctionner votre compte.
+                    <strong>Organization information</strong>: your company's name, contact
+                    details, and country/city, used to operate your account.
                 </li>
                 <li>
-                    <strong>Données professionnelles que vous saisissez</strong> : vos propres
-                    clients, missions, checklists, factures et paiements. Ces données vous
-                    appartiennent, à vous et à votre organisation — nous ne les traitons que pour
-                    fournir le service, jamais pour contacter vos clients en notre nom propre ou à
-                    des fins qui nous seraient propres.
+                    <strong>Business data you enter</strong>: your own clients, jobs,
+                    checklists, invoices and payments. This data belongs to you and your
+                    organization — we process it only to provide the service, never to contact
+                    your clients on our own behalf or for any purpose of our own.
                 </li>
                 <li>
-                    <strong>Informations de paiement</strong> : nous ne voyons ni ne stockons
-                    jamais les coordonnées de votre carte bancaire. Les paiements d'abonnement sont
-                    entièrement gérés par Paddle.com, notre prestataire de paiement et revendeur
-                    officiel, selon sa propre politique de confidentialité.
+                    <strong>Payment information</strong>: we never see or store your card details.
+                    Subscription payments are handled entirely by Paddle.com, our payment provider
+                    and merchant of record, under its own privacy policy.
                 </li>
             </ul>
 
-            <h2>Comment nous utilisons vos informations</h2>
+            <h2>How we use your information</h2>
             <p>
-                Pour fournir et exploiter le service ServiceFlow, pour vous envoyer des e-mails
-                transactionnels (réinitialisation de mot de passe, confirmations de rendez-vous,
-                factures, rappels d'essai/de renouvellement), et pour assurer le support client.
-                Nous ne vendons vos informations personnelles à personne.
+                To provide and operate the ServiceFlow service, to send you transactional emails
+                (password resets, job confirmations, invoices, trial/renewal reminders),
+                and to provide customer support. We do not sell your personal information to
+                anyone.
             </p>
 
-            <h2>Stockage et sécurité des données</h2>
+            <h2>Data storage and security</h2>
             <p>
-                Vos données sont stockées sur une base de données gérée, séparée de notre code
-                applicatif, avec un accès restreint à l'équipe ServiceFlow et protégé en transit par
-                des connexions chiffrées (HTTPS/TLS). Les données de chaque organisation sont
-                isolées de celles de toute autre organisation utilisant ServiceFlow.
+                Your data is stored on a managed database separate from our application code, with
+                access restricted to the ServiceFlow team and protected in transit by encrypted
+                (HTTPS/TLS) connections. Each organization's data is isolated from every other
+                organization using ServiceFlow.
             </p>
 
             <h2>Cookies</h2>
             <p>
-                Nous n'utilisons que les cookies strictement nécessaires pour vous maintenir
-                connecté(e) et protéger votre compte (cookies de session et de sécurité). Nous
-                n'utilisons aucun cookie publicitaire ou de suivi tiers.
+                We use only the cookies strictly necessary to keep you signed in and to protect
+                your account (session and security cookies). We do not use third-party advertising
+                or tracking cookies.
             </p>
 
-            <h2>Vos droits</h2>
+            <h2>Your rights</h2>
             <p>
-                Vous pouvez accéder à vos données de compte, les corriger, les exporter ou les
-                supprimer à tout moment depuis les paramètres de votre compte, ou en nous
-                contactant. Si vous supprimez votre organisation, ses données sont supprimées
-                définitivement, sauf lorsque nous sommes tenus de conserver certains documents
-                (par exemple, des registres de facturation) à des fins légales ou comptables.
+                You can access, correct, export, or delete your account data at any time from your
+                account settings, or by contacting us. If you delete your organization, its data is
+                permanently removed, except where we're required to retain records (for example,
+                billing records) for legal or accounting purposes.
             </p>
 
-            <h2>Modifications de cette politique</h2>
+            <h2>Changes to this policy</h2>
             <p>
-                Nous pouvons mettre à jour cette politique de temps à autre. Nous actualiserons
-                alors la date en haut de cette page.
+                We may update this policy from time to time. We'll update the date at the top of
+                this page when we do.
             </p>
 
-            <h2>Nous contacter</h2>
+            <h2>Contact us</h2>
             <p>
-                Des questions sur cette politique ou sur vos données ? Écrivez-nous à{' '}
+                Questions about this policy or your data? Email us at{' '}
                 <a href="mailto:support@getserviceflow.shop">support@getserviceflow.shop</a>.
             </p>
         </LegalPageLayout>

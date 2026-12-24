@@ -30,10 +30,10 @@ class SubscriptionPaymentFailedNotification extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-            ->subject('Action requise : votre paiement ServiceFlow a échoué')
-            ->greeting('Bonjour,')
-            ->line("Nous n'avons pas pu traiter le dernier paiement de l'abonnement ServiceFlow de « {$this->organization->name} ».")
-            ->line('Merci de mettre à jour votre moyen de paiement pour garder votre abonnement actif. Vos données sont en sécurité et n\'ont pas été affectées.')
-            ->action('Mettre à jour le moyen de paiement', route('billing.index'));
+            ->subject('Action needed: your ServiceFlow payment failed')
+            ->greeting('Hello,')
+            ->line("We couldn't process the latest payment for \"{$this->organization->name}\"'s ServiceFlow subscription.")
+            ->line('Please update your payment method to keep your subscription active. Your data is safe and has not been affected.')
+            ->action('Update payment method', route('billing.index'));
     }
 }

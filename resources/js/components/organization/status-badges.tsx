@@ -6,9 +6,9 @@ import type {
 } from '@/types';
 
 const ROLE_LABELS: Record<OrganizationRoleValue, string> = {
-    owner: 'Propriétaire',
+    owner: 'Owner',
     manager: 'Manager',
-    employee: 'Employé',
+    employee: 'Employee',
 };
 
 export function RoleBadge({ role }: { role: OrganizationRoleValue }) {
@@ -20,9 +20,9 @@ export function RoleBadge({ role }: { role: OrganizationRoleValue }) {
 }
 
 const MEMBER_STATUS_LABELS: Record<OrganizationMemberStatus, string> = {
-    active: 'Actif',
-    suspended: 'Suspendu',
-    removed: 'Retiré',
+    active: 'Active',
+    suspended: 'Suspended',
+    removed: 'Removed',
 };
 
 const MEMBER_STATUS_VARIANTS: Record<
@@ -47,10 +47,10 @@ export function MemberStatusBadge({
 }
 
 const INVITATION_STATUS_LABELS: Record<OrganizationInvitationStatus, string> = {
-    pending: 'En attente',
-    accepted: 'Acceptée',
-    revoked: 'Annulée',
-    expired: 'Expirée',
+    pending: 'Pending',
+    accepted: 'Accepted',
+    revoked: 'Revoked',
+    expired: 'Expired',
 };
 
 const INVITATION_STATUS_VARIANTS: Record<

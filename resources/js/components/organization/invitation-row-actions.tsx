@@ -49,11 +49,11 @@ export function InvitationRowActions({
                             >
                                 {processing ? <Spinner /> : <RotateCcw />}
                                 <span className="sr-only">
-                                    Renvoyer l'invitation
+                                    Resend invitation
                                 </span>
                             </Button>
                         </TooltipTrigger>
-                        <TooltipContent>Renvoyer l'invitation</TooltipContent>
+                        <TooltipContent>Resend invitation</TooltipContent>
                     </Tooltip>
                 )}
             </Form>
@@ -68,20 +68,20 @@ export function InvitationRowActions({
                         data-test={`revoke-invitation-${invitation.id}`}
                     >
                         <XCircle />
-                        <span className="sr-only">Annuler l'invitation</span>
+                        <span className="sr-only">Revoke invitation</span>
                     </Button>
                 </TooltipTrigger>
-                <TooltipContent>Annuler l'invitation</TooltipContent>
+                <TooltipContent>Revoke invitation</TooltipContent>
             </Tooltip>
 
             <Dialog open={confirmRevoke} onOpenChange={setConfirmRevoke}>
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>Annuler cette invitation ?</DialogTitle>
+                        <DialogTitle>Revoke this invitation?</DialogTitle>
                         <DialogDescription>
-                            L'invitation envoyée à {invitation.email} ne pourra
-                            plus être acceptée. Vous pourrez en renvoyer une
-                            nouvelle plus tard si besoin.
+                            The invitation sent to {invitation.email} will no
+                            longer be acceptable. You can send a new one later
+                            if needed.
                         </DialogDescription>
                     </DialogHeader>
 
@@ -96,7 +96,7 @@ export function InvitationRowActions({
                             <DialogFooter className="gap-2">
                                 <DialogClose asChild>
                                     <Button variant="secondary" type="button">
-                                        Retour
+                                        Back
                                     </Button>
                                 </DialogClose>
                                 <Button
@@ -105,7 +105,7 @@ export function InvitationRowActions({
                                     data-test={`confirm-revoke-${invitation.id}`}
                                 >
                                     {processing && <Spinner />}
-                                    Annuler l'invitation
+                                    Revoke invitation
                                 </Button>
                             </DialogFooter>
                         )}

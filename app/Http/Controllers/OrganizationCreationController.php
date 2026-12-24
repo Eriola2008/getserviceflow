@@ -31,7 +31,7 @@ class OrganizationCreationController extends Controller
         // obligatoire du parcours d'inscription.
         $request->session()->put('organization_pending_plan_selection', $organization->id);
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => "Organisation « {$organization->name} » créée."]);
+        Inertia::flash('toast', ['type' => 'success', 'message' => "Organization \"{$organization->name}\" created."]);
 
         return to_route('organization.plan.create');
     }

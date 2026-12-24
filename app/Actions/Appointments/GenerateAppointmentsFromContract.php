@@ -123,7 +123,7 @@ class GenerateAppointmentsFromContract
                     'action' => 'appointment.generated',
                     'subject_type' => Contract::class,
                     'subject_id' => $locked->id,
-                    'description' => "{$created->count()} mission(s) générée(s) pour le contrat « {$locked->title} »",
+                    'description' => "{$created->count()} job(s) generated for contract \"{$locked->title}\"",
                 ]);
             }
 
@@ -134,7 +134,7 @@ class GenerateAppointmentsFromContract
                     'action' => 'appointment.generation_capped',
                     'subject_type' => Contract::class,
                     'subject_id' => $locked->id,
-                    'description' => "La génération automatique de missions pour « {$locked->title} » a été plafonnée par la limite mensuelle de l'offre — changez d'offre pour générer le reste.",
+                    'description' => "Automatic job generation for \"{$locked->title}\" was capped by this month's plan limit — upgrade to generate the rest.",
                 ]);
             }
 

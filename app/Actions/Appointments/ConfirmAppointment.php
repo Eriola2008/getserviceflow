@@ -15,7 +15,7 @@ class ConfirmAppointment
 
     public function handle(Appointment $appointment, User $actor): Appointment
     {
-        $confirmed = $this->applyTransition($appointment, AppointmentStatus::Confirmed, $actor, 'appointment.confirmed', 'confirmée');
+        $confirmed = $this->applyTransition($appointment, AppointmentStatus::Confirmed, $actor, 'appointment.confirmed', 'confirmed');
 
         // Envoyé APRÈS le commit de la transaction (jamais depuis l'intérieur de
         // `applyTransition()`) : un e-mail sorti vers un tiers ne doit jamais dépendre d'une

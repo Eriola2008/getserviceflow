@@ -11,7 +11,7 @@ import { store } from '@/routes/client/login';
 export default function ClientLogin() {
     return (
         <>
-            <Head title="Connexion client" />
+            <Head title="Client sign in" />
 
             <Form
                 {...store.form()}
@@ -21,7 +21,7 @@ export default function ClientLogin() {
                 {({ processing, errors }) => (
                     <div className="grid gap-6">
                         <div className="grid gap-2">
-                            <Label htmlFor="email">Adresse e-mail</Label>
+                            <Label htmlFor="email">Email address</Label>
                             <Input
                                 id="email"
                                 type="email"
@@ -30,27 +30,27 @@ export default function ClientLogin() {
                                 autoFocus
                                 tabIndex={1}
                                 autoComplete="email"
-                                placeholder="vous@exemple.com"
+                                placeholder="you@example.com"
                             />
                             <InputError message={errors.email} />
                         </div>
 
                         <div className="grid gap-2">
-                            <Label htmlFor="password">Mot de passe</Label>
+                            <Label htmlFor="password">Password</Label>
                             <PasswordInput
                                 id="password"
                                 name="password"
                                 required
                                 tabIndex={2}
                                 autoComplete="current-password"
-                                placeholder="Mot de passe"
+                                placeholder="Password"
                             />
                             <InputError message={errors.password} />
                         </div>
 
                         <div className="flex items-center space-x-3">
                             <Checkbox id="remember" name="remember" tabIndex={3} />
-                            <Label htmlFor="remember">Se souvenir de moi</Label>
+                            <Label htmlFor="remember">Remember me</Label>
                         </div>
 
                         <Button
@@ -61,7 +61,7 @@ export default function ClientLogin() {
                             data-test="client-login-button"
                         >
                             {processing && <Spinner />}
-                            Se connecter
+                            Sign in
                         </Button>
                     </div>
                 )}
@@ -71,6 +71,6 @@ export default function ClientLogin() {
 }
 
 ClientLogin.layout = {
-    title: 'Espace client',
-    description: 'Connectez-vous pour suivre vos services, missions, contrats et factures',
+    title: 'Client portal',
+    description: 'Sign in to track your services, jobs, contracts and invoices',
 };

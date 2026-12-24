@@ -31,9 +31,9 @@ type Props = {
 };
 
 const STATUS_TABS: { value: string; label: string }[] = [
-    { value: 'active', label: 'Actives' },
-    { value: 'inactive', label: 'Inactives' },
-    { value: 'all', label: 'Toutes' },
+    { value: 'active', label: 'Active' },
+    { value: 'inactive', label: 'Inactive' },
+    { value: 'all', label: 'All' },
 ];
 
 export default function ChecklistsIndex({ checklists, filters, can }: Props) {
@@ -49,13 +49,13 @@ export default function ChecklistsIndex({ checklists, filters, can }: Props) {
                 <div className="flex flex-wrap items-start justify-between gap-4">
                     <Heading
                         title="Checklists"
-                        description="Listes de contrôle réutilisables pour vos missions"
+                        description="Reusable control checklists for your jobs"
                     />
                     {can.create && (
                         <Button asChild>
                             <Link href={create()}>
                                 <Plus />
-                                Ajouter une checklist
+                                Add a checklist
                             </Link>
                         </Button>
                     )}
@@ -87,7 +87,7 @@ export default function ChecklistsIndex({ checklists, filters, can }: Props) {
                     <CardContent className="px-0">
                         {checklists.data.length === 0 && (
                             <p className="px-6 py-10 text-center text-sm text-muted-foreground">
-                                Aucune checklist pour l'instant.
+                                No checklists yet.
                             </p>
                         )}
 
@@ -96,10 +96,10 @@ export default function ChecklistsIndex({ checklists, filters, can }: Props) {
                                 <Table>
                                     <TableHeader>
                                         <TableRow>
-                                            <TableHead className="pl-6">Nom</TableHead>
-                                            <TableHead>Service associé</TableHead>
-                                            <TableHead>Éléments</TableHead>
-                                            <TableHead>Statut</TableHead>
+                                            <TableHead className="pl-6">Name</TableHead>
+                                            <TableHead>Associated service</TableHead>
+                                            <TableHead>Items</TableHead>
+                                            <TableHead>Status</TableHead>
                                             <TableHead className="pr-6 text-right">
                                                 Actions
                                             </TableHead>
@@ -112,7 +112,7 @@ export default function ChecklistsIndex({ checklists, filters, can }: Props) {
                                                     {checklist.name}
                                                 </TableCell>
                                                 <TableCell className="text-muted-foreground">
-                                                    {checklist.service?.name ?? 'Générique'}
+                                                    {checklist.service?.name ?? 'Generic'}
                                                 </TableCell>
                                                 <TableCell className="text-muted-foreground">
                                                     {checklist.items_count ?? checklist.items.length}
@@ -138,8 +138,8 @@ export default function ChecklistsIndex({ checklists, filters, can }: Props) {
                                             <div>
                                                 <div className="font-medium">{checklist.name}</div>
                                                 <div className="text-sm text-muted-foreground">
-                                                    {checklist.service?.name ?? 'Générique'} ·{' '}
-                                                    {checklist.items_count ?? checklist.items.length} élément(s)
+                                                    {checklist.service?.name ?? 'Generic'} ·{' '}
+                                                    {checklist.items_count ?? checklist.items.length} item(s)
                                                 </div>
                                             </div>
                                             <ChecklistStatusBadge isActive={checklist.is_active} />

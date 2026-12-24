@@ -14,15 +14,16 @@
  */
 
 /**
- * Format d'affichage français (demande explicite du porteur du projet, finition "produit payant",
- * 2026-12-24) : "24 déc. 2026", heures en 24h `HH:mm` — jamais d'AM/PM ambigu, `'fr-FR'` donne ce
- * format nativement avec des composants explicites (`day`/`month: 'short'`/`year`/`hour`/`minute`,
- * jamais `dateStyle`/`timeStyle` qui resterait dépendant de la locale du navigateur). Ne concerne
- * que CET affichage — jamais la devise propre à chaque organisation (`lib/currency.ts`, qui reste
- * `fr-FR`/`en-US`/... selon la devise réelle choisie par l'organisation, pas une préférence de
- * langue) ni les prix USD de l'abonnement ServiceFlow lui-même (`formatUsdPrice`).
+ * English display format (explicit product-owner request, 2026-12-24): "Dec 24, 2026", 24h
+ * `HH:mm` times — never locale-dependent ordering/AM-PM, regardless of the viewer's browser
+ * locale. `'en-US'` with explicit `day`/`month: 'short'`/`year`/`hour`/`minute` components (never
+ * `dateStyle`/`timeStyle` shorthand, which stays locale-dependent) reliably renders this format.
+ * This changes ONLY the display format, never the timezone logic below (still the organization's
+ * real timezone, never UTC/the browser's), nor the currency-dependent locale in `lib/currency.ts`
+ * (which stays `fr-FR`/`en-US`/... per the organization's own invoicing currency, not a language
+ * preference) nor ServiceFlow's own USD subscription prices (`formatUsdPrice`).
  */
-const LOCALE = 'fr-FR';
+const LOCALE = 'en-US';
 
 export function formatOrgDateTime(value: string, timeZone: string): string {
     return new Intl.DateTimeFormat(LOCALE, {

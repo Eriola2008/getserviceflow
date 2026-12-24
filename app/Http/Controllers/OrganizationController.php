@@ -35,7 +35,7 @@ class OrganizationController extends Controller
 
         $organization->update($request->validated());
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Informations de l\'organisation mises à jour.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Organization information updated.']);
 
         return to_route('organization.edit');
     }

@@ -49,7 +49,7 @@ trait TransitionsContractStatus
                 'action' => $logAction,
                 'subject_type' => Contract::class,
                 'subject_id' => $locked->id,
-                'description' => "Contrat « {$locked->title} » {$logVerb} par {$actor->name}",
+                'description' => "Contract \"{$locked->title}\" {$logVerb} by {$actor->name}",
             ]);
 
             return $locked->fresh();

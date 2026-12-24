@@ -38,12 +38,12 @@ type Props = {
 };
 
 const STATUS_TABS: { value: string; label: string }[] = [
-    { value: 'all', label: 'Toutes' },
-    { value: 'draft', label: 'Brouillons' },
-    { value: 'issued', label: 'Émises' },
-    { value: 'sent', label: 'Envoyées' },
-    { value: 'paid', label: 'Payées' },
-    { value: 'cancelled', label: 'Annulées' },
+    { value: 'all', label: 'All' },
+    { value: 'draft', label: 'Drafts' },
+    { value: 'issued', label: 'Issued' },
+    { value: 'sent', label: 'Sent' },
+    { value: 'paid', label: 'Paid' },
+    { value: 'cancelled', label: 'Cancelled' },
 ];
 
 function formatDate(value: string | null): string {
@@ -61,18 +61,18 @@ export default function InvoicesIndex({ invoices, customers, filters }: Props) {
 
     return (
         <>
-            <Head title="Factures" />
+            <Head title="Invoices" />
 
             <div className="space-y-6">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                     <Heading
-                        title="Factures"
-                        description="La facturation de votre organisation"
+                        title="Invoices"
+                        description="Your organization's invoicing"
                     />
                     <Button asChild>
                         <Link href={create()}>
                             <Plus />
-                            Ajouter une facture
+                            Add an invoice
                         </Link>
                     </Button>
                 </div>
@@ -110,11 +110,11 @@ export default function InvoicesIndex({ invoices, customers, filters }: Props) {
                         }
                     >
                         <SelectTrigger className="w-48">
-                            <SelectValue placeholder="Client" />
+                            <SelectValue placeholder="Customer" />
                         </SelectTrigger>
                         <SelectContent>
                             <SelectItem value="all">
-                                Tous les clients
+                                All customers
                             </SelectItem>
                             {customers.map((customer) => (
                                 <SelectItem
@@ -128,7 +128,7 @@ export default function InvoicesIndex({ invoices, customers, filters }: Props) {
                     </Select>
 
                     <Input
-                        placeholder="Numéro de facture"
+                        placeholder="Invoice number"
                         className="w-56"
                         defaultValue={filters.search}
                         onChange={(event) =>
@@ -140,13 +140,14 @@ export default function InvoicesIndex({ invoices, customers, filters }: Props) {
                 <Card>
                     <CardHeader>
                         <CardTitle>
-                            {invoices.total} facture{invoices.total === 1 ? '' : 's'}
+                            {invoices.total} invoice
+                            {invoices.total === 1 ? '' : 's'}
                         </CardTitle>
                     </CardHeader>
                     <CardContent className="px-0">
                         {invoices.data.length === 0 && (
                             <p className="h-24 content-center text-center text-muted-foreground">
-                                Aucune facture pour le moment.
+                                No invoices yet.
                             </p>
                         )}
 
@@ -155,15 +156,15 @@ export default function InvoicesIndex({ invoices, customers, filters }: Props) {
                                 <TableHeader>
                                     <TableRow>
                                         <TableHead className="pl-6">
-                                            Numéro
+                                            Number
                                         </TableHead>
-                                        <TableHead>Client</TableHead>
-                                        <TableHead>Émise</TableHead>
-                                        <TableHead>Échéance</TableHead>
+                                        <TableHead>Customer</TableHead>
+                                        <TableHead>Issued</TableHead>
+                                        <TableHead>Due</TableHead>
                                         <TableHead>Total</TableHead>
-                                        <TableHead>Payé</TableHead>
-                                        <TableHead>Solde dû</TableHead>
-                                        <TableHead>Statut</TableHead>
+                                        <TableHead>Paid</TableHead>
+                                        <TableHead>Balance due</TableHead>
+                                        <TableHead>Status</TableHead>
                                         <TableHead className="pr-6 text-right">
                                             Actions
                                         </TableHead>
@@ -237,7 +238,7 @@ export default function InvoicesIndex({ invoices, customers, filters }: Props) {
                                     <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
                                         <div>
                                             <p className="text-muted-foreground">
-                                                Client
+                                                Customer
                                             </p>
                                             <p>
                                                 {invoice.customer?.name ?? '—'}
@@ -245,7 +246,7 @@ export default function InvoicesIndex({ invoices, customers, filters }: Props) {
                                         </div>
                                         <div>
                                             <p className="text-muted-foreground">
-                                                Émise
+                                                Issued
                                             </p>
                                             <p>
                                                 {formatDate(
@@ -255,7 +256,7 @@ export default function InvoicesIndex({ invoices, customers, filters }: Props) {
                                         </div>
                                         <div>
                                             <p className="text-muted-foreground">
-                                                Échéance
+                                                Due
                                             </p>
                                             <p>
                                                 {formatDate(invoice.due_date)}
@@ -274,7 +275,7 @@ export default function InvoicesIndex({ invoices, customers, filters }: Props) {
                                         </div>
                                         <div>
                                             <p className="text-muted-foreground">
-                                                Payé
+                                                Paid
                                             </p>
                                             <p>
                                                 {formatMoney(
@@ -285,7 +286,7 @@ export default function InvoicesIndex({ invoices, customers, filters }: Props) {
                                         </div>
                                         <div>
                                             <p className="text-muted-foreground">
-                                                Solde dû
+                                                Balance due
                                             </p>
                                             <p>
                                                 {formatMoney(
@@ -311,5 +312,5 @@ export default function InvoicesIndex({ invoices, customers, filters }: Props) {
 }
 
 InvoicesIndex.layout = {
-    breadcrumbs: [{ title: 'Factures', href: index() }],
+    breadcrumbs: [{ title: 'Invoices', href: index() }],
 };

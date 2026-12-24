@@ -57,7 +57,7 @@ export function MobileBottomNav() {
                     className="press-scale flex min-h-16 flex-1 flex-col items-center justify-center gap-1 text-xs text-muted-foreground"
                 >
                     <Menu className="size-5" />
-                    <span>Plus</span>
+                    <span>More</span>
                 </button>
             )}
         </nav>

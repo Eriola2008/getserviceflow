@@ -20,7 +20,7 @@ class SendInvoice
             InvoiceStatus::Sent,
             $actor,
             'invoice.sent',
-            'envoyée',
+            'sent',
             ['sent_at' => now()],
         );
 

@@ -32,20 +32,19 @@ export default function AcceptInvitation({
     if (!valid) {
         return (
             <>
-                <Head title="Invitation invalide" />
+                <Head title="Invalid invitation" />
 
                 <Alert variant="destructive">
                     <AlertTriangle />
-                    <AlertTitle>Cette invitation n'est plus valable</AlertTitle>
+                    <AlertTitle>This invitation is no longer valid</AlertTitle>
                     <AlertDescription>
-                        Elle a peut-être déjà été utilisée, révoquée ou a
-                        expiré. Demandez à la personne qui vous a invité(e)
-                        d'en envoyer une nouvelle.
+                        It may have already been used, revoked, or expired.
+                        Ask whoever invited you to send a new invitation.
                     </AlertDescription>
                 </Alert>
 
                 <Button variant="outline" asChild className="mt-6 w-full">
-                    <Link href={login()}>Retour à la connexion</Link>
+                    <Link href={login()}>Back to login</Link>
                 </Button>
             </>
         );
@@ -59,14 +58,14 @@ export default function AcceptInvitation({
 
     return (
         <>
-            <Head title="Rejoindre une organisation" />
+            <Head title="Join an organization" />
 
             <div className="mb-2 text-center text-sm text-muted-foreground">
-                Invitation à rejoindre{' '}
+                Invitation to join{' '}
                 <span className="font-medium text-foreground">
                     {organizationName}
                 </span>{' '}
-                en tant que{' '}
+                as{' '}
                 <span className="font-medium text-foreground">{role}</span>.
             </div>
 
@@ -74,19 +73,19 @@ export default function AcceptInvitation({
                 <div className="space-y-4">
                     <Alert variant="destructive">
                         <AlertTriangle />
-                        <AlertTitle>Adresse e-mail différente</AlertTitle>
+                        <AlertTitle>Different email address</AlertTitle>
                         <AlertDescription>
-                            Cette invitation a été envoyée à{' '}
-                            <strong>{invitedEmail}</strong>, mais vous êtes
-                            connecté(e) en tant que{' '}
+                            This invitation was sent to{' '}
+                            <strong>{invitedEmail}</strong>, but you're
+                            signed in as{' '}
                             <strong>{authenticatedEmail}</strong>.
-                            Déconnectez-vous, puis rouvrez ce lien.
+                            Sign out, then reopen this link.
                         </AlertDescription>
                     </Alert>
 
                     <Link href={logout()} as="button" className="block w-full">
                         <Button variant="outline" className="w-full">
-                            Se déconnecter
+                            Sign out
                         </Button>
                     </Link>
                 </div>
@@ -105,7 +104,7 @@ export default function AcceptInvitation({
                                 data-test="accept-invitation-button"
                             >
                                 {processing && <Spinner />}
-                                Accepter l'invitation
+                                Accept invitation
                             </Button>
                         </>
                     )}
@@ -121,7 +120,7 @@ export default function AcceptInvitation({
                             <>
                                 <div className="grid gap-2">
                                     <Label htmlFor="invited-email">
-                                        Adresse e-mail
+                                        Email address
                                     </Label>
                                     <Input
                                         id="invited-email"
@@ -132,42 +131,42 @@ export default function AcceptInvitation({
                                 </div>
 
                                 <div className="grid gap-2">
-                                    <Label htmlFor="name">Nom complet</Label>
+                                    <Label htmlFor="name">Full name</Label>
                                     <Input
                                         id="name"
                                         name="name"
                                         required
                                         autoFocus
                                         autoComplete="name"
-                                        placeholder="Votre nom complet"
+                                        placeholder="Your full name"
                                     />
                                     <InputError message={errors.name} />
                                 </div>
 
                                 <div className="grid gap-2">
                                     <Label htmlFor="password">
-                                        Mot de passe
+                                        Password
                                     </Label>
                                     <PasswordInput
                                         id="password"
                                         name="password"
                                         required
                                         autoComplete="new-password"
-                                        placeholder="Mot de passe"
+                                        placeholder="Password"
                                     />
                                     <InputError message={errors.password} />
                                 </div>
 
                                 <div className="grid gap-2">
                                     <Label htmlFor="password_confirmation">
-                                        Confirmer le mot de passe
+                                        Confirm password
                                     </Label>
                                     <PasswordInput
                                         id="password_confirmation"
                                         name="password_confirmation"
                                         required
                                         autoComplete="new-password"
-                                        placeholder="Confirmer le mot de passe"
+                                        placeholder="Confirm password"
                                     />
                                     <InputError
                                         message={errors.password_confirmation}
@@ -182,21 +181,21 @@ export default function AcceptInvitation({
                                     data-test="create-account-accept-button"
                                 >
                                     {processing && <Spinner />}
-                                    Créer mon compte et rejoindre
+                                    Create my account and join
                                 </Button>
                             </>
                         )}
                     </Form>
 
                     <p className="text-center text-sm text-muted-foreground">
-                        Vous avez déjà un compte ?{' '}
+                        Already have an account?{' '}
                         <Link
                             href={login()}
                             className="text-foreground underline decoration-neutral-300 underline-offset-4 transition-colors duration-300 ease-out hover:decoration-current! dark:decoration-neutral-500"
                         >
-                            Se connecter
+                            Sign in
                         </Link>
-                        , puis revenez sur ce lien pour l'accepter.
+                        , then come back to this link to accept it.
                     </p>
                 </div>
             )}
@@ -205,6 +204,6 @@ export default function AcceptInvitation({
 }
 
 AcceptInvitation.layout = {
-    title: 'Rejoindre une organisation',
-    description: 'Accepter une invitation pour accéder à votre organisation',
+    title: 'Join an organization',
+    description: 'Accept an invitation to access your organization',
 };

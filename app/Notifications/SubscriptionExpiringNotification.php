@@ -36,25 +36,25 @@ class SubscriptionExpiringNotification extends Notification
     private function title(): string
     {
         return match ($this->daysRemaining) {
-            3 => 'Votre abonnement expire dans 3 jours',
-            1 => 'Votre abonnement expire demain',
-            default => 'Votre abonnement a expiré',
+            3 => 'Your subscription expires in 3 days',
+            1 => 'Your subscription expires tomorrow',
+            default => 'Your subscription has expired',
         };
     }
 
     public function toMail(object $notifiable): MailMessage
     {
-        $message = (new MailMessage)->subject($this->title())->greeting('Bonjour,');
+        $message = (new MailMessage)->subject($this->title())->greeting('Hello,');
 
         $message = match ($this->daysRemaining) {
-            3 => $message->line("L'abonnement ServiceFlow de « {$this->organization->name} » expire dans 3 jours."),
-            1 => $message->line("L'abonnement ServiceFlow de « {$this->organization->name} » expire demain."),
-            default => $message->line("L'abonnement ServiceFlow de « {$this->organization->name} » a expiré."),
+            3 => $message->line("Your ServiceFlow subscription for \"{$this->organization->name}\" expires in 3 days."),
+            1 => $message->line("Your ServiceFlow subscription for \"{$this->organization->name}\" expires tomorrow."),
+            default => $message->line("Your ServiceFlow subscription for \"{$this->organization->name}\" has expired."),
         };
 
         return $message
-            ->line('Prolongez-le dès maintenant pour conserver un accès ininterrompu — vos clients, missions, factures et toutes vos autres données restent en sécurité dans tous les cas.')
-            ->action('Prolonger mon abonnement', route('billing.index'));
+            ->line('Extend it now to keep uninterrupted access — your clients, jobs, invoices and all your other data stay safe either way.')
+            ->action('Extend my subscription', route('billing.index'));
     }
 
     /**

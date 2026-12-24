@@ -104,7 +104,7 @@ function TwoFactorSetupStep({
                     <div className="relative flex w-full items-center justify-center">
                         <div className="absolute inset-0 top-1/2 h-px w-full bg-border" />
                         <span className="relative bg-card px-2 py-1">
-                            ou entrez le code manuellement
+                            or, enter the code manually
                         </span>
                     </div>
 
@@ -210,7 +210,7 @@ function TwoFactorVerificationStep({
                                 onClick={onBack}
                                 disabled={processing}
                             >
-                                Retour
+                                Back
                             </Button>
                             <Button
                                 type="submit"
@@ -219,7 +219,7 @@ function TwoFactorVerificationStep({
                                     processing || code.length < OTP_MAX_LENGTH
                                 }
                             >
-                                Confirmer
+                                Confirm
                             </Button>
                         </div>
                     </div>
@@ -262,27 +262,27 @@ export default function TwoFactorSetupModal({
     }>(() => {
         if (twoFactorEnabled) {
             return {
-                title: 'Authentification à deux facteurs activée',
+                title: 'Two-factor authentication enabled',
                 description:
-                    "L'authentification à deux facteurs est maintenant activée. Scannez le QR code ou entrez la clé de configuration dans votre application d'authentification.",
-                buttonText: 'Fermer',
+                    'Two-factor authentication is now enabled. Scan the QR code or enter the setup key in your authenticator app.',
+                buttonText: 'Close',
             };
         }
 
         if (showVerificationStep) {
             return {
-                title: "Vérifier le code d'authentification",
+                title: 'Verify authentication code',
                 description:
-                    "Entrez le code à 6 chiffres de votre application d'authentification",
-                buttonText: 'Continuer',
+                    'Enter the 6-digit code from your authenticator app',
+                buttonText: 'Continue',
             };
         }
 
         return {
-            title: "Activer l'authentification à deux facteurs",
+            title: 'Enable two-factor authentication',
             description:
-                "Pour terminer l'activation de l'authentification à deux facteurs, scannez le QR code ou entrez la clé de configuration dans votre application d'authentification",
-            buttonText: 'Continuer',
+                'To finish enabling two-factor authentication, scan the QR code or enter the setup key in your authenticator app',
+            buttonText: 'Continue',
         };
     }, [twoFactorEnabled, showVerificationStep]);
 

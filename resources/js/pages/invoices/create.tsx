@@ -124,12 +124,12 @@ export default function InvoicesCreate({
 
     return (
         <>
-            <Head title="Ajouter une facture" />
+            <Head title="Add an invoice" />
 
             <div className="space-y-6">
                 <Heading
-                    title="Ajouter une facture"
-                    description="Créez un brouillon de facture — le numéro final est attribué à l'émission"
+                    title="Add an invoice"
+                    description="Create a draft invoice — the final number is assigned when issued"
                 />
 
                 <form
@@ -141,11 +141,11 @@ export default function InvoicesCreate({
                 >
                     <Card>
                         <CardHeader>
-                            <CardTitle>Informations générales</CardTitle>
+                            <CardTitle>General information</CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-4">
                             <div className="grid gap-2">
-                                <Label htmlFor="customer_id">Client</Label>
+                                <Label htmlFor="customer_id">Customer</Label>
                                 <Select
                                     value={form.data.customer_id}
                                     onValueChange={(value) =>
@@ -153,7 +153,7 @@ export default function InvoicesCreate({
                                     }
                                 >
                                     <SelectTrigger id="customer_id">
-                                        <SelectValue placeholder="Sélectionnez un client" />
+                                        <SelectValue placeholder="Select a customer" />
                                     </SelectTrigger>
                                     <SelectContent>
                                         {customers.map((customer) => (
@@ -172,9 +172,9 @@ export default function InvoicesCreate({
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="grid gap-2">
                                     <Label htmlFor="due_date">
-                                        Date d'échéance{' '}
+                                        Due date{' '}
                                         <span className="text-muted-foreground">
-                                            (facultatif)
+                                            (optional)
                                         </span>
                                     </Label>
                                     <Input
@@ -194,7 +194,7 @@ export default function InvoicesCreate({
                                 </div>
 
                                 <div className="grid gap-2">
-                                    <Label htmlFor="currency">Devise</Label>
+                                    <Label htmlFor="currency">Currency</Label>
                                     <Input
                                         id="currency"
                                         required
@@ -218,7 +218,7 @@ export default function InvoicesCreate({
 
                     <Card>
                         <CardHeader>
-                            <CardTitle>Lignes de facturation</CardTitle>
+                            <CardTitle>Line items</CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-4">
                             {form.data.items.map((item, itemIndex) => (
@@ -237,7 +237,7 @@ export default function InvoicesCreate({
                                             }
                                         >
                                             <SelectTrigger>
-                                                <SelectValue placeholder="Personnalisé" />
+                                                <SelectValue placeholder="Custom" />
                                             </SelectTrigger>
                                             <SelectContent>
                                                 {services.map((service) => (
@@ -279,7 +279,7 @@ export default function InvoicesCreate({
 
                                     <div className="col-span-4 grid gap-1 sm:col-span-2">
                                         <Label className="text-xs text-muted-foreground">
-                                            Qté
+                                            Qty
                                         </Label>
                                         <Input
                                             type="number"
@@ -298,7 +298,7 @@ export default function InvoicesCreate({
 
                                     <div className="col-span-4 grid gap-1 sm:col-span-2">
                                         <Label className="text-xs text-muted-foreground">
-                                            Prix unitaire
+                                            Unit price
                                         </Label>
                                         <Input
                                             type="number"
@@ -317,7 +317,7 @@ export default function InvoicesCreate({
 
                                     <div className="col-span-3 grid gap-1 sm:col-span-1">
                                         <Label className="text-xs text-muted-foreground">
-                                            Taxe %
+                                            Tax %
                                         </Label>
                                         <Input
                                             type="number"
@@ -349,7 +349,7 @@ export default function InvoicesCreate({
                                         >
                                             <Trash2 />
                                             <span className="sr-only">
-                                                Retirer
+                                                Remove
                                             </span>
                                         </Button>
                                     </div>
@@ -363,13 +363,13 @@ export default function InvoicesCreate({
                                 onClick={addItem}
                             >
                                 <Plus />
-                                Ajouter une ligne
+                                Add a line item
                             </Button>
 
                             <div className="ml-auto grid w-full max-w-xs gap-1 text-sm">
                                 <div className="flex justify-between">
                                     <span className="text-muted-foreground">
-                                        Sous-total
+                                        Subtotal
                                     </span>
                                     <span>
                                         {formatMoney(totals.subtotal, currency)}
@@ -377,7 +377,7 @@ export default function InvoicesCreate({
                                 </div>
                                 <div className="flex justify-between">
                                     <span className="text-muted-foreground">
-                                        Taxe
+                                        Tax
                                     </span>
                                     <span>
                                         {formatMoney(totals.taxAmount, currency)}
@@ -402,7 +402,7 @@ export default function InvoicesCreate({
                                 <Label htmlFor="notes">
                                     Notes{' '}
                                     <span className="text-muted-foreground">
-                                        (facultatif)
+                                        (optional)
                                     </span>
                                 </Label>
                                 <Textarea
@@ -423,10 +423,10 @@ export default function InvoicesCreate({
                     <div className="flex items-center gap-4">
                         <Button type="submit" disabled={form.processing}>
                             {form.processing && <Spinner />}
-                            Créer la facture
+                            Create invoice
                         </Button>
                         <Button variant="ghost" type="button" asChild>
-                            <Link href={index()}>Annuler</Link>
+                            <Link href={index()}>Cancel</Link>
                         </Button>
                     </div>
                 </form>
@@ -437,7 +437,7 @@ export default function InvoicesCreate({
 
 InvoicesCreate.layout = {
     breadcrumbs: [
-        { title: 'Factures', href: index() },
-        { title: 'Ajouter', href: '#' },
+        { title: 'Invoices', href: index() },
+        { title: 'Add', href: '#' },
     ],
 };

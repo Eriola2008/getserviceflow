@@ -14,6 +14,6 @@ class InvalidInvitationException extends RuntimeException
 {
     public function __construct()
     {
-        parent::__construct('Cette invitation n\'est plus valable.');
+        parent::__construct('This invitation is no longer valid.');
     }
 }

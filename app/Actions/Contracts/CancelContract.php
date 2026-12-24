@@ -13,6 +13,6 @@ class CancelContract
 
     public function handle(Contract $contract, User $actor): Contract
     {
-        return $this->applyTransition($contract, ContractStatus::Cancelled, $actor, 'contract.cancelled', 'annulé');
+        return $this->applyTransition($contract, ContractStatus::Cancelled, $actor, 'contract.cancelled', 'cancelled');
     }
 }

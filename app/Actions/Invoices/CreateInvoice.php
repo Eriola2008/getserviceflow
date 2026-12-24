@@ -49,7 +49,7 @@ class CreateInvoice
                 'action' => 'invoice.created',
                 'subject_type' => Invoice::class,
                 'subject_id' => $invoice->id,
-                'description' => "Brouillon de facture créé par {$user->name}",
+                'description' => "Draft invoice created by {$user->name}",
             ]);
 
             return $invoice->fresh('items');

@@ -42,13 +42,13 @@ export default function CustomersEdit({ customer, duplicateWarning }: Props) {
 
     return (
         <>
-            <Head title={`Modifier ${customer.name}`} />
+            <Head title={`Edit ${customer.name}`} />
 
             <div className="space-y-6">
                 <div className="flex flex-wrap items-center gap-3">
                     <Heading
                         title={customer.name}
-                        description={`Client ${customer.customer_number}`}
+                        description={`Customer ${customer.customer_number}`}
                     />
                     <CustomerStatusBadge status={customer.status} />
                 </div>
@@ -63,7 +63,7 @@ export default function CustomersEdit({ customer, duplicateWarning }: Props) {
                             className="space-y-6"
                         >
                             <div className="grid gap-2">
-                                <Label htmlFor="name">Nom</Label>
+                                <Label htmlFor="name">Name</Label>
                                 <Input
                                     id="name"
                                     required
@@ -76,8 +76,8 @@ export default function CustomersEdit({ customer, duplicateWarning }: Props) {
 
                             <div className="grid gap-2">
                                 <Label htmlFor="email">
-                                    E-mail{' '}
-                                    <span className="text-muted-foreground">(facultatif)</span>
+                                    Email{' '}
+                                    <span className="text-muted-foreground">(optional)</span>
                                 </Label>
                                 <Input
                                     id="email"
@@ -90,8 +90,8 @@ export default function CustomersEdit({ customer, duplicateWarning }: Props) {
 
                             <div className="grid gap-2">
                                 <Label htmlFor="phone">
-                                    Téléphone{' '}
-                                    <span className="text-muted-foreground">(facultatif)</span>
+                                    Phone{' '}
+                                    <span className="text-muted-foreground">(optional)</span>
                                 </Label>
                                 <Input
                                     id="phone"
@@ -103,8 +103,8 @@ export default function CustomersEdit({ customer, duplicateWarning }: Props) {
 
                             <div className="grid gap-2">
                                 <Label htmlFor="address">
-                                    Adresse{' '}
-                                    <span className="text-muted-foreground">(facultatif)</span>
+                                    Address{' '}
+                                    <span className="text-muted-foreground">(optional)</span>
                                 </Label>
                                 <Input
                                     id="address"
@@ -116,8 +116,8 @@ export default function CustomersEdit({ customer, duplicateWarning }: Props) {
 
                             <div className="grid gap-2">
                                 <Label htmlFor="notes">
-                                    Notes internes{' '}
-                                    <span className="text-muted-foreground">(facultatif)</span>
+                                    Internal notes{' '}
+                                    <span className="text-muted-foreground">(optional)</span>
                                 </Label>
                                 <Textarea
                                     id="notes"
@@ -142,27 +142,27 @@ export default function CustomersEdit({ customer, duplicateWarning }: Props) {
                                     htmlFor="photo_consent"
                                     className="font-normal text-muted-foreground"
                                 >
-                                    J'autorise la prise de photos avant/après des
-                                    zones nettoyées, pour vérifier le travail
-                                    effectué.
+                                    I authorize before/after photos of
+                                    cleaned areas to be taken, to verify the
+                                    work performed.
                                 </Label>
                             </div>
 
                             <div className="space-y-3 rounded-md border p-4">
                                 <div className="flex items-center justify-between gap-2">
-                                    <Label>Accès à l'espace client</Label>
+                                    <Label>Client portal access</Label>
                                     <CustomerPortalStatusBadge status={customer.portal_status ?? 'not_invited'} />
                                 </div>
 
                                 <p className="text-sm text-muted-foreground">
                                     {customer.portal_status === 'active' &&
-                                        "Ce client peut se connecter sur /client/login avec son e-mail pour suivre ses propres missions, contrats et factures."}
+                                        'This customer can sign in at /client/login with their email to track their own jobs, contracts and invoices.'}
                                     {customer.portal_status === 'invited' &&
-                                        "Un e-mail d'invitation a été envoyé. Le client peut l'utiliser pour définir son mot de passe et se connecter."}
+                                        'An invitation email was sent. The customer can use it to set their own password and sign in.'}
                                     {(customer.portal_status === undefined || customer.portal_status === 'not_invited') &&
                                         (customer.email
-                                            ? "Aucune invitation n'a encore été envoyée."
-                                            : "Ajoutez une adresse e-mail pour inviter ce client à l'espace client.")}
+                                            ? 'No invitation has been sent yet.'
+                                            : 'Add an email address to invite this customer to the client portal.')}
                                 </p>
 
                                 {customer.portal_status !== 'active' && customer.can.resend_invitation && (
@@ -174,7 +174,7 @@ export default function CustomersEdit({ customer, duplicateWarning }: Props) {
                                         onClick={resendInvitation}
                                         data-test="resend-invitation-button"
                                     >
-                                        {customer.portal_status === 'invited' ? "Renvoyer l'invitation" : "Envoyer l'invitation"}
+                                        {customer.portal_status === 'invited' ? 'Resend invitation' : 'Send invitation'}
                                     </Button>
                                 )}
                             </div>
@@ -182,11 +182,11 @@ export default function CustomersEdit({ customer, duplicateWarning }: Props) {
                             {duplicateWarning && duplicateWarning.matches.length > 0 && (
                                 <Alert className="border-warning/40 bg-warning/5">
                                     <TriangleAlert className="text-warning" />
-                                    <AlertTitle>Doublon client potentiel</AlertTitle>
+                                    <AlertTitle>Potential duplicate customer</AlertTitle>
                                     <AlertDescription>
                                         <p>
-                                            Un autre client existant partage le même e-mail ou
-                                            numéro de téléphone :
+                                            Another existing customer shares the same email or
+                                            phone number:
                                         </p>
                                         <ul className="list-inside list-disc">
                                             {duplicateWarning.matches.map((match) => (
@@ -203,7 +203,7 @@ export default function CustomersEdit({ customer, duplicateWarning }: Props) {
                                             disabled={form.processing}
                                             onClick={() => submit(true)}
                                         >
-                                            Enregistrer quand même
+                                            Save anyway
                                         </Button>
                                     </AlertDescription>
                                 </Alert>
@@ -212,10 +212,10 @@ export default function CustomersEdit({ customer, duplicateWarning }: Props) {
                             <div className="flex items-center gap-4">
                                 <Button type="submit" disabled={form.processing}>
                                     {form.processing && <Spinner />}
-                                    Enregistrer
+                                    Save
                                 </Button>
                                 <Button variant="ghost" type="button" asChild>
-                                    <Link href={index()}>Annuler</Link>
+                                    <Link href={index()}>Cancel</Link>
                                 </Button>
                             </div>
                         </form>
@@ -228,7 +228,7 @@ export default function CustomersEdit({ customer, duplicateWarning }: Props) {
 
 CustomersEdit.layout = {
     breadcrumbs: [
-        { title: 'Clients', href: index() },
-        { title: 'Modifier', href: '#' },
+        { title: 'Customers', href: index() },
+        { title: 'Edit', href: '#' },
     ],
 };

@@ -18,15 +18,15 @@ export default function Profile() {
 
     return (
         <>
-            <Head title="Profil" />
+            <Head title="Profile" />
 
-            <h1 className="sr-only">Paramètres du profil</h1>
+            <h1 className="sr-only">Profile settings</h1>
 
             <div className="space-y-6">
                 <Heading
                     variant="small"
-                    title="Profil"
-                    description="Mettez à jour votre nom et votre adresse e-mail"
+                    title="Profile"
+                    description="Update your name and email address"
                 />
 
                 <Form
@@ -39,7 +39,7 @@ export default function Profile() {
                     {({ processing, errors }) => (
                         <>
                             <div className="grid gap-2">
-                                <Label htmlFor="name">Nom</Label>
+                                <Label htmlFor="name">Name</Label>
 
                                 <Input
                                     id="name"
@@ -48,7 +48,7 @@ export default function Profile() {
                                     name="name"
                                     required
                                     autoComplete="name"
-                                    placeholder="Nom complet"
+                                    placeholder="Full name"
                                 />
 
                                 <InputError
@@ -58,7 +58,7 @@ export default function Profile() {
                             </div>
 
                             <div className="grid gap-2">
-                                <Label htmlFor="email">Adresse e-mail</Label>
+                                <Label htmlFor="email">Email address</Label>
 
                                 <Input
                                     id="email"
@@ -68,7 +68,7 @@ export default function Profile() {
                                     name="email"
                                     required
                                     autoComplete="username"
-                                    placeholder="Adresse e-mail"
+                                    placeholder="Email address"
                                 />
 
                                 <InputError
@@ -82,7 +82,7 @@ export default function Profile() {
                                     disabled={processing}
                                     data-test="update-profile-button"
                                 >
-                                    Enregistrer
+                                    Save
                                 </Button>
                             </div>
                         </>
@@ -98,7 +98,7 @@ export default function Profile() {
 Profile.layout = {
     breadcrumbs: [
         {
-            title: 'Profil',
+            title: 'Profile',
             href: edit(),
         },
     ],

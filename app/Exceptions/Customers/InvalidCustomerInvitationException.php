@@ -15,6 +15,6 @@ class InvalidCustomerInvitationException extends RuntimeException
 {
     public function __construct()
     {
-        parent::__construct("Ce lien d'invitation n'est plus valable.");
+        parent::__construct('This invitation link is no longer valid.');
     }
 }

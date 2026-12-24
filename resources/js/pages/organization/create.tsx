@@ -43,7 +43,7 @@ export default function CreateOrganization() {
 
     return (
         <>
-            <Head title="Créez votre organisation" />
+            <Head title="Create your organization" />
 
             <Form
                 {...OrganizationCreationController.store.form()}
@@ -52,7 +52,7 @@ export default function CreateOrganization() {
                 {({ processing, errors }) => (
                     <>
                         <div className="grid gap-2">
-                            <Label htmlFor="name">Nom de l'entreprise</Label>
+                            <Label htmlFor="name">Business name</Label>
                             <Input
                                 id="name"
                                 name="name"
@@ -64,7 +64,7 @@ export default function CreateOrganization() {
                         </div>
 
                         <div className="grid gap-2">
-                            <Label htmlFor="email">E-mail de l'entreprise</Label>
+                            <Label htmlFor="email">Business email</Label>
                             <Input
                                 id="email"
                                 type="email"
@@ -77,9 +77,9 @@ export default function CreateOrganization() {
 
                         <div className="grid gap-2">
                             <Label htmlFor="phone">
-                                Téléphone{' '}
+                                Phone{' '}
                                 <span className="text-muted-foreground">
-                                    (facultatif)
+                                    (optional)
                                 </span>
                             </Label>
                             <Input id="phone" name="phone" />
@@ -88,9 +88,9 @@ export default function CreateOrganization() {
 
                         <div className="grid gap-2">
                             <Label htmlFor="address">
-                                Adresse{' '}
+                                Address{' '}
                                 <span className="text-muted-foreground">
-                                    (facultatif)
+                                    (optional)
                                 </span>
                             </Label>
                             <Input id="address" name="address" />
@@ -99,7 +99,7 @@ export default function CreateOrganization() {
 
                         <div className="grid grid-cols-2 gap-4">
                             <div className="grid gap-2">
-                                <Label htmlFor="country_code">Pays</Label>
+                                <Label htmlFor="country_code">Country</Label>
                                 <NativeSelect
                                     id="country_code"
                                     name="country_code"
@@ -112,7 +112,7 @@ export default function CreateOrganization() {
                                     }
                                 >
                                     <option value="" disabled>
-                                        Sélectionnez un pays
+                                        Select a country
                                     </option>
                                     {COUNTRIES.map((country) => (
                                         <option
@@ -126,14 +126,14 @@ export default function CreateOrganization() {
                                 <InputError message={errors.country_code} />
                             </div>
                             <div className="grid gap-2">
-                                <Label htmlFor="city">Ville</Label>
+                                <Label htmlFor="city">City</Label>
                                 <Input id="city" name="city" required />
                                 <InputError message={errors.city} />
                             </div>
                         </div>
 
                         <div className="grid gap-2">
-                            <Label htmlFor="timezone">Fuseau horaire</Label>
+                            <Label htmlFor="timezone">Time zone</Label>
                             <NativeSelect
                                 id="timezone"
                                 name="timezone"
@@ -144,7 +144,7 @@ export default function CreateOrganization() {
                                 }
                             >
                                 <option value="" disabled>
-                                    Sélectionnez un fuseau horaire
+                                    Select a time zone
                                 </option>
                                 {timezoneOptions.map((option) => (
                                     <option
@@ -156,18 +156,18 @@ export default function CreateOrganization() {
                                 ))}
                             </NativeSelect>
                             <p className="text-sm text-muted-foreground">
-                                Tous les rendez-vous de cette organisation sont
-                                affichés dans ce fuseau horaire, quel que soit
-                                l'emplacement physique de chaque membre de l'équipe.
+                                All jobs for this organization are
+                                displayed in this time zone, regardless of where
+                                each team member is physically located.
                                 {selectedCountry &&
                                     selectedCountry.timezones.length > 1 &&
-                                    ' Ce pays s’étend sur plusieurs fuseaux horaires — choisissez celui qui correspond à votre ville.'}
+                                    ' This country spans several time zones — pick the one matching your city.'}
                             </p>
                             <InputError message={errors.timezone} />
                         </div>
 
                         <div className="grid gap-2">
-                            <Label htmlFor="currency">Devise</Label>
+                            <Label htmlFor="currency">Currency</Label>
                             <NativeSelect
                                 id="currency"
                                 name="currency"
@@ -178,7 +178,7 @@ export default function CreateOrganization() {
                                 }
                             >
                                 <option value="" disabled>
-                                    Sélectionnez une devise
+                                    Select a currency
                                 </option>
                                 {ALL_CURRENCY_CODES.map((code) => (
                                     <option key={code} value={code}>
@@ -187,20 +187,20 @@ export default function CreateOrganization() {
                                 ))}
                             </NativeSelect>
                             <p className="text-sm text-muted-foreground">
-                                Suggérée à partir de votre pays — modifiable à
-                                tout moment dans les paramètres de votre
-                                organisation. Ce n'est jamais la devise de votre
-                                abonnement ServiceFlow lui-même, toujours
-                                facturé en USD via Paddle.
+                                Suggested from your country — change it any
+                                time in your organization settings. This is
+                                never the currency of your ServiceFlow
+                                subscription itself, which is always billed in
+                                USD through Paddle.
                             </p>
                             <InputError message={errors.currency} />
                         </div>
 
                         <div className="grid gap-2">
                             <Label htmlFor="postal_code">
-                                Code postal{' '}
+                                Postal code{' '}
                                 <span className="text-muted-foreground">
-                                    (facultatif)
+                                    (optional)
                                 </span>
                             </Label>
                             <Input id="postal_code" name="postal_code" />
@@ -214,7 +214,7 @@ export default function CreateOrganization() {
                             data-test="create-organization-button"
                         >
                             {processing && <Spinner />}
-                            Créer mon organisation
+                            Create my organization
                         </Button>
                     </>
                 )}
@@ -224,6 +224,6 @@ export default function CreateOrganization() {
 }
 
 CreateOrganization.layout = {
-    title: 'Créez votre organisation',
-    description: 'Vous en deviendrez automatiquement le propriétaire',
+    title: 'Create your organization',
+    description: "You'll automatically become the owner of this organization",
 };

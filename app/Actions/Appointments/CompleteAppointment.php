@@ -32,7 +32,7 @@ class CompleteAppointment
             AppointmentStatus::Completed,
             $actor,
             'appointment.completed',
-            'terminée',
+            'completed',
             // Horodatage réel, fixé côté serveur — même garde défensive que `StartAppointment`.
             extraAttributes: fn (Appointment $locked) => ['completed_at' => $locked->completed_at ?? now()],
             comment: $notes,

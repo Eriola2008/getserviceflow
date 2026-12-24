@@ -20,7 +20,7 @@ class DeleteAppointmentPhoto
                 'action' => 'appointment.photo_deleted',
                 'subject_type' => Appointment::class,
                 'subject_id' => $photo->appointment_id,
-                'description' => "Photo « {$photo->original_filename} » supprimée par {$actor->name}",
+                'description' => "Photo \"{$photo->original_filename}\" deleted by {$actor->name}",
             ]);
 
             $photo->delete();

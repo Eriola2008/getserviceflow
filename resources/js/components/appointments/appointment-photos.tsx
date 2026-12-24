@@ -123,12 +123,12 @@ function BeforeAfterSlot({
                         data-test={`capture-${photoType}-photo-${appointmentId}`}
                     >
                         {uploading ? <Spinner /> : <Camera className="size-6" />}
-                        <span className="text-xs">Prendre une photo</span>
+                        <span className="text-xs">Take photo</span>
                     </Button>
                 </div>
             ) : (
                 <div className="flex aspect-square w-full items-center justify-center rounded-md border border-dashed text-xs text-muted-foreground">
-                    Pas encore prise
+                    Not taken yet
                 </div>
             )}
         </div>
@@ -192,8 +192,8 @@ export function AppointmentPhotos({ appointmentId, photos, canUpload }: Props) {
             {canUpload && (!beforePhoto || !afterPhoto) && (
                 <p className="flex items-start gap-2 rounded-md border border-dashed p-3 text-sm text-muted-foreground">
                     <ShieldAlert className="mt-0.5 size-4 shrink-0" />
-                    Photographiez uniquement la pièce nettoyée. Ne photographiez
-                    jamais les chambres, les personnes ou les effets personnels.
+                    Photograph only the room you cleaned. Never photograph
+                    bedrooms, people, or personal belongings.
                 </p>
             )}
 
@@ -203,14 +203,14 @@ export function AppointmentPhotos({ appointmentId, photos, canUpload }: Props) {
                     photoType="before"
                     photo={beforePhoto}
                     canUpload={canUpload}
-                    label="Avant"
+                    label="Before"
                 />
                 <BeforeAfterSlot
                     appointmentId={appointmentId}
                     photoType="after"
                     photo={afterPhoto}
                     canUpload={canUpload}
-                    label="Après"
+                    label="After"
                 />
             </div>
 
@@ -234,14 +234,14 @@ export function AppointmentPhotos({ appointmentId, photos, canUpload }: Props) {
                             onClick={() => inputRef.current?.click()}
                         >
                             {uploading ? <Spinner /> : <Camera />}
-                            Ajouter d'autres photos
+                            Add other photos
                         </Button>
                     </div>
                 )}
 
                 {otherPhotos.length === 0 && (
                     <p className="text-sm text-muted-foreground">
-                        Aucune autre photo.
+                        No other photos.
                     </p>
                 )}
 
@@ -271,7 +271,7 @@ export function AppointmentPhotos({ appointmentId, photos, canUpload }: Props) {
                                         data-test={`delete-photo-${photo.id}`}
                                     >
                                         <Trash2 className="size-3.5" />
-                                        <span className="sr-only">Supprimer</span>
+                                        <span className="sr-only">Delete</span>
                                     </Button>
                                 )}
                             </div>
@@ -283,18 +283,18 @@ export function AppointmentPhotos({ appointmentId, photos, canUpload }: Props) {
             <Dialog open={pendingDelete !== null} onOpenChange={(open) => !open && setPendingDelete(null)}>
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>Supprimer cette photo ?</DialogTitle>
-                        <DialogDescription>Cette action est définitive.</DialogDescription>
+                        <DialogTitle>Delete this photo?</DialogTitle>
+                        <DialogDescription>This action is permanent.</DialogDescription>
                     </DialogHeader>
                     <DialogFooter className="gap-2">
                         <DialogClose asChild>
                             <Button variant="secondary" type="button">
-                                Retour
+                                Back
                             </Button>
                         </DialogClose>
                         <Button variant="destructive" disabled={deleting} onClick={confirmDelete}>
                             {deleting && <Spinner />}
-                            Supprimer
+                            Delete
                         </Button>
                     </DialogFooter>
                 </DialogContent>

@@ -27,11 +27,11 @@ import { Textarea } from '@/components/ui/textarea';
 import type { Invoice, PaymentMethodValue } from '@/types';
 
 const PAYMENT_METHOD_LABELS: Record<PaymentMethodValue, string> = {
-    cash: 'Espèces',
-    bank_transfer: 'Virement bancaire',
-    cheque: 'Chèque',
+    cash: 'Cash',
+    bank_transfer: 'Bank transfer',
+    cheque: 'Cheque',
     mobile_money: 'Mobile Money',
-    other: 'Autre',
+    other: 'Other',
 };
 
 export function RecordPaymentDialog({ invoice }: { invoice: Invoice }) {
@@ -84,7 +84,7 @@ export function RecordPaymentDialog({ invoice }: { invoice: Invoice }) {
                     data-test={`record-payment-${invoice.id}`}
                 >
                     <CircleDollarSign />
-                    Enregistrer un paiement
+                    Record a payment
                 </Button>
             </DialogTrigger>
             <DialogContent>
@@ -96,15 +96,15 @@ export function RecordPaymentDialog({ invoice }: { invoice: Invoice }) {
                     className="space-y-4"
                 >
                     <DialogHeader>
-                        <DialogTitle>Enregistrer un paiement</DialogTitle>
+                        <DialogTitle>Record a payment</DialogTitle>
                         <DialogDescription>
-                            Solde restant dû : {invoice.balance_due}{' '}
+                            Remaining balance due: {invoice.balance_due}{' '}
                             {invoice.currency}
                         </DialogDescription>
                     </DialogHeader>
 
                     <div className="grid gap-2">
-                        <Label htmlFor="amount">Montant</Label>
+                        <Label htmlFor="amount">Amount</Label>
                         <Input
                             id="amount"
                             type="number"
@@ -121,7 +121,7 @@ export function RecordPaymentDialog({ invoice }: { invoice: Invoice }) {
 
                     <div className="grid gap-2">
                         <Label htmlFor="payment_method">
-                            Méthode de paiement
+                            Payment method
                         </Label>
                         <Select
                             value={form.data.payment_method}
@@ -151,7 +151,7 @@ export function RecordPaymentDialog({ invoice }: { invoice: Invoice }) {
                     </div>
 
                     <div className="grid gap-2">
-                        <Label htmlFor="paid_at">Date du paiement</Label>
+                        <Label htmlFor="paid_at">Payment date</Label>
                         <Input
                             id="paid_at"
                             type="date"
@@ -167,9 +167,9 @@ export function RecordPaymentDialog({ invoice }: { invoice: Invoice }) {
 
                     <div className="grid gap-2">
                         <Label htmlFor="payment_reference">
-                            Référence{' '}
+                            Reference{' '}
                             <span className="text-muted-foreground">
-                                (facultatif)
+                                (optional)
                             </span>
                         </Label>
                         <Input
@@ -189,7 +189,7 @@ export function RecordPaymentDialog({ invoice }: { invoice: Invoice }) {
                         <Label htmlFor="notes">
                             Note{' '}
                             <span className="text-muted-foreground">
-                                (facultatif)
+                                (optional)
                             </span>
                         </Label>
                         <Textarea
@@ -205,7 +205,7 @@ export function RecordPaymentDialog({ invoice }: { invoice: Invoice }) {
                     <DialogFooter className="gap-2">
                         <Button type="submit" disabled={form.processing}>
                             {form.processing && <Spinner />}
-                            Enregistrer
+                            Record
                         </Button>
                     </DialogFooter>
                 </form>

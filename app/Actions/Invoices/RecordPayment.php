@@ -55,7 +55,7 @@ class RecordPayment
                 'action' => 'payment.recorded',
                 'subject_type' => Payment::class,
                 'subject_id' => $payment->id,
-                'description' => "Paiement de {$payment->amount} {$payment->currency} enregistré sur la facture {$locked->invoice_number} par {$actor->name}",
+                'description' => "Payment of {$payment->amount} {$payment->currency} recorded on invoice {$locked->invoice_number} by {$actor->name}",
             ]);
 
             if (bccomp($locked->amountPaid(), (string) $locked->total_amount, 2) >= 0) {
@@ -67,7 +67,7 @@ class RecordPayment
                     'action' => 'invoice.paid',
                     'subject_type' => Invoice::class,
                     'subject_id' => $locked->id,
-                    'description' => "Facture {$locked->invoice_number} intégralement payée",
+                    'description' => "Invoice {$locked->invoice_number} fully paid",
                 ]);
             }
 

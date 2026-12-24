@@ -15,6 +15,6 @@ class CustomerEmailAlreadyActiveException extends RuntimeException
 {
     public function __construct()
     {
-        parent::__construct('Cette adresse e-mail est déjà utilisée par un autre compte client actif.');
+        parent::__construct('This email address is already used by another active customer account.');
     }
 }

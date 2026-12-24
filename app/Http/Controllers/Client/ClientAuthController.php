@@ -33,7 +33,7 @@ class ClientAuthController extends Controller
 
         if (! Auth::guard('customer')->attempt($credentials, $request->boolean('remember'))) {
             throw ValidationException::withMessages([
-                'email' => 'Ces identifiants ne correspondent à aucun compte.',
+                'email' => __('These credentials do not match our records.'),
             ]);
         }
 

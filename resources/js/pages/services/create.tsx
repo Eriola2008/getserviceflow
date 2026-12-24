@@ -32,12 +32,12 @@ export default function ServicesCreate({ defaultCurrency }: Props) {
 
     return (
         <>
-            <Head title="Ajouter un service" />
+            <Head title="Add a service" />
 
             <div className="space-y-6">
                 <Heading
-                    title="Ajouter un service"
-                    description="Ajouter un service à votre catalogue"
+                    title="Add a service"
+                    description="Add a service to your catalog"
                 />
 
                 <Card className="max-w-xl">
@@ -50,7 +50,7 @@ export default function ServicesCreate({ defaultCurrency }: Props) {
                             className="space-y-6"
                         >
                             <div className="grid gap-2">
-                                <Label htmlFor="name">Nom</Label>
+                                <Label htmlFor="name">Name</Label>
                                 <Input
                                     id="name"
                                     required
@@ -64,7 +64,7 @@ export default function ServicesCreate({ defaultCurrency }: Props) {
                             <div className="grid gap-2">
                                 <Label htmlFor="description">
                                     Description{' '}
-                                    <span className="text-muted-foreground">(facultatif)</span>
+                                    <span className="text-muted-foreground">(optional)</span>
                                 </Label>
                                 <Textarea
                                     id="description"
@@ -78,7 +78,7 @@ export default function ServicesCreate({ defaultCurrency }: Props) {
 
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="grid gap-2">
-                                    <Label htmlFor="default_price">Prix par défaut</Label>
+                                    <Label htmlFor="default_price">Default price</Label>
                                     <Input
                                         id="default_price"
                                         type="number"
@@ -94,7 +94,7 @@ export default function ServicesCreate({ defaultCurrency }: Props) {
                                 </div>
 
                                 <div className="grid gap-2">
-                                    <Label htmlFor="currency">Devise</Label>
+                                    <Label htmlFor="currency">Currency</Label>
                                     <Input
                                         id="currency"
                                         required
@@ -114,7 +114,7 @@ export default function ServicesCreate({ defaultCurrency }: Props) {
 
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="grid gap-2">
-                                    <Label htmlFor="default_tax_rate">Taux de taxe (%)</Label>
+                                    <Label htmlFor="default_tax_rate">Tax rate (%)</Label>
                                     <Input
                                         id="default_tax_rate"
                                         type="number"
@@ -132,7 +132,7 @@ export default function ServicesCreate({ defaultCurrency }: Props) {
 
                                 <div className="grid gap-2">
                                     <Label htmlFor="estimated_duration_minutes">
-                                        Durée estimée (minutes)
+                                        Estimated duration (minutes)
                                     </Label>
                                     <Input
                                         id="estimated_duration_minutes"
@@ -162,16 +162,16 @@ export default function ServicesCreate({ defaultCurrency }: Props) {
                                         form.setData('is_active', checked === true)
                                     }
                                 />
-                                <Label htmlFor="is_active">Actif dès sa création</Label>
+                                <Label htmlFor="is_active">Active as soon as it's created</Label>
                             </div>
 
                             <div className="flex items-center gap-4">
                                 <Button type="submit" disabled={form.processing}>
                                     {form.processing && <Spinner />}
-                                    Créer le service
+                                    Create service
                                 </Button>
                                 <Button variant="ghost" type="button" asChild>
-                                    <Link href={index()}>Annuler</Link>
+                                    <Link href={index()}>Cancel</Link>
                                 </Button>
                             </div>
                         </form>
@@ -185,6 +185,6 @@ export default function ServicesCreate({ defaultCurrency }: Props) {
 ServicesCreate.layout = {
     breadcrumbs: [
         { title: 'Services', href: index() },
-        { title: 'Ajouter', href: '#' },
+        { title: 'Add', href: '#' },
     ],
 };

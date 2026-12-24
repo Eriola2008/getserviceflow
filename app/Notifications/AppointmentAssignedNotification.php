@@ -31,18 +31,18 @@ class AppointmentAssignedNotification extends Notification
     {
         $organization = $this->appointment->organization;
         $timezone = $organization?->timezone ?? 'UTC';
-        $when = $this->appointment->scheduled_start_at->copy()->setTimezone($timezone)->locale('fr')->isoFormat('dddd D MMMM YYYY [à] HH:mm');
+        $when = $this->appointment->scheduled_start_at->copy()->setTimezone($timezone)->isoFormat('dddd, MMMM D, YYYY [at] h:mm A');
 
         $message = (new MailMessage)
-            ->subject('Nouvelle mission affectée')
-            ->greeting('Bonjour,')
-            ->line("Vous avez été affecté(e) à la mission « {$this->appointment->title} », prévue le {$when}.");
+            ->subject('New job assigned to you')
+            ->greeting('Hello,')
+            ->line("You've been assigned to the job \"{$this->appointment->title}\", scheduled for {$when}.");
 
         if ($this->appointment->customer !== null) {
-            $message->line("Client : {$this->appointment->customer->name}");
+            $message->line("Client: {$this->appointment->customer->name}");
         }
 
-        return $message->action('Voir la mission', route('appointments.edit', $this->appointment));
+        return $message->action('View the job', route('appointments.edit', $this->appointment));
     }
 
     /**
@@ -51,8 +51,8 @@ class AppointmentAssignedNotification extends Notification
     public function toArray(object $notifiable): array
     {
         return [
-            'title' => 'Nouvelle mission affectée',
-            'body' => "Vous avez été affecté(e) à « {$this->appointment->title} ».",
+            'title' => 'New job assigned',
+            'body' => "You've been assigned to \"{$this->appointment->title}\".",
             'url' => route('appointments.edit', $this->appointment),
         ];
     }

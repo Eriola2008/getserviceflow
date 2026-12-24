@@ -17,7 +17,7 @@ class AppointmentLimitExceededException extends RuntimeException
     public function __construct(public readonly SubscriptionPlan $plan, public readonly int $limit)
     {
         parent::__construct(
-            "Vous avez atteint la limite de {$limit} missions de l'offre {$plan->label()} pour cette période de facturation. Changez de formule pour en faire plus.",
+            "You’ve reached the {$plan->label()} plan’s limit of {$limit} jobs for this billing period. Upgrade for more.",
         );
     }
 }

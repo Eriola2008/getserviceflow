@@ -13,6 +13,6 @@ class InvitationEmailMismatchException extends RuntimeException
 {
     public function __construct()
     {
-        parent::__construct('Cette invitation a été envoyée à une autre adresse e-mail que celle avec laquelle vous êtes connecté.');
+        parent::__construct('This invitation was sent to a different email address than the one you are signed in with.');
     }
 }

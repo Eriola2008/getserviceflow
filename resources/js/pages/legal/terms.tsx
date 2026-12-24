@@ -2,85 +2,81 @@ import LegalPageLayout from '@/components/legal/legal-page-layout';
 
 export default function TermsOfService() {
     return (
-        <LegalPageLayout title="Conditions d'utilisation" lastUpdated="24 décembre 2026">
+        <LegalPageLayout title="Terms of Service" lastUpdated="December 22, 2026">
             <p>
-                Les présentes conditions d'utilisation (« Conditions ») régissent votre utilisation
-                de ServiceFlow, exploité par Abiola Romdone Eriola (« nous », « notre »), basé à
-                Porto-Novo, Bénin. En créant un compte, vous acceptez ces Conditions.
+                These Terms of Service ("Terms") govern your use of ServiceFlow, operated by
+                Abiola Romdone Eriola ("we", "us", "our"), based in Porto-Novo, Benin. By creating
+                an account, you agree to these Terms.
             </p>
 
-            <h2>Le service</h2>
+            <h2>The service</h2>
             <p>
-                ServiceFlow est une plateforme logicielle qui aide les entreprises de nettoyage
-                professionnel à organiser leurs clients, leur équipe, leurs missions, leurs
-                checklists, leurs factures et leurs paiements en un seul endroit.
+                ServiceFlow is a software platform that helps professional cleaning companies
+                organize their clients, team, jobs, checklists, invoices and payments in
+                one place.
             </p>
 
-            <h2>Votre compte</h2>
+            <h2>Your account</h2>
             <p>
-                Vous êtes responsable de l'exactitude des informations que vous fournissez et de la
-                sécurité de vos identifiants de connexion. Vous êtes responsable des données que
-                vous et votre équipe saisissez dans ServiceFlow concernant vos propres clients et
-                votre activité.
+                You're responsible for the accuracy of the information you provide and for keeping
+                your login credentials secure. You're responsible for the data you and your team
+                enter into ServiceFlow about your own clients and business.
             </p>
 
-            <h2>Abonnement, facturation et renouvellement automatique</h2>
+            <h2>Subscription, billing and auto-renewal</h2>
             <ul>
                 <li>
-                    Les nouvelles organisations bénéficient d'un essai gratuit de 14 jours de la
-                    formule choisie, disponible une seule fois par personne.
+                    New organizations get a 14-day free trial of their chosen plan, available once
+                    per person.
                 </li>
                 <li>
-                    Les offres payantes (Starter, Growth, Pro) sont facturées en dollars américains
-                    par Paddle.com, notre prestataire de paiement et revendeur officiel, pour une
-                    période de 1, 3 ou 6 mois que vous choisissez.
+                    Paid plans (Starter, Growth, Pro) are billed in US Dollars by Paddle.com, our
+                    payment provider and merchant of record, for a 1, 3, or 6-month period that you
+                    choose.
                 </li>
                 <li>
-                    Votre abonnement se renouvelle automatiquement à la fin de chaque période, au
-                    prix affiché pour cette offre et cette durée à ce moment-là, jusqu'à annulation.
+                    Your subscription renews automatically at the end of each period, at the price
+                    shown for that plan and duration at the time, until you cancel.
                 </li>
                 <li>
-                    Vous pouvez annuler à tout moment depuis la page Facturation de votre compte.
-                    L'annulation arrête les renouvellements futurs ; vous conservez l'accès pour la
-                    période déjà payée.
+                    You can cancel anytime from the Billing page in your account. Cancelling stops
+                    future renewals; you keep access for the period you've already paid for.
                 </li>
             </ul>
             <p>
-                Consultez notre <a href="/refund-policy">politique de remboursement</a> pour savoir
-                comment fonctionnent les remboursements.
+                See our <a href="/refund-policy">Refund Policy</a> for how refunds work.
             </p>
 
-            <h2>Utilisation acceptable</h2>
+            <h2>Acceptable use</h2>
             <p>
-                Vous vous engagez à n'utiliser ServiceFlow qu'à des fins professionnelles légales,
-                et à ne pas détourner, tenter de perturber, ou accéder sans autorisation au service
-                ou à d'autres comptes.
+                You agree to use ServiceFlow only for lawful business purposes, and not to misuse,
+                attempt to disrupt, or gain unauthorized access to the service or other accounts.
             </p>
 
-            <h2>Vos données</h2>
+            <h2>Your data</h2>
             <p>
-                Vous êtes propriétaire des données professionnelles que vous saisissez dans
-                ServiceFlow. Nous ne les traitons que pour vous fournir le service, comme décrit
-                dans notre <a href="/privacy">politique de confidentialité</a>.
+                You own the business data you enter into ServiceFlow. We process it only to
+                provide the service to you, as described in our{' '}
+                <a href="/privacy">Privacy Policy</a>.
             </p>
 
-            <h2>Disponibilité du service</h2>
+            <h2>Service availability</h2>
             <p>
-                Nous nous efforçons de maintenir ServiceFlow disponible en permanence, mais nous ne
-                garantissons pas un accès ininterrompu et ne sommes pas responsables des pertes
-                causées par une indisponibilité temporaire, dans toute la mesure permise par la loi.
+                We aim to keep ServiceFlow available at all times, but we don't guarantee
+                uninterrupted access and aren't liable for losses caused by temporary
+                unavailability, to the fullest extent permitted by law.
             </p>
 
-            <h2>Modifications de ces Conditions</h2>
+            <h2>Changes to these Terms</h2>
             <p>
-                Nous pouvons mettre à jour ces Conditions de temps à autre. Nous actualiserons alors
-                la date en haut de cette page, et la poursuite de l'utilisation de ServiceFlow après
-                une modification signifie que vous acceptez les Conditions mises à jour.
+                We may update these Terms from time to time. We'll update the date at the top of
+                this page when we do, and continued use of ServiceFlow after a change means you
+                accept the updated Terms.
             </p>
 
-            <h2>Nous contacter</h2>
+            <h2>Contact us</h2>
             <p>
-                Des questions sur ces Conditions ? Écrivez-nous à{' '}
+                Questions about these Terms? Email us at{' '}
                 <a href="mailto:support@getserviceflow.shop">support@getserviceflow.shop</a>.
             </p>
         </LegalPageLayout>

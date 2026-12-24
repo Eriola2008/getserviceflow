@@ -39,9 +39,9 @@ type Props = {
 };
 
 const STATUS_TABS: { value: string; label: string }[] = [
-    { value: 'active', label: 'Actifs' },
-    { value: 'inactive', label: 'Inactifs' },
-    { value: 'all', label: 'Tous' },
+    { value: 'active', label: 'Active' },
+    { value: 'inactive', label: 'Inactive' },
+    { value: 'all', label: 'All' },
 ];
 
 export default function ServicesIndex({ services, filters, can }: Props) {
@@ -79,13 +79,13 @@ export default function ServicesIndex({ services, filters, can }: Props) {
                 <div className="flex flex-wrap items-start justify-between gap-4">
                     <Heading
                         title="Services"
-                        description="Le catalogue de services de votre organisation"
+                        description="Your organization's service catalog"
                     />
                     {can.create && (
                         <Button asChild>
                             <Link href={create()}>
                                 <Plus />
-                                Ajouter un service
+                                Add a service
                             </Link>
                         </Button>
                     )}
@@ -114,7 +114,7 @@ export default function ServicesIndex({ services, filters, can }: Props) {
                         <Input
                             value={search}
                             onChange={(event) => setSearch(event.target.value)}
-                            placeholder="Nom du service..."
+                            placeholder="Service name..."
                             className="pl-8"
                         />
                     </div>
@@ -131,11 +131,11 @@ export default function ServicesIndex({ services, filters, can }: Props) {
                             <Table>
                                 <TableHeader>
                                     <TableRow>
-                                        <TableHead className="pl-6">Nom</TableHead>
-                                        <TableHead>Durée</TableHead>
-                                        <TableHead>Prix</TableHead>
-                                        <TableHead>Taxe</TableHead>
-                                        <TableHead>Statut</TableHead>
+                                        <TableHead className="pl-6">Name</TableHead>
+                                        <TableHead>Duration</TableHead>
+                                        <TableHead>Price</TableHead>
+                                        <TableHead>Tax</TableHead>
+                                        <TableHead>Status</TableHead>
                                         <TableHead className="pr-6 text-right">
                                             Actions
                                         </TableHead>
@@ -149,8 +149,8 @@ export default function ServicesIndex({ services, filters, can }: Props) {
                                                 className="h-24 text-center text-muted-foreground"
                                             >
                                                 {filters.search
-                                                    ? 'Aucun service ne correspond à votre recherche.'
-                                                    : 'Aucun service pour l\'instant.'}
+                                                    ? 'No service matches your search.'
+                                                    : 'No services yet.'}
                                             </TableCell>
                                         </TableRow>
                                     )}
@@ -183,8 +183,8 @@ export default function ServicesIndex({ services, filters, can }: Props) {
                         {services.data.length === 0 && (
                             <p className="p-4 text-center text-sm text-muted-foreground xl:hidden">
                                 {filters.search
-                                    ? 'Aucun service ne correspond à votre recherche.'
-                                    : 'Aucun service pour l\'instant.'}
+                                    ? 'No service matches your search.'
+                                    : 'No services yet.'}
                             </p>
                         )}
 
@@ -201,7 +201,7 @@ export default function ServicesIndex({ services, filters, can }: Props) {
                                     <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
                                         <div>
                                             <p className="text-muted-foreground">
-                                                Durée
+                                                Duration
                                             </p>
                                             <p>
                                                 {service.estimated_duration_minutes} min
@@ -209,7 +209,7 @@ export default function ServicesIndex({ services, filters, can }: Props) {
                                         </div>
                                         <div>
                                             <p className="text-muted-foreground">
-                                                Prix
+                                                Price
                                             </p>
                                             <p>
                                                 {formatMoney(service.default_price, service.currency)}
@@ -217,7 +217,7 @@ export default function ServicesIndex({ services, filters, can }: Props) {
                                         </div>
                                         <div>
                                             <p className="text-muted-foreground">
-                                                Taxe
+                                                Tax
                                             </p>
                                             <p>{Number(service.default_tax_rate)} %</p>
                                         </div>

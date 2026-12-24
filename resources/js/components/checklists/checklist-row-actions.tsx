@@ -49,11 +49,11 @@ export function ChecklistRowActions({ checklist }: { checklist: Checklist }) {
                         <Button variant="ghost" size="icon" asChild>
                             <Link href={edit(checklist.id)}>
                                 <Pencil />
-                                <span className="sr-only">Modifier</span>
+                                <span className="sr-only">Edit</span>
                             </Link>
                         </Button>
                     </TooltipTrigger>
-                    <TooltipContent>Modifier cette checklist</TooltipContent>
+                    <TooltipContent>Edit this checklist</TooltipContent>
                 </Tooltip>
             )}
 
@@ -70,12 +70,12 @@ export function ChecklistRowActions({ checklist }: { checklist: Checklist }) {
                             >
                                 {checklist.is_active ? <Ban /> : <CheckCircle2 />}
                                 <span className="sr-only">
-                                    {checklist.is_active ? 'Désactiver' : 'Réactiver'}
+                                    {checklist.is_active ? 'Deactivate' : 'Reactivate'}
                                 </span>
                             </Button>
                         </TooltipTrigger>
                         <TooltipContent>
-                            {checklist.is_active ? 'Désactiver cette checklist' : 'Réactiver cette checklist'}
+                            {checklist.is_active ? 'Deactivate this checklist' : 'Reactivate this checklist'}
                         </TooltipContent>
                     </Tooltip>
 
@@ -84,19 +84,19 @@ export function ChecklistRowActions({ checklist }: { checklist: Checklist }) {
                             <DialogHeader>
                                 <DialogTitle>
                                     {checklist.is_active
-                                        ? `Désactiver ${checklist.name} ?`
-                                        : `Réactiver ${checklist.name} ?`}
+                                        ? `Deactivate ${checklist.name}?`
+                                        : `Reactivate ${checklist.name}?`}
                                 </DialogTitle>
                                 <DialogDescription>
                                     {checklist.is_active
-                                        ? 'Cette checklist ne pourra plus être sélectionnée pour un nouveau rapport. Les rapports déjà soumis avec elle restent entièrement consultables.'
-                                        : 'Cette checklist redevient sélectionnable pour un nouveau rapport.'}
+                                        ? "This checklist can no longer be selected for a new report. Reports already submitted using it remain fully viewable."
+                                        : 'This checklist becomes selectable again for a new report.'}
                                 </DialogDescription>
                             </DialogHeader>
                             <DialogFooter className="gap-2">
                                 <DialogClose asChild>
                                     <Button variant="secondary" type="button">
-                                        Retour
+                                        Back
                                     </Button>
                                 </DialogClose>
                                 <Button
@@ -106,7 +106,7 @@ export function ChecklistRowActions({ checklist }: { checklist: Checklist }) {
                                     data-test={`confirm-toggle-status-${checklist.id}`}
                                 >
                                     {togglingStatus && <Spinner />}
-                                    {checklist.is_active ? 'Désactiver' : 'Réactiver'}
+                                    {checklist.is_active ? 'Deactivate' : 'Reactivate'}
                                 </Button>
                             </DialogFooter>
                         </DialogContent>

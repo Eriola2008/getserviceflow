@@ -32,23 +32,23 @@ export function InstallAppButton() {
                     data-test="install-app-button"
                 >
                     <Download />
-                    <span>Installer l'application</span>
+                    <span>Install app</span>
                 </SidebarMenuButton>
             </SidebarMenuItem>
 
             <Dialog open={showIosInstructions} onOpenChange={setShowIosInstructions}>
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>Installer ServiceFlow</DialogTitle>
+                        <DialogTitle>Install ServiceFlow</DialogTitle>
                         <DialogDescription asChild>
                             <div className="space-y-3 pt-2 text-sm text-foreground">
                                 <p className="flex items-center gap-2">
                                     <Share className="size-4 shrink-0" />
-                                    1. Appuyez sur le bouton <strong>Partager</strong> dans la barre d'outils de Safari.
+                                    1. Tap the <strong>Share</strong> button in Safari's toolbar.
                                 </p>
                                 <p className="flex items-center gap-2">
                                     <SquarePlus className="size-4 shrink-0" />
-                                    2. Faites défiler puis appuyez sur <strong>Sur l'écran d'accueil</strong>.
+                                    2. Scroll down and tap <strong>Add to Home Screen</strong>.
                                 </p>
                             </div>
                         </DialogDescription>

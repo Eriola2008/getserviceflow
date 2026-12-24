@@ -21,7 +21,7 @@
 {{-- Footer --}}
 <x-slot:footer>
 <x-mail::footer>
-© {{ date('Y') }} {{ config('app.name') }}. Tous droits réservés.
+© {{ date('Y') }} {{ config('app.name') }}. All rights reserved.
 </x-mail::footer>
 </x-slot:footer>
 </x-mail::layout>

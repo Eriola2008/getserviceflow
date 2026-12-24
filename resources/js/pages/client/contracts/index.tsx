@@ -33,21 +33,21 @@ type Props = {
 export default function ClientContractsIndex({ contracts }: Props) {
     return (
         <>
-            <Head title="Contrats" />
+            <Head title="Contracts" />
 
             <div className="space-y-6">
-                <Heading title="Contrats" description="Vos contrats avec nous" />
+                <Heading title="Contracts" description="Your contracts with us" />
 
                 <Card>
                     <CardContent className="overflow-x-auto p-0">
                         <Table>
                             <TableHeader>
                                 <TableRow>
-                                    <TableHead>Titre</TableHead>
+                                    <TableHead>Title</TableHead>
                                     <TableHead>Service</TableHead>
-                                    <TableHead>Prix</TableHead>
-                                    <TableHead>Période</TableHead>
-                                    <TableHead>Statut</TableHead>
+                                    <TableHead>Price</TableHead>
+                                    <TableHead>Period</TableHead>
+                                    <TableHead>Status</TableHead>
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
@@ -57,7 +57,7 @@ export default function ClientContractsIndex({ contracts }: Props) {
                                             colSpan={5}
                                             className="py-8 text-center text-muted-foreground"
                                         >
-                                            Aucun contrat pour le moment.
+                                            No contracts yet.
                                         </TableCell>
                                     </TableRow>
                                 )}
@@ -72,7 +72,7 @@ export default function ClientContractsIndex({ contracts }: Props) {
                                             {formatCalendarDate(contract.start_date)} —{' '}
                                             {contract.end_date
                                                 ? formatCalendarDate(contract.end_date)
-                                                : 'en cours'}
+                                                : 'ongoing'}
                                         </TableCell>
                                         <TableCell>
                                             <ContractStatusBadge status={contract.status} />

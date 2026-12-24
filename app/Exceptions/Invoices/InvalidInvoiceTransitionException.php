@@ -13,6 +13,6 @@ class InvalidInvoiceTransitionException extends RuntimeException
 {
     public function __construct(public readonly InvoiceStatus $from, public readonly InvoiceStatus $to)
     {
-        parent::__construct("Le passage de « {$from->label()} » à « {$to->label()} » n'est pas autorisé.");
+        parent::__construct("Transition from \"{$from->label()}\" to \"{$to->label()}\" is not allowed.");
     }
 }
