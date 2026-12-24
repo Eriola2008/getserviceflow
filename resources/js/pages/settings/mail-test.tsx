@@ -26,34 +26,35 @@ export default function MailTest({
 
     return (
         <>
-            <Head title="Email test" />
+            <Head title="Test e-mail" />
 
-            <h1 className="sr-only">Email test</h1>
+            <h1 className="sr-only">Test e-mail</h1>
 
             <div className="space-y-6">
                 <Heading
                     variant="small"
-                    title="Email test"
-                    description="Send a real test email to confirm outgoing mail actually works"
+                    title="Test e-mail"
+                    description="Envoyez un véritable e-mail de test pour confirmer que l'envoi fonctionne réellement"
                 />
 
                 <div className="flex flex-wrap items-center gap-2 text-sm">
-                    <span className="text-muted-foreground">Active mailer:</span>
+                    <span className="text-muted-foreground">Expéditeur actif :</span>
                     <Badge variant={isLogMailer ? 'destructive' : 'success'} data-test="active-mailer-badge">
                         {mailer}
                         {host ? ` (${host})` : ''}
                     </Badge>
-                    <span className="text-muted-foreground">From:</span>
+                    <span className="text-muted-foreground">De :</span>
                     <Badge variant="outline">{fromAddress}</Badge>
                 </div>
 
                 {isLogMailer && (
                     <p className="rounded-md border border-dashed border-destructive/30 bg-destructive/5 p-3 text-sm text-muted-foreground">
-                        The <code>log</code> mailer only writes emails to the server log — nothing
-                        is ever actually sent. Set <code>MAIL_MAILER=smtp</code> in your production{' '}
-                        <code>.env</code> with a real provider (Brevo, Resend, Gmail...) before
-                        relying on password resets, invitations, appointment confirmations or
-                        invoice emails reaching anyone.
+                        L'expéditeur <code>log</code> se contente d'écrire les e-mails dans le
+                        journal du serveur — rien n'est jamais réellement envoyé. Définissez{' '}
+                        <code>MAIL_MAILER=smtp</code> dans votre <code>.env</code> de production
+                        avec un vrai fournisseur (Brevo, Resend, Gmail...) avant de compter sur les
+                        réinitialisations de mot de passe, invitations, confirmations de mission ou
+                        e-mails de facture pour atteindre qui que ce soit.
                     </p>
                 )}
 
@@ -65,7 +66,7 @@ export default function MailTest({
                     {({ processing, errors }) => (
                         <>
                             <div className="grid max-w-sm gap-2">
-                                <Label htmlFor="email">Send test email to</Label>
+                                <Label htmlFor="email">Envoyer l'e-mail de test à</Label>
                                 <Input
                                     id="email"
                                     type="email"
@@ -85,7 +86,7 @@ export default function MailTest({
                                     data-test="send-test-email-button"
                                 >
                                     {processing && <Spinner />}
-                                    Send test email
+                                    Envoyer l'e-mail de test
                                 </Button>
                             </div>
                         </>
@@ -93,9 +94,9 @@ export default function MailTest({
                 </Form>
 
                 <p className="text-sm text-muted-foreground">
-                    A successful result here only means the mailer accepted the message for
-                    delivery — always check the destination inbox (and its spam folder) to confirm
-                    it really arrived.
+                    Un résultat réussi ici signifie seulement que l'expéditeur a accepté le
+                    message pour envoi — vérifiez toujours la boîte de réception de destination
+                    (et son dossier spam) pour confirmer qu'il est bien arrivé.
                 </p>
             </div>
         </>
@@ -105,7 +106,7 @@ export default function MailTest({
 MailTest.layout = {
     breadcrumbs: [
         {
-            title: 'Email test',
+            title: 'Test e-mail',
             href: editMailTest(),
         },
     ],

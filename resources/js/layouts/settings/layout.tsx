@@ -13,17 +13,17 @@ import type { NavItem } from '@/types';
 
 const baseSidebarNavItems: NavItem[] = [
     {
-        title: 'Profile',
+        title: 'Profil',
         href: edit(),
         icon: null,
     },
     {
-        title: 'Security',
+        title: 'Sécurité',
         href: editSecurity(),
         icon: null,
     },
     {
-        title: 'Appearance',
+        title: 'Apparence',
         href: editAppearance(),
         icon: null,
     },
@@ -37,21 +37,21 @@ export default function SettingsLayout({ children }: PropsWithChildren) {
     // uniquement) — jamais affiché à un rôle qui recevrait un 403 en le suivant.
     const sidebarNavItems: NavItem[] =
         organization?.role === 'owner'
-            ? [...baseSidebarNavItems, { title: 'Email test', href: editMailTest(), icon: null }]
+            ? [...baseSidebarNavItems, { title: 'Test e-mail', href: editMailTest(), icon: null }]
             : baseSidebarNavItems;
 
     return (
         <div>
             <Heading
-                title="Settings"
-                description="Manage your profile and account settings"
+                title="Paramètres"
+                description="Gérez votre profil et les paramètres de votre compte"
             />
 
             <div className="flex flex-col lg:flex-row lg:space-x-12">
                 <aside className="w-full max-w-xl lg:w-48">
                     <nav
                         className="flex flex-col space-y-1 space-x-0"
-                        aria-label="Settings"
+                        aria-label="Paramètres"
                     >
                         {sidebarNavItems.map((item, index) => (
                             <Button
