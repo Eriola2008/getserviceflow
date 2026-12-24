@@ -175,11 +175,7 @@ export default function ClientDashboard({
                             <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{customer.first_name}</h1>
                         </div>
                     </div>
-                    <Button
-                        asChild
-                        size="lg"
-                        className="bg-amber-500 text-white shadow-sm hover:bg-amber-600"
-                    >
+                    <Button asChild size="lg" className="shadow-sm">
                         <Link href={createRequest()}>
                             <Plus />
                             New service request
@@ -311,11 +307,7 @@ export default function ClientDashboard({
 
                             <div className="flex flex-wrap items-center gap-2">
                                 {nextAppointment.can.confirm && (
-                                    <Button
-                                        className="bg-amber-500 text-white hover:bg-amber-600"
-                                        disabled={processing}
-                                        onClick={submitConfirm}
-                                    >
+                                    <Button disabled={processing} onClick={submitConfirm}>
                                         {processing && <Spinner />}
                                         <CheckCircle2 />
                                         Confirm
@@ -344,20 +336,17 @@ export default function ClientDashboard({
                     </Card>
                 ) : (
                     <Card className="rounded-2xl border-dashed border-border shadow-none">
-                        <CardContent className="flex flex-col items-center gap-3 py-12 text-center">
-                            <div className="flex size-16 items-center justify-center rounded-full bg-secondary">
-                                <Sparkles className="size-8 text-primary" />
+                        {/* A single page-level CTA ("New service request" in the header above) is
+                            enough — this empty state stays purely informational, never a second
+                            button for the same action. */}
+                        <CardContent className="flex flex-col items-center gap-2 py-10 text-center">
+                            <div className="flex size-14 items-center justify-center rounded-full bg-secondary">
+                                <Sparkles className="size-7 text-primary" />
                             </div>
                             <div>
                                 <p className="text-lg font-bold text-foreground">No service scheduled</p>
                                 <p className="text-sm text-muted-foreground">Book a service whenever you need us.</p>
                             </div>
-                            <Button asChild size="lg" className="bg-amber-500 text-white hover:bg-amber-600">
-                                <Link href={createRequest()}>
-                                    <Plus />
-                                    Book a service
-                                </Link>
-                            </Button>
                         </CardContent>
                     </Card>
                 )}

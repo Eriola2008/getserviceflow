@@ -189,7 +189,7 @@ function WelcomeBanner({ welcome, timezone }: { welcome: WelcomeData; timezone: 
     const progressPercent = limit !== null ? Math.min(100, Math.round((used / limit) * 100)) : 0;
 
     return (
-        <div className="animate-fade-in-up relative overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-br from-primary/85 via-primary/80 to-indigo-700/85 p-6 text-primary-foreground shadow-glow backdrop-blur-xl backdrop-saturate-150 sm:p-8">
+        <div className="animate-fade-in-up relative overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-br from-primary/85 via-primary/80 to-cyan-strong/85 p-6 text-primary-foreground shadow-glow backdrop-blur-xl backdrop-saturate-150 sm:p-8">
             <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -top-16 -right-16 size-64 rounded-full bg-white/10 blur-2xl"
@@ -223,7 +223,7 @@ function WelcomeBanner({ welcome, timezone }: { welcome: WelcomeData; timezone: 
                                 </div>
                             )}
                             {atLimit && (
-                                <p className="mt-2 text-sm font-medium text-amber-100">
+                                <p className="mt-2 text-sm font-semibold text-primary-foreground">
                                     You've reached your job limit. Discover the other plans.
                                 </p>
                             )}
@@ -240,7 +240,7 @@ function WelcomeBanner({ welcome, timezone }: { welcome: WelcomeData; timezone: 
                     <Button
                         size="lg"
                         variant="secondary"
-                        className="h-12 shrink-0 bg-white text-primary hover:bg-white/90"
+                        className="h-12 shrink-0 bg-primary-foreground text-primary hover:bg-primary-foreground/90"
                         asChild
                     >
                         <Link href={atLimit ? billingIndex() : createAppointment()}>
@@ -425,7 +425,7 @@ export default function Dashboard({
                                     title="Needs a report"
                                     value={kpis.to_follow_up}
                                     icon={ClipboardCheck}
-                                    colorClass="bg-violet-500/15 text-violet-600"
+                                    colorClass="bg-chart-4/15 text-chart-4"
                                     href={appointmentsIndex({ query: { without_report: 1 } }).url}
                                     showAlert
                                 />

@@ -121,11 +121,7 @@ export default function ClientAppointmentRequestCreate({ services, preselectedSe
                                 </p>
 
                                 <div className="flex items-center gap-4">
-                                    <Button
-                                        type="submit"
-                                        className="bg-amber-500 text-white hover:bg-amber-600"
-                                        disabled={form.processing}
-                                    >
+                                    <Button type="submit" disabled={form.processing}>
                                         {form.processing && <Spinner />}
                                         Send request
                                     </Button>

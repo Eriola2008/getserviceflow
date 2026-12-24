@@ -339,11 +339,7 @@ export default function ClientAppointmentShow({ appointment }: Props) {
                 {(appointment.can.confirm || appointment.can.requestReschedule || appointment.can.requestCancellation) && (
                     <div className="flex flex-wrap gap-2 pb-4">
                         {appointment.can.confirm && (
-                            <Button
-                                className="bg-amber-500 text-white hover:bg-amber-600"
-                                onClick={submitConfirm}
-                                disabled={processing}
-                            >
+                            <Button onClick={submitConfirm} disabled={processing}>
                                 {processing && <Spinner />}
                                 <CheckCircle2 />
                                 Confirm

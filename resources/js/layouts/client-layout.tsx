@@ -52,11 +52,13 @@ const MORE_LINKS = [
 ];
 
 /**
- * Client portal shell — "Uber / Airbnb" warm, reassuring style (owner request, 2026-12-24):
- * solid cream theme (`.client-theme`, see app.css), never the Liquid Glass blur used by the rest
- * of the site. Desktop gets a fixed left sidebar (this portal has no admin sidebar to collapse
- * into, so a dedicated one is safe to add here without clashing with anything); mobile keeps a
- * bottom tab bar — never a sidebar stretched/collapsed awkwardly on small screens.
+ * Client portal shell — shares the single unified ServiceFlow palette (Lot 0, 2026-12-25, see
+ * `:root` in app.css) with the owner and employee portals, no more scoped `.client-theme`
+ * override. Deliberately flat here (no Liquid Glass blur/animated wash) for simplicity and mobile
+ * performance — a styling choice independent from color, not a separate palette. Desktop gets a
+ * fixed left sidebar (this portal has no admin sidebar to collapse into, so a dedicated one is
+ * safe to add here without clashing with anything); mobile keeps a bottom tab bar — never a
+ * sidebar stretched/collapsed awkwardly on small screens.
  */
 export default function ClientLayout({ children }: { children: React.ReactNode }) {
     const page = usePage();
@@ -72,7 +74,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
         href.url === dashboardUrl ? url === href.url : url === href.url || url.startsWith(`${href.url}/`);
 
     return (
-        <div className="client-theme min-h-svh bg-background text-foreground">
+        <div className="min-h-svh bg-background text-foreground">
             {/* Desktop sidebar */}
             <aside className="fixed inset-y-0 left-0 z-20 hidden w-64 flex-col border-r border-border bg-card lg:flex">
                 <div className="flex items-center gap-2 px-6 py-6">

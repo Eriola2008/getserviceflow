@@ -85,7 +85,6 @@ export default function ClientContractsIndex({ contracts }: Props) {
                                     ) : contract.status === 'active' ? (
                                         <Button
                                             size="sm"
-                                            className="bg-amber-500 text-white hover:bg-amber-600"
                                             disabled={signingId === contract.id}
                                             onClick={() => handleSign(contract.id)}
                                         >

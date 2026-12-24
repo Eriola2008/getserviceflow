@@ -170,12 +170,13 @@ export default function PricingPlans() {
                             </CardContent>
 
                             <CardFooter>
+                                {/* `success` (green) is reserved for completed/validated status
+                                    badges only, never a clickable button — even for the
+                                    "most popular" plan, the CTA stays `primary` (teal) like every
+                                    other action button. */}
                                 <Button
                                     asChild
-                                    className={cn(
-                                        'w-full transition-all duration-300 hover:scale-[1.03] hover:shadow-glow',
-                                        isPopular && 'bg-success text-success-foreground hover:bg-success/90',
-                                    )}
+                                    className="w-full transition-all duration-300 hover:scale-[1.03] hover:shadow-glow"
                                     variant={isPopular ? 'default' : 'outline'}
                                 >
                                     <Link href={register()}>{copy.cta}</Link>

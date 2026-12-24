@@ -108,7 +108,7 @@ export default function ClientProfile({ customer }: Props) {
                                 <InputError message={profileForm.errors.address} />
                             </div>
 
-                            <Button type="submit" className="bg-amber-500 text-white hover:bg-amber-600" disabled={profileForm.processing}>
+                            <Button type="submit" disabled={profileForm.processing}>
                                 {profileForm.processing && <Spinner />}
                                 Save
                             </Button>
@@ -164,7 +164,7 @@ export default function ClientProfile({ customer }: Props) {
                                 />
                             </div>
 
-                            <Button type="submit" className="bg-amber-500 text-white hover:bg-amber-600" disabled={passwordForm.processing}>
+                            <Button type="submit" disabled={passwordForm.processing}>
                                 {passwordForm.processing && <Spinner />}
                                 Update password
                             </Button>

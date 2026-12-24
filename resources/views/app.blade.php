@@ -66,14 +66,12 @@
             })();
         </script>
 
-        {{-- Inline style to set the HTML background color based on our theme in app.css --}}
+        {{-- Inline style to set the HTML background color based on our theme in app.css — single
+             unified dark palette (Lot 0, 2026-12-25), so both selectors match `:root`/`.dark`
+             in app.css, which are now identical by design. --}}
         <style>
-            html {
-                background-color: oklch(1 0 0);
-            }
-
-            html.dark {
-                background-color: oklch(0.145 0 0);
+            html, html.dark {
+                background-color: #0f172a;
             }
         </style>
 
@@ -87,8 +85,7 @@
              so the OS chrome/status bar matches whichever theme is actually showing, never a
              fixed blue clashing with the dark background. --}}
         <link rel="manifest" href="/manifest.webmanifest">
-        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8fafc">
-        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#15171c">
+        <meta name="theme-color" content="#0f172a">
 
         <script>
             if ('serviceWorker' in navigator) {

@@ -42,7 +42,7 @@ export default function ClientAppointmentsIndex({ appointments }: Props) {
             <div className="space-y-6">
                 <div className="flex items-center justify-between gap-4">
                     <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">My Services</h1>
-                    <Button asChild className="bg-amber-500 text-white hover:bg-amber-600">
+                    <Button asChild>
                         <Link href={createRequest()}>
                             <Plus />
                             Request
