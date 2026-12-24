@@ -16,6 +16,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Notifications\Notifiable;
+use NotificationChannels\WebPush\HasPushSubscriptions;
 
 /**
  * Portail client (demande du porteur du projet, 2026-12-23) : `Authenticatable` (trait générique
@@ -34,7 +35,7 @@ use Illuminate\Notifications\Notifiable;
 #[Hidden(['password', 'remember_token', 'invitation_token_hash'])]
 class Customer extends Model implements AuthenticatableContract
 {
-    use Authenticatable, BelongsToOrganization, HasFactory, Notifiable, SoftDeletes;
+    use Authenticatable, BelongsToOrganization, HasFactory, HasPushSubscriptions, Notifiable, SoftDeletes;
 
     protected $fillable = [
         'customer_number',

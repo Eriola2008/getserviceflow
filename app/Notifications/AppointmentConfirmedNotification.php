@@ -6,14 +6,18 @@ use App\Models\Appointment;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
+use NotificationChannels\WebPush\WebPushChannel;
+use NotificationChannels\WebPush\WebPushMessage;
 
 /**
  * Envoyée au CLIENT (jamais à un membre de l'organisation — voir les 5 autres `Notification` du
  * dossier, toutes destinées aux owners) dès qu'une intervention passe au statut `confirmed`
- * (`ConfirmAppointment::handle()`, après le commit de la transaction). Uniquement si le client a
- * un e-mail renseigné (`customers.email` est nullable, 04_SECURITY_AND_PERMISSIONS.md n'exige
- * aucune coordonnée) — l'appelant doit vérifier `$customer->email !== null` avant d'instancier
- * cette notification, jamais un envoi silencieusement sauté ici une fois déjà instanciée.
+ * (`ConfirmAppointment::handle()`, après le commit de la transaction). Le mail est envoyé
+ * uniquement si le client a un e-mail renseigné (`customers.email` est nullable,
+ * 04_SECURITY_AND_PERMISSIONS.md n'exige aucune coordonnée) — l'appelant doit vérifier
+ * `$customer->email !== null` avant d'instancier cette notification pour ce canal, jamais un
+ * envoi silencieusement sauté ici une fois déjà instanciée. `database`/`webpush` restent utiles
+ * même sans e-mail (cloche in-app + push).
  */
 class AppointmentConfirmedNotification extends Notification
 {
@@ -22,11 +26,41 @@ class AppointmentConfirmedNotification extends Notification
     public function __construct(private readonly Appointment $appointment) {}
 
     /**
-     * @return array<int, string>
+     * `mail` only when the customer has an e-mail on file (`customers.email` is nullable) — the
+     * caller now notifies the real `Customer` model unconditionally so `database`/`webpush` are
+     * never skipped just because there's no e-mail to send to.
+     *
+     * @return array<int, string|class-string>
      */
     public function via(object $notifiable): array
     {
-        return ['mail'];
+        $channels = ['database', WebPushChannel::class];
+
+        if ($notifiable->email !== null) {
+            $channels[] = 'mail';
+        }
+
+        return $channels;
+    }
+
+    public function toWebPush(object $notifiable, self $notification): WebPushMessage
+    {
+        return (new WebPushMessage)
+            ->title('Job confirmed')
+            ->body("Your job \"{$this->appointment->title}\" is confirmed.")
+            ->data(['url' => route('client.appointments.show', $this->appointment)]);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function toArray(object $notifiable): array
+    {
+        return [
+            'title' => 'Job confirmed',
+            'body' => "Your job \"{$this->appointment->title}\" is confirmed.",
+            'url' => route('client.appointments.show', $this->appointment),
+        ];
     }
 
     public function toMail(object $notifiable): MailMessage

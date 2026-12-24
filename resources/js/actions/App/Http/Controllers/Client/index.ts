@@ -7,6 +7,7 @@ import ClientContractController from './ClientContractController'
 import ClientInvoiceController from './ClientInvoiceController'
 import ClientProfileController from './ClientProfileController'
 import ClientNotificationController from './ClientNotificationController'
+import ClientPushSubscriptionController from './ClientPushSubscriptionController'
 
 const Client = {
     ClientAuthController: Object.assign(ClientAuthController, ClientAuthController),
@@ -18,6 +19,7 @@ const Client = {
     ClientInvoiceController: Object.assign(ClientInvoiceController, ClientInvoiceController),
     ClientProfileController: Object.assign(ClientProfileController, ClientProfileController),
     ClientNotificationController: Object.assign(ClientNotificationController, ClientNotificationController),
+    ClientPushSubscriptionController: Object.assign(ClientPushSubscriptionController, ClientPushSubscriptionController),
 }
 
 export default Client

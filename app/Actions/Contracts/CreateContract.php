@@ -5,6 +5,7 @@ namespace App\Actions\Contracts;
 use App\Models\ActivityLog;
 use App\Models\Contract;
 use App\Models\User;
+use App\Notifications\ContractAwaitingSignatureNotification;
 use Illuminate\Support\Facades\DB;
 
 class CreateContract
@@ -14,7 +15,7 @@ class CreateContract
      */
     public function handle(User $user, array $attributes): Contract
     {
-        return DB::transaction(function () use ($user, $attributes) {
+        $contract = DB::transaction(function () use ($user, $attributes) {
             $organization = $user->activeOrganization();
 
             abort_if($organization === null, 403);
@@ -40,5 +41,10 @@ class CreateContract
 
             return $contract->fresh('activeSchedule');
         });
+
+        // Envoyé APRÈS le commit de la transaction — même principe que `ConfirmAppointment`.
+        $contract->customer?->notify(new ContractAwaitingSignatureNotification($contract));
+
+        return $contract;
     }
 }

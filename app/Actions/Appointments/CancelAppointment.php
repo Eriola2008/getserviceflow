@@ -6,6 +6,7 @@ use App\Actions\Appointments\Concerns\TransitionsAppointmentStatus;
 use App\Enums\AppointmentStatus;
 use App\Models\Appointment;
 use App\Models\User;
+use App\Notifications\JobCancelledNotification;
 
 /**
  * 06_BUSINESS_LOGIC.md §7.6 : motif conservé (`cancellation_reason`), aucun remboursement
@@ -17,7 +18,7 @@ class CancelAppointment
 
     public function handle(Appointment $appointment, User $actor, string $reason): Appointment
     {
-        return $this->applyTransition(
+        $cancelled = $this->applyTransition(
             $appointment,
             AppointmentStatus::Cancelled,
             $actor,
@@ -26,5 +27,10 @@ class CancelAppointment
             ['cancellation_reason' => $reason],
             comment: $reason,
         );
+
+        // Envoyé APRÈS le commit de la transaction — même principe que `ConfirmAppointment`.
+        $cancelled->customer?->notify(new JobCancelledNotification($cancelled, $reason));
+
+        return $cancelled;
     }
 }

@@ -7,7 +7,6 @@ use App\Enums\InvoiceStatus;
 use App\Models\Invoice;
 use App\Models\User;
 use App\Notifications\InvoiceSentNotification;
-use Illuminate\Support\Facades\Notification;
 
 class SendInvoice
 {
@@ -26,11 +25,10 @@ class SendInvoice
 
         // Envoyé APRÈS le commit de la transaction, jamais depuis l'intérieur de
         // `applyTransition()` — même principe que `ConfirmAppointment`/`ProcessPaddleWebhookEvent`.
-        // Jamais envoyé si le client n'a pas d'e-mail renseigné (`customers.email` est nullable).
-        if ($sent->customer?->email !== null) {
-            Notification::route('mail', $sent->customer->email)
-                ->notify(new InvoiceSentNotification($sent->load('items')));
-        }
+        // Notifie le vrai modèle `Customer` (jamais une route anonyme) pour que
+        // `database`/`webpush` fonctionnent même sans e-mail — `via()` exclut `mail` lui-même
+        // dans ce cas.
+        $sent->customer?->notify(new InvoiceSentNotification($sent->load('items')));
 
         return $sent;
     }

@@ -7,6 +7,7 @@ use App\Exceptions\Appointments\InvalidAppointmentTransitionException;
 use App\Models\ActivityLog;
 use App\Models\Appointment;
 use App\Models\User;
+use App\Notifications\JobRescheduledNotification;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 
@@ -25,7 +26,7 @@ class RescheduleAppointment
 {
     public function handle(Appointment $appointment, Carbon $newStart, User $actor, ?string $reason = null): Appointment
     {
-        return DB::transaction(function () use ($appointment, $newStart, $actor, $reason) {
+        $new = DB::transaction(function () use ($appointment, $newStart, $actor, $reason) {
             /** @var Appointment $locked */
             $locked = Appointment::query()->whereKey($appointment->id)->lockForUpdate()->firstOrFail();
 
@@ -89,5 +90,10 @@ class RescheduleAppointment
 
             return $new;
         });
+
+        // Envoyé APRÈS le commit de la transaction — même principe que `ConfirmAppointment`.
+        $new->customer?->notify(new JobRescheduledNotification($new));
+
+        return $new;
     }
 }

@@ -19,13 +19,14 @@ it('emails the customer once their appointment is confirmed', function () {
 
     $this->actingAs($owner)->post(route('appointments.confirm', $appointment))->assertRedirect();
 
-    Notification::assertSentOnDemand(
+    Notification::assertSentTo(
+        $customer->fresh(),
         AppointmentConfirmedNotification::class,
-        fn (AppointmentConfirmedNotification $notification, array $channels, object $notifiable) => $notifiable->routes['mail'] === 'client@example.test',
+        fn (AppointmentConfirmedNotification $notification, array $channels) => in_array('mail', $channels, true),
     );
 });
 
-it('never sends a confirmation email when the customer has no email on file', function () {
+it('never emails the customer but still notifies in-app/push when the customer has no email on file', function () {
     Notification::fake();
     [$organization, $owner, $customer, $service] = makeOwnerWithCustomerAndServiceForAppointments();
     $customer->update(['email' => null]);
@@ -36,5 +37,10 @@ it('never sends a confirmation email when the customer has no email on file', fu
 
     $this->actingAs($owner)->post(route('appointments.confirm', $appointment))->assertRedirect();
 
-    Notification::assertNothingSent();
+    Notification::assertSentTo(
+        $customer->fresh(),
+        AppointmentConfirmedNotification::class,
+        fn (AppointmentConfirmedNotification $notification, array $channels) => ! in_array('mail', $channels, true)
+            && in_array('database', $channels, true),
+    );
 });

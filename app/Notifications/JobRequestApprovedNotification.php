@@ -6,6 +6,8 @@ use App\Models\AppointmentRequest;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
+use NotificationChannels\WebPush\WebPushChannel;
+use NotificationChannels\WebPush\WebPushMessage;
 
 class JobRequestApprovedNotification extends Notification
 {
@@ -14,11 +16,19 @@ class JobRequestApprovedNotification extends Notification
     public function __construct(private readonly AppointmentRequest $request) {}
 
     /**
-     * @return array<int, string>
+     * @return array<int, string|class-string>
      */
     public function via(object $notifiable): array
     {
-        return ['mail', 'database'];
+        return ['mail', 'database', WebPushChannel::class];
+    }
+
+    public function toWebPush(object $notifiable, self $notification): WebPushMessage
+    {
+        return (new WebPushMessage)
+            ->title('Job request approved')
+            ->body("Your request for \"{$this->request->service?->name}\" was approved.")
+            ->data(['url' => route('client.appointments.index')]);
     }
 
     public function toMail(object $notifiable): MailMessage

@@ -6,6 +6,8 @@ use App\Models\Appointment;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
+use NotificationChannels\WebPush\WebPushChannel;
+use NotificationChannels\WebPush\WebPushMessage;
 
 class JobCancellationRequestedNotification extends Notification
 {
@@ -17,11 +19,19 @@ class JobCancellationRequestedNotification extends Notification
     ) {}
 
     /**
-     * @return array<int, string>
+     * @return array<int, string|class-string>
      */
     public function via(object $notifiable): array
     {
-        return ['mail', 'database'];
+        return ['mail', 'database', WebPushChannel::class];
+    }
+
+    public function toWebPush(object $notifiable, self $notification): WebPushMessage
+    {
+        return (new WebPushMessage)
+            ->title('Cancellation requested')
+            ->body("{$this->appointment->customer?->name} asked to cancel \"{$this->appointment->title}\".")
+            ->data(['url' => route('appointments.edit', $this->appointment)]);
     }
 
     public function toMail(object $notifiable): MailMessage

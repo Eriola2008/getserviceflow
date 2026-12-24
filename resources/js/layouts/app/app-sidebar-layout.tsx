@@ -3,7 +3,9 @@ import { AppContent } from '@/components/app-content';
 import { AppShell } from '@/components/app-shell';
 import { AppSidebar } from '@/components/app-sidebar';
 import { AppSidebarHeader } from '@/components/app-sidebar-header';
+import EnableNotificationsPrompt from '@/components/enable-notifications-prompt';
 import { MobileBottomNav } from '@/components/mobile-bottom-nav';
+import { store as storePushSubscription } from '@/routes/push-subscriptions';
 import type { AppLayoutProps } from '@/types';
 
 export default function AppSidebarLayout({
@@ -28,6 +30,7 @@ export default function AppSidebarLayout({
                 </div>
             </AppContent>
             <MobileBottomNav />
+            <EnableNotificationsPrompt subscribeUrl={storePushSubscription().url} />
         </AppShell>
     );
 }

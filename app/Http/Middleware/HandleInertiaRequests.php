@@ -66,6 +66,10 @@ class HandleInertiaRequests extends Middleware
             // qu'à l'ouverture du dropdown (voir NotificationController::index()).
             'unreadNotificationsCount' => fn () => $request->user('web')?->unreadNotifications()->count() ?? 0,
             'unreadClientNotificationsCount' => fn () => $request->user('customer')?->unreadNotifications()->count() ?? 0,
+            // Clé publique VAPID (jamais la privée) : nécessaire côté navigateur pour
+            // `PushManager.subscribe()` — une valeur publique par conception, aucun risque à la
+            // partager avec chaque page comme le reste de ces props.
+            'vapidPublicKey' => config('webpush.vapid.public_key'),
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
             // Source UNIQUE des informations d'organisation active pour toute l'interface
             // (sidebar, en-têtes de page, etc.) — les contrôleurs de pages ne doivent jamais

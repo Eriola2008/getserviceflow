@@ -18,6 +18,7 @@ use App\Http\Controllers\OrganizationInvitationController;
 use App\Http\Controllers\OrganizationMemberController;
 use App\Http\Controllers\PaddleWebhookController;
 use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\PushSubscriptionController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\SubscriptionPlanSelectionController;
 use Illuminate\Support\Facades\Route;
@@ -78,6 +79,13 @@ Route::middleware(['auth'])->prefix('notifications')->name('notifications.')->gr
     Route::get('/', [NotificationController::class, 'index'])->name('index');
     Route::post('{notification}/read', [NotificationController::class, 'markAsRead'])->name('read');
     Route::post('read-all', [NotificationController::class, 'markAllAsRead'])->name('read-all');
+});
+
+// Abonnements push (notifications navigateur, 2026-12-24) — même raisonnement que le groupe
+// `notifications` ci-dessus : appartient à la personne, jamais à un tenant, donc `auth` seul.
+Route::middleware(['auth'])->prefix('push-subscriptions')->name('push-subscriptions.')->group(function () {
+    Route::post('/', [PushSubscriptionController::class, 'store'])->name('store');
+    Route::delete('/', [PushSubscriptionController::class, 'destroy'])->name('destroy');
 });
 
 // Choix obligatoire de la formule juste après la création d'une organisation (correction audit

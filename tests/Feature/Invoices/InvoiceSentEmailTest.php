@@ -19,13 +19,14 @@ it('emails the customer the invoice summary once it is sent', function () {
     $this->actingAs($owner)->post(route('invoices.issue', $invoice))->assertRedirect();
     $this->actingAs($owner)->post(route('invoices.send', $invoice))->assertRedirect();
 
-    Notification::assertSentOnDemand(
+    Notification::assertSentTo(
+        $customer->fresh(),
         InvoiceSentNotification::class,
-        fn (InvoiceSentNotification $notification, array $channels, object $notifiable) => $notifiable->routes['mail'] === 'billing@example.test',
+        fn (InvoiceSentNotification $notification, array $channels) => in_array('mail', $channels, true),
     );
 });
 
-it('never sends an invoice email when the customer has no email on file', function () {
+it('never emails the customer but still notifies in-app/push when the customer has no email on file', function () {
     Notification::fake();
     [, $owner, $customer] = makeOwnerWithCustomerForInvoices();
     $customer->update(['email' => null]);
@@ -36,5 +37,10 @@ it('never sends an invoice email when the customer has no email on file', functi
     $this->actingAs($owner)->post(route('invoices.issue', $invoice))->assertRedirect();
     $this->actingAs($owner)->post(route('invoices.send', $invoice))->assertRedirect();
 
-    Notification::assertNothingSent();
+    Notification::assertSentTo(
+        $customer->fresh(),
+        InvoiceSentNotification::class,
+        fn (InvoiceSentNotification $notification, array $channels) => ! in_array('mail', $channels, true)
+            && in_array('database', $channels, true),
+    );
 });

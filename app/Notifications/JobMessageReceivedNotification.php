@@ -6,6 +6,8 @@ use App\Models\AppointmentMessage;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
+use NotificationChannels\WebPush\WebPushChannel;
+use NotificationChannels\WebPush\WebPushMessage;
 
 class JobMessageReceivedNotification extends Notification
 {
@@ -14,11 +16,21 @@ class JobMessageReceivedNotification extends Notification
     public function __construct(private readonly AppointmentMessage $message) {}
 
     /**
-     * @return array<int, string>
+     * @return array<int, string|class-string>
      */
     public function via(object $notifiable): array
     {
-        return ['mail', 'database'];
+        return ['mail', 'database', WebPushChannel::class];
+    }
+
+    public function toWebPush(object $notifiable, self $notification): WebPushMessage
+    {
+        $appointment = $this->message->appointment;
+
+        return (new WebPushMessage)
+            ->title('New message')
+            ->body("{$this->message->author_name}: {$this->message->body}")
+            ->data(['url' => route('appointments.edit', $appointment)]);
     }
 
     public function toMail(object $notifiable): MailMessage

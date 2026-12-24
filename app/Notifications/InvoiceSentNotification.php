@@ -6,14 +6,18 @@ use App\Models\Invoice;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
+use NotificationChannels\WebPush\WebPushChannel;
+use NotificationChannels\WebPush\WebPushMessage;
 
 /**
  * Envoyée au CLIENT (jamais à un membre de l'organisation) quand une facture passe au statut
- * `sent` (`SendInvoice::handle()`, après le commit de la transaction) — jamais si le client n'a
- * pas d'e-mail renseigné (`customers.email` est nullable), l'appelant doit le vérifier avant
- * d'instancier cette notification. Résume la facture directement dans le corps du message
- * (numéro, échéance, total, lignes) : ServiceFlow n'a pas encore de page/PDF facture public
- * consultable par un client anonyme (hors périmètre V1), jamais un lien prétendant exister.
+ * `sent` (`SendInvoice::handle()`, après le commit de la transaction). `mail` seulement si le
+ * client a un e-mail renseigné (`customers.email` est nullable) — `via()` l'exclut lui-même dans
+ * ce cas, `database`/`webpush` restent envoyés. Résume la facture directement dans le corps du
+ * message (numéro, échéance, total, lignes) : ServiceFlow n'a pas encore de page/PDF facture
+ * public consultable par un client anonyme (hors périmètre V1), jamais un lien prétendant
+ * exister — `database`/`webpush` pointent vers la liste des factures du portail, pas une facture
+ * précise.
  */
 class InvoiceSentNotification extends Notification
 {
@@ -22,11 +26,37 @@ class InvoiceSentNotification extends Notification
     public function __construct(private readonly Invoice $invoice) {}
 
     /**
-     * @return array<int, string>
+     * @return array<int, string|class-string>
      */
     public function via(object $notifiable): array
     {
-        return ['mail'];
+        $channels = ['database', WebPushChannel::class];
+
+        if ($notifiable->email !== null) {
+            $channels[] = 'mail';
+        }
+
+        return $channels;
+    }
+
+    public function toWebPush(object $notifiable, self $notification): WebPushMessage
+    {
+        return (new WebPushMessage)
+            ->title('New invoice')
+            ->body("Invoice {$this->invoice->invoice_number}: {$this->formatAmount($this->invoice->total_amount)} due.")
+            ->data(['url' => route('client.invoices.index')]);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function toArray(object $notifiable): array
+    {
+        return [
+            'title' => 'New invoice',
+            'body' => "Invoice {$this->invoice->invoice_number}: {$this->formatAmount($this->invoice->total_amount)} due.",
+            'url' => route('client.invoices.index'),
+        ];
     }
 
     public function toMail(object $notifiable): MailMessage

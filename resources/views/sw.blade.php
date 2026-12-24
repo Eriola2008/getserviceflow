@@ -116,3 +116,52 @@ self.addEventListener('fetch', (event) => {
         event.respondWith(networkFirstNavigation(request));
     }
 });
+
+// Push notifications (client portal + team, 2026-12-24): the payload shape is whatever
+// `NotificationChannels\WebPush\WebPushMessage::toArray()` serializes (`title`/`body`/`data`,
+// `data.url` set explicitly by every notification's `toWebPush()`) — never business data beyond
+// what's already shown in-app via the notification bell (`database` channel), so a device that
+// already has an old cached payload showing is never a data-leak concern.
+self.addEventListener('push', (event) => {
+    if (!event.data) {
+        return;
+    }
+
+    let payload;
+
+    try {
+        payload = event.data.json();
+    } catch {
+        return;
+    }
+
+    const title = payload.title ?? 'ServiceFlow';
+    const options = {
+        body: payload.body ?? '',
+        icon: '/icons/icon-192.png',
+        badge: '/icons/icon-192.png',
+        data: { url: payload.data?.url ?? '/' },
+    };
+
+    event.waitUntil(self.registration.showNotification(title, options));
+});
+
+self.addEventListener('notificationclick', (event) => {
+    event.notification.close();
+
+    const targetUrl = event.notification.data?.url ?? '/';
+
+    event.waitUntil(
+        self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
+            for (const client of clients) {
+                if (client.url === targetUrl && 'focus' in client) {
+                    return client.focus();
+                }
+            }
+
+            if (self.clients.openWindow) {
+                return self.clients.openWindow(targetUrl);
+            }
+        }),
+    );
+});

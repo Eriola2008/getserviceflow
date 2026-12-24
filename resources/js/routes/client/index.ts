@@ -7,6 +7,7 @@ import contracts from './contracts'
 import invoices from './invoices'
 import profile from './profile'
 import notifications from './notifications'
+import pushSubscriptions from './push-subscriptions'
 /**
 * @see \App\Http\Controllers\Client\ClientAuthController::login
 * @see app/Http/Controllers/Client/ClientAuthController.php:22
@@ -236,6 +237,7 @@ const client = {
     invoices: Object.assign(invoices, invoices),
     profile: Object.assign(profile, profile),
     notifications: Object.assign(notifications, notifications),
+    pushSubscriptions: Object.assign(pushSubscriptions, pushSubscriptions),
 }
 
 export default client

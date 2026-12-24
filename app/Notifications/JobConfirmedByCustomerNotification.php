@@ -6,6 +6,8 @@ use App\Models\Appointment;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
+use NotificationChannels\WebPush\WebPushChannel;
+use NotificationChannels\WebPush\WebPushMessage;
 
 class JobConfirmedByCustomerNotification extends Notification
 {
@@ -14,11 +16,19 @@ class JobConfirmedByCustomerNotification extends Notification
     public function __construct(private readonly Appointment $appointment) {}
 
     /**
-     * @return array<int, string>
+     * @return array<int, string|class-string>
      */
     public function via(object $notifiable): array
     {
-        return ['mail', 'database'];
+        return ['mail', 'database', WebPushChannel::class];
+    }
+
+    public function toWebPush(object $notifiable, self $notification): WebPushMessage
+    {
+        return (new WebPushMessage)
+            ->title('Customer confirmed a job')
+            ->body("{$this->appointment->customer?->name} confirmed \"{$this->appointment->title}\".")
+            ->data(['url' => route('appointments.edit', $this->appointment)]);
     }
 
     public function toMail(object $notifiable): MailMessage

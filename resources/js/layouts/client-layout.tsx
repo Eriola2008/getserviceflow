@@ -3,6 +3,7 @@ import { FileText, Home, LogOut, Menu, Receipt, User, Wrench } from 'lucide-reac
 import { useState } from 'react';
 import AppLogoIcon from '@/components/app-logo-icon';
 import { ClientNotificationBell } from '@/components/client/client-notification-bell';
+import EnableNotificationsPrompt from '@/components/enable-notifications-prompt';
 import { Button } from '@/components/ui/button';
 import {
     Sheet,
@@ -16,6 +17,7 @@ import { dashboard, logout } from '@/routes/client';
 import appointments from '@/routes/client/appointments';
 import invoices from '@/routes/client/invoices';
 import profile from '@/routes/client/profile';
+import { store as storeClientPushSubscription } from '@/routes/client/push-subscriptions';
 import { cn } from '@/lib/utils';
 
 const TABS = [
@@ -127,6 +129,8 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
                     </SheetContent>
                 </Sheet>
             </nav>
+
+            <EnableNotificationsPrompt subscribeUrl={storeClientPushSubscription().url} />
         </div>
     );
 }
