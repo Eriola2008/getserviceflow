@@ -373,7 +373,7 @@ export default function Dashboard({
         <>
             <Head title="Dashboard" />
 
-            <div className="min-w-0 space-y-6 bg-[#F6F7FB] -m-4 p-4 sm:-m-6 sm:p-6">
+            <div className="min-w-0 space-y-6">
                 {!organization ? (
                     <>
                         <Heading title="Welcome to ServiceFlow" />

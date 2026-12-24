@@ -377,8 +377,9 @@ export default function BillingIndex({
                             return (
                                 <Card
                                     key={plan.id}
+                                    variant="panel"
                                     className={cn(
-                                        'glass-panel flex flex-col transition-transform duration-300 hover:-translate-y-1',
+                                        'flex flex-col transition-transform duration-300 hover:-translate-y-1',
                                         isCurrentPlan
                                             ? 'border-primary ring-1 ring-primary'
                                             : plan.is_most_popular && 'border-success/40 shadow-md',

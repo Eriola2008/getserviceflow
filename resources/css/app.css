@@ -142,8 +142,21 @@
         oklch(0.976 0.006 255 / 0.6) 100%
     );
 
+    /* Fond dégradé vivant (Liquid Glass, 2026-12-24) : mêmes teintes que `--brand`/`--cyan`/
+       `--cyan-strong`, alpha très faible baké directement dans la valeur OKLCH (même convention
+       que `--glass-bg` ci-dessous) plutôt que la syntaxe de couleur relative CSS
+       (`oklch(from ...)`), pas encore universellement fiable à la compilation/au rendu. */
+    --wash-1: oklch(0.488 0.217 264.376 / 0.32);
+    --wash-2: oklch(0.715 0.126 215.221 / 0.28);
+    --wash-3: oklch(0.609 0.111 221.723 / 0.24);
+
     --glass-bg: oklch(1 0 0 / 0.6);
     --glass-border: oklch(1 0 0 / 0.4);
+    /* Palier "surface" (Liquid Glass partout, 2026-12-24) : plus opaque que `--glass-bg` (0.6)
+       pour rester lisible sur une liste/table dense — toujours du verre (flou + bordure
+       lumineuse + ombre), jamais un simple `bg-card` plat, mais le fond ne doit jamais dominer
+       le texte au-dessus. Voir `@utility glass-surface` plus bas. */
+    --glass-surface-bg: oklch(1 0 0 / 0.86);
 
     --shadow-soft: 0 1px 2px oklch(0.208 0.04 265.755 / 0.04), 0 1px 1px
         oklch(0.208 0.04 265.755 / 0.03);
@@ -224,8 +237,13 @@
         oklch(0.158 0.014 262 / 0.6) 100%
     );
 
+    --wash-1: oklch(0.62 0.18 260 / 0.38);
+    --wash-2: oklch(0.75 0.12 212 / 0.3);
+    --wash-3: oklch(0.68 0.12 215 / 0.26);
+
     --glass-bg: oklch(0.198 0.016 262 / 0.55);
     --glass-border: oklch(1 0 0 / 0.08);
+    --glass-surface-bg: oklch(0.198 0.016 262 / 0.88);
 
     --shadow-soft: 0 1px 2px oklch(0 0 0 / 0.3), 0 1px 1px oklch(0 0 0 / 0.2);
     --shadow-elevated: 0 1px 2px oklch(0 0 0 / 0.3), 0 12px 24px -8px
@@ -258,24 +276,71 @@
         @apply border-border outline-ring/50;
     }
 
+    /* Pas de `bg-background` ici : un background sur `body` lui-même peint APRÈS (par-dessus)
+       son propre `::before` à z-index négatif dans l'ordre d'empilement CSS, ce qui masquait
+       entièrement le fond dégradé animé derrière tout le verre. Le `background-color` de secours
+       vient de `<html>` (voir `app.blade.php`), sous le dégradé. */
     body {
-        @apply bg-background text-foreground;
+        @apply text-foreground;
     }
 }
 
 /*
- * Direction artistique premium, Partie 10 — les jetons `--glass-*`/`--shadow-glow` existaient déjà
- * dans la palette mais n'étaient jamais exposés comme utilitaires réutilisables. Revue finale avant
- * mise en production : glassmorphism sur les écrans vitrine/tarifs uniquement (cartes de prix,
- * héros) — jamais sur les tableaux/listes opérationnels (clients, factures, interventions), où le
- * flou nuirait à la lisibilité d'une liste dense.
+ * Direction artistique « Liquid Glass » (demande explicite du porteur du projet, 2026-12-24,
+ * remplace la décision précédente « jamais sur les tableaux ») : verre dépoli partout, y compris
+ * les listes/tables opérationnelles — mais en DEUX paliers, jamais un seul réglage universel :
+ *
+ *   - `glass-panel` (fort, --glass-bg ~0.55-0.6 d'opacité) : écrans vitrine/tarifs/héros/modales,
+ *     où la profondeur visuelle prime et le contenu reste court.
+ *   - `glass-surface` (léger, --glass-surface-bg ~0.86-0.88 d'opacité) : cartes contenant une
+ *     liste/table dense (clients, factures, interventions) — le flou/la bordure lumineuse/l'ombre
+ *     restent presents (toujours reconnaissable comme "verre"), mais le fond reste
+ *     SUFFISAMMENT opaque pour que le texte au-dessus garde un contraste fiable quel que soit ce
+ *     qu'il y a derrière (fond dégradé animé, voir plus bas) — jamais le flou fort qui nuirait à
+ *     la lisibilité d'une liste dense.
+ *
+ * Le texte lui-même n'est JAMAIS rendu translucide par ces utilitaires (seuls background/border/
+ * box-shadow/backdrop-filter sont affectés) — le contraste du contenu ne dépend donc que de
+ * l'opacité du fond choisie ci-dessus, jamais d'une opacité appliquée au texte.
  */
+/* `border-width`/`border-style`/`border-color` séparés plutôt que le raccourci `border: ...` :
+   une classe `border-primary`/`border-success/40` appliquée par-dessus (ex. mise en évidence du
+   plan actuel sur /billing) ne doit jamais se faire silencieusement écraser par ce raccourci —
+   Tailwind ne résout proprement les conflits qu'au niveau d'une sous-propriété unique, jamais au
+   sein d'un raccourci CSS qui en règle plusieurs d'un coup. */
 @utility glass-panel {
     background: var(--glass-bg);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px) saturate(1.6);
+    -webkit-backdrop-filter: blur(20px) saturate(1.6);
+    border-width: 1px;
+    border-style: solid;
+    border-color: var(--glass-border);
     box-shadow: var(--shadow-glow);
+}
+
+@utility glass-surface {
+    background: var(--glass-surface-bg);
+    backdrop-filter: blur(12px) saturate(1.3);
+    -webkit-backdrop-filter: blur(12px) saturate(1.3);
+    border-width: 1px;
+    border-style: solid;
+    border-color: var(--glass-border);
+    box-shadow: var(--shadow-soft);
+}
+
+/* Navigateur sans `backdrop-filter` (ancien Firefox/navigateurs texte) : repli sur un fond
+   PRESQUE opaque de la même teinte plutôt qu'un flou absent avec un fond trop transparent, qui
+   rendrait le texte illisible par-dessus un arrière-plan non flouté. Jamais un simple fond uni
+   `--card` qui perdrait toute la bordure lumineuse/l'ombre caractéristiques du verre — seule la
+   transparence profonde change. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass-panel {
+        background: var(--card);
+    }
+
+    .glass-surface {
+        background: var(--card);
+    }
 }
 
 @utility glass-blob {
@@ -302,8 +367,95 @@
     animation: price-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
+/*
+ * Fond dégradé vivant (Liquid Glass, 2026-12-24) : fixé derrière tout le contenu (`position:
+ * fixed`, `z-index: -1`, `pointer-events: none`) — sans lui, la transparence des cartes
+ * `glass-panel`/`glass-surface` n'aurait rien à montrer derrière et resterait invisible. 3 taches
+ * de couleur de marque (`--brand`/`--cyan`/`--cyan-strong`) très floutées qui dérivent lentement :
+ * UNIQUEMENT `transform`/`opacity` animés (jamais `background-position`/`filter`, bien plus
+ * coûteux au repaint) pour rester fluide à 60fps sur mobile. Désactivé entièrement par
+ * `prefers-reduced-motion` (figé sur sa position de départ, jamais retiré : le dégradé lui-même
+ * reste visible, seul le mouvement s'arrête).
+ */
+body::before {
+    content: '';
+    position: fixed;
+    inset: -10vmax;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        radial-gradient(38vmax 38vmax at 12% 18%, var(--wash-1), transparent 70%),
+        radial-gradient(42vmax 42vmax at 88% 12%, var(--wash-2), transparent 70%),
+        radial-gradient(46vmax 46vmax at 50% 95%, var(--wash-3), transparent 70%);
+    animation: drift-background 48s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+@keyframes drift-background {
+    0% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+        transform: translate3d(2vmax, -3vmax, 0) scale(1.06);
+    }
+    100% {
+        transform: translate3d(-3vmax, 2vmax, 0) scale(1.02);
+    }
+}
+
+/*
+ * Micro-interactions globales (boutons/éléments cliquables, Liquid Glass, 2026-12-24) :
+ * `transform`/`opacity` uniquement, jamais `width`/`height`/`top`/`left` (repaint coûteux au lieu
+ * d'une simple composition GPU) — presse tactile franche (`active`) y compris sur mobile, où un
+ * `:hover` seul ne donne jamais de retour visuel.
+ */
+@utility press-scale {
+    transition:
+        transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1),
+        opacity 0.15s ease;
+
+    &:active {
+        transform: scale(0.96);
+    }
+}
+
+@utility animate-fade-in-up {
+    animation: fade-in-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes fade-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
-    .animate-price-pop {
+    .animate-price-pop,
+    .animate-fade-in-up {
         animation: none;
+    }
+
+    .press-scale {
+        transition: none;
+
+        &:active {
+            transform: none;
+        }
+    }
+
+    body::before {
+        animation: none;
+    }
+
+    * {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
     }
 }

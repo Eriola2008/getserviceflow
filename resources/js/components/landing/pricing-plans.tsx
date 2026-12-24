@@ -96,8 +96,9 @@ export default function PricingPlans() {
                     return (
                         <Card
                             key={plan.id}
+                            variant="panel"
                             className={cn(
-                                'glass-panel relative flex h-full flex-col transition-transform duration-300 hover:-translate-y-1',
+                                'relative flex h-full flex-col transition-transform duration-300 hover:-translate-y-1',
                                 isPopular
                                     ? 'border-success/40 shadow-lg lg:-translate-y-2 lg:scale-[1.04] lg:hover:-translate-y-3'
                                     : 'border-border/70',

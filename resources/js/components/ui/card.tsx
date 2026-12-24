@@ -2,12 +2,31 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 
-function Card({ className, ...props }: React.ComponentProps<"div">) {
+type CardVariant = "surface" | "panel"
+
+// Liquid Glass partout (2026-12-24), en DEUX paliers jamais cumulés sur le même élément (voir
+// app.css) : "surface" (défaut, verre léger — lisible sur une liste/table dense, utilisé par
+// quasiment toutes les cartes de l'app) vs "panel" (verre fort — écrans vitrine/tarifs/héros,
+// explicitement choisi via `variant="panel"`). Un `variant` plutôt qu'empiler une classe
+// `glass-panel` par-dessus la classe de base : les deux utilitaires ciblent exactement les mêmes
+// propriétés CSS (fond/bordure/ombre/flou), les cumuler laisserait l'ordre de déclaration dans
+// la feuille de style compilée décider arbitrairement laquelle "gagne".
+const CARD_VARIANT_CLASSES: Record<CardVariant, string> = {
+  surface: "glass-surface",
+  panel: "glass-panel",
+}
+
+function Card({
+  className,
+  variant = "surface",
+  ...props
+}: React.ComponentProps<"div"> & { variant?: CardVariant }) {
   return (
     <div
       data-slot="card"
       className={cn(
-        "bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm",
+        CARD_VARIANT_CLASSES[variant],
+        "text-card-foreground flex flex-col gap-6 rounded-xl py-6",
         className
       )}
       {...props}
