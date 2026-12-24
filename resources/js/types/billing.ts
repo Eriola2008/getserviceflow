@@ -18,6 +18,10 @@ export type BillingSubscription = {
     is_trial_expired: boolean;
     /** Positive = days left, negative = overdue, `null` = no known end date. */
     days_remaining: number | null;
+    /** Always displayable — falls back to trial dates before any real payment exists. Display only, never used for expiration reminders. */
+    display_period_start: string | null;
+    display_period_end: string | null;
+    display_days_remaining: number | null;
 };
 
 /**

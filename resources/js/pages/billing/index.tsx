@@ -244,22 +244,30 @@ export default function BillingIndex({
                             )}
                         </div>
 
-                        {subscription.current_period_start && subscription.current_period_end && (
+                        {/* Toujours affiché dès qu'une formule a été choisie (demande explicite,
+                            2026-12-24) : `display_period_*` retombe sur les dates d'essai tant
+                            qu'aucun paiement réel n'a eu lieu, jamais masqué pendant le trial
+                            comme l'étaient `current_period_start`/`current_period_end` seuls. */}
+                        {subscription.display_period_start && subscription.display_period_end && (
                             <dl
                                 className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm sm:grid-cols-4"
                                 data-test="billing-period-details"
                             >
                                 <div>
                                     <dt className="text-muted-foreground">Start date</dt>
-                                    <dd className="font-medium">{formatOrgDate(subscription.current_period_start, timezone)}</dd>
+                                    <dd className="font-medium">{formatOrgDate(subscription.display_period_start, timezone)}</dd>
                                 </div>
                                 <div>
                                     <dt className="text-muted-foreground">Expiration date</dt>
-                                    <dd className="font-medium">{formatOrgDate(subscription.current_period_end, timezone)}</dd>
+                                    <dd className="font-medium">{formatOrgDate(subscription.display_period_end, timezone)}</dd>
                                 </div>
                                 <div>
                                     <dt className="text-muted-foreground">Days remaining</dt>
-                                    <dd className="font-medium">{daysRemaining !== null ? Math.max(0, daysRemaining) : '—'}</dd>
+                                    <dd className="font-medium">
+                                        {subscription.display_days_remaining !== null
+                                            ? Math.max(0, subscription.display_days_remaining)
+                                            : '—'}
+                                    </dd>
                                 </div>
                                 <div>
                                     <dt className="text-muted-foreground">Status</dt>

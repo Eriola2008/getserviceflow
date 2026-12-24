@@ -73,6 +73,35 @@ it('reports no subscription when none exists yet', function () {
     );
 });
 
+/**
+ * Demande explicite (2026-12-24) : "Afficher TOUJOURS plan/statut/date début/date expiration/
+ * jours restants" — avant un premier paiement réel, `current_period_start`/`current_period_end`
+ * restent `null` pendant l'essai, ce qui masquait tout ce bloc sur la page. `display_period_*`
+ * doit rester renseigné dans ce cas précis, en retombant sur les dates d'essai.
+ */
+it('always shows period start/end/days remaining during a trial, never null before any real payment', function () {
+    [$organization, $owner] = makeOwnerForBillingController();
+
+    Subscription::factory()->create([
+        'organization_id' => $organization->id,
+        'status' => SubscriptionStatus::Trialing,
+        'current_period_start' => null,
+        'current_period_end' => null,
+        'trial_ends_at' => now()->addDays(10),
+    ]);
+
+    $response = $this->actingAs($owner)->get(route('billing.index'));
+
+    $response->assertInertia(fn ($page) => $page
+        ->component('billing/index')
+        ->where('subscription.current_period_start', null)
+        ->where('subscription.current_period_end', null)
+        ->whereNot('subscription.display_period_start', null)
+        ->whereNot('subscription.display_period_end', null)
+        ->where('subscription.display_days_remaining', 10)
+    );
+});
+
 it('flags paddle as not ready when client_side_token or any of the 9 duration price_ids is missing', function () {
     config([
         'paddle.client_side_token' => null,

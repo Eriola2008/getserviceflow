@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\SubscriptionPlan;
 use App\Enums\SubscriptionStatus;
+use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -137,6 +138,41 @@ class Subscription extends Model
         }
 
         $secondsRemaining = $this->current_period_end->copy()->startOfDay()->timestamp
+            - now()->startOfDay()->timestamp;
+
+        return intdiv($secondsRemaining, 86400);
+    }
+
+    /**
+     * Variantes "toujours affichables" de `current_period_start`/`current_period_end`/
+     * `daysRemainingInPeriod()` pour /billing (demande explicite du porteur du projet,
+     * 2026-12-24 : "Afficher TOUJOURS plan/statut/date début/date expiration/jours restants") —
+     * `current_period_*` restent `null` tant qu'aucun paiement réel n'a eu lieu (pendant l'essai),
+     * ce qui masquait ce bloc entier sur la page. Ces 3 méthodes ne remplacent JAMAIS les
+     * originales ailleurs (rappels d'expiration notamment, voir `SubscriptionExpirationReminder`,
+     * qui ne doivent jamais se déclencher sur une date d'essai) — uniquement pour l'affichage.
+     */
+    public function displayPeriodStart(): ?CarbonInterface
+    {
+        return $this->current_period_start ?? ($this->isTrialing() ? $this->created_at : null);
+    }
+
+    public function displayPeriodEnd(): ?CarbonInterface
+    {
+        return $this->current_period_end ?? ($this->isTrialing() ? $this->trial_ends_at : null);
+    }
+
+    public function displayDaysRemaining(): ?int
+    {
+        if ($this->current_period_end !== null) {
+            return $this->daysRemainingInPeriod();
+        }
+
+        if (! $this->isTrialing()) {
+            return null;
+        }
+
+        $secondsRemaining = $this->trial_ends_at->copy()->startOfDay()->timestamp
             - now()->startOfDay()->timestamp;
 
         return intdiv($secondsRemaining, 86400);

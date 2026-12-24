@@ -71,6 +71,12 @@ class BillingController extends Controller
                 // Positif = jours restants, négatif = jours de retard, `null` = aucune échéance
                 // connue — voir `Subscription::daysRemainingInPeriod()`, jamais recalculé ici.
                 'days_remaining' => $subscription?->daysRemainingInPeriod(),
+                // "Afficher TOUJOURS" (demande explicite, 2026-12-24) : variantes qui retombent
+                // sur les dates d'essai tant qu'aucun paiement réel n'a eu lieu — jamais les
+                // champs ci-dessus, qui pilotent les rappels d'expiration réels.
+                'display_period_start' => $subscription?->displayPeriodStart(),
+                'display_period_end' => $subscription?->displayPeriodEnd(),
+                'display_days_remaining' => $subscription?->displayDaysRemaining(),
             ],
             'manageSubscriptionUrl' => $manageSubscriptionUrl,
             // Nombre de membres actifs AUJOURD'HUI (même comptage que `SubscriptionLimits`,
