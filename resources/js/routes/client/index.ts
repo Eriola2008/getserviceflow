@@ -2,8 +2,11 @@ import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFo
 import loginDf2c2a from './login'
 import invitations from './invitations'
 import appointments from './appointments'
+import appointmentRequests from './appointment-requests'
 import contracts from './contracts'
 import invoices from './invoices'
+import profile from './profile'
+import notifications from './notifications'
 /**
 * @see \App\Http\Controllers\Client\ClientAuthController::login
 * @see app/Http/Controllers/Client/ClientAuthController.php:22
@@ -228,8 +231,11 @@ const client = {
     logout: Object.assign(logout, logout),
     dashboard: Object.assign(dashboard, dashboard),
     appointments: Object.assign(appointments, appointments),
+    appointmentRequests: Object.assign(appointmentRequests, appointmentRequests),
     contracts: Object.assign(contracts, contracts),
     invoices: Object.assign(invoices, invoices),
+    profile: Object.assign(profile, profile),
+    notifications: Object.assign(notifications, notifications),
 }
 
 export default client

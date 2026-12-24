@@ -26,6 +26,7 @@ class Contract extends Model
         'start_date',
         'end_date',
         'notes',
+        'signed_at',
     ];
 
     protected function casts(): array
@@ -36,6 +37,7 @@ class Contract extends Model
             'status' => ContractStatus::class,
             'start_date' => 'date',
             'end_date' => 'date',
+            'signed_at' => 'datetime',
         ];
     }
 

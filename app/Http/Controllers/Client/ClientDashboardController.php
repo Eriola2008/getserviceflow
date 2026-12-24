@@ -20,23 +20,35 @@ class ClientDashboardController extends Controller
     {
         $customer = $request->user('customer');
 
+        $nextAppointment = $customer->appointments()
+            ->with(['service:id,name', 'assignedMembers.user:id,name'])
+            ->whereIn('status', ['scheduled', 'confirmed', 'in_progress'])
+            ->orderBy('scheduled_start_at')
+            ->first(['id', 'title', 'scheduled_start_at', 'status', 'service_id', 'address']);
+
         return Inertia::render('client/dashboard', [
             'customer' => [
                 'name' => $customer->name,
+                'first_name' => trim(explode(' ', $customer->name)[0] ?? $customer->name),
                 'email' => $customer->email,
             ],
-            'upcomingAppointmentsCount' => $customer->appointments()
-                ->whereIn('status', ['scheduled', 'confirmed'])
+            'upcomingJobsCount' => $customer->appointments()
+                ->whereIn('status', ['scheduled', 'confirmed', 'in_progress'])
                 ->count(),
             'activeContractsCount' => $customer->contracts()->where('status', 'active')->count(),
             'unpaidInvoicesCount' => $customer->invoices()
                 ->whereIn('status', [InvoiceStatus::Issued->value, InvoiceStatus::Sent->value])
                 ->count(),
-            'nextAppointment' => $customer->appointments()
-                ->with('service:id,name')
-                ->whereIn('status', ['scheduled', 'confirmed'])
-                ->orderBy('scheduled_start_at')
-                ->first(['id', 'title', 'scheduled_start_at', 'status', 'service_id']),
+            'nextAppointment' => $nextAppointment === null ? null : [
+                'id' => $nextAppointment->id,
+                'title' => $nextAppointment->title,
+                'service_name' => $nextAppointment->service?->name,
+                'scheduled_start_at' => $nextAppointment->scheduled_start_at,
+                'status' => $nextAppointment->status->value,
+                'status_label' => $nextAppointment->status->label(),
+                'address' => $nextAppointment->address ?? $customer->address,
+                'assigned_member' => $nextAppointment->assignedMembers->first()?->user->name,
+            ],
         ]);
     }
 }

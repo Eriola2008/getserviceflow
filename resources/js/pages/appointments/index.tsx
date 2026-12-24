@@ -25,6 +25,7 @@ import {
 import { useOrganizationTimezone } from '@/hooks/use-organization-timezone';
 import { formatOrgDate, formatOrgTime } from '@/lib/datetime';
 import { calendar, create, index } from '@/routes/appointments';
+import { index as appointmentRequestsIndex } from '@/routes/appointment-requests';
 import type {
     Appointment,
     AppointmentCustomerOption,
@@ -49,6 +50,7 @@ type Props = {
     can: {
         create: boolean;
     };
+    pendingRequestsCount: number;
 };
 
 const STATUS_TABS: { value: string; label: string }[] = [
@@ -87,6 +89,7 @@ export default function AppointmentsIndex({
     members,
     filters,
     can,
+    pendingRequestsCount,
 }: Props) {
     const timezone = useOrganizationTimezone();
     const { organization } = usePage().props;
@@ -132,6 +135,18 @@ export default function AppointmentsIndex({
                         )}
                     </div>
                 </div>
+
+                {pendingRequestsCount > 0 && (
+                    <Link
+                        href={appointmentRequestsIndex()}
+                        className="flex items-center justify-between rounded-lg border border-warning/40 bg-warning/10 px-4 py-3 text-sm font-medium hover:bg-warning/15"
+                    >
+                        <span>
+                            {pendingRequestsCount} pending job request{pendingRequestsCount === 1 ? '' : 's'} from customers
+                        </span>
+                        <span className="text-warning">Review →</span>
+                    </Link>
+                )}
 
                 <div className="flex flex-wrap items-center gap-4">
                     <div className="inline-flex flex-wrap gap-1 rounded-lg bg-muted p-1">

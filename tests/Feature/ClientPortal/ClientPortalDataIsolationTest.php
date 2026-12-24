@@ -142,5 +142,5 @@ it('scopes dashboard counts to the authenticated customer only', function () {
     $response->assertOk();
     $response->assertInertia(fn ($page) => $page
         ->component('client/dashboard')
-        ->where('upcomingAppointmentsCount', 1));
+        ->where('upcomingJobsCount', 1));
 });

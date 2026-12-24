@@ -65,6 +65,7 @@ class HandleInertiaRequests extends Middleware
             // affiche ce badge sur chaque page sans requête dédiée, et ne charge la liste complète
             // qu'à l'ouverture du dropdown (voir NotificationController::index()).
             'unreadNotificationsCount' => fn () => $request->user('web')?->unreadNotifications()->count() ?? 0,
+            'unreadClientNotificationsCount' => fn () => $request->user('customer')?->unreadNotifications()->count() ?? 0,
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
             // Source UNIQUE des informations d'organisation active pour toute l'interface
             // (sidebar, en-têtes de page, etc.) — les contrôleurs de pages ne doivent jamais

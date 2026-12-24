@@ -1,7 +1,7 @@
-import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition } from './../../../../../wayfinder'
+import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Client\ClientContractController::index
-* @see app/Http/Controllers/Client/ClientContractController.php:12
+* @see app/Http/Controllers/Client/ClientContractController.php:13
 * @route '/client/contracts'
 */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ index.definition = {
 
 /**
 * @see \App\Http\Controllers\Client\ClientContractController::index
-* @see app/Http/Controllers/Client/ClientContractController.php:12
+* @see app/Http/Controllers/Client/ClientContractController.php:13
 * @route '/client/contracts'
 */
 index.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ index.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Client\ClientContractController::index
-* @see app/Http/Controllers/Client/ClientContractController.php:12
+* @see app/Http/Controllers/Client/ClientContractController.php:13
 * @route '/client/contracts'
 */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -35,7 +35,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\Client\ClientContractController::index
-* @see app/Http/Controllers/Client/ClientContractController.php:12
+* @see app/Http/Controllers/Client/ClientContractController.php:13
 * @route '/client/contracts'
 */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -45,7 +45,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Client\ClientContractController::index
-* @see app/Http/Controllers/Client/ClientContractController.php:12
+* @see app/Http/Controllers/Client/ClientContractController.php:13
 * @route '/client/contracts'
 */
 const indexForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -55,7 +55,7 @@ const indexForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => (
 
 /**
 * @see \App\Http\Controllers\Client\ClientContractController::index
-* @see app/Http/Controllers/Client/ClientContractController.php:12
+* @see app/Http/Controllers/Client/ClientContractController.php:13
 * @route '/client/contracts'
 */
 indexForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -65,7 +65,7 @@ indexForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\Client\ClientContractController::index
-* @see app/Http/Controllers/Client/ClientContractController.php:12
+* @see app/Http/Controllers/Client/ClientContractController.php:13
 * @route '/client/contracts'
 */
 indexForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -80,6 +80,80 @@ indexForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 
 index.form = indexForm
 
-const ClientContractController = { index }
+/**
+* @see \App\Http\Controllers\Client\ClientContractController::sign
+* @see app/Http/Controllers/Client/ClientContractController.php:42
+* @route '/client/contracts/{contract}/sign'
+*/
+export const sign = (args: { contract: string | number } | [contract: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: sign.url(args, options),
+    method: 'post',
+})
+
+sign.definition = {
+    methods: ["post"],
+    url: '/client/contracts/{contract}/sign',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\Client\ClientContractController::sign
+* @see app/Http/Controllers/Client/ClientContractController.php:42
+* @route '/client/contracts/{contract}/sign'
+*/
+sign.url = (args: { contract: string | number } | [contract: string | number ] | string | number, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { contract: args }
+    }
+
+    if (Array.isArray(args)) {
+        args = {
+            contract: args[0],
+        }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+        contract: args.contract,
+    }
+
+    return sign.definition.url
+            .replace('{contract}', parsedArgs.contract.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\Client\ClientContractController::sign
+* @see app/Http/Controllers/Client/ClientContractController.php:42
+* @route '/client/contracts/{contract}/sign'
+*/
+sign.post = (args: { contract: string | number } | [contract: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: sign.url(args, options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\Client\ClientContractController::sign
+* @see app/Http/Controllers/Client/ClientContractController.php:42
+* @route '/client/contracts/{contract}/sign'
+*/
+const signForm = (args: { contract: string | number } | [contract: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: sign.url(args, options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\Client\ClientContractController::sign
+* @see app/Http/Controllers/Client/ClientContractController.php:42
+* @route '/client/contracts/{contract}/sign'
+*/
+signForm.post = (args: { contract: string | number } | [contract: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: sign.url(args, options),
+    method: 'post',
+})
+
+sign.form = signForm
+
+const ClientContractController = { index, sign }
 
 export default ClientContractController

@@ -14,6 +14,7 @@ declare module '@inertiajs/core' {
             name: string;
             auth: Auth;
             unreadNotificationsCount: number;
+            unreadClientNotificationsCount: number;
             sidebarOpen: boolean;
             organization: OrganizationSummary | null;
             subscriptionPlans: SubscriptionPlanDefinition[];

@@ -1,17 +1,13 @@
-import { Head } from '@inertiajs/react';
+import { Head, Link } from '@inertiajs/react';
+import { Calendar, ChevronRight, Plus, User, Wrench } from 'lucide-react';
+import { useState } from 'react';
 import { AppointmentStatusBadge } from '@/components/appointments/appointment-status-badge';
-import Heading from '@/components/heading';
+import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import {
-    Table,
-    TableBody,
-    TableCell,
-    TableHead,
-    TableHeader,
-    TableRow,
-} from '@/components/ui/table';
 import { useOrganizationTimezone } from '@/hooks/use-organization-timezone';
-import { formatOrgDateTime } from '@/lib/datetime';
+import { formatJobCardDateTime } from '@/lib/datetime';
+import { create as createRequest } from '@/routes/client/appointment-requests';
+import { show } from '@/routes/client/appointments';
 import type { AppointmentStatusValue } from '@/types';
 
 type ClientAppointment = {
@@ -22,63 +18,110 @@ type ClientAppointment = {
     scheduled_end_at: string;
     status: AppointmentStatusValue;
     status_label: string;
+    assigned_member: string | null;
 };
 
 type Props = {
     appointments: ClientAppointment[];
 };
 
+const PAST_STATUSES: AppointmentStatusValue[] = ['completed', 'cancelled', 'no_show'];
+
 export default function ClientAppointmentsIndex({ appointments }: Props) {
     const timezone = useOrganizationTimezone();
+    const [tab, setTab] = useState<'upcoming' | 'past'>('upcoming');
+
+    const upcoming = appointments.filter((a) => !PAST_STATUSES.includes(a.status));
+    const past = appointments.filter((a) => PAST_STATUSES.includes(a.status));
+    const visible = tab === 'upcoming' ? upcoming : past;
 
     return (
         <>
             <Head title="Jobs" />
 
             <div className="space-y-6">
-                <Heading
-                    title="Jobs"
-                    description="Your jobs with us"
-                />
+                <div className="flex items-center justify-between gap-4">
+                    <h1 className="text-2xl font-semibold tracking-tight">Jobs</h1>
+                    <Button asChild size="sm">
+                        <Link href={createRequest()}>
+                            <Plus />
+                            Request
+                        </Link>
+                    </Button>
+                </div>
 
-                <Card>
-                    <CardContent className="overflow-x-auto p-0">
-                        <Table>
-                            <TableHeader>
-                                <TableRow>
-                                    <TableHead>Date</TableHead>
-                                    <TableHead>Title</TableHead>
-                                    <TableHead>Service</TableHead>
-                                    <TableHead>Status</TableHead>
-                                </TableRow>
-                            </TableHeader>
-                            <TableBody>
-                                {appointments.length === 0 && (
-                                    <TableRow>
-                                        <TableCell
-                                            colSpan={4}
-                                            className="py-8 text-center text-muted-foreground"
-                                        >
-                                            No jobs yet.
-                                        </TableCell>
-                                    </TableRow>
-                                )}
-                                {appointments.map((appointment) => (
-                                    <TableRow key={appointment.id}>
-                                        <TableCell>
-                                            {formatOrgDateTime(appointment.scheduled_start_at, timezone)}
-                                        </TableCell>
-                                        <TableCell>{appointment.title}</TableCell>
-                                        <TableCell>{appointment.service_name ?? '—'}</TableCell>
-                                        <TableCell>
+                <div className="inline-flex gap-1 rounded-lg bg-muted p-1">
+                    <button
+                        type="button"
+                        onClick={() => setTab('upcoming')}
+                        className={
+                            tab === 'upcoming'
+                                ? 'rounded-md bg-card px-3.5 py-1.5 text-sm shadow-xs'
+                                : 'rounded-md px-3.5 py-1.5 text-sm text-muted-foreground hover:bg-accent'
+                        }
+                    >
+                        Upcoming ({upcoming.length})
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => setTab('past')}
+                        className={
+                            tab === 'past'
+                                ? 'rounded-md bg-card px-3.5 py-1.5 text-sm shadow-xs'
+                                : 'rounded-md px-3.5 py-1.5 text-sm text-muted-foreground hover:bg-accent'
+                        }
+                    >
+                        Past ({past.length})
+                    </button>
+                </div>
+
+                {visible.length === 0 ? (
+                    <Card>
+                        <CardContent className="flex flex-col items-center gap-2 py-12 text-center">
+                            <Calendar className="size-10 text-muted-foreground" />
+                            <p className="font-medium">
+                                {tab === 'upcoming' ? 'No upcoming jobs' : 'No past jobs yet'}
+                            </p>
+                            {tab === 'upcoming' && (
+                                <p className="text-sm text-muted-foreground">
+                                    Request a job whenever you need us.
+                                </p>
+                            )}
+                        </CardContent>
+                    </Card>
+                ) : (
+                    <div className="flex flex-col gap-3">
+                        {visible.map((appointment) => (
+                            <Link key={appointment.id} href={show(appointment.id)}>
+                                <Card className="transition-colors hover:bg-accent/50">
+                                    <CardContent className="flex items-center gap-3 p-4">
+                                        <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                                            <Wrench className="size-5" />
+                                        </div>
+                                        <div className="min-w-0 flex-1">
+                                            <p className="truncate font-medium">
+                                                {appointment.service_name ?? appointment.title}
+                                            </p>
+                                            <p className="text-sm text-muted-foreground">
+                                                {formatJobCardDateTime(appointment.scheduled_start_at, timezone)}
+                                            </p>
+                                            {appointment.assigned_member && (
+                                                <p className="flex items-center gap-1 text-xs text-muted-foreground">
+                                                    <User className="size-3" />
+                                                    {appointment.assigned_member}
+                                                </p>
+                                            )}
+                                        </div>
+                                        <div className="flex shrink-0 flex-col items-end gap-2">
                                             <AppointmentStatusBadge status={appointment.status} />
-                                        </TableCell>
-                                    </TableRow>
-                                ))}
-                            </TableBody>
-                        </Table>
-                    </CardContent>
-                </Card>
+                                            <ChevronRight className="size-4 text-muted-foreground" />
+                                        </div>
+                                    </CardContent>
+                                </Card>
+                            </Link>
+                        ))}
+                    </div>
+                )}
             </div>
         </>
     );

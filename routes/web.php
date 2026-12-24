@@ -3,6 +3,7 @@
 use App\Http\Controllers\AppointmentController;
 use App\Http\Controllers\AppointmentPhotoController;
 use App\Http\Controllers\AppointmentReportController;
+use App\Http\Controllers\AppointmentRequestController;
 use App\Http\Controllers\BillingController;
 use App\Http\Controllers\ChecklistController;
 use App\Http\Controllers\ContractController;
@@ -197,6 +198,15 @@ Route::middleware(['auth', 'tenant'])->prefix('appointments')->name('appointment
     // `reports.create` accepte `?corrects=<id>` pour pré-remplir un formulaire de correction.
     Route::get('{appointment}/reports/create', [AppointmentReportController::class, 'create'])->name('reports.create');
     Route::post('{appointment}/reports', [AppointmentReportController::class, 'store'])->name('reports.store');
+});
+
+// Demandes de mission soumises par un client (owner request, 2026-12-24) — même garde que le
+// groupe `appointments` ci-dessus (owner/manager uniquement, un employé ne gère jamais la demande
+// d'un client).
+Route::middleware(['auth', 'tenant'])->prefix('appointment-requests')->name('appointment-requests.')->group(function () {
+    Route::get('/', [AppointmentRequestController::class, 'index'])->name('index');
+    Route::post('{appointmentRequest}/approve', [AppointmentRequestController::class, 'approve'])->name('approve');
+    Route::post('{appointmentRequest}/decline', [AppointmentRequestController::class, 'decline'])->name('decline');
 });
 
 // Phase 9 — Facturation. `employee` n'a aucun accès à ce groupe (04_SECURITY_AND_PERMISSIONS.md

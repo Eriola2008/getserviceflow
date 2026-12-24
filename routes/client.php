@@ -1,11 +1,14 @@
 <?php
 
 use App\Http\Controllers\Client\ClientAppointmentController;
+use App\Http\Controllers\Client\ClientAppointmentRequestController;
 use App\Http\Controllers\Client\ClientAuthController;
 use App\Http\Controllers\Client\ClientContractController;
 use App\Http\Controllers\Client\ClientDashboardController;
 use App\Http\Controllers\Client\ClientInvitationController;
 use App\Http\Controllers\Client\ClientInvoiceController;
+use App\Http\Controllers\Client\ClientNotificationController;
+use App\Http\Controllers\Client\ClientProfileController;
 use Illuminate\Support\Facades\Route;
 
 /**
@@ -31,7 +34,28 @@ Route::post('client/logout', [ClientAuthController::class, 'destroy'])
 
 Route::middleware(['auth:customer', 'tenant.client'])->prefix('client')->name('client.')->group(function () {
     Route::get('/', [ClientDashboardController::class, 'index'])->name('dashboard');
+
     Route::get('appointments', [ClientAppointmentController::class, 'index'])->name('appointments.index');
+    Route::get('appointments/{appointment}', [ClientAppointmentController::class, 'show'])->name('appointments.show');
+    Route::post('appointments/{appointment}/confirm', [ClientAppointmentController::class, 'confirm'])->name('appointments.confirm');
+    Route::post('appointments/{appointment}/request-reschedule', [ClientAppointmentController::class, 'requestReschedule'])->name('appointments.request-reschedule');
+    Route::post('appointments/{appointment}/request-cancellation', [ClientAppointmentController::class, 'requestCancellation'])->name('appointments.request-cancellation');
+    Route::post('appointments/{appointment}/messages', [ClientAppointmentController::class, 'sendMessage'])->name('appointments.messages.store');
+    Route::get('appointments/{appointment}/photos/{photo}', [ClientAppointmentController::class, 'showPhoto'])->name('appointments.photos.show');
+
+    Route::get('appointment-requests/create', [ClientAppointmentRequestController::class, 'create'])->name('appointment-requests.create');
+    Route::post('appointment-requests', [ClientAppointmentRequestController::class, 'store'])->name('appointment-requests.store');
+
     Route::get('contracts', [ClientContractController::class, 'index'])->name('contracts.index');
+    Route::post('contracts/{contract}/sign', [ClientContractController::class, 'sign'])->name('contracts.sign');
+
     Route::get('invoices', [ClientInvoiceController::class, 'index'])->name('invoices.index');
+
+    Route::get('profile', [ClientProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('profile', [ClientProfileController::class, 'update'])->name('profile.update');
+    Route::put('profile/password', [ClientProfileController::class, 'updatePassword'])->name('profile.password');
+
+    Route::get('notifications', [ClientNotificationController::class, 'index'])->name('notifications.index');
+    Route::post('notifications/{notification}/read', [ClientNotificationController::class, 'markAsRead'])->name('notifications.read');
+    Route::post('notifications/read-all', [ClientNotificationController::class, 'markAllAsRead'])->name('notifications.read-all');
 });

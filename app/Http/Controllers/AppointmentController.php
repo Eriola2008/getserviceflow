@@ -25,6 +25,7 @@ use App\Models\Appointment;
 use App\Models\AppointmentAssignment;
 use App\Models\AppointmentPhoto;
 use App\Models\AppointmentReport;
+use App\Models\AppointmentRequest;
 use App\Models\Contract;
 use App\Models\Customer;
 use App\Models\OrganizationMember;
@@ -120,6 +121,9 @@ class AppointmentController extends Controller
             'can' => [
                 'create' => $request->user()->can('create', Appointment::class),
             ],
+            'pendingRequestsCount' => $request->user()->can('create', Appointment::class)
+                ? AppointmentRequest::where('status', 'pending')->count()
+                : 0,
         ]);
     }
 

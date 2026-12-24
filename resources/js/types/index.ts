@@ -1,4 +1,5 @@
 export type * from './appointment';
+export type * from './appointment-request';
 export type * from './auth';
 export type * from './billing';
 export type * from './checklist';

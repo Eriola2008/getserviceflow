@@ -110,6 +110,11 @@ class Appointment extends Model
         return $this->hasMany(AppointmentReport::class)->latest('submitted_at');
     }
 
+    public function messages(): HasMany
+    {
+        return $this->hasMany(AppointmentMessage::class)->oldest('created_at');
+    }
+
     public function invoices(): HasMany
     {
         return $this->hasMany(Invoice::class);

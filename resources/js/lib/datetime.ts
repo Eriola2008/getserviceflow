@@ -65,6 +65,30 @@ export function formatCalendarDate(value: string): string {
 }
 
 /**
+ * "Thu, Dec 24 · 11:26 PM" — the compact card format for the client portal (job cards, job
+ * detail header, next-job hero card). 12h clock with AM/PM here deliberately, unlike the 24h
+ * `formatOrgDateTime` used elsewhere: this is the one surface written for end customers rather
+ * than business staff, who are used to AM/PM in everyday consumer apps.
+ */
+export function formatJobCardDateTime(value: string, timeZone: string): string {
+    const datePart = new Intl.DateTimeFormat(LOCALE, {
+        weekday: 'short',
+        month: 'short',
+        day: 'numeric',
+        timeZone,
+    }).format(new Date(value));
+
+    const timePart = new Intl.DateTimeFormat(LOCALE, {
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true,
+        timeZone,
+    }).format(new Date(value));
+
+    return `${datePart} · ${timePart}`;
+}
+
+/**
  * `YYYY-MM-DD` of a true instant AS SEEN in the organization's timezone — never a raw slice of
  * the UTC ISO string, which would bucket an appointment into the wrong calendar day near local
  * midnight (e.g. 23:30 UTC = 00:30 the NEXT day in Lagos). `en-CA` is a deliberate trick: that
