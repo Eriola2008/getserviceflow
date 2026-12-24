@@ -49,11 +49,11 @@ export function CustomerRowActions({ customer }: { customer: Customer }) {
                         <Button variant="ghost" size="icon" asChild>
                             <Link href={edit(customer.id)}>
                                 <Pencil />
-                                <span className="sr-only">Edit</span>
+                                <span className="sr-only">Modifier</span>
                             </Link>
                         </Button>
                     </TooltipTrigger>
-                    <TooltipContent>Edit this customer</TooltipContent>
+                    <TooltipContent>Modifier ce client</TooltipContent>
                 </Tooltip>
             )}
 
@@ -70,12 +70,12 @@ export function CustomerRowActions({ customer }: { customer: Customer }) {
                             >
                                 {customer.status === 'active' ? <ArchiveIcon /> : <ArchiveRestore />}
                                 <span className="sr-only">
-                                    {customer.status === 'active' ? 'Archive' : 'Restore'}
+                                    {customer.status === 'active' ? 'Archiver' : 'Restaurer'}
                                 </span>
                             </Button>
                         </TooltipTrigger>
                         <TooltipContent>
-                            {customer.status === 'active' ? 'Archive this customer' : 'Restore this customer'}
+                            {customer.status === 'active' ? 'Archiver ce client' : 'Restaurer ce client'}
                         </TooltipContent>
                     </Tooltip>
 
@@ -84,19 +84,19 @@ export function CustomerRowActions({ customer }: { customer: Customer }) {
                             <DialogHeader>
                                 <DialogTitle>
                                     {customer.status === 'active'
-                                        ? `Archive ${customer.name}?`
-                                        : `Restore ${customer.name}?`}
+                                        ? `Archiver ${customer.name} ?`
+                                        : `Restaurer ${customer.name} ?`}
                                 </DialogTitle>
                                 <DialogDescription>
                                     {customer.status === 'active'
-                                        ? 'This customer will be moved to archived customers. You can restore it at any time — no data is lost.'
-                                        : 'This customer will become active again and visible in the main list.'}
+                                        ? 'Ce client sera déplacé vers les clients archivés. Vous pouvez le restaurer à tout moment — aucune donnée n’est perdue.'
+                                        : 'Ce client redeviendra actif et visible dans la liste principale.'}
                                 </DialogDescription>
                             </DialogHeader>
                             <DialogFooter className="gap-2">
                                 <DialogClose asChild>
                                     <Button variant="secondary" type="button">
-                                        Back
+                                        Retour
                                     </Button>
                                 </DialogClose>
                                 <Button
@@ -106,7 +106,7 @@ export function CustomerRowActions({ customer }: { customer: Customer }) {
                                     data-test={`confirm-toggle-status-${customer.id}`}
                                 >
                                     {togglingStatus && <Spinner />}
-                                    {customer.status === 'active' ? 'Archive' : 'Restore'}
+                                    {customer.status === 'active' ? 'Archiver' : 'Restaurer'}
                                 </Button>
                             </DialogFooter>
                         </DialogContent>

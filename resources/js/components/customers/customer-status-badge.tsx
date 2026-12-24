@@ -2,8 +2,8 @@ import { Badge } from '@/components/ui/badge';
 import type { CustomerStatusValue } from '@/types';
 
 const STATUS_LABELS: Record<CustomerStatusValue, string> = {
-    active: 'Active',
-    archived: 'Archived',
+    active: 'Actif',
+    archived: 'Archivé',
 };
 
 const STATUS_VARIANTS: Record<CustomerStatusValue, 'success' | 'outline'> = {

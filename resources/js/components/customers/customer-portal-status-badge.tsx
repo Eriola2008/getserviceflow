@@ -2,9 +2,9 @@ import { Badge } from '@/components/ui/badge';
 import type { CustomerPortalStatusValue } from '@/types';
 
 const STATUS_LABELS: Record<CustomerPortalStatusValue, string> = {
-    not_invited: 'Not invited',
-    invited: 'Invitation sent',
-    active: 'Account active',
+    not_invited: 'Pas invité',
+    invited: 'Invitation envoyée',
+    active: 'Compte actif',
 };
 
 const STATUS_VARIANTS: Record<CustomerPortalStatusValue, 'success' | 'outline' | 'secondary'> = {

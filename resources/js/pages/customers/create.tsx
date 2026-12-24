@@ -35,12 +35,12 @@ export default function CustomersCreate({ duplicateWarning }: Props) {
 
     return (
         <>
-            <Head title="Add a customer" />
+            <Head title="Ajouter un client" />
 
             <div className="space-y-6">
                 <Heading
-                    title="Add a customer"
-                    description="Save the information for a new customer"
+                    title="Ajouter un client"
+                    description="Enregistrez les informations d'un nouveau client"
                 />
 
                 <Card className="max-w-xl">
@@ -53,7 +53,7 @@ export default function CustomersCreate({ duplicateWarning }: Props) {
                             className="space-y-6"
                         >
                             <div className="grid gap-2">
-                                <Label htmlFor="name">Name</Label>
+                                <Label htmlFor="name">Nom</Label>
                                 <Input
                                     id="name"
                                     required
@@ -66,8 +66,8 @@ export default function CustomersCreate({ duplicateWarning }: Props) {
 
                             <div className="grid gap-2">
                                 <Label htmlFor="email">
-                                    Email{' '}
-                                    <span className="text-muted-foreground">(optional)</span>
+                                    E-mail{' '}
+                                    <span className="text-muted-foreground">(facultatif)</span>
                                 </Label>
                                 <Input
                                     id="email"
@@ -77,15 +77,15 @@ export default function CustomersCreate({ duplicateWarning }: Props) {
                                 />
                                 <InputError message={form.errors.email} />
                                 <p className="text-sm text-muted-foreground">
-                                    If provided, the customer automatically receives an email
-                                    invitation to set up their own client portal account.
+                                    Si renseigné, le client reçoit automatiquement une invitation
+                                    par e-mail pour créer son propre compte d'espace client.
                                 </p>
                             </div>
 
                             <div className="grid gap-2">
                                 <Label htmlFor="phone">
-                                    Phone{' '}
-                                    <span className="text-muted-foreground">(optional)</span>
+                                    Téléphone{' '}
+                                    <span className="text-muted-foreground">(facultatif)</span>
                                 </Label>
                                 <Input
                                     id="phone"
@@ -97,8 +97,8 @@ export default function CustomersCreate({ duplicateWarning }: Props) {
 
                             <div className="grid gap-2">
                                 <Label htmlFor="address">
-                                    Address{' '}
-                                    <span className="text-muted-foreground">(optional)</span>
+                                    Adresse{' '}
+                                    <span className="text-muted-foreground">(facultatif)</span>
                                 </Label>
                                 <Input
                                     id="address"
@@ -110,8 +110,8 @@ export default function CustomersCreate({ duplicateWarning }: Props) {
 
                             <div className="grid gap-2">
                                 <Label htmlFor="notes">
-                                    Internal notes{' '}
-                                    <span className="text-muted-foreground">(optional)</span>
+                                    Notes internes{' '}
+                                    <span className="text-muted-foreground">(facultatif)</span>
                                 </Label>
                                 <Textarea
                                     id="notes"
@@ -136,19 +136,19 @@ export default function CustomersCreate({ duplicateWarning }: Props) {
                                     htmlFor="photo_consent"
                                     className="font-normal text-muted-foreground"
                                 >
-                                    I authorize before/after photos of
-                                    cleaned areas to be taken, to verify the
-                                    work performed.
+                                    J'autorise la prise de photos avant/après des
+                                    zones nettoyées, pour vérifier le travail
+                                    effectué.
                                 </Label>
                             </div>
 
                             {duplicateWarning && duplicateWarning.matches.length > 0 && (
                                 <Alert className="border-warning/40 bg-warning/5">
                                     <TriangleAlert className="text-warning" />
-                                    <AlertTitle>Potential duplicate customer</AlertTitle>
+                                    <AlertTitle>Doublon client potentiel</AlertTitle>
                                     <AlertDescription>
                                         <p>
-                                            An existing customer shares the same email or phone number:
+                                            Un client existant partage le même e-mail ou numéro de téléphone :
                                         </p>
                                         <ul className="list-inside list-disc">
                                             {duplicateWarning.matches.map((match) => (
@@ -165,7 +165,7 @@ export default function CustomersCreate({ duplicateWarning }: Props) {
                                             disabled={form.processing}
                                             onClick={() => submit(true)}
                                         >
-                                            Create anyway
+                                            Créer quand même
                                         </Button>
                                     </AlertDescription>
                                 </Alert>
@@ -174,10 +174,10 @@ export default function CustomersCreate({ duplicateWarning }: Props) {
                             <div className="flex items-center gap-4">
                                 <Button type="submit" disabled={form.processing}>
                                     {form.processing && <Spinner />}
-                                    Create customer
+                                    Créer le client
                                 </Button>
                                 <Button variant="ghost" type="button" asChild>
-                                    <Link href={index()}>Cancel</Link>
+                                    <Link href={index()}>Annuler</Link>
                                 </Button>
                             </div>
                         </form>
@@ -190,7 +190,7 @@ export default function CustomersCreate({ duplicateWarning }: Props) {
 
 CustomersCreate.layout = {
     breadcrumbs: [
-        { title: 'Customers', href: index() },
-        { title: 'Add', href: '#' },
+        { title: 'Clients', href: index() },
+        { title: 'Ajouter', href: '#' },
     ],
 };
