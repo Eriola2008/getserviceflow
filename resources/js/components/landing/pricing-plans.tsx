@@ -72,7 +72,7 @@ export default function PricingPlans() {
                 </Badge>
             </div>
 
-            <div className="mx-auto mb-8 flex justify-center gap-2">
+            <div className="mx-auto mb-3 flex justify-center gap-2">
                 {DURATIONS.map((duration) => (
                     <Button
                         key={duration}
@@ -86,6 +86,14 @@ export default function PricingPlans() {
                     </Button>
                 ))}
             </div>
+
+            <p
+                key={months}
+                className="animate-fade-in-up mb-8 text-center text-sm text-muted-foreground"
+                data-test="pricing-billing-cadence"
+            >
+                {copy.billingCadenceLabels[months]}
+            </p>
 
             <div className="mx-auto grid w-full max-w-5xl grid-cols-1 items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {cards.map(({ plan, tagline, badge, notIncluded }, index) => {

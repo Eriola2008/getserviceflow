@@ -150,6 +150,7 @@ export type LandingStrings = {
         unlimited: string;
         cta: string;
         durationLabels: { 1: string; 3: string; 6: string };
+        billingCadenceLabels: { 1: string; 3: string; 6: string };
         billedOnceSuffix: string;
         comparePageCta: string;
         supportPrefix: string;
@@ -468,7 +469,7 @@ export const landingTranslations: Record<LandingLanguage, LandingStrings> = {
         pricing: {
             eyebrow: 'Simple, transparent pricing',
             title: 'A plan for every stage of your business',
-            description: 'All plans are billed monthly. No annual contract, no setup fee.',
+            description: 'No annual contract, no setup fee.',
             trialBadge: '14-day free trial — no card required',
             perMonth: '/ month',
             employeesLabel: 'employees',
@@ -476,6 +477,11 @@ export const landingTranslations: Record<LandingLanguage, LandingStrings> = {
             unlimited: 'Unlimited',
             cta: 'Start my free trial',
             durationLabels: { 1: '1 month', 3: '3 months', 6: '6 months' },
+            billingCadenceLabels: {
+                1: 'Billed monthly. Cancel anytime.',
+                3: 'Billed every 3 months. Cancel anytime.',
+                6: 'Billed every 6 months. Cancel anytime.',
+            },
             billedOnceSuffix: 'billed once',
             comparePageCta: 'Compare all plans',
             supportPrefix: 'Support',
