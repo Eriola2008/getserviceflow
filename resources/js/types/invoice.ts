@@ -2,8 +2,32 @@ export type InvoiceStatusValue =
     | 'draft'
     | 'issued'
     | 'sent'
+    | 'payment_pending_verification'
     | 'paid'
     | 'cancelled';
+
+export type PaymentProofStatusValue = 'pending' | 'approved' | 'declined';
+
+export type PaymentProof = {
+    id: number;
+    submitted_by: string | null;
+    submitted_by_type: 'customer' | 'employee';
+    amount: string;
+    paid_at: string;
+    payment_method: PaymentMethodValue;
+    payment_method_label: string;
+    payment_reference: string | null;
+    photo_url: string | null;
+    status: PaymentProofStatusValue;
+    status_label: string;
+    decline_reason: string | null;
+    reviewed_by: string | null;
+    reviewed_at: string | null;
+    created_at: string;
+    can: {
+        review: boolean;
+    };
+};
 
 export type PaymentMethodValue =
     | 'cash'
@@ -67,6 +91,7 @@ export type Invoice = {
     contract?: { id: number; title: string } | null;
     items?: InvoiceItem[];
     payments?: Payment[];
+    payment_proofs?: PaymentProof[];
     can: {
         update: boolean;
         delete: boolean;

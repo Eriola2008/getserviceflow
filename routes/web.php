@@ -18,6 +18,7 @@ use App\Http\Controllers\OrganizationInvitationController;
 use App\Http\Controllers\OrganizationMemberController;
 use App\Http\Controllers\PaddleWebhookController;
 use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\PaymentProofController;
 use App\Http\Controllers\PushSubscriptionController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\SubscriptionPlanSelectionController;
@@ -232,6 +233,14 @@ Route::middleware(['auth', 'tenant'])->prefix('invoices')->name('invoices.')->gr
     Route::post('{invoice}/send', [InvoiceController::class, 'send'])->name('send');
     Route::post('{invoice}/cancel', [InvoiceController::class, 'cancel'])->name('cancel');
     Route::post('{invoice}/payments', [InvoiceController::class, 'recordPayment'])->name('payments.store');
+});
+
+// Lot 8c : preuves de paiement manuel soumises par le client (ou l'employé, "espèces reçues") —
+// owner/manager seulement (PaymentProofPolicy), jamais l'employé.
+Route::middleware(['auth', 'tenant'])->prefix('payment-proofs')->name('payment-proofs.')->group(function () {
+    Route::get('{proof}/photo', [PaymentProofController::class, 'showPhoto'])->name('photo');
+    Route::post('{proof}/validate', [PaymentProofController::class, 'validate'])->name('validate');
+    Route::post('{proof}/decline', [PaymentProofController::class, 'decline'])->name('decline');
 });
 
 Route::middleware(['auth', 'tenant'])->prefix('payments')->name('payments.')->group(function () {

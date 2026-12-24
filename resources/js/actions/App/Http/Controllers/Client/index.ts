@@ -5,6 +5,7 @@ import ClientAppointmentController from './ClientAppointmentController'
 import ClientAppointmentRequestController from './ClientAppointmentRequestController'
 import ClientContractController from './ClientContractController'
 import ClientInvoiceController from './ClientInvoiceController'
+import ClientPaymentProofController from './ClientPaymentProofController'
 import ClientMessagesController from './ClientMessagesController'
 import ClientProfileController from './ClientProfileController'
 import ClientNotificationController from './ClientNotificationController'
@@ -18,6 +19,7 @@ const Client = {
     ClientAppointmentRequestController: Object.assign(ClientAppointmentRequestController, ClientAppointmentRequestController),
     ClientContractController: Object.assign(ClientContractController, ClientContractController),
     ClientInvoiceController: Object.assign(ClientInvoiceController, ClientInvoiceController),
+    ClientPaymentProofController: Object.assign(ClientPaymentProofController, ClientPaymentProofController),
     ClientMessagesController: Object.assign(ClientMessagesController, ClientMessagesController),
     ClientProfileController: Object.assign(ClientProfileController, ClientProfileController),
     ClientNotificationController: Object.assign(ClientNotificationController, ClientNotificationController),

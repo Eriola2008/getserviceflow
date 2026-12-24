@@ -9,6 +9,7 @@ use App\Http\Controllers\Client\ClientInvitationController;
 use App\Http\Controllers\Client\ClientInvoiceController;
 use App\Http\Controllers\Client\ClientMessagesController;
 use App\Http\Controllers\Client\ClientNotificationController;
+use App\Http\Controllers\Client\ClientPaymentProofController;
 use App\Http\Controllers\Client\ClientProfileController;
 use App\Http\Controllers\Client\ClientPushSubscriptionController;
 use Illuminate\Support\Facades\Route;
@@ -53,6 +54,7 @@ Route::middleware(['auth:customer', 'tenant.client'])->prefix('client')->name('c
 
     Route::get('invoices', [ClientInvoiceController::class, 'index'])->name('invoices.index');
     Route::get('invoices/{invoice}/pdf', [ClientInvoiceController::class, 'downloadPdf'])->name('invoices.pdf');
+    Route::post('invoices/{invoice}/payment-proofs', [ClientPaymentProofController::class, 'store'])->name('invoices.payment-proofs.store');
 
     Route::get('messages', [ClientMessagesController::class, 'index'])->name('messages.index');
 

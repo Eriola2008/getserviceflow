@@ -94,6 +94,9 @@ class InvoiceController extends Controller
             'contract:id,title',
             'items' => fn ($query) => $query->orderBy('position'),
             'payments' => fn ($query) => $query->with('receivedBy:id,name')->orderByDesc('paid_at'),
+            'paymentProofs' => fn ($query) => $query
+                ->with(['submittedByCustomer:id,name', 'submittedByMember.user:id,name', 'reviewedBy:id,name'])
+                ->orderByDesc('created_at'),
         ])->findOrFail($invoice);
 
         Gate::authorize('view', $invoice);
@@ -205,6 +208,28 @@ class InvoiceController extends Controller
                 'updateStatus' => $request->user()->can('updateStatus', $invoice),
                 'recordPayment' => $request->user()->can('recordPayment', $invoice),
             ],
+            // Lot 8c : jamais `photo_disk`/`photo_path` bruts (détails de stockage serveur,
+            // jamais exposés) — uniquement une URL Gate-protégée via `payment-proofs.photo`.
+            'payment_proofs' => $invoice->paymentProofs->map(fn ($proof) => [
+                'id' => $proof->id,
+                'submitted_by' => $proof->submittedByCustomer?->name ?? $proof->submittedByMember?->user?->name,
+                'submitted_by_type' => $proof->submitted_by_customer_id !== null ? 'customer' : 'employee',
+                'amount' => $proof->amount,
+                'paid_at' => $proof->paid_at,
+                'payment_method' => $proof->payment_method->value,
+                'payment_method_label' => $proof->payment_method->label(),
+                'payment_reference' => $proof->payment_reference,
+                'photo_url' => $proof->hasPhoto() ? route('payment-proofs.photo', $proof) : null,
+                'status' => $proof->status->value,
+                'status_label' => $proof->status->label(),
+                'decline_reason' => $proof->decline_reason,
+                'reviewed_by' => $proof->reviewedBy?->name,
+                'reviewed_at' => $proof->reviewed_at,
+                'created_at' => $proof->created_at,
+                'can' => [
+                    'review' => $proof->status->value === 'pending' && $request->user()->can('review', $proof),
+                ],
+            ]),
         ];
     }
 }

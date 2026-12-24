@@ -1,4 +1,5 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../wayfinder'
+import paymentProofs from './payment-proofs'
 /**
 * @see \App\Http\Controllers\Client\ClientInvoiceController::index
 * @see app/Http/Controllers/Client/ClientInvoiceController.php:15
@@ -182,6 +183,7 @@ pdf.form = pdfForm
 const invoices = {
     index: Object.assign(index, index),
     pdf: Object.assign(pdf, pdf),
+    paymentProofs: Object.assign(paymentProofs, paymentProofs),
 }
 
 export default invoices

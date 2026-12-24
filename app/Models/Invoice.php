@@ -76,6 +76,11 @@ class Invoice extends Model
         return $this->hasMany(Payment::class);
     }
 
+    public function paymentProofs(): HasMany
+    {
+        return $this->hasMany(PaymentProof::class);
+    }
+
     /**
      * Jamais stocké (décision Phase 9, `03_DATABASE_SCHEMA.md` §8) : somme des paiements valides
      * comparée au total de la facture. Normalisé à 2 décimales via `bcadd` : `sum()` renvoie une

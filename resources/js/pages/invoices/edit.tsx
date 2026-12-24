@@ -3,6 +3,7 @@ import { Plus, Trash2 } from 'lucide-react';
 import InvoiceController from '@/actions/App/Http/Controllers/InvoiceController';
 import { InvoiceStatusBadge } from '@/components/invoices/invoice-status-badge';
 import { InvoiceTransitionActions } from '@/components/invoices/invoice-transition-actions';
+import { PaymentProofsCard } from '@/components/invoices/payment-proofs-card';
 import { RecordPaymentDialog } from '@/components/invoices/record-payment-dialog';
 import Heading from '@/components/heading';
 import InputError from '@/components/input-error';
@@ -393,6 +394,8 @@ export default function InvoicesEdit({ invoice }: Props) {
                         </div>
                     )}
                 </form>
+
+                <PaymentProofsCard invoice={invoice} />
 
                 <Card>
                     <CardHeader>
