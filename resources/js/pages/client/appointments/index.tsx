@@ -1,12 +1,15 @@
-import { Head, Link } from '@inertiajs/react';
-import { Calendar, ChevronRight, Plus, User, Wrench } from 'lucide-react';
+import { Head, Link, router } from '@inertiajs/react';
+import { Calendar, Check, ChevronRight, Plus, User, Wrench, X } from 'lucide-react';
 import { useState } from 'react';
 import { AppointmentStatusBadge } from '@/components/appointments/appointment-status-badge';
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import { Spinner } from '@/components/ui/spinner';
 import { useOrganizationTimezone } from '@/hooks/use-organization-timezone';
+import { formatMoney } from '@/lib/currency';
 import { formatJobCardDateTime } from '@/lib/datetime';
-import { create as createRequest } from '@/routes/client/appointment-requests';
+import { acceptOffer, create as createRequest, declineOffer } from '@/routes/client/appointment-requests';
 import { show } from '@/routes/client/appointments';
 import type { AppointmentStatusValue } from '@/types';
 
@@ -21,19 +24,38 @@ type ClientAppointment = {
     assigned_member: string | null;
 };
 
+type ClientAppointmentRequest = {
+    id: number;
+    title: string;
+    status: 'pending' | 'awaiting_price_acceptance';
+    proposed_price: string | null;
+    final_price: string | null;
+    offered_start_at: string | null;
+    offered_member: string | null;
+    currency: string;
+};
+
 type Props = {
     appointments: ClientAppointment[];
+    requests: ClientAppointmentRequest[];
 };
 
 const PAST_STATUSES: AppointmentStatusValue[] = ['completed', 'cancelled', 'no_show'];
 
-export default function ClientAppointmentsIndex({ appointments }: Props) {
+export default function ClientAppointmentsIndex({ appointments, requests }: Props) {
     const timezone = useOrganizationTimezone();
     const [tab, setTab] = useState<'upcoming' | 'past'>('upcoming');
+    const [respondingId, setRespondingId] = useState<number | null>(null);
 
     const upcoming = appointments.filter((a) => !PAST_STATUSES.includes(a.status));
     const past = appointments.filter((a) => PAST_STATUSES.includes(a.status));
     const visible = tab === 'upcoming' ? upcoming : past;
+
+    function respond(request: ClientAppointmentRequest, accept: boolean) {
+        setRespondingId(request.id);
+        const action = accept ? acceptOffer(request.id) : declineOffer(request.id);
+        router.post(action.url, {}, { preserveScroll: true, onFinish: () => setRespondingId(null) });
+    }
 
     return (
         <>
@@ -49,6 +71,65 @@ export default function ClientAppointmentsIndex({ appointments }: Props) {
                         </Link>
                     </Button>
                 </div>
+
+                {requests.length > 0 && (
+                    <div className="flex flex-col gap-3">
+                        {requests.map((request) => (
+                            <Card key={request.id} className="rounded-2xl border-border shadow-sm">
+                                <CardContent className="flex flex-col gap-3 p-4">
+                                    <div className="flex items-start justify-between gap-3">
+                                        <p className="font-semibold text-foreground">{request.title}</p>
+                                        <Badge variant={request.status === 'pending' ? 'warning' : 'info'}>
+                                            {request.status === 'pending' ? 'Waiting for a response' : 'Price offer received'}
+                                        </Badge>
+                                    </div>
+
+                                    {request.status === 'pending' && (
+                                        <p className="text-sm text-muted-foreground">
+                                            We'll send you a firm price and a time as soon as we review your request.
+                                        </p>
+                                    )}
+
+                                    {request.status === 'awaiting_price_acceptance' && (
+                                        <>
+                                            <div className="space-y-1 text-sm text-muted-foreground">
+                                                <p>
+                                                    Price offered:{' '}
+                                                    <span className="font-semibold text-foreground">
+                                                        {formatMoney(request.final_price ?? '0', request.currency)}
+                                                    </span>
+                                                </p>
+                                                {request.offered_start_at && (
+                                                    <p>When: {formatJobCardDateTime(request.offered_start_at, timezone)}</p>
+                                                )}
+                                                {request.offered_member && <p>Team member: {request.offered_member}</p>}
+                                            </div>
+                                            <div className="flex gap-2">
+                                                <Button
+                                                    size="sm"
+                                                    disabled={respondingId === request.id}
+                                                    onClick={() => respond(request, true)}
+                                                >
+                                                    {respondingId === request.id ? <Spinner /> : <Check />}
+                                                    Accept
+                                                </Button>
+                                                <Button
+                                                    size="sm"
+                                                    variant="outline"
+                                                    disabled={respondingId === request.id}
+                                                    onClick={() => respond(request, false)}
+                                                >
+                                                    <X />
+                                                    Decline
+                                                </Button>
+                                            </div>
+                                        </>
+                                    )}
+                                </CardContent>
+                            </Card>
+                        ))}
+                    </div>
+                )}
 
                 <div className="inline-flex gap-1 rounded-xl bg-secondary p-1">
                     <button

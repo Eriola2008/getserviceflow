@@ -1,7 +1,7 @@
-import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition } from './../../../../../wayfinder'
+import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Client\ClientAppointmentRequestController::create
-* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:17
+* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:31
 * @route '/client/appointment-requests/create'
 */
 export const create = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ create.definition = {
 
 /**
 * @see \App\Http\Controllers\Client\ClientAppointmentRequestController::create
-* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:17
+* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:31
 * @route '/client/appointment-requests/create'
 */
 create.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ create.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Client\ClientAppointmentRequestController::create
-* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:17
+* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:31
 * @route '/client/appointment-requests/create'
 */
 create.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -35,7 +35,7 @@ create.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\Client\ClientAppointmentRequestController::create
-* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:17
+* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:31
 * @route '/client/appointment-requests/create'
 */
 create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -45,7 +45,7 @@ create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Client\ClientAppointmentRequestController::create
-* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:17
+* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:31
 * @route '/client/appointment-requests/create'
 */
 const createForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -55,7 +55,7 @@ const createForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => 
 
 /**
 * @see \App\Http\Controllers\Client\ClientAppointmentRequestController::create
-* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:17
+* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:31
 * @route '/client/appointment-requests/create'
 */
 createForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -65,7 +65,7 @@ createForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\Client\ClientAppointmentRequestController::create
-* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:17
+* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:31
 * @route '/client/appointment-requests/create'
 */
 createForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -82,7 +82,7 @@ create.form = createForm
 
 /**
 * @see \App\Http\Controllers\Client\ClientAppointmentRequestController::store
-* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:37
+* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:52
 * @route '/client/appointment-requests'
 */
 export const store = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -97,7 +97,7 @@ store.definition = {
 
 /**
 * @see \App\Http\Controllers\Client\ClientAppointmentRequestController::store
-* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:37
+* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:52
 * @route '/client/appointment-requests'
 */
 store.url = (options?: RouteQueryOptions) => {
@@ -106,7 +106,7 @@ store.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Client\ClientAppointmentRequestController::store
-* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:37
+* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:52
 * @route '/client/appointment-requests'
 */
 store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -116,7 +116,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Client\ClientAppointmentRequestController::store
-* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:37
+* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:52
 * @route '/client/appointment-requests'
 */
 const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -126,7 +126,7 @@ const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => 
 
 /**
 * @see \App\Http\Controllers\Client\ClientAppointmentRequestController::store
-* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:37
+* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:52
 * @route '/client/appointment-requests'
 */
 storeForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -136,6 +136,154 @@ storeForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => (
 
 store.form = storeForm
 
-const ClientAppointmentRequestController = { create, store }
+/**
+* @see \App\Http\Controllers\Client\ClientAppointmentRequestController::acceptOffer
+* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:125
+* @route '/client/appointment-requests/{appointmentRequest}/accept-offer'
+*/
+export const acceptOffer = (args: { appointmentRequest: string | number } | [appointmentRequest: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: acceptOffer.url(args, options),
+    method: 'post',
+})
+
+acceptOffer.definition = {
+    methods: ["post"],
+    url: '/client/appointment-requests/{appointmentRequest}/accept-offer',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\Client\ClientAppointmentRequestController::acceptOffer
+* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:125
+* @route '/client/appointment-requests/{appointmentRequest}/accept-offer'
+*/
+acceptOffer.url = (args: { appointmentRequest: string | number } | [appointmentRequest: string | number ] | string | number, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { appointmentRequest: args }
+    }
+
+    if (Array.isArray(args)) {
+        args = {
+            appointmentRequest: args[0],
+        }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+        appointmentRequest: args.appointmentRequest,
+    }
+
+    return acceptOffer.definition.url
+            .replace('{appointmentRequest}', parsedArgs.appointmentRequest.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\Client\ClientAppointmentRequestController::acceptOffer
+* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:125
+* @route '/client/appointment-requests/{appointmentRequest}/accept-offer'
+*/
+acceptOffer.post = (args: { appointmentRequest: string | number } | [appointmentRequest: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: acceptOffer.url(args, options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\Client\ClientAppointmentRequestController::acceptOffer
+* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:125
+* @route '/client/appointment-requests/{appointmentRequest}/accept-offer'
+*/
+const acceptOfferForm = (args: { appointmentRequest: string | number } | [appointmentRequest: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: acceptOffer.url(args, options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\Client\ClientAppointmentRequestController::acceptOffer
+* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:125
+* @route '/client/appointment-requests/{appointmentRequest}/accept-offer'
+*/
+acceptOfferForm.post = (args: { appointmentRequest: string | number } | [appointmentRequest: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: acceptOffer.url(args, options),
+    method: 'post',
+})
+
+acceptOffer.form = acceptOfferForm
+
+/**
+* @see \App\Http\Controllers\Client\ClientAppointmentRequestController::declineOffer
+* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:173
+* @route '/client/appointment-requests/{appointmentRequest}/decline-offer'
+*/
+export const declineOffer = (args: { appointmentRequest: string | number } | [appointmentRequest: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: declineOffer.url(args, options),
+    method: 'post',
+})
+
+declineOffer.definition = {
+    methods: ["post"],
+    url: '/client/appointment-requests/{appointmentRequest}/decline-offer',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\Client\ClientAppointmentRequestController::declineOffer
+* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:173
+* @route '/client/appointment-requests/{appointmentRequest}/decline-offer'
+*/
+declineOffer.url = (args: { appointmentRequest: string | number } | [appointmentRequest: string | number ] | string | number, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { appointmentRequest: args }
+    }
+
+    if (Array.isArray(args)) {
+        args = {
+            appointmentRequest: args[0],
+        }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+        appointmentRequest: args.appointmentRequest,
+    }
+
+    return declineOffer.definition.url
+            .replace('{appointmentRequest}', parsedArgs.appointmentRequest.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\Client\ClientAppointmentRequestController::declineOffer
+* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:173
+* @route '/client/appointment-requests/{appointmentRequest}/decline-offer'
+*/
+declineOffer.post = (args: { appointmentRequest: string | number } | [appointmentRequest: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: declineOffer.url(args, options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\Client\ClientAppointmentRequestController::declineOffer
+* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:173
+* @route '/client/appointment-requests/{appointmentRequest}/decline-offer'
+*/
+const declineOfferForm = (args: { appointmentRequest: string | number } | [appointmentRequest: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: declineOffer.url(args, options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\Client\ClientAppointmentRequestController::declineOffer
+* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:173
+* @route '/client/appointment-requests/{appointmentRequest}/decline-offer'
+*/
+declineOfferForm.post = (args: { appointmentRequest: string | number } | [appointmentRequest: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: declineOffer.url(args, options),
+    method: 'post',
+})
+
+declineOffer.form = declineOfferForm
+
+const ClientAppointmentRequestController = { create, store, acceptOffer, declineOffer }
 
 export default ClientAppointmentRequestController

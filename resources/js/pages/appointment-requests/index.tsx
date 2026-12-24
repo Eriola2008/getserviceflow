@@ -5,34 +5,95 @@ import Heading from '@/components/heading';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import {
+    Dialog,
+    DialogClose,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+} from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from '@/components/ui/select';
 import { Spinner } from '@/components/ui/spinner';
+import { Textarea } from '@/components/ui/textarea';
 import { useOrganizationTimezone } from '@/hooks/use-organization-timezone';
+import { formatMoney } from '@/lib/currency';
 import { formatOrgDateTime } from '@/lib/datetime';
-import { approve, decline, index } from '@/routes/appointment-requests';
+import { decline, index, offerPrice } from '@/routes/appointment-requests';
 import type { AppointmentRequestRecord } from '@/types';
+
+type Member = { id: number; user: { id: number; name: string } };
 
 type Props = {
     requests: AppointmentRequestRecord[];
+    members: Member[];
 };
 
 const STATUS_VARIANT = {
     pending: 'warning',
+    awaiting_price_acceptance: 'info',
     approved: 'success',
     declined: 'destructive',
 } as const;
 
-export default function AppointmentRequestsIndex({ requests }: Props) {
-    const timezone = useOrganizationTimezone();
-    const [processingId, setProcessingId] = useState<number | null>(null);
+const STATUS_LABEL = {
+    pending: 'Pending',
+    awaiting_price_acceptance: 'Price offer sent',
+    approved: 'Approved',
+    declined: 'Declined',
+} as const;
 
-    function handleApprove(id: number) {
-        setProcessingId(id);
-        router.post(approve(id).url, {}, { preserveScroll: true, onFinish: () => setProcessingId(null) });
+const PAYMENT_METHOD_LABEL = {
+    cash_to_employee: 'Cash to team member',
+    pay_directly: 'Pay company directly',
+} as const;
+
+export default function AppointmentRequestsIndex({ requests, members }: Props) {
+    const timezone = useOrganizationTimezone();
+    const [offering, setOffering] = useState<AppointmentRequestRecord | null>(null);
+    const [declining, setDeclining] = useState<AppointmentRequestRecord | null>(null);
+    const [finalPrice, setFinalPrice] = useState('');
+    const [offeredStartAt, setOfferedStartAt] = useState('');
+    const [memberId, setMemberId] = useState('');
+    const [declineReason, setDeclineReason] = useState('');
+    const [processing, setProcessing] = useState(false);
+
+    function openOfferDialog(request: AppointmentRequestRecord) {
+        setFinalPrice(request.proposed_price ?? '');
+        setOfferedStartAt(request.requested_start_at ? request.requested_start_at.slice(0, 16) : '');
+        setMemberId('');
+        setOffering(request);
     }
 
-    function handleDecline(id: number) {
-        setProcessingId(id);
-        router.post(decline(id).url, {}, { preserveScroll: true, onFinish: () => setProcessingId(null) });
+    function submitOffer() {
+        if (!offering) return;
+
+        setProcessing(true);
+        router.post(
+            offerPrice(offering.id).url,
+            { final_price: finalPrice, offered_start_at: offeredStartAt, offered_member_id: memberId },
+            { preserveScroll: true, onFinish: () => { setProcessing(false); setOffering(null); } },
+        );
+    }
+
+    function submitDecline() {
+        if (!declining) return;
+
+        setProcessing(true);
+        router.post(
+            decline(declining.id).url,
+            { reason: declineReason },
+            { preserveScroll: true, onFinish: () => { setProcessing(false); setDeclining(null); setDeclineReason(''); } },
+        );
     }
 
     const pending = requests.filter((request) => request.status === 'pending');
@@ -57,41 +118,54 @@ export default function AppointmentRequestsIndex({ requests }: Props) {
                         ) : (
                             <ul className="divide-y">
                                 {pending.map((request) => (
-                                    <li
-                                        key={request.id}
-                                        className="flex flex-wrap items-center justify-between gap-3 p-4"
-                                    >
-                                        <div>
-                                            <p className="font-medium">
-                                                {request.customer?.name} — {request.service?.name}
-                                            </p>
-                                            <p className="text-sm text-muted-foreground">
-                                                Preferred: {formatOrgDateTime(request.requested_start_at, timezone)}
-                                            </p>
-                                            {request.notes && (
-                                                <p className="mt-1 text-sm text-muted-foreground">
-                                                    "{request.notes}"
+                                    <li key={request.id} className="flex flex-col gap-3 p-4">
+                                        <div className="flex flex-wrap items-start justify-between gap-3">
+                                            <div>
+                                                <p className="font-medium">
+                                                    {request.customer?.name} — {request.title ?? request.service?.name}
                                                 </p>
-                                            )}
-                                        </div>
-                                        <div className="flex items-center gap-2">
-                                            <Button
-                                                size="sm"
-                                                disabled={processingId === request.id}
-                                                onClick={() => handleApprove(request.id)}
-                                            >
-                                                {processingId === request.id ? <Spinner /> : <Check />}
-                                                Approve
-                                            </Button>
-                                            <Button
-                                                size="sm"
-                                                variant="outline"
-                                                disabled={processingId === request.id}
-                                                onClick={() => handleDecline(request.id)}
-                                            >
-                                                <X />
-                                                Decline
-                                            </Button>
+                                                <p className="text-sm text-muted-foreground">
+                                                    {request.requested_start_at
+                                                        ? `Preferred: ${formatOrgDateTime(request.requested_start_at, timezone)}`
+                                                        : 'Preferred: as soon as possible'}
+                                                </p>
+                                                {request.proposed_price && (
+                                                    <p className="text-sm text-muted-foreground">
+                                                        Customer proposed: {formatMoney(request.proposed_price, request.currency)}
+                                                    </p>
+                                                )}
+                                                <p className="text-sm text-muted-foreground">
+                                                    Payment: {PAYMENT_METHOD_LABEL[request.payment_collection_method]}
+                                                </p>
+                                                {request.notes && (
+                                                    <p className="mt-1 text-sm text-muted-foreground">
+                                                        "{request.notes}"
+                                                    </p>
+                                                )}
+                                                {request.photo_urls.length > 0 && (
+                                                    <div className="mt-2 flex gap-2">
+                                                        {request.photo_urls.map((url) => (
+                                                            <a key={url} href={url} target="_blank" rel="noopener noreferrer">
+                                                                <img src={url} alt="Request attachment" className="size-16 rounded-md border object-cover" />
+                                                            </a>
+                                                        ))}
+                                                    </div>
+                                                )}
+                                            </div>
+                                            <div className="flex items-center gap-2">
+                                                <Button size="sm" onClick={() => openOfferDialog(request)}>
+                                                    <Check />
+                                                    Offer a price
+                                                </Button>
+                                                <Button
+                                                    size="sm"
+                                                    variant="outline"
+                                                    onClick={() => setDeclining(request)}
+                                                >
+                                                    <X />
+                                                    Decline
+                                                </Button>
+                                            </div>
                                         </div>
                                     </li>
                                 ))}
@@ -111,14 +185,23 @@ export default function AppointmentRequestsIndex({ requests }: Props) {
                                     >
                                         <div>
                                             <p className="font-medium">
-                                                {request.customer?.name} — {request.service?.name}
+                                                {request.customer?.name} — {request.title ?? request.service?.name}
                                             </p>
                                             <p className="text-sm text-muted-foreground">
-                                                {formatOrgDateTime(request.requested_start_at, timezone)}
+                                                {request.offered_start_at
+                                                    ? formatOrgDateTime(request.offered_start_at, timezone)
+                                                    : request.requested_start_at
+                                                      ? formatOrgDateTime(request.requested_start_at, timezone)
+                                                      : 'As soon as possible'}
                                             </p>
+                                            {request.final_price && (
+                                                <p className="text-sm text-muted-foreground">
+                                                    Offered: {formatMoney(request.final_price, request.currency)}
+                                                </p>
+                                            )}
                                         </div>
                                         <Badge variant={STATUS_VARIANT[request.status]}>
-                                            {request.status}
+                                            {STATUS_LABEL[request.status]}
                                         </Badge>
                                     </li>
                                 ))}
@@ -127,6 +210,90 @@ export default function AppointmentRequestsIndex({ requests }: Props) {
                     </Card>
                 )}
             </div>
+
+            <Dialog open={offering !== null} onOpenChange={(open) => !open && setOffering(null)}>
+                <DialogContent>
+                    <DialogHeader>
+                        <DialogTitle>Send a price offer</DialogTitle>
+                        <DialogDescription>
+                            The customer must accept this before any team member is sent — no
+                            negotiation back and forth, a single firm offer.
+                        </DialogDescription>
+                    </DialogHeader>
+                    <div className="space-y-4">
+                        <div className="grid gap-2">
+                            <Label htmlFor="final_price">Final price</Label>
+                            <Input
+                                id="final_price"
+                                type="number"
+                                step="0.01"
+                                min="0"
+                                value={finalPrice}
+                                onChange={(event) => setFinalPrice(event.target.value)}
+                            />
+                        </div>
+                        <div className="grid gap-2">
+                            <Label htmlFor="offered_start_at">Date and time</Label>
+                            <Input
+                                id="offered_start_at"
+                                type="datetime-local"
+                                value={offeredStartAt}
+                                onChange={(event) => setOfferedStartAt(event.target.value)}
+                            />
+                        </div>
+                        <div className="grid gap-2">
+                            <Label htmlFor="offered_member_id">Team member</Label>
+                            <Select value={memberId} onValueChange={setMemberId}>
+                                <SelectTrigger id="offered_member_id">
+                                    <SelectValue placeholder="Select a team member" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    {members.map((member) => (
+                                        <SelectItem key={member.id} value={String(member.id)}>
+                                            {member.user.name}
+                                        </SelectItem>
+                                    ))}
+                                </SelectContent>
+                            </Select>
+                        </div>
+                    </div>
+                    <DialogFooter className="gap-2">
+                        <DialogClose asChild>
+                            <Button variant="secondary" type="button">Back</Button>
+                        </DialogClose>
+                        <Button
+                            disabled={processing || !finalPrice || !offeredStartAt || !memberId}
+                            onClick={submitOffer}
+                        >
+                            {processing && <Spinner />}
+                            Send offer
+                        </Button>
+                    </DialogFooter>
+                </DialogContent>
+            </Dialog>
+
+            <Dialog open={declining !== null} onOpenChange={(open) => !open && setDeclining(null)}>
+                <DialogContent>
+                    <DialogHeader>
+                        <DialogTitle>Decline this request?</DialogTitle>
+                        <DialogDescription>The customer will be notified.</DialogDescription>
+                    </DialogHeader>
+                    <Textarea
+                        value={declineReason}
+                        onChange={(event) => setDeclineReason(event.target.value)}
+                        placeholder="Reason (optional)"
+                    />
+                    <DialogFooter className="gap-2">
+                        <DialogClose asChild>
+                            <Button variant="secondary" type="button">Back</Button>
+                        </DialogClose>
+                        <Button variant="destructive" disabled={processing} onClick={submitDecline}>
+                            {processing && <Spinner />}
+                            Decline
+                        </Button>
+                    </DialogFooter>
+                </DialogContent>
+            </Dialog>
         </>
     );
 }

@@ -2,16 +2,30 @@
 
 namespace App\Http\Controllers\Client;
 
+use App\Actions\Appointments\CreateAppointment;
+use App\Enums\AppointmentRequestStatus;
+use App\Enums\PaymentCollectionMethod;
 use App\Http\Controllers\Controller;
 use App\Models\AppointmentRequest;
+use App\Models\AppointmentRequestPhoto;
 use App\Models\Service;
+use App\Notifications\JobOfferRespondedNotification;
 use App\Notifications\NewJobRequestNotification;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
 
+/**
+ * Lot 2 (rework, 2026-12-25, autorisation explicite) : le client n'est plus limité au catalogue
+ * de services de l'entreprise — `title`/`notes` (texte libre) portent ce qu'il veut faire faire,
+ * `service_id` devient une simple étiquette optionnelle pour aider l'entreprise à trier, jamais
+ * une contrainte. Le catalogue reste listé ici uniquement à titre d'inspiration/référence
+ * (prix de départ affichés), jamais imposé.
+ */
 class ClientAppointmentRequestController extends Controller
 {
     public function create(Request $request): Response
@@ -31,6 +45,7 @@ class ClientAppointmentRequestController extends Controller
                 ->get(['id', 'name', 'description', 'estimated_duration_minutes', 'default_price', 'currency']),
             'search' => $search,
             'preselectedServiceId' => $request->integer('service') ?: null,
+            'customerAddress' => $customer->address,
         ]);
     }
 
@@ -39,32 +54,138 @@ class ClientAppointmentRequestController extends Controller
         $customer = $request->user('customer');
 
         $validated = $request->validate([
+            'title' => ['required', 'string', 'max:150'],
             'service_id' => [
-                'required',
+                'nullable',
                 'integer',
                 Rule::exists('services', 'id')->where(
                     fn ($query) => $query->where('organization_id', $customer->organization_id)->where('is_active', true),
                 ),
             ],
-            'requested_start_at' => ['required', 'date', 'after:now'],
+            'requested_start_at' => ['nullable', 'date', 'after:now'],
             'notes' => ['nullable', 'string', 'max:2000'],
+            'proposed_price' => ['nullable', 'numeric', 'min:0', 'max:999999.99'],
+            'payment_collection_method' => ['required', Rule::enum(PaymentCollectionMethod::class)],
+            'photos' => ['nullable', 'array', 'max:5'],
+            'photos.*' => ['image', 'max:8192'],
         ]);
 
-        $service = Service::findOrFail($validated['service_id']);
+        if (! empty($validated['service_id'])) {
+            $service = Service::findOrFail($validated['service_id']);
 
-        abort_unless($service->isVisibleToCustomer($customer), 403);
+            abort_unless($service->isVisibleToCustomer($customer), 403);
+        }
 
-        $appointmentRequest = AppointmentRequest::create([
-            'organization_id' => $customer->organization_id,
-            'customer_id' => $customer->id,
-            'service_id' => $service->id,
-            'requested_start_at' => $validated['requested_start_at'],
-            'notes' => $validated['notes'] ?? null,
-        ]);
+        $disk = (string) config('filesystems.default');
+
+        $appointmentRequest = DB::transaction(function () use ($customer, $validated, $disk, $request) {
+            $appointmentRequest = AppointmentRequest::create([
+                'organization_id' => $customer->organization_id,
+                'customer_id' => $customer->id,
+                'service_id' => $validated['service_id'] ?? null,
+                'title' => $validated['title'],
+                'requested_start_at' => $validated['requested_start_at'] ?? null,
+                'notes' => $validated['notes'] ?? null,
+                'proposed_price' => $validated['proposed_price'] ?? null,
+                'payment_collection_method' => $validated['payment_collection_method'],
+            ]);
+
+            foreach ($request->file('photos', []) as $photo) {
+                $path = $photo->storeAs(
+                    "appointment-requests/{$customer->organization_id}/{$appointmentRequest->id}",
+                    Str::uuid()->toString().'.'.$photo->extension(),
+                    $disk,
+                );
+
+                AppointmentRequestPhoto::create([
+                    'appointment_request_id' => $appointmentRequest->id,
+                    'disk' => $disk,
+                    'path' => $path,
+                    'original_filename' => Str::limit($photo->getClientOriginalName(), 255, ''),
+                    'mime_type' => $photo->getMimeType(),
+                ]);
+            }
+
+            return $appointmentRequest;
+        });
 
         $appointmentRequest->organization->notifyOwners(new NewJobRequestNotification($appointmentRequest->load(['customer', 'service'])));
 
         Inertia::flash('toast', ['type' => 'success', 'message' => "Request sent — we'll confirm shortly."]);
+
+        return to_route('client.appointments.index');
+    }
+
+    /**
+     * Le client accepte l'offre ferme (prix + date/heure + employé pressenti) envoyée par
+     * owner/manager — seul moment où la véritable `Appointment` est créée pour cette demande.
+     * Négociation à un seul tour (AJOUT 2 B) : aucun retour en arrière possible, cette offre est la
+     * seule qui pouvait être acceptée.
+     */
+    public function acceptOffer(Request $request, int $appointmentRequest, CreateAppointment $createAppointment): RedirectResponse
+    {
+        $customer = $request->user('customer');
+
+        $appointmentRequest = $customer->appointmentRequests()->findOrFail($appointmentRequest);
+
+        abort_unless($appointmentRequest->status === AppointmentRequestStatus::AwaitingPriceAcceptance, 409);
+
+        // `offered_start_at` est stocké en UTC (voir `AppointmentRequestController::offerPrice()`).
+        // `CreateAppointment` attend en retour une heure murale dans le fuseau de l'organisation
+        // (même convention que le `<input type="datetime-local">` du formulaire owner) — jamais la
+        // chaîne UTC brute, qui serait alors réinterprétée une seconde fois comme heure murale et
+        // décalée à tort.
+        $wallClockStart = $appointmentRequest->offered_start_at->copy()
+            ->setTimezone($appointmentRequest->organization->timezone)
+            ->format('Y-m-d H:i:s');
+
+        $appointment = $createAppointment->handle($appointmentRequest->priceSetBy, [
+            'customer_id' => $customer->id,
+            'service_id' => $appointmentRequest->service_id,
+            'title' => $appointmentRequest->title ?? $appointmentRequest->service?->name,
+            'description' => $appointmentRequest->notes,
+            'address' => $customer->address,
+            'scheduled_start_at' => $wallClockStart,
+            'organization_member_ids' => [$appointmentRequest->offered_member_id],
+            'unit_price' => $appointmentRequest->final_price,
+            'tax_rate' => 0,
+            'currency' => $appointmentRequest->organization->currency,
+            'payment_collection_method' => $appointmentRequest->payment_collection_method->value,
+        ]);
+
+        $appointmentRequest->update([
+            'status' => AppointmentRequestStatus::Approved,
+            'appointment_id' => $appointment->id,
+            'reviewed_at' => now(),
+        ]);
+
+        $appointmentRequest->priceSetBy?->notify(new JobOfferRespondedNotification($appointmentRequest, true));
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Offer accepted — the job is now scheduled.']);
+
+        return to_route('client.appointments.show', $appointment);
+    }
+
+    /**
+     * Le client refuse l'offre ferme — jamais de contre-offre côté client (AJOUT 2 B, un seul
+     * tour). La demande reste consultable, mais ne peut plus progresser.
+     */
+    public function declineOffer(Request $request, int $appointmentRequest): RedirectResponse
+    {
+        $customer = $request->user('customer');
+
+        $appointmentRequest = $customer->appointmentRequests()->findOrFail($appointmentRequest);
+
+        abort_unless($appointmentRequest->status === AppointmentRequestStatus::AwaitingPriceAcceptance, 409);
+
+        $appointmentRequest->update([
+            'status' => AppointmentRequestStatus::Declined,
+            'reviewed_at' => now(),
+        ]);
+
+        $appointmentRequest->priceSetBy?->notify(new JobOfferRespondedNotification($appointmentRequest, false));
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Offer declined.']);
 
         return to_route('client.appointments.index');
     }

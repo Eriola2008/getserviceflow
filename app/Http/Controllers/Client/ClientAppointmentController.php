@@ -3,11 +3,13 @@
 namespace App\Http\Controllers\Client;
 
 use App\Actions\Appointments\ConfirmAppointmentByCustomer;
+use App\Enums\AppointmentRequestStatus;
 use App\Exceptions\Appointments\InvalidAppointmentTransitionException;
 use App\Http\Controllers\Controller;
 use App\Models\Appointment;
 use App\Models\AppointmentMessage;
 use App\Models\AppointmentPhoto;
+use App\Models\AppointmentRequest;
 use App\Notifications\JobCancellationRequestedNotification;
 use App\Notifications\JobMessageReceivedNotification;
 use App\Notifications\JobRescheduleRequestedNotification;
@@ -28,15 +30,38 @@ class ClientAppointmentController extends Controller
 {
     public function index(Request $request): Response
     {
-        $appointments = $request->user('customer')
+        $customer = $request->user('customer');
+
+        $appointments = $customer
             ->appointments()
             ->with(['service:id,name', 'assignedMembers.user:id,name'])
             ->orderByDesc('scheduled_start_at')
             ->get(['id', 'title', 'scheduled_start_at', 'scheduled_end_at', 'status', 'service_id'])
             ->map(fn (Appointment $appointment) => $this->summarize($appointment));
 
+        // Lot 2 (rework) : demandes encore en cours (pas de catalogue imposé, négociation de prix
+        // à un seul tour) — le client doit voir et pouvoir répondre à une offre ferme ici, jamais
+        // sur une page séparée qu'il aurait à retrouver.
+        $requests = $customer
+            ->appointmentRequests()
+            ->whereIn('status', [AppointmentRequestStatus::Pending, AppointmentRequestStatus::AwaitingPriceAcceptance])
+            ->with('offeredMember.user:id,name', 'service:id,name')
+            ->orderByDesc('created_at')
+            ->get()
+            ->map(fn (AppointmentRequest $appointmentRequest) => [
+                'id' => $appointmentRequest->id,
+                'title' => $appointmentRequest->title ?? $appointmentRequest->service?->name,
+                'status' => $appointmentRequest->status->value,
+                'proposed_price' => $appointmentRequest->proposed_price,
+                'final_price' => $appointmentRequest->final_price,
+                'offered_start_at' => $appointmentRequest->offered_start_at,
+                'offered_member' => $appointmentRequest->offeredMember?->user?->name,
+                'currency' => $appointmentRequest->organization->currency,
+            ]);
+
         return Inertia::render('client/appointments/index', [
             'appointments' => $appointments,
+            'requests' => $requests,
         ]);
     }
 

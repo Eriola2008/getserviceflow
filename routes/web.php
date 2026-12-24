@@ -216,7 +216,8 @@ Route::middleware(['auth', 'tenant'])->prefix('appointments')->name('appointment
 // d'un client).
 Route::middleware(['auth', 'tenant'])->prefix('appointment-requests')->name('appointment-requests.')->group(function () {
     Route::get('/', [AppointmentRequestController::class, 'index'])->name('index');
-    Route::post('{appointmentRequest}/approve', [AppointmentRequestController::class, 'approve'])->name('approve');
+    Route::get('{appointmentRequest}/photos/{photo}', [AppointmentRequestController::class, 'showPhoto'])->name('photos.show');
+    Route::post('{appointmentRequest}/offer-price', [AppointmentRequestController::class, 'offerPrice'])->name('offer-price');
     Route::post('{appointmentRequest}/decline', [AppointmentRequestController::class, 'decline'])->name('decline');
 });
 

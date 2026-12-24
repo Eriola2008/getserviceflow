@@ -39,7 +39,7 @@ class CreateAppointment
     ) {}
 
     /**
-     * @param  array{customer_id: int, service_id: int, contract_id?: int|null, title: string, description?: string|null, address?: string|null, scheduled_start_at: string, organization_member_ids?: array<int, int>}  $attributes
+     * @param  array{customer_id: int, service_id?: int|null, contract_id?: int|null, title: string, description?: string|null, address?: string|null, scheduled_start_at: string, organization_member_ids?: array<int, int>, unit_price?: float|string, tax_rate?: float|string, currency?: string, duration_minutes?: int, payment_collection_method?: string|null}  $attributes
      */
     public function handle(User $user, array $attributes): Appointment
     {
@@ -57,14 +57,22 @@ class CreateAppointment
             $memberIds = $attributes['organization_member_ids'] ?? [];
             unset($attributes['organization_member_ids']);
 
-            $service = Service::findOrFail($attributes['service_id']);
+            $durationMinutes = $attributes['duration_minutes'] ?? null;
+            unset($attributes['duration_minutes']);
 
+            $service = ! empty($attributes['service_id']) ? Service::findOrFail($attributes['service_id']) : null;
+
+            // Lot 2 (rework) : `service_id` peut être une simple étiquette de catalogue posée sur
+            // une demande client dont le prix réel a été négocié (`unit_price` déjà fourni
+            // explicitement par l'appelant, voir `ClientAppointmentRequestController::
+            // acceptOffer()`) — dans ce cas le prix du catalogue ne doit JAMAIS écraser le prix
+            // accepté par les deux parties. Un contrat reste prioritaire sur tout le reste.
             if (! empty($attributes['contract_id'])) {
                 $contract = Contract::findOrFail($attributes['contract_id']);
                 $attributes['unit_price'] = $contract->unit_price;
                 $attributes['tax_rate'] = $contract->tax_rate;
                 $attributes['currency'] = $contract->currency;
-            } else {
+            } elseif ($service !== null && ! array_key_exists('unit_price', $attributes)) {
                 $attributes['unit_price'] = $service->default_price;
                 $attributes['tax_rate'] = $service->default_tax_rate;
                 $attributes['currency'] = $service->currency;
@@ -72,7 +80,9 @@ class CreateAppointment
 
             $start = Carbon::parse($attributes['scheduled_start_at'], $organization->timezone)->utc();
             $attributes['scheduled_start_at'] = $start;
-            $attributes['scheduled_end_at'] = $start->copy()->addMinutes($service->estimated_duration_minutes);
+            $attributes['scheduled_end_at'] = $start->copy()->addMinutes(
+                $durationMinutes ?? $service?->estimated_duration_minutes ?? 60,
+            );
             $attributes['status'] = AppointmentStatus::Scheduled;
             $attributes['created_by'] = $user->id;
 
