@@ -158,7 +158,7 @@ export default function ClientAppointmentShow({ appointment }: Props) {
                 <div>
                     <div className="flex items-start justify-between gap-3">
                         <div>
-                            <h1 className="text-xl font-semibold tracking-tight">
+                            <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
                                 {appointment.service_name ?? appointment.title}
                             </h1>
                             <p className="text-sm text-muted-foreground">
@@ -170,7 +170,7 @@ export default function ClientAppointmentShow({ appointment }: Props) {
                 </div>
 
                 {!isCancelledOrNoShow && currentStepIndex >= 0 && (
-                    <Card>
+                    <Card className="rounded-2xl border-border shadow-sm">
                         <CardContent className="p-5">
                             <div className="flex items-center">
                                 {TIMELINE_STEPS.map((step, index) => (
@@ -210,14 +210,14 @@ export default function ClientAppointmentShow({ appointment }: Props) {
                 )}
 
                 {isCancelledOrNoShow && appointment.cancellation_reason && (
-                    <Card>
+                    <Card className="rounded-2xl border-border shadow-sm">
                         <CardContent className="p-4 text-sm text-muted-foreground">
                             Cancellation reason: {appointment.cancellation_reason}
                         </CardContent>
                     </Card>
                 )}
 
-                <Card>
+                <Card className="rounded-2xl border-border shadow-sm">
                     <CardContent className="space-y-3 p-5">
                         {appointment.assigned_member && (
                             <div className="flex items-center gap-3">
@@ -260,7 +260,7 @@ export default function ClientAppointmentShow({ appointment }: Props) {
                 </Card>
 
                 {appointment.photos.length > 0 && (
-                    <Card>
+                    <Card className="rounded-2xl border-border shadow-sm">
                         <CardHeader>
                             <CardTitle className="text-base">Photos</CardTitle>
                         </CardHeader>
@@ -289,7 +289,7 @@ export default function ClientAppointmentShow({ appointment }: Props) {
                     </Card>
                 )}
 
-                <Card>
+                <Card className="rounded-2xl border-border shadow-sm">
                     <CardHeader className="flex flex-row items-center justify-between">
                         <CardTitle className="text-base">Messages</CardTitle>
                         <Button variant="outline" size="sm" onClick={() => setMessaging(true)}>
@@ -314,7 +314,7 @@ export default function ClientAppointmentShow({ appointment }: Props) {
                     )}
                 </Card>
 
-                <Card>
+                <Card className="rounded-2xl border-border shadow-sm">
                     <CardHeader>
                         <CardTitle className="text-base">History</CardTitle>
                     </CardHeader>
@@ -339,7 +339,11 @@ export default function ClientAppointmentShow({ appointment }: Props) {
                 {(appointment.can.confirm || appointment.can.requestReschedule || appointment.can.requestCancellation) && (
                     <div className="flex flex-wrap gap-2 pb-4">
                         {appointment.can.confirm && (
-                            <Button onClick={submitConfirm} disabled={processing}>
+                            <Button
+                                className="bg-amber-500 text-white hover:bg-amber-600"
+                                onClick={submitConfirm}
+                                disabled={processing}
+                            >
                                 {processing && <Spinner />}
                                 <CheckCircle2 />
                                 Confirm

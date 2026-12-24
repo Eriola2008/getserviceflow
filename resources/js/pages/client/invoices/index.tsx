@@ -35,13 +35,15 @@ export default function ClientInvoicesIndex({ invoices }: Props) {
             <Head title="Invoices" />
 
             <div className="space-y-6">
-                <h1 className="text-2xl font-semibold tracking-tight">Invoices</h1>
+                <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">Invoices</h1>
 
                 {invoices.length === 0 ? (
-                    <Card>
+                    <Card className="rounded-2xl border-dashed border-border shadow-none">
                         <CardContent className="flex flex-col items-center gap-2 py-12 text-center">
-                            <Receipt className="size-10 text-muted-foreground" />
-                            <p className="font-medium">No invoices yet</p>
+                            <div className="flex size-14 items-center justify-center rounded-full bg-secondary">
+                                <Receipt className="size-7 text-primary" />
+                            </div>
+                            <p className="font-bold text-foreground">No invoices yet</p>
                         </CardContent>
                     </Card>
                 ) : (
@@ -51,11 +53,11 @@ export default function ClientInvoicesIndex({ invoices }: Props) {
                             const unpaid = invoice.status === 'issued' || invoice.status === 'sent';
 
                             return (
-                                <Card key={invoice.id}>
+                                <Card key={invoice.id} className="rounded-2xl border-border shadow-sm">
                                     <CardContent className="space-y-3 p-4">
                                         <div className="flex items-start justify-between gap-3">
                                             <div>
-                                                <p className="font-medium">{invoice.invoice_number}</p>
+                                                <p className="font-semibold text-foreground">{invoice.invoice_number}</p>
                                                 <p className="text-sm text-muted-foreground">
                                                     Due{' '}
                                                     {invoice.due_date
@@ -66,7 +68,7 @@ export default function ClientInvoicesIndex({ invoices }: Props) {
                                             <InvoiceStatusBadge status={invoice.status} isOverdue={overdue} />
                                         </div>
                                         <div className="flex items-center justify-between">
-                                            <span className="text-lg font-semibold">
+                                            <span className="text-lg font-bold text-foreground">
                                                 {formatMoney(invoice.total_amount, invoice.currency)}
                                             </span>
                                             {unpaid && (

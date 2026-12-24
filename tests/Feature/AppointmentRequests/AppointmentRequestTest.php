@@ -135,3 +135,29 @@ it('never lets an owner from another organization approve or decline a request',
 
     expect($appointmentRequest->refresh()->status->value)->toBe('pending');
 });
+
+it('filters the request-a-service service list by the q search term', function () {
+    [, , $customer] = makeOrgOwnerCustomerAndService();
+    Service::factory()->create(['organization_id' => $customer->organization_id, 'name' => 'House Cleaning']);
+    Service::factory()->create(['organization_id' => $customer->organization_id, 'name' => 'Gardening']);
+
+    $response = $this->actingAs($customer, 'customer')->get(route('client.appointment-requests.create', ['q' => 'clean']));
+
+    $response->assertOk();
+    $response->assertInertia(fn ($page) => $page
+        ->component('client/appointment-requests/create')
+        ->has('services', 1)
+        ->where('services.0.name', 'House Cleaning')
+        ->where('search', 'clean'));
+});
+
+it('preselects a service on the request-a-service page from the service query param', function () {
+    [, , $customer, $service] = makeOrgOwnerCustomerAndService();
+
+    $response = $this->actingAs($customer, 'customer')->get(route('client.appointment-requests.create', ['service' => $service->id]));
+
+    $response->assertOk();
+    $response->assertInertia(fn ($page) => $page
+        ->component('client/appointment-requests/create')
+        ->where('preselectedServiceId', $service->id));
+});

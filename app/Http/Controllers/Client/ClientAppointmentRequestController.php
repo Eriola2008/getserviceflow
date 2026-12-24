@@ -18,12 +18,19 @@ class ClientAppointmentRequestController extends Controller
     {
         $customer = $request->user('customer');
 
+        $search = trim((string) $request->query('q', ''));
+
         return Inertia::render('client/appointment-requests/create', [
             'services' => Service::query()
                 ->where('is_active', true)
                 ->visibleTo($customer)
+                // `LOWER(...) LIKE` plutôt que `ilike` : se comporte identiquement sur PostgreSQL
+                // (production) et SQLite (suite de tests par défaut, `ilike` n'y existe pas).
+                ->when($search !== '', fn ($query) => $query->whereRaw('LOWER(name) LIKE ?', ['%'.mb_strtolower($search).'%']))
                 ->orderBy('name')
-                ->get(['id', 'name', 'description', 'estimated_duration_minutes']),
+                ->get(['id', 'name', 'description', 'estimated_duration_minutes', 'default_price', 'currency']),
+            'search' => $search,
+            'preselectedServiceId' => $request->integer('service') ?: null,
         ]);
     }
 

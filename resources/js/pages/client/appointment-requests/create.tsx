@@ -13,6 +13,7 @@ import {
 } from '@/components/ui/select';
 import { Spinner } from '@/components/ui/spinner';
 import { Textarea } from '@/components/ui/textarea';
+import { formatMoney } from '@/lib/currency';
 import { index } from '@/routes/client/appointments';
 import { store } from '@/routes/client/appointment-requests';
 
@@ -21,15 +22,19 @@ type ServiceOption = {
     name: string;
     description: string | null;
     estimated_duration_minutes: number;
+    default_price: string | null;
+    currency: string;
 };
 
 type Props = {
     services: ServiceOption[];
+    search: string;
+    preselectedServiceId: number | null;
 };
 
-export default function ClientAppointmentRequestCreate({ services }: Props) {
+export default function ClientAppointmentRequestCreate({ services, preselectedServiceId }: Props) {
     const form = useForm({
-        service_id: '',
+        service_id: preselectedServiceId ? String(preselectedServiceId) : '',
         requested_start_at: '',
         notes: '',
     });
@@ -40,12 +45,12 @@ export default function ClientAppointmentRequestCreate({ services }: Props) {
 
     return (
         <>
-            <Head title="Request a job" />
+            <Head title="New service request" />
 
             <div className="space-y-6">
-                <h1 className="text-2xl font-semibold tracking-tight">Request a job</h1>
+                <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">New service request</h1>
 
-                <Card>
+                <Card className="rounded-2xl border-border shadow-sm">
                     <CardContent className="p-5">
                         {services.length === 0 ? (
                             <p className="py-6 text-center text-sm text-muted-foreground">
@@ -73,6 +78,9 @@ export default function ClientAppointmentRequestCreate({ services }: Props) {
                                             {services.map((service) => (
                                                 <SelectItem key={service.id} value={String(service.id)}>
                                                     {service.name}
+                                                    {service.default_price
+                                                        ? ` — from ${formatMoney(service.default_price, service.currency)}`
+                                                        : ''}
                                                 </SelectItem>
                                             ))}
                                         </SelectContent>
@@ -113,7 +121,11 @@ export default function ClientAppointmentRequestCreate({ services }: Props) {
                                 </p>
 
                                 <div className="flex items-center gap-4">
-                                    <Button type="submit" disabled={form.processing}>
+                                    <Button
+                                        type="submit"
+                                        className="bg-amber-500 text-white hover:bg-amber-600"
+                                        disabled={form.processing}
+                                    >
                                         {form.processing && <Spinner />}
                                         Send request
                                     </Button>

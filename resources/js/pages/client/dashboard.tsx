@@ -1,30 +1,62 @@
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, router } from '@inertiajs/react';
 import {
-    ArrowRight,
-    Calendar,
+    CalendarClock,
+    CheckCircle2,
+    ChevronRight,
     FileText,
     MapPin,
+    MessageCircle,
+    Navigation,
     Plus,
     Receipt,
-    User,
+    Search,
+    Sparkles,
     Wrench,
+    XCircle,
 } from 'lucide-react';
+import { useState } from 'react';
 import { AppointmentStatusBadge } from '@/components/appointments/appointment-status-badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import {
+    Dialog,
+    DialogClose,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+} from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { Spinner } from '@/components/ui/spinner';
+import { Textarea } from '@/components/ui/textarea';
 import { useOrganizationTimezone } from '@/hooks/use-organization-timezone';
-import { formatJobCardDateTime } from '@/lib/datetime';
+import { formatMoney } from '@/lib/currency';
+import { formatJobCardDateTime, formatJobCountdown } from '@/lib/datetime';
 import { create as createRequest } from '@/routes/client/appointment-requests';
-import appointments, { show as showAppointment } from '@/routes/client/appointments';
+import appointmentRoutes, {
+    confirm,
+    requestCancellation,
+    requestReschedule,
+    show as showAppointment,
+} from '@/routes/client/appointments';
 import contracts from '@/routes/client/contracts';
 import invoices from '@/routes/client/invoices';
 import type { AppointmentStatusValue } from '@/types';
+
+type PopularService = {
+    id: number;
+    name: string;
+    default_price: string | null;
+    currency: string;
+};
 
 type Props = {
     customer: { name: string; first_name: string; email: string | null };
     upcomingJobsCount: number;
     activeContractsCount: number;
     unpaidInvoicesCount: number;
+    awaitingConfirmationCount: number;
     nextAppointment: {
         id: number;
         title: string;
@@ -34,11 +66,26 @@ type Props = {
         status_label: string;
         address: string | null;
         assigned_member: string | null;
+        estimated_price: string | null;
+        currency: string | null;
+        can: {
+            confirm: boolean;
+            requestReschedule: boolean;
+            requestCancellation: boolean;
+        };
     } | null;
+    popularServices: PopularService[];
 };
 
+const TIMELINE_STEPS: { status: string; label: string }[] = [
+    { status: 'scheduled', label: 'Scheduled' },
+    { status: 'confirmed', label: 'Confirmed' },
+    { status: 'in_progress', label: 'In progress' },
+    { status: 'completed', label: 'Completed' },
+];
+
 const QUICK_LINKS = [
-    { label: 'Jobs', href: appointments.index(), icon: Wrench },
+    { label: 'My Services', href: appointmentRoutes.index(), icon: Wrench },
     { label: 'Contracts', href: contracts.index(), icon: FileText },
     { label: 'Invoices', href: invoices.index(), icon: Receipt },
 ];
@@ -48,94 +95,339 @@ export default function ClientDashboard({
     upcomingJobsCount,
     activeContractsCount,
     unpaidInvoicesCount,
+    awaitingConfirmationCount,
     nextAppointment,
+    popularServices,
 }: Props) {
     const timezone = useOrganizationTimezone();
+    const [search, setSearch] = useState('');
+    const [rescheduling, setRescheduling] = useState(false);
+    const [cancelling, setCancelling] = useState(false);
+    const [messaging, setMessaging] = useState(false);
+    const [reason, setReason] = useState('');
+    const [messageBody, setMessageBody] = useState('');
+    const [processing, setProcessing] = useState(false);
+
     const counts: Record<string, number> = {
-        Jobs: upcomingJobsCount,
+        'My Services': upcomingJobsCount,
         Contracts: activeContractsCount,
         Invoices: unpaidInvoicesCount,
     };
+
+    const requiredActionsCount = unpaidInvoicesCount + awaitingConfirmationCount;
+    const currentStepIndex = nextAppointment
+        ? TIMELINE_STEPS.findIndex((step) => step.status === nextAppointment.status)
+        : -1;
+    const initial = customer.first_name.charAt(0).toUpperCase();
+
+    function submitSearch() {
+        router.visit(createRequest({ query: search.trim() === '' ? {} : { q: search.trim() } }).url);
+    }
+
+    function submitConfirm() {
+        if (!nextAppointment) return;
+        setProcessing(true);
+        router.post(confirm(nextAppointment.id).url, {}, { preserveScroll: true, onFinish: () => setProcessing(false) });
+    }
+
+    function submitReschedule() {
+        if (!nextAppointment) return;
+        setProcessing(true);
+        router.post(
+            requestReschedule(nextAppointment.id).url,
+            { reason },
+            { preserveScroll: true, onFinish: () => { setProcessing(false); setRescheduling(false); setReason(''); } },
+        );
+    }
+
+    function submitCancellation() {
+        if (!nextAppointment) return;
+        setProcessing(true);
+        router.post(
+            requestCancellation(nextAppointment.id).url,
+            { reason },
+            { preserveScroll: true, onFinish: () => { setProcessing(false); setCancelling(false); setReason(''); } },
+        );
+    }
+
+    function submitMessage() {
+        if (!nextAppointment || messageBody.trim() === '') return;
+        setProcessing(true);
+        router.post(
+            appointmentRoutes.messages.store(nextAppointment.id).url,
+            { body: messageBody },
+            { preserveScroll: true, onFinish: () => { setProcessing(false); setMessaging(false); setMessageBody(''); } },
+        );
+    }
 
     return (
         <>
             <Head title="Home" />
 
-            <div className="space-y-6">
-                <div className="flex items-center justify-between gap-4">
-                    <div>
-                        <p className="text-sm text-muted-foreground">Hello,</p>
-                        <h1 className="text-2xl font-semibold tracking-tight">{customer.first_name}</h1>
+            <div className="space-y-8">
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex items-center gap-3">
+                        <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-lg font-bold text-primary">
+                            {initial}
+                        </div>
+                        <div>
+                            <p className="text-sm text-muted-foreground">Hello,</p>
+                            <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{customer.first_name}</h1>
+                        </div>
                     </div>
-                    <Button asChild size="sm">
+                    <Button
+                        asChild
+                        size="lg"
+                        className="bg-amber-500 text-white shadow-sm hover:bg-amber-600"
+                    >
                         <Link href={createRequest()}>
                             <Plus />
-                            Request a job
+                            New service request
                         </Link>
                     </Button>
                 </div>
 
+                <form
+                    onSubmit={(event) => {
+                        event.preventDefault();
+                        submitSearch();
+                    }}
+                    className="relative"
+                >
+                    <Search className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-muted-foreground" />
+                    <Input
+                        value={search}
+                        onChange={(event) => setSearch(event.target.value)}
+                        placeholder="Search for a service (cleaning, ironing, gardening...)"
+                        className="h-12 rounded-2xl border-border bg-card pl-11 text-base shadow-sm"
+                    />
+                </form>
+
                 {nextAppointment ? (
-                    <Link href={showAppointment(nextAppointment.id)}>
-                        <div className="animate-fade-in-up relative overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-br from-primary/85 via-primary/80 to-indigo-700/85 p-6 text-primary-foreground shadow-glow backdrop-blur-xl backdrop-saturate-150">
-                            <div
-                                aria-hidden="true"
-                                className="pointer-events-none absolute -top-16 -right-16 size-64 rounded-full bg-white/10 blur-2xl"
-                            />
-                            <div className="relative space-y-3">
-                                <div className="flex items-center justify-between">
-                                    <p className="text-xs font-medium tracking-wide text-primary-foreground/80 uppercase">
-                                        Next job
-                                    </p>
-                                    <AppointmentStatusBadge status={nextAppointment.status} />
-                                </div>
+                    <Card className="animate-fade-in-up rounded-2xl border-border shadow-md">
+                        <CardContent className="space-y-5 p-6">
+                            <div className="flex items-start justify-between gap-3">
                                 <div>
-                                    <h2 className="text-xl font-semibold">
+                                    <p className="text-xs font-semibold tracking-wide text-primary uppercase">Next service</p>
+                                    <h2 className="mt-1 text-xl font-bold text-foreground sm:text-2xl">
                                         {nextAppointment.service_name ?? nextAppointment.title}
                                     </h2>
-                                    <p className="text-sm text-primary-foreground/80">
+                                    <p className="mt-1 flex items-center gap-1.5 text-sm font-medium text-muted-foreground">
+                                        <CalendarClock className="size-4" />
+                                        {formatJobCountdown(nextAppointment.scheduled_start_at, timezone)} ·{' '}
                                         {formatJobCardDateTime(nextAppointment.scheduled_start_at, timezone)}
                                     </p>
                                 </div>
-                                <div className="flex flex-col gap-1.5 text-sm text-primary-foreground/90">
-                                    {nextAppointment.assigned_member && (
-                                        <span className="flex items-center gap-2">
-                                            <User className="size-4 shrink-0" />
-                                            {nextAppointment.assigned_member}
-                                        </span>
-                                    )}
-                                    {nextAppointment.address && (
-                                        <span className="flex items-center gap-2">
-                                            <MapPin className="size-4 shrink-0" />
+                                <AppointmentStatusBadge status={nextAppointment.status} />
+                            </div>
+
+                            {currentStepIndex >= 0 && (
+                                <div className="flex items-center">
+                                    {TIMELINE_STEPS.map((step, index) => (
+                                        <div key={step.status} className="flex flex-1 items-center last:flex-none">
+                                            <div className="flex flex-col items-center gap-1.5">
+                                                <div
+                                                    className={
+                                                        index <= currentStepIndex
+                                                            ? 'flex size-7 items-center justify-center rounded-full bg-primary text-primary-foreground'
+                                                            : 'flex size-7 items-center justify-center rounded-full bg-muted text-muted-foreground'
+                                                    }
+                                                >
+                                                    {index < currentStepIndex ? (
+                                                        <CheckCircle2 className="size-4" />
+                                                    ) : (
+                                                        <span className="text-xs font-bold">{index + 1}</span>
+                                                    )}
+                                                </div>
+                                                <span className="max-w-16 text-center text-[11px] font-medium text-muted-foreground">
+                                                    {step.label}
+                                                </span>
+                                            </div>
+                                            {index < TIMELINE_STEPS.length - 1 && (
+                                                <div
+                                                    className={
+                                                        index < currentStepIndex
+                                                            ? 'mx-1 h-0.5 flex-1 bg-primary'
+                                                            : 'mx-1 h-0.5 flex-1 bg-muted'
+                                                    }
+                                                />
+                                            )}
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
+
+                            <div className="grid gap-3 rounded-xl bg-secondary/60 p-4 sm:grid-cols-2">
+                                {nextAppointment.assigned_member && (
+                                    <div className="flex items-center justify-between gap-3">
+                                        <div className="flex items-center gap-2.5">
+                                            <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">
+                                                {nextAppointment.assigned_member.charAt(0).toUpperCase()}
+                                            </div>
+                                            <div>
+                                                <p className="text-sm font-semibold text-foreground">
+                                                    {nextAppointment.assigned_member}
+                                                </p>
+                                                <p className="text-xs text-muted-foreground">Your provider</p>
+                                            </div>
+                                        </div>
+                                        <Button variant="outline" size="sm" onClick={() => setMessaging(true)}>
+                                            <MessageCircle />
+                                            Message
+                                        </Button>
+                                    </div>
+                                )}
+
+                                {nextAppointment.address && (
+                                    <div className="flex items-center justify-between gap-3">
+                                        <p className="flex items-start gap-2 text-sm text-foreground">
+                                            <MapPin className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
                                             {nextAppointment.address}
-                                        </span>
-                                    )}
-                                </div>
-                                <div className="flex items-center gap-1 pt-1 text-sm font-medium">
+                                        </p>
+                                        <Button variant="outline" size="sm" asChild>
+                                            <a
+                                                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(nextAppointment.address)}`}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                            >
+                                                <Navigation />
+                                                Directions
+                                            </a>
+                                        </Button>
+                                    </div>
+                                )}
+
+                                {nextAppointment.estimated_price && (
+                                    <div className="sm:col-span-2">
+                                        <p className="text-sm text-muted-foreground">
+                                            Estimated price:{' '}
+                                            <span className="font-semibold text-foreground">
+                                                {formatMoney(nextAppointment.estimated_price, nextAppointment.currency ?? 'USD')}
+                                            </span>
+                                        </p>
+                                    </div>
+                                )}
+                            </div>
+
+                            <div className="flex flex-wrap items-center gap-2">
+                                {nextAppointment.can.confirm && (
+                                    <Button
+                                        className="bg-amber-500 text-white hover:bg-amber-600"
+                                        disabled={processing}
+                                        onClick={submitConfirm}
+                                    >
+                                        {processing && <Spinner />}
+                                        <CheckCircle2 />
+                                        Confirm
+                                    </Button>
+                                )}
+                                {nextAppointment.can.requestReschedule && (
+                                    <Button variant="outline" onClick={() => setRescheduling(true)}>
+                                        Reschedule
+                                    </Button>
+                                )}
+                                {nextAppointment.can.requestCancellation && (
+                                    <Button variant="outline" onClick={() => setCancelling(true)}>
+                                        <XCircle />
+                                        Cancel
+                                    </Button>
+                                )}
+                                <Link
+                                    href={showAppointment(nextAppointment.id)}
+                                    className="ml-auto flex items-center gap-1 text-sm font-semibold text-primary"
+                                >
                                     View details
-                                    <ArrowRight className="size-4" />
-                                </div>
+                                    <ChevronRight className="size-4" />
+                                </Link>
                             </div>
-                        </div>
-                    </Link>
+                        </CardContent>
+                    </Card>
                 ) : (
-                    <Card>
-                        <CardContent className="flex flex-col items-center gap-3 py-10 text-center">
-                            <Calendar className="size-10 text-muted-foreground" />
-                            <div>
-                                <p className="font-medium">No upcoming jobs</p>
-                                <p className="text-sm text-muted-foreground">
-                                    Request a job whenever you need us.
-                                </p>
+                    <Card className="rounded-2xl border-dashed border-border shadow-none">
+                        <CardContent className="flex flex-col items-center gap-3 py-12 text-center">
+                            <div className="flex size-16 items-center justify-center rounded-full bg-secondary">
+                                <Sparkles className="size-8 text-primary" />
                             </div>
-                            <Button asChild size="sm">
+                            <div>
+                                <p className="text-lg font-bold text-foreground">No service scheduled</p>
+                                <p className="text-sm text-muted-foreground">Book a service whenever you need us.</p>
+                            </div>
+                            <Button asChild size="lg" className="bg-amber-500 text-white hover:bg-amber-600">
                                 <Link href={createRequest()}>
                                     <Plus />
-                                    Request a job
+                                    Book a service
                                 </Link>
                             </Button>
                         </CardContent>
                     </Card>
+                )}
+
+                {requiredActionsCount > 0 && (
+                    <div className="space-y-3">
+                        <h2 className="text-lg font-bold text-foreground">Required actions</h2>
+                        <div className="grid gap-3 sm:grid-cols-2">
+                            {awaitingConfirmationCount > 0 && nextAppointment && (
+                                <Link href={showAppointment(nextAppointment.id)}>
+                                    <Card className="rounded-2xl border-border shadow-sm transition-colors hover:bg-secondary/40">
+                                        <CardContent className="flex items-center gap-3 p-4">
+                                            <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-destructive text-xs font-bold text-destructive-foreground">
+                                                {awaitingConfirmationCount}
+                                            </span>
+                                            <div>
+                                                <p className="text-sm font-semibold text-foreground">Confirm your service</p>
+                                                <p className="text-xs text-muted-foreground">Please confirm the scheduled time</p>
+                                            </div>
+                                        </CardContent>
+                                    </Card>
+                                </Link>
+                            )}
+                            {unpaidInvoicesCount > 0 && (
+                                <Link href={invoices.index()}>
+                                    <Card className="rounded-2xl border-border shadow-sm transition-colors hover:bg-secondary/40">
+                                        <CardContent className="flex items-center gap-3 p-4">
+                                            <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-destructive text-xs font-bold text-destructive-foreground">
+                                                {unpaidInvoicesCount}
+                                            </span>
+                                            <div>
+                                                <p className="text-sm font-semibold text-foreground">
+                                                    Invoice{unpaidInvoicesCount === 1 ? '' : 's'} to pay
+                                                </p>
+                                                <p className="text-xs text-muted-foreground">Please arrange payment</p>
+                                            </div>
+                                        </CardContent>
+                                    </Card>
+                                </Link>
+                            )}
+                        </div>
+                    </div>
+                )}
+
+                {nextAppointment === null && popularServices.length > 0 && (
+                    <div className="space-y-3">
+                        <h2 className="text-lg font-bold text-foreground">Popular services</h2>
+                        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                            {popularServices.map((service) => (
+                                <Link
+                                    key={service.id}
+                                    href={createRequest({ query: { service: service.id } })}
+                                >
+                                    <Card className="h-full rounded-2xl border-border shadow-sm transition-colors hover:bg-secondary/40">
+                                        <CardContent className="flex flex-col items-center gap-2 p-4 text-center">
+                                            <div className="flex size-10 items-center justify-center rounded-full bg-primary/10 text-primary">
+                                                <Wrench className="size-5" />
+                                            </div>
+                                            <p className="text-sm font-semibold text-foreground">{service.name}</p>
+                                            {service.default_price && (
+                                                <p className="text-xs text-muted-foreground">
+                                                    From {formatMoney(service.default_price, service.currency)}
+                                                </p>
+                                            )}
+                                        </CardContent>
+                                    </Card>
+                                </Link>
+                            ))}
+                        </div>
+                    </div>
                 )}
 
                 <div className="grid grid-cols-3 gap-3">
@@ -144,15 +436,11 @@ export default function ClientDashboard({
 
                         return (
                             <Link key={link.label} href={link.href}>
-                                <Card className="transition-colors hover:bg-accent/50">
+                                <Card className="rounded-2xl border-border shadow-sm transition-colors hover:bg-secondary/40">
                                     <CardContent className="flex flex-col items-center gap-2 p-4 text-center">
                                         <Icon className="size-5 text-primary" />
-                                        <span className="text-lg font-semibold">
-                                            {counts[link.label]}
-                                        </span>
-                                        <span className="text-xs text-muted-foreground">
-                                            {link.label}
-                                        </span>
+                                        <span className="text-lg font-bold text-foreground">{counts[link.label]}</span>
+                                        <span className="text-xs text-muted-foreground">{link.label}</span>
                                     </CardContent>
                                 </Card>
                             </Link>
@@ -160,6 +448,80 @@ export default function ClientDashboard({
                     })}
                 </div>
             </div>
+
+            <Dialog open={rescheduling} onOpenChange={setRescheduling}>
+                <DialogContent>
+                    <DialogHeader>
+                        <DialogTitle>Request a reschedule</DialogTitle>
+                        <DialogDescription>
+                            We'll let the team know right away. They'll get back to you to confirm a new time.
+                        </DialogDescription>
+                    </DialogHeader>
+                    <Textarea
+                        value={reason}
+                        onChange={(event) => setReason(event.target.value)}
+                        placeholder="Preferred new date/time, or anything else we should know (optional)"
+                    />
+                    <DialogFooter className="gap-2">
+                        <DialogClose asChild>
+                            <Button variant="secondary" type="button">Back</Button>
+                        </DialogClose>
+                        <Button disabled={processing} onClick={submitReschedule}>
+                            {processing && <Spinner />}
+                            Send request
+                        </Button>
+                    </DialogFooter>
+                </DialogContent>
+            </Dialog>
+
+            <Dialog open={cancelling} onOpenChange={setCancelling}>
+                <DialogContent>
+                    <DialogHeader>
+                        <DialogTitle>Request a cancellation</DialogTitle>
+                        <DialogDescription>
+                            We'll let the team know right away and they'll confirm the cancellation with you.
+                        </DialogDescription>
+                    </DialogHeader>
+                    <Textarea
+                        value={reason}
+                        onChange={(event) => setReason(event.target.value)}
+                        placeholder="Reason (optional)"
+                    />
+                    <DialogFooter className="gap-2">
+                        <DialogClose asChild>
+                            <Button variant="secondary" type="button">Back</Button>
+                        </DialogClose>
+                        <Button variant="destructive" disabled={processing} onClick={submitCancellation}>
+                            {processing && <Spinner />}
+                            Send request
+                        </Button>
+                    </DialogFooter>
+                </DialogContent>
+            </Dialog>
+
+            <Dialog open={messaging} onOpenChange={setMessaging}>
+                <DialogContent>
+                    <DialogHeader>
+                        <DialogTitle>Message your provider</DialogTitle>
+                        <DialogDescription>They'll be notified right away.</DialogDescription>
+                    </DialogHeader>
+                    <Textarea
+                        value={messageBody}
+                        onChange={(event) => setMessageBody(event.target.value)}
+                        placeholder="Type your message..."
+                        autoFocus
+                    />
+                    <DialogFooter className="gap-2">
+                        <DialogClose asChild>
+                            <Button variant="secondary" type="button">Back</Button>
+                        </DialogClose>
+                        <Button disabled={processing || messageBody.trim() === ''} onClick={submitMessage}>
+                            {processing && <Spinner />}
+                            Send
+                        </Button>
+                    </DialogFooter>
+                </DialogContent>
+            </Dialog>
         </>
     );
 }

@@ -47,9 +47,9 @@ export default function ClientProfile({ customer }: Props) {
             <Head title="Profile" />
 
             <div className="space-y-6">
-                <h1 className="text-2xl font-semibold tracking-tight">Profile</h1>
+                <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">Profile</h1>
 
-                <Card>
+                <Card className="rounded-2xl border-border shadow-sm">
                     <CardHeader>
                         <CardTitle className="text-base">Your details</CardTitle>
                     </CardHeader>
@@ -108,7 +108,7 @@ export default function ClientProfile({ customer }: Props) {
                                 <InputError message={profileForm.errors.address} />
                             </div>
 
-                            <Button type="submit" disabled={profileForm.processing}>
+                            <Button type="submit" className="bg-amber-500 text-white hover:bg-amber-600" disabled={profileForm.processing}>
                                 {profileForm.processing && <Spinner />}
                                 Save
                             </Button>
@@ -116,7 +116,7 @@ export default function ClientProfile({ customer }: Props) {
                     </CardContent>
                 </Card>
 
-                <Card>
+                <Card className="rounded-2xl border-border shadow-sm">
                     <CardHeader>
                         <CardTitle className="text-base">Password</CardTitle>
                     </CardHeader>
@@ -164,7 +164,7 @@ export default function ClientProfile({ customer }: Props) {
                                 />
                             </div>
 
-                            <Button type="submit" disabled={passwordForm.processing}>
+                            <Button type="submit" className="bg-amber-500 text-white hover:bg-amber-600" disabled={passwordForm.processing}>
                                 {passwordForm.processing && <Spinner />}
                                 Update password
                             </Button>

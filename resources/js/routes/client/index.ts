@@ -5,6 +5,7 @@ import appointments from './appointments'
 import appointmentRequests from './appointment-requests'
 import contracts from './contracts'
 import invoices from './invoices'
+import messages from './messages'
 import profile from './profile'
 import notifications from './notifications'
 import pushSubscriptions from './push-subscriptions'
@@ -147,7 +148,7 @@ logout.form = logoutForm
 
 /**
 * @see \App\Http\Controllers\Client\ClientDashboardController::dashboard
-* @see app/Http/Controllers/Client/ClientDashboardController.php:19
+* @see app/Http/Controllers/Client/ClientDashboardController.php:20
 * @route '/client'
 */
 export const dashboard = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -162,7 +163,7 @@ dashboard.definition = {
 
 /**
 * @see \App\Http\Controllers\Client\ClientDashboardController::dashboard
-* @see app/Http/Controllers/Client/ClientDashboardController.php:19
+* @see app/Http/Controllers/Client/ClientDashboardController.php:20
 * @route '/client'
 */
 dashboard.url = (options?: RouteQueryOptions) => {
@@ -171,7 +172,7 @@ dashboard.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Client\ClientDashboardController::dashboard
-* @see app/Http/Controllers/Client/ClientDashboardController.php:19
+* @see app/Http/Controllers/Client/ClientDashboardController.php:20
 * @route '/client'
 */
 dashboard.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -181,7 +182,7 @@ dashboard.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\Client\ClientDashboardController::dashboard
-* @see app/Http/Controllers/Client/ClientDashboardController.php:19
+* @see app/Http/Controllers/Client/ClientDashboardController.php:20
 * @route '/client'
 */
 dashboard.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -191,7 +192,7 @@ dashboard.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Client\ClientDashboardController::dashboard
-* @see app/Http/Controllers/Client/ClientDashboardController.php:19
+* @see app/Http/Controllers/Client/ClientDashboardController.php:20
 * @route '/client'
 */
 const dashboardForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -201,7 +202,7 @@ const dashboardForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> 
 
 /**
 * @see \App\Http\Controllers\Client\ClientDashboardController::dashboard
-* @see app/Http/Controllers/Client/ClientDashboardController.php:19
+* @see app/Http/Controllers/Client/ClientDashboardController.php:20
 * @route '/client'
 */
 dashboardForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -211,7 +212,7 @@ dashboardForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> =>
 
 /**
 * @see \App\Http\Controllers\Client\ClientDashboardController::dashboard
-* @see app/Http/Controllers/Client/ClientDashboardController.php:19
+* @see app/Http/Controllers/Client/ClientDashboardController.php:20
 * @route '/client'
 */
 dashboardForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -235,6 +236,7 @@ const client = {
     appointmentRequests: Object.assign(appointmentRequests, appointmentRequests),
     contracts: Object.assign(contracts, contracts),
     invoices: Object.assign(invoices, invoices),
+    messages: Object.assign(messages, messages),
     profile: Object.assign(profile, profile),
     notifications: Object.assign(notifications, notifications),
     pushSubscriptions: Object.assign(pushSubscriptions, pushSubscriptions),

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Client;
 
 use App\Enums\InvoiceStatus;
 use App\Http\Controllers\Controller;
+use App\Models\Service;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -24,7 +25,15 @@ class ClientDashboardController extends Controller
             ->with(['service:id,name', 'assignedMembers.user:id,name'])
             ->whereIn('status', ['scheduled', 'confirmed', 'in_progress'])
             ->orderBy('scheduled_start_at')
-            ->first(['id', 'title', 'scheduled_start_at', 'status', 'service_id', 'address']);
+            ->first(['id', 'title', 'scheduled_start_at', 'status', 'service_id', 'address', 'unit_price', 'tax_rate', 'currency']);
+
+        $awaitingConfirmationCount = $customer->appointments()
+            ->where('status', 'scheduled')
+            ->count();
+
+        $unpaidInvoicesCount = $customer->invoices()
+            ->whereIn('status', [InvoiceStatus::Issued->value, InvoiceStatus::Sent->value])
+            ->count();
 
         return Inertia::render('client/dashboard', [
             'customer' => [
@@ -36,9 +45,8 @@ class ClientDashboardController extends Controller
                 ->whereIn('status', ['scheduled', 'confirmed', 'in_progress'])
                 ->count(),
             'activeContractsCount' => $customer->contracts()->where('status', 'active')->count(),
-            'unpaidInvoicesCount' => $customer->invoices()
-                ->whereIn('status', [InvoiceStatus::Issued->value, InvoiceStatus::Sent->value])
-                ->count(),
+            'unpaidInvoicesCount' => $unpaidInvoicesCount,
+            'awaitingConfirmationCount' => $awaitingConfirmationCount,
             'nextAppointment' => $nextAppointment === null ? null : [
                 'id' => $nextAppointment->id,
                 'title' => $nextAppointment->title,
@@ -48,7 +56,25 @@ class ClientDashboardController extends Controller
                 'status_label' => $nextAppointment->status->label(),
                 'address' => $nextAppointment->address ?? $customer->address,
                 'assigned_member' => $nextAppointment->assignedMembers->first()?->user->name,
+                'estimated_price' => $nextAppointment->unit_price,
+                'currency' => $nextAppointment->currency,
+                'can' => [
+                    'confirm' => $nextAppointment->status->value === 'scheduled',
+                    'requestReschedule' => in_array($nextAppointment->status->value, ['scheduled', 'confirmed'], true),
+                    'requestCancellation' => in_array($nextAppointment->status->value, ['scheduled', 'confirmed'], true),
+                ],
             ],
+            // Uniquement utile quand il n'y a aucun prochain rendez-vous (état vide) — grille de
+            // services réels (jamais inventés) avec leur prix de départ réel, pour inviter à
+            // réserver plutôt que de laisser un écran vide.
+            'popularServices' => $nextAppointment === null
+                ? Service::query()
+                    ->where('is_active', true)
+                    ->visibleTo($customer)
+                    ->orderBy('name')
+                    ->limit(4)
+                    ->get(['id', 'name', 'default_price', 'currency'])
+                : [],
         ]);
     }
 }

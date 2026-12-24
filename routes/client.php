@@ -7,6 +7,7 @@ use App\Http\Controllers\Client\ClientContractController;
 use App\Http\Controllers\Client\ClientDashboardController;
 use App\Http\Controllers\Client\ClientInvitationController;
 use App\Http\Controllers\Client\ClientInvoiceController;
+use App\Http\Controllers\Client\ClientMessagesController;
 use App\Http\Controllers\Client\ClientNotificationController;
 use App\Http\Controllers\Client\ClientProfileController;
 use App\Http\Controllers\Client\ClientPushSubscriptionController;
@@ -51,6 +52,8 @@ Route::middleware(['auth:customer', 'tenant.client'])->prefix('client')->name('c
     Route::post('contracts/{contract}/sign', [ClientContractController::class, 'sign'])->name('contracts.sign');
 
     Route::get('invoices', [ClientInvoiceController::class, 'index'])->name('invoices.index');
+
+    Route::get('messages', [ClientMessagesController::class, 'index'])->name('messages.index');
 
     Route::get('profile', [ClientProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('profile', [ClientProfileController::class, 'update'])->name('profile.update');

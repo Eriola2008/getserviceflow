@@ -187,6 +187,53 @@
     --sidebar-ring: var(--ring);
 }
 
+/*
+ * Client portal theme (demande explicite du porteur du projet, 2026-12-24) : interface "Uber /
+ * Airbnb" — fond crème uni, cartes blanches, vert profond, ombres douces — JAMAIS le verre
+ * dépoli/dégradé animé "Liquid Glass" ci-dessus, qui reste exclusivement pour l'espace owner/
+ * équipe et le site vitrine. Scopé à `.client-theme` (posé une seule fois sur le wrapper racine
+ * de `ClientLayout`) pour ne jamais affecter ces autres surfaces : mêmes noms de variable que
+ * `:root` ci-dessus (réutilisés tels quels par tous les composants shadcn/ui déjà existants —
+ * Button/Card/Badge/Input/Dialog/Sheet — sans qu'aucun d'eux n'ait besoin d'être réécrit), mais
+ * un jeu de valeurs entièrement différent. Opaque par construction (aucune transparence ici,
+ * contrairement à `--glass-*`) : poser ce fond au-dessus du contenu suffit à masquer entièrement
+ * le dégradé animé `body::before` (toujours présent dans le DOM, jamais retiré), qui reste à
+ * `z-index: -1` donc déjà derrière tout contenu en flux normal.
+ *
+ * Correction (constatée en aperçu, 2026-12-24) : override des `--color-*` directement, JAMAIS des
+ * alias sémantiques `--primary`/`--background`/etc. seuls — Lightning CSS (via le plugin Vite
+ * Tailwind) réduit statiquement `--color-primary: var(--primary)` déclaré dans `@theme` en sa
+ * valeur littérale résolue à `:root` dès la compilation. Une classe utilitaire compilée
+ * (`bg-primary`) référence donc la couleur de `:root` figée, jamais une indirection vivante
+ * qu'un sélecteur plus spécifique pourrait re-théiser au runtime. Seule la variable `--color-*`
+ * elle-même, réécrite ici avec une valeur littérale (donc rien à réduire), suit le cascade CSS
+ * standard et s'applique correctement à tout descendant de `.client-theme`.
+ */
+.client-theme {
+    --color-background: #faf7f2;
+    --color-foreground: #2b2b28;
+    --color-card: #ffffff;
+    --color-card-foreground: #2b2b28;
+    --color-popover: #ffffff;
+    --color-popover-foreground: #2b2b28;
+
+    --color-primary: #14532d;
+    --color-primary-foreground: #ffffff;
+
+    --color-secondary: #f1efe9;
+    --color-secondary-foreground: #14532d;
+
+    --color-muted: #f1efe9;
+    --color-muted-foreground: #716f68;
+
+    --color-accent: #fdf0d9;
+    --color-accent-foreground: #7c4a03;
+
+    --color-border: #e9e4d8;
+    --color-input: #e9e4d8;
+    --color-ring: #14532d;
+}
+
 .dark {
     --background: oklch(0.158 0.014 262);
     --foreground: oklch(0.96 0.005 255);

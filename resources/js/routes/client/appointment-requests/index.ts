@@ -82,7 +82,7 @@ create.form = createForm
 
 /**
 * @see \App\Http\Controllers\Client\ClientAppointmentRequestController::store
-* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:30
+* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:37
 * @route '/client/appointment-requests'
 */
 export const store = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -97,7 +97,7 @@ store.definition = {
 
 /**
 * @see \App\Http\Controllers\Client\ClientAppointmentRequestController::store
-* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:30
+* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:37
 * @route '/client/appointment-requests'
 */
 store.url = (options?: RouteQueryOptions) => {
@@ -106,7 +106,7 @@ store.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Client\ClientAppointmentRequestController::store
-* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:30
+* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:37
 * @route '/client/appointment-requests'
 */
 store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -116,7 +116,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Client\ClientAppointmentRequestController::store
-* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:30
+* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:37
 * @route '/client/appointment-requests'
 */
 const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -126,7 +126,7 @@ const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => 
 
 /**
 * @see \App\Http\Controllers\Client\ClientAppointmentRequestController::store
-* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:30
+* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:37
 * @route '/client/appointment-requests'
 */
 storeForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

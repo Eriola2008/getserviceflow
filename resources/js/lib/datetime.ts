@@ -89,6 +89,43 @@ export function formatJobCardDateTime(value: string, timeZone: string): string {
 }
 
 /**
+ * Short relative countdown for the client portal's next-job hero card ("Today at 2:00 PM" /
+ * "Tomorrow at 2:00 PM" / "In 5 days") — compares CALENDAR DAYS in the organization's timezone
+ * (never a raw millisecond difference, which would misreport "Today"/"Tomorrow" near midnight for
+ * a viewer in a different timezone than the organization).
+ */
+export function formatJobCountdown(value: string, timeZone: string): string {
+    const todayKey = orgDateKey(new Date().toISOString(), timeZone);
+    const targetKey = orgDateKey(value, timeZone);
+
+    const timePart = new Intl.DateTimeFormat(LOCALE, {
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true,
+        timeZone,
+    }).format(new Date(value));
+
+    if (targetKey === todayKey) {
+        return `Today at ${timePart}`;
+    }
+
+    const dayDiff = Math.round(
+        (new Date(`${targetKey}T00:00:00Z`).getTime() - new Date(`${todayKey}T00:00:00Z`).getTime()) /
+            (1000 * 60 * 60 * 24),
+    );
+
+    if (dayDiff === 1) {
+        return `Tomorrow at ${timePart}`;
+    }
+
+    if (dayDiff > 1) {
+        return `In ${dayDiff} days`;
+    }
+
+    return `Today at ${timePart}`;
+}
+
+/**
  * `YYYY-MM-DD` of a true instant AS SEEN in the organization's timezone — never a raw slice of
  * the UTC ISO string, which would bucket an appointment into the wrong calendar day near local
  * midnight (e.g. 23:30 UTC = 00:30 the NEXT day in Lagos). `en-CA` is a deliberate trick: that

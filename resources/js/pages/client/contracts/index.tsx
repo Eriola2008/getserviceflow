@@ -40,23 +40,25 @@ export default function ClientContractsIndex({ contracts }: Props) {
             <Head title="Contracts" />
 
             <div className="space-y-6">
-                <h1 className="text-2xl font-semibold tracking-tight">Contracts</h1>
+                <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">Contracts</h1>
 
                 {contracts.length === 0 ? (
-                    <Card>
+                    <Card className="rounded-2xl border-dashed border-border shadow-none">
                         <CardContent className="flex flex-col items-center gap-2 py-12 text-center">
-                            <FileText className="size-10 text-muted-foreground" />
-                            <p className="font-medium">No contracts yet</p>
+                            <div className="flex size-14 items-center justify-center rounded-full bg-secondary">
+                                <FileText className="size-7 text-primary" />
+                            </div>
+                            <p className="font-bold text-foreground">No contracts yet</p>
                         </CardContent>
                     </Card>
                 ) : (
                     <div className="flex flex-col gap-3">
                         {contracts.map((contract) => (
-                            <Card key={contract.id}>
+                            <Card key={contract.id} className="rounded-2xl border-border shadow-sm">
                                 <CardContent className="space-y-3 p-4">
                                     <div className="flex items-start justify-between gap-3">
                                         <div>
-                                            <p className="font-medium">{contract.title}</p>
+                                            <p className="font-semibold text-foreground">{contract.title}</p>
                                             <p className="text-sm text-muted-foreground">
                                                 {contract.service_name}
                                             </p>
@@ -64,7 +66,7 @@ export default function ClientContractsIndex({ contracts }: Props) {
                                         <ContractStatusBadge status={contract.status} />
                                     </div>
                                     <div className="flex items-center justify-between text-sm">
-                                        <span className="font-medium">
+                                        <span className="font-semibold text-foreground">
                                             {formatMoney(contract.unit_price, contract.currency)}
                                         </span>
                                         <span className="text-muted-foreground">
@@ -83,6 +85,7 @@ export default function ClientContractsIndex({ contracts }: Props) {
                                     ) : contract.status === 'active' ? (
                                         <Button
                                             size="sm"
+                                            className="bg-amber-500 text-white hover:bg-amber-600"
                                             disabled={signingId === contract.id}
                                             onClick={() => handleSign(contract.id)}
                                         >

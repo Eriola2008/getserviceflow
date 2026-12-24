@@ -1,5 +1,14 @@
 import { Link, router, usePage } from '@inertiajs/react';
-import { FileText, Home, LogOut, Menu, Receipt, User, Wrench } from 'lucide-react';
+import {
+    FileText,
+    Home,
+    LogOut,
+    Menu,
+    MessageCircle,
+    Receipt,
+    User,
+    Wrench,
+} from 'lucide-react';
 import { useState } from 'react';
 import AppLogoIcon from '@/components/app-logo-icon';
 import { ClientNotificationBell } from '@/components/client/client-notification-bell';
@@ -16,55 +25,124 @@ import contracts from '@/routes/client/contracts';
 import { dashboard, logout } from '@/routes/client';
 import appointments from '@/routes/client/appointments';
 import invoices from '@/routes/client/invoices';
+import messages from '@/routes/client/messages';
 import profile from '@/routes/client/profile';
 import { store as storeClientPushSubscription } from '@/routes/client/push-subscriptions';
 import { cn } from '@/lib/utils';
 
-const TABS = [
+const SIDEBAR_LINKS = [
     { label: 'Home', href: dashboard(), icon: Home },
-    { label: 'Jobs', href: appointments.index(), icon: Wrench },
+    { label: 'My Services', href: appointments.index(), icon: Wrench },
+    { label: 'Messages', href: messages.index(), icon: MessageCircle },
+    { label: 'Invoices', href: invoices.index(), icon: Receipt },
+    { label: 'Contracts', href: contracts.index(), icon: FileText },
+    { label: 'Profile', href: profile.edit(), icon: User },
+];
+
+const MOBILE_TABS = [
+    { label: 'Home', href: dashboard(), icon: Home },
+    { label: 'Services', href: appointments.index(), icon: Wrench },
     { label: 'Invoices', href: invoices.index(), icon: Receipt },
 ];
 
 const MORE_LINKS = [
+    { label: 'Messages', href: messages.index(), icon: MessageCircle },
     { label: 'Contracts', href: contracts.index(), icon: FileText },
     { label: 'Profile', href: profile.edit(), icon: User },
 ];
 
 /**
- * Portail client refait comme une app (owner request, 2026-12-24) : navigation en bas façon app
- * mobile (Home/Jobs/Invoices/More), jamais le menu du haut cassé en deux lignes qu'il remplace.
- * Visible à toutes les tailles d'écran — le portail client n'a pas de sidebar desktop vers
- * laquelle replier, une barre fixe en bas reste cohérente partout.
+ * Client portal shell — "Uber / Airbnb" warm, reassuring style (owner request, 2026-12-24):
+ * solid cream theme (`.client-theme`, see app.css), never the Liquid Glass blur used by the rest
+ * of the site. Desktop gets a fixed left sidebar (this portal has no admin sidebar to collapse
+ * into, so a dedicated one is safe to add here without clashing with anything); mobile keeps a
+ * bottom tab bar — never a sidebar stretched/collapsed awkwardly on small screens.
  */
 export default function ClientLayout({ children }: { children: React.ReactNode }) {
     const page = usePage();
     const { url } = page;
     const [moreOpen, setMoreOpen] = useState(false);
 
-    const isActive = (href: { url: string }) => url === href.url || url.startsWith(`${href.url}/`);
+    const dashboardUrl = dashboard().url;
+
+    // The dashboard's own URL is a PREFIX of every other client-portal route (`/client` vs.
+    // `/client/invoices`, etc.) — it must only ever match exactly, or "Home" would stay
+    // highlighted active on every other page too.
+    const isActive = (href: { url: string }) =>
+        href.url === dashboardUrl ? url === href.url : url === href.url || url.startsWith(`${href.url}/`);
 
     return (
-        // Pas de `bg-background` ici (Liquid Glass, 2026-12-24) : laisse le dégradé vivant de
-        // `body::before` (app.css) traverser derrière le portail client.
-        <div className="min-h-svh pb-32">
-            <header className="glass-panel sticky top-0 z-20 rounded-none">
-                <div className="mx-auto flex max-w-2xl items-center justify-between gap-4 px-4 py-3">
-                    <Link href={dashboard()} className="flex items-center gap-2 font-medium">
-                        <AppLogoIcon className="size-7" />
+        <div className="client-theme min-h-svh bg-background text-foreground">
+            {/* Desktop sidebar */}
+            <aside className="fixed inset-y-0 left-0 z-20 hidden w-64 flex-col border-r border-border bg-card lg:flex">
+                <div className="flex items-center gap-2 px-6 py-6">
+                    <AppLogoIcon className="size-8 rounded-lg" />
+                    <span className="text-lg font-bold tracking-tight text-foreground">ServiceFlow</span>
+                </div>
+
+                <nav className="flex flex-1 flex-col gap-1 px-3">
+                    {SIDEBAR_LINKS.map((link) => {
+                        const Icon = link.icon;
+                        const active = isActive(link.href);
+
+                        return (
+                            <Link
+                                key={link.label}
+                                href={link.href}
+                                prefetch
+                                className={cn(
+                                    'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors',
+                                    active
+                                        ? 'bg-primary text-primary-foreground shadow-sm'
+                                        : 'text-foreground/70 hover:bg-secondary hover:text-foreground',
+                                )}
+                            >
+                                <Icon className="size-5 shrink-0" />
+                                {link.label}
+                            </Link>
+                        );
+                    })}
+                </nav>
+
+                <div className="border-t border-border p-3">
+                    <button
+                        type="button"
+                        data-test="client-logout-button"
+                        onClick={() => router.post(logout().url)}
+                        className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-destructive hover:bg-destructive/10"
+                    >
+                        <LogOut className="size-5 shrink-0" />
+                        Log out
+                    </button>
+                </div>
+            </aside>
+
+            {/* Mobile top bar */}
+            <header className="sticky top-0 z-20 border-b border-border bg-card/95 backdrop-blur-sm lg:hidden">
+                <div className="flex items-center justify-between gap-4 px-4 py-3">
+                    <Link href={dashboard()} className="flex items-center gap-2 font-semibold text-foreground">
+                        <AppLogoIcon className="size-7 rounded-md" />
                         <span>ServiceFlow</span>
                     </Link>
                     <ClientNotificationBell />
                 </div>
             </header>
 
-            <main className="mx-auto max-w-2xl px-4 py-6">{children}</main>
+            {/* Desktop top bar (just the bell, nav lives in the sidebar) */}
+            <div className="sticky top-0 z-10 hidden justify-end border-b border-border bg-background/80 px-8 py-3 backdrop-blur-sm lg:flex lg:pl-72">
+                <ClientNotificationBell />
+            </div>
 
+            <main className="px-4 pb-28 lg:pb-12 lg:pl-64">
+                <div className="mx-auto w-full max-w-[1100px] py-6 lg:px-8 lg:py-8">{children}</div>
+            </main>
+
+            {/* Mobile bottom nav */}
             <nav
                 data-test="client-bottom-nav"
-                className="glass-panel fixed inset-x-0 bottom-0 z-20 mx-auto flex max-w-2xl rounded-none border-x-0 border-b-0 pb-[env(safe-area-inset-bottom)]"
+                className="fixed inset-x-0 bottom-0 z-20 flex border-t border-border bg-card pb-[env(safe-area-inset-bottom)] lg:hidden"
             >
-                {TABS.map((tab) => {
+                {MOBILE_TABS.map((tab) => {
                     const active = isActive(tab.href);
                     const Icon = tab.icon;
 
@@ -74,7 +152,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
                             href={tab.href}
                             prefetch
                             className={cn(
-                                'press-scale flex min-h-16 flex-1 flex-col items-center justify-center gap-1 text-xs',
+                                'press-scale flex min-h-16 flex-1 flex-col items-center justify-center gap-1 text-xs font-medium',
                                 active ? 'text-primary' : 'text-muted-foreground',
                             )}
                         >
@@ -89,12 +167,12 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
                         type="button"
                         data-test="client-bottom-nav-more"
                         onClick={() => setMoreOpen(true)}
-                        className="press-scale flex min-h-16 flex-1 flex-col items-center justify-center gap-1 text-xs text-muted-foreground"
+                        className="press-scale flex min-h-16 flex-1 flex-col items-center justify-center gap-1 text-xs font-medium text-muted-foreground"
                     >
                         <Menu className="size-5" />
                         <span>More</span>
                     </button>
-                    <SheetContent side="bottom" className="glass-panel rounded-t-2xl border-x-0 border-b-0">
+                    <SheetContent side="bottom" className="rounded-t-2xl border-x-0 border-b-0 bg-card">
                         <SheetHeader>
                             <SheetTitle>More</SheetTitle>
                         </SheetHeader>
@@ -106,7 +184,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
                                     <SheetClose asChild key={link.label}>
                                         <Link
                                             href={link.href}
-                                            className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium hover:bg-accent"
+                                            className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium hover:bg-secondary"
                                         >
                                             <Icon className="size-5 text-muted-foreground" />
                                             {link.label}
@@ -117,9 +195,9 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
                             <SheetClose asChild>
                                 <button
                                     type="button"
-                                    data-test="client-logout-button"
+                                    data-test="client-logout-button-mobile"
                                     onClick={() => router.post(logout().url)}
-                                    className="flex items-center gap-3 rounded-lg px-3 py-3 text-left text-sm font-medium text-destructive hover:bg-destructive/10"
+                                    className="flex items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-medium text-destructive hover:bg-destructive/10"
                                 >
                                     <LogOut className="size-5" />
                                     Log out

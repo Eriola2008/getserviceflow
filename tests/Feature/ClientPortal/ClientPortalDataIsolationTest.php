@@ -144,3 +144,55 @@ it('scopes dashboard counts to the authenticated customer only', function () {
         ->component('client/dashboard')
         ->where('upcomingJobsCount', 1));
 });
+
+it('only counts the authenticated customer own scheduled appointments as awaiting confirmation', function () {
+    $organization = Organization::factory()->create();
+    $customer = Customer::factory()->create([
+        'organization_id' => $organization->id,
+        'password' => 'a-strong-password',
+    ]);
+    $otherCustomer = Customer::factory()->create([
+        'organization_id' => $organization->id,
+        'password' => 'another-password',
+    ]);
+
+    Appointment::factory()->create([
+        'organization_id' => $organization->id,
+        'customer_id' => $customer->id,
+        'status' => 'scheduled',
+    ]);
+    Appointment::factory()->create([
+        'organization_id' => $organization->id,
+        'customer_id' => $otherCustomer->id,
+        'status' => 'scheduled',
+    ]);
+
+    $response = $this->actingAs($customer, 'customer')->get(route('client.dashboard'));
+
+    $response->assertOk();
+    $response->assertInertia(fn ($page) => $page
+        ->component('client/dashboard')
+        ->where('awaitingConfirmationCount', 1)
+        ->where('nextAppointment.can.confirm', true));
+});
+
+it('never shows popular services when the customer already has a next appointment', function () {
+    $organization = Organization::factory()->create();
+    $customer = Customer::factory()->create([
+        'organization_id' => $organization->id,
+        'password' => 'a-strong-password',
+    ]);
+
+    Appointment::factory()->create([
+        'organization_id' => $organization->id,
+        'customer_id' => $customer->id,
+        'status' => 'scheduled',
+    ]);
+
+    $response = $this->actingAs($customer, 'customer')->get(route('client.dashboard'));
+
+    $response->assertOk();
+    $response->assertInertia(fn ($page) => $page
+        ->component('client/dashboard')
+        ->has('popularServices', 0));
+});
