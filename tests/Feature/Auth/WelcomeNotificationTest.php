@@ -5,10 +5,12 @@ use App\Notifications\WelcomeNotification;
 use Illuminate\Support\Facades\Notification;
 
 /**
- * Mission notifications in-app : `database` seul (jamais `mail`, déjà couvert par l'e-mail de
- * vérification natif de Laravel, voir `WelcomeNotification`) dès l'inscription.
+ * Mission notifications in-app + e-mail de confirmation (Brevo SMTP, 2026-12-24) :
+ * `database` ET `mail` dès l'inscription — jamais un lien de vérification à cliquer (la
+ * vérification d'e-mail native reste désactivée, voir `User`/`config/fortify.php`), juste un
+ * e-mail de bienvenue informatif en plus de la notification in-app.
  */
-it('notifies a new user in-app on registration, without a duplicate welcome email', function () {
+it('notifies a new user in-app and by email on registration', function () {
     Notification::fake();
 
     $this->post(route('register.store'), [
@@ -23,6 +25,6 @@ it('notifies a new user in-app on registration, without a duplicate welcome emai
     Notification::assertSentTo(
         $user,
         WelcomeNotification::class,
-        fn (WelcomeNotification $notification, array $channels) => $channels === ['database'],
+        fn (WelcomeNotification $notification, array $channels) => $channels === ['database', 'mail'],
     );
 });
