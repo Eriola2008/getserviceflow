@@ -49,6 +49,16 @@ return [
             'local_domain' => env('MAIL_EHLO_DOMAIN', parse_url((string) env('APP_URL', 'http://localhost'), PHP_URL_HOST)),
         ],
 
+        // Incident Railway (2026-12-24) : le port SMTP sortant (2525, ou tout autre) timeoutait
+        // systématiquement après ~61s — hébergeurs cloud bloquant/throttlant très souvent les
+        // ports SMTP, même vers un relais légitime. L'API HTTP de Brevo (port 443) contourne ce
+        // problème d'infrastructure réseau — voir `App\Mail\Transport\BrevoApiTransport`.
+        // `MAIL_MAILER=brevo` sur Railway pour l'utiliser ; jamais de clé API en dur ici.
+        'brevo' => [
+            'transport' => 'brevo',
+            'key' => env('BREVO_API_KEY'),
+        ],
+
         'ses' => [
             'transport' => 'ses',
         ],

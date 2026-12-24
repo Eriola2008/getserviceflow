@@ -5,8 +5,12 @@ namespace Tests\Feature\Auth;
 use App\Models\User;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Notification;
 use Laravel\Fortify\Features;
+use Symfony\Component\Mailer\Exception\TransportException;
+use Symfony\Component\Mailer\SentMessage;
+use Symfony\Component\Mailer\Transport\AbstractTransport;
 use Tests\TestCase;
 
 class PasswordResetTest extends TestCase
@@ -91,5 +95,43 @@ class PasswordResetTest extends TestCase
         ]);
 
         $response->assertSessionHasErrors('email');
+    }
+
+    /**
+     * Incident Railway (2026-12-24) : un échec de transport mail (SMTP qui expire, API Brevo en
+     * panne, etc.) doit renvoyer un message propre sur le formulaire — jamais la 500 brute
+     * observée en production. `Notification::fake()` bypasserait le transport entièrement (donc
+     * ce test, volontairement, ne l'utilise PAS) : un transport qui échoue TOUJOURS est
+     * enregistré ici pour forcer un vrai échec d'envoi.
+     */
+    public function test_a_mail_transport_failure_returns_a_clean_error_instead_of_a_raw_500(): void
+    {
+        Mail::extend('always-failing', fn () => new class extends AbstractTransport
+        {
+            public function __toString(): string
+            {
+                return 'always-failing';
+            }
+
+            protected function doSend(SentMessage $message): void
+            {
+                throw new TransportException('Simulated transport outage.');
+            }
+        });
+
+        config([
+            'mail.mailers.always-failing' => ['transport' => 'always-failing'],
+            'mail.default' => 'always-failing',
+        ]);
+
+        $user = User::factory()->create();
+
+        $response = $this->post(route('password.email'), ['email' => $user->email]);
+
+        $response->assertSessionHasErrors('email');
+        $this->assertStringContainsString(
+            'try again in a moment',
+            session('errors')->get('email')[0],
+        );
     }
 }

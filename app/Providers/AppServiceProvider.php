@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Auth\CustomerUserProvider;
+use App\Mail\Transport\BrevoApiTransport;
 use App\Notifications\WelcomeNotification;
 use App\Support\TenantContext;
 use Carbon\CarbonImmutable;
@@ -14,6 +15,8 @@ use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 
@@ -37,6 +40,20 @@ class AppServiceProvider extends ServiceProvider
         $this->configureAuthEvents();
         $this->configureCustomerAuthProvider();
         $this->configureAuthRedirects();
+        $this->configureMailTransports();
+    }
+
+    /**
+     * Incident Railway (2026-12-24) : le transport SMTP (`smtp-relay.brevo.com:2525`) expirait
+     * systématiquement après ~61s — les hébergeurs cloud bloquent très souvent les ports SMTP
+     * sortants, même vers un relais légitime. `'brevo'` ici est un transport Symfony Mailer
+     * personnalisé (voir `App\Mail\Transport\BrevoApiTransport`) qui utilise l'API HTTP de Brevo
+     * (port 443, jamais bloqué) à la place — même configuration `mail.mailers.brevo` que
+     * n'importe quel autre mailer, juste un `transport` différent.
+     */
+    protected function configureMailTransports(): void
+    {
+        Mail::extend('brevo', fn (array $config) => new BrevoApiTransport($config['key']));
     }
 
     /**
@@ -68,14 +85,23 @@ class AppServiceProvider extends ServiceProvider
     }
 
     /**
-     * `Registered` est déjà écouté par le framework pour envoyer l'e-mail de vérification natif
-     * (`MustVerifyEmail`, voir `WelcomeNotification`) — ce listener ajoute UNIQUEMENT la
-     * notification in-app de bienvenue, jamais un second e-mail redondant.
+     * `WelcomeNotification` envoie désormais un e-mail réel en plus de la notification in-app
+     * (la vérification d'e-mail native reste désactivée, voir `User`/`config/fortify.php`) — un
+     * incident mail (SMTP, API Brevo down, etc.) attrapé ICI explicitement, jamais laissé
+     * remonter : un e-mail de bienvenue qui échoue ne doit JAMAIS faire échouer l'inscription
+     * elle-même (le compte est déjà créé à ce stade), contrairement à une 500 brute.
      */
     protected function configureAuthEvents(): void
     {
         Event::listen(Registered::class, function (Registered $event): void {
-            $event->user->notify(new WelcomeNotification);
+            try {
+                $event->user->notify(new WelcomeNotification);
+            } catch (\Throwable $exception) {
+                Log::error('Welcome notification failed to send after registration', [
+                    'exception' => $exception,
+                    'user_id' => $event->user->id,
+                ]);
+            }
         });
     }
 

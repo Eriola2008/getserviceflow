@@ -13,8 +13,10 @@ use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Route;
 use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
+use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -84,4 +86,26 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
+
+        // Incident Railway (2026-12-24) : un échec d'envoi (SMTP, API Brevo down, etc.) ne
+        // remonte, par défaut, jamais à un message propre — une 500 brute pour l'utilisateur
+        // (ex. "mot de passe oublié"), là où le véritable problème est une panne d'infrastructure
+        // mail, jamais une erreur de saisie de sa part. Journalisé en entier (`Log::error`, jamais
+        // juste le message) pour un diagnostic réel ; `back()` plutôt qu'une vue dédiée puisque
+        // le formulaire d'origine affiche déjà `errors.email` (mot de passe oublié, invitation),
+        // même mécanisme Inertia que n'importe quelle erreur de validation classique.
+        $exceptions->render(function (TransportExceptionInterface $exception, Request $request) {
+            Log::error('Mail transport failure', [
+                'exception' => $exception,
+                'url' => $request->fullUrl(),
+            ]);
+
+            $message = 'We could not send this email right now. Please try again in a moment.';
+
+            if ($request->expectsJson()) {
+                return response()->json(['message' => $message], 500);
+            }
+
+            return back()->withErrors(['email' => $message])->withInput();
+        });
     })->create();

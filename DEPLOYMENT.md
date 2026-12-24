@@ -210,11 +210,21 @@ Two real options:
    account → add `getserviceflow.shop` as a sender domain → Brevo shows you
    the exact SPF/DKIM `TXT` records to add → add them in Hostinger's DNS zone
    (Hostinger → Domains → DNS / Name Servers) → once Brevo shows the domain as
-   verified (can take a few hours to propagate), use Brevo's SMTP
-   credentials with `MAIL_FROM_ADDRESS=support@getserviceflow.shop` in
-   production (`.env.production` already has this `MAIL_FROM_ADDRESS` set —
-   fill in `MAIL_HOST`/`MAIL_PORT`/`MAIL_USERNAME`/`MAIL_PASSWORD` from Brevo
-   once the domain is verified).
+   verified (can take a few hours to propagate), set these on Railway
+   (`MAIL_FROM_ADDRESS=support@getserviceflow.shop` already set in
+   `.env.production`):
+   ```
+   MAIL_MAILER=brevo
+   BREVO_API_KEY=<Brevo → SMTP & API → API Keys → Generate a new API key>
+   ```
+   **Use `MAIL_MAILER=brevo` (Brevo's HTTP API), never `MAIL_MAILER=smtp`, on
+   Railway** — confirmed in production (2026-12-24) that Railway's outbound
+   SMTP (port 2525, also tried 587) times out after ~61s regardless of
+   credentials, a common cloud-host network restriction, not a configuration
+   problem. The API transport (`App\Mail\Transport\BrevoApiTransport`) sends
+   over HTTPS (port 443) instead and isn't affected. SMTP (`MAIL_HOST`/
+   `MAIL_PORT`/`MAIL_USERNAME`/`MAIL_PASSWORD`) still works fine for local
+   development, where outbound SMTP isn't blocked.
 
 Until one of these is done, `MAIL_MAILER=log` (or an unverified sender) means
 emails either don't send at all or get flagged as spam/spoofed — this is a one-
