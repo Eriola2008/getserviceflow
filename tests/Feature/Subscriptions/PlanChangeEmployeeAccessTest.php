@@ -64,6 +64,52 @@ it('suspends the newest non-owner employees beyond the new limit when forced dow
     }
 });
 
+/**
+ * Scénario exact demandé par le porteur du projet (2026-12-24) : 10 membres au total (owner + 9
+ * employés) sur Growth, rétrogradés vers Starter (limite 2 au total, owner inclus) -> 2 restent
+ * actifs (l'owner + le non-owner le plus ancien), les 8 autres sont BLOQUÉS (jamais supprimés).
+ */
+it('downgrading from 10 total members to a 2-employee plan keeps exactly 2 active and blocks the other 8, never deleting anyone', function () {
+    [$organization, $owner, $employees, $subscription] = makeOrganizationWithOwnerAndEmployees(SubscriptionPlan::Growth, 9);
+
+    expect(OrganizationMember::where('organization_id', $organization->id)->count())->toBe(10);
+
+    app(RenewSubscription::class)->handle($subscription, SubscriptionPlan::Starter, 1, now());
+
+    // L'owner n'est jamais touché par cette mécanique.
+    $ownerMember = OrganizationMember::where('user_id', $owner->id)->first();
+    expect($ownerMember->status)->toBe('active');
+
+    $sorted = $employees->sortBy('joined_at')->values();
+    $kept = $sorted->first()->fresh();
+    $blocked = $sorted->skip(1);
+
+    expect($kept->status)->toBe('active')
+        ->and($kept->plan_limit_suspended_at)->toBeNull();
+    expect($blocked)->toHaveCount(8);
+
+    foreach ($blocked as $member) {
+        $fresh = $member->fresh();
+        expect($fresh->status)->toBe('suspended')
+            ->and($fresh->plan_limit_suspended_at)->not->toBeNull()
+            // Jamais supprimé : la ligne existe toujours, juste bloquée.
+            ->and($fresh->exists)->toBeTrue();
+    }
+
+    // Toujours exactement 10 membres en base : personne n'a été supprimé par la rétrogradation.
+    expect(OrganizationMember::where('organization_id', $organization->id)->count())->toBe(10);
+
+    // Un employé bloqué qui tente d'accéder au produit reçoit le message spécifique, pas un
+    // message générique indiscernable d'une désactivation manuelle par l'owner. `customers.index`
+    // (groupe `tenant` complet, donc `EnsureAccountIsActive`) — jamais `dashboard`, qui ne passe
+    // que par `tenant.resolve`.
+    $blockedUser = User::find($blocked->first()->user_id);
+    $this->actingAs($blockedUser)
+        ->get(route('customers.index'))
+        ->assertForbidden()
+        ->assertSee('downgraded its subscription plan', false);
+});
+
 it('reactivates plan-limit-blocked employees, oldest first, up to the new capacity when upgrading', function () {
     [$organization, $owner, $employees, $subscription] = makeOrganizationWithOwnerAndEmployees(SubscriptionPlan::Growth, 7);
 
