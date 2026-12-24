@@ -319,132 +319,140 @@ export default function BillingIndex({
                     </CardContent>
                 </Card>
 
-                {paddle.ready ? (
-                    <div className="space-y-4">
-                        <div className="flex flex-wrap items-center justify-between gap-3">
-                            <p className="text-sm text-muted-foreground">
-                                You'll be redirected to Paddle's secure checkout —
-                                we never see or store your card details, and any
-                                plan change is only applied once Paddle confirms
-                                the payment to our server. Billing renews
-                                automatically every {months} month
-                                {months === 1 ? '' : 's'} at the price shown until
-                                you cancel — you can manage or cancel anytime
-                                once your subscription is active.
-                            </p>
-                            <div className="flex gap-2">
-                                {RENEWAL_DURATIONS.map((duration) => (
-                                    <Button
-                                        key={duration}
-                                        type="button"
-                                        size="sm"
-                                        variant={months === duration ? 'default' : 'outline'}
-                                        onClick={() => setMonths(duration)}
-                                        data-test={`billing-duration-${duration}`}
-                                    >
-                                        {duration} month{duration === 1 ? '' : 's'}
-                                    </Button>
-                                ))}
-                            </div>
-                        </div>
-
-                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                            {subscriptionPlans.map((plan) => {
-                                const total = totalPriceFor(plan, months);
-                                const perMonth = total / months;
-                                const isCurrentPlan = plan.id === subscription.plan;
-                                const features = BILLING_PLAN_FEATURES[plan.id];
-
-                                return (
-                                    <Card
-                                        key={plan.id}
-                                        className={cn(
-                                            'glass-panel flex flex-col transition-transform duration-300 hover:-translate-y-1',
-                                            isCurrentPlan
-                                                ? 'border-primary ring-1 ring-primary'
-                                                : plan.is_most_popular && 'border-success/40 shadow-md',
-                                        )}
-                                        data-test={`billing-plan-${plan.id}`}
-                                    >
-                                        <CardHeader>
-                                            <CardTitle className="flex items-center justify-between text-base">
-                                                {plan.label}
-                                                {isCurrentPlan ? (
-                                                    <Badge variant="success">Current plan</Badge>
-                                                ) : (
-                                                    plan.is_most_popular && <Badge variant="outline">Most popular</Badge>
-                                                )}
-                                            </CardTitle>
-                                            <CardDescription>
-                                                {plan.employee_limit === null
-                                                    ? 'Unlimited employees'
-                                                    : `Up to ${plan.employee_limit} employee${plan.employee_limit === 1 ? '' : 's'}`}
-                                            </CardDescription>
-                                        </CardHeader>
-                                        <CardContent className="flex flex-1 flex-col gap-4">
-                                            <div>
-                                                <div className="flex items-baseline gap-1">
-                                                    <span
-                                                        key={months}
-                                                        className="animate-price-pop text-3xl font-semibold tracking-tight"
-                                                        data-test={`billing-total-${plan.id}`}
-                                                    >
-                                                        {formatUsdPrice(total)}
-                                                    </span>
-                                                    <span className="text-sm text-muted-foreground">
-                                                        total / {months} month{months === 1 ? '' : 's'}
-                                                    </span>
-                                                </div>
-                                                {months !== 1 && (
-                                                    <p className="text-xs text-muted-foreground">
-                                                        ({formatUsdPrice(perMonth)} / month)
-                                                    </p>
-                                                )}
-                                            </div>
-
-                                            <ul className="flex flex-1 flex-col gap-2 text-sm">
-                                                {features.included.map((label) => (
-                                                    <li key={label} className="flex items-start gap-2">
-                                                        <Check className="mt-0.5 size-4 shrink-0 text-success" />
-                                                        <span className="text-foreground">{label}</span>
-                                                    </li>
-                                                ))}
-                                                {features.excluded.map((label) => (
-                                                    <li key={label} className="flex items-start gap-2 text-muted-foreground">
-                                                        <X className="mt-0.5 size-4 shrink-0" />
-                                                        <span>{label}</span>
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        </CardContent>
-                                        <CardFooter>
-                                            <Button
-                                                className="w-full transition-all duration-300 hover:scale-[1.03] hover:shadow-glow"
-                                                variant={isCurrentPlan ? 'outline' : 'default'}
-                                                onClick={() => handlePlanButtonClick(plan, months)}
-                                                disabled={!isReady}
-                                                data-test={`billing-choose-${plan.id}`}
-                                            >
-                                                <CreditCard />
-                                                {buttonLabel(plan)}
-                                            </Button>
-                                        </CardFooter>
-                                    </Card>
-                                );
-                            })}
+                {/* Les 3 formules restent TOUJOURS visibles avec prix/limites/avantages, que
+                    Paddle soit configuré ou non (demande explicite, 2026-12-24) — seul le
+                    paiement réel dépend de `paddle.ready`, jamais le choix/la comparaison des
+                    formules. Le bouton se désactive avec un libellé explicite plutôt que de
+                    masquer les cartes entières. */}
+                <div className="space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                        <p className="text-sm text-muted-foreground">
+                            {paddle.ready ? (
+                                <>
+                                    You'll be redirected to Paddle's secure checkout —
+                                    we never see or store your card details, and any
+                                    plan change is only applied once Paddle confirms
+                                    the payment to our server. Billing renews
+                                    automatically every {months} month
+                                    {months === 1 ? '' : 's'} at the price shown until
+                                    you cancel — you can manage or cancel anytime
+                                    once your subscription is active.
+                                </>
+                            ) : (
+                                'Compare the 3 plans and pick the one that fits — online payment is being set up and will be available shortly.'
+                            )}
+                        </p>
+                        <div className="flex gap-2">
+                            {RENEWAL_DURATIONS.map((duration) => (
+                                <Button
+                                    key={duration}
+                                    type="button"
+                                    size="sm"
+                                    variant={months === duration ? 'default' : 'outline'}
+                                    onClick={() => setMonths(duration)}
+                                    data-test={`billing-duration-${duration}`}
+                                >
+                                    {duration} month{duration === 1 ? '' : 's'}
+                                </Button>
+                            ))}
                         </div>
                     </div>
-                ) : (
-                    <p className="flex items-start gap-2 rounded-md border border-dashed p-3 text-sm text-muted-foreground">
-                        <TriangleAlert className="mt-0.5 size-4 shrink-0" />
-                        Paddle billing is not configured yet for this
-                        environment. This page is ready to accept payments
-                        for all 3 plans as soon as the Paddle client-side
-                        token and its 9 duration prices (3 plans x 1/3/6
-                        months) are configured — no payment can be started
-                        here until then.
-                    </p>
-                )}
+
+                    {!paddle.ready && (
+                        <p className="flex items-start gap-2 rounded-md border border-dashed p-3 text-sm text-muted-foreground">
+                            <TriangleAlert className="mt-0.5 size-4 shrink-0" />
+                            Online payment isn't configured yet for this
+                            environment. Pricing below is accurate and ready —
+                            no payment can be started until Paddle is set up.
+                        </p>
+                    )}
+
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                        {subscriptionPlans.map((plan) => {
+                            const total = totalPriceFor(plan, months);
+                            const perMonth = total / months;
+                            const isCurrentPlan = plan.id === subscription.plan;
+                            const features = BILLING_PLAN_FEATURES[plan.id];
+
+                            return (
+                                <Card
+                                    key={plan.id}
+                                    className={cn(
+                                        'glass-panel flex flex-col transition-transform duration-300 hover:-translate-y-1',
+                                        isCurrentPlan
+                                            ? 'border-primary ring-1 ring-primary'
+                                            : plan.is_most_popular && 'border-success/40 shadow-md',
+                                    )}
+                                    data-test={`billing-plan-${plan.id}`}
+                                >
+                                    <CardHeader>
+                                        <CardTitle className="flex items-center justify-between text-base">
+                                            {plan.label}
+                                            {isCurrentPlan ? (
+                                                <Badge variant="success">Current plan</Badge>
+                                            ) : (
+                                                plan.is_most_popular && <Badge variant="outline">Most popular</Badge>
+                                            )}
+                                        </CardTitle>
+                                        <CardDescription>
+                                            {plan.employee_limit === null
+                                                ? 'Unlimited employees'
+                                                : `Up to ${plan.employee_limit} employee${plan.employee_limit === 1 ? '' : 's'}`}
+                                        </CardDescription>
+                                    </CardHeader>
+                                    <CardContent className="flex flex-1 flex-col gap-4">
+                                        <div>
+                                            <div className="flex items-baseline gap-1">
+                                                <span
+                                                    key={months}
+                                                    className="animate-price-pop text-3xl font-semibold tracking-tight"
+                                                    data-test={`billing-total-${plan.id}`}
+                                                >
+                                                    {formatUsdPrice(total)}
+                                                </span>
+                                                <span className="text-sm text-muted-foreground">
+                                                    total / {months} month{months === 1 ? '' : 's'}
+                                                </span>
+                                            </div>
+                                            {months !== 1 && (
+                                                <p className="text-xs text-muted-foreground">
+                                                    ({formatUsdPrice(perMonth)} / month)
+                                                </p>
+                                            )}
+                                        </div>
+
+                                        <ul className="flex flex-1 flex-col gap-2 text-sm">
+                                            {features.included.map((label) => (
+                                                <li key={label} className="flex items-start gap-2">
+                                                    <Check className="mt-0.5 size-4 shrink-0 text-success" />
+                                                    <span className="text-foreground">{label}</span>
+                                                </li>
+                                            ))}
+                                            {features.excluded.map((label) => (
+                                                <li key={label} className="flex items-start gap-2 text-muted-foreground">
+                                                    <X className="mt-0.5 size-4 shrink-0" />
+                                                    <span>{label}</span>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </CardContent>
+                                    <CardFooter>
+                                        <Button
+                                            className="w-full transition-all duration-300 hover:scale-[1.03] hover:shadow-glow"
+                                            variant={isCurrentPlan ? 'outline' : 'default'}
+                                            onClick={() => handlePlanButtonClick(plan, months)}
+                                            disabled={!paddle.ready || !isReady}
+                                            data-test={`billing-choose-${plan.id}`}
+                                        >
+                                            <CreditCard />
+                                            {paddle.ready ? buttonLabel(plan) : 'Payment coming soon'}
+                                        </Button>
+                                    </CardFooter>
+                                </Card>
+                            );
+                        })}
+                    </div>
+                </div>
             </div>
 
             <Dialog

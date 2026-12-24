@@ -82,7 +82,7 @@ index.form = indexForm
 
 /**
 * @see \App\Http\Controllers\BillingController::success
-* @see app/Http/Controllers/BillingController.php:111
+* @see app/Http/Controllers/BillingController.php:117
 * @route '/billing/success'
 */
 export const success = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -97,7 +97,7 @@ success.definition = {
 
 /**
 * @see \App\Http\Controllers\BillingController::success
-* @see app/Http/Controllers/BillingController.php:111
+* @see app/Http/Controllers/BillingController.php:117
 * @route '/billing/success'
 */
 success.url = (options?: RouteQueryOptions) => {
@@ -106,7 +106,7 @@ success.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\BillingController::success
-* @see app/Http/Controllers/BillingController.php:111
+* @see app/Http/Controllers/BillingController.php:117
 * @route '/billing/success'
 */
 success.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -116,7 +116,7 @@ success.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\BillingController::success
-* @see app/Http/Controllers/BillingController.php:111
+* @see app/Http/Controllers/BillingController.php:117
 * @route '/billing/success'
 */
 success.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -126,7 +126,7 @@ success.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\BillingController::success
-* @see app/Http/Controllers/BillingController.php:111
+* @see app/Http/Controllers/BillingController.php:117
 * @route '/billing/success'
 */
 const successForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -136,7 +136,7 @@ const successForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> =>
 
 /**
 * @see \App\Http\Controllers\BillingController::success
-* @see app/Http/Controllers/BillingController.php:111
+* @see app/Http/Controllers/BillingController.php:117
 * @route '/billing/success'
 */
 successForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -146,7 +146,7 @@ successForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => (
 
 /**
 * @see \App\Http\Controllers\BillingController::success
-* @see app/Http/Controllers/BillingController.php:111
+* @see app/Http/Controllers/BillingController.php:117
 * @route '/billing/success'
 */
 successForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
