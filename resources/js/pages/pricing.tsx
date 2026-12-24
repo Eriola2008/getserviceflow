@@ -16,7 +16,10 @@ function PricingContent() {
                 <meta name="description" content={copy.description} />
             </Head>
 
-            <div className="flex min-h-screen flex-col bg-background">
+            {/* Pas de `bg-background` ici (Liquid Glass, 2026-12-24) : un fond opaque sur ce
+                wrapper plein viewport peindrait par-dessus le dégradé vivant de `body::before`
+                (app.css), avant même d'atteindre les cartes en verre plus bas sur la page. */}
+            <div className="flex min-h-screen flex-col">
                 <LandingNavbar />
 
                 <main className="flex-1">

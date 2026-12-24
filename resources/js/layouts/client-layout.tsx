@@ -27,8 +27,10 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
     const { url } = page;
 
     return (
-        <div className="min-h-svh bg-background">
-            <header className="border-b">
+        // Pas de `bg-background` ici (Liquid Glass, 2026-12-24) : laisse le dégradé vivant de
+        // `body::before` (app.css) traverser derrière le portail client.
+        <div className="min-h-svh">
+            <header className="glass-panel rounded-none">
                 <div className="mx-auto flex max-w-4xl items-center justify-between gap-4 px-6 py-4">
                     <div className="flex items-center gap-2 font-medium">
                         <AppLogoIcon className="size-6" />

@@ -15,7 +15,9 @@ function LegalPageContent({ title, lastUpdated, children }: Props) {
         <>
             <Head title={title} />
 
-            <div className="flex min-h-screen flex-col bg-background">
+            {/* Pas de `bg-background` ici (Liquid Glass, 2026-12-24) : laisse le dégradé vivant
+                de `body::before` (app.css) traverser derrière les pages légales. */}
+            <div className="flex min-h-screen flex-col">
                 <LandingNavbar />
 
                 <main className="flex-1">
