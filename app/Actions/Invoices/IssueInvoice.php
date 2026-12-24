@@ -9,6 +9,7 @@ use App\Models\DocumentSequence;
 use App\Models\Invoice;
 use App\Models\Organization;
 use App\Models\User;
+use App\Notifications\InvoiceSentNotification;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -19,12 +20,20 @@ use Illuminate\Support\Facades\DB;
  * Stratégie de verrouillage identique à `CreateCustomer` (Phase 4) : verrouiller la ligne
  * `organizations` en premier sérialise toute émission concurrente pour cette organisation, avant
  * de lire/incrémenter `document_sequences` — jamais un verrou sur un agrégat `COUNT(*)`.
+ *
+ * **Correction (Lot 8a, 2026-12-25, bug réel signalé) :** `ClientInvoiceController` rend une
+ * facture visible au client dès `issued` (jamais seulement `sent`, voir son commentaire), mais
+ * la notification client n'était déclenchée qu'à `SendInvoice` — un owner qui n'émettait JAMAIS
+ * le second clic "Send" pensait à tort que son client avait été notifié alors qu'il ne l'était
+ * pas. La notification est désormais déclenchée ICI, au moment exact où la facture devient
+ * visible, jamais retardée à une seconde étape manuelle optionnelle. `SendInvoice` ne renotifie
+ * plus (il ne fait plus qu'enregistrer qu'elle a été transmise par un canal externe).
  */
 class IssueInvoice
 {
     public function handle(Invoice $invoice, User $actor): Invoice
     {
-        return DB::transaction(function () use ($invoice, $actor) {
+        $issued = DB::transaction(function () use ($invoice, $actor) {
             Organization::query()->whereKey($invoice->organization_id)->lockForUpdate()->firstOrFail();
 
             /** @var Invoice $locked */
@@ -60,5 +69,13 @@ class IssueInvoice
 
             return $locked->fresh();
         });
+
+        // Envoyé APRÈS le commit de la transaction, jamais depuis l'intérieur — même principe
+        // que `ConfirmAppointment`/`ProcessPaddleWebhookEvent`. Notifie le vrai modèle `Customer`
+        // (jamais une route anonyme) pour que `database`/`webpush` fonctionnent même sans e-mail
+        // — `via()` exclut `mail` lui-même dans ce cas.
+        $issued->customer?->notify(new InvoiceSentNotification($issued->load('items')));
+
+        return $issued;
     }
 }
