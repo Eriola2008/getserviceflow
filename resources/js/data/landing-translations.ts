@@ -188,7 +188,6 @@ export type LandingStrings = {
         productLinks: LandingNavLink[];
         accountLinks: LandingNavLink[];
         legalLinks: LandingNavLink[];
-        contactEmail: string;
         copyright: string;
         founderCredit: string;
     };
@@ -574,6 +573,7 @@ export const landingTranslations: Record<LandingLanguage, LandingStrings> = {
                 { label: 'Product', href: '/#product' },
                 { label: 'Pricing', href: '/pricing' },
                 { label: 'FAQ', href: '/#faq' },
+                { label: 'Contact', href: '/#contact' },
             ],
             accountLinks: [
                 { label: 'Log in', href: '/login' },
@@ -585,7 +585,6 @@ export const landingTranslations: Record<LandingLanguage, LandingStrings> = {
                 { label: 'Terms of Service', href: '/terms' },
                 { label: 'Refund Policy', href: '/refund-policy' },
             ],
-            contactEmail: 'Contact: support@getserviceflow.shop',
             copyright: 'ServiceFlow. All rights reserved.',
             founderCredit: 'Founded by Abiola Romdone Eriola',
         },

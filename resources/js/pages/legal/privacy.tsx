@@ -72,7 +72,7 @@ export default function PrivacyPolicy() {
             <h2>Contact us</h2>
             <p>
                 Questions about this policy or your data? Email us at{' '}
-                <a href="mailto:support@getserviceflow.shop">support@getserviceflow.shop</a>.
+                <a href="mailto:romdoneeriola007@gmail.com">romdoneeriola007@gmail.com</a>.
             </p>
         </LegalPageLayout>
     );

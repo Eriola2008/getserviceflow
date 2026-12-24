@@ -11,7 +11,7 @@ export default function RefundPolicy() {
 
             <h2>How to request a refund</h2>
             <p>
-                Email <a href="mailto:support@getserviceflow.shop">support@getserviceflow.shop</a>{' '}
+                Email <a href="mailto:romdoneeriola007@gmail.com">romdoneeriola007@gmail.com</a>{' '}
                 with the email address you used to sign up. We'll process your refund through
                 Paddle, our payment provider, to your original payment method.
             </p>

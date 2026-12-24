@@ -5,8 +5,8 @@ export default function TermsOfService() {
         <LegalPageLayout title="Terms of Service" lastUpdated="December 22, 2026">
             <p>
                 These Terms of Service ("Terms") govern your use of ServiceFlow, operated by
-                Abiola Romdone Eriola ("we", "us", "our"), based in Porto-Novo, Benin. By creating
-                an account, you agree to these Terms.
+                ERIOLA ABIOLA ("we", "us", "our"), based in Porto-Novo, Benin. By creating an
+                account, you agree to these Terms.
             </p>
 
             <h2>The service</h2>
@@ -77,7 +77,7 @@ export default function TermsOfService() {
             <h2>Contact us</h2>
             <p>
                 Questions about these Terms? Email us at{' '}
-                <a href="mailto:support@getserviceflow.shop">support@getserviceflow.shop</a>.
+                <a href="mailto:romdoneeriola007@gmail.com">romdoneeriola007@gmail.com</a>.
             </p>
         </LegalPageLayout>
     );

@@ -1,6 +1,17 @@
 import { Link } from '@inertiajs/react';
+import { Facebook, Instagram, Linkedin, Mail, MessageCircle } from 'lucide-react';
 import AppLogoFull from '@/components/app-logo-full';
 import { useLandingLanguage } from '@/lib/landing-i18n';
+
+const SOCIAL_LINKS = [
+    { label: 'Instagram', href: 'https://www.instagram.com/dine_eriola/', icon: Instagram },
+    { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61590504548904', icon: Facebook },
+    {
+        label: 'LinkedIn',
+        href: 'https://www.linkedin.com/in/abiola-odjoulari-romdone-eriola-523b8a457',
+        icon: Linkedin,
+    },
+];
 
 function scrollToSection(id: string) {
     return (event: React.MouseEvent) => {
@@ -91,19 +102,51 @@ export default function LandingFooter() {
                     </div>
                 </div>
 
-                <div className="mt-12 flex flex-col-reverse items-center gap-2 border-t pt-6 sm:flex-row sm:justify-between">
+                <div className="mt-10 flex flex-col items-center gap-3 border-t pt-6 sm:flex-row sm:items-start sm:justify-between">
+                    <div className="flex flex-col items-center gap-1.5 sm:items-start">
+                        <a
+                            href="mailto:romdoneeriola007@gmail.com"
+                            className="flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                        >
+                            <Mail className="size-4 shrink-0" />
+                            romdoneeriola007@gmail.com
+                        </a>
+                        <a
+                            href="https://wa.me/22951964654"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                        >
+                            <MessageCircle className="size-4 shrink-0" />
+                            WhatsApp: +229 51 96 46 54
+                        </a>
+                    </div>
+
+                    <div className="flex items-center gap-4">
+                        {SOCIAL_LINKS.map((social) => {
+                            const Icon = social.icon;
+
+                            return (
+                                <a
+                                    key={social.label}
+                                    href={social.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label={social.label}
+                                    className="text-muted-foreground transition-colors hover:text-foreground"
+                                >
+                                    <Icon className="size-5" />
+                                </a>
+                            );
+                        })}
+                    </div>
+                </div>
+
+                <div className="mt-6 flex flex-col-reverse items-center gap-2 border-t pt-6 sm:flex-row sm:justify-between">
                     <p className="text-xs text-muted-foreground">
                         © {new Date().getFullYear()} {strings.footer.copyright}
                     </p>
-                    <div className="flex flex-col items-center gap-1 sm:items-end">
-                        <a
-                            href="mailto:support@getserviceflow.shop"
-                            className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-                        >
-                            {strings.footer.contactEmail}
-                        </a>
-                        <p className="text-[10px] text-muted-foreground/50">{strings.footer.founderCredit}</p>
-                    </div>
+                    <p className="text-[10px] text-muted-foreground/50">{strings.footer.founderCredit}</p>
                 </div>
             </div>
         </footer>
