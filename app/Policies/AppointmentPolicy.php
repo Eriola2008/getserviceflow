@@ -4,6 +4,7 @@ namespace App\Policies;
 
 use App\Enums\AppointmentStatus;
 use App\Enums\OrganizationRole;
+use App\Enums\PriceAdjustmentStatus;
 use App\Models\Appointment;
 use App\Models\OrganizationMember;
 use App\Models\User;
@@ -124,6 +125,32 @@ class AppointmentPolicy
         $employeeAllowedTargets = [AppointmentStatus::InProgress, AppointmentStatus::AwaitingValidation];
 
         return in_array($target, $employeeAllowedTargets, true) && $this->isAssignedEmployee($user, $appointment);
+    }
+
+    /**
+     * Lot 2 (rework, AJOUT 2 C, 2026-12-25) : l'employé assigné peut proposer un nouveau prix sur
+     * place, jamais après avoir démarré (le prix doit être clair pour tout le monde AVANT le
+     * démarrage, voir `StartAppointment`) et jamais tant qu'une proposition précédente est encore
+     * `pending` (un seul ajustement ouvert à la fois).
+     */
+    public function proposePriceAdjustment(User $user, Appointment $appointment): bool
+    {
+        return $this->belongsToActiveOrganization($user, $appointment)
+            && $this->isAssignedEmployee($user, $appointment)
+            && $appointment->started_at === null
+            && ! in_array($appointment->status, [AppointmentStatus::Cancelled, AppointmentStatus::NoShow], true)
+            && $appointment->price_adjustment_status !== PriceAdjustmentStatus::Pending;
+    }
+
+    /**
+     * owner/manager seulement, et uniquement tant qu'une proposition reste `pending` — jamais sur
+     * une proposition déjà tranchée (approuvée ou refusée), qui reste visible mais plus actionnable.
+     */
+    public function reviewPriceAdjustment(User $user, Appointment $appointment): bool
+    {
+        return $this->belongsToActiveOrganization($user, $appointment)
+            && $this->isOwnerOrManager($user)
+            && $appointment->price_adjustment_status === PriceAdjustmentStatus::Pending;
     }
 
     private function isOwnerOrManager(User $user): bool

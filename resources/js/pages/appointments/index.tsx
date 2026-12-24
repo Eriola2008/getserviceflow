@@ -1,4 +1,4 @@
-import { Head, Link, router, usePage } from '@inertiajs/react';
+import { Head, Link, router, usePage, usePoll } from '@inertiajs/react';
 import { CalendarDays, Plus } from 'lucide-react';
 import { AppointmentRowActions } from '@/components/appointments/appointment-row-actions';
 import { AppointmentStatusBadge } from '@/components/appointments/appointment-status-badge';
@@ -99,6 +99,10 @@ export default function AppointmentsIndex({
     const { organization } = usePage().props;
     const isEmployee = organization?.role === 'employee';
     const statusTabs = isEmployee ? EMPLOYEE_STATUS_TABS : STATUS_TABS;
+
+    // Correctif de précision (2026-12-25) : une mission nouvellement assignée apparaît ici sans
+    // rechargement manuel — remplace la liste à chaque poll, jamais un doublon.
+    usePoll(15000, { only: ['appointments', 'pendingRequestsCount', 'awaitingValidationCount'] });
 
     function updateFilters(next: Partial<Props['filters']>) {
         router.get(

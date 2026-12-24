@@ -1,6 +1,7 @@
 import DashboardController from './DashboardController'
 import OrganizationCreationController from './OrganizationCreationController'
 import NotificationController from './NotificationController'
+import CashCollectionController from './CashCollectionController'
 import PushSubscriptionController from './PushSubscriptionController'
 import SubscriptionPlanSelectionController from './SubscriptionPlanSelectionController'
 import InvitationAcceptanceController from './InvitationAcceptanceController'
@@ -27,6 +28,7 @@ const Controllers = {
     DashboardController: Object.assign(DashboardController, DashboardController),
     OrganizationCreationController: Object.assign(OrganizationCreationController, OrganizationCreationController),
     NotificationController: Object.assign(NotificationController, NotificationController),
+    CashCollectionController: Object.assign(CashCollectionController, CashCollectionController),
     PushSubscriptionController: Object.assign(PushSubscriptionController, PushSubscriptionController),
     SubscriptionPlanSelectionController: Object.assign(SubscriptionPlanSelectionController, SubscriptionPlanSelectionController),
     InvitationAcceptanceController: Object.assign(InvitationAcceptanceController, InvitationAcceptanceController),

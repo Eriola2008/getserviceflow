@@ -20,6 +20,7 @@ declare module '@inertiajs/core' {
             organization: OrganizationSummary | null;
             subscriptionPlans: SubscriptionPlanDefinition[];
             subscriptionTrialDays: number;
+            navCounts: Record<string, number>;
             [key: string]: unknown;
         };
     }

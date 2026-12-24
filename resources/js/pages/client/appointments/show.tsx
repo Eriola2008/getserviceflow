@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import { AppointmentStatusBadge } from '@/components/appointments/appointment-status-badge';
+import { LiveChronometer } from '@/components/appointments/live-chronometer';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
@@ -66,6 +67,8 @@ type Props = {
         status_history: TimelineEntry[];
         photos: Photo[];
         messages: Message[];
+        started_at: string | null;
+        actual_duration_minutes: number | null;
         can: {
             confirm: boolean;
             requestReschedule: boolean;

@@ -2,12 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\Appointments\ApprovePriceAdjustment;
 use App\Actions\Appointments\AssignMemberToAppointment;
 use App\Actions\Appointments\CancelAppointment;
 use App\Actions\Appointments\CompleteAppointment;
 use App\Actions\Appointments\ConfirmAppointment;
 use App\Actions\Appointments\CreateAppointment;
+use App\Actions\Appointments\DeclinePriceAdjustment;
 use App\Actions\Appointments\MarkAppointmentNoShow;
+use App\Actions\Appointments\ProposePriceAdjustment;
 use App\Actions\Appointments\RequestAppointmentCorrection;
 use App\Actions\Appointments\RescheduleAppointment;
 use App\Actions\Appointments\StartAppointment;
@@ -17,6 +20,7 @@ use App\Actions\Appointments\ValidateAppointment;
 use App\Enums\AppointmentStatus;
 use App\Exceptions\Appointments\AppointmentConflictException;
 use App\Exceptions\Appointments\InvalidAppointmentTransitionException;
+use App\Exceptions\Appointments\PendingPriceAdjustmentException;
 use App\Exceptions\Appointments\RequiredAppointmentPhotoMissingException;
 use App\Exceptions\Subscriptions\AppointmentLimitExceededException;
 use App\Http\Requests\Appointments\AssignAppointmentRequest;
@@ -278,6 +282,7 @@ class AppointmentController extends Controller
             'reports.checklist:id,name',
             'reports.submittedBy:id,name',
             'reports.photos',
+            'priceAdjustedBy.user:id,name',
         ])->findOrFail($appointment);
 
         Gate::authorize('view', $appointment);
@@ -291,6 +296,9 @@ class AppointmentController extends Controller
                 // recalculée à la demande depuis `started_at`/`completed_at` (audit mission de
                 // finalisation, Phase C : les horodatages existaient déjà, seul l'affichage manquait).
                 'actual_duration_minutes' => $appointment->actualDurationMinutes(),
+                'price_adjusted_by' => $appointment->priceAdjustedBy?->user
+                    ? ['id' => $appointment->priceAdjustedBy->user->id, 'name' => $appointment->priceAdjustedBy->user->name]
+                    : null,
                 'photos' => $appointment->photos->map(fn (AppointmentPhoto $photo) => [
                     'id' => $photo->id,
                     'original_filename' => $photo->original_filename,
@@ -329,6 +337,8 @@ class AppointmentController extends Controller
                     'noShow' => $user->can('updateStatus', [$appointment, AppointmentStatus::NoShow]),
                     'managePhotos' => $user->can('create', [AppointmentPhoto::class, $appointment]),
                     'submitReport' => $user->can('create', [AppointmentReport::class, $appointment]),
+                    'proposePriceAdjustment' => $user->can('proposePriceAdjustment', $appointment),
+                    'reviewPriceAdjustment' => $user->can('reviewPriceAdjustment', $appointment),
                 ],
             ],
             'members' => OrganizationMember::query()
@@ -442,7 +452,7 @@ class AppointmentController extends Controller
 
         try {
             $action->handle($appointment, $request->user());
-        } catch (InvalidAppointmentTransitionException|RequiredAppointmentPhotoMissingException $exception) {
+        } catch (InvalidAppointmentTransitionException|RequiredAppointmentPhotoMissingException|PendingPriceAdjustmentException $exception) {
             Inertia::flash('toast', ['type' => 'error', 'message' => $exception->getMessage()]);
 
             return back();
@@ -542,5 +552,60 @@ class AppointmentController extends Controller
     public function noShow(Request $request, int $appointment, MarkAppointmentNoShow $action): RedirectResponse
     {
         return $this->transition($request, $appointment, AppointmentStatus::NoShow, $action, 'No-show recorded.');
+    }
+
+    /**
+     * AJOUT 2 C (2026-12-25) : l'employé assigné propose un nouveau prix sur place.
+     */
+    public function proposePriceAdjustment(Request $request, int $appointment, ProposePriceAdjustment $action): RedirectResponse
+    {
+        $appointmentModel = Appointment::findOrFail($appointment);
+
+        Gate::authorize('proposePriceAdjustment', $appointmentModel);
+
+        $validated = $request->validate([
+            'adjusted_price' => ['required', 'numeric', 'min:0', 'max:999999.99'],
+            'reason' => ['required', 'string', 'max:1000'],
+        ]);
+
+        $action->handle($appointmentModel, $request->user(), $validated['adjusted_price'], $validated['reason']);
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'New price sent for review.']);
+
+        return back();
+    }
+
+    public function approvePriceAdjustment(Request $request, int $appointment, ApprovePriceAdjustment $action): RedirectResponse
+    {
+        $appointmentModel = Appointment::findOrFail($appointment);
+
+        Gate::authorize('reviewPriceAdjustment', $appointmentModel);
+
+        $validated = $request->validate([
+            'corrected_price' => ['nullable', 'numeric', 'min:0', 'max:999999.99'],
+        ]);
+
+        $action->handle($appointmentModel, $request->user(), $validated['corrected_price'] ?? null);
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Price adjustment approved.']);
+
+        return back();
+    }
+
+    public function declinePriceAdjustment(Request $request, int $appointment, DeclinePriceAdjustment $action): RedirectResponse
+    {
+        $appointmentModel = Appointment::findOrFail($appointment);
+
+        Gate::authorize('reviewPriceAdjustment', $appointmentModel);
+
+        $validated = $request->validate([
+            'reason' => ['required', 'string', 'max:1000'],
+        ]);
+
+        $action->handle($appointmentModel, $request->user(), $validated['reason']);
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Price adjustment declined.']);
+
+        return back();
     }
 }

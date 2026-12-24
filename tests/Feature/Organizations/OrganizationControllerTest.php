@@ -29,10 +29,14 @@ beforeEach(function () {
     $this->employee = memberUserForOrganization($this->organization, OrganizationRole::Employee);
 });
 
-it('shows the organization page to any active member, with canManage only for the owner', function () {
-    foreach ([$this->owner, $this->manager, $this->employee] as $user) {
+it('shows the organization page to the owner and manager, with canManage only for the owner', function () {
+    foreach ([$this->owner, $this->manager] as $user) {
         $this->actingAs($user)->get(route('organization.edit'))->assertOk();
     }
+});
+
+it('never shows the organization page to an employee, not even read-only (simplified employee space)', function () {
+    $this->actingAs($this->employee)->get(route('organization.edit'))->assertForbidden();
 });
 
 it('lets the owner update organization details', function () {

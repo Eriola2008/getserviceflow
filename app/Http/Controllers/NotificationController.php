@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
+use Inertia\Response;
 
 /**
  * Cloche de notifications in-app (mission notifications) — endpoints JSON appelés depuis le
@@ -33,6 +35,32 @@ class NotificationController extends Controller
         return response()->json([
             'notifications' => $notifications,
             'unread_count' => $request->user()->unreadNotifications()->count(),
+        ]);
+    }
+
+    /**
+     * Correctif de précision (2026-12-25) : page Inertia complète pour l'entrée de sidebar
+     * "Notifications" (espace employé) — mêmes données que `index()` (JSON), présentation
+     * différente (page listée plutôt que dropdown), jamais une source de vérité distincte.
+     */
+    public function page(Request $request): Response
+    {
+        $notifications = $request->user()
+            ->notifications()
+            ->latest()
+            ->limit(50)
+            ->get()
+            ->map(fn ($notification) => [
+                'id' => $notification->id,
+                'title' => $notification->data['title'] ?? null,
+                'body' => $notification->data['body'] ?? null,
+                'url' => $notification->data['url'] ?? null,
+                'read_at' => $notification->read_at,
+                'created_at' => $notification->created_at,
+            ]);
+
+        return Inertia::render('notifications/index', [
+            'notifications' => $notifications,
         ]);
     }
 

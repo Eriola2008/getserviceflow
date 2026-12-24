@@ -5,6 +5,7 @@ use App\Http\Controllers\AppointmentPhotoController;
 use App\Http\Controllers\AppointmentReportController;
 use App\Http\Controllers\AppointmentRequestController;
 use App\Http\Controllers\BillingController;
+use App\Http\Controllers\CashCollectionController;
 use App\Http\Controllers\ChecklistController;
 use App\Http\Controllers\ContractController;
 use App\Http\Controllers\CustomerController;
@@ -78,8 +79,19 @@ Route::middleware(['auth'])->group(function () {
 // notification appartient à une personne, jamais à un tenant.
 Route::middleware(['auth'])->prefix('notifications')->name('notifications.')->group(function () {
     Route::get('/', [NotificationController::class, 'index'])->name('index');
+    // Correctif de précision (2026-12-25) : entrée de sidebar "Notifications" dédiée (espace
+    // employé) — page Inertia complète, distincte de `index()` ci-dessus (JSON, dropdown de la
+    // cloche uniquement). Même source de données, deux présentations.
+    Route::get('history', [NotificationController::class, 'page'])->name('page');
     Route::post('{notification}/read', [NotificationController::class, 'markAsRead'])->name('read');
     Route::post('read-all', [NotificationController::class, 'markAllAsRead'])->name('read-all');
+});
+
+// Correctif de précision (2026-12-25) : entrée de sidebar "Payments" de l'espace employé — jamais
+// les finances de l'organisation entière (voir garde d'isolation dans `CashCollectionController`).
+Route::middleware(['auth', 'tenant'])->prefix('collections')->name('collections.')->group(function () {
+    Route::get('/', [CashCollectionController::class, 'index'])->name('index');
+    Route::post('{invoice}/declare-cash-received', [CashCollectionController::class, 'declare'])->name('declare');
 });
 
 // Abonnements push (notifications navigateur, 2026-12-24) — même raisonnement que le groupe
@@ -198,6 +210,12 @@ Route::middleware(['auth', 'tenant'])->prefix('appointments')->name('appointment
     Route::post('{appointment}/validate', [AppointmentController::class, 'validateCompletion'])->name('validate');
     Route::post('{appointment}/request-correction', [AppointmentController::class, 'requestCorrection'])->name('request-correction');
     Route::post('{appointment}/no-show', [AppointmentController::class, 'noShow'])->name('no-show');
+
+    // AJOUT 2 C (ajustement de prix sur place) : proposé par l'employé, validé/corrigé ou refusé
+    // par owner/manager — jamais appliqué tant que ce dernier n'a pas tranché.
+    Route::post('{appointment}/price-adjustment', [AppointmentController::class, 'proposePriceAdjustment'])->name('price-adjustment.propose');
+    Route::post('{appointment}/price-adjustment/approve', [AppointmentController::class, 'approvePriceAdjustment'])->name('price-adjustment.approve');
+    Route::post('{appointment}/price-adjustment/decline', [AppointmentController::class, 'declinePriceAdjustment'])->name('price-adjustment.decline');
 
     // Photos d'intervention (Phase 7.1) — `show` sert les octets eux-mêmes, jamais une URL
     // publique/`storage:link` : disque `local` privé + Policy à chaque requête.

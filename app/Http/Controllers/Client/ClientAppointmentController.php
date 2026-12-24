@@ -210,6 +210,10 @@ class ClientAppointmentController extends Controller
             'status' => $appointment->status->value,
             'status_label' => $appointment->status->label(),
             'assigned_member' => $appointment->assignedMembers->first()?->user->name,
+            // AJOUT 2 E : durée réelle visible par le client aussi, jamais recalculée à la main
+            // ici (même source que les pages owner/employé, `Appointment::actualDurationMinutes()`).
+            'started_at' => $appointment->started_at,
+            'actual_duration_minutes' => $appointment->actualDurationMinutes(),
         ];
     }
 }

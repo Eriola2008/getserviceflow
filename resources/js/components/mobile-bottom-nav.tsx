@@ -43,7 +43,12 @@ export function MobileBottomNav() {
                             active ? 'text-primary' : 'text-muted-foreground',
                         )}
                     >
-                        {item.icon && <item.icon className="size-5" />}
+                        <span className="relative">
+                            {item.icon && <item.icon className="size-5" />}
+                            {!!item.badge && (
+                                <span className="absolute -top-1 -right-1.5 size-2 rounded-full bg-destructive" />
+                            )}
+                        </span>
                         <span className="truncate px-1">{item.shortTitle ?? item.title}</span>
                     </Link>
                 );

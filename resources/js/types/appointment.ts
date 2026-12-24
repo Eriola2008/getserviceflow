@@ -31,6 +31,8 @@ export type AppointmentStatusHistoryEntry = {
     } | null;
 };
 
+export type PriceAdjustmentStatusValue = 'pending' | 'approved' | 'declined';
+
 export type Appointment = {
     id: number;
     organization_id: number;
@@ -43,11 +45,17 @@ export type Appointment = {
     unit_price: string;
     tax_rate: string;
     currency: string;
+    payment_collection_method: 'cash_to_employee' | 'pay_directly' | null;
     scheduled_start_at: string;
     scheduled_end_at: string;
     started_at: string | null;
     completed_at: string | null;
     actual_duration_minutes: number | null;
+    adjusted_price: string | null;
+    adjustment_reason: string | null;
+    price_adjustment_status: PriceAdjustmentStatusValue | null;
+    price_adjustment_decline_reason: string | null;
+    price_adjusted_by: { id: number; name: string } | null;
     status: AppointmentStatusValue;
     cancellation_reason: string | null;
     rescheduled_to_appointment_id: number | null;
@@ -73,6 +81,8 @@ export type Appointment = {
         noShow: boolean;
         managePhotos: boolean;
         submitReport: boolean;
+        proposePriceAdjustment: boolean;
+        reviewPriceAdjustment: boolean;
     };
 };
 

@@ -1,4 +1,4 @@
-import { Head, Link, router } from '@inertiajs/react';
+import { Head, Link, router, usePoll } from '@inertiajs/react';
 import { Plus } from 'lucide-react';
 import { InvoiceRowActions } from '@/components/invoices/invoice-row-actions';
 import { InvoiceStatusBadge } from '@/components/invoices/invoice-status-badge';
@@ -51,6 +51,11 @@ function formatDate(value: string | null): string {
 }
 
 export default function InvoicesIndex({ invoices, customers, filters }: Props) {
+    // Correctif de précision (2026-12-25) : une preuve de paiement soumise par un client/employé
+    // doit apparaître ici sans rechargement manuel — remplace la liste à chaque poll, jamais un
+    // ajout en double (`only` ne renvoie que cette prop, Inertia la remplace intégralement).
+    usePoll(15000, { only: ['invoices'] });
+
     function updateFilters(next: Partial<Props['filters']>) {
         router.get(
             index(),

@@ -7,6 +7,8 @@ import {
     APPOINTMENT_STATUS_LABELS,
 } from '@/components/appointments/appointment-status-badge';
 import { AppointmentTransitionActions } from '@/components/appointments/appointment-transition-actions';
+import { LiveChronometer } from '@/components/appointments/live-chronometer';
+import { PriceAdjustmentCard } from '@/components/appointments/price-adjustment-card';
 import Heading from '@/components/heading';
 import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
@@ -257,13 +259,22 @@ export default function AppointmentsEdit({ appointment, members }: Props) {
                                         </div>
                                         <div>
                                             <dt className="text-muted-foreground">
-                                                Actual duration
+                                                {appointment.status === 'in_progress'
+                                                    ? 'Elapsed time'
+                                                    : 'Actual duration'}
                                             </dt>
                                             <dd>
-                                                {appointment.actual_duration_minutes !==
-                                                null
-                                                    ? `${appointment.actual_duration_minutes} min`
-                                                    : '—'}
+                                                {appointment.status === 'in_progress' &&
+                                                appointment.started_at ? (
+                                                    <LiveChronometer
+                                                        startedAt={appointment.started_at}
+                                                    />
+                                                ) : appointment.actual_duration_minutes !==
+                                                  null ? (
+                                                    `${appointment.actual_duration_minutes} min`
+                                                ) : (
+                                                    '—'
+                                                )}
                                             </dd>
                                         </div>
                                         <div>
@@ -320,6 +331,8 @@ export default function AppointmentsEdit({ appointment, members }: Props) {
                                 />
                             </CardContent>
                         </Card>
+
+                        <PriceAdjustmentCard appointment={appointment} />
 
                         <Card>
                             <CardHeader>

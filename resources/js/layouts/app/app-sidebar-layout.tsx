@@ -1,4 +1,4 @@
-import { usePage } from '@inertiajs/react';
+import { usePage, usePoll } from '@inertiajs/react';
 import { AppContent } from '@/components/app-content';
 import { AppShell } from '@/components/app-shell';
 import { AppSidebar } from '@/components/app-sidebar';
@@ -13,6 +13,12 @@ export default function AppSidebarLayout({
     breadcrumbs = [],
 }: AppLayoutProps) {
     const { url } = usePage();
+
+    // Correctif de précision (2026-12-25) : badges de sidebar ("du nouveau") rafraîchis sans
+    // rechargement manuel — un seul poll global ici (jamais un par page) pour éviter les requêtes
+    // dupliquées ; chaque page concernée (Jobs, Checklists, Payments, Factures) peut en plus
+    // rafraîchir son propre contenu via son propre `usePoll` ciblé.
+    usePoll(20000, { only: ['navCounts', 'unreadNotificationsCount'] });
 
     return (
         <AppShell variant="sidebar">

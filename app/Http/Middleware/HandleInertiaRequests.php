@@ -2,6 +2,10 @@
 
 namespace App\Http\Middleware;
 
+use App\Enums\AppointmentStatus;
+use App\Enums\InvoiceStatus;
+use App\Enums\OrganizationRole;
+use App\Enums\PaymentCollectionMethod;
 use App\Enums\SubscriptionPlan;
 use App\Models\Appointment;
 use App\Models\Checklist;
@@ -91,7 +95,68 @@ class HandleInertiaRequests extends Middleware
             // jamais une conversion dans la devise de facturation propre de l'organisation.
             'subscriptionPlans' => fn () => SubscriptionPlan::catalog(),
             'subscriptionTrialDays' => SubscriptionPlan::TRIAL_DAYS,
+            // Correctif de précision (2026-12-25) : badges "nouveau" sur les entrées de sidebar
+            // concernées — toujours un COMPTE réel recalculé à la demande, jamais une valeur
+            // fictive (même principe que le dashboard owner). Vide pour un rôle sans section
+            // concernée (ex. le client, qui a ses propres compteurs côté portail).
+            'navCounts' => fn () => $this->navCountsProp($request),
         ];
+    }
+
+    /**
+     * @return array<string, int>
+     */
+    private function navCountsProp(Request $request): array
+    {
+        $user = $request->user('web');
+
+        if (! $user instanceof User) {
+            return [];
+        }
+
+        $organization = $user->activeOrganization();
+
+        if ($organization === null) {
+            return [];
+        }
+
+        $role = $user->roleInActiveOrganization();
+
+        if ($role === OrganizationRole::Employee) {
+            $memberId = OrganizationMember::query()
+                ->where('organization_id', $organization->id)
+                ->where('user_id', $user->id)
+                ->value('id');
+
+            return [
+                // Missions qui demandent encore une action de l'employé (jamais celles déjà
+                // envoyées en validation, qui ne lui appartiennent plus à ce stade).
+                'jobs' => Appointment::query()
+                    ->whereIn('status', [AppointmentStatus::Scheduled->value, AppointmentStatus::Confirmed->value, AppointmentStatus::InProgress->value])
+                    ->whereHas('assignments', fn ($query) => $query->where('organization_member_id', $memberId))
+                    ->count(),
+                // AJOUT (correctif, 2026-12-25) : montants en espèces à encaisser sur ses
+                // propres missions uniquement (voir `CashCollectionController`).
+                'payments' => Invoice::query()
+                    ->whereIn('status', [InvoiceStatus::Issued->value, InvoiceStatus::Sent->value])
+                    ->whereHas('appointment', fn ($query) => $query
+                        ->where('payment_collection_method', PaymentCollectionMethod::CashToEmployee->value)
+                        ->whereHas('assignments', fn ($assignmentQuery) => $assignmentQuery->where('organization_member_id', $memberId)))
+                    ->count(),
+            ];
+        }
+
+        if (in_array($role, [OrganizationRole::Owner, OrganizationRole::Manager], true)) {
+            return [
+                // Missions en attente de validation (Lot 1) — même compte que
+                // `AppointmentController::index()`'s `awaitingValidationCount`.
+                'jobs' => Appointment::where('status', AppointmentStatus::AwaitingValidation->value)->count(),
+                // Preuves de paiement en attente d'examen (Lot 8c).
+                'invoices' => Invoice::where('status', InvoiceStatus::PaymentPendingVerification->value)->count(),
+            ];
+        }
+
+        return [];
     }
 
     /**

@@ -579,6 +579,7 @@ export default function Dashboard({
                                 </CardContent>
                             </Card>
 
+                            {organization.role !== 'employee' && (
                             <Card className="animate-fade-in-up min-w-0 rounded-2xl" style={{ animationDelay: '660ms' }}>
                                 <CardHeader>
                                     <CardTitle className="text-base">
@@ -610,6 +611,7 @@ export default function Dashboard({
                                     </Button>
                                 </CardContent>
                             </Card>
+                            )}
                         </div>
                     </>
                 )}

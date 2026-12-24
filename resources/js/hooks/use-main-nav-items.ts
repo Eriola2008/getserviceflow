@@ -1,5 +1,6 @@
 import { usePage } from '@inertiajs/react';
 import {
+    Bell,
     CalendarClock,
     CheckSquare,
     Contact,
@@ -15,9 +16,11 @@ import { dashboard } from '@/routes';
 import { index as appointmentsIndex } from '@/routes/appointments';
 import { index as billingIndex } from '@/routes/billing';
 import { index as checklistsIndex } from '@/routes/checklists';
+import { index as collectionsIndex } from '@/routes/collections';
 import { index as contractsIndex } from '@/routes/contracts';
 import { index as customersIndex } from '@/routes/customers';
 import { index as invoicesIndex } from '@/routes/invoices';
+import { page as notificationsPage } from '@/routes/notifications';
 import { collaborators } from '@/routes/organization';
 import { index as paymentsIndex } from '@/routes/payments';
 import { index as servicesIndex } from '@/routes/services';
@@ -27,9 +30,28 @@ import type { NavItem } from '@/types';
  * Source unique des rubriques de navigation principale, selon les permissions de
  * l'organisation courante — utilisé par `AppSidebar` (desktop/Sheet mobile) ET
  * `MobileBottomNav`, pour que les deux ne divergent jamais silencieusement.
+ *
+ * Correctif de précision (2026-12-25) : l'employé a sa PROPRE liste simplifiée, jamais une
+ * version "allégée par omission" de celle d'owner/manager — même structure/style de sidebar,
+ * mais Dashboard/Jobs/Checklists/Payments/Notifications SEULEMENT. Jamais Customers, Contracts,
+ * Team members, Billing ; et Services est volontairement absent de ce menu même si la lecture du
+ * catalogue reste autorisée côté Policy ailleurs dans l'app (simple décision de présentation, pas
+ * un retrait de permission).
  */
 export function useMainNavItems(): NavItem[] {
-    const { organization } = usePage().props;
+    const { organization, navCounts } = usePage().props;
+
+    const isEmployee = organization?.role === 'employee';
+
+    if (isEmployee) {
+        return [
+            { title: 'Dashboard', shortTitle: 'Home', href: dashboard(), icon: LayoutGrid },
+            { title: 'Jobs', href: appointmentsIndex(), icon: CalendarClock, badge: navCounts?.jobs },
+            { title: 'Checklists', href: checklistsIndex(), icon: CheckSquare },
+            { title: 'Payments', href: collectionsIndex(), icon: Wallet, badge: navCounts?.payments },
+            { title: 'Notifications', href: notificationsPage(), icon: Bell },
+        ];
+    }
 
     const items: NavItem[] = [
         {
@@ -53,7 +75,7 @@ export function useMainNavItems(): NavItem[] {
     }
 
     if (organization?.canManageAppointments) {
-        items.push({ title: 'Jobs', href: appointmentsIndex(), icon: CalendarClock });
+        items.push({ title: 'Jobs', href: appointmentsIndex(), icon: CalendarClock, badge: navCounts?.jobs });
     }
 
     if (organization?.canManageChecklists) {
@@ -61,7 +83,7 @@ export function useMainNavItems(): NavItem[] {
     }
 
     if (organization?.canManageInvoices) {
-        items.push({ title: 'Invoices', href: invoicesIndex(), icon: Receipt });
+        items.push({ title: 'Invoices', href: invoicesIndex(), icon: Receipt, badge: navCounts?.invoices });
         items.push({ title: 'Payments', href: paymentsIndex(), icon: Wallet });
     }
 
