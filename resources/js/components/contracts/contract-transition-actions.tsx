@@ -29,38 +29,38 @@ const TRANSITION_CONFIG: Record<
     }
 > = {
     pause: {
-        label: 'Pause',
+        label: 'Mettre en pause',
         icon: Pause,
         action: (id) => ContractController.pause.url(id),
-        confirmTitle: (title) => `Pause ${title}?`,
+        confirmTitle: (title) => `Mettre en pause ${title} ?`,
         confirmDescription:
-            'This contract will stop generating new appointments while paused. It can be resumed at any time.',
+            'Ce contrat cessera de générer de nouvelles missions pendant la pause. Il peut être repris à tout moment.',
         variant: 'default',
     },
     resume: {
-        label: 'Resume',
+        label: 'Reprendre',
         icon: Play,
         action: (id) => ContractController.resume.url(id),
-        confirmTitle: (title) => `Resume ${title}?`,
-        confirmDescription: 'This contract becomes active again starting now.',
+        confirmTitle: (title) => `Reprendre ${title} ?`,
+        confirmDescription: 'Ce contrat redevient actif dès maintenant.',
         variant: 'default',
     },
     end: {
-        label: 'End',
+        label: 'Terminer',
         icon: Ban,
         action: (id) => ContractController.end.url(id),
-        confirmTitle: (title) => `End ${title}?`,
+        confirmTitle: (title) => `Terminer ${title} ?`,
         confirmDescription:
-            "Normal, planned end of the contract. This status is final: it cannot be reactivated, a new contract must be created if the relationship resumes.",
+            'Fin normale et planifiée du contrat. Ce statut est définitif : il ne peut pas être réactivé, un nouveau contrat doit être créé si la relation reprend.',
         variant: 'destructive',
     },
     cancel: {
-        label: 'Cancel',
+        label: 'Annuler',
         icon: XCircle,
         action: (id) => ContractController.cancel.url(id),
-        confirmTitle: (title) => `Cancel ${title}?`,
+        confirmTitle: (title) => `Annuler ${title} ?`,
         confirmDescription:
-            "Early, unplanned termination of the contract. This status is final: it cannot be reactivated, a new contract must be created if the relationship resumes.",
+            'Résiliation anticipée et non planifiée du contrat. Ce statut est définitif : il ne peut pas être réactivé, un nouveau contrat doit être créé si la relation reprend.',
         variant: 'destructive',
     },
 };
@@ -140,7 +140,7 @@ export function ContractTransitionActions({ contract }: { contract: Contract }) 
                             <DialogFooter className="gap-2">
                                 <DialogClose asChild>
                                     <Button variant="secondary" type="button">
-                                        Back
+                                        Retour
                                     </Button>
                                 </DialogClose>
                                 <Button

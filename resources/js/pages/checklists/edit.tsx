@@ -72,11 +72,11 @@ export default function ChecklistsEdit({ checklist, services }: Props) {
 
     return (
         <>
-            <Head title={`Edit ${checklist.name}`} />
+            <Head title={`Modifier ${checklist.name}`} />
 
             <div className="space-y-6">
                 <div className="flex flex-wrap items-center gap-3">
-                    <Heading title={checklist.name} description="Edit this checklist" />
+                    <Heading title={checklist.name} description="Modifier cette checklist" />
                     <ChecklistStatusBadge isActive={checklist.is_active} />
                 </div>
 
@@ -89,11 +89,11 @@ export default function ChecklistsEdit({ checklist, services }: Props) {
                 >
                     <Card>
                         <CardHeader>
-                            <CardTitle>General information</CardTitle>
+                            <CardTitle>Informations générales</CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-4">
                             <div className="grid gap-2">
-                                <Label htmlFor="name">Name</Label>
+                                <Label htmlFor="name">Nom</Label>
                                 <Input
                                     id="name"
                                     required
@@ -105,15 +105,15 @@ export default function ChecklistsEdit({ checklist, services }: Props) {
 
                             <div className="grid gap-2">
                                 <Label htmlFor="service_id">
-                                    Associated service{' '}
-                                    <span className="text-muted-foreground">(optional)</span>
+                                    Service associé{' '}
+                                    <span className="text-muted-foreground">(facultatif)</span>
                                 </Label>
                                 <Select
                                     value={form.data.service_id}
                                     onValueChange={(value) => form.setData('service_id', value)}
                                 >
                                     <SelectTrigger id="service_id">
-                                        <SelectValue placeholder="Generic checklist, applicable to any service" />
+                                        <SelectValue placeholder="Checklist générique, applicable à tout service" />
                                     </SelectTrigger>
                                     <SelectContent>
                                         {services.map((service) => (
@@ -130,19 +130,20 @@ export default function ChecklistsEdit({ checklist, services }: Props) {
 
                     <Card>
                         <CardHeader>
-                            <CardTitle>Control items</CardTitle>
+                            <CardTitle>Éléments de contrôle</CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-3">
                             <p className="text-sm text-muted-foreground">
-                                Editing these items never affects reports already submitted: they
-                                keep a frozen copy of the checklist as it was at submission time.
+                                Modifier ces éléments n'affecte jamais les rapports déjà soumis :
+                                ils conservent une copie figée de la checklist telle qu'elle était
+                                au moment de la soumission.
                             </p>
 
                             {form.data.items.map((item, itemIndex) => (
                                 <div key={itemIndex} className="flex items-center gap-2">
                                     <Input
                                         value={item.label}
-                                        placeholder={`Item ${itemIndex + 1}`}
+                                        placeholder={`Élément ${itemIndex + 1}`}
                                         onChange={(event) => updateLabel(itemIndex, event.target.value)}
                                     />
                                     <Button
@@ -153,7 +154,7 @@ export default function ChecklistsEdit({ checklist, services }: Props) {
                                         onClick={() => moveItem(itemIndex, -1)}
                                     >
                                         <ArrowUp />
-                                        <span className="sr-only">Move up</span>
+                                        <span className="sr-only">Monter</span>
                                     </Button>
                                     <Button
                                         type="button"
@@ -163,7 +164,7 @@ export default function ChecklistsEdit({ checklist, services }: Props) {
                                         onClick={() => moveItem(itemIndex, 1)}
                                     >
                                         <ArrowDown />
-                                        <span className="sr-only">Move down</span>
+                                        <span className="sr-only">Descendre</span>
                                     </Button>
                                     <Button
                                         type="button"
@@ -173,7 +174,7 @@ export default function ChecklistsEdit({ checklist, services }: Props) {
                                         onClick={() => removeItem(itemIndex)}
                                     >
                                         <Trash2 />
-                                        <span className="sr-only">Remove</span>
+                                        <span className="sr-only">Supprimer</span>
                                     </Button>
                                 </div>
                             ))}
@@ -181,7 +182,7 @@ export default function ChecklistsEdit({ checklist, services }: Props) {
 
                             <Button type="button" variant="outline" onClick={addItem}>
                                 <Plus />
-                                Add an item
+                                Ajouter un élément
                             </Button>
                         </CardContent>
                     </Card>
@@ -189,10 +190,10 @@ export default function ChecklistsEdit({ checklist, services }: Props) {
                     <div className="flex items-center gap-4">
                         <Button type="submit" disabled={form.processing}>
                             {form.processing && <Spinner />}
-                            Save
+                            Enregistrer
                         </Button>
                         <Button variant="ghost" type="button" asChild>
-                            <Link href={index()}>Cancel</Link>
+                            <Link href={index()}>Annuler</Link>
                         </Button>
                     </div>
                 </form>
@@ -204,6 +205,6 @@ export default function ChecklistsEdit({ checklist, services }: Props) {
 ChecklistsEdit.layout = {
     breadcrumbs: [
         { title: 'Checklists', href: index() },
-        { title: 'Edit', href: '#' },
+        { title: 'Modifier', href: '#' },
     ],
 };

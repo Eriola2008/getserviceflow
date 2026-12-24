@@ -17,11 +17,11 @@ export function ContractRowActions({ contract }: { contract: Contract }) {
                         <Button variant="ghost" size="icon" asChild>
                             <Link href={edit(contract.id)}>
                                 <Pencil />
-                                <span className="sr-only">Edit</span>
+                                <span className="sr-only">Modifier</span>
                             </Link>
                         </Button>
                     </TooltipTrigger>
-                    <TooltipContent>Edit this contract</TooltipContent>
+                    <TooltipContent>Modifier ce contrat</TooltipContent>
                 </Tooltip>
             )}
         </div>
