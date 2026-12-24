@@ -8,6 +8,7 @@ use App\Actions\Services\ReactivateService;
 use App\Actions\Services\UpdateService;
 use App\Http\Requests\Services\StoreServiceRequest;
 use App\Http\Requests\Services\UpdateServiceRequest;
+use App\Models\Customer;
 use App\Models\Service;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -67,6 +68,7 @@ class ServiceController extends Controller
 
         return Inertia::render('services/create', [
             'defaultCurrency' => $request->user()->activeOrganization()?->currency,
+            'customers' => Customer::query()->active()->orderBy('name')->get(['id', 'name']),
         ]);
     }
 
@@ -91,7 +93,11 @@ class ServiceController extends Controller
         Gate::authorize('update', $service);
 
         return Inertia::render('services/edit', [
-            'service' => $service,
+            'service' => [
+                ...$service->toArray(),
+                'customer_ids' => $service->customers()->pluck('customers.id'),
+            ],
+            'customers' => Customer::query()->active()->orderBy('name')->get(['id', 'name']),
         ]);
     }
 

@@ -220,7 +220,7 @@ class AppointmentController extends Controller
         Gate::authorize('create', Appointment::class);
 
         return Inertia::render('appointments/create', [
-            'customers' => Customer::query()->active()->orderBy('name')->get(['id', 'name']),
+            'customers' => Customer::query()->active()->orderBy('name')->get(['id', 'name', 'address']),
             'services' => Service::query()->where('is_active', true)->orderBy('name')->get([
                 'id', 'name', 'default_price', 'default_tax_rate', 'currency', 'estimated_duration_minutes',
             ]),

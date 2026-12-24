@@ -38,6 +38,7 @@ export type Appointment = {
     service_id: number;
     title: string;
     description: string | null;
+    address: string | null;
     unit_price: string;
     tax_rate: string;
     currency: string;
@@ -125,6 +126,7 @@ export type AppointmentReport = {
 export type AppointmentCustomerOption = {
     id: number;
     name: string;
+    address: string | null;
 };
 
 export type AppointmentServiceOption = {

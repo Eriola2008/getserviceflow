@@ -67,6 +67,7 @@ it('creates a service and logs the activity', function () {
         'default_tax_rate' => 20,
         'currency' => 'EUR',
         'estimated_duration_minutes' => 120,
+        'visibility' => 'all',
     ]);
 
     $response->assertRedirect(route('services.index'));
@@ -104,6 +105,7 @@ it('updates a service without affecting its name/price validation rules', functi
         'default_tax_rate' => 10,
         'currency' => 'USD',
         'estimated_duration_minutes' => 60,
+        'visibility' => 'all',
     ])->assertRedirect(route('services.index'));
 
     expect($service->refresh()->name)->toBe('New Name')
@@ -144,6 +146,7 @@ it('allows an employee to view the catalogue but not manage it', function () {
         'default_tax_rate' => 20,
         'currency' => 'EUR',
         'estimated_duration_minutes' => 60,
+        'visibility' => 'all',
     ];
 
     $this->actingAs($employeeUser)->get(route('services.index'))->assertOk();

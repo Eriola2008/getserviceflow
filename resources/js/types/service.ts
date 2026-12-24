@@ -1,3 +1,10 @@
+export type ServiceVisibilityValue = 'all' | 'specific';
+
+export type ServiceCustomerOption = {
+    id: number;
+    name: string;
+};
+
 export type Service = {
     id: number;
     organization_id: number;
@@ -8,6 +15,8 @@ export type Service = {
     currency: string;
     estimated_duration_minutes: number;
     is_active: boolean;
+    visibility: ServiceVisibilityValue;
+    customer_ids?: number[];
     created_at: string;
     updated_at: string;
     can: {

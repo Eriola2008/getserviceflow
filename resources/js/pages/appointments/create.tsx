@@ -54,6 +54,7 @@ export default function AppointmentsCreate({
         contract_id: string;
         title: string;
         description: string;
+        address: string;
         scheduled_start_at: string;
         organization_member_ids: number[];
     }>({
@@ -62,6 +63,7 @@ export default function AppointmentsCreate({
         contract_id: '',
         title: '',
         description: '',
+        address: '',
         scheduled_start_at: initialDateTime(),
         organization_member_ids: [],
     });
@@ -101,6 +103,20 @@ export default function AppointmentsCreate({
             service_id: contract
                 ? String(contract.service_id)
                 : data.service_id,
+        }));
+    }
+
+    // Pre-fills from the customer's address on file, never overwrites an address the owner has
+    // already typed (the job can happen somewhere other than the customer's main address).
+    function selectCustomer(customerId: string) {
+        const customer = customers.find(
+            (candidate) => String(candidate.id) === customerId,
+        );
+
+        form.setData((data) => ({
+            ...data,
+            customer_id: customerId,
+            address: data.address === '' ? (customer?.address ?? '') : data.address,
         }));
     }
 
@@ -178,9 +194,7 @@ export default function AppointmentsCreate({
                                 <Label htmlFor="customer_id">Customer</Label>
                                 <Select
                                     value={form.data.customer_id}
-                                    onValueChange={(value) =>
-                                        form.setData('customer_id', value)
-                                    }
+                                    onValueChange={selectCustomer}
                                     disabled={form.data.contract_id !== ''}
                                 >
                                     <SelectTrigger id="customer_id">
@@ -339,6 +353,24 @@ export default function AppointmentsCreate({
                                     </p>
                                 </div>
                             )}
+
+                            <div className="grid gap-2">
+                                <Label htmlFor="address">
+                                    Address{' '}
+                                    <span className="text-muted-foreground">
+                                        (optional)
+                                    </span>
+                                </Label>
+                                <Input
+                                    id="address"
+                                    value={form.data.address}
+                                    onChange={(event) =>
+                                        form.setData('address', event.target.value)
+                                    }
+                                    placeholder="Where the job takes place"
+                                />
+                                <InputError message={form.errors.address} />
+                            </div>
                         </CardContent>
                     </Card>
 

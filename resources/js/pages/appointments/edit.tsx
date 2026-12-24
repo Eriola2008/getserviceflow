@@ -30,9 +30,10 @@ type Props = {
 
 export default function AppointmentsEdit({ appointment, members }: Props) {
     const timezone = useOrganizationTimezone();
-    const form = useForm<{ title: string; description: string }>({
+    const form = useForm<{ title: string; description: string; address: string }>({
         title: appointment.title,
         description: appointment.description ?? '',
+        address: appointment.address ?? '',
     });
 
     function submit() {
@@ -178,6 +179,30 @@ export default function AppointmentsEdit({ appointment, members }: Props) {
                                         />
                                         <InputError
                                             message={form.errors.description}
+                                        />
+                                    </div>
+
+                                    <div className="grid gap-2">
+                                        <Label htmlFor="address">
+                                            Address{' '}
+                                            <span className="text-muted-foreground">
+                                                (optional)
+                                            </span>
+                                        </Label>
+                                        <Input
+                                            id="address"
+                                            disabled={!appointment.can.update}
+                                            value={form.data.address}
+                                            onChange={(event) =>
+                                                form.setData(
+                                                    'address',
+                                                    event.target.value,
+                                                )
+                                            }
+                                            placeholder="Where the job takes place"
+                                        />
+                                        <InputError
+                                            message={form.errors.address}
                                         />
                                     </div>
 

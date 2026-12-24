@@ -39,7 +39,7 @@ class CreateAppointment
     ) {}
 
     /**
-     * @param  array{customer_id: int, service_id: int, contract_id?: int|null, title: string, description?: string|null, scheduled_start_at: string, organization_member_ids?: array<int, int>}  $attributes
+     * @param  array{customer_id: int, service_id: int, contract_id?: int|null, title: string, description?: string|null, address?: string|null, scheduled_start_at: string, organization_member_ids?: array<int, int>}  $attributes
      */
     public function handle(User $user, array $attributes): Appointment
     {

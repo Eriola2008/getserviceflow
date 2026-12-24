@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -105,6 +106,17 @@ class Customer extends Model implements AuthenticatableContract
     public function payments(): HasMany
     {
         return $this->hasMany(Payment::class);
+    }
+
+    /**
+     * Services explicitly targeted at this customer (`Service::$visibility === Specific`) — never
+     * the full catalog. Use `visibleServices()` on `Organization`/a scoped query when you need
+     * "every service this customer can actually see", which also includes every `All`-visibility
+     * service.
+     */
+    public function services(): BelongsToMany
+    {
+        return $this->belongsToMany(Service::class);
     }
 
     public function isActive(): bool

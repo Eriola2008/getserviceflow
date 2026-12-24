@@ -49,6 +49,7 @@ class StoreAppointmentRequest extends FormRequest
             ],
             'title' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string', 'max:2000'],
+            'address' => ['nullable', 'string', 'max:255'],
             'scheduled_start_at' => ['required', 'date'],
             // MVP (retour terrain d'Abiola) : une seule employée à la création d'une mission,
             // jamais toute l'équipe sélectionnée automatiquement. Le schéma reste many-to-many

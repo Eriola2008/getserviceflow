@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Customer;
 use App\Models\Organization;
 use App\Models\Service;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -33,5 +34,17 @@ class ServiceFactory extends Factory
     public function inactive(): static
     {
         return $this->state(fn (array $attributes) => ['is_active' => false]);
+    }
+
+    public function specificTo(Customer ...$customers): static
+    {
+        return $this->state(['visibility' => 'specific'])
+            ->afterCreating(function (Service $service) use ($customers) {
+                $service->customers()->sync(
+                    collect($customers)->mapWithKeys(fn ($customer) => [
+                        $customer->id => ['organization_id' => $service->organization_id],
+                    ]),
+                );
+            });
     }
 }

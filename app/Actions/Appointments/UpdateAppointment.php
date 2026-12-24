@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\DB;
 class UpdateAppointment
 {
     /**
-     * @param  array{title: string, description?: string|null}  $attributes
+     * @param  array{title: string, description?: string|null, address?: string|null}  $attributes
      */
     public function handle(Appointment $appointment, array $attributes, User $actor): Appointment
     {

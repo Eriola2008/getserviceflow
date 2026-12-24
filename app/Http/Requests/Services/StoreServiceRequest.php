@@ -2,8 +2,10 @@
 
 namespace App\Http\Requests\Services;
 
+use App\Enums\ServiceVisibility;
 use App\Models\Service;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreServiceRequest extends FormRequest
 {
@@ -17,6 +19,8 @@ class StoreServiceRequest extends FormRequest
      */
     public function rules(): array
     {
+        $organizationId = $this->user()->activeOrganization()?->id;
+
         return [
             'name' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string', 'max:2000'],
@@ -28,6 +32,12 @@ class StoreServiceRequest extends FormRequest
             'currency' => ['required', 'string', 'regex:/^[A-Z]{3}$/'],
             'estimated_duration_minutes' => ['required', 'integer', 'min:1'],
             'is_active' => ['sometimes', 'boolean'],
+            'visibility' => ['required', Rule::enum(ServiceVisibility::class)],
+            'customer_ids' => ['required_if:visibility,specific', 'array'],
+            'customer_ids.*' => [
+                'integer',
+                Rule::exists('customers', 'id')->where(fn ($query) => $query->where('organization_id', $organizationId)),
+            ],
         ];
     }
 }

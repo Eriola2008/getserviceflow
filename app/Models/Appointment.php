@@ -21,6 +21,7 @@ class Appointment extends Model
         'service_id',
         'title',
         'description',
+        'address',
         'unit_price',
         'tax_rate',
         'currency',

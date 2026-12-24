@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\ServiceController::index
-* @see app/Http/Controllers/ServiceController.php:20
+* @see app/Http/Controllers/ServiceController.php:21
 * @route '/services'
 */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ index.definition = {
 
 /**
 * @see \App\Http\Controllers\ServiceController::index
-* @see app/Http/Controllers/ServiceController.php:20
+* @see app/Http/Controllers/ServiceController.php:21
 * @route '/services'
 */
 index.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ index.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\ServiceController::index
-* @see app/Http/Controllers/ServiceController.php:20
+* @see app/Http/Controllers/ServiceController.php:21
 * @route '/services'
 */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -35,7 +35,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\ServiceController::index
-* @see app/Http/Controllers/ServiceController.php:20
+* @see app/Http/Controllers/ServiceController.php:21
 * @route '/services'
 */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -45,7 +45,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\ServiceController::index
-* @see app/Http/Controllers/ServiceController.php:20
+* @see app/Http/Controllers/ServiceController.php:21
 * @route '/services'
 */
 const indexForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -55,7 +55,7 @@ const indexForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => (
 
 /**
 * @see \App\Http\Controllers\ServiceController::index
-* @see app/Http/Controllers/ServiceController.php:20
+* @see app/Http/Controllers/ServiceController.php:21
 * @route '/services'
 */
 indexForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -65,7 +65,7 @@ indexForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\ServiceController::index
-* @see app/Http/Controllers/ServiceController.php:20
+* @see app/Http/Controllers/ServiceController.php:21
 * @route '/services'
 */
 indexForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -82,7 +82,7 @@ index.form = indexForm
 
 /**
 * @see \App\Http\Controllers\ServiceController::create
-* @see app/Http/Controllers/ServiceController.php:64
+* @see app/Http/Controllers/ServiceController.php:65
 * @route '/services/create'
 */
 export const create = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -97,7 +97,7 @@ create.definition = {
 
 /**
 * @see \App\Http\Controllers\ServiceController::create
-* @see app/Http/Controllers/ServiceController.php:64
+* @see app/Http/Controllers/ServiceController.php:65
 * @route '/services/create'
 */
 create.url = (options?: RouteQueryOptions) => {
@@ -106,7 +106,7 @@ create.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\ServiceController::create
-* @see app/Http/Controllers/ServiceController.php:64
+* @see app/Http/Controllers/ServiceController.php:65
 * @route '/services/create'
 */
 create.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -116,7 +116,7 @@ create.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\ServiceController::create
-* @see app/Http/Controllers/ServiceController.php:64
+* @see app/Http/Controllers/ServiceController.php:65
 * @route '/services/create'
 */
 create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -126,7 +126,7 @@ create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\ServiceController::create
-* @see app/Http/Controllers/ServiceController.php:64
+* @see app/Http/Controllers/ServiceController.php:65
 * @route '/services/create'
 */
 const createForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -136,7 +136,7 @@ const createForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => 
 
 /**
 * @see \App\Http\Controllers\ServiceController::create
-* @see app/Http/Controllers/ServiceController.php:64
+* @see app/Http/Controllers/ServiceController.php:65
 * @route '/services/create'
 */
 createForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -146,7 +146,7 @@ createForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\ServiceController::create
-* @see app/Http/Controllers/ServiceController.php:64
+* @see app/Http/Controllers/ServiceController.php:65
 * @route '/services/create'
 */
 createForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -163,7 +163,7 @@ create.form = createForm
 
 /**
 * @see \App\Http\Controllers\ServiceController::store
-* @see app/Http/Controllers/ServiceController.php:73
+* @see app/Http/Controllers/ServiceController.php:75
 * @route '/services'
 */
 export const store = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -178,7 +178,7 @@ store.definition = {
 
 /**
 * @see \App\Http\Controllers\ServiceController::store
-* @see app/Http/Controllers/ServiceController.php:73
+* @see app/Http/Controllers/ServiceController.php:75
 * @route '/services'
 */
 store.url = (options?: RouteQueryOptions) => {
@@ -187,7 +187,7 @@ store.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\ServiceController::store
-* @see app/Http/Controllers/ServiceController.php:73
+* @see app/Http/Controllers/ServiceController.php:75
 * @route '/services'
 */
 store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -197,7 +197,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\ServiceController::store
-* @see app/Http/Controllers/ServiceController.php:73
+* @see app/Http/Controllers/ServiceController.php:75
 * @route '/services'
 */
 const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -207,7 +207,7 @@ const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => 
 
 /**
 * @see \App\Http\Controllers\ServiceController::store
-* @see app/Http/Controllers/ServiceController.php:73
+* @see app/Http/Controllers/ServiceController.php:75
 * @route '/services'
 */
 storeForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -219,7 +219,7 @@ store.form = storeForm
 
 /**
 * @see \App\Http\Controllers\ServiceController::edit
-* @see app/Http/Controllers/ServiceController.php:87
+* @see app/Http/Controllers/ServiceController.php:89
 * @route '/services/{service}/edit'
 */
 export const edit = (args: { service: string | number } | [service: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -234,7 +234,7 @@ edit.definition = {
 
 /**
 * @see \App\Http\Controllers\ServiceController::edit
-* @see app/Http/Controllers/ServiceController.php:87
+* @see app/Http/Controllers/ServiceController.php:89
 * @route '/services/{service}/edit'
 */
 edit.url = (args: { service: string | number } | [service: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -261,7 +261,7 @@ edit.url = (args: { service: string | number } | [service: string | number ] | s
 
 /**
 * @see \App\Http\Controllers\ServiceController::edit
-* @see app/Http/Controllers/ServiceController.php:87
+* @see app/Http/Controllers/ServiceController.php:89
 * @route '/services/{service}/edit'
 */
 edit.get = (args: { service: string | number } | [service: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -271,7 +271,7 @@ edit.get = (args: { service: string | number } | [service: string | number ] | s
 
 /**
 * @see \App\Http\Controllers\ServiceController::edit
-* @see app/Http/Controllers/ServiceController.php:87
+* @see app/Http/Controllers/ServiceController.php:89
 * @route '/services/{service}/edit'
 */
 edit.head = (args: { service: string | number } | [service: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -281,7 +281,7 @@ edit.head = (args: { service: string | number } | [service: string | number ] | 
 
 /**
 * @see \App\Http\Controllers\ServiceController::edit
-* @see app/Http/Controllers/ServiceController.php:87
+* @see app/Http/Controllers/ServiceController.php:89
 * @route '/services/{service}/edit'
 */
 const editForm = (args: { service: string | number } | [service: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -291,7 +291,7 @@ const editForm = (args: { service: string | number } | [service: string | number
 
 /**
 * @see \App\Http\Controllers\ServiceController::edit
-* @see app/Http/Controllers/ServiceController.php:87
+* @see app/Http/Controllers/ServiceController.php:89
 * @route '/services/{service}/edit'
 */
 editForm.get = (args: { service: string | number } | [service: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -301,7 +301,7 @@ editForm.get = (args: { service: string | number } | [service: string | number ]
 
 /**
 * @see \App\Http\Controllers\ServiceController::edit
-* @see app/Http/Controllers/ServiceController.php:87
+* @see app/Http/Controllers/ServiceController.php:89
 * @route '/services/{service}/edit'
 */
 editForm.head = (args: { service: string | number } | [service: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -318,7 +318,7 @@ edit.form = editForm
 
 /**
 * @see \App\Http\Controllers\ServiceController::update
-* @see app/Http/Controllers/ServiceController.php:98
+* @see app/Http/Controllers/ServiceController.php:104
 * @route '/services/{service}'
 */
 export const update = (args: { service: string | number } | [service: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -333,7 +333,7 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\ServiceController::update
-* @see app/Http/Controllers/ServiceController.php:98
+* @see app/Http/Controllers/ServiceController.php:104
 * @route '/services/{service}'
 */
 update.url = (args: { service: string | number } | [service: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -360,7 +360,7 @@ update.url = (args: { service: string | number } | [service: string | number ] |
 
 /**
 * @see \App\Http\Controllers\ServiceController::update
-* @see app/Http/Controllers/ServiceController.php:98
+* @see app/Http/Controllers/ServiceController.php:104
 * @route '/services/{service}'
 */
 update.patch = (args: { service: string | number } | [service: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -370,7 +370,7 @@ update.patch = (args: { service: string | number } | [service: string | number ]
 
 /**
 * @see \App\Http\Controllers\ServiceController::update
-* @see app/Http/Controllers/ServiceController.php:98
+* @see app/Http/Controllers/ServiceController.php:104
 * @route '/services/{service}'
 */
 const updateForm = (args: { service: string | number } | [service: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -385,7 +385,7 @@ const updateForm = (args: { service: string | number } | [service: string | numb
 
 /**
 * @see \App\Http\Controllers\ServiceController::update
-* @see app/Http/Controllers/ServiceController.php:98
+* @see app/Http/Controllers/ServiceController.php:104
 * @route '/services/{service}'
 */
 updateForm.patch = (args: { service: string | number } | [service: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -402,7 +402,7 @@ update.form = updateForm
 
 /**
 * @see \App\Http\Controllers\ServiceController::deactivate
-* @see app/Http/Controllers/ServiceController.php:111
+* @see app/Http/Controllers/ServiceController.php:117
 * @route '/services/{service}/deactivate'
 */
 export const deactivate = (args: { service: string | number } | [service: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -417,7 +417,7 @@ deactivate.definition = {
 
 /**
 * @see \App\Http\Controllers\ServiceController::deactivate
-* @see app/Http/Controllers/ServiceController.php:111
+* @see app/Http/Controllers/ServiceController.php:117
 * @route '/services/{service}/deactivate'
 */
 deactivate.url = (args: { service: string | number } | [service: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -444,7 +444,7 @@ deactivate.url = (args: { service: string | number } | [service: string | number
 
 /**
 * @see \App\Http\Controllers\ServiceController::deactivate
-* @see app/Http/Controllers/ServiceController.php:111
+* @see app/Http/Controllers/ServiceController.php:117
 * @route '/services/{service}/deactivate'
 */
 deactivate.post = (args: { service: string | number } | [service: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -454,7 +454,7 @@ deactivate.post = (args: { service: string | number } | [service: string | numbe
 
 /**
 * @see \App\Http\Controllers\ServiceController::deactivate
-* @see app/Http/Controllers/ServiceController.php:111
+* @see app/Http/Controllers/ServiceController.php:117
 * @route '/services/{service}/deactivate'
 */
 const deactivateForm = (args: { service: string | number } | [service: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -464,7 +464,7 @@ const deactivateForm = (args: { service: string | number } | [service: string | 
 
 /**
 * @see \App\Http\Controllers\ServiceController::deactivate
-* @see app/Http/Controllers/ServiceController.php:111
+* @see app/Http/Controllers/ServiceController.php:117
 * @route '/services/{service}/deactivate'
 */
 deactivateForm.post = (args: { service: string | number } | [service: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -476,7 +476,7 @@ deactivate.form = deactivateForm
 
 /**
 * @see \App\Http\Controllers\ServiceController::reactivate
-* @see app/Http/Controllers/ServiceController.php:124
+* @see app/Http/Controllers/ServiceController.php:130
 * @route '/services/{service}/reactivate'
 */
 export const reactivate = (args: { service: string | number } | [service: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -491,7 +491,7 @@ reactivate.definition = {
 
 /**
 * @see \App\Http\Controllers\ServiceController::reactivate
-* @see app/Http/Controllers/ServiceController.php:124
+* @see app/Http/Controllers/ServiceController.php:130
 * @route '/services/{service}/reactivate'
 */
 reactivate.url = (args: { service: string | number } | [service: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -518,7 +518,7 @@ reactivate.url = (args: { service: string | number } | [service: string | number
 
 /**
 * @see \App\Http\Controllers\ServiceController::reactivate
-* @see app/Http/Controllers/ServiceController.php:124
+* @see app/Http/Controllers/ServiceController.php:130
 * @route '/services/{service}/reactivate'
 */
 reactivate.post = (args: { service: string | number } | [service: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -528,7 +528,7 @@ reactivate.post = (args: { service: string | number } | [service: string | numbe
 
 /**
 * @see \App\Http\Controllers\ServiceController::reactivate
-* @see app/Http/Controllers/ServiceController.php:124
+* @see app/Http/Controllers/ServiceController.php:130
 * @route '/services/{service}/reactivate'
 */
 const reactivateForm = (args: { service: string | number } | [service: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -538,7 +538,7 @@ const reactivateForm = (args: { service: string | number } | [service: string | 
 
 /**
 * @see \App\Http\Controllers\ServiceController::reactivate
-* @see app/Http/Controllers/ServiceController.php:124
+* @see app/Http/Controllers/ServiceController.php:130
 * @route '/services/{service}/reactivate'
 */
 reactivateForm.post = (args: { service: string | number } | [service: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
