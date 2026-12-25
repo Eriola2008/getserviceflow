@@ -14,6 +14,27 @@ jobs:
   ci:
     runs-on: ubuntu-latest
 
+    # PostgreSQL 16+ matching production (documentation/02_TECHNICAL_ARCHITECTURE.md "décision
+    # définitive") — `composer setup`'s `php artisan migrate --force` connects to a REAL
+    # database (the app's default DB_CONNECTION is pgsql, see .env.example), never just the
+    # SQLite in-memory connection the test suite itself uses (phpunit.xml). Without this
+    # service, that migrate step has nothing to connect to and fails before any test runs —
+    # confirmed via the actual first CI run on this repo, which failed this same way.
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: serviceflow
+          POSTGRES_PASSWORD: password
+          POSTGRES_DB: serviceflow
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -34,6 +55,17 @@ jobs:
 
       - name: Setup Application
         run: composer setup
+        env:
+          # Scoped to THIS step only, never the job: `composer ci:check` below runs the actual
+          # test suite, which must keep using phpunit.xml's own hardcoded SQLite in-memory
+          # connection — its `<env>` tags have no `force="true"`, so a job-wide real env var
+          # here would silently win over them and switch every test run to Postgres instead.
+          DB_CONNECTION: pgsql
+          DB_HOST: 127.0.0.1
+          DB_PORT: 5432
+          DB_DATABASE: serviceflow
+          DB_USERNAME: serviceflow
+          DB_PASSWORD: password
 
       - name: Run CI Checks
         run: composer ci:check
