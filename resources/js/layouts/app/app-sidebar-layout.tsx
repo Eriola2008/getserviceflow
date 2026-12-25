@@ -4,6 +4,7 @@ import { AppShell } from '@/components/app-shell';
 import { AppSidebar } from '@/components/app-sidebar';
 import { AppSidebarHeader } from '@/components/app-sidebar-header';
 import EnableNotificationsPrompt from '@/components/enable-notifications-prompt';
+import { InstallAppPrompt } from '@/components/install-app-prompt';
 import { MobileBottomNav } from '@/components/mobile-bottom-nav';
 import { store as storePushSubscription } from '@/routes/push-subscriptions';
 import type { AppLayoutProps } from '@/types';
@@ -36,6 +37,7 @@ export default function AppSidebarLayout({
                 </div>
             </AppContent>
             <MobileBottomNav />
+            <InstallAppPrompt />
             <EnableNotificationsPrompt
                 subscribeUrl={storePushSubscription().url}
             />

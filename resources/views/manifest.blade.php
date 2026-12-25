@@ -1,0 +1,37 @@
+{!! json_encode([
+    'id' => $startUrl,
+    'name' => 'ServiceFlow',
+    'short_name' => 'ServiceFlow',
+    'description' => 'ServiceFlow — Field Operations Management for professional cleaning companies.',
+    'start_url' => $startUrl,
+    'scope' => '/',
+    'display' => 'standalone',
+    'display_override' => ['standalone', 'minimal-ui'],
+    'background_color' => '#0f172a',
+    'theme_color' => '#0f172a',
+    'orientation' => 'portrait-primary',
+    'lang' => 'en',
+    'dir' => 'ltr',
+    'categories' => ['business', 'productivity'],
+    'icons' => [
+        [
+            'src' => '/icons/icon-192.png',
+            'sizes' => '192x192',
+            'type' => 'image/png',
+            'purpose' => 'any',
+        ],
+        [
+            'src' => '/icons/icon-512.png',
+            'sizes' => '512x512',
+            'type' => 'image/png',
+            'purpose' => 'any',
+        ],
+        [
+            'src' => '/icons/icon-maskable-512.png',
+            'sizes' => '512x512',
+            'type' => 'image/png',
+            'purpose' => 'maskable',
+        ],
+    ],
+    'shortcuts' => $shortcuts,
+], JSON_UNESCAPED_SLASHES) !!}

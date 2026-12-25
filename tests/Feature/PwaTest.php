@@ -1,23 +1,73 @@
 <?php
 
+use App\Enums\OrganizationRole;
+use App\Models\Customer;
+use App\Models\Organization;
+use App\Models\OrganizationMember;
+use App\Models\User;
+
 /**
  * V1 PWA scope only (02_TECHNICAL_ARCHITECTURE.md §9) : manifest installable,
  * service worker, page hors-ligne. Pas de synchronisation de données métier
  * ni de notifications push — ces tests ne couvrent donc que ce périmètre.
  */
-// manifest.webmanifest et offline.html sont servis statiquement par le serveur web (public/),
-// jamais routés par Laravel — on vérifie donc leur présence/contenu directement sur le disque.
-// sw.js, lui, est servi par une route (routes/web.php, resources/views/sw.blade.php) afin que son
-// CACHE_VERSION dérive du hash du manifest Vite — on le vérifie donc via le client HTTP de test.
-it('ships a valid web app manifest', function () {
-    $manifest = json_decode(file_get_contents(public_path('manifest.webmanifest')), true);
+// offline.html est servi statiquement par le serveur web (public/), jamais routé par Laravel — on
+// vérifie donc sa présence/contenu directement sur le disque. sw.js et manifest.webmanifest, eux,
+// sont servis par une route (routes/web.php) : le premier parce que son CACHE_VERSION dérive du
+// hash du manifest Vite, le second (correctif de précision, 2026-12-25) parce que `start_url` doit
+// varier selon QUI est connecté (owner/manager/employé vs client vs invité) — trois espaces aux
+// racines d'URL totalement différentes, jamais un seul fichier statique figé sur `/dashboard`.
+it('ships a valid web app manifest for a guest, pointing at the public landing page', function () {
+    $response = $this->get('/manifest.webmanifest');
+
+    $response->assertOk();
+    $response->assertHeader('Content-Type', 'application/manifest+json');
+
+    $manifest = json_decode($response->getContent(), true);
 
     expect($manifest)->toHaveKeys(['name', 'short_name', 'start_url', 'display', 'icons'])
         ->and($manifest['display'])->toBe('standalone')
+        ->and($manifest['start_url'])->toBe('/')
         ->and($manifest['icons'])->toHaveCount(3);
 
     foreach ($manifest['icons'] as $icon) {
         expect(public_path(ltrim($icon['src'], '/')))->toBeFile();
+    }
+});
+
+it('points an owner/manager/employee at the team dashboard, never the client portal', function () {
+    $organization = Organization::factory()->create();
+    $owner = User::factory()->create(['email_verified_at' => now()]);
+    OrganizationMember::factory()->create([
+        'organization_id' => $organization->id,
+        'user_id' => $owner->id,
+        'role' => OrganizationRole::Owner,
+    ]);
+
+    $manifest = json_decode($this->actingAs($owner)->get('/manifest.webmanifest')->getContent(), true);
+
+    expect($manifest['start_url'])->toBe('/dashboard')
+        ->and($manifest['id'])->toBe('/dashboard')
+        ->and($manifest['shortcuts'])->not->toBeEmpty();
+});
+
+it('points a customer at the client portal, never the team dashboard — the real bug this fixes', function () {
+    $organization = Organization::factory()->create();
+    $customer = Customer::factory()->create([
+        'organization_id' => $organization->id,
+        'password' => 'a-strong-password',
+    ]);
+
+    $manifest = json_decode(
+        $this->actingAs($customer, 'customer')->get('/manifest.webmanifest')->getContent(),
+        true,
+    );
+
+    expect($manifest['start_url'])->toBe('/client')
+        ->and($manifest['id'])->toBe('/client');
+
+    foreach ($manifest['shortcuts'] as $shortcut) {
+        expect($shortcut['url'])->toStartWith('/client');
     }
 });
 
@@ -30,7 +80,7 @@ it('ships a valid web app manifest', function () {
  * rapport au blanc de fond, jamais par le canal alpha (toujours opaque partout sur ce fichier).
  */
 it('ships a maskable icon with enough safe-zone padding to survive Android icon masking', function () {
-    $manifest = json_decode(file_get_contents(public_path('manifest.webmanifest')), true);
+    $manifest = json_decode($this->get('/manifest.webmanifest')->getContent(), true);
 
     $maskable = collect($manifest['icons'])->first(fn ($icon) => str_contains($icon['purpose'] ?? '', 'maskable'));
     expect($maskable)->not->toBeNull();

@@ -302,6 +302,19 @@
     body {
         @apply text-foreground;
     }
+
+    /* Correctif de précision (PWA mobile, 2026-12-25) : filet de sécurité global, jamais un
+       correctif au cas par cas écran par écran — une seule table/texte non enveloppé qui dépasse
+       quelque part ne doit jamais faire apparaître une barre de défilement horizontal pour toute
+       la page (expérience "app", pas "site web"). `overflow-x: clip` plutôt que `hidden` : se
+       comporte identiquement pour cet usage mais ne crée jamais un nouveau "containing block"
+       pour `position: fixed` (contrairement à `hidden`), ce qui aurait cassé la sidebar/barre de
+       navigation fixes de cette appli. */
+    html,
+    body {
+        max-width: 100vw;
+        overflow-x: clip;
+    }
 }
 
 /*

@@ -24,6 +24,7 @@ use App\Http\Controllers\PaymentProofController;
 use App\Http\Controllers\PushSubscriptionController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\SubscriptionPlanSelectionController;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 // Servi par une route, jamais un fichier statique `public/sw.js` : `CACHE_VERSION` (voir
@@ -43,6 +44,43 @@ Route::get('/sw.js', function () {
         ->header('Content-Type', 'application/javascript')
         ->header('Cache-Control', 'no-cache, must-revalidate');
 })->name('service-worker');
+
+// Correctif de précision (PWA mobile, 2026-12-25) : servi par une route, jamais un fichier
+// statique `public/manifest.webmanifest` (même raisonnement que `/sw.js` juste au-dessus) — ce
+// projet a TROIS espaces avec des URLs racines totalement différentes (`/dashboard` pour
+// owner/manager/employé, `/client` pour le portail client, guard `customer` entièrement séparé).
+// Un `start_url` statique pointant toujours vers `/dashboard` faisait atterrir un client qui
+// installe l'app sur une page qu'il n'a jamais le droit de voir (bug réel trouvé en auditant
+// l'installabilité PWA du portail client). `id` suit `start_url` : un même appareil peut donc
+// installer à la fois une icône "espace client" et une icône "espace équipe" côte à côte, l'OS
+// les traitant comme deux PWA distinctes plutôt qu'une seule qui se marche dessus.
+Route::get('/manifest.webmanifest', function (Request $request) {
+    if ($request->user('customer')) {
+        $startUrl = '/client';
+        $shortcuts = [
+            ['name' => 'Request a service', 'short_name' => 'Request', 'url' => '/client/appointment-requests/create', 'description' => 'Ask for a new service'],
+            ['name' => 'Invoices', 'short_name' => 'Invoices', 'url' => '/client/invoices', 'description' => 'View and pay your invoices'],
+        ];
+    } elseif ($request->user()) {
+        $startUrl = '/dashboard';
+        $shortcuts = [
+            ['name' => 'New appointment', 'short_name' => 'Appointment', 'url' => '/appointments/create', 'description' => 'Schedule a new appointment'],
+            ['name' => 'Add a customer', 'short_name' => 'Customer', 'url' => '/customers/create', 'description' => 'Save a new customer'],
+        ];
+    } else {
+        $startUrl = '/';
+        $shortcuts = [];
+    }
+
+    return response()
+        ->view('manifest', ['startUrl' => $startUrl, 'shortcuts' => $shortcuts])
+        ->header('Content-Type', 'application/manifest+json')
+        // Jamais mis en cache par le navigateur : son contenu dépend de QUI est connecté sur CET
+        // appareil au moment de la requête — un appareil partagé où un client se déconnecte et où
+        // un autre client (ou un membre de l'équipe) se connecte ensuite ne doit jamais recevoir
+        // un manifeste au `start_url` périmé depuis une réponse mise en cache.
+        ->header('Cache-Control', 'no-cache, must-revalidate');
+})->name('manifest');
 
 // `tenant.resolve` (résolution seule, jamais de rejet) : la sidebar/barre de navigation doit
 // connaître l'organisation active d'un visiteur déjà connecté sur ces deux pages publiques

@@ -87,6 +87,21 @@
         <link rel="manifest" href="/manifest.webmanifest">
         <meta name="theme-color" content="#0f172a">
 
+        {{-- Écrans de démarrage iOS (PWA mobile, 2026-12-25) : Safari n'honore jamais le thème/
+             l'icône seuls pendant le court instant entre le tap sur l'icône et le premier paint —
+             sans ces balises, l'utilisateur voit un flash blanc. Une entrée par couple
+             largeur/hauteur/ratio d'appareil réel (jamais une seule image générique qui serait
+             étirée) ; `media` doit matcher EXACTEMENT device-width/device-height en pixels CSS,
+             jamais les pixels physiques du fichier PNG référencé. --}}
+        <link rel="apple-touch-startup-image" href="/splash/iphone-se-8.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+        <link rel="apple-touch-startup-image" href="/splash/iphone-x-11pro-12mini-13mini.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+        <link rel="apple-touch-startup-image" href="/splash/iphone-xr-11.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+        <link rel="apple-touch-startup-image" href="/splash/iphone-xsmax-11promax.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+        <link rel="apple-touch-startup-image" href="/splash/iphone-12-13-14.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+        <link rel="apple-touch-startup-image" href="/splash/iphone-12-13-promax-14plus.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+        <link rel="apple-touch-startup-image" href="/splash/iphone-14-15-15pro.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+        <link rel="apple-touch-startup-image" href="/splash/iphone-14-15-promax.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+
         <script>
             if ('serviceWorker' in navigator) {
                 window.addEventListener('load', function () {
