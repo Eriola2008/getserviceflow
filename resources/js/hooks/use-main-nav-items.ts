@@ -6,6 +6,7 @@ import {
     Contact,
     CreditCard,
     FileText,
+    Inbox,
     LayoutGrid,
     Receipt,
     Users,
@@ -13,6 +14,7 @@ import {
     Wrench,
 } from 'lucide-react';
 import { dashboard } from '@/routes';
+import { index as appointmentRequestsIndex } from '@/routes/appointment-requests';
 import { index as appointmentsIndex } from '@/routes/appointments';
 import { index as billingIndex } from '@/routes/billing';
 import { index as checklistsIndex } from '@/routes/checklists';
@@ -76,6 +78,9 @@ export function useMainNavItems(): NavItem[] {
 
     if (organization?.canManageAppointments) {
         items.push({ title: 'Jobs', href: appointmentsIndex(), icon: CalendarClock, badge: navCounts?.jobs });
+        // Correctif de précision (2026-12-25) : visible directement dans la sidebar, jamais
+        // seulement derrière la bannière de la page Jobs.
+        items.push({ title: 'Requests', href: appointmentRequestsIndex(), icon: Inbox, badge: navCounts?.requests });
     }
 
     if (organization?.canManageChecklists) {

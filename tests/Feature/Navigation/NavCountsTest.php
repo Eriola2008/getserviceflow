@@ -3,6 +3,7 @@
 use App\Enums\AppointmentStatus;
 use App\Enums\OrganizationRole;
 use App\Models\Appointment;
+use App\Models\AppointmentRequest;
 use App\Models\Checklist;
 use App\Models\OrganizationMember;
 use App\Models\User;
@@ -81,4 +82,30 @@ it('never counts a completed assigned job whose service has no active checklist'
 
     $this->actingAs($employeeUser)->get(route('dashboard'))
         ->assertInertia(fn ($page) => $page->where('navCounts.checklists', 0));
+});
+
+it('shows a pending job request count to both the owner and the manager, visible as a sidebar badge, not only a banner', function () {
+    [$organization, $owner, $customer] = makeOwnerWithCustomerAndServiceForAppointments();
+
+    $manager = User::factory()->create(['email_verified_at' => now()]);
+    OrganizationMember::factory()->create([
+        'organization_id' => $organization->id,
+        'user_id' => $manager->id,
+        'role' => OrganizationRole::Manager,
+    ]);
+
+    app(TenantContext::class)->setOrganization($organization->id);
+    AppointmentRequest::create([
+        'organization_id' => $organization->id,
+        'customer_id' => $customer->id,
+        'title' => 'Routine service',
+        'status' => 'pending',
+    ]);
+    app(TenantContext::class)->markUnresolved();
+
+    $this->actingAs($owner)->get(route('dashboard'))
+        ->assertInertia(fn ($page) => $page->where('navCounts.requests', 1));
+
+    $this->actingAs($manager)->get(route('dashboard'))
+        ->assertInertia(fn ($page) => $page->where('navCounts.requests', 1));
 });

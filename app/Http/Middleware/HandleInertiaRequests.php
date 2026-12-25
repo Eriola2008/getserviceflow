@@ -8,6 +8,7 @@ use App\Enums\OrganizationRole;
 use App\Enums\PaymentCollectionMethod;
 use App\Enums\SubscriptionPlan;
 use App\Models\Appointment;
+use App\Models\AppointmentRequest;
 use App\Models\Checklist;
 use App\Models\Contract;
 use App\Models\Customer;
@@ -163,6 +164,11 @@ class HandleInertiaRequests extends Middleware
                 'jobs' => Appointment::where('status', AppointmentStatus::AwaitingValidation->value)->count(),
                 // Preuves de paiement en attente d'examen (Lot 8c).
                 'invoices' => Invoice::where('status', InvoiceStatus::PaymentPendingVerification->value)->count(),
+                // Correctif de précision (2026-12-25) : demandes client pas encore traitées —
+                // même compte que `AppointmentController::index()`'s `pendingRequestsCount`,
+                // affiché maintenant directement dans la sidebar ("Requests"), pas seulement
+                // derrière la bannière de la page Jobs.
+                'requests' => AppointmentRequest::where('status', 'pending')->count(),
             ];
         }
 

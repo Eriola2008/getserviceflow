@@ -1,4 +1,4 @@
-import { Head, Link, useForm, usePoll } from '@inertiajs/react';
+import { Head, Link, useForm, usePage, usePoll } from '@inertiajs/react';
 import AppointmentController from '@/actions/App/Http/Controllers/AppointmentController';
 import { AppointmentAssignments } from '@/components/appointments/appointment-assignments';
 import { AppointmentPhotos } from '@/components/appointments/appointment-photos';
@@ -24,6 +24,7 @@ import { formatOrgDateTime } from '@/lib/datetime';
 import { formatMoney } from '@/lib/currency';
 import { index } from '@/routes/appointments';
 import { create as createReport } from '@/routes/appointments/reports';
+import { create as createInvoice } from '@/routes/invoices';
 import type { Appointment, AppointmentMemberOption } from '@/types';
 
 type Props = {
@@ -34,6 +35,7 @@ type Props = {
 
 export default function AppointmentsEdit({ appointment, members }: Props) {
     const timezone = useOrganizationTimezone();
+    const { organization } = usePage().props;
 
     // Correctif de précision (2026-12-25) : un nouveau message client, une note interne ou un
     // ajustement de prix doivent apparaître ici sans rechargement manuel.
@@ -64,7 +66,16 @@ export default function AppointmentsEdit({ appointment, members }: Props) {
                     <AppointmentStatusBadge status={appointment.status} />
                 </div>
 
-                <AppointmentTransitionActions appointment={appointment} />
+                <div className="flex flex-wrap items-center gap-2">
+                    <AppointmentTransitionActions appointment={appointment} />
+                    {appointment.status === 'completed' && organization?.canManageInvoices && (
+                        <Button size="sm" variant="outline" asChild>
+                            <Link href={createInvoice({ query: { appointment: appointment.id } })}>
+                                Create invoice
+                            </Link>
+                        </Button>
+                    )}
+                </div>
 
                 {appointment.status === 'cancelled' &&
                     appointment.cancellation_reason && (

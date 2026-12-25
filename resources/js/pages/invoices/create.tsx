@@ -20,10 +20,24 @@ import { formatMoney } from '@/lib/currency';
 import { index } from '@/routes/invoices';
 import type { InvoiceCustomerOption, InvoiceServiceOption } from '@/types';
 
+type PrefillFromAppointment = {
+    appointment_id: number;
+    customer_id: number;
+    currency: string;
+    item: {
+        service_id: number | null;
+        description: string;
+        quantity: number;
+        unit_price: string;
+        tax_rate: string;
+    };
+};
+
 type Props = {
     customers: InvoiceCustomerOption[];
     services: InvoiceServiceOption[];
     defaultCurrency: string | null;
+    prefillFromAppointment: PrefillFromAppointment | null;
 };
 
 type ItemForm = {
@@ -64,19 +78,34 @@ export default function InvoicesCreate({
     customers,
     services,
     defaultCurrency,
+    prefillFromAppointment,
 }: Props) {
     const form = useForm<{
         customer_id: string;
+        appointment_id: string;
         due_date: string;
         currency: string;
         notes: string;
         items: ItemForm[];
     }>({
-        customer_id: '',
+        customer_id: prefillFromAppointment ? String(prefillFromAppointment.customer_id) : '',
+        appointment_id: prefillFromAppointment ? String(prefillFromAppointment.appointment_id) : '',
         due_date: '',
-        currency: defaultCurrency ?? 'EUR',
+        currency: prefillFromAppointment?.currency ?? defaultCurrency ?? 'EUR',
         notes: '',
-        items: [{ ...EMPTY_ITEM }],
+        items: prefillFromAppointment
+            ? [
+                  {
+                      service_id: prefillFromAppointment.item.service_id
+                          ? String(prefillFromAppointment.item.service_id)
+                          : '',
+                      description: prefillFromAppointment.item.description,
+                      quantity: String(prefillFromAppointment.item.quantity),
+                      unit_price: prefillFromAppointment.item.unit_price,
+                      tax_rate: prefillFromAppointment.item.tax_rate,
+                  },
+              ]
+            : [{ ...EMPTY_ITEM }],
     });
 
     function addItem() {
@@ -131,6 +160,13 @@ export default function InvoicesCreate({
                     title="Add an invoice"
                     description="Create a draft invoice — the final number is assigned when issued"
                 />
+
+                {prefillFromAppointment && (
+                    <p className="rounded-lg border border-border bg-secondary/40 px-4 py-2 text-sm text-muted-foreground">
+                        Pre-filled from the completed job — customer, description and the accepted
+                        price are already set below. Review and adjust before issuing if needed.
+                    </p>
+                )}
 
                 <form
                     onSubmit={(event) => {
