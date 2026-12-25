@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AppointmentController;
+use App\Http\Controllers\AppointmentInternalMessageController;
 use App\Http\Controllers\AppointmentPhotoController;
 use App\Http\Controllers\AppointmentReportController;
 use App\Http\Controllers\AppointmentRequestController;
@@ -211,6 +212,10 @@ Route::middleware(['auth', 'tenant'])->prefix('appointments')->name('appointment
     Route::post('{appointment}/request-correction', [AppointmentController::class, 'requestCorrection'])->name('request-correction');
     Route::post('{appointment}/no-show', [AppointmentController::class, 'noShow'])->name('no-show');
 
+    // Lot 5 : messagerie interne à l'équipe (texte et/ou note vocale), jamais exposée au client.
+    Route::post('{appointment}/internal-messages', [AppointmentInternalMessageController::class, 'store'])->name('internal-messages.store');
+    Route::get('{appointment}/internal-messages/{message}/voice', [AppointmentInternalMessageController::class, 'showVoice'])->name('internal-messages.voice');
+
     // AJOUT 2 C (ajustement de prix sur place) : proposé par l'employé, validé/corrigé ou refusé
     // par owner/manager — jamais appliqué tant que ce dernier n'a pas tranché.
     Route::post('{appointment}/price-adjustment', [AppointmentController::class, 'proposePriceAdjustment'])->name('price-adjustment.propose');
@@ -235,6 +240,7 @@ Route::middleware(['auth', 'tenant'])->prefix('appointments')->name('appointment
 Route::middleware(['auth', 'tenant'])->prefix('appointment-requests')->name('appointment-requests.')->group(function () {
     Route::get('/', [AppointmentRequestController::class, 'index'])->name('index');
     Route::get('{appointmentRequest}/photos/{photo}', [AppointmentRequestController::class, 'showPhoto'])->name('photos.show');
+    Route::get('{appointmentRequest}/voice', [AppointmentRequestController::class, 'showVoice'])->name('voice.show');
     Route::post('{appointmentRequest}/offer-price', [AppointmentRequestController::class, 'offerPrice'])->name('offer-price');
     Route::post('{appointmentRequest}/decline', [AppointmentRequestController::class, 'decline'])->name('decline');
 });

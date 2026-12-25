@@ -29,6 +29,7 @@ use App\Http\Requests\Appointments\StoreAppointmentRequest;
 use App\Http\Requests\Appointments\UpdateAppointmentRequest;
 use App\Models\Appointment;
 use App\Models\AppointmentAssignment;
+use App\Models\AppointmentInternalMessage;
 use App\Models\AppointmentPhoto;
 use App\Models\AppointmentReport;
 use App\Models\AppointmentRequest;
@@ -283,6 +284,7 @@ class AppointmentController extends Controller
             'reports.submittedBy:id,name',
             'reports.photos',
             'priceAdjustedBy.user:id,name',
+            'internalMessages.author:id,name',
         ])->findOrFail($appointment);
 
         Gate::authorize('view', $appointment);
@@ -309,6 +311,18 @@ class AppointmentController extends Controller
                         ? ['id' => $photo->uploadedBy->id, 'name' => $photo->uploadedBy->name]
                         : null,
                     'can' => ['delete' => $user->can('delete', $photo)],
+                ]),
+                'internal_messages' => $appointment->internalMessages->map(fn (AppointmentInternalMessage $message) => [
+                    'id' => $message->id,
+                    'author_name' => $message->author_name,
+                    'is_mine' => $message->author_user_id === $user->id,
+                    'body' => $message->body,
+                    'has_voice_note' => $message->hasVoiceNote(),
+                    'voice_duration_seconds' => $message->voice_duration_seconds,
+                    'voice_url' => $message->hasVoiceNote()
+                        ? route('appointments.internal-messages.voice', [$appointment->id, $message->id])
+                        : null,
+                    'created_at' => $message->created_at,
                 ]),
                 'reports' => $appointment->reports->map(fn (AppointmentReport $report) => [
                     'id' => $report->id,
@@ -339,6 +353,7 @@ class AppointmentController extends Controller
                     'submitReport' => $user->can('create', [AppointmentReport::class, $appointment]),
                     'proposePriceAdjustment' => $user->can('proposePriceAdjustment', $appointment),
                     'reviewPriceAdjustment' => $user->can('reviewPriceAdjustment', $appointment),
+                    'postInternalMessage' => $user->can('create', [AppointmentInternalMessage::class, $appointment]),
                 ],
             ],
             'members' => OrganizationMember::query()

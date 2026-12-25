@@ -68,6 +68,11 @@ class ClientAppointmentRequestController extends Controller
             'payment_collection_method' => ['required', Rule::enum(PaymentCollectionMethod::class)],
             'photos' => ['nullable', 'array', 'max:5'],
             'photos.*' => ['image', 'max:8192'],
+            // Lot 5 (2026-12-25) : note vocale facultative, déposée alors que le catalogue n'est
+            // pas imposé (AJOUT 2 A) — le client peut décrire son besoin à l'oral plutôt qu'à
+            // l'écrit.
+            'voice' => ['nullable', 'file', 'mimetypes:audio/webm,audio/mp4,audio/x-m4a,audio/mpeg,audio/ogg,audio/wav', 'max:10240'],
+            'voice_duration_seconds' => ['nullable', 'integer', 'min:0', 'max:3600'],
         ]);
 
         if (! empty($validated['service_id'])) {
@@ -79,6 +84,17 @@ class ClientAppointmentRequestController extends Controller
         $disk = (string) config('filesystems.default');
 
         $appointmentRequest = DB::transaction(function () use ($customer, $validated, $disk, $request) {
+            $voice = $request->file('voice');
+            $voicePath = null;
+
+            if ($voice !== null) {
+                $voicePath = $voice->storeAs(
+                    "appointment-request-voice-notes/{$customer->organization_id}",
+                    Str::uuid()->toString().'.'.$voice->extension(),
+                    $disk,
+                );
+            }
+
             $appointmentRequest = AppointmentRequest::create([
                 'organization_id' => $customer->organization_id,
                 'customer_id' => $customer->id,
@@ -88,6 +104,10 @@ class ClientAppointmentRequestController extends Controller
                 'notes' => $validated['notes'] ?? null,
                 'proposed_price' => $validated['proposed_price'] ?? null,
                 'payment_collection_method' => $validated['payment_collection_method'],
+                'voice_disk' => $voice !== null ? $disk : null,
+                'voice_path' => $voicePath,
+                'voice_duration_seconds' => $validated['voice_duration_seconds'] ?? null,
+                'voice_mime_type' => $voice?->getMimeType(),
             ]);
 
             foreach ($request->file('photos', []) as $photo) {

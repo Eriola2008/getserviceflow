@@ -1,5 +1,6 @@
 import { Head, Link, useForm } from '@inertiajs/react';
 import { Image as ImageIcon, X } from 'lucide-react';
+import { useState } from 'react';
 import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -14,6 +15,7 @@ import {
 } from '@/components/ui/select';
 import { Spinner } from '@/components/ui/spinner';
 import { Textarea } from '@/components/ui/textarea';
+import { VoiceRecorder } from '@/components/voice-recorder';
 import { formatMoney } from '@/lib/currency';
 import { index } from '@/routes/client/appointments';
 import { store } from '@/routes/client/appointment-requests';
@@ -46,6 +48,8 @@ export default function ClientAppointmentRequestCreate({ services, preselectedSe
         proposed_price: string;
         payment_collection_method: PaymentCollectionMethodValue | '';
         photos: File[];
+        voice: File | null;
+        voice_duration_seconds: number | null;
     }>({
         title: '',
         service_id: preselectedServiceId ? String(preselectedServiceId) : '',
@@ -54,6 +58,8 @@ export default function ClientAppointmentRequestCreate({ services, preselectedSe
         proposed_price: '',
         payment_collection_method: '',
         photos: [],
+        voice: null,
+        voice_duration_seconds: null,
     });
 
     function addPhotos(files: FileList | null) {
@@ -65,6 +71,14 @@ export default function ClientAppointmentRequestCreate({ services, preselectedSe
 
     function removePhoto(index: number) {
         form.setData('photos', form.data.photos.filter((_, i) => i !== index));
+    }
+
+    const [voice, setVoice] = useState<{ file: File; durationSeconds: number } | null>(null);
+
+    function handleVoiceChange(next: { file: File; durationSeconds: number } | null) {
+        setVoice(next);
+        form.setData('voice', next?.file ?? null);
+        form.setData('voice_duration_seconds', next?.durationSeconds ?? null);
     }
 
     function submit() {
@@ -197,6 +211,14 @@ export default function ClientAppointmentRequestCreate({ services, preselectedSe
                                     placeholder="Anything we should know?"
                                 />
                                 <InputError message={form.errors.notes} />
+                            </div>
+
+                            <div className="grid gap-2">
+                                <Label>
+                                    Voice note <span className="text-muted-foreground">(optional)</span>
+                                </Label>
+                                <VoiceRecorder value={voice} onChange={handleVoiceChange} />
+                                <InputError message={form.errors.voice} />
                             </div>
 
                             <div className="grid gap-2">

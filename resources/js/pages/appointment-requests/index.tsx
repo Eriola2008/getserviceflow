@@ -151,6 +151,9 @@ export default function AppointmentRequestsIndex({ requests, members }: Props) {
                                                         ))}
                                                     </div>
                                                 )}
+                                                {request.voice_url && (
+                                                    <audio controls src={request.voice_url} className="mt-2 h-9 w-full max-w-xs" />
+                                                )}
                                             </div>
                                             <div className="flex items-center gap-2">
                                                 <Button size="sm" onClick={() => openOfferDialog(request)}>

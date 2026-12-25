@@ -42,6 +42,10 @@ class AppointmentRequestController extends Controller
                 ...$appointmentRequest->toArray(),
                 'currency' => $appointmentRequest->organization->currency,
                 'photo_urls' => $appointmentRequest->photos->map(fn ($photo) => route('appointment-requests.photos.show', [$appointmentRequest->id, $photo->id])),
+                // Lot 5 (2026-12-25) : note vocale facultative déposée par le client à la demande.
+                'voice_url' => $appointmentRequest->hasVoiceNote()
+                    ? route('appointment-requests.voice.show', $appointmentRequest->id)
+                    : null,
             ]);
 
         return Inertia::render('appointment-requests/index', [
@@ -65,6 +69,19 @@ class AppointmentRequestController extends Controller
         return Storage::disk($photo->disk)->response($photo->path, $photo->original_filename, [
             'Content-Type' => $photo->mime_type,
             'Content-Disposition' => 'inline; filename="'.addslashes($photo->original_filename).'"',
+        ]);
+    }
+
+    public function showVoice(int $appointmentRequest): StreamedResponse
+    {
+        $appointmentRequest = AppointmentRequest::findOrFail($appointmentRequest);
+
+        Gate::authorize('create', Appointment::class);
+
+        abort_unless($appointmentRequest->hasVoiceNote(), 404);
+
+        return Storage::disk($appointmentRequest->voice_disk)->response($appointmentRequest->voice_path, null, [
+            'Content-Type' => $appointmentRequest->voice_mime_type,
         ]);
     }
 

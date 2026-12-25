@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../wayfinder'
 /**
 * @see \App\Http\Controllers\AppointmentRequestController::show
-* @see app/Http/Controllers/AppointmentRequestController.php:57
+* @see app/Http/Controllers/AppointmentRequestController.php:61
 * @route '/appointment-requests/{appointmentRequest}/photos/{photo}'
 */
 export const show = (args: { appointmentRequest: string | number, photo: string | number } | [appointmentRequest: string | number, photo: string | number ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ show.definition = {
 
 /**
 * @see \App\Http\Controllers\AppointmentRequestController::show
-* @see app/Http/Controllers/AppointmentRequestController.php:57
+* @see app/Http/Controllers/AppointmentRequestController.php:61
 * @route '/appointment-requests/{appointmentRequest}/photos/{photo}'
 */
 show.url = (args: { appointmentRequest: string | number, photo: string | number } | [appointmentRequest: string | number, photo: string | number ], options?: RouteQueryOptions) => {
@@ -42,7 +42,7 @@ show.url = (args: { appointmentRequest: string | number, photo: string | number 
 
 /**
 * @see \App\Http\Controllers\AppointmentRequestController::show
-* @see app/Http/Controllers/AppointmentRequestController.php:57
+* @see app/Http/Controllers/AppointmentRequestController.php:61
 * @route '/appointment-requests/{appointmentRequest}/photos/{photo}'
 */
 show.get = (args: { appointmentRequest: string | number, photo: string | number } | [appointmentRequest: string | number, photo: string | number ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -52,7 +52,7 @@ show.get = (args: { appointmentRequest: string | number, photo: string | number 
 
 /**
 * @see \App\Http\Controllers\AppointmentRequestController::show
-* @see app/Http/Controllers/AppointmentRequestController.php:57
+* @see app/Http/Controllers/AppointmentRequestController.php:61
 * @route '/appointment-requests/{appointmentRequest}/photos/{photo}'
 */
 show.head = (args: { appointmentRequest: string | number, photo: string | number } | [appointmentRequest: string | number, photo: string | number ], options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -62,7 +62,7 @@ show.head = (args: { appointmentRequest: string | number, photo: string | number
 
 /**
 * @see \App\Http\Controllers\AppointmentRequestController::show
-* @see app/Http/Controllers/AppointmentRequestController.php:57
+* @see app/Http/Controllers/AppointmentRequestController.php:61
 * @route '/appointment-requests/{appointmentRequest}/photos/{photo}'
 */
 const showForm = (args: { appointmentRequest: string | number, photo: string | number } | [appointmentRequest: string | number, photo: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -72,7 +72,7 @@ const showForm = (args: { appointmentRequest: string | number, photo: string | n
 
 /**
 * @see \App\Http\Controllers\AppointmentRequestController::show
-* @see app/Http/Controllers/AppointmentRequestController.php:57
+* @see app/Http/Controllers/AppointmentRequestController.php:61
 * @route '/appointment-requests/{appointmentRequest}/photos/{photo}'
 */
 showForm.get = (args: { appointmentRequest: string | number, photo: string | number } | [appointmentRequest: string | number, photo: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -82,7 +82,7 @@ showForm.get = (args: { appointmentRequest: string | number, photo: string | num
 
 /**
 * @see \App\Http\Controllers\AppointmentRequestController::show
-* @see app/Http/Controllers/AppointmentRequestController.php:57
+* @see app/Http/Controllers/AppointmentRequestController.php:61
 * @route '/appointment-requests/{appointmentRequest}/photos/{photo}'
 */
 showForm.head = (args: { appointmentRequest: string | number, photo: string | number } | [appointmentRequest: string | number, photo: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({

@@ -23,4 +23,5 @@ export type AppointmentRequestRecord = {
     service: { id: number; name: string } | null;
     offered_member: { id: number; user: { id: number; name: string } } | null;
     photo_urls: string[];
+    voice_url: string | null;
 };

@@ -138,7 +138,7 @@ store.form = storeForm
 
 /**
 * @see \App\Http\Controllers\Client\ClientAppointmentRequestController::acceptOffer
-* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:125
+* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:145
 * @route '/client/appointment-requests/{appointmentRequest}/accept-offer'
 */
 export const acceptOffer = (args: { appointmentRequest: string | number } | [appointmentRequest: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -153,7 +153,7 @@ acceptOffer.definition = {
 
 /**
 * @see \App\Http\Controllers\Client\ClientAppointmentRequestController::acceptOffer
-* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:125
+* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:145
 * @route '/client/appointment-requests/{appointmentRequest}/accept-offer'
 */
 acceptOffer.url = (args: { appointmentRequest: string | number } | [appointmentRequest: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -180,7 +180,7 @@ acceptOffer.url = (args: { appointmentRequest: string | number } | [appointmentR
 
 /**
 * @see \App\Http\Controllers\Client\ClientAppointmentRequestController::acceptOffer
-* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:125
+* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:145
 * @route '/client/appointment-requests/{appointmentRequest}/accept-offer'
 */
 acceptOffer.post = (args: { appointmentRequest: string | number } | [appointmentRequest: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -190,7 +190,7 @@ acceptOffer.post = (args: { appointmentRequest: string | number } | [appointment
 
 /**
 * @see \App\Http\Controllers\Client\ClientAppointmentRequestController::acceptOffer
-* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:125
+* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:145
 * @route '/client/appointment-requests/{appointmentRequest}/accept-offer'
 */
 const acceptOfferForm = (args: { appointmentRequest: string | number } | [appointmentRequest: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -200,7 +200,7 @@ const acceptOfferForm = (args: { appointmentRequest: string | number } | [appoin
 
 /**
 * @see \App\Http\Controllers\Client\ClientAppointmentRequestController::acceptOffer
-* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:125
+* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:145
 * @route '/client/appointment-requests/{appointmentRequest}/accept-offer'
 */
 acceptOfferForm.post = (args: { appointmentRequest: string | number } | [appointmentRequest: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -212,7 +212,7 @@ acceptOffer.form = acceptOfferForm
 
 /**
 * @see \App\Http\Controllers\Client\ClientAppointmentRequestController::declineOffer
-* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:173
+* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:193
 * @route '/client/appointment-requests/{appointmentRequest}/decline-offer'
 */
 export const declineOffer = (args: { appointmentRequest: string | number } | [appointmentRequest: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -227,7 +227,7 @@ declineOffer.definition = {
 
 /**
 * @see \App\Http\Controllers\Client\ClientAppointmentRequestController::declineOffer
-* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:173
+* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:193
 * @route '/client/appointment-requests/{appointmentRequest}/decline-offer'
 */
 declineOffer.url = (args: { appointmentRequest: string | number } | [appointmentRequest: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -254,7 +254,7 @@ declineOffer.url = (args: { appointmentRequest: string | number } | [appointment
 
 /**
 * @see \App\Http\Controllers\Client\ClientAppointmentRequestController::declineOffer
-* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:173
+* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:193
 * @route '/client/appointment-requests/{appointmentRequest}/decline-offer'
 */
 declineOffer.post = (args: { appointmentRequest: string | number } | [appointmentRequest: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -264,7 +264,7 @@ declineOffer.post = (args: { appointmentRequest: string | number } | [appointmen
 
 /**
 * @see \App\Http\Controllers\Client\ClientAppointmentRequestController::declineOffer
-* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:173
+* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:193
 * @route '/client/appointment-requests/{appointmentRequest}/decline-offer'
 */
 const declineOfferForm = (args: { appointmentRequest: string | number } | [appointmentRequest: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -274,7 +274,7 @@ const declineOfferForm = (args: { appointmentRequest: string | number } | [appoi
 
 /**
 * @see \App\Http\Controllers\Client\ClientAppointmentRequestController::declineOffer
-* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:173
+* @see app/Http/Controllers/Client/ClientAppointmentRequestController.php:193
 * @route '/client/appointment-requests/{appointmentRequest}/decline-offer'
 */
 declineOfferForm.post = (args: { appointmentRequest: string | number } | [appointmentRequest: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

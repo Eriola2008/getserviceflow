@@ -13,6 +13,7 @@ import ServiceController from './ServiceController'
 import ChecklistController from './ChecklistController'
 import ContractController from './ContractController'
 import AppointmentController from './AppointmentController'
+import AppointmentInternalMessageController from './AppointmentInternalMessageController'
 import AppointmentPhotoController from './AppointmentPhotoController'
 import AppointmentReportController from './AppointmentReportController'
 import AppointmentRequestController from './AppointmentRequestController'
@@ -40,6 +41,7 @@ const Controllers = {
     ChecklistController: Object.assign(ChecklistController, ChecklistController),
     ContractController: Object.assign(ContractController, ContractController),
     AppointmentController: Object.assign(AppointmentController, AppointmentController),
+    AppointmentInternalMessageController: Object.assign(AppointmentInternalMessageController, AppointmentInternalMessageController),
     AppointmentPhotoController: Object.assign(AppointmentPhotoController, AppointmentPhotoController),
     AppointmentReportController: Object.assign(AppointmentReportController, AppointmentReportController),
     AppointmentRequestController: Object.assign(AppointmentRequestController, AppointmentRequestController),

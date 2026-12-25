@@ -68,6 +68,7 @@ export type Appointment = {
     status_history?: AppointmentStatusHistoryEntry[];
     photos?: AppointmentPhoto[];
     reports?: AppointmentReport[];
+    internal_messages?: AppointmentInternalMessage[];
     can: {
         update: boolean;
         cancel: boolean;
@@ -83,7 +84,19 @@ export type Appointment = {
         submitReport: boolean;
         proposePriceAdjustment: boolean;
         reviewPriceAdjustment: boolean;
+        postInternalMessage: boolean;
     };
+};
+
+export type AppointmentInternalMessage = {
+    id: number;
+    author_name: string;
+    is_mine: boolean;
+    body: string | null;
+    has_voice_note: boolean;
+    voice_duration_seconds: number | null;
+    voice_url: string | null;
+    created_at: string;
 };
 
 /**

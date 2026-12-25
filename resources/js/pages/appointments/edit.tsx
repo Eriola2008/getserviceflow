@@ -7,6 +7,7 @@ import {
     APPOINTMENT_STATUS_LABELS,
 } from '@/components/appointments/appointment-status-badge';
 import { AppointmentTransitionActions } from '@/components/appointments/appointment-transition-actions';
+import { InternalMessagesCard } from '@/components/appointments/internal-messages-card';
 import { LiveChronometer } from '@/components/appointments/live-chronometer';
 import { PriceAdjustmentCard } from '@/components/appointments/price-adjustment-card';
 import Heading from '@/components/heading';
@@ -485,6 +486,8 @@ export default function AppointmentsEdit({ appointment, members }: Props) {
                                 ))}
                             </CardContent>
                         </Card>
+
+                        <InternalMessagesCard appointment={appointment} />
                     </div>
 
                     <Card>
