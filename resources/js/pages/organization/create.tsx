@@ -21,12 +21,13 @@ export default function CreateOrganization() {
     // Pays à plusieurs fuseaux (ex. États-Unis, Canada) : la liste se limite aux fuseaux réels de
     // CE pays, avec ses villes principales — le patron confirme/ajuste lui-même plutôt que de
     // deviner dans une liste mondiale de 400+ entrées (retour terrain d'Abiola, Partie 6).
-    const timezoneOptions = selectedCountry && selectedCountry.timezones.length > 0
-        ? selectedCountry.timezones.map((tz) => ({
-              value: tz.name,
-              label: `${tz.name} — ${tz.mainCities.slice(0, 3).join(', ')}`,
-          }))
-        : FALLBACK_TIMEZONES.map((tz) => ({ value: tz, label: tz }));
+    const timezoneOptions =
+        selectedCountry && selectedCountry.timezones.length > 0
+            ? selectedCountry.timezones.map((tz) => ({
+                  value: tz.name,
+                  label: `${tz.name} — ${tz.mainCities.slice(0, 3).join(', ')}`,
+              }))
+            : FALLBACK_TIMEZONES.map((tz) => ({ value: tz, label: tz }));
 
     function handleCountryChange(code: string) {
         setCountryCode(code);
@@ -106,9 +107,7 @@ export default function CreateOrganization() {
                                     required
                                     value={countryCode}
                                     onChange={(event) =>
-                                        handleCountryChange(
-                                            event.target.value,
-                                        )
+                                        handleCountryChange(event.target.value)
                                     }
                                 >
                                     <option value="" disabled>
@@ -156,9 +155,9 @@ export default function CreateOrganization() {
                                 ))}
                             </NativeSelect>
                             <p className="text-sm text-muted-foreground">
-                                All jobs for this organization are
-                                displayed in this time zone, regardless of where
-                                each team member is physically located.
+                                All jobs for this organization are displayed in
+                                this time zone, regardless of where each team
+                                member is physically located.
                                 {selectedCountry &&
                                     selectedCountry.timezones.length > 1 &&
                                     ' This country spans several time zones — pick the one matching your city.'}
@@ -187,11 +186,11 @@ export default function CreateOrganization() {
                                 ))}
                             </NativeSelect>
                             <p className="text-sm text-muted-foreground">
-                                Suggested from your country — change it any
-                                time in your organization settings. This is
-                                never the currency of your ServiceFlow
-                                subscription itself, which is always billed in
-                                USD through Paddle.
+                                Suggested from your country — change it any time
+                                in your organization settings. This is never the
+                                currency of your ServiceFlow subscription
+                                itself, which is always billed in USD through
+                                Paddle.
                             </p>
                             <InputError message={errors.currency} />
                         </div>

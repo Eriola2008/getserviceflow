@@ -45,9 +45,13 @@ export function describeRecurrence(
         }
         case 'monthly': {
             const prefix =
-                rule.interval && rule.interval > 1 ? `Every ${rule.interval} months` : 'Every month';
+                rule.interval && rule.interval > 1
+                    ? `Every ${rule.interval} months`
+                    : 'Every month';
 
-            return rule.day_of_month ? `${prefix}, on day ${rule.day_of_month}` : prefix;
+            return rule.day_of_month
+                ? `${prefix}, on day ${rule.day_of_month}`
+                : prefix;
         }
         default:
             return '';

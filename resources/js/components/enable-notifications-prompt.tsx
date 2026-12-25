@@ -73,7 +73,7 @@ export default function EnableNotificationsPrompt({ subscribeUrl }: Props) {
     return (
         <Card
             data-test="enable-notifications-prompt"
-            className="animate-fade-in-up fixed inset-x-4 bottom-24 z-30 mx-auto max-w-sm sm:right-4 sm:left-auto sm:bottom-6"
+            className="fixed inset-x-4 bottom-24 z-30 mx-auto max-w-sm animate-fade-in-up sm:right-4 sm:bottom-6 sm:left-auto"
         >
             <CardContent className="flex items-start gap-3 p-4">
                 <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
@@ -82,7 +82,8 @@ export default function EnableNotificationsPrompt({ subscribeUrl }: Props) {
                 <div className="min-w-0 flex-1">
                     <p className="text-sm font-medium">Enable notifications</p>
                     <p className="mt-0.5 text-sm text-muted-foreground">
-                        Get notified on your phone the moment something needs your attention.
+                        Get notified on your phone the moment something needs
+                        your attention.
                     </p>
                     <div className="mt-3 flex items-center gap-2">
                         <Button size="sm" onClick={enable} disabled={enabling}>

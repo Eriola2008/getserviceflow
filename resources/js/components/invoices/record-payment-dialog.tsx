@@ -120,9 +120,7 @@ export function RecordPaymentDialog({ invoice }: { invoice: Invoice }) {
                     </div>
 
                     <div className="grid gap-2">
-                        <Label htmlFor="payment_method">
-                            Payment method
-                        </Label>
+                        <Label htmlFor="payment_method">Payment method</Label>
                         <Select
                             value={form.data.payment_method}
                             onValueChange={(value) =>

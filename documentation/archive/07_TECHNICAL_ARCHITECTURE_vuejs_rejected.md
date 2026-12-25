@@ -1482,8 +1482,6 @@ Cette architecture constitue la référence technique pour la phase de conceptio
 **Version : 1.0**\
 **Statut : Document de référence technique**
 
-
-
 ---
 
 ## Points importants à verrouiller avant le développement

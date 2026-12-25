@@ -13,6 +13,7 @@ Render, or DigitalOcean Managed Databases. Any of them gives you a persistent
 Postgres server reachable over the network — not a file on the app server's disk.
 
 Do **not** use:
+
 - SQLite in production. It's a local file; most app hosts (Vercel, most container
   platforms) wipe the filesystem on every deploy, so the file — and every user in
   it — disappears.
@@ -93,8 +94,8 @@ Never run, in production, under any circumstance:
 As a hard backstop (not just a process rule), `app/Providers/AppServiceProvider.php`
 calls `DB::prohibitDestructiveCommands(app()->isProduction())` on boot. This was
 verified empirically: running `migrate:fresh --force`, `migrate:refresh --force`,
-or `db:wipe --force` with `APP_ENV=production` set all abort with *"This command
-is prohibited from running in this environment"* — even with `--force`, even if
+or `db:wipe --force` with `APP_ENV=production` set all abort with _"This command
+is prohibited from running in this environment"_ — even with `--force`, even if
 someone runs it by mistake or a deploy script is misconfigured. Plain
 `migrate --force` is unaffected and works normally.
 
@@ -106,18 +107,20 @@ migration.
 
 Vercel is built for serverless functions and static/edge frontends. Laravel
 assumes:
+
 - **Persistent-ish compute** for the request lifecycle (fine on Vercel's PHP
   runtime for HTTP requests), but
 - **A scheduler/cron trigger** for the three scheduled commands in
   `routes/console.php`:
-  - `organizations:expire-invitations` (daily)
-  - `appointments:generate` (daily)
-  - `subscriptions:send-trial-reminders` (hourly)
+    - `organizations:expire-invitations` (daily)
+    - `appointments:generate` (daily)
+    - `subscriptions:send-trial-reminders` (hourly)
 
-  Vercel has no built-in persistent cron runner for Laravel's scheduler. You'd
-  need an external pinger (e.g. Vercel Cron Jobs calling a signed HTTP endpoint
-  that runs `php artisan schedule:run`, or a third-party cron service) to trigger
-  these on schedule.
+    Vercel has no built-in persistent cron runner for Laravel's scheduler. You'd
+    need an external pinger (e.g. Vercel Cron Jobs calling a signed HTTP endpoint
+    that runs `php artisan schedule:run`, or a third-party cron service) to trigger
+    these on schedule.
+
 - **A queue worker process** (`QUEUE_CONNECTION=database` is already configured)
   — this needs a long-running `php artisan queue:work` process, which Vercel's
   serverless model doesn't provide natively.
@@ -129,7 +132,7 @@ Laravel's assumptions without extra plumbing: one process serves HTTP, one runs
 is Vercel anyway, budget for building the cron/queue workaround as a separate
 piece of work — it is not solved by anything in this repository today.
 
-Whichever host you pick for the *code*, the database stays external and
+Whichever host you pick for the _code_, the database stays external and
 persistent per section 1 — that part of the guarantee doesn't change based on
 where the app runs.
 
@@ -154,14 +157,14 @@ confirmed working with real deliveries, not just assumed:
    app correctly (check your host's firewall/routing).
 2. **Do one real test purchase** against the live site (smallest plan/duration,
    refundable from the Paddle Dashboard afterward) and confirm, in order:
-   - Paddle Dashboard shows the webhook delivered with status `200`.
-   - `SELECT * FROM paddle_webhook_events ORDER BY id DESC LIMIT 1;` on the
-     production database shows a new row for that event.
-   - `SELECT * FROM subscriptions WHERE organization_id = ...;` shows
-     `last_renewal_transaction_id` set to that transaction's `txn_...` id,
-     `status = 'active'`, and the correct `plan`/`current_period_end`.
-   - The billing page itself shows "Current plan" for the plan you just paid
-     for.
+    - Paddle Dashboard shows the webhook delivered with status `200`.
+    - `SELECT * FROM paddle_webhook_events ORDER BY id DESC LIMIT 1;` on the
+      production database shows a new row for that event.
+    - `SELECT * FROM subscriptions WHERE organization_id = ...;` shows
+      `last_renewal_transaction_id` set to that transaction's `txn_...` id,
+      `status = 'active'`, and the correct `plan`/`current_period_end`.
+    - The billing page itself shows "Current plan" for the plan you just paid
+      for.
 3. **Application logs** (`storage/logs/laravel.log`, or wherever your host
    aggregates them): `FetchPaddleTransaction` and
    `GeneratePaddleCustomerPortalSession` both log a `warning` on any failed
@@ -180,7 +183,7 @@ double-extending the subscription.
 
 This is **not a Paddle problem and not a Netlify problem** — Paddle's own
 emails (receipts, payment confirmations) are sent independently by Paddle from
-its own domain; this is purely about getting *this app's own* transactional
+its own domain; this is purely about getting _this app's own_ transactional
 emails (welcome, password reset, appointment/job notifications, invoices) to
 actually deliver instead of landing in spam or being rejected outright.
 
@@ -213,18 +216,18 @@ Two real options:
    verified (can take a few hours to propagate), set these on Railway
    (`MAIL_FROM_ADDRESS=support@getserviceflow.shop` already set in
    `.env.production`):
-   ```
-   MAIL_MAILER=brevo
-   BREVO_API_KEY=<Brevo → SMTP & API → API Keys → Generate a new API key>
-   ```
-   **Use `MAIL_MAILER=brevo` (Brevo's HTTP API), never `MAIL_MAILER=smtp`, on
-   Railway** — confirmed in production (2026-12-24) that Railway's outbound
-   SMTP (port 2525, also tried 587) times out after ~61s regardless of
-   credentials, a common cloud-host network restriction, not a configuration
-   problem. The API transport (`App\Mail\Transport\BrevoApiTransport`) sends
-   over HTTPS (port 443) instead and isn't affected. SMTP (`MAIL_HOST`/
-   `MAIL_PORT`/`MAIL_USERNAME`/`MAIL_PASSWORD`) still works fine for local
-   development, where outbound SMTP isn't blocked.
+    ```
+    MAIL_MAILER=brevo
+    BREVO_API_KEY=<Brevo → SMTP & API → API Keys → Generate a new API key>
+    ```
+    **Use `MAIL_MAILER=brevo` (Brevo's HTTP API), never `MAIL_MAILER=smtp`, on
+    Railway** — confirmed in production (2026-12-24) that Railway's outbound
+    SMTP (port 2525, also tried 587) times out after ~61s regardless of
+    credentials, a common cloud-host network restriction, not a configuration
+    problem. The API transport (`App\Mail\Transport\BrevoApiTransport`) sends
+    over HTTPS (port 443) instead and isn't affected. SMTP (`MAIL_HOST`/
+    `MAIL_PORT`/`MAIL_USERNAME`/`MAIL_PASSWORD`) still works fine for local
+    development, where outbound SMTP isn't blocked.
 
 Until one of these is done, `MAIL_MAILER=log` (or an unverified sender) means
 emails either don't send at all or get flagged as spam/spoofed — this is a one-
@@ -251,12 +254,13 @@ One non-obvious thing the Dockerfile has to account for: this app's
 `npm run build` internally runs `php artisan wayfinder:generate`
 (`@laravel/vite-plugin-wayfinder`, verified by reading its source) to
 generate typed routes from Laravel's real route definitions — so PHP, a
-`composer install`, and a bootable Laravel app have to exist *before* the
+`composer install`, and a bootable Laravel app have to exist _before_ the
 frontend build step, which is why the Dockerfile is single-stage (PHP image
 with Node installed into it) rather than a typical clean two-stage
 Node-then-PHP split.
 
 **One-time setup:**
+
 1. Create a free [GitHub](https://github.com) account if you don't have one,
    create a new **private** repository, and push this code to it (the
    `serviceflow-deploy.zip` you have is this exact codebase — unzip it,

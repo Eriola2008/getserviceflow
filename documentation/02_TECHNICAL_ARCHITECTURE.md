@@ -3,6 +3,7 @@
 > **Portée :** MVP V1 (fondations), extensible sans réécriture majeure pour V2/V3.
 >
 > **Statut :** Document de référence technique **unique et définitif**, résultat de l'arbitrage de Phase 2. Il remplace et annule les deux versions précédentes et contradictoires :
+>
 > - `archive/00_idee_saas_ORIGINAL_BACKUP.md` (section embarquée « React + Inertia.js + PostgreSQL »)
 > - `archive/07_TECHNICAL_ARCHITECTURE_vuejs_rejected.md` (« Vue.js 3 + REST + Sanctum + MySQL/Postgres indécis »)
 >
@@ -12,25 +13,25 @@
 
 ## 1. Décisions structurantes (table de référence)
 
-| Sujet | Décision retenue | Rejeté |
-|---|---|---|
-| Backend | Laravel 13, PHP 8.3+ | — |
-| Frontend | React 19 + TypeScript + Inertia.js 3 + Tailwind CSS 4 + shadcn/ui | Vue.js 3 + REST découplé |
-| API publique | REST `/api/v1`, différée en V2+, Sanctum (tokens) | API comme couche obligatoire dès le MVP |
-| Base de données | PostgreSQL 16+ | MySQL, choix indécis |
-| Authentification | Laravel Sanctum, mode cookie/session pour l'app Inertia (first-party) | Sessions Laravel sans Sanctum |
-| Architecture | Monolithe modulaire (Modular Monolith) | Microservices |
-| Multi-tenant | Base partagée, schéma partagé, colonne `organization_id` | `tenant_id`, `company_id` |
-| Entité « entreprise cliente » | `organizations` / `organization_members` | `companies`/`company_users`, `tenants`/`tenant_users` |
-| Entité « client final » | `customers` | `clients` |
-| RBAC | 3 rôles fixes (`owner`/`manager`/`employee`) + guard séparé Super Admin plateforme | Les 7 autres nomenclatures de rôles trouvées dans la documentation source |
-| Identifiants | BIGINT par défaut ; UUID uniquement si exposition publique sans compte | UUID partout |
-| Stockage fichiers | Local (dev) / S3-compatible (prod), accès signé uniquement | — |
-| Cache / Queue | Driver `database` en V1 ; Redis différé à la preuve de besoin | Redis dès le MVP |
-| Paiements en ligne | Schéma compatible prévu, aucune intégration avant V3 | Intégration dès le MVP |
-| Facturation SaaS (abonnement des organisations à ServiceFlow) | Différée en V3+ | Dès le MVP |
-| Tests | Pest | — |
-| Déploiement | Linux + Nginx + HTTPS, Docker optionnel | Sous-domaine par organisation |
+| Sujet                                                         | Décision retenue                                                                   | Rejeté                                                                    |
+| ------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| Backend                                                       | Laravel 13, PHP 8.3+                                                               | —                                                                         |
+| Frontend                                                      | React 19 + TypeScript + Inertia.js 3 + Tailwind CSS 4 + shadcn/ui                  | Vue.js 3 + REST découplé                                                  |
+| API publique                                                  | REST `/api/v1`, différée en V2+, Sanctum (tokens)                                  | API comme couche obligatoire dès le MVP                                   |
+| Base de données                                               | PostgreSQL 16+                                                                     | MySQL, choix indécis                                                      |
+| Authentification                                              | Laravel Sanctum, mode cookie/session pour l'app Inertia (first-party)              | Sessions Laravel sans Sanctum                                             |
+| Architecture                                                  | Monolithe modulaire (Modular Monolith)                                             | Microservices                                                             |
+| Multi-tenant                                                  | Base partagée, schéma partagé, colonne `organization_id`                           | `tenant_id`, `company_id`                                                 |
+| Entité « entreprise cliente »                                 | `organizations` / `organization_members`                                           | `companies`/`company_users`, `tenants`/`tenant_users`                     |
+| Entité « client final »                                       | `customers`                                                                        | `clients`                                                                 |
+| RBAC                                                          | 3 rôles fixes (`owner`/`manager`/`employee`) + guard séparé Super Admin plateforme | Les 7 autres nomenclatures de rôles trouvées dans la documentation source |
+| Identifiants                                                  | BIGINT par défaut ; UUID uniquement si exposition publique sans compte             | UUID partout                                                              |
+| Stockage fichiers                                             | Local (dev) / S3-compatible (prod), accès signé uniquement                         | —                                                                         |
+| Cache / Queue                                                 | Driver `database` en V1 ; Redis différé à la preuve de besoin                      | Redis dès le MVP                                                          |
+| Paiements en ligne                                            | Schéma compatible prévu, aucune intégration avant V3                               | Intégration dès le MVP                                                    |
+| Facturation SaaS (abonnement des organisations à ServiceFlow) | Différée en V3+                                                                    | Dès le MVP                                                                |
+| Tests                                                         | Pest                                                                               | —                                                                         |
+| Déploiement                                                   | Linux + Nginx + HTTPS, Docker optionnel                                            | Sous-domaine par organisation                                             |
 
 ## 2. Principes fondamentaux
 
@@ -42,22 +43,22 @@
 
 ## 3. Stack technologique
 
-| Couche | Technologie | Rôle |
-|---|---|---|
-| Backend | Laravel 13 | Logique métier, sécurité, accès aux données |
-| Langage backend | PHP 8.3+ | Exécution |
-| Frontend | React 19 + TypeScript | Interfaces interactives |
-| Liaison frontend/backend | Inertia.js 3 | Communication Laravel ↔ React sans API séparée pour l'app principale |
-| CSS | Tailwind CSS 4 | Mise en page responsive |
-| Composants UI | shadcn/ui | Composants réutilisables |
-| Base de données | PostgreSQL 16+ | Stockage relationnel, contraintes composites multi-tenant |
-| Authentification | Laravel Sanctum | Sessions cookie (app) + tokens (API future) |
-| PWA | Web App Manifest + Service Worker | Installation, cache des ressources statiques, page hors-ligne |
-| Cache / Queue (V1) | Driver `database` | Suffisant au volume MVP |
-| Cache / Queue (V3+) | Redis | Si le volume le justifie |
-| Stockage fichiers | Disque local (dev) / S3-compatible (prod) | Photos de rapport, documents |
-| Tests | Pest | Tests automatisés backend |
-| Déploiement | Nginx, HTTPS obligatoire, Linux | Infrastructure de production |
+| Couche                   | Technologie                               | Rôle                                                                 |
+| ------------------------ | ----------------------------------------- | -------------------------------------------------------------------- |
+| Backend                  | Laravel 13                                | Logique métier, sécurité, accès aux données                          |
+| Langage backend          | PHP 8.3+                                  | Exécution                                                            |
+| Frontend                 | React 19 + TypeScript                     | Interfaces interactives                                              |
+| Liaison frontend/backend | Inertia.js 3                              | Communication Laravel ↔ React sans API séparée pour l'app principale |
+| CSS                      | Tailwind CSS 4                            | Mise en page responsive                                              |
+| Composants UI            | shadcn/ui                                 | Composants réutilisables                                             |
+| Base de données          | PostgreSQL 16+                            | Stockage relationnel, contraintes composites multi-tenant            |
+| Authentification         | Laravel Sanctum                           | Sessions cookie (app) + tokens (API future)                          |
+| PWA                      | Web App Manifest + Service Worker         | Installation, cache des ressources statiques, page hors-ligne        |
+| Cache / Queue (V1)       | Driver `database`                         | Suffisant au volume MVP                                              |
+| Cache / Queue (V3+)      | Redis                                     | Si le volume le justifie                                             |
+| Stockage fichiers        | Disque local (dev) / S3-compatible (prod) | Photos de rapport, documents                                         |
+| Tests                    | Pest                                      | Tests automatisés backend                                            |
+| Déploiement              | Nginx, HTTPS obligatoire, Linux           | Infrastructure de production                                         |
 
 ## 4. Architecture générale
 
@@ -103,16 +104,16 @@ customers
 2. Chaque requête est exécutée dans le contexte de l'organisation active de l'utilisateur authentifié.
 3. Aucun `organization_id` transmis par le client (frontend) n'est jamais considéré comme une preuve d'autorisation — il est toujours dérivé du contexte serveur authentifié.
 4. Isolation renforcée par contraintes composites PostgreSQL sur les relations critiques :
-   ```sql
-   ALTER TABLE customers
-   ADD CONSTRAINT customers_organization_id_id_unique
-   UNIQUE (organization_id, id);
+    ```sql
+    ALTER TABLE customers
+    ADD CONSTRAINT customers_organization_id_id_unique
+    UNIQUE (organization_id, id);
 
-   ALTER TABLE appointments
-   ADD CONSTRAINT appointments_customer_organization_fk
-   FOREIGN KEY (organization_id, customer_id)
-   REFERENCES customers (organization_id, id);
-   ```
+    ALTER TABLE appointments
+    ADD CONSTRAINT appointments_customer_organization_fk
+    FOREIGN KEY (organization_id, customer_id)
+    REFERENCES customers (organization_id, id);
+    ```
 5. Isolation appliquée via : Global Scope Eloquent (`BelongsToOrganization`), Policies Laravel, middleware de résolution de contexte (`ResolveOrganizationContext`), middleware de vérification de statut (`EnsureOrganizationIsActive`).
 6. Les fichiers sont isolés logiquement par organisation (`organizations/{id}/...`).
 7. Tout nouveau module doit inclure un test d'isolation inter-organisation avant d'être considéré comme terminé.
@@ -123,10 +124,10 @@ customers
 
 3 rôles fixes stockés comme `enum` sur `organization_members.role` — **pas de table `roles`/`permissions` générique en V1** :
 
-| Rôle | Responsabilité |
-|---|---|
-| `owner` | Gestion complète de l'organisation ; au moins un owner actif obligatoire |
-| `manager` | Clients, contrats, planning, employés, rapports, factures |
+| Rôle       | Responsabilité                                                                                             |
+| ---------- | ---------------------------------------------------------------------------------------------------------- |
+| `owner`    | Gestion complète de l'organisation ; au moins un owner actif obligatoire                                   |
+| `manager`  | Clients, contrats, planning, employés, rapports, factures                                                  |
 | `employee` | Ses missions, checklists, rapports, photos ; pas de données financières globales, pas de gestion des rôles |
 
 Implémentation : Laravel **Policies** par ressource (`CustomerPolicy`, `AppointmentPolicy`, `InvoicePolicy`, etc.), pas de package de permissions générique (Spatie) en V1 — complexité non justifiée par 3 rôles fixes.
@@ -186,7 +187,7 @@ tests/
 ## 9. PWA
 
 - Web App Manifest + Service Worker.
-- Stratégie de cache : *Cache First* pour les ressources statiques, *Network First* pour les données métier (dashboard, listes), *Network Only* pour les opérations sensibles (connexion, déconnexion, paramètres).
+- Stratégie de cache : _Cache First_ pour les ressources statiques, _Network First_ pour les données métier (dashboard, listes), _Network Only_ pour les opérations sensibles (connexion, déconnexion, paramètres).
 - Mode hors-ligne V1 : page hors-ligne, cache des ressources statiques uniquement. Aucune donnée privée ou financière n'est mise en cache. La consultation hors-ligne de données métier et la synchronisation différée sont V2+.
 
 ## 10. Tests

@@ -88,7 +88,9 @@ export default function LandingNavbar() {
                 <div className="hidden items-center gap-3 lg:flex">
                     {isAuthenticated ? (
                         <Button size="sm" asChild>
-                            <Link href={dashboard()}>{strings.nav.dashboard}</Link>
+                            <Link href={dashboard()}>
+                                {strings.nav.dashboard}
+                            </Link>
                         </Button>
                     ) : (
                         <>
@@ -96,7 +98,9 @@ export default function LandingNavbar() {
                                 <Link href={login()}>{strings.nav.login}</Link>
                             </Button>
                             <Button size="sm" asChild>
-                                <Link href={register()}>{strings.nav.signUp}</Link>
+                                <Link href={register()}>
+                                    {strings.nav.signUp}
+                                </Link>
                             </Button>
                         </>
                     )}
@@ -105,12 +109,21 @@ export default function LandingNavbar() {
                 <div className="flex items-center gap-2 lg:hidden">
                     <Sheet open={isMobileOpen} onOpenChange={setIsMobileOpen}>
                         <SheetTrigger asChild>
-                            <Button variant="outline" size="icon" aria-label={strings.nav.openMenu}>
+                            <Button
+                                variant="outline"
+                                size="icon"
+                                aria-label={strings.nav.openMenu}
+                            >
                                 <Menu className="size-5" />
                             </Button>
                         </SheetTrigger>
-                        <SheetContent side="right" className="w-full p-0 sm:max-w-sm">
-                            <SheetTitle className="sr-only">ServiceFlow</SheetTitle>
+                        <SheetContent
+                            side="right"
+                            className="w-full p-0 sm:max-w-sm"
+                        >
+                            <SheetTitle className="sr-only">
+                                ServiceFlow
+                            </SheetTitle>
                             <SheetDescription className="sr-only">
                                 {strings.nav.openMenu}
                             </SheetDescription>
@@ -138,15 +151,21 @@ export default function LandingNavbar() {
                             <div className="mt-auto flex flex-col gap-3 border-t p-4">
                                 {isAuthenticated ? (
                                     <Button asChild>
-                                        <Link href={dashboard()}>{strings.nav.dashboard}</Link>
+                                        <Link href={dashboard()}>
+                                            {strings.nav.dashboard}
+                                        </Link>
                                     </Button>
                                 ) : (
                                     <>
                                         <Button variant="outline" asChild>
-                                            <Link href={login()}>{strings.nav.login}</Link>
+                                            <Link href={login()}>
+                                                {strings.nav.login}
+                                            </Link>
                                         </Button>
                                         <Button asChild>
-                                            <Link href={register()}>{strings.nav.signUp}</Link>
+                                            <Link href={register()}>
+                                                {strings.nav.signUp}
+                                            </Link>
                                         </Button>
                                     </>
                                 )}

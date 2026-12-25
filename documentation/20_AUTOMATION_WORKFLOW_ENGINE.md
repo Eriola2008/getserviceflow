@@ -6,7 +6,7 @@
 
 ---
 
-*(Contenu source — ancien identifiant de document : 30 — AUTOMATION_WORKFLOW_AND_BUSINESS_RULES_ENGINE_SPECIFICATIONS)*
+_(Contenu source — ancien identifiant de document : 30 — AUTOMATION_WORKFLOW_AND_BUSINESS_RULES_ENGINE_SPECIFICATIONS)_
 
 Ce document définira le moteur d'automatisation de ServiceFlow.
 
@@ -37,7 +37,6 @@ Il couvrira notamment :
 
 **Ce document sera particulièrement stratégique : il permettra à ServiceFlow d'automatiser une grande partie des opérations quotidiennes des entreprises.**
 
-
 Nous passons donc au **document 30 de ServiceFlow**.
 
 Ce document est particulièrement important, car il permettra aux entreprises d'automatiser leurs opérations quotidiennes sans devoir effectuer manuellement chaque action.
@@ -45,7 +44,6 @@ Ce document est particulièrement important, car il permettra aux entreprises d'
 L'objectif est de concevoir un véritable moteur d'automatisation métier, comparable aux fonctionnalités que l'on retrouve dans des plateformes SaaS professionnelles comme Zapier, Make ou les moteurs de workflows des ERP modernes, mais directement intégré à ServiceFlow.
 
 Voici la spécification complète.
-
 
 **Projet :** ServiceFlow  
 **Document :** 30  
@@ -204,14 +202,14 @@ Chaque workflow devra posséder :
 
 Les statuts disponibles seront :
 
-| Statut | Description |
-|---|---|
-| Draft | Workflow en préparation |
-| Active | Workflow opérationnel |
-| Paused | Workflow temporairement suspendu |
-| Disabled | Workflow désactivé |
-| Archived | Workflow archivé |
-| Error | Workflow présentant une erreur de configuration |
+| Statut   | Description                                     |
+| -------- | ----------------------------------------------- |
+| Draft    | Workflow en préparation                         |
+| Active   | Workflow opérationnel                           |
+| Paused   | Workflow temporairement suspendu                |
+| Disabled | Workflow désactivé                              |
+| Archived | Workflow archivé                                |
+| Error    | Workflow présentant une erreur de configuration |
 
 Un workflow archivé ne doit plus recevoir de nouveaux déclenchements.
 
@@ -350,27 +348,27 @@ Il doit prendre en charge les conditions simples et complexes.
 
 ## 5.2. Opérateurs disponibles
 
-| Opérateur | Signification |
-|---|---|
-| Equals | Égal à |
-| Not Equals | Différent de |
-| Greater Than | Supérieur à |
-| Less Than | Inférieur à |
+| Opérateur        | Signification     |
+| ---------------- | ----------------- |
+| Equals           | Égal à            |
+| Not Equals       | Différent de      |
+| Greater Than     | Supérieur à       |
+| Less Than        | Inférieur à       |
 | Greater or Equal | Supérieur ou égal |
-| Less or Equal | Inférieur ou égal |
-| Contains | Contient |
-| Does Not Contain | Ne contient pas |
-| Starts With | Commence par |
-| Ends With | Se termine par |
-| Is Empty | Est vide |
-| Is Not Empty | N'est pas vide |
-| Is True | Est vrai |
-| Is False | Est faux |
-| Before | Avant |
-| After | Après |
-| Between | Entre |
-| In | Appartient à |
-| Not In | N'appartient pas |
+| Less or Equal    | Inférieur ou égal |
+| Contains         | Contient          |
+| Does Not Contain | Ne contient pas   |
+| Starts With      | Commence par      |
+| Ends With        | Se termine par    |
+| Is Empty         | Est vide          |
+| Is Not Empty     | N'est pas vide    |
+| Is True          | Est vrai          |
+| Is False         | Est faux          |
+| Before           | Avant             |
+| After            | Après             |
+| Between          | Entre             |
+| In               | Appartient à      |
+| Not In           | N'appartient pas  |
 
 ## 5.3. Conditions multiples
 
@@ -592,13 +590,13 @@ Lorsqu'une facture devient échue :
 
 Exemple de configuration :
 
-| Moment | Action |
-|---|---|
-| 3 jours avant échéance | Premier rappel |
-| Jour d'échéance | Rappel d'échéance |
-| 3 jours après | Deuxième rappel |
-| 7 jours après | Notification au responsable |
-| 14 jours après | Escalade financière |
+| Moment                 | Action                      |
+| ---------------------- | --------------------------- |
+| 3 jours avant échéance | Premier rappel              |
+| Jour d'échéance        | Rappel d'échéance           |
+| 3 jours après          | Deuxième rappel             |
+| 7 jours après          | Notification au responsable |
+| 14 jours après         | Escalade financière         |
 
 Ces délais devront être entièrement configurables.
 
@@ -895,16 +893,16 @@ Le système devra enregistrer :
 
 ## 17.2. Statuts d'exécution
 
-| Statut | Description |
-|---|---|
-| Pending | En attente |
-| Queued | Placé dans une file |
-| Running | En cours |
-| Waiting | En attente d'un événement ou délai |
-| Completed | Terminé |
-| Failed | Échec |
-| Cancelled | Annulé |
-| Retrying | Nouvelle tentative |
+| Statut    | Description                        |
+| --------- | ---------------------------------- |
+| Pending   | En attente                         |
+| Queued    | Placé dans une file                |
+| Running   | En cours                           |
+| Waiting   | En attente d'un événement ou délai |
+| Completed | Terminé                            |
+| Failed    | Échec                              |
+| Cancelled | Annulé                             |
+| Retrying  | Nouvelle tentative                 |
 
 ## 17.3. Exécution asynchrone
 
@@ -1388,26 +1386,26 @@ Le système devra surveiller :
 
 Le moteur devra communiquer avec les modules déjà définis.
 
-| Document | Module | Intégration |
-|---|---|---|
-| 08 | Architecture technique | Infrastructure Laravel |
-| 09 | Authentification | Identité des utilisateurs |
-| 10 | Gestion des utilisateurs | Affectations |
-| 11 | Gestion des rôles | Permissions |
-| 12 | Gestion des clients | Triggers et actions |
-| 13 | Gestion des projets | Triggers et actions |
-| 14 | Gestion des tâches | Automatisations |
-| 15 | Gestion financière | Dépenses et budgets |
-| 16 | Facturation | Rappels et statuts |
-| 17 | Paiements | Confirmation et rapprochement |
-| 20 | Sécurité | Contrôle des accès |
-| 23 | Frontend et UI/UX | Workflow Builder |
-| 24 | Administration | Configuration |
-| 25 | Recherche | Recherche des workflows |
-| 26 | Audit Trail | Traçabilité |
-| 27 | Fichiers | Documents générés |
-| 28 | Import/Export | Importation des modèles |
-| 29 | Notifications | Communications automatiques |
+| Document | Module                   | Intégration                   |
+| -------- | ------------------------ | ----------------------------- |
+| 08       | Architecture technique   | Infrastructure Laravel        |
+| 09       | Authentification         | Identité des utilisateurs     |
+| 10       | Gestion des utilisateurs | Affectations                  |
+| 11       | Gestion des rôles        | Permissions                   |
+| 12       | Gestion des clients      | Triggers et actions           |
+| 13       | Gestion des projets      | Triggers et actions           |
+| 14       | Gestion des tâches       | Automatisations               |
+| 15       | Gestion financière       | Dépenses et budgets           |
+| 16       | Facturation              | Rappels et statuts            |
+| 17       | Paiements                | Confirmation et rapprochement |
+| 20       | Sécurité                 | Contrôle des accès            |
+| 23       | Frontend et UI/UX        | Workflow Builder              |
+| 24       | Administration           | Configuration                 |
+| 25       | Recherche                | Recherche des workflows       |
+| 26       | Audit Trail              | Traçabilité                   |
+| 27       | Fichiers                 | Documents générés             |
+| 28       | Import/Export            | Importation des modèles       |
+| 29       | Notifications            | Communications automatiques   |
 
 Le moteur devra utiliser les services métier existants plutôt que reproduire directement la logique des autres modules.
 
@@ -1542,8 +1540,8 @@ Les règles suivantes seront obligatoires.
 Organisation indicative :
 
 app/
- 
-  Modules/
+
+Modules/
 
     Automation/
 
@@ -1694,33 +1692,33 @@ Les modèles devront être validés avant leur publication.
 
 Le module sera considéré comme fonctionnel lorsque les conditions suivantes seront remplies.
 
-| ID | Critère | Priorité |
-|---|---|---|
-| AUT-001 | Création d'un workflow | Critique |
-| AUT-002 | Modification d'un workflow | Critique |
-| AUT-003 | Activation et désactivation | Critique |
-| AUT-004 | Déclencheurs événementiels | Critique |
-| AUT-005 | Conditions simples | Critique |
-| AUT-006 | Conditions multiples | Haute |
-| AUT-007 | Actions automatiques | Critique |
-| AUT-008 | Actions conditionnelles | Haute |
-| AUT-009 | Planification | Haute |
-| AUT-010 | Notifications automatiques | Haute |
-| AUT-011 | Exécution asynchrone | Critique |
-| AUT-012 | Gestion des erreurs | Critique |
-| AUT-013 | Historique des exécutions | Critique |
+| ID      | Critère                        | Priorité |
+| ------- | ------------------------------ | -------- |
+| AUT-001 | Création d'un workflow         | Critique |
+| AUT-002 | Modification d'un workflow     | Critique |
+| AUT-003 | Activation et désactivation    | Critique |
+| AUT-004 | Déclencheurs événementiels     | Critique |
+| AUT-005 | Conditions simples             | Critique |
+| AUT-006 | Conditions multiples           | Haute    |
+| AUT-007 | Actions automatiques           | Critique |
+| AUT-008 | Actions conditionnelles        | Haute    |
+| AUT-009 | Planification                  | Haute    |
+| AUT-010 | Notifications automatiques     | Haute    |
+| AUT-011 | Exécution asynchrone           | Critique |
+| AUT-012 | Gestion des erreurs            | Critique |
+| AUT-013 | Historique des exécutions      | Critique |
 | AUT-014 | Protection contre les doublons | Critique |
-| AUT-015 | Isolation multi-tenant | Critique |
-| AUT-016 | Gestion des permissions | Critique |
-| AUT-017 | Workflow Builder visuel | Haute |
-| AUT-018 | Simulation | Haute |
-| AUT-019 | Bibliothèque de modèles | Moyenne |
-| AUT-020 | Monitoring | Haute |
-| AUT-021 | Versionnement | Haute |
-| AUT-022 | Gestion des branches | Haute |
-| AUT-023 | Gestion des délais | Haute |
-| AUT-024 | Gestion des quotas | Haute |
-| AUT-025 | API de gestion | Haute |
+| AUT-015 | Isolation multi-tenant         | Critique |
+| AUT-016 | Gestion des permissions        | Critique |
+| AUT-017 | Workflow Builder visuel        | Haute    |
+| AUT-018 | Simulation                     | Haute    |
+| AUT-019 | Bibliothèque de modèles        | Moyenne  |
+| AUT-020 | Monitoring                     | Haute    |
+| AUT-021 | Versionnement                  | Haute    |
+| AUT-022 | Gestion des branches           | Haute    |
+| AUT-023 | Gestion des délais             | Haute    |
+| AUT-024 | Gestion des quotas             | Haute    |
+| AUT-025 | API de gestion                 | Haute    |
 
 ---
 
@@ -1766,4 +1764,3 @@ Le moteur devra être suffisamment flexible pour accompagner les petites entrepr
 Nous avons maintenant **30 grands documents de spécifications pour ServiceFlow**.
 
 Je recommande de passer au document suivant :
-

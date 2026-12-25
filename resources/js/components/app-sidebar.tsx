@@ -43,12 +43,16 @@ function ActiveOrganization() {
                 <Building2 className="size-4" />
             </div>
             <div className="grid flex-1 text-left text-sm leading-tight">
-                <span className="truncate font-medium">{organization.name}</span>
+                <span className="truncate font-medium">
+                    {organization.name}
+                </span>
                 <span className="truncate text-xs text-muted-foreground">
                     {organization.role ? ROLE_LABELS[organization.role] : null}
                 </span>
             </div>
-            {!isEmployee && <ChevronRight className="ml-auto size-4 text-muted-foreground" />}
+            {!isEmployee && (
+                <ChevronRight className="ml-auto size-4 text-muted-foreground" />
+            )}
         </>
     );
 
@@ -74,7 +78,6 @@ function ActiveOrganization() {
 }
 
 export function AppSidebar() {
-    const { organization } = usePage().props;
     const { isMobile, setOpenMobile } = useSidebar();
 
     const mainNavItems = useMainNavItems();

@@ -6,7 +6,7 @@
 
 ---
 
-*(Contenu source — ancien identifiant de document : 24 — ADMINISTRATION_SETTINGS_AND_CONFIGURATION_SPECIFICATIONS)*
+_(Contenu source — ancien identifiant de document : 24 — ADMINISTRATION_SETTINGS_AND_CONFIGURATION_SPECIFICATIONS)_
 
 Ce document définira précisément le système de configuration et de paramétrage de ServiceFlow.
 
@@ -35,14 +35,11 @@ Il couvrira notamment :
 
 Ce document permettra de définir comment chaque entreprise pourra configurer ServiceFlow selon ses propres besoins, sans compromettre l'architecture commune du SaaS.
 
-
 Nous passons donc au **document 24 de ServiceFlow**.
 
 Ce document est particulièrement important : il définira comment chaque entreprise pourra adapter ServiceFlow à son fonctionnement, ses règles internes et ses préférences, tout en conservant une architecture SaaS centralisée, sécurisée et évolutive.
 
 Je vais le structurer comme une véritable spécification fonctionnelle et technique destinée aux développeurs frontend, backend et aux futurs responsables techniques du projet.
-
-
 
 **Nom du document :** Administration, Settings and Configuration Specifications  
 **Numéro :** 24  
@@ -377,20 +374,20 @@ Les permissions doivent être organisées par module.
 
 Exemples :
 
-| Module | Permissions |
-|---|---|
-| Dashboard | View |
-| Users | View, Create, Edit, Delete |
-| Roles | View, Create, Edit, Delete |
-| Clients | View, Create, Edit, Delete |
-| Projects | View, Create, Edit, Delete |
-| Tasks | View, Create, Edit, Delete |
-| Invoices | View, Create, Edit, Delete |
-| Reports | View, Export |
-| Settings | View, Edit |
-| Notifications | View, Manage |
-| Integrations | View, Configure |
-| Audit Logs | View, Export |
+| Module        | Permissions                |
+| ------------- | -------------------------- |
+| Dashboard     | View                       |
+| Users         | View, Create, Edit, Delete |
+| Roles         | View, Create, Edit, Delete |
+| Clients       | View, Create, Edit, Delete |
+| Projects      | View, Create, Edit, Delete |
+| Tasks         | View, Create, Edit, Delete |
+| Invoices      | View, Create, Edit, Delete |
+| Reports       | View, Export               |
+| Settings      | View, Edit                 |
+| Notifications | View, Manage               |
+| Integrations  | View, Configure            |
+| Audit Logs    | View, Export               |
 
 Les permissions peuvent être affinées avec des restrictions supplémentaires :
 
@@ -1140,18 +1137,18 @@ Le backend doit être organisé de manière modulaire.
 Structure indicative :
 
 app/
-  Modules/
-    Settings/
-      Controllers/
-      Services/
-      Models/
-      Requests/
-      Resources/
-      Policies/
-      Actions/
-      Enums/
-      Events/
-      Listeners/
+Modules/
+Settings/
+Controllers/
+Services/
+Models/
+Requests/
+Resources/
+Policies/
+Actions/
+Enums/
+Events/
+Listeners/
 
 Les composants doivent respecter les responsabilités suivantes.
 
@@ -1765,4 +1762,3 @@ Les éléments les plus importants sont :
 Nous avons maintenant **24 grands documents de référence pour ServiceFlow**.
 
 Je recommande de préparer le document suivant :
-

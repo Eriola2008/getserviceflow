@@ -17,7 +17,8 @@ import { useInstallPrompt } from '@/hooks/use-install-prompt';
  * ferait rien au clic.
  */
 export function InstallAppButton() {
-    const { canPromptInstall, isIosSafari, isInstalled, promptInstall } = useInstallPrompt();
+    const { canPromptInstall, isIosSafari, isInstalled, promptInstall } =
+        useInstallPrompt();
     const [showIosInstructions, setShowIosInstructions] = useState(false);
 
     if (isInstalled || (!canPromptInstall && !isIosSafari)) {
@@ -28,7 +29,11 @@ export function InstallAppButton() {
         <>
             <SidebarMenuItem>
                 <SidebarMenuButton
-                    onClick={() => (canPromptInstall ? promptInstall() : setShowIosInstructions(true))}
+                    onClick={() =>
+                        canPromptInstall
+                            ? promptInstall()
+                            : setShowIosInstructions(true)
+                    }
                     data-test="install-app-button"
                 >
                     <Download />
@@ -36,7 +41,10 @@ export function InstallAppButton() {
                 </SidebarMenuButton>
             </SidebarMenuItem>
 
-            <Dialog open={showIosInstructions} onOpenChange={setShowIosInstructions}>
+            <Dialog
+                open={showIosInstructions}
+                onOpenChange={setShowIosInstructions}
+            >
                 <DialogContent>
                     <DialogHeader>
                         <DialogTitle>Install ServiceFlow</DialogTitle>
@@ -44,11 +52,13 @@ export function InstallAppButton() {
                             <div className="space-y-3 pt-2 text-sm text-foreground">
                                 <p className="flex items-center gap-2">
                                     <Share className="size-4 shrink-0" />
-                                    1. Tap the <strong>Share</strong> button in Safari's toolbar.
+                                    1. Tap the <strong>Share</strong> button in
+                                    Safari's toolbar.
                                 </p>
                                 <p className="flex items-center gap-2">
                                     <SquarePlus className="size-4 shrink-0" />
-                                    2. Scroll down and tap <strong>Add to Home Screen</strong>.
+                                    2. Scroll down and tap{' '}
+                                    <strong>Add to Home Screen</strong>.
                                 </p>
                             </div>
                         </DialogDescription>

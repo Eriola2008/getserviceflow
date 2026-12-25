@@ -21,7 +21,11 @@ export const BILLING_PLAN_FEATURES: Record<
             'Email notifications',
             'Email support (48h)',
         ],
-        excluded: ['No financial dashboard', 'No advanced reports', 'No WhatsApp support'],
+        excluded: [
+            'No financial dashboard',
+            'No advanced reports',
+            'No WhatsApp support',
+        ],
     },
     growth: {
         included: [

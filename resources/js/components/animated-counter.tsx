@@ -8,7 +8,13 @@ function easeOutExpo(t: number): number {
  * Compte de 0 (ou de l'ancienne valeur) jusqu'à `value` sur ~700ms via requestAnimationFrame.
  * Saute directement à la valeur finale si `prefers-reduced-motion: reduce` est actif.
  */
-export function AnimatedCounter({ value, className }: { value: number; className?: string }) {
+export function AnimatedCounter({
+    value,
+    className,
+}: {
+    value: number;
+    className?: string;
+}) {
     const [display, setDisplay] = useState(value);
     const previousValue = useRef(value);
 

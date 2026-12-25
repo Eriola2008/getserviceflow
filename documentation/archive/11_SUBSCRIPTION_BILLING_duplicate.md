@@ -211,16 +211,16 @@ Informations nécessaires :
 
 Le système doit prendre en charge :
 
-| Statut | Description |
-|---|---|
-| Incomplete | Abonnement créé mais non finalisé |
-| Trialing | Période d'essai active |
-| Active | Abonnement actif |
-| Past Due | Paiement en retard |
-| Unpaid | Paiement non régularisé |
-| Paused | Abonnement suspendu temporairement |
-| Canceled | Abonnement annulé |
-| Expired | Abonnement expiré |
+| Statut     | Description                        |
+| ---------- | ---------------------------------- |
+| Incomplete | Abonnement créé mais non finalisé  |
+| Trialing   | Période d'essai active             |
+| Active     | Abonnement actif                   |
+| Past Due   | Paiement en retard                 |
+| Unpaid     | Paiement non régularisé            |
+| Paused     | Abonnement suspendu temporairement |
+| Canceled   | Abonnement annulé                  |
+| Expired    | Abonnement expiré                  |
 
 ### 4.3. Cycle de vie
 
@@ -506,16 +506,16 @@ Chaque fonctionnalité doit posséder :
 
 ### 11.2. Exemples de fonctionnalités contrôlées
 
-| Fonctionnalité | Free | Starter | Professional | Business |
-|---|---|---|---|---|
-| Gestion des clients | Oui | Oui | Oui | Oui |
-| Gestion des projets | Limitée | Oui | Oui | Oui |
-| Gestion des tâches | Oui | Oui | Oui | Oui |
-| Automatisations | Non | Limitée | Oui | Avancée |
-| Rapports avancés | Non | Non | Oui | Oui |
-| API Access | Non | Limité | Oui | Oui |
-| Intégrations | Non | Limitées | Oui | Avancées |
-| Permissions avancées | Non | Non | Oui | Oui |
+| Fonctionnalité       | Free    | Starter  | Professional | Business |
+| -------------------- | ------- | -------- | ------------ | -------- |
+| Gestion des clients  | Oui     | Oui      | Oui          | Oui      |
+| Gestion des projets  | Limitée | Oui      | Oui          | Oui      |
+| Gestion des tâches   | Oui     | Oui      | Oui          | Oui      |
+| Automatisations      | Non     | Limitée  | Oui          | Avancée  |
+| Rapports avancés     | Non     | Non      | Oui          | Oui      |
+| API Access           | Non     | Limité   | Oui          | Oui      |
+| Intégrations         | Non     | Limitées | Oui          | Avancées |
+| Permissions avancées | Non     | Non      | Oui          | Oui      |
 
 Cette matrice doit être entièrement configurable.
 
@@ -1262,17 +1262,17 @@ Utiliser Laravel Scheduler et Laravel Queues.
 
 Automatisations recommandées :
 
-| Tâche | Fréquence |
-|---|---|
-| Vérification des renouvellements | Quotidienne |
-| Vérification des essais | Quotidienne |
-| Vérification des paiements échoués | Selon politique |
-| Vérification des périodes de grâce | Quotidienne |
-| Contrôle des limites | Selon événement et périodiquement |
-| Calcul du MRR | Quotidienne |
-| Calcul de l'ARR | Quotidienne |
-| Génération des rapports | Quotidienne ou mensuelle |
-| Notifications de renouvellement | Selon échéance |
+| Tâche                              | Fréquence                         |
+| ---------------------------------- | --------------------------------- |
+| Vérification des renouvellements   | Quotidienne                       |
+| Vérification des essais            | Quotidienne                       |
+| Vérification des paiements échoués | Selon politique                   |
+| Vérification des périodes de grâce | Quotidienne                       |
+| Contrôle des limites               | Selon événement et périodiquement |
+| Calcul du MRR                      | Quotidienne                       |
+| Calcul de l'ARR                    | Quotidienne                       |
+| Génération des rapports            | Quotidienne ou mensuelle          |
+| Notifications de renouvellement    | Selon échéance                    |
 
 Les traitements financiers doivent être idempotents et résistants aux interruptions.
 
@@ -1553,13 +1553,13 @@ Ce document constitue la référence fonctionnelle et technique du système de m
 
 Je recommande de retenir cinq décisions pour éviter des problèmes architecturaux lors du développement :
 
-| Élément | Décision recommandée |
-|---|---|
-| Architecture de paiement | Multi-provider |
-| Gestion des abonnements | Centralisée dans Laravel |
-| Contrôle des fonctionnalités | Feature Entitlements Engine |
-| Gestion des quotas | Resource Usage Engine |
-| Gestion financière | Facturation et transactions séparées |
+| Élément                      | Décision recommandée                 |
+| ---------------------------- | ------------------------------------ |
+| Architecture de paiement     | Multi-provider                       |
+| Gestion des abonnements      | Centralisée dans Laravel             |
+| Contrôle des fonctionnalités | Feature Entitlements Engine          |
+| Gestion des quotas           | Resource Usage Engine                |
+| Gestion financière           | Facturation et transactions séparées |
 
 **Une précision importante :** il faudra distinguer les revenus récurrents (MRR/ARR), les paiements réellement encaissés et les factures émises. Ce sont trois informations financières différentes.
 
@@ -1568,4 +1568,3 @@ Je recommande de retenir cinq décisions pour éviter des problèmes architectur
 Nous avons maintenant **32 grands documents de spécifications pour ServiceFlow**.
 
 Je recommande de passer au :
-

@@ -5,12 +5,7 @@ import { ServiceRowActions } from '@/components/services/service-row-actions';
 import { ServiceStatusBadge } from '@/components/services/service-status-badge';
 import Heading from '@/components/heading';
 import { Button } from '@/components/ui/button';
-import {
-    Card,
-    CardContent,
-    CardHeader,
-    CardTitle,
-} from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Pagination } from '@/components/ui/pagination';
 import {
@@ -68,7 +63,11 @@ export default function ServicesIndex({ services, filters, can }: Props) {
     }, [search]);
 
     function changeStatus(status: string) {
-        router.get(index(), { search, status }, { preserveState: true, replace: true });
+        router.get(
+            index(),
+            { search, status },
+            { preserveState: true, replace: true },
+        );
     }
 
     return (
@@ -123,7 +122,8 @@ export default function ServicesIndex({ services, filters, can }: Props) {
                 <Card>
                     <CardHeader>
                         <CardTitle>
-                            {services.total} service{services.total === 1 ? '' : 's'}
+                            {services.total} service
+                            {services.total === 1 ? '' : 's'}
                         </CardTitle>
                     </CardHeader>
                     <CardContent className="px-0">
@@ -131,7 +131,9 @@ export default function ServicesIndex({ services, filters, can }: Props) {
                             <Table>
                                 <TableHeader>
                                     <TableRow>
-                                        <TableHead className="pl-6">Name</TableHead>
+                                        <TableHead className="pl-6">
+                                            Name
+                                        </TableHead>
                                         <TableHead>Duration</TableHead>
                                         <TableHead>Price</TableHead>
                                         <TableHead>Tax</TableHead>
@@ -160,19 +162,32 @@ export default function ServicesIndex({ services, filters, can }: Props) {
                                                 {service.name}
                                             </TableCell>
                                             <TableCell className="text-muted-foreground">
-                                                {service.estimated_duration_minutes} min
+                                                {
+                                                    service.estimated_duration_minutes
+                                                }{' '}
+                                                min
                                             </TableCell>
                                             <TableCell className="text-muted-foreground">
-                                                {formatMoney(service.default_price, service.currency)}
+                                                {formatMoney(
+                                                    service.default_price,
+                                                    service.currency,
+                                                )}
                                             </TableCell>
                                             <TableCell className="text-muted-foreground">
-                                                {Number(service.default_tax_rate)} %
+                                                {Number(
+                                                    service.default_tax_rate,
+                                                )}{' '}
+                                                %
                                             </TableCell>
                                             <TableCell>
-                                                <ServiceStatusBadge isActive={service.is_active} />
+                                                <ServiceStatusBadge
+                                                    isActive={service.is_active}
+                                                />
                                             </TableCell>
                                             <TableCell className="pr-6">
-                                                <ServiceRowActions service={service} />
+                                                <ServiceRowActions
+                                                    service={service}
+                                                />
                                             </TableCell>
                                         </TableRow>
                                     ))}
@@ -195,8 +210,12 @@ export default function ServicesIndex({ services, filters, can }: Props) {
                                     className="rounded-lg border bg-card p-4"
                                 >
                                     <div className="flex items-start justify-between gap-3">
-                                        <p className="font-medium">{service.name}</p>
-                                        <ServiceStatusBadge isActive={service.is_active} />
+                                        <p className="font-medium">
+                                            {service.name}
+                                        </p>
+                                        <ServiceStatusBadge
+                                            isActive={service.is_active}
+                                        />
                                     </div>
                                     <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
                                         <div>
@@ -204,7 +223,10 @@ export default function ServicesIndex({ services, filters, can }: Props) {
                                                 Duration
                                             </p>
                                             <p>
-                                                {service.estimated_duration_minutes} min
+                                                {
+                                                    service.estimated_duration_minutes
+                                                }{' '}
+                                                min
                                             </p>
                                         </div>
                                         <div>
@@ -212,14 +234,22 @@ export default function ServicesIndex({ services, filters, can }: Props) {
                                                 Price
                                             </p>
                                             <p>
-                                                {formatMoney(service.default_price, service.currency)}
+                                                {formatMoney(
+                                                    service.default_price,
+                                                    service.currency,
+                                                )}
                                             </p>
                                         </div>
                                         <div>
                                             <p className="text-muted-foreground">
                                                 Tax
                                             </p>
-                                            <p>{Number(service.default_tax_rate)} %</p>
+                                            <p>
+                                                {Number(
+                                                    service.default_tax_rate,
+                                                )}{' '}
+                                                %
+                                            </p>
                                         </div>
                                     </div>
                                     <div className="mt-3 flex justify-end">

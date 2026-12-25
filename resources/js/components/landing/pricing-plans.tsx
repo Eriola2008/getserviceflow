@@ -3,12 +3,21 @@ import { Check, X } from 'lucide-react';
 import { useState } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
+import {
+    Card,
+    CardContent,
+    CardFooter,
+    CardHeader,
+} from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { formatUsdPrice } from '@/lib/currency';
 import { useLandingLanguage } from '@/lib/landing-i18n';
 import { register } from '@/routes';
-import type { RenewalDurationMonths, SubscriptionPlanDefinition, SubscriptionPlanId } from '@/types/billing';
+import type {
+    RenewalDurationMonths,
+    SubscriptionPlanDefinition,
+    SubscriptionPlanId,
+} from '@/types/billing';
 
 const DURATIONS: RenewalDurationMonths[] = [1, 3, 6];
 
@@ -23,7 +32,8 @@ export default function PricingPlans() {
     const copy = strings.pricing;
     const [months, setMonths] = useState<RenewalDurationMonths>(1);
 
-    const byId = (id: SubscriptionPlanId) => subscriptionPlans.find((plan) => plan.id === id);
+    const byId = (id: SubscriptionPlanId) =>
+        subscriptionPlans.find((plan) => plan.id === id);
     const starter = byId('starter');
     const growth = byId('growth');
     const pro = byId('pro');
@@ -41,7 +51,9 @@ export default function PricingPlans() {
         ].filter((label): label is string => Boolean(label));
 
         if (plan.has_financial_dashboard) {
-            included.push(copy.comparisonRows[4]?.label ?? 'Financial dashboard');
+            included.push(
+                copy.comparisonRows[4]?.label ?? 'Financial dashboard',
+            );
         }
 
         if (plan.has_full_reports) {
@@ -59,16 +71,35 @@ export default function PricingPlans() {
         badge?: string;
         notIncluded: string[];
     }> = [
-        { plan: starter, tagline: copy.starter.tagline, notIncluded: copy.starter.notIncluded },
-        { plan: growth, tagline: copy.growth.tagline, badge: copy.growth.badge, notIncluded: copy.growth.notIncluded },
-        { plan: pro, tagline: copy.pro.tagline, notIncluded: copy.pro.notIncluded },
+        {
+            plan: starter,
+            tagline: copy.starter.tagline,
+            notIncluded: copy.starter.notIncluded,
+        },
+        {
+            plan: growth,
+            tagline: copy.growth.tagline,
+            badge: copy.growth.badge,
+            notIncluded: copy.growth.notIncluded,
+        },
+        {
+            plan: pro,
+            tagline: copy.pro.tagline,
+            notIncluded: copy.pro.notIncluded,
+        },
     ];
 
     return (
         <div>
             <div className="mx-auto mb-6 flex justify-center">
-                <Badge variant="outline" className="border-success/30 bg-success/10 text-success">
-                    {copy.trialBadge.replace('14', String(subscriptionTrialDays))}
+                <Badge
+                    variant="outline"
+                    className="border-success/30 bg-success/10 text-success"
+                >
+                    {copy.trialBadge.replace(
+                        '14',
+                        String(subscriptionTrialDays),
+                    )}
                 </Badge>
             </div>
 
@@ -89,7 +120,7 @@ export default function PricingPlans() {
 
             <p
                 key={months}
-                className="animate-fade-in-up mb-8 text-center text-sm text-muted-foreground"
+                className="mb-8 animate-fade-in-up text-center text-sm text-muted-foreground"
                 data-test="pricing-billing-cadence"
             >
                 {copy.billingCadenceLabels[months]}
@@ -106,7 +137,7 @@ export default function PricingPlans() {
                             key={plan.id}
                             variant="panel"
                             className={cn(
-                                'animate-fade-in-up relative flex h-full flex-col transition-transform duration-300 hover:-translate-y-1',
+                                'relative flex h-full animate-fade-in-up flex-col transition-transform duration-300 hover:-translate-y-1',
                                 isPopular
                                     ? 'border-success/40 shadow-lg lg:-translate-y-2 lg:scale-[1.04] lg:hover:-translate-y-3'
                                     : 'border-border/70',
@@ -123,7 +154,9 @@ export default function PricingPlans() {
                             )}
 
                             <CardHeader>
-                                <p className="text-sm font-semibold text-muted-foreground uppercase">{plan.label}</p>
+                                <p className="text-sm font-semibold text-muted-foreground uppercase">
+                                    {plan.label}
+                                </p>
                                 <div className="flex items-baseline gap-1">
                                     <span
                                         key={months}
@@ -132,36 +165,52 @@ export default function PricingPlans() {
                                         {formatUsdPrice(total)}
                                     </span>
                                     <span className="text-sm text-muted-foreground">
-                                        {months === 1 ? copy.perMonth : copy.billedOnceSuffix}
+                                        {months === 1
+                                            ? copy.perMonth
+                                            : copy.billedOnceSuffix}
                                     </span>
                                 </div>
                                 {months !== 1 && (
                                     <p className="text-xs text-muted-foreground">
-                                        {formatUsdPrice(perMonthEquivalent)} {copy.perMonth}
+                                        {formatUsdPrice(perMonthEquivalent)}{' '}
+                                        {copy.perMonth}
                                     </p>
                                 )}
-                                <p className="text-sm text-muted-foreground">{tagline}</p>
+                                <p className="text-sm text-muted-foreground">
+                                    {tagline}
+                                </p>
                             </CardHeader>
 
                             <CardContent className="flex flex-1 flex-col gap-4">
                                 <div className="flex flex-wrap gap-2 text-sm">
                                     <span className="rounded-full bg-muted px-3 py-1 font-medium text-foreground">
-                                        {plan.employee_limit ?? copy.unlimited} {copy.employeesLabel}
+                                        {plan.employee_limit ?? copy.unlimited}{' '}
+                                        {copy.employeesLabel}
                                     </span>
                                     <span className="rounded-full bg-muted px-3 py-1 font-medium text-foreground">
-                                        {plan.appointments_per_month_limit ?? copy.unlimited} {copy.appointmentsLabel}
+                                        {plan.appointments_per_month_limit ??
+                                            copy.unlimited}{' '}
+                                        {copy.appointmentsLabel}
                                     </span>
                                 </div>
 
                                 <ul className="flex flex-col gap-2">
                                     {commonIncluded(plan).map((label) => (
-                                        <li key={label} className="flex items-start gap-2 text-sm">
+                                        <li
+                                            key={label}
+                                            className="flex items-start gap-2 text-sm"
+                                        >
                                             <Check className="mt-0.5 size-4 shrink-0 text-success" />
-                                            <span className="text-foreground">{label}</span>
+                                            <span className="text-foreground">
+                                                {label}
+                                            </span>
                                         </li>
                                     ))}
                                     {notIncluded.map((label) => (
-                                        <li key={label} className="flex items-start gap-2 text-sm text-muted-foreground">
+                                        <li
+                                            key={label}
+                                            className="flex items-start gap-2 text-sm text-muted-foreground"
+                                        >
                                             <X className="mt-0.5 size-4 shrink-0" />
                                             <span>{label}</span>
                                         </li>

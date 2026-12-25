@@ -6,7 +6,7 @@
 
 ---
 
-*(Contenu source — ancien identifiant de document : 15 — INTEGRATIONS_AND_EXTERNAL_SERVICES_SPECIFICATIONS)*
+_(Contenu source — ancien identifiant de document : 15 — INTEGRATIONS_AND_EXTERNAL_SERVICES_SPECIFICATIONS)_
 
 **Projet :** ServiceFlow  
 **Catégorie :** Spécifications techniques  
@@ -40,7 +40,7 @@ Toutes les communications externes doivent passer par une couche d'intégration 
 
 Cette approche permettra, par exemple, de remplacer un prestataire de paiement sans réécrire les modules de facturation, de devis ou de gestion des rendez-vous.
 
-*(Début du corps structuré du document source)*
+_(Début du corps structuré du document source)_
 
 ## 1. OBJECTIF DU DOCUMENT
 
@@ -108,7 +108,7 @@ Architecture :
    Cloud Storage
 ```
 
-*Les possibilités d'intégration Apple Calendar seront évaluées selon les interfaces disponibles et les besoins de synchronisation.*
+_Les possibilités d'intégration Apple Calendar seront évaluées selon les interfaces disponibles et les besoins de synchronisation._
 
 ## 2.2. Organisation Laravel
 
@@ -333,17 +333,17 @@ NOTIFICATION
 
 Les statuts internes seront :
 
-| Statut | Description |
-|---|---|
-| pending | Paiement initié |
-| processing | Traitement en cours |
-| succeeded | Paiement confirmé |
-| failed | Paiement échoué |
-| cancelled | Paiement annulé |
-| expired | Paiement expiré |
-| partially_refunded | Remboursement partiel |
-| refunded | Paiement intégralement remboursé |
-| disputed | Paiement contesté |
+| Statut             | Description                      |
+| ------------------ | -------------------------------- |
+| pending            | Paiement initié                  |
+| processing         | Traitement en cours              |
+| succeeded          | Paiement confirmé                |
+| failed             | Paiement échoué                  |
+| cancelled          | Paiement annulé                  |
+| expired            | Paiement expiré                  |
+| partially_refunded | Remboursement partiel            |
+| refunded           | Paiement intégralement remboursé |
+| disputed           | Paiement contesté                |
 
 Le statut `succeeded` ne devra jamais être attribué uniquement parce que le client est redirigé vers une page de succès.
 
@@ -1316,11 +1316,11 @@ ServiceFlow devra prévoir :
 
 Trois environnements seront prévus :
 
-| Environnement | Utilisation |
-|---|---|
-| Local | Développement |
-| Staging | Tests et validation |
-| Production | Utilisation réelle |
+| Environnement | Utilisation         |
+| ------------- | ------------------- |
+| Local         | Développement       |
+| Staging       | Tests et validation |
+| Production    | Utilisation réelle  |
 
 Les clés de test ne devront jamais être utilisées en production.
 
@@ -1334,17 +1334,17 @@ ServiceFlow devra contrôler les consommations des services externes afin de pr�
 
 ## 15.2. Types de limites
 
-| Service | Limitation possible |
-|---|---|
-| Paiement | Nombre de transactions |
-| Email | Nombre d'emails |
-| SMS | Nombre de SMS |
-| WhatsApp | Limites du compte et de la plateforme |
-| Google Calendar | Quotas API |
-| Maps | Nombre de requêtes |
-| Stockage | Volume utilisé |
-| PDF | Ressources serveur |
-| API tierces | Limites par fournisseur |
+| Service         | Limitation possible                   |
+| --------------- | ------------------------------------- |
+| Paiement        | Nombre de transactions                |
+| Email           | Nombre d'emails                       |
+| SMS             | Nombre de SMS                         |
+| WhatsApp        | Limites du compte et de la plateforme |
+| Google Calendar | Quotas API                            |
+| Maps            | Nombre de requêtes                    |
+| Stockage        | Volume utilisé                        |
+| PDF             | Ressources serveur                    |
+| API tierces     | Limites par fournisseur               |
 
 ## 15.3. Contrôle par entreprise
 
@@ -1395,18 +1395,18 @@ ServiceFlow devra continuer à fonctionner même lorsque certains fournisseurs e
 
 ## 16.2. Catégories d'erreurs
 
-| Erreur | Traitement |
-|---|---|
-| Timeout | Nouvelle tentative |
-| Erreur réseau | Nouvelle tentative |
-| HTTP 429 | Respect de Retry-After |
-| HTTP 500 | Nouvelle tentative |
-| HTTP 502 | Nouvelle tentative |
-| HTTP 503 | Nouvelle tentative |
-| HTTP 401 | Vérification des identifiants |
-| HTTP 403 | Vérification des autorisations |
-| HTTP 400 | Correction de la requête |
-| Ressource inexistante | Vérification métier |
+| Erreur                | Traitement                     |
+| --------------------- | ------------------------------ |
+| Timeout               | Nouvelle tentative             |
+| Erreur réseau         | Nouvelle tentative             |
+| HTTP 429              | Respect de Retry-After         |
+| HTTP 500              | Nouvelle tentative             |
+| HTTP 502              | Nouvelle tentative             |
+| HTTP 503              | Nouvelle tentative             |
+| HTTP 401              | Vérification des identifiants  |
+| HTTP 403              | Vérification des autorisations |
+| HTTP 400              | Correction de la requête       |
+| Ressource inexistante | Vérification métier            |
 
 Les erreurs permanentes ne devront pas faire l'objet de tentatives infinies.
 
@@ -1416,13 +1416,13 @@ Les nouvelles tentatives utiliseront un mécanisme d'Exponential Backoff.
 
 Exemple de politique initiale :
 
-| Tentative | Délai |
-|---|---|
-| 1 | Immédiat |
-| 2 | 30 secondes |
-| 3 | 2 minutes |
-| 4 | 10 minutes |
-| 5 | 30 minutes |
+| Tentative | Délai       |
+| --------- | ----------- |
+| 1         | Immédiat    |
+| 2         | 30 secondes |
+| 3         | 2 minutes   |
+| 4         | 10 minutes  |
+| 5         | 30 minutes  |
 
 Ces valeurs pourront être adaptées au type d'intégration.
 
@@ -1446,10 +1446,10 @@ Un mécanisme Circuit Breaker sera prévu.
 
 Trois états :
 
-| État | Fonctionnement |
-|---|---|
-| Closed | Requêtes normales |
-| Open | Appels temporairement bloqués |
+| État      | Fonctionnement                    |
+| --------- | --------------------------------- |
+| Closed    | Requêtes normales                 |
+| Open      | Appels temporairement bloqués     |
 | Half-open | Reprise avec requêtes de contrôle |
 
 Ce mécanisme évitera de surcharger un fournisseur déjà indisponible.
@@ -1524,15 +1524,15 @@ RetryIntegrationJob
 
 ## 17.5. Priorités
 
-| Priorité | Traitements |
-|---|---|
-| Très haute | Webhooks de paiement |
-| Haute | Confirmation des paiements |
-| Haute | Notifications critiques |
-| Normale | Emails |
-| Normale | SMS |
-| Normale | Génération PDF |
-| Basse | Synchronisations périodiques |
+| Priorité   | Traitements                  |
+| ---------- | ---------------------------- |
+| Très haute | Webhooks de paiement         |
+| Haute      | Confirmation des paiements   |
+| Haute      | Notifications critiques      |
+| Normale    | Emails                       |
+| Normale    | SMS                          |
+| Normale    | Génération PDF               |
+| Basse      | Synchronisations périodiques |
 
 Les files devront être configurées pour empêcher qu'une tâche volumineuse bloque les traitements prioritaires.
 
@@ -1912,18 +1912,18 @@ ServiceFlow ne devra pas intégrer tous les fournisseurs simultanément.
 
 Les prestataires seront évalués selon :
 
-| Critère | Importance |
-|---|---|
-| Disponibilité géographique | Critique |
-| Sécurité | Critique |
-| Fiabilité | Critique |
-| Documentation API | Élevée |
-| Tarification | Élevée |
-| Support technique | Élevée |
-| Webhooks | Élevée |
-| Environnement Sandbox | Élevée |
-| Facilité d'intégration | Moyenne |
-| Évolutivité | Élevée |
+| Critère                    | Importance |
+| -------------------------- | ---------- |
+| Disponibilité géographique | Critique   |
+| Sécurité                   | Critique   |
+| Fiabilité                  | Critique   |
+| Documentation API          | Élevée     |
+| Tarification               | Élevée     |
+| Support technique          | Élevée     |
+| Webhooks                   | Élevée     |
+| Environnement Sandbox      | Élevée     |
+| Facilité d'intégration     | Moyenne    |
+| Évolutivité                | Élevée     |
 
 ## 23.1. Priorité géographique
 
@@ -1935,21 +1935,21 @@ Les moyens de paiement locaux devront être privilégiés lorsqu'ils sont dispon
 
 ## 23.2. Fournisseurs prioritaires à étudier
 
-| Catégorie | Candidats |
-|---|---|
-| Paiement | FedaPay |
-| Paiement | KKiaPay |
-| Paiement | CinetPay |
-| Paiement international | Flutterwave |
-| Email | Resend |
-| Email secondaire | SMTP / Amazon SES |
-| WhatsApp | Meta Cloud API |
-| Calendrier | Google Calendar |
-| Calendrier | Microsoft Graph |
-| Cartographie | Google Maps |
-| Cartographie alternative | OpenStreetMap |
-| Stockage | S3 Compatible |
-| PDF | Dompdf / Browsershot |
+| Catégorie                | Candidats            |
+| ------------------------ | -------------------- |
+| Paiement                 | FedaPay              |
+| Paiement                 | KKiaPay              |
+| Paiement                 | CinetPay             |
+| Paiement international   | Flutterwave          |
+| Email                    | Resend               |
+| Email secondaire         | SMTP / Amazon SES    |
+| WhatsApp                 | Meta Cloud API       |
+| Calendrier               | Google Calendar      |
+| Calendrier               | Microsoft Graph      |
+| Cartographie             | Google Maps          |
+| Cartographie alternative | OpenStreetMap        |
+| Stockage                 | S3 Compatible        |
+| PDF                      | Dompdf / Browsershot |
 
 Cette liste représente des candidats techniques et non des intégrations déjà contractées ou activées.
 
@@ -2088,31 +2088,31 @@ Vérifier :
 
 Le document sera considéré comme techniquement implémentable lorsque les exigences suivantes seront respectées.
 
-| ID | Exigence | Priorité |
-|---|---|---|
-| INT-001 | Architecture centralisée des intégrations | Critique |
-| INT-002 | Système d'adaptateurs | Critique |
-| INT-003 | Gestion sécurisée des clés API | Critique |
-| INT-004 | Séparation multi-tenant | Critique |
-| INT-005 | Gestion des paiements | Critique |
-| INT-006 | Vérification serveur des paiements | Critique |
-| INT-007 | Gestion des webhooks | Critique |
+| ID      | Exigence                                   | Priorité |
+| ------- | ------------------------------------------ | -------- |
+| INT-001 | Architecture centralisée des intégrations  | Critique |
+| INT-002 | Système d'adaptateurs                      | Critique |
+| INT-003 | Gestion sécurisée des clés API             | Critique |
+| INT-004 | Séparation multi-tenant                    | Critique |
+| INT-005 | Gestion des paiements                      | Critique |
+| INT-006 | Vérification serveur des paiements         | Critique |
+| INT-007 | Gestion des webhooks                       | Critique |
 | INT-008 | Protection contre les événements dupliqués | Critique |
-| INT-009 | Envoi des emails | Haute |
-| INT-010 | Génération PDF | Haute |
-| INT-011 | Stockage sécurisé | Haute |
-| INT-012 | Gestion des SMS | Haute |
-| INT-013 | Intégration WhatsApp | Moyenne |
-| INT-014 | Google Calendar | Haute |
-| INT-015 | iCalendar | Moyenne |
-| INT-016 | Microsoft Outlook | Basse |
-| INT-017 | Cartographie | Moyenne |
-| INT-018 | Gestion des quotas | Haute |
-| INT-019 | Retry Strategy | Critique |
-| INT-020 | Circuit Breaker | Haute |
-| INT-021 | Monitoring | Haute |
-| INT-022 | Journalisation | Haute |
-| INT-023 | Tests de résilience | Critique |
+| INT-009 | Envoi des emails                           | Haute    |
+| INT-010 | Génération PDF                             | Haute    |
+| INT-011 | Stockage sécurisé                          | Haute    |
+| INT-012 | Gestion des SMS                            | Haute    |
+| INT-013 | Intégration WhatsApp                       | Moyenne  |
+| INT-014 | Google Calendar                            | Haute    |
+| INT-015 | iCalendar                                  | Moyenne  |
+| INT-016 | Microsoft Outlook                          | Basse    |
+| INT-017 | Cartographie                               | Moyenne  |
+| INT-018 | Gestion des quotas                         | Haute    |
+| INT-019 | Retry Strategy                             | Critique |
+| INT-020 | Circuit Breaker                            | Haute    |
+| INT-021 | Monitoring                                 | Haute    |
+| INT-022 | Journalisation                             | Haute    |
+| INT-023 | Tests de résilience                        | Critique |
 
 ---
 
@@ -2120,31 +2120,31 @@ Le document sera considéré comme techniquement implémentable lorsque les exig
 
 Les décisions suivantes constituent la référence pour le développement.
 
-| Élément | Décision |
-|---|---|
-| Backend | Laravel |
-| Frontend | PWA |
-| Architecture | Multi-tenant |
-| Couche d'intégration | Centralisée |
-| Pattern | Adapter Pattern |
-| Paiements | Plusieurs fournisseurs possibles |
-| Email | Service externe interchangeable |
-| SMS | Service externe interchangeable |
-| WhatsApp | Meta Cloud API |
-| PDF | Génération côté serveur |
-| Stockage | Filesystem Laravel / S3 Compatible |
-| Calendrier principal | Google Calendar |
-| Calendrier secondaire | iCalendar |
-| Cartographie | Fournisseur interchangeable |
-| Webhooks | Gestionnaire centralisé |
-| Authentification externe | API Key / OAuth 2.0 |
-| Protection des secrets | Chiffrement |
-| Files d'attente | Laravel Queue |
-| Gestion des tâches | Redis |
-| Reprise après erreur | Exponential Backoff |
-| Résilience | Circuit Breaker |
-| Monitoring | Centralisé |
-| Journalisation | Centralisée et sécurisée |
+| Élément                  | Décision                           |
+| ------------------------ | ---------------------------------- |
+| Backend                  | Laravel                            |
+| Frontend                 | PWA                                |
+| Architecture             | Multi-tenant                       |
+| Couche d'intégration     | Centralisée                        |
+| Pattern                  | Adapter Pattern                    |
+| Paiements                | Plusieurs fournisseurs possibles   |
+| Email                    | Service externe interchangeable    |
+| SMS                      | Service externe interchangeable    |
+| WhatsApp                 | Meta Cloud API                     |
+| PDF                      | Génération côté serveur            |
+| Stockage                 | Filesystem Laravel / S3 Compatible |
+| Calendrier principal     | Google Calendar                    |
+| Calendrier secondaire    | iCalendar                          |
+| Cartographie             | Fournisseur interchangeable        |
+| Webhooks                 | Gestionnaire centralisé            |
+| Authentification externe | API Key / OAuth 2.0                |
+| Protection des secrets   | Chiffrement                        |
+| Files d'attente          | Laravel Queue                      |
+| Gestion des tâches       | Redis                              |
+| Reprise après erreur     | Exponential Backoff                |
+| Résilience               | Circuit Breaker                    |
+| Monitoring               | Centralisé                         |
+| Journalisation           | Centralisée et sécurisée           |
 
 ---
 
@@ -2264,7 +2264,6 @@ Il devra préciser :
 
 C'est indispensable pour construire un véritable SaaS commercialisable et évolutif.
 
-
 Nous allons maintenant préparer le **document 11 — SUBSCRIPTION_AND_SAAS_BILLING_SPECIFICATIONS**.
 
 Ce document est fondamental pour ServiceFlow : il définit le modèle économique du SaaS, la manière dont les entreprises clientes paient leur abonnement et les mécanismes permettant de gérer automatiquement les revenus de la plateforme.
@@ -2274,4 +2273,3 @@ Je recommande une architecture dans laquelle **ServiceFlow contrôle intégralem
 Voici le document de référence complet.
 
 ---
-

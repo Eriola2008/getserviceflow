@@ -79,7 +79,9 @@ export default function ServicesCreate({ defaultCurrency, customers }: Props) {
                                     required
                                     autoFocus
                                     value={form.data.name}
-                                    onChange={(event) => form.setData('name', event.target.value)}
+                                    onChange={(event) =>
+                                        form.setData('name', event.target.value)
+                                    }
                                 />
                                 <InputError message={form.errors.name} />
                             </div>
@@ -87,13 +89,18 @@ export default function ServicesCreate({ defaultCurrency, customers }: Props) {
                             <div className="grid gap-2">
                                 <Label htmlFor="description">
                                     Description{' '}
-                                    <span className="text-muted-foreground">(optional)</span>
+                                    <span className="text-muted-foreground">
+                                        (optional)
+                                    </span>
                                 </Label>
                                 <Textarea
                                     id="description"
                                     value={form.data.description}
                                     onChange={(event) =>
-                                        form.setData('description', event.target.value)
+                                        form.setData(
+                                            'description',
+                                            event.target.value,
+                                        )
                                     }
                                 />
                                 <InputError message={form.errors.description} />
@@ -101,7 +108,9 @@ export default function ServicesCreate({ defaultCurrency, customers }: Props) {
 
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="grid gap-2">
-                                    <Label htmlFor="default_price">Default price</Label>
+                                    <Label htmlFor="default_price">
+                                        Default price
+                                    </Label>
                                     <Input
                                         id="default_price"
                                         type="number"
@@ -110,10 +119,15 @@ export default function ServicesCreate({ defaultCurrency, customers }: Props) {
                                         required
                                         value={form.data.default_price}
                                         onChange={(event) =>
-                                            form.setData('default_price', event.target.value)
+                                            form.setData(
+                                                'default_price',
+                                                event.target.value,
+                                            )
                                         }
                                     />
-                                    <InputError message={form.errors.default_price} />
+                                    <InputError
+                                        message={form.errors.default_price}
+                                    />
                                 </div>
 
                                 <div className="grid gap-2">
@@ -131,13 +145,17 @@ export default function ServicesCreate({ defaultCurrency, customers }: Props) {
                                             )
                                         }
                                     />
-                                    <InputError message={form.errors.currency} />
+                                    <InputError
+                                        message={form.errors.currency}
+                                    />
                                 </div>
                             </div>
 
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="grid gap-2">
-                                    <Label htmlFor="default_tax_rate">Tax rate (%)</Label>
+                                    <Label htmlFor="default_tax_rate">
+                                        Tax rate (%)
+                                    </Label>
                                     <Input
                                         id="default_tax_rate"
                                         type="number"
@@ -147,10 +165,15 @@ export default function ServicesCreate({ defaultCurrency, customers }: Props) {
                                         required
                                         value={form.data.default_tax_rate}
                                         onChange={(event) =>
-                                            form.setData('default_tax_rate', event.target.value)
+                                            form.setData(
+                                                'default_tax_rate',
+                                                event.target.value,
+                                            )
                                         }
                                     />
-                                    <InputError message={form.errors.default_tax_rate} />
+                                    <InputError
+                                        message={form.errors.default_tax_rate}
+                                    />
                                 </div>
 
                                 <div className="grid gap-2">
@@ -163,7 +186,9 @@ export default function ServicesCreate({ defaultCurrency, customers }: Props) {
                                         step="1"
                                         min="1"
                                         required
-                                        value={form.data.estimated_duration_minutes}
+                                        value={
+                                            form.data.estimated_duration_minutes
+                                        }
                                         onChange={(event) =>
                                             form.setData(
                                                 'estimated_duration_minutes',
@@ -172,7 +197,10 @@ export default function ServicesCreate({ defaultCurrency, customers }: Props) {
                                         }
                                     />
                                     <InputError
-                                        message={form.errors.estimated_duration_minutes}
+                                        message={
+                                            form.errors
+                                                .estimated_duration_minutes
+                                        }
                                     />
                                 </div>
                             </div>
@@ -182,10 +210,15 @@ export default function ServicesCreate({ defaultCurrency, customers }: Props) {
                                     id="is_active"
                                     checked={form.data.is_active}
                                     onCheckedChange={(checked) =>
-                                        form.setData('is_active', checked === true)
+                                        form.setData(
+                                            'is_active',
+                                            checked === true,
+                                        )
                                     }
                                 />
-                                <Label htmlFor="is_active">Active as soon as it's created</Label>
+                                <Label htmlFor="is_active">
+                                    Active as soon as it's created
+                                </Label>
                             </div>
                         </form>
                     </CardContent>
@@ -203,12 +236,17 @@ export default function ServicesCreate({ defaultCurrency, customers }: Props) {
                                     name="visibility"
                                     className="mt-1"
                                     checked={form.data.visibility === 'all'}
-                                    onChange={() => form.setData('visibility', 'all')}
+                                    onChange={() =>
+                                        form.setData('visibility', 'all')
+                                    }
                                 />
                                 <span>
-                                    <span className="block font-medium">All customers</span>
+                                    <span className="block font-medium">
+                                        All customers
+                                    </span>
                                     <span className="block text-sm text-muted-foreground">
-                                        Every customer can see and request this service.
+                                        Every customer can see and request this
+                                        service.
                                     </span>
                                 </span>
                             </label>
@@ -217,13 +255,20 @@ export default function ServicesCreate({ defaultCurrency, customers }: Props) {
                                     type="radio"
                                     name="visibility"
                                     className="mt-1"
-                                    checked={form.data.visibility === 'specific'}
-                                    onChange={() => form.setData('visibility', 'specific')}
+                                    checked={
+                                        form.data.visibility === 'specific'
+                                    }
+                                    onChange={() =>
+                                        form.setData('visibility', 'specific')
+                                    }
                                 />
                                 <span>
-                                    <span className="block font-medium">Specific customers</span>
+                                    <span className="block font-medium">
+                                        Specific customers
+                                    </span>
                                     <span className="block text-sm text-muted-foreground">
-                                        Only the customers you pick below can see this service.
+                                        Only the customers you pick below can
+                                        see this service.
                                     </span>
                                 </span>
                             </label>
@@ -245,22 +290,34 @@ export default function ServicesCreate({ defaultCurrency, customers }: Props) {
                                                 className="flex items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-accent"
                                             >
                                                 <Checkbox
-                                                    checked={form.data.customer_ids.includes(customer.id)}
-                                                    onCheckedChange={() => toggleCustomer(customer.id)}
+                                                    checked={form.data.customer_ids.includes(
+                                                        customer.id,
+                                                    )}
+                                                    onCheckedChange={() =>
+                                                        toggleCustomer(
+                                                            customer.id,
+                                                        )
+                                                    }
                                                 />
                                                 {customer.name}
                                             </label>
                                         ))}
                                     </div>
                                 )}
-                                <InputError message={form.errors.customer_ids} />
+                                <InputError
+                                    message={form.errors.customer_ids}
+                                />
                             </div>
                         )}
                     </CardContent>
                 </Card>
 
                 <div className="flex items-center gap-4">
-                    <Button type="button" disabled={form.processing} onClick={submit}>
+                    <Button
+                        type="button"
+                        disabled={form.processing}
+                        onClick={submit}
+                    >
                         {form.processing && <Spinner />}
                         Create service
                     </Button>

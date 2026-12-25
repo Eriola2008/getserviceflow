@@ -23,17 +23,17 @@ Permettre à une entreprise pilote de gérer un cycle de travail complet, de bou
 
 ## 2. Modules inclus dans le MVP V1
 
-| # | Module | Fonctionnalités |
-|---|---|---|
-| 1 | Dashboard | Interventions à venir / terminées / en retard, clients actifs, factures en retard |
-| 2 | Customers | Créer, consulter, modifier, archiver, rechercher un client |
-| 3 | Contrats / Services | Catalogue de prestations, contrats avec récurrence (une fois / quotidien / hebdomadaire / mensuel) |
-| 4 | Planning / Interventions | Création, affectation d'employés, statuts, vue jour/semaine, filtres |
-| 5 | Employés | Membres de l'organisation, rôle, missions assignées |
-| 6 | Checklists & Rapports | Checklist de contrôle, notes, photos, soumission de rapport |
-| 7 | Factures | Création, statut, suivi manuel du paiement (aucun encaissement en ligne) |
-| 8 | Notifications | Canal interne uniquement (en base, affiché dans l'app) |
-| 9 | PWA | Installable, page hors-ligne, ressources statiques en cache |
+| #   | Module                   | Fonctionnalités                                                                                    |
+| --- | ------------------------ | -------------------------------------------------------------------------------------------------- |
+| 1   | Dashboard                | Interventions à venir / terminées / en retard, clients actifs, factures en retard                  |
+| 2   | Customers                | Créer, consulter, modifier, archiver, rechercher un client                                         |
+| 3   | Contrats / Services      | Catalogue de prestations, contrats avec récurrence (une fois / quotidien / hebdomadaire / mensuel) |
+| 4   | Planning / Interventions | Création, affectation d'employés, statuts, vue jour/semaine, filtres                               |
+| 5   | Employés                 | Membres de l'organisation, rôle, missions assignées                                                |
+| 6   | Checklists & Rapports    | Checklist de contrôle, notes, photos, soumission de rapport                                        |
+| 7   | Factures                 | Création, statut, suivi manuel du paiement (aucun encaissement en ligne)                           |
+| 8   | Notifications            | Canal interne uniquement (en base, affiché dans l'app)                                             |
+| 9   | PWA                      | Installable, page hors-ligne, ressources statiques en cache                                        |
 
 ## 3. Explicitement exclu du MVP V1
 
@@ -70,6 +70,7 @@ Ces exclusions protègent le budget et la vitesse de validation. Elles seront r�
 Avant d'investir dans le développement complet, le besoin doit être confirmé auprès d'entreprises réelles :
 
 **Questions à poser :**
+
 1. Comment organisez-vous actuellement vos interventions ?
 2. Comment attribuez-vous les missions aux employés ?
 3. Comment savez-vous qu'une mission est terminée ?
@@ -80,6 +81,7 @@ Avant d'investir dans le développement complet, le besoin doit être confirmé 
 8. Qu'aimeriez-vous améliorer dans votre organisation ?
 
 **Critères de validation :**
+
 - Au moins 8 entretiens avec des entreprises pertinentes.
 - Identification d'au moins 3 problèmes récurrents confirmés.
 - Au moins 2 entreprises intéressées par un essai pilote.
@@ -87,6 +89,7 @@ Avant d'investir dans le développement complet, le besoin doit être confirmé 
 ## 6. Définition de « terminé » (Definition of Done)
 
 Une fonctionnalité n'est considérée comme terminée que si :
+
 - Le code est écrit, testé (Pest), et fonctionne en conditions réelles (pas seulement dans le navigateur du développeur).
 - Les validations et autorisations sont vérifiées côté serveur.
 - Les tests d'isolation multi-tenant passent si la fonctionnalité touche à des données d'organisation.

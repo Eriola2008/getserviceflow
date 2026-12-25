@@ -20,7 +20,10 @@ import { formatCalendarDate } from '@/lib/datetime';
 import { formatMoney } from '@/lib/currency';
 import type { Invoice, PaymentProof } from '@/types';
 
-const STATUS_VARIANTS: Record<PaymentProof['status'], 'warning' | 'success' | 'destructive'> = {
+const STATUS_VARIANTS: Record<
+    PaymentProof['status'],
+    'warning' | 'success' | 'destructive'
+> = {
     pending: 'warning',
     approved: 'success',
     declined: 'destructive',
@@ -72,22 +75,37 @@ export function PaymentProofsCard({ invoice }: { invoice: Invoice }) {
             </CardHeader>
             <CardContent className="space-y-3">
                 {proofs.map((proof) => (
-                    <div key={proof.id} className="rounded-lg border p-4" data-test={`payment-proof-${proof.id}`}>
+                    <div
+                        key={proof.id}
+                        className="rounded-lg border p-4"
+                        data-test={`payment-proof-${proof.id}`}
+                    >
                         <div className="flex flex-wrap items-start justify-between gap-3">
                             <div>
                                 <p className="font-medium">
-                                    {formatMoney(proof.amount, invoice.currency)} — {proof.payment_method_label}
+                                    {formatMoney(
+                                        proof.amount,
+                                        invoice.currency,
+                                    )}{' '}
+                                    — {proof.payment_method_label}
                                 </p>
                                 <p className="text-sm text-muted-foreground">
-                                    Submitted by {proof.submitted_by ?? 'unknown'}
-                                    {proof.submitted_by_type === 'employee' ? ' (team member, cash)' : ''} on{' '}
-                                    {formatCalendarDate(proof.created_at)}
+                                    Submitted by{' '}
+                                    {proof.submitted_by ?? 'unknown'}
+                                    {proof.submitted_by_type === 'employee'
+                                        ? ' (team member, cash)'
+                                        : ''}{' '}
+                                    on {formatCalendarDate(proof.created_at)}
                                 </p>
                                 {proof.payment_reference && (
-                                    <p className="text-sm text-muted-foreground">Reference: {proof.payment_reference}</p>
+                                    <p className="text-sm text-muted-foreground">
+                                        Reference: {proof.payment_reference}
+                                    </p>
                                 )}
                             </div>
-                            <Badge variant={STATUS_VARIANTS[proof.status]}>{proof.status_label}</Badge>
+                            <Badge variant={STATUS_VARIANTS[proof.status]}>
+                                {proof.status_label}
+                            </Badge>
                         </div>
 
                         {proof.photo_url && (
@@ -97,13 +115,20 @@ export function PaymentProofsCard({ invoice }: { invoice: Invoice }) {
                                 rel="noopener noreferrer"
                                 className="mt-3 inline-block overflow-hidden rounded-lg border"
                             >
-                                <img src={proof.photo_url} alt="Payment proof" className="h-32 w-auto object-cover" />
+                                <img
+                                    src={proof.photo_url}
+                                    alt="Payment proof"
+                                    className="h-32 w-auto object-cover"
+                                />
                             </a>
                         )}
 
-                        {proof.status === 'declined' && proof.decline_reason && (
-                            <p className="mt-2 text-sm text-destructive">Declined: {proof.decline_reason}</p>
-                        )}
+                        {proof.status === 'declined' &&
+                            proof.decline_reason && (
+                                <p className="mt-2 text-sm text-destructive">
+                                    Declined: {proof.decline_reason}
+                                </p>
+                            )}
 
                         {proof.can.review && (
                             <div className="mt-3 flex items-center gap-2">
@@ -132,13 +157,16 @@ export function PaymentProofsCard({ invoice }: { invoice: Invoice }) {
                 ))}
             </CardContent>
 
-            <Dialog open={declining !== null} onOpenChange={(open) => !open && setDeclining(null)}>
+            <Dialog
+                open={declining !== null}
+                onOpenChange={(open) => !open && setDeclining(null)}
+            >
                 <DialogContent>
                     <DialogHeader>
                         <DialogTitle>Decline this payment proof?</DialogTitle>
                         <DialogDescription>
-                            The invoice goes back to its previous status and the customer is notified with
-                            your reason.
+                            The invoice goes back to its previous status and the
+                            customer is notified with your reason.
                         </DialogDescription>
                     </DialogHeader>
                     <Textarea

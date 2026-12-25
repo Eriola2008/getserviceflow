@@ -91,7 +91,9 @@ const TIMELINE_STEPS: { status: string; label: string }[] = [
  * it displays identically to `in_progress` until validated, at which point it jumps straight to
  * `completed` (and only then does the client get notified).
  */
-function clientDisplayStatus(status: AppointmentStatusValue): AppointmentStatusValue {
+function clientDisplayStatus(
+    status: AppointmentStatusValue,
+): AppointmentStatusValue {
     return status === 'awaiting_validation' ? 'in_progress' : status;
 }
 
@@ -109,12 +111,19 @@ export default function ClientAppointmentShow({ appointment }: Props) {
     usePoll(15000, { only: ['appointment'] });
 
     const displayStatus = clientDisplayStatus(appointment.status);
-    const currentStepIndex = TIMELINE_STEPS.findIndex((step) => step.status === displayStatus);
-    const isCancelledOrNoShow = appointment.status === 'cancelled' || appointment.status === 'no_show';
+    const currentStepIndex = TIMELINE_STEPS.findIndex(
+        (step) => step.status === displayStatus,
+    );
+    const isCancelledOrNoShow =
+        appointment.status === 'cancelled' || appointment.status === 'no_show';
 
     function submitConfirm() {
         setProcessing(true);
-        router.post(confirm(appointment.id).url, {}, { preserveScroll: true, onFinish: () => setProcessing(false) });
+        router.post(
+            confirm(appointment.id).url,
+            {},
+            { preserveScroll: true, onFinish: () => setProcessing(false) },
+        );
     }
 
     function submitReschedule() {
@@ -181,7 +190,10 @@ export default function ClientAppointmentShow({ appointment }: Props) {
                                 {appointment.service_name ?? appointment.title}
                             </h1>
                             <p className="text-sm text-muted-foreground">
-                                {formatJobCardDateTime(appointment.scheduled_start_at, timezone)}
+                                {formatJobCardDateTime(
+                                    appointment.scheduled_start_at,
+                                    timezone,
+                                )}
                             </p>
                         </div>
                         <AppointmentStatusBadge status={displayStatus} />
@@ -193,7 +205,10 @@ export default function ClientAppointmentShow({ appointment }: Props) {
                         <CardContent className="p-5">
                             <div className="flex items-center">
                                 {TIMELINE_STEPS.map((step, index) => (
-                                    <div key={step.status} className="flex flex-1 items-center last:flex-none">
+                                    <div
+                                        key={step.status}
+                                        className="flex flex-1 items-center last:flex-none"
+                                    >
                                         <div className="flex flex-col items-center gap-1.5">
                                             <div
                                                 className={
@@ -205,7 +220,9 @@ export default function ClientAppointmentShow({ appointment }: Props) {
                                                 {index < currentStepIndex ? (
                                                     <CheckCircle2 className="size-4" />
                                                 ) : (
-                                                    <span className="text-xs font-medium">{index + 1}</span>
+                                                    <span className="text-xs font-medium">
+                                                        {index + 1}
+                                                    </span>
                                                 )}
                                             </div>
                                             <span className="max-w-16 text-center text-[11px] text-muted-foreground">
@@ -231,7 +248,35 @@ export default function ClientAppointmentShow({ appointment }: Props) {
                 {isCancelledOrNoShow && appointment.cancellation_reason && (
                     <Card className="rounded-2xl border-border shadow-sm">
                         <CardContent className="p-4 text-sm text-muted-foreground">
-                            Cancellation reason: {appointment.cancellation_reason}
+                            Cancellation reason:{' '}
+                            {appointment.cancellation_reason}
+                        </CardContent>
+                    </Card>
+                )}
+
+                {appointment.status === 'in_progress' &&
+                    appointment.started_at && (
+                        <Card className="rounded-2xl border-border shadow-sm">
+                            <CardContent className="flex items-center justify-between p-4">
+                                <span className="text-sm text-muted-foreground">
+                                    Work in progress — elapsed time
+                                </span>
+                                <LiveChronometer
+                                    startedAt={appointment.started_at}
+                                />
+                            </CardContent>
+                        </Card>
+                    )}
+
+                {appointment.actual_duration_minutes !== null && (
+                    <Card className="rounded-2xl border-border shadow-sm">
+                        <CardContent className="flex items-center justify-between p-4">
+                            <span className="text-sm text-muted-foreground">
+                                Actual duration
+                            </span>
+                            <span className="font-semibold text-foreground">
+                                {appointment.actual_duration_minutes} min
+                            </span>
                         </CardContent>
                     </Card>
                 )}
@@ -241,11 +286,17 @@ export default function ClientAppointmentShow({ appointment }: Props) {
                         {appointment.assigned_member && (
                             <div className="flex items-center gap-3">
                                 <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-medium text-primary">
-                                    {appointment.assigned_member.charAt(0).toUpperCase()}
+                                    {appointment.assigned_member
+                                        .charAt(0)
+                                        .toUpperCase()}
                                 </div>
                                 <div>
-                                    <p className="text-sm font-medium">{appointment.assigned_member}</p>
-                                    <p className="text-xs text-muted-foreground">Assigned to your job</p>
+                                    <p className="text-sm font-medium">
+                                        {appointment.assigned_member}
+                                    </p>
+                                    <p className="text-xs text-muted-foreground">
+                                        Assigned to your job
+                                    </p>
                                 </div>
                             </div>
                         )}
@@ -271,8 +322,12 @@ export default function ClientAppointmentShow({ appointment }: Props) {
 
                         {appointment.description && (
                             <div>
-                                <p className="text-xs font-medium text-muted-foreground">Notes</p>
-                                <p className="text-sm">{appointment.description}</p>
+                                <p className="text-xs font-medium text-muted-foreground">
+                                    Notes
+                                </p>
+                                <p className="text-sm">
+                                    {appointment.description}
+                                </p>
                             </div>
                         )}
                     </CardContent>
@@ -287,13 +342,23 @@ export default function ClientAppointmentShow({ appointment }: Props) {
                             {appointment.photos.map((photo) => (
                                 <a
                                     key={photo.id}
-                                    href={appointmentRoutes.photos.show({ appointment: appointment.id, photo: photo.id }).url}
+                                    href={
+                                        appointmentRoutes.photos.show({
+                                            appointment: appointment.id,
+                                            photo: photo.id,
+                                        }).url
+                                    }
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="group relative block aspect-square overflow-hidden rounded-lg border"
                                 >
                                     <img
-                                        src={appointmentRoutes.photos.show({ appointment: appointment.id, photo: photo.id }).url}
+                                        src={
+                                            appointmentRoutes.photos.show({
+                                                appointment: appointment.id,
+                                                photo: photo.id,
+                                            }).url
+                                        }
                                         alt={photo.photo_type ?? 'Job photo'}
                                         className="size-full object-cover transition-transform group-hover:scale-105"
                                     />
@@ -311,7 +376,11 @@ export default function ClientAppointmentShow({ appointment }: Props) {
                 <Card className="rounded-2xl border-border shadow-sm">
                     <CardHeader className="flex flex-row items-center justify-between">
                         <CardTitle className="text-base">Messages</CardTitle>
-                        <Button variant="outline" size="sm" onClick={() => setMessaging(true)}>
+                        <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => setMessaging(true)}
+                        >
                             <MessageCircle />
                             Message the team
                         </Button>
@@ -319,14 +388,24 @@ export default function ClientAppointmentShow({ appointment }: Props) {
                     {appointment.messages.length > 0 && (
                         <CardContent className="space-y-3">
                             {appointment.messages.map((message) => (
-                                <div key={message.id} className="rounded-lg border p-3 text-sm">
+                                <div
+                                    key={message.id}
+                                    className="rounded-lg border p-3 text-sm"
+                                >
                                     <div className="flex items-center justify-between gap-2">
-                                        <span className="font-medium">{message.author_name}</span>
+                                        <span className="font-medium">
+                                            {message.author_name}
+                                        </span>
                                         <span className="text-xs text-muted-foreground">
-                                            {formatJobCardDateTime(message.created_at, timezone)}
+                                            {formatJobCardDateTime(
+                                                message.created_at,
+                                                timezone,
+                                            )}
                                         </span>
                                     </div>
-                                    <p className="mt-1 text-muted-foreground">{message.body}</p>
+                                    <p className="mt-1 text-muted-foreground">
+                                        {message.body}
+                                    </p>
                                 </div>
                             ))}
                         </CardContent>
@@ -339,15 +418,24 @@ export default function ClientAppointmentShow({ appointment }: Props) {
                     </CardHeader>
                     <CardContent>
                         {appointment.status_history.length === 0 ? (
-                            <p className="text-sm text-muted-foreground">No changes recorded.</p>
+                            <p className="text-sm text-muted-foreground">
+                                No changes recorded.
+                            </p>
                         ) : (
                             <ol className="space-y-2 text-sm">
                                 {appointment.status_history.map((entry) => (
-                                    <li key={entry.id} className="text-muted-foreground">
+                                    <li
+                                        key={entry.id}
+                                        className="text-muted-foreground"
+                                    >
                                         <span className="font-medium text-foreground">
                                             {entry.new_status.replace('_', ' ')}
                                         </span>{' '}
-                                        — {formatJobCardDateTime(entry.created_at, timezone)}
+                                        —{' '}
+                                        {formatJobCardDateTime(
+                                            entry.created_at,
+                                            timezone,
+                                        )}
                                     </li>
                                 ))}
                             </ol>
@@ -355,22 +443,33 @@ export default function ClientAppointmentShow({ appointment }: Props) {
                     </CardContent>
                 </Card>
 
-                {(appointment.can.confirm || appointment.can.requestReschedule || appointment.can.requestCancellation) && (
+                {(appointment.can.confirm ||
+                    appointment.can.requestReschedule ||
+                    appointment.can.requestCancellation) && (
                     <div className="flex flex-wrap gap-2 pb-4">
                         {appointment.can.confirm && (
-                            <Button onClick={submitConfirm} disabled={processing}>
+                            <Button
+                                onClick={submitConfirm}
+                                disabled={processing}
+                            >
                                 {processing && <Spinner />}
                                 <CheckCircle2 />
                                 Confirm
                             </Button>
                         )}
                         {appointment.can.requestReschedule && (
-                            <Button variant="outline" onClick={() => setRescheduling(true)}>
+                            <Button
+                                variant="outline"
+                                onClick={() => setRescheduling(true)}
+                            >
                                 Request reschedule
                             </Button>
                         )}
                         {appointment.can.requestCancellation && (
-                            <Button variant="outline" onClick={() => setCancelling(true)}>
+                            <Button
+                                variant="outline"
+                                onClick={() => setCancelling(true)}
+                            >
                                 <XCircle />
                                 Request cancellation
                             </Button>
@@ -384,7 +483,8 @@ export default function ClientAppointmentShow({ appointment }: Props) {
                     <DialogHeader>
                         <DialogTitle>Request a reschedule</DialogTitle>
                         <DialogDescription>
-                            We'll let the team know right away. They'll get back to you to confirm a new time.
+                            We'll let the team know right away. They'll get back
+                            to you to confirm a new time.
                         </DialogDescription>
                     </DialogHeader>
                     <Textarea
@@ -398,7 +498,10 @@ export default function ClientAppointmentShow({ appointment }: Props) {
                                 Back
                             </Button>
                         </DialogClose>
-                        <Button disabled={processing} onClick={submitReschedule}>
+                        <Button
+                            disabled={processing}
+                            onClick={submitReschedule}
+                        >
                             {processing && <Spinner />}
                             Send request
                         </Button>
@@ -411,7 +514,8 @@ export default function ClientAppointmentShow({ appointment }: Props) {
                     <DialogHeader>
                         <DialogTitle>Request a cancellation</DialogTitle>
                         <DialogDescription>
-                            We'll let the team know right away and they'll confirm the cancellation with you.
+                            We'll let the team know right away and they'll
+                            confirm the cancellation with you.
                         </DialogDescription>
                     </DialogHeader>
                     <Textarea
@@ -425,7 +529,11 @@ export default function ClientAppointmentShow({ appointment }: Props) {
                                 Back
                             </Button>
                         </DialogClose>
-                        <Button variant="destructive" disabled={processing} onClick={submitCancellation}>
+                        <Button
+                            variant="destructive"
+                            disabled={processing}
+                            onClick={submitCancellation}
+                        >
                             {processing && <Spinner />}
                             Send request
                         </Button>
@@ -437,7 +545,9 @@ export default function ClientAppointmentShow({ appointment }: Props) {
                 <DialogContent>
                     <DialogHeader>
                         <DialogTitle>Message the team</DialogTitle>
-                        <DialogDescription>They'll be notified right away.</DialogDescription>
+                        <DialogDescription>
+                            They'll be notified right away.
+                        </DialogDescription>
                     </DialogHeader>
                     <Textarea
                         value={messageBody}
@@ -451,7 +561,10 @@ export default function ClientAppointmentShow({ appointment }: Props) {
                                 Back
                             </Button>
                         </DialogClose>
-                        <Button disabled={processing || messageBody.trim() === ''} onClick={submitMessage}>
+                        <Button
+                            disabled={processing || messageBody.trim() === ''}
+                            onClick={submitMessage}
+                        >
                             {processing && <Spinner />}
                             Send
                         </Button>

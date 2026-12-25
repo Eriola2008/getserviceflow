@@ -1,4 +1,10 @@
-import { Facebook, Instagram, Linkedin, Mail, MessageCircle } from 'lucide-react';
+import {
+    Facebook,
+    Instagram,
+    Linkedin,
+    Mail,
+    MessageCircle,
+} from 'lucide-react';
 import SectionEyebrow from '@/components/landing/section-eyebrow';
 
 const CONTACT_METHODS = [
@@ -15,8 +21,16 @@ const CONTACT_METHODS = [
 ];
 
 const SOCIAL_LINKS = [
-    { label: 'Instagram', href: 'https://www.instagram.com/dine_eriola/', icon: Instagram },
-    { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61590504548904', icon: Facebook },
+    {
+        label: 'Instagram',
+        href: 'https://www.instagram.com/dine_eriola/',
+        icon: Instagram,
+    },
+    {
+        label: 'Facebook',
+        href: 'https://www.facebook.com/profile.php?id=61590504548904',
+        icon: Facebook,
+    },
     {
         label: 'LinkedIn',
         href: 'https://www.linkedin.com/in/abiola-odjoulari-romdone-eriola-523b8a457',
@@ -51,8 +65,16 @@ export default function LandingContact() {
                             <a
                                 key={method.label}
                                 href={method.href}
-                                target={method.href.startsWith('http') ? '_blank' : undefined}
-                                rel={method.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                                target={
+                                    method.href.startsWith('http')
+                                        ? '_blank'
+                                        : undefined
+                                }
+                                rel={
+                                    method.href.startsWith('http')
+                                        ? 'noopener noreferrer'
+                                        : undefined
+                                }
                                 className="flex items-center gap-2 text-base font-medium text-foreground transition-colors hover:text-primary"
                             >
                                 <Icon className="size-5 shrink-0" />

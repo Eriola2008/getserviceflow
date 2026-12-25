@@ -6,7 +6,7 @@
 
 ---
 
-*(Contenu source — ancien identifiant de document : 28 — IMPORT_EXPORT_AND_DATA_TRANSFER_SPECIFICATIONS)*
+_(Contenu source — ancien identifiant de document : 28 — IMPORT_EXPORT_AND_DATA_TRANSFER_SPECIFICATIONS)_
 
 Ce document définira entièrement le système d'importation, d'exportation et de transfert des données de ServiceFlow.
 
@@ -45,8 +45,6 @@ Il couvrira notamment :
 
 **Nous continuerons avec le même niveau d'exigence : aucune fonctionnalité métier importante ne devra être oubliée, et chaque document devra être cohérent avec les précédents.**
 
-
-
 Nous passons donc au **document 28 de référence de ServiceFlow**.
 
 L'objectif est de définir un système complet, sécurisé, évolutif et cohérent d'importation, d'exportation et de transfert des données, parfaitement intégré à l'architecture **PWA + Laravel + base de données multi-tenant**.
@@ -65,7 +63,6 @@ Je vais également veiller à la cohérence avec les documents précédents, not
 - Document 27 : File Storage, Document Management and Media Library.
 
 ---
-
 
 **Projet :** ServiceFlow  
 **Catégorie :** Functional and Technical Specifications  
@@ -114,6 +111,7 @@ Chaque opération doit être enregistrée dans l'historique.
 ### 2.4 Transparence
 
 L'utilisateur doit connaître :
+
 - Les données à importer.
 - Les données qui seront exportées.
 - Les erreurs détectées.
@@ -138,22 +136,22 @@ L'architecture doit permettre d'ajouter de nouveaux formats, modules et connecte
 
 Le système sera organisé autour de plusieurs composants.
 
-| Composant | Responsabilité |
-|---|---|
-| Import Manager | Gestion des importations |
-| Export Manager | Gestion des exportations |
-| File Parser | Lecture des fichiers |
-| Data Validator | Validation des données |
-| Field Mapper | Correspondance des colonnes |
-| Duplicate Detector | Détection des doublons |
-| Conflict Resolver | Résolution des conflits |
-| Import Processor | Traitement des importations |
-| Export Processor | Génération des exportations |
-| Transfer Manager | Gestion des transferts |
-| Job Manager | Gestion des traitements asynchrones |
-| History Manager | Historique des opérations |
-| Security Manager | Contrôle des accès |
-| Notification Manager | Notifications des résultats |
+| Composant            | Responsabilité                      |
+| -------------------- | ----------------------------------- |
+| Import Manager       | Gestion des importations            |
+| Export Manager       | Gestion des exportations            |
+| File Parser          | Lecture des fichiers                |
+| Data Validator       | Validation des données              |
+| Field Mapper         | Correspondance des colonnes         |
+| Duplicate Detector   | Détection des doublons              |
+| Conflict Resolver    | Résolution des conflits             |
+| Import Processor     | Traitement des importations         |
+| Export Processor     | Génération des exportations         |
+| Transfer Manager     | Gestion des transferts              |
+| Job Manager          | Gestion des traitements asynchrones |
+| History Manager      | Historique des opérations           |
+| Security Manager     | Contrôle des accès                  |
+| Notification Manager | Notifications des résultats         |
 
 ### 3.1 Architecture technique
 
@@ -384,6 +382,7 @@ Le système pourra importer :
 - Autres formats explicitement pris en charge.
 
 Les fichiers pourront être associés à :
+
 - Un client.
 - Un contact.
 - Un projet.
@@ -480,12 +479,12 @@ Le système analyse automatiquement le fichier.
 
 L'interface affiche :
 
-| Colonne du fichier | Champ ServiceFlow | Correspondance |
-|---|---|---|
-| company_name | Nom du client | Automatique |
-| email | Adresse électronique | Automatique |
-| phone_number | Téléphone | Automatique |
-| location | Adresse | Manuelle |
+| Colonne du fichier | Champ ServiceFlow    | Correspondance |
+| ------------------ | -------------------- | -------------- |
+| company_name       | Nom du client        | Automatique    |
+| email              | Adresse électronique | Automatique    |
+| phone_number       | Téléphone            | Automatique    |
+| location           | Adresse              | Manuelle       |
 
 L'utilisateur peut modifier les correspondances.
 
@@ -559,6 +558,7 @@ La validation devra être réalisée à plusieurs niveaux.
 ## 8.1 Validation structurelle
 
 Vérification :
+
 - Du format.
 - Des colonnes.
 - Des types.
@@ -940,23 +940,23 @@ Un rapport devra indiquer :
 
 Le système devra distinguer plusieurs catégories d'erreurs.
 
-| Code | Description |
-|---|---|
-| INVALID_FILE | Fichier invalide |
-| UNSUPPORTED_FORMAT | Format non pris en charge |
-| INVALID_ENCODING | Encodage incorrect |
-| INVALID_STRUCTURE | Structure incorrecte |
+| Code                   | Description                |
+| ---------------------- | -------------------------- |
+| INVALID_FILE           | Fichier invalide           |
+| UNSUPPORTED_FORMAT     | Format non pris en charge  |
+| INVALID_ENCODING       | Encodage incorrect         |
+| INVALID_STRUCTURE      | Structure incorrecte       |
 | MISSING_REQUIRED_FIELD | Champ obligatoire manquant |
-| INVALID_DATA_TYPE | Type de données invalide |
-| INVALID_RELATION | Relation incorrecte |
-| DUPLICATE_RECORD | Doublon détecté |
-| DATA_CONFLICT | Conflit détecté |
-| PERMISSION_DENIED | Permission insuffisante |
-| TENANT_MISMATCH | Organisation incorrecte |
-| FILE_TOO_LARGE | Fichier trop volumineux |
-| PROCESSING_FAILED | Échec du traitement |
-| EXPORT_FAILED | Échec de l'exportation |
-| TIMEOUT | Délai dépassé |
+| INVALID_DATA_TYPE      | Type de données invalide   |
+| INVALID_RELATION       | Relation incorrecte        |
+| DUPLICATE_RECORD       | Doublon détecté            |
+| DATA_CONFLICT          | Conflit détecté            |
+| PERMISSION_DENIED      | Permission insuffisante    |
+| TENANT_MISMATCH        | Organisation incorrecte    |
+| FILE_TOO_LARGE         | Fichier trop volumineux    |
+| PROCESSING_FAILED      | Échec du traitement        |
+| EXPORT_FAILED          | Échec de l'exportation     |
+| TIMEOUT                | Délai dépassé              |
 
 Chaque erreur devra contenir :
 
@@ -1204,53 +1204,53 @@ Préfixe proposé :
 
 ### 22.1 Importations
 
-| Méthode | Endpoint | Fonction |
-|---|---|---|
-| POST | /imports | Créer une importation |
-| POST | /imports/upload | Téléverser un fichier |
-| GET | /imports | Liste des importations |
-| GET | /imports/{id} | Détails |
-| POST | /imports/{id}/analyze | Analyser |
-| POST | /imports/{id}/mapping | Configurer les champs |
-| POST | /imports/{id}/validate | Valider |
-| GET | /imports/{id}/preview | Prévisualiser |
-| POST | /imports/{id}/execute | Exécuter |
-| POST | /imports/{id}/cancel | Annuler |
-| POST | /imports/{id}/retry | Relancer si autorisé |
-| GET | /imports/{id}/report | Rapport |
+| Méthode | Endpoint               | Fonction               |
+| ------- | ---------------------- | ---------------------- |
+| POST    | /imports               | Créer une importation  |
+| POST    | /imports/upload        | Téléverser un fichier  |
+| GET     | /imports               | Liste des importations |
+| GET     | /imports/{id}          | Détails                |
+| POST    | /imports/{id}/analyze  | Analyser               |
+| POST    | /imports/{id}/mapping  | Configurer les champs  |
+| POST    | /imports/{id}/validate | Valider                |
+| GET     | /imports/{id}/preview  | Prévisualiser          |
+| POST    | /imports/{id}/execute  | Exécuter               |
+| POST    | /imports/{id}/cancel   | Annuler                |
+| POST    | /imports/{id}/retry    | Relancer si autorisé   |
+| GET     | /imports/{id}/report   | Rapport                |
 
 ### 22.2 Exportations
 
-| Méthode | Endpoint | Fonction |
-|---|---|---|
-| POST | /exports | Créer une exportation |
-| GET | /exports | Liste |
-| GET | /exports/{id} | Détails |
-| POST | /exports/{id}/execute | Exécuter |
-| GET | /exports/{id}/status | Statut |
-| GET | /exports/{id}/download | Télécharger |
-| POST | /exports/{id}/cancel | Annuler |
+| Méthode | Endpoint               | Fonction              |
+| ------- | ---------------------- | --------------------- |
+| POST    | /exports               | Créer une exportation |
+| GET     | /exports               | Liste                 |
+| GET     | /exports/{id}          | Détails               |
+| POST    | /exports/{id}/execute  | Exécuter              |
+| GET     | /exports/{id}/status   | Statut                |
+| GET     | /exports/{id}/download | Télécharger           |
+| POST    | /exports/{id}/cancel   | Annuler               |
 
 ### 22.3 Modèles
 
-| Méthode | Endpoint | Fonction |
-|---|---|---|
-| GET | /templates | Liste |
-| POST | /templates | Créer |
-| GET | /templates/{id} | Détails |
-| PUT | /templates/{id} | Modifier |
-| DELETE | /templates/{id} | Supprimer |
+| Méthode | Endpoint        | Fonction  |
+| ------- | --------------- | --------- |
+| GET     | /templates      | Liste     |
+| POST    | /templates      | Créer     |
+| GET     | /templates/{id} | Détails   |
+| PUT     | /templates/{id} | Modifier  |
+| DELETE  | /templates/{id} | Supprimer |
 
 ### 22.4 Transferts
 
-| Méthode | Endpoint | Fonction |
-|---|---|---|
-| POST | /transfers | Créer un transfert |
-| GET | /transfers | Historique |
-| GET | /transfers/{id} | Détails |
-| POST | /transfers/{id}/validate | Valider |
-| POST | /transfers/{id}/execute | Exécuter |
-| POST | /transfers/{id}/cancel | Annuler |
+| Méthode | Endpoint                 | Fonction           |
+| ------- | ------------------------ | ------------------ |
+| POST    | /transfers               | Créer un transfert |
+| GET     | /transfers               | Historique         |
+| GET     | /transfers/{id}          | Détails            |
+| POST    | /transfers/{id}/validate | Valider            |
+| POST    | /transfers/{id}/execute  | Exécuter           |
+| POST    | /transfers/{id}/cancel   | Annuler            |
 
 Tous les endpoints devront être protégés par authentification, autorisation, validation des entrées et contrôle du tenant.
 
@@ -1262,23 +1262,23 @@ Les permissions devront être intégrées au système RBAC du document 20.
 
 Permissions proposées :
 
-| Permission | Fonction |
-|---|---|
-| import.view | Consulter les importations |
-| import.create | Créer une importation |
-| import.execute | Exécuter une importation |
-| import.cancel | Annuler une importation |
-| import.retry | Relancer une importation |
-| import.manage | Administrer les importations |
-| export.view | Consulter les exportations |
-| export.create | Créer une exportation |
-| export.download | Télécharger |
-| export.manage | Administrer les exportations |
-| transfer.view | Consulter les transferts |
-| transfer.create | Créer un transfert |
-| transfer.approve | Approuver un transfert |
-| transfer.execute | Exécuter un transfert |
-| transfer.manage | Administrer les transferts |
+| Permission            | Fonction                                                                  |
+| --------------------- | ------------------------------------------------------------------------- |
+| import.view           | Consulter les importations                                                |
+| import.create         | Créer une importation                                                     |
+| import.execute        | Exécuter une importation                                                  |
+| import.cancel         | Annuler une importation                                                   |
+| import.retry          | Relancer une importation                                                  |
+| import.manage         | Administrer les importations                                              |
+| export.view           | Consulter les exportations                                                |
+| export.create         | Créer une exportation                                                     |
+| export.download       | Télécharger                                                               |
+| export.manage         | Administrer les exportations                                              |
+| transfer.view         | Consulter les transferts                                                  |
+| transfer.create       | Créer un transfert                                                        |
+| transfer.approve      | Approuver un transfert                                                    |
+| transfer.execute      | Exécuter un transfert                                                     |
+| transfer.manage       | Administrer les transferts                                                |
 | transfer.cross_tenant | Autoriser un transfert inter-organisationnel selon les règles de sécurité |
 
 Les permissions devront également tenir compte de l'accès aux modules et aux champs sensibles.
@@ -1435,30 +1435,30 @@ Le présent document propose les tables supplémentaires suivantes.
 
 ## 29.1 import_jobs
 
-| Colonne | Type indicatif |
-|---|---|
-| id | BIGINT |
-| uuid | UUID |
-| organization_id | BIGINT |
-| user_id | BIGINT |
-| module | VARCHAR |
-| file_id | BIGINT |
-| original_filename | VARCHAR |
-| file_format | VARCHAR |
-| status | VARCHAR |
-| total_rows | BIGINT |
-| valid_rows | BIGINT |
-| invalid_rows | BIGINT |
-| duplicate_rows | BIGINT |
-| processed_rows | BIGINT |
-| created_count | BIGINT |
-| updated_count | BIGINT |
-| skipped_count | BIGINT |
-| error_count | BIGINT |
-| started_at | TIMESTAMP |
-| completed_at | TIMESTAMP |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| Colonne           | Type indicatif |
+| ----------------- | -------------- |
+| id                | BIGINT         |
+| uuid              | UUID           |
+| organization_id   | BIGINT         |
+| user_id           | BIGINT         |
+| module            | VARCHAR        |
+| file_id           | BIGINT         |
+| original_filename | VARCHAR        |
+| file_format       | VARCHAR        |
+| status            | VARCHAR        |
+| total_rows        | BIGINT         |
+| valid_rows        | BIGINT         |
+| invalid_rows      | BIGINT         |
+| duplicate_rows    | BIGINT         |
+| processed_rows    | BIGINT         |
+| created_count     | BIGINT         |
+| updated_count     | BIGINT         |
+| skipped_count     | BIGINT         |
+| error_count       | BIGINT         |
+| started_at        | TIMESTAMP      |
+| completed_at      | TIMESTAMP      |
+| created_at        | TIMESTAMP      |
+| updated_at        | TIMESTAMP      |
 
 ## 29.2 import_mappings
 
@@ -1657,13 +1657,13 @@ Le système devra intégrer un moteur de transformation des valeurs importées.
 
 Exemples :
 
-| Donnée source | Transformation | Résultat |
-|---|---|---|
-| france | Normalisation du pays | France |
-| TRUE | Conversion booléenne | true |
-| 1500,50 | Conversion numérique | 1500.50 |
-| 11/12/2026 | Conversion de date | Date normalisée selon le format choisi |
-| completed | Correspondance de statut | Statut ServiceFlow correspondant |
+| Donnée source | Transformation           | Résultat                               |
+| ------------- | ------------------------ | -------------------------------------- |
+| france        | Normalisation du pays    | France                                 |
+| TRUE          | Conversion booléenne     | true                                   |
+| 1500,50       | Conversion numérique     | 1500.50                                |
+| 11/12/2026    | Conversion de date       | Date normalisée selon le format choisi |
+| completed     | Correspondance de statut | Statut ServiceFlow correspondant       |
 
 Transformations autorisées :
 
@@ -1717,6 +1717,7 @@ L'utilisateur pourra importer plusieurs modules dans une même opération de mig
 Exemple :
 
 Un dossier contenant :
+
 - clients.csv ;
 - contacts.csv ;
 - projets.csv ;
@@ -1855,15 +1856,15 @@ Le système devra être conçu pour gérer des volumes importants.
 
 Les objectifs suivants constituent des cibles initiales à valider pendant les tests :
 
-| Opération | Objectif |
-|---|---|
-| Création d'une opération | Moins de 2 secondes |
-| Analyse d'un petit CSV | Moins de 10 secondes |
-| Prévisualisation | Moins de 3 secondes |
-| Affichage de l'historique | Moins de 3 secondes |
-| Mise à jour de progression | Moins de 5 secondes |
-| Téléchargement | Selon taille et connexion |
-| Importation massive | Traitement asynchrone |
+| Opération                  | Objectif                  |
+| -------------------------- | ------------------------- |
+| Création d'une opération   | Moins de 2 secondes       |
+| Analyse d'un petit CSV     | Moins de 10 secondes      |
+| Prévisualisation           | Moins de 3 secondes       |
+| Affichage de l'historique  | Moins de 3 secondes       |
+| Mise à jour de progression | Moins de 5 secondes       |
+| Téléchargement             | Selon taille et connexion |
+| Importation massive        | Traitement asynchrone     |
 
 Ces objectifs devront être mesurés sur une infrastructure représentative de la production.
 
@@ -1964,43 +1965,43 @@ Les règles suivantes devront être respectées dans toute l'application.
 
 Le système sera considéré comme fonctionnel lorsque les conditions suivantes seront satisfaites.
 
-| ID | Critère |
-|---|---|
-| AC-01 | Importation des clients fonctionnelle |
-| AC-02 | Importation des contacts fonctionnelle |
-| AC-03 | Importation des utilisateurs sécurisée |
-| AC-04 | Importation des projets fonctionnelle |
-| AC-05 | Importation des tâches fonctionnelle |
+| ID    | Critère                                            |
+| ----- | -------------------------------------------------- |
+| AC-01 | Importation des clients fonctionnelle              |
+| AC-02 | Importation des contacts fonctionnelle             |
+| AC-03 | Importation des utilisateurs sécurisée             |
+| AC-04 | Importation des projets fonctionnelle              |
+| AC-05 | Importation des tâches fonctionnelle               |
 | AC-06 | Importation des produits et services fonctionnelle |
-| AC-07 | Importation des factures sécurisée |
-| AC-08 | Importation des dépenses fonctionnelle |
-| AC-09 | Importation des fichiers intégrée au document 27 |
-| AC-10 | CSV pris en charge |
-| AC-11 | Excel pris en charge |
-| AC-12 | JSON pris en charge |
-| AC-13 | Correspondance des champs opérationnelle |
-| AC-14 | Prévisualisation fonctionnelle |
-| AC-15 | Validation des données opérationnelle |
-| AC-16 | Détection des doublons opérationnelle |
-| AC-17 | Gestion des conflits opérationnelle |
-| AC-18 | Importation massive opérationnelle |
-| AC-19 | Exportation CSV opérationnelle |
-| AC-20 | Exportation Excel opérationnelle |
-| AC-21 | Exportation PDF opérationnelle |
-| AC-22 | Exportation JSON opérationnelle |
-| AC-23 | Exportation personnalisée disponible |
-| AC-24 | Historique des importations disponible |
-| AC-25 | Historique des exportations disponible |
-| AC-26 | Gestion des erreurs disponible |
-| AC-27 | Traitements asynchrones fonctionnels |
-| AC-28 | Notifications opérationnelles |
-| AC-29 | Permissions intégrées au RBAC |
-| AC-30 | Isolation multi-tenant vérifiée |
-| AC-31 | Téléchargements sécurisés |
-| AC-32 | Gestion des quotas disponible |
-| AC-33 | Sauvegarde et récupération contrôlées |
-| AC-34 | Migration complète documentée |
-| AC-35 | Journalisation intégrée au système d'audit |
+| AC-07 | Importation des factures sécurisée                 |
+| AC-08 | Importation des dépenses fonctionnelle             |
+| AC-09 | Importation des fichiers intégrée au document 27   |
+| AC-10 | CSV pris en charge                                 |
+| AC-11 | Excel pris en charge                               |
+| AC-12 | JSON pris en charge                                |
+| AC-13 | Correspondance des champs opérationnelle           |
+| AC-14 | Prévisualisation fonctionnelle                     |
+| AC-15 | Validation des données opérationnelle              |
+| AC-16 | Détection des doublons opérationnelle              |
+| AC-17 | Gestion des conflits opérationnelle                |
+| AC-18 | Importation massive opérationnelle                 |
+| AC-19 | Exportation CSV opérationnelle                     |
+| AC-20 | Exportation Excel opérationnelle                   |
+| AC-21 | Exportation PDF opérationnelle                     |
+| AC-22 | Exportation JSON opérationnelle                    |
+| AC-23 | Exportation personnalisée disponible               |
+| AC-24 | Historique des importations disponible             |
+| AC-25 | Historique des exportations disponible             |
+| AC-26 | Gestion des erreurs disponible                     |
+| AC-27 | Traitements asynchrones fonctionnels               |
+| AC-28 | Notifications opérationnelles                      |
+| AC-29 | Permissions intégrées au RBAC                      |
+| AC-30 | Isolation multi-tenant vérifiée                    |
+| AC-31 | Téléchargements sécurisés                          |
+| AC-32 | Gestion des quotas disponible                      |
+| AC-33 | Sauvegarde et récupération contrôlées              |
+| AC-34 | Migration complète documentée                      |
+| AC-35 | Journalisation intégrée au système d'audit         |
 
 # 39. DÉPENDANCES AVEC LES AUTRES DOCUMENTS SERVICEFLOW
 
@@ -2008,23 +2009,23 @@ Le document 28 ne fonctionne pas indépendamment.
 
 Il doit respecter les spécifications des autres modules.
 
-| Document | Dépendance |
-|---|---|
-| 01 — Product Vision | Vision générale |
-| 02 — Business Requirements | Exigences métier |
-| 03 — Functional Specifications | Fonctionnalités générales |
-| 04 — User Roles | Rôles |
-| 05 — Permissions | Autorisations |
-| 07 — Technical Architecture | Architecture technique |
+| Document                                 | Dépendance                 |
+| ---------------------------------------- | -------------------------- |
+| 01 — Product Vision                      | Vision générale            |
+| 02 — Business Requirements               | Exigences métier           |
+| 03 — Functional Specifications           | Fonctionnalités générales  |
+| 04 — User Roles                          | Rôles                      |
+| 05 — Permissions                         | Autorisations              |
+| 07 — Technical Architecture              | Architecture technique     |
 | 18 — Onboarding and Company Registration | Création des organisations |
-| 20 — Security and Access Control | Sécurité et RBAC |
-| 21 — Database and Data Model | Structure des données |
-| 22 — API Architecture | Endpoints |
-| 23 — Frontend Architecture | Interface PWA |
-| 24 — Administration Settings | Configuration |
-| 25 — Global Search | Recherche et filtres |
-| 26 — Activity Log and Audit Trail | Traçabilité |
-| 27 — File Storage and Media Library | Gestion des fichiers |
+| 20 — Security and Access Control         | Sécurité et RBAC           |
+| 21 — Database and Data Model             | Structure des données      |
+| 22 — API Architecture                    | Endpoints                  |
+| 23 — Frontend Architecture               | Interface PWA              |
+| 24 — Administration Settings             | Configuration              |
+| 25 — Global Search                       | Recherche et filtres       |
+| 26 — Activity Log and Audit Trail        | Traçabilité                |
+| 27 — File Storage and Media Library      | Gestion des fichiers       |
 
 En cas de conflit entre les spécifications, les règles de sécurité, d'intégrité des données et les règles métier propres aux modules devront prévaloir.
 
@@ -2069,32 +2070,32 @@ L'intelligence artificielle ne devra jamais modifier automatiquement des donnée
 
 Les décisions suivantes constituent la base de référence pour le développement.
 
-| Élément | Décision |
-|---|---|
-| Backend | Laravel |
-| Frontend | PWA |
-| Architecture | Modulaire |
-| Base de données | PostgreSQL 16+ |
-| Multi-tenant | Obligatoire |
-| Traitements asynchrones | Laravel Queues |
-| Cache et files | Redis lorsque nécessaire |
-| Import CSV | Obligatoire |
-| Import Excel | Obligatoire |
-| Import JSON | Obligatoire |
-| Export CSV | Obligatoire |
-| Export Excel | Obligatoire |
-| Export PDF | Obligatoire |
-| Export JSON | Obligatoire |
-| Validation | Multi-niveaux |
-| Détection doublons | Obligatoire |
-| Gestion conflits | Obligatoire |
-| Historique | Obligatoire |
-| Audit | Obligatoire |
-| Permissions | RBAC |
-| Stockage fichiers | Intégration document 27 |
-| Notifications | Intégration système central |
-| Migration complète | Prévue |
-| Connecteurs externes | Évolutivité prévue |
+| Élément                 | Décision                    |
+| ----------------------- | --------------------------- |
+| Backend                 | Laravel                     |
+| Frontend                | PWA                         |
+| Architecture            | Modulaire                   |
+| Base de données         | PostgreSQL 16+              |
+| Multi-tenant            | Obligatoire                 |
+| Traitements asynchrones | Laravel Queues              |
+| Cache et files          | Redis lorsque nécessaire    |
+| Import CSV              | Obligatoire                 |
+| Import Excel            | Obligatoire                 |
+| Import JSON             | Obligatoire                 |
+| Export CSV              | Obligatoire                 |
+| Export Excel            | Obligatoire                 |
+| Export PDF              | Obligatoire                 |
+| Export JSON             | Obligatoire                 |
+| Validation              | Multi-niveaux               |
+| Détection doublons      | Obligatoire                 |
+| Gestion conflits        | Obligatoire                 |
+| Historique              | Obligatoire                 |
+| Audit                   | Obligatoire                 |
+| Permissions             | RBAC                        |
+| Stockage fichiers       | Intégration document 27     |
+| Notifications           | Intégration système central |
+| Migration complète      | Prévue                      |
+| Connecteurs externes    | Évolutivité prévue          |
 
 ---
 
@@ -2129,4 +2130,3 @@ Une attention particulière devra être accordée à la sécurité, à la cohér
 # PROCHAINE ÉTAPE RECOMMANDÉE
 
 Nous pouvons maintenant passer au :
-

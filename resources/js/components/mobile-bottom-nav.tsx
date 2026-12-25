@@ -28,7 +28,7 @@ export function MobileBottomNav() {
     return (
         <nav
             data-test="mobile-bottom-nav"
-            className="glass-panel fixed inset-x-0 bottom-0 z-20 flex rounded-none border-x-0 border-b-0 pb-[env(safe-area-inset-bottom)]"
+            className="fixed inset-x-0 bottom-0 z-20 flex rounded-none glass-panel border-x-0 border-b-0 pb-[env(safe-area-inset-bottom)]"
         >
             {primaryItems.map((item) => {
                 const active = isCurrentUrl(item.href);
@@ -39,7 +39,7 @@ export function MobileBottomNav() {
                         href={item.href}
                         prefetch
                         className={cn(
-                            'press-scale flex min-h-16 flex-1 flex-col items-center justify-center gap-1 text-xs',
+                            'flex min-h-16 flex-1 press-scale flex-col items-center justify-center gap-1 text-xs',
                             active ? 'text-primary' : 'text-muted-foreground',
                         )}
                     >
@@ -49,7 +49,9 @@ export function MobileBottomNav() {
                                 <span className="absolute -top-1 -right-1.5 size-2 rounded-full bg-destructive" />
                             )}
                         </span>
-                        <span className="truncate px-1">{item.shortTitle ?? item.title}</span>
+                        <span className="truncate px-1">
+                            {item.shortTitle ?? item.title}
+                        </span>
                     </Link>
                 );
             })}
@@ -59,7 +61,7 @@ export function MobileBottomNav() {
                     type="button"
                     data-test="mobile-bottom-nav-more"
                     onClick={() => setOpenMobile(true)}
-                    className="press-scale flex min-h-16 flex-1 flex-col items-center justify-center gap-1 text-xs text-muted-foreground"
+                    className="flex min-h-16 flex-1 press-scale flex-col items-center justify-center gap-1 text-xs text-muted-foreground"
                 >
                     <Menu className="size-5" />
                     <span>More</span>

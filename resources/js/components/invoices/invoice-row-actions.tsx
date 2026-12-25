@@ -45,9 +45,7 @@ export function InvoiceRowActions({ invoice }: { invoice: Invoice }) {
                         <Link href={edit(invoice.id)}>
                             <Pencil />
                             <span className="sr-only">
-                                {invoice.status === 'draft'
-                                    ? 'Edit'
-                                    : 'View'}
+                                {invoice.status === 'draft' ? 'Edit' : 'View'}
                             </span>
                         </Link>
                     </Button>
@@ -87,9 +85,8 @@ export function InvoiceRowActions({ invoice }: { invoice: Invoice }) {
                                     Delete this draft invoice?
                                 </DialogTitle>
                                 <DialogDescription>
-                                    This action is permanent. Only drafts can
-                                    be deleted — an issued invoice can never
-                                    be.
+                                    This action is permanent. Only drafts can be
+                                    deleted — an issued invoice can never be.
                                 </DialogDescription>
                             </DialogHeader>
                             <DialogFooter className="gap-2">

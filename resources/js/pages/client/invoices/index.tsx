@@ -68,11 +68,18 @@ function isOverdue(invoice: ClientInvoice): boolean {
     return invoice.due_date !== null && new Date(invoice.due_date) < new Date();
 }
 
-export default function ClientInvoicesIndex({ invoices, paymentDetails }: Props) {
+export default function ClientInvoicesIndex({
+    invoices,
+    paymentDetails,
+}: Props) {
     const hasPaymentDetails = Boolean(
-        paymentDetails.mobile_money_number || paymentDetails.beneficiary_name || paymentDetails.instructions,
+        paymentDetails.mobile_money_number ||
+        paymentDetails.beneficiary_name ||
+        paymentDetails.instructions,
     );
-    const [submittingFor, setSubmittingFor] = useState<ClientInvoice | null>(null);
+    const [submittingFor, setSubmittingFor] = useState<ClientInvoice | null>(
+        null,
+    );
 
     // Correctif de précision (2026-12-25) : une facture nouvellement émise, ou un paiement
     // validé/refusé, doivent apparaître ici sans rechargement manuel.
@@ -118,7 +125,9 @@ export default function ClientInvoicesIndex({ invoices, paymentDetails }: Props)
             <Head title="Invoices" />
 
             <div className="space-y-6">
-                <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">Invoices</h1>
+                <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+                    Invoices
+                </h1>
 
                 {invoices.length === 0 ? (
                     <Card className="rounded-2xl border-dashed border-border shadow-none">
@@ -126,36 +135,59 @@ export default function ClientInvoicesIndex({ invoices, paymentDetails }: Props)
                             <div className="flex size-14 items-center justify-center rounded-full bg-secondary">
                                 <Receipt className="size-7 text-primary" />
                             </div>
-                            <p className="font-bold text-foreground">No invoices yet</p>
+                            <p className="font-bold text-foreground">
+                                No invoices yet
+                            </p>
                         </CardContent>
                     </Card>
                 ) : (
                     <div className="flex flex-col gap-3">
                         {invoices.map((invoice) => {
                             const overdue = isOverdue(invoice);
-                            const unpaid = invoice.status === 'issued' || invoice.status === 'sent';
-                            const pendingVerification = invoice.status === 'payment_pending_verification';
+                            const unpaid =
+                                invoice.status === 'issued' ||
+                                invoice.status === 'sent';
+                            const pendingVerification =
+                                invoice.status ===
+                                'payment_pending_verification';
 
                             return (
-                                <Card key={invoice.id} className="rounded-2xl border-border shadow-sm">
+                                <Card
+                                    key={invoice.id}
+                                    className="rounded-2xl border-border shadow-sm"
+                                >
                                     <CardContent className="space-y-3 p-4">
                                         <div className="flex items-start justify-between gap-3">
                                             <div>
-                                                <p className="font-semibold text-foreground">{invoice.invoice_number}</p>
+                                                <p className="font-semibold text-foreground">
+                                                    {invoice.invoice_number}
+                                                </p>
                                                 <p className="text-sm text-muted-foreground">
                                                     Due{' '}
                                                     {invoice.due_date
-                                                        ? formatCalendarDate(invoice.due_date)
+                                                        ? formatCalendarDate(
+                                                              invoice.due_date,
+                                                          )
                                                         : '—'}
                                                 </p>
                                             </div>
-                                            <InvoiceStatusBadge status={invoice.status} isOverdue={overdue} />
+                                            <InvoiceStatusBadge
+                                                status={invoice.status}
+                                                isOverdue={overdue}
+                                            />
                                         </div>
                                         <div className="flex items-center justify-between">
                                             <span className="text-lg font-bold text-foreground">
-                                                {formatMoney(invoice.total_amount, invoice.currency)}
+                                                {formatMoney(
+                                                    invoice.total_amount,
+                                                    invoice.currency,
+                                                )}
                                             </span>
-                                            <Button variant="outline" size="sm" asChild>
+                                            <Button
+                                                variant="outline"
+                                                size="sm"
+                                                asChild
+                                            >
                                                 <a href={pdf(invoice.id).url}>
                                                     <Download />
                                                     PDF
@@ -164,20 +196,25 @@ export default function ClientInvoicesIndex({ invoices, paymentDetails }: Props)
                                         </div>
                                         {pendingVerification && (
                                             <div className="rounded-lg bg-secondary/60 p-3 text-sm text-muted-foreground">
-                                                We're verifying your payment — we'll let you know as soon as it's
-                                                confirmed.
+                                                We're verifying your payment —
+                                                we'll let you know as soon as
+                                                it's confirmed.
                                             </div>
                                         )}
                                         {unpaid && (
                                             <div className="rounded-lg bg-secondary/60 p-3 text-sm">
                                                 {hasPaymentDetails ? (
                                                     <>
-                                                        <p className="font-medium text-foreground">How to pay</p>
+                                                        <p className="font-medium text-foreground">
+                                                            How to pay
+                                                        </p>
                                                         {paymentDetails.mobile_money_number && (
                                                             <p className="text-muted-foreground">
                                                                 Mobile Money:{' '}
                                                                 <span className="font-medium text-foreground">
-                                                                    {paymentDetails.mobile_money_number}
+                                                                    {
+                                                                        paymentDetails.mobile_money_number
+                                                                    }
                                                                 </span>
                                                             </p>
                                                         )}
@@ -185,25 +222,34 @@ export default function ClientInvoicesIndex({ invoices, paymentDetails }: Props)
                                                             <p className="text-muted-foreground">
                                                                 Beneficiary:{' '}
                                                                 <span className="font-medium text-foreground">
-                                                                    {paymentDetails.beneficiary_name}
+                                                                    {
+                                                                        paymentDetails.beneficiary_name
+                                                                    }
                                                                 </span>
                                                             </p>
                                                         )}
                                                         {paymentDetails.instructions && (
                                                             <p className="mt-1 text-muted-foreground">
-                                                                {paymentDetails.instructions}
+                                                                {
+                                                                    paymentDetails.instructions
+                                                                }
                                                             </p>
                                                         )}
                                                     </>
                                                 ) : (
                                                     <p className="text-muted-foreground">
-                                                        Please contact us to arrange payment.
+                                                        Please contact us to
+                                                        arrange payment.
                                                     </p>
                                                 )}
                                                 <Button
                                                     size="sm"
                                                     className="mt-2"
-                                                    onClick={() => openSubmitDialog(invoice)}
+                                                    onClick={() =>
+                                                        openSubmitDialog(
+                                                            invoice,
+                                                        )
+                                                    }
                                                 >
                                                     <Upload />
                                                     I've paid — submit proof
@@ -226,8 +272,8 @@ export default function ClientInvoicesIndex({ invoices, paymentDetails }: Props)
                     <DialogHeader>
                         <DialogTitle>Submit payment proof</DialogTitle>
                         <DialogDescription>
-                            An owner or manager will review this and confirm your payment. This is not
-                            automatic.
+                            An owner or manager will review this and confirm
+                            your payment. This is not automatic.
                         </DialogDescription>
                     </DialogHeader>
 
@@ -240,7 +286,9 @@ export default function ClientInvoicesIndex({ invoices, paymentDetails }: Props)
                                 step="0.01"
                                 min="0"
                                 value={form.data.amount}
-                                onChange={(event) => form.setData('amount', event.target.value)}
+                                onChange={(event) =>
+                                    form.setData('amount', event.target.value)
+                                }
                             />
                             <InputError message={form.errors.amount} />
                         </div>
@@ -251,23 +299,35 @@ export default function ClientInvoicesIndex({ invoices, paymentDetails }: Props)
                                 id="paid_at"
                                 type="date"
                                 value={form.data.paid_at}
-                                onChange={(event) => form.setData('paid_at', event.target.value)}
+                                onChange={(event) =>
+                                    form.setData('paid_at', event.target.value)
+                                }
                             />
                             <InputError message={form.errors.paid_at} />
                         </div>
 
                         <div className="grid gap-2">
-                            <Label htmlFor="payment_method">Payment method</Label>
+                            <Label htmlFor="payment_method">
+                                Payment method
+                            </Label>
                             <Select
                                 value={form.data.payment_method}
-                                onValueChange={(value) => form.setData('payment_method', value as PaymentMethodValue)}
+                                onValueChange={(value) =>
+                                    form.setData(
+                                        'payment_method',
+                                        value as PaymentMethodValue,
+                                    )
+                                }
                             >
                                 <SelectTrigger id="payment_method">
                                     <SelectValue placeholder="Select a method" />
                                 </SelectTrigger>
                                 <SelectContent>
                                     {PAYMENT_METHODS.map((method) => (
-                                        <SelectItem key={method.value} value={method.value}>
+                                        <SelectItem
+                                            key={method.value}
+                                            value={method.value}
+                                        >
                                             {method.label}
                                         </SelectItem>
                                     ))}
@@ -278,23 +338,40 @@ export default function ClientInvoicesIndex({ invoices, paymentDetails }: Props)
 
                         <div className="grid gap-2">
                             <Label htmlFor="payment_reference">
-                                Reference <span className="text-muted-foreground">(optional)</span>
+                                Reference{' '}
+                                <span className="text-muted-foreground">
+                                    (optional)
+                                </span>
                             </Label>
                             <Input
                                 id="payment_reference"
                                 value={form.data.payment_reference}
-                                onChange={(event) => form.setData('payment_reference', event.target.value)}
+                                onChange={(event) =>
+                                    form.setData(
+                                        'payment_reference',
+                                        event.target.value,
+                                    )
+                                }
                             />
-                            <InputError message={form.errors.payment_reference} />
+                            <InputError
+                                message={form.errors.payment_reference}
+                            />
                         </div>
 
                         <div className="grid gap-2">
-                            <Label htmlFor="photo">Proof (photo or screenshot)</Label>
+                            <Label htmlFor="photo">
+                                Proof (photo or screenshot)
+                            </Label>
                             <Input
                                 id="photo"
                                 type="file"
                                 accept="image/*"
-                                onChange={(event) => form.setData('photo', event.target.files?.[0] ?? null)}
+                                onChange={(event) =>
+                                    form.setData(
+                                        'photo',
+                                        event.target.files?.[0] ?? null,
+                                    )
+                                }
                             />
                             <InputError message={form.errors.photo} />
                         </div>
@@ -306,7 +383,10 @@ export default function ClientInvoicesIndex({ invoices, paymentDetails }: Props)
                                 Back
                             </Button>
                         </DialogClose>
-                        <Button disabled={form.processing} onClick={submitProof}>
+                        <Button
+                            disabled={form.processing}
+                            onClick={submitProof}
+                        >
                             {form.processing && <Spinner />}
                             Submit
                         </Button>

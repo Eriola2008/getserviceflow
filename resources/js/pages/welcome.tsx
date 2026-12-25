@@ -18,7 +18,10 @@ import LandingTeamManagement from '@/components/landing/landing-team-management'
 import LandingTrust from '@/components/landing/landing-trust';
 import LandingWorkflow from '@/components/landing/landing-workflow';
 import ScrollReveal from '@/components/landing/scroll-reveal';
-import { LandingLanguageProvider, useLandingLanguage } from '@/lib/landing-i18n';
+import {
+    LandingLanguageProvider,
+    useLandingLanguage,
+} from '@/lib/landing-i18n';
 
 function WelcomeHead() {
     const { strings } = useLandingLanguage();
@@ -27,7 +30,10 @@ function WelcomeHead() {
         <Head title={strings.meta.title}>
             <meta name="description" content={strings.meta.description} />
             <meta property="og:title" content={strings.meta.title} />
-            <meta property="og:description" content={strings.meta.description} />
+            <meta
+                property="og:description"
+                content={strings.meta.description}
+            />
             <meta property="og:type" content="website" />
         </Head>
     );

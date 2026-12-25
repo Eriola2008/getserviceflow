@@ -118,9 +118,7 @@ export default function InvoicesIndex({ invoices, customers, filters }: Props) {
                             <SelectValue placeholder="Customer" />
                         </SelectTrigger>
                         <SelectContent>
-                            <SelectItem value="all">
-                                All customers
-                            </SelectItem>
+                            <SelectItem value="all">All customers</SelectItem>
                             {customers.map((customer) => (
                                 <SelectItem
                                     key={customer.id}
@@ -211,7 +209,9 @@ export default function InvoicesIndex({ invoices, customers, filters }: Props) {
                                             <TableCell>
                                                 <InvoiceStatusBadge
                                                     status={invoice.status}
-                                                    isOverdue={invoice.is_overdue}
+                                                    isOverdue={
+                                                        invoice.is_overdue
+                                                    }
                                                 />
                                             </TableCell>
                                             <TableCell className="pr-6">
@@ -254,9 +254,7 @@ export default function InvoicesIndex({ invoices, customers, filters }: Props) {
                                                 Issued
                                             </p>
                                             <p>
-                                                {formatDate(
-                                                    invoice.issue_date,
-                                                )}
+                                                {formatDate(invoice.issue_date)}
                                             </p>
                                         </div>
                                         <div>

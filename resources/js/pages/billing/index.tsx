@@ -105,22 +105,35 @@ export default function BillingIndex({
     // Price Paddle (`pri_...`) réellement associé à ce couple formule/durée (ce total EST déjà le
     // simple multiple linéaire du prix mensuel, voir `SubscriptionPlan::renewalPriceUsd()` —
     // aucune remise 3/6 mois réelle n'existe côté Paddle, confirmé 2026-12-22).
-    function totalPriceFor(plan: SubscriptionPlanDefinition, forMonths: RenewalDurationMonths): number {
+    function totalPriceFor(
+        plan: SubscriptionPlanDefinition,
+        forMonths: RenewalDurationMonths,
+    ): number {
         return plan.renewal_prices_usd[String(forMonths)];
     }
 
-    function priceIdFor(plan: SubscriptionPlanDefinition, forMonths: RenewalDurationMonths): string | null {
+    function priceIdFor(
+        plan: SubscriptionPlanDefinition,
+        forMonths: RenewalDurationMonths,
+    ): string | null {
         return paddle.renewal_price_ids[plan.id]?.[String(forMonths)] ?? null;
     }
 
-    function startCheckout(plan: SubscriptionPlanDefinition, forMonths: RenewalDurationMonths) {
+    function startCheckout(
+        plan: SubscriptionPlanDefinition,
+        forMonths: RenewalDurationMonths,
+    ) {
         const priceId = priceIdFor(plan, forMonths);
 
         if (!priceId || !organization) {
             return;
         }
 
-        openCheckout(priceId, { organization_id: organization.id }, paddle.success_url);
+        openCheckout(
+            priceId,
+            { organization_id: organization.id },
+            paddle.success_url,
+        );
     }
 
     // Correction explicite (limites d'employés par formule) : un changement de formule — pas
@@ -130,7 +143,10 @@ export default function BillingIndex({
     // les employés en trop) reste exclusivement côté serveur, au moment du paiement confirmé par
     // webhook (`SyncEmployeeAccessWithPlanLimit`) — ce avertissement est une aide, jamais la seule
     // protection.
-    function handlePlanButtonClick(plan: SubscriptionPlanDefinition, forMonths: RenewalDurationMonths) {
+    function handlePlanButtonClick(
+        plan: SubscriptionPlanDefinition,
+        forMonths: RenewalDurationMonths,
+    ) {
         const isCurrentPlan = plan.id === subscription.plan;
         const wouldExceedLimit =
             !isCurrentPlan &&
@@ -177,8 +193,8 @@ export default function BillingIndex({
             ? daysRemaining < 0
                 ? 'expired'
                 : daysRemaining <= 3
-                    ? 'expiring_soon'
-                    : 'active'
+                  ? 'expiring_soon'
+                  : 'active'
             : null;
 
     const PERIOD_STATUS_LABELS = {
@@ -197,7 +213,8 @@ export default function BillingIndex({
         ? Math.max(
               0,
               Math.ceil(
-                  (new Date(subscription.trial_ends_at).getTime() - Date.now()) /
+                  (new Date(subscription.trial_ends_at).getTime() -
+                      Date.now()) /
                       (1000 * 60 * 60 * 24),
               ),
           )
@@ -217,9 +234,9 @@ export default function BillingIndex({
                     <CardHeader>
                         <CardTitle>ServiceFlow plan</CardTitle>
                         <CardDescription>
-                            All plans are billed by Paddle, our payment
-                            provider and merchant of record. Currency conversion
-                            and tax calculation are handled entirely by Paddle.
+                            All plans are billed by Paddle, our payment provider
+                            and merchant of record. Currency conversion and tax
+                            calculation are handled entirely by Paddle.
                         </CardDescription>
                     </CardHeader>
                     <CardContent className="space-y-4">
@@ -238,7 +255,14 @@ export default function BillingIndex({
                                 <Badge variant="outline">Sandbox mode</Badge>
                             )}
                             {periodDisplayStatus && (
-                                <Badge variant={PERIOD_STATUS_VARIANTS[periodDisplayStatus]} data-test="billing-period-status">
+                                <Badge
+                                    variant={
+                                        PERIOD_STATUS_VARIANTS[
+                                            periodDisplayStatus
+                                        ]
+                                    }
+                                    data-test="billing-period-status"
+                                >
                                     {PERIOD_STATUS_LABELS[periodDisplayStatus]}
                                 </Badge>
                             )}
@@ -248,49 +272,82 @@ export default function BillingIndex({
                             2026-12-24) : `display_period_*` retombe sur les dates d'essai tant
                             qu'aucun paiement réel n'a eu lieu, jamais masqué pendant le trial
                             comme l'étaient `current_period_start`/`current_period_end` seuls. */}
-                        {subscription.display_period_start && subscription.display_period_end && (
-                            <dl
-                                className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm sm:grid-cols-4"
-                                data-test="billing-period-details"
-                            >
-                                <div>
-                                    <dt className="text-muted-foreground">Start date</dt>
-                                    <dd className="font-medium">{formatOrgDate(subscription.display_period_start, timezone)}</dd>
-                                </div>
-                                <div>
-                                    <dt className="text-muted-foreground">Expiration date</dt>
-                                    <dd className="font-medium">{formatOrgDate(subscription.display_period_end, timezone)}</dd>
-                                </div>
-                                <div>
-                                    <dt className="text-muted-foreground">Days remaining</dt>
-                                    <dd className="font-medium">
-                                        {subscription.display_days_remaining !== null
-                                            ? Math.max(0, subscription.display_days_remaining)
-                                            : '—'}
-                                    </dd>
-                                </div>
-                                <div>
-                                    <dt className="text-muted-foreground">Status</dt>
-                                    <dd className="font-medium">{periodDisplayStatus ? PERIOD_STATUS_LABELS[periodDisplayStatus] : STATUS_LABELS[subscription.status]}</dd>
-                                </div>
-                            </dl>
-                        )}
+                        {subscription.display_period_start &&
+                            subscription.display_period_end && (
+                                <dl
+                                    className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm sm:grid-cols-4"
+                                    data-test="billing-period-details"
+                                >
+                                    <div>
+                                        <dt className="text-muted-foreground">
+                                            Start date
+                                        </dt>
+                                        <dd className="font-medium">
+                                            {formatOrgDate(
+                                                subscription.display_period_start,
+                                                timezone,
+                                            )}
+                                        </dd>
+                                    </div>
+                                    <div>
+                                        <dt className="text-muted-foreground">
+                                            Expiration date
+                                        </dt>
+                                        <dd className="font-medium">
+                                            {formatOrgDate(
+                                                subscription.display_period_end,
+                                                timezone,
+                                            )}
+                                        </dd>
+                                    </div>
+                                    <div>
+                                        <dt className="text-muted-foreground">
+                                            Days remaining
+                                        </dt>
+                                        <dd className="font-medium">
+                                            {subscription.display_days_remaining !==
+                                            null
+                                                ? Math.max(
+                                                      0,
+                                                      subscription.display_days_remaining,
+                                                  )
+                                                : '—'}
+                                        </dd>
+                                    </div>
+                                    <div>
+                                        <dt className="text-muted-foreground">
+                                            Status
+                                        </dt>
+                                        <dd className="font-medium">
+                                            {periodDisplayStatus
+                                                ? PERIOD_STATUS_LABELS[
+                                                      periodDisplayStatus
+                                                  ]
+                                                : STATUS_LABELS[
+                                                      subscription.status
+                                                  ]}
+                                        </dd>
+                                    </div>
+                                </dl>
+                            )}
 
                         {subscription.is_trialing && (
                             <p className="flex items-start gap-2 rounded-md border border-dashed border-info/30 bg-info/5 p-3 text-sm text-muted-foreground">
                                 <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-info" />
-                                {trialDaysLeft} day{trialDaysLeft === 1 ? '' : 's'}{' '}
-                                left in your free trial on the {currentPlan?.label ?? subscription.plan} plan.
-                                Pay any time below to lock in your plan — your trial
-                                continues until it ends or you pay.
+                                {trialDaysLeft} day
+                                {trialDaysLeft === 1 ? '' : 's'} left in your
+                                free trial on the{' '}
+                                {currentPlan?.label ?? subscription.plan} plan.
+                                Pay any time below to lock in your plan — your
+                                trial continues until it ends or you pay.
                             </p>
                         )}
 
                         {subscription.is_trial_expired && (
                             <p className="flex items-start gap-2 rounded-md border border-dashed border-destructive/30 bg-destructive/5 p-3 text-sm text-muted-foreground">
                                 <TriangleAlert className="mt-0.5 size-4 shrink-0 text-destructive" />
-                                Your free trial has ended. Pay below to unlock your
-                                account — your clients, jobs, invoices and
+                                Your free trial has ended. Pay below to unlock
+                                your account — your clients, jobs, invoices and
                                 all your other data are safe and have not been
                                 deleted.
                             </p>
@@ -300,21 +357,25 @@ export default function BillingIndex({
                             <p className="flex items-center gap-2 text-sm text-muted-foreground">
                                 <CheckCircle2 className="size-4 text-success" />
                                 Your subscription is active. Thank you for using
-                                ServiceFlow. You can pay in advance any time below
-                                — your remaining days are never lost.
+                                ServiceFlow. You can pay in advance any time
+                                below — your remaining days are never lost.
                             </p>
                         )}
 
-                        {(subscription.status === 'past_due' || subscription.status === 'paused') && (
+                        {(subscription.status === 'past_due' ||
+                            subscription.status === 'paused') && (
                             <p className="flex items-start gap-2 rounded-md border border-dashed p-3 text-sm text-muted-foreground">
                                 <TriangleAlert className="mt-0.5 size-4 shrink-0 text-destructive" />
-                                There's a problem with your last payment. Pay below
-                                to reactivate your subscription.
+                                There's a problem with your last payment. Pay
+                                below to reactivate your subscription.
                             </p>
                         )}
 
                         {manageSubscriptionUrl && (
-                            <ManageSubscriptionLink url={manageSubscriptionUrl} label="Manage subscription" />
+                            <ManageSubscriptionLink
+                                url={manageSubscriptionUrl}
+                                label="Manage subscription"
+                            />
                         )}
                     </CardContent>
                 </Card>
@@ -329,14 +390,15 @@ export default function BillingIndex({
                         <p className="text-sm text-muted-foreground">
                             {paddle.ready ? (
                                 <>
-                                    You'll be redirected to Paddle's secure checkout —
-                                    we never see or store your card details, and any
-                                    plan change is only applied once Paddle confirms
-                                    the payment to our server. Billing renews
-                                    automatically every {months} month
-                                    {months === 1 ? '' : 's'} at the price shown until
-                                    you cancel — you can manage or cancel anytime
-                                    once your subscription is active.
+                                    You'll be redirected to Paddle's secure
+                                    checkout — we never see or store your card
+                                    details, and any plan change is only applied
+                                    once Paddle confirms the payment to our
+                                    server. Billing renews automatically every{' '}
+                                    {months} month
+                                    {months === 1 ? '' : 's'} at the price shown
+                                    until you cancel — you can manage or cancel
+                                    anytime once your subscription is active.
                                 </>
                             ) : (
                                 'Compare the 3 plans and pick the one that fits — online payment is being set up and will be available shortly.'
@@ -348,7 +410,11 @@ export default function BillingIndex({
                                     key={duration}
                                     type="button"
                                     size="sm"
-                                    variant={months === duration ? 'default' : 'outline'}
+                                    variant={
+                                        months === duration
+                                            ? 'default'
+                                            : 'outline'
+                                    }
                                     onClick={() => setMonths(duration)}
                                     data-test={`billing-duration-${duration}`}
                                 >
@@ -379,21 +445,30 @@ export default function BillingIndex({
                                     key={plan.id}
                                     variant="panel"
                                     className={cn(
-                                        'animate-fade-in-up flex flex-col transition-transform duration-300 hover:-translate-y-1',
+                                        'flex animate-fade-in-up flex-col transition-transform duration-300 hover:-translate-y-1',
                                         isCurrentPlan
                                             ? 'border-primary ring-1 ring-primary'
-                                            : plan.is_most_popular && 'border-success/40 shadow-md',
+                                            : plan.is_most_popular &&
+                                                  'border-success/40 shadow-md',
                                     )}
-                                    style={{ animationDelay: `${index * 90}ms` }}
+                                    style={{
+                                        animationDelay: `${index * 90}ms`,
+                                    }}
                                     data-test={`billing-plan-${plan.id}`}
                                 >
                                     <CardHeader>
                                         <CardTitle className="flex items-center justify-between text-base">
                                             {plan.label}
                                             {isCurrentPlan ? (
-                                                <Badge variant="success">Current plan</Badge>
+                                                <Badge variant="success">
+                                                    Current plan
+                                                </Badge>
                                             ) : (
-                                                plan.is_most_popular && <Badge variant="outline">Most popular</Badge>
+                                                plan.is_most_popular && (
+                                                    <Badge variant="outline">
+                                                        Most popular
+                                                    </Badge>
+                                                )
                                             )}
                                         </CardTitle>
                                         <CardDescription>
@@ -413,25 +488,35 @@ export default function BillingIndex({
                                                     {formatUsdPrice(total)}
                                                 </span>
                                                 <span className="text-sm text-muted-foreground">
-                                                    total / {months} month{months === 1 ? '' : 's'}
+                                                    total / {months} month
+                                                    {months === 1 ? '' : 's'}
                                                 </span>
                                             </div>
                                             {months !== 1 && (
                                                 <p className="text-xs text-muted-foreground">
-                                                    ({formatUsdPrice(perMonth)} / month)
+                                                    ({formatUsdPrice(perMonth)}{' '}
+                                                    / month)
                                                 </p>
                                             )}
                                         </div>
 
                                         <ul className="flex flex-1 flex-col gap-2 text-sm">
                                             {features.included.map((label) => (
-                                                <li key={label} className="flex items-start gap-2">
+                                                <li
+                                                    key={label}
+                                                    className="flex items-start gap-2"
+                                                >
                                                     <Check className="mt-0.5 size-4 shrink-0 text-success" />
-                                                    <span className="text-foreground">{label}</span>
+                                                    <span className="text-foreground">
+                                                        {label}
+                                                    </span>
                                                 </li>
                                             ))}
                                             {features.excluded.map((label) => (
-                                                <li key={label} className="flex items-start gap-2 text-muted-foreground">
+                                                <li
+                                                    key={label}
+                                                    className="flex items-start gap-2 text-muted-foreground"
+                                                >
                                                     <X className="mt-0.5 size-4 shrink-0" />
                                                     <span>{label}</span>
                                                 </li>
@@ -441,13 +526,24 @@ export default function BillingIndex({
                                     <CardFooter>
                                         <Button
                                             className="w-full transition-all duration-300 hover:scale-[1.03] hover:shadow-glow"
-                                            variant={isCurrentPlan ? 'outline' : 'default'}
-                                            onClick={() => handlePlanButtonClick(plan, months)}
+                                            variant={
+                                                isCurrentPlan
+                                                    ? 'outline'
+                                                    : 'default'
+                                            }
+                                            onClick={() =>
+                                                handlePlanButtonClick(
+                                                    plan,
+                                                    months,
+                                                )
+                                            }
                                             disabled={!paddle.ready || !isReady}
                                             data-test={`billing-choose-${plan.id}`}
                                         >
                                             <CreditCard />
-                                            {paddle.ready ? buttonLabel(plan) : 'Payment coming soon'}
+                                            {paddle.ready
+                                                ? buttonLabel(plan)
+                                                : 'Payment coming soon'}
                                         </Button>
                                     </CardFooter>
                                 </Card>
@@ -469,17 +565,31 @@ export default function BillingIndex({
                         </DialogTitle>
                         <DialogDescription>
                             To switch to the {pendingSwitch?.plan.label} plan at{' '}
-                            {pendingSwitch && formatUsdPrice(totalPriceFor(pendingSwitch.plan, pendingSwitch.months))}{' '}
-                            ({pendingSwitch?.months} month{pendingSwitch?.months === 1 ? '' : 's'}), you must
-                            first remove employees to keep only {pendingSwitch?.plan.employee_limit}, or
-                            stay on your current plan.
+                            {pendingSwitch &&
+                                formatUsdPrice(
+                                    totalPriceFor(
+                                        pendingSwitch.plan,
+                                        pendingSwitch.months,
+                                    ),
+                                )}{' '}
+                            ({pendingSwitch?.months} month
+                            {pendingSwitch?.months === 1 ? '' : 's'}), you must
+                            first remove employees to keep only{' '}
+                            {pendingSwitch?.plan.employee_limit}, or stay on
+                            your current plan.
                         </DialogDescription>
                     </DialogHeader>
 
                     <DialogFooter className="flex-col gap-2 sm:flex-col">
                         <div className="flex w-full flex-col gap-2 sm:flex-row">
-                            <Button asChild variant="outline" className="flex-1">
-                                <Link href={collaborators()}>Remove employees</Link>
+                            <Button
+                                asChild
+                                variant="outline"
+                                className="flex-1"
+                            >
+                                <Link href={collaborators()}>
+                                    Remove employees
+                                </Link>
                             </Button>
                             <Button
                                 variant="default"

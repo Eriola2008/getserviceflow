@@ -27,7 +27,6 @@ Il couvrira notamment :
 
 **Ce document sera essentiel pour rendre ServiceFlow extensible et capable de s'intégrer à l'écosystème logiciel des entreprises.**
 
-
 Nous passons maintenant au **document 32 de ServiceFlow**.
 
 Ce document est particulièrement important, car il définit le modèle économique de ServiceFlow, la manière dont les entreprises paieront pour utiliser la plateforme et la façon dont le système contrôlera automatiquement leurs droits d'accès.
@@ -35,4 +34,3 @@ Ce document est particulièrement important, car il définit le modèle économi
 Je vais le structurer comme un véritable document de spécifications techniques et fonctionnelles, destiné à guider directement le développement avec **Laravel et PWA**.
 
 Voici le document de référence.
-

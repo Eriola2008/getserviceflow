@@ -29,7 +29,10 @@ export default function CustomersCreate({ duplicateWarning }: Props) {
     });
 
     function submit(confirmDuplicate: boolean) {
-        form.transform((data) => ({ ...data, confirm_duplicate: confirmDuplicate }));
+        form.transform((data) => ({
+            ...data,
+            confirm_duplicate: confirmDuplicate,
+        }));
         form.post(CustomerController.store.url(), { preserveScroll: true });
     }
 
@@ -59,7 +62,9 @@ export default function CustomersCreate({ duplicateWarning }: Props) {
                                     required
                                     autoFocus
                                     value={form.data.name}
-                                    onChange={(event) => form.setData('name', event.target.value)}
+                                    onChange={(event) =>
+                                        form.setData('name', event.target.value)
+                                    }
                                 />
                                 <InputError message={form.errors.name} />
                             </div>
@@ -67,30 +72,45 @@ export default function CustomersCreate({ duplicateWarning }: Props) {
                             <div className="grid gap-2">
                                 <Label htmlFor="email">
                                     Email{' '}
-                                    <span className="text-muted-foreground">(optional)</span>
+                                    <span className="text-muted-foreground">
+                                        (optional)
+                                    </span>
                                 </Label>
                                 <Input
                                     id="email"
                                     type="email"
                                     value={form.data.email}
-                                    onChange={(event) => form.setData('email', event.target.value)}
+                                    onChange={(event) =>
+                                        form.setData(
+                                            'email',
+                                            event.target.value,
+                                        )
+                                    }
                                 />
                                 <InputError message={form.errors.email} />
                                 <p className="text-sm text-muted-foreground">
-                                    If provided, the customer automatically receives an email
-                                    invitation to set up their own client portal account.
+                                    If provided, the customer automatically
+                                    receives an email invitation to set up their
+                                    own client portal account.
                                 </p>
                             </div>
 
                             <div className="grid gap-2">
                                 <Label htmlFor="phone">
                                     Phone{' '}
-                                    <span className="text-muted-foreground">(optional)</span>
+                                    <span className="text-muted-foreground">
+                                        (optional)
+                                    </span>
                                 </Label>
                                 <Input
                                     id="phone"
                                     value={form.data.phone}
-                                    onChange={(event) => form.setData('phone', event.target.value)}
+                                    onChange={(event) =>
+                                        form.setData(
+                                            'phone',
+                                            event.target.value,
+                                        )
+                                    }
                                 />
                                 <InputError message={form.errors.phone} />
                             </div>
@@ -98,12 +118,19 @@ export default function CustomersCreate({ duplicateWarning }: Props) {
                             <div className="grid gap-2">
                                 <Label htmlFor="address">
                                     Address{' '}
-                                    <span className="text-muted-foreground">(optional)</span>
+                                    <span className="text-muted-foreground">
+                                        (optional)
+                                    </span>
                                 </Label>
                                 <Input
                                     id="address"
                                     value={form.data.address}
-                                    onChange={(event) => form.setData('address', event.target.value)}
+                                    onChange={(event) =>
+                                        form.setData(
+                                            'address',
+                                            event.target.value,
+                                        )
+                                    }
                                 />
                                 <InputError message={form.errors.address} />
                             </div>
@@ -111,12 +138,19 @@ export default function CustomersCreate({ duplicateWarning }: Props) {
                             <div className="grid gap-2">
                                 <Label htmlFor="notes">
                                     Internal notes{' '}
-                                    <span className="text-muted-foreground">(optional)</span>
+                                    <span className="text-muted-foreground">
+                                        (optional)
+                                    </span>
                                 </Label>
                                 <Textarea
                                     id="notes"
                                     value={form.data.notes}
-                                    onChange={(event) => form.setData('notes', event.target.value)}
+                                    onChange={(event) =>
+                                        form.setData(
+                                            'notes',
+                                            event.target.value,
+                                        )
+                                    }
                                 />
                                 <InputError message={form.errors.notes} />
                             </div>
@@ -136,43 +170,56 @@ export default function CustomersCreate({ duplicateWarning }: Props) {
                                     htmlFor="photo_consent"
                                     className="font-normal text-muted-foreground"
                                 >
-                                    I authorize before/after photos of
-                                    cleaned areas to be taken, to verify the
-                                    work performed.
+                                    I authorize before/after photos of cleaned
+                                    areas to be taken, to verify the work
+                                    performed.
                                 </Label>
                             </div>
 
-                            {duplicateWarning && duplicateWarning.matches.length > 0 && (
-                                <Alert className="border-warning/40 bg-warning/5">
-                                    <TriangleAlert className="text-warning" />
-                                    <AlertTitle>Potential duplicate customer</AlertTitle>
-                                    <AlertDescription>
-                                        <p>
-                                            An existing customer shares the same email or phone number:
-                                        </p>
-                                        <ul className="list-inside list-disc">
-                                            {duplicateWarning.matches.map((match) => (
-                                                <li key={match.id}>
-                                                    {match.name} ({match.customer_number})
-                                                </li>
-                                            ))}
-                                        </ul>
-                                        <Button
-                                            type="button"
-                                            variant="outline"
-                                            size="sm"
-                                            className="mt-2"
-                                            disabled={form.processing}
-                                            onClick={() => submit(true)}
-                                        >
-                                            Create anyway
-                                        </Button>
-                                    </AlertDescription>
-                                </Alert>
-                            )}
+                            {duplicateWarning &&
+                                duplicateWarning.matches.length > 0 && (
+                                    <Alert className="border-warning/40 bg-warning/5">
+                                        <TriangleAlert className="text-warning" />
+                                        <AlertTitle>
+                                            Potential duplicate customer
+                                        </AlertTitle>
+                                        <AlertDescription>
+                                            <p>
+                                                An existing customer shares the
+                                                same email or phone number:
+                                            </p>
+                                            <ul className="list-inside list-disc">
+                                                {duplicateWarning.matches.map(
+                                                    (match) => (
+                                                        <li key={match.id}>
+                                                            {match.name} (
+                                                            {
+                                                                match.customer_number
+                                                            }
+                                                            )
+                                                        </li>
+                                                    ),
+                                                )}
+                                            </ul>
+                                            <Button
+                                                type="button"
+                                                variant="outline"
+                                                size="sm"
+                                                className="mt-2"
+                                                disabled={form.processing}
+                                                onClick={() => submit(true)}
+                                            >
+                                                Create anyway
+                                            </Button>
+                                        </AlertDescription>
+                                    </Alert>
+                                )}
 
                             <div className="flex items-center gap-4">
-                                <Button type="submit" disabled={form.processing}>
+                                <Button
+                                    type="submit"
+                                    disabled={form.processing}
+                                >
                                     {form.processing && <Spinner />}
                                     Create customer
                                 </Button>

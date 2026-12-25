@@ -32,7 +32,6 @@ type Props = {
     members: AppointmentMemberOption[];
 };
 
-
 export default function AppointmentsEdit({ appointment, members }: Props) {
     const timezone = useOrganizationTimezone();
     const { organization } = usePage().props;
@@ -41,7 +40,11 @@ export default function AppointmentsEdit({ appointment, members }: Props) {
     // ajustement de prix doivent apparaître ici sans rechargement manuel.
     usePoll(15000, { only: ['appointment'] });
 
-    const form = useForm<{ title: string; description: string; address: string }>({
+    const form = useForm<{
+        title: string;
+        description: string;
+        address: string;
+    }>({
         title: appointment.title,
         description: appointment.description ?? '',
         address: appointment.address ?? '',
@@ -68,13 +71,18 @@ export default function AppointmentsEdit({ appointment, members }: Props) {
 
                 <div className="flex flex-wrap items-center gap-2">
                     <AppointmentTransitionActions appointment={appointment} />
-                    {appointment.status === 'completed' && organization?.canManageInvoices && (
-                        <Button size="sm" variant="outline" asChild>
-                            <Link href={createInvoice({ query: { appointment: appointment.id } })}>
-                                Create invoice
-                            </Link>
-                        </Button>
-                    )}
+                    {appointment.status === 'completed' &&
+                        organization?.canManageInvoices && (
+                            <Button size="sm" variant="outline" asChild>
+                                <Link
+                                    href={createInvoice({
+                                        query: { appointment: appointment.id },
+                                    })}
+                                >
+                                    Create invoice
+                                </Link>
+                            </Button>
+                        )}
                 </div>
 
                 {appointment.status === 'cancelled' &&
@@ -155,9 +163,7 @@ export default function AppointmentsEdit({ appointment, members }: Props) {
                         >
                             <Card>
                                 <CardHeader>
-                                    <CardTitle>
-                                        General information
-                                    </CardTitle>
+                                    <CardTitle>General information</CardTitle>
                                 </CardHeader>
                                 <CardContent className="space-y-4">
                                     <div className="grid gap-2">
@@ -277,15 +283,19 @@ export default function AppointmentsEdit({ appointment, members }: Props) {
                                         </div>
                                         <div>
                                             <dt className="text-muted-foreground">
-                                                {appointment.status === 'in_progress'
+                                                {appointment.status ===
+                                                'in_progress'
                                                     ? 'Elapsed time'
                                                     : 'Actual duration'}
                                             </dt>
                                             <dd>
-                                                {appointment.status === 'in_progress' &&
+                                                {appointment.status ===
+                                                    'in_progress' &&
                                                 appointment.started_at ? (
                                                     <LiveChronometer
-                                                        startedAt={appointment.started_at}
+                                                        startedAt={
+                                                            appointment.started_at
+                                                        }
                                                     />
                                                 ) : appointment.actual_duration_minutes !==
                                                   null ? (
@@ -367,9 +377,7 @@ export default function AppointmentsEdit({ appointment, members }: Props) {
 
                         <Card>
                             <CardHeader className="flex flex-row items-center justify-between gap-3">
-                                <CardTitle>
-                                    Job reports
-                                </CardTitle>
+                                <CardTitle>Job reports</CardTitle>
                                 {appointment.can.submitReport && (
                                     <Button size="sm" asChild>
                                         <Link

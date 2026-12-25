@@ -10,7 +10,11 @@ export function formatPlanLimit(limit: number | null): string {
 /**
  * "{used} / {limit} {noun}" or "{used} {noun} (unlimited)" when `limit` is `null`.
  */
-export function formatPlanUsage(used: number, limit: number | null, noun: string): string {
+export function formatPlanUsage(
+    used: number,
+    limit: number | null,
+    noun: string,
+): string {
     return limit === null
         ? `${used} ${noun} (unlimited)`
         : `${used} / ${limit} ${noun}`;

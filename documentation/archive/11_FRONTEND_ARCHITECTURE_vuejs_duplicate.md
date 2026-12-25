@@ -33,7 +33,6 @@ Il couvrira notamment :
 
 L'objectif est de disposer d'une documentation suffisamment précise pour que les développeurs puissent construire ServiceFlow sans devoir improviser l'architecture au fur et à mesure.
 
-
 Nous passons donc au **document 23 de référence de ServiceFlow**.
 
 Ce document est particulièrement important : il définira la manière dont les utilisateurs interagiront quotidiennement avec ServiceFlow, sur ordinateur, tablette et smartphone.
@@ -56,7 +55,7 @@ L'objectif est de garantir une interface moderne, professionnelle, cohérente, �
 **Backend :** Laravel REST API  
 **Frontend :** Application web moderne  
 **Type de plateforme :** SaaS multi-tenant  
-**Support :** Mobile, tablette et ordinateur  
+**Support :** Mobile, tablette et ordinateur
 
 ---
 
@@ -133,22 +132,22 @@ Le frontend communiquera avec Laravel exclusivement à travers les API autorisé
 
 Stack technique recommandée :
 
-| Technologie | Utilisation |
-|---|---|
-| Vue.js 3 | Framework frontend |
-| TypeScript | Typage et fiabilité |
-| Vite | Build et développement |
-| Vue Router | Navigation |
-| Pinia | Gestion des états globaux |
+| Technologie             | Utilisation                                  |
+| ----------------------- | -------------------------------------------- |
+| Vue.js 3                | Framework frontend                           |
+| TypeScript              | Typage et fiabilité                          |
+| Vite                    | Build et développement                       |
+| Vue Router              | Navigation                                   |
+| Pinia                   | Gestion des états globaux                    |
 | TanStack Query pour Vue | Cache et synchronisation des données serveur |
-| Tailwind CSS | Styles |
-| PrimeVue | Composants d'interface |
-| Axios | Communication HTTP |
-| VeeValidate | Gestion des formulaires |
-| Zod | Validation des données |
-| Chart.js | Graphiques et statistiques |
-| Lucide Icons | Icônes |
-| Workbox | Gestion du Service Worker |
+| Tailwind CSS            | Styles                                       |
+| PrimeVue                | Composants d'interface                       |
+| Axios                   | Communication HTTP                           |
+| VeeValidate             | Gestion des formulaires                      |
+| Zod                     | Validation des données                       |
+| Chart.js                | Graphiques et statistiques                   |
+| Lucide Icons            | Icônes                                       |
+| Workbox                 | Gestion du Service Worker                    |
 
 Les versions exactes des dépendances devront être fixées dans le fichier de verrouillage du projet.
 
@@ -392,6 +391,7 @@ Les menus pourront contenir des sous-menus.
 Exemple :
 
 Gestion commerciale
+
 - Clients.
 - Services.
 - Devis.
@@ -399,12 +399,14 @@ Gestion commerciale
 - Paiements.
 
 Gestion opérationnelle
+
 - Rendez-vous.
 - Tâches.
 - Projets.
 - Employés.
 
 Administration
+
 - Utilisateurs.
 - Rôles.
 - Permissions.
@@ -576,19 +578,19 @@ ServiceFlow devra adopter une identité :
 
 Palette initiale recommandée :
 
-| Élément | Couleur |
-|---|---|
-| Couleur primaire | #2563EB |
+| Élément            | Couleur |
+| ------------------ | ------- |
+| Couleur primaire   | #2563EB |
 | Couleur secondaire | #0F172A |
-| Succès | #16A34A |
-| Avertissement | #F59E0B |
-| Erreur | #DC2626 |
-| Information | #0891B2 |
-| Fond principal | #F8FAFC |
-| Fond secondaire | #F1F5F9 |
-| Texte principal | #0F172A |
-| Texte secondaire | #64748B |
-| Bordures | #E2E8F0 |
+| Succès             | #16A34A |
+| Avertissement      | #F59E0B |
+| Erreur             | #DC2626 |
+| Information        | #0891B2 |
+| Fond principal     | #F8FAFC |
+| Fond secondaire    | #F1F5F9 |
+| Texte principal    | #0F172A |
+| Texte secondaire   | #64748B |
+| Bordures           | #E2E8F0 |
 
 Les couleurs devront être centralisées dans les variables du système graphique.
 
@@ -718,14 +720,14 @@ Les colonnes devront être adaptées au module concerné.
 
 Exemple pour les clients :
 
-| Colonne | Description |
-|---|---|
-| Client | Nom du client |
-| Contact | Email ou téléphone |
-| Entreprise | Organisation éventuelle |
-| Date de création | Date d'inscription |
-| Statut | État du client |
-| Actions | Voir, modifier, supprimer |
+| Colonne          | Description               |
+| ---------------- | ------------------------- |
+| Client           | Nom du client             |
+| Contact          | Email ou téléphone        |
+| Entreprise       | Organisation éventuelle   |
+| Date de création | Date d'inscription        |
+| Statut           | État du client            |
+| Actions          | Voir, modifier, supprimer |
 
 ## 12.2 Recherche
 
@@ -768,13 +770,13 @@ Le frontend devra utiliser une approche Mobile First.
 
 ## 14.1 Breakpoints
 
-| Appareil | Largeur indicative |
-|---|---|
-| Mobile compact | < 480 px |
-| Mobile large | 480–767 px |
-| Tablette | 768–1023 px |
-| Ordinateur | 1024–1439 px |
-| Grand écran | ≥ 1440 px |
+| Appareil       | Largeur indicative |
+| -------------- | ------------------ |
+| Mobile compact | < 480 px           |
+| Mobile large   | 480–767 px         |
+| Tablette       | 768–1023 px        |
+| Ordinateur     | 1024–1439 px       |
+| Grand écran    | ≥ 1440 px          |
 
 Ces valeurs seront centralisées dans la configuration CSS.
 
@@ -854,16 +856,16 @@ Types d'erreurs :
 
 ## 16.1 Comportement
 
-| Code HTTP | Comportement |
-|---|---|
-| 400 | Afficher une erreur de requête |
-| 401 | Gérer l'authentification ou la session expirée |
-| 403 | Afficher un accès interdit |
-| 404 | Afficher une ressource introuvable |
-| 422 | Afficher les erreurs de validation |
-| 429 | Informer de la limitation des requêtes |
-| 500 | Afficher une erreur serveur générique |
-| 503 | Informer de l'indisponibilité temporaire |
+| Code HTTP | Comportement                                   |
+| --------- | ---------------------------------------------- |
+| 400       | Afficher une erreur de requête                 |
+| 401       | Gérer l'authentification ou la session expirée |
+| 403       | Afficher un accès interdit                     |
+| 404       | Afficher une ressource introuvable             |
+| 422       | Afficher les erreurs de validation             |
+| 429       | Informer de la limitation des requêtes         |
+| 500       | Afficher une erreur serveur générique          |
+| 503       | Informer de l'indisponibilité temporaire       |
 
 Les détails techniques sensibles ne devront jamais être exposés aux utilisateurs.
 
@@ -916,10 +918,10 @@ Exemple conceptuel :
 
 ```json
 {
-  "success": true,
-  "message": "Operation successful",
-  "data": {},
-  "meta": {}
+    "success": true,
+    "message": "Operation successful",
+    "data": {},
+    "meta": {}
 }
 ```
 
@@ -1185,13 +1187,13 @@ La performance devra être prise en compte dès le développement.
 
 Objectifs indicatifs sur les pages principales :
 
-| Indicateur | Objectif |
-|---|---|
-| LCP | ≤ 2,5 secondes |
-| INP | ≤ 200 ms |
-| CLS | ≤ 0,1 |
+| Indicateur         | Objectif                 |
+| ------------------ | ------------------------ |
+| LCP                | ≤ 2,5 secondes           |
+| INP                | ≤ 200 ms                 |
+| CLS                | ≤ 0,1                    |
 | Chargement initial | Optimisé selon le réseau |
-| Navigation interne | Rapide et fluide |
+| Navigation interne | Rapide et fluide         |
 
 Les Core Web Vitals devront être mesurés sur des appareils et connexions représentatifs.
 
@@ -1488,17 +1490,17 @@ Une fonctionnalité frontend sera considérée comme terminée lorsque :
 
 Ce document dépend directement des spécifications précédentes.
 
-| Document | Relation avec le document 23 |
-|---|---|
-| 07 — Technical Architecture | Architecture technique générale |
-| 15 — Integrations | Services externes |
+| Document                    | Relation avec le document 23     |
+| --------------------------- | -------------------------------- |
+| 07 — Technical Architecture | Architecture technique générale  |
+| 15 — Integrations           | Services externes                |
 | 16 — Subscription & Billing | Fonctionnalités selon abonnement |
-| 17 — Super Admin | Interfaces d'administration |
-| 18 — Onboarding | Parcours d'inscription |
-| 19 — Notifications | Notifications frontend |
-| 20 — Security | Sécurité et permissions |
-| 21 — Database & Data Model | Structure des données |
-| 22 — API Architecture | Communication frontend/backend |
+| 17 — Super Admin            | Interfaces d'administration      |
+| 18 — Onboarding             | Parcours d'inscription           |
+| 19 — Notifications          | Notifications frontend           |
+| 20 — Security               | Sécurité et permissions          |
+| 21 — Database & Data Model  | Structure des données            |
+| 22 — API Architecture       | Communication frontend/backend   |
 
 ## 35.1 Dépendance avec le document 21
 
@@ -1588,22 +1590,22 @@ Nous avons maintenant défini les grandes orientations de l'architecture fronten
 
 Quelques décisions techniques importantes sont fixées :
 
-| Élément | Choix retenu |
-|---|---|
-| Architecture | PWA |
-| Framework | Vue.js 3 |
-| Langage | TypeScript |
-| Build | Vite |
-| CSS | Tailwind CSS |
-| Composants UI | PrimeVue |
-| Navigation | Vue Router |
-| États globaux | Pinia |
-| Cache API | TanStack Query |
-| Requêtes HTTP | Axios |
-| Backend | Laravel |
-| Communication | API REST |
-| Fonctionnement hors ligne | Service Worker |
-| Tests | Vitest et Playwright |
+| Élément                   | Choix retenu         |
+| ------------------------- | -------------------- |
+| Architecture              | PWA                  |
+| Framework                 | Vue.js 3             |
+| Langage                   | TypeScript           |
+| Build                     | Vite                 |
+| CSS                       | Tailwind CSS         |
+| Composants UI             | PrimeVue             |
+| Navigation                | Vue Router           |
+| États globaux             | Pinia                |
+| Cache API                 | TanStack Query       |
+| Requêtes HTTP             | Axios                |
+| Backend                   | Laravel              |
+| Communication             | API REST             |
+| Fonctionnement hors ligne | Service Worker       |
+| Tests                     | Vitest et Playwright |
 
 **Une précision technique :** ces choix constituent la stack frontend proposée. Ils devront être confrontés au document 07 pour éviter toute contradiction avec les décisions architecturales déjà prises.
 
@@ -1612,4 +1614,3 @@ Quelques décisions techniques importantes sont fixées :
 Nous avons maintenant **23 grands documents de référence pour ServiceFlow**.
 
 Je recommande de préparer :
-

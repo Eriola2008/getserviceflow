@@ -38,11 +38,15 @@ export default function LandingFeatures() {
         <section id="features" className="border-t bg-muted/30 py-20 sm:py-24">
             <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
                 <div className="max-w-2xl">
-                    <SectionEyebrow icon={Users}>{strings.features.eyebrow}</SectionEyebrow>
+                    <SectionEyebrow icon={Users}>
+                        {strings.features.eyebrow}
+                    </SectionEyebrow>
                     <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
                         {strings.features.title}
                     </h2>
-                    <p className="mt-4 text-lg text-muted-foreground">{strings.features.description}</p>
+                    <p className="mt-4 text-lg text-muted-foreground">
+                        {strings.features.description}
+                    </p>
                 </div>
 
                 <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2">

@@ -61,7 +61,12 @@ const applyTheme = (appearance: Appearance): void => {
 
     document
         .querySelectorAll('meta[name="theme-color"]')
-        .forEach((meta) => meta.setAttribute('content', isDark ? THEME_COLOR_DARK : THEME_COLOR_LIGHT));
+        .forEach((meta) =>
+            meta.setAttribute(
+                'content',
+                isDark ? THEME_COLOR_DARK : THEME_COLOR_LIGHT,
+            ),
+        );
 };
 
 const subscribe = (callback: () => void) => {

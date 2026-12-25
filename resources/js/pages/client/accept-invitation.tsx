@@ -15,7 +15,11 @@ type Props = {
     customerName: string | null;
 };
 
-export default function AcceptCustomerInvitation({ token, valid, customerName }: Props) {
+export default function AcceptCustomerInvitation({
+    token,
+    valid,
+    customerName,
+}: Props) {
     if (!valid) {
         return (
             <>
@@ -23,10 +27,13 @@ export default function AcceptCustomerInvitation({ token, valid, customerName }:
 
                 <Alert variant="destructive">
                     <AlertTriangle />
-                    <AlertTitle>This invitation link is no longer valid</AlertTitle>
+                    <AlertTitle>
+                        This invitation link is no longer valid
+                    </AlertTitle>
                     <AlertDescription>
-                        It may have already been used or expired. Ask the company that invited
-                        you to resend the invitation from your customer record.
+                        It may have already been used or expired. Ask the
+                        company that invited you to resend the invitation from
+                        your customer record.
                     </AlertDescription>
                 </Alert>
 
@@ -43,8 +50,11 @@ export default function AcceptCustomerInvitation({ token, valid, customerName }:
 
             {customerName && (
                 <div className="mb-2 text-center text-sm text-muted-foreground">
-                    Welcome, <span className="font-medium text-foreground">{customerName}</span>.
-                    Choose a password to finish setting up your account.
+                    Welcome,{' '}
+                    <span className="font-medium text-foreground">
+                        {customerName}
+                    </span>
+                    . Choose a password to finish setting up your account.
                 </div>
             )}
 
@@ -71,7 +81,9 @@ export default function AcceptCustomerInvitation({ token, valid, customerName }:
                         </div>
 
                         <div className="grid gap-2">
-                            <Label htmlFor="password_confirmation">Confirm password</Label>
+                            <Label htmlFor="password_confirmation">
+                                Confirm password
+                            </Label>
                             <PasswordInput
                                 id="password_confirmation"
                                 name="password_confirmation"
@@ -79,10 +91,17 @@ export default function AcceptCustomerInvitation({ token, valid, customerName }:
                                 autoComplete="new-password"
                                 placeholder="Repeat your password"
                             />
-                            <InputError message={errors.password_confirmation} />
+                            <InputError
+                                message={errors.password_confirmation}
+                            />
                         </div>
 
-                        <Button type="submit" className="w-full" disabled={processing} data-test="accept-customer-invitation-button">
+                        <Button
+                            type="submit"
+                            className="w-full"
+                            disabled={processing}
+                            data-test="accept-customer-invitation-button"
+                        >
                             {processing && <Spinner />}
                             Activate my account
                         </Button>

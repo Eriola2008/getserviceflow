@@ -3,6 +3,7 @@
 > **Portée :** Schéma de référence **unique et définitif**. Les tables marquées `[V1]` sont à créer dès le MVP. Les tables marquées `[V2]`/`[V3+]` sont documentées mais **ne doivent pas être migrées avant** que le palier correspondant soit validé (voir `01_MVP_SPECIFICATIONS.md`).
 >
 > **Statut :** Remplace et annule les schémas concurrents trouvés dans la documentation source :
+>
 > - Schéma original le plus proche (base de ce document, corrigé) : `archive/08_DATABASE_SCHEMA_FULL_CONCATENATED_ORIGINAL_BACKUP.md` (document source 08)
 > - Schéma ERP rejeté : `archive/08_DATABASE_SCHEMA_erp_scope_rejected.md` (document source 21 — stock/fournisseurs/achats/RH/projets, hors-scope)
 >
@@ -62,6 +63,7 @@ organization_invitations        -- [V1 ajouté Phase 8 : architecture d'invitati
 ```
 
 **Règles de conception de `organization_invitations` :**
+
 - `role` exclut volontairement `owner` par contrainte `CHECK` : aucune invitation ne peut créer de propriétaire — seul `02_TECHNICAL_ARCHITECTURE.md` §6.1 (attribution OWNER au premier utilisateur créateur) permet ce rôle.
 - Le token n'est **jamais stocké en clair** : seul `token_hash` (SHA-256) est persisté. Le token en clair n'existe que dans l'e-mail envoyé, une seule fois.
 - L'index unique partiel empêche deux invitations `pending` simultanées pour la même adresse e-mail (normalisée en minuscules) au sein d'une même organisation — une nouvelle tentative doit réutiliser/réémettre l'invitation existante plutôt que d'en créer une seconde.
@@ -69,6 +71,7 @@ organization_invitations        -- [V1 ajouté Phase 8 : architecture d'invitati
 - La recherche d'une invitation par token lors de l'acceptation s'effectue **hors contexte tenant classique** (la personne qui accepte n'a pas encore d'appartenance) via l'échappatoire système documentée en `02_TECHNICAL_ARCHITECTURE.md` §5.2, jamais par un contournement ad hoc du scope.
 
 > Note RBAC : pas de table `roles`/`permissions`/`role_permissions` en V1 (voir `02_TECHNICAL_ARCHITECTURE.md` §6.3). Un **Super Admin** plateforme est géré dans une table séparée, hors du périmètre multi-tenant :
+
 ```
 platform_admins   -- [V1 minimal requis dès qu'un compte d'exploitation de la plateforme existe]
   id, user_id (FK), status, timestamps
@@ -116,6 +119,7 @@ contract_schedules
 > **Décision Phase 6, point A (devise des services) :** `services.currency` (`CHAR(3)`, ISO 4217) est pré-remplie depuis `organizations.currency` à la création d'un service, modifiable (une organisation peut, de façon rare, cataloguer un service dans une autre devise que la sienne — aucune contrainte ne l'interdit). `contracts.currency` est pré-remplie depuis `services.currency` au moment de la création du contrat, puis indépendante au même titre que `unit_price`/`tax_rate` : une modification ultérieure de `services.currency` n'affecte aucun contrat existant. **Aucune conversion monétaire automatique n'est jamais effectuée** : si un contrat est enregistré dans une devise différente de celle du service, les montants numériques restent ceux saisis par l'utilisateur, sans recalcul — la cohérence entre devise et montant reste sous la responsabilité de l'utilisateur. Détail des règles : `06_BUSINESS_LOGIC.md` §6.5.
 >
 > **Décision Phase 6, point 2 (récurrence) :** structure stricte de `recurrence_rule` selon `frequency`, validée côté serveur (détail complet et règles de validation : `06_BUSINESS_LOGIC.md` §6.7) :
+>
 > ```jsonc
 > // frequency = once
 > { "date": "2026-03-15" }
@@ -129,6 +133,7 @@ contract_schedules
 > // frequency = monthly
 > { "interval": 1, "day_of_month": 31 }
 > ```
+>
 > Aucune clé additionnelle n'est acceptée. `interval` est un entier ≥ 1 (défaut 1 si omis). Pour `monthly`, si le mois cible ne comporte pas `day_of_month`, l'intervention est générée le **dernier jour disponible du mois** (règle fixe, non configurable en V1, validée explicitement) — ex. une règle fixée au 31 devient le 30 avril, ou le 28 (ou 29 en année bissextile) en février. `contract_schedules.start_time` est une heure locale : aucune colonne de fuseau horaire dédiée, le fuseau appliqué est celui d'`organizations.timezone` (cohérent avec la convention « Dates » ci-dessus). `contract_schedules.start_date` ne peut jamais précéder `contracts.start_date` ; `contract_schedules.end_date`, si définie, ne peut jamais dépasser `contracts.end_date` (si celui-ci est défini) et doit être ≥ `start_date`.
 >
 > **Décision Phase 6, point 5 (statuts) :** transitions autorisées et conséquences de chacune : `06_BUSINESS_LOGIC.md` §6.6. `ended` et `cancelled` sont terminaux (aucune transition sortante).
@@ -349,6 +354,7 @@ ON DELETE CASCADE;
 ```
 
 Justification des clauses `ON DELETE` (conservation historique) :
+
 - `contracts → customers` et `contracts → services` : `RESTRICT` — aucun client ni service ne peut être supprimé physiquement tant qu'un contrat le référence. Cohérent avec l'absence de suppression physique déjà établie pour `customers` (Phase 4) et pour `services` (`06_BUSINESS_LOGIC.md` §6.3) : ni l'un ni l'autre n'est jamais réellement supprimé depuis l'interface (seuls l'archivage et la désactivation existent), cette contrainte est donc une garantie défensive au niveau base, jamais sollicitée en usage normal.
 - `contract_schedules → contracts` : `CASCADE` — une règle de récurrence n'a aucune existence indépendante de son contrat, contrairement à la relation contrat/client ou contrat/service qui relie deux ressources métier autonomes. Si un contrat était un jour supprimé physiquement, ses règles de récurrence doivent disparaître avec lui.
 

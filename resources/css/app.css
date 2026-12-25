@@ -167,10 +167,11 @@
     --glass-surface-bg: rgba(30, 41, 59, 0.88);
 
     --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 1px rgba(0, 0, 0, 0.2);
-    --shadow-elevated: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 24px -8px
-        rgba(0, 0, 0, 0.5);
-    --shadow-glow: 0 0 0 1px rgba(20, 184, 166, 0.15), 0 8px 24px -4px
-        rgba(20, 184, 166, 0.3);
+    --shadow-elevated:
+        0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 24px -8px rgba(0, 0, 0, 0.5);
+    --shadow-glow:
+        0 0 0 1px rgba(20, 184, 166, 0.15),
+        0 8px 24px -4px rgba(20, 184, 166, 0.3);
 
     --border: #243247;
     --input: #243247;
@@ -263,10 +264,11 @@
     --glass-surface-bg: rgba(30, 41, 59, 0.88);
 
     --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 1px rgba(0, 0, 0, 0.2);
-    --shadow-elevated: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 24px -8px
-        rgba(0, 0, 0, 0.5);
-    --shadow-glow: 0 0 0 1px rgba(20, 184, 166, 0.15), 0 8px 24px -4px
-        rgba(20, 184, 166, 0.3);
+    --shadow-elevated:
+        0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 24px -8px rgba(0, 0, 0, 0.5);
+    --shadow-glow:
+        0 0 0 1px rgba(20, 184, 166, 0.15),
+        0 8px 24px -4px rgba(20, 184, 166, 0.3);
 
     --border: #243247;
     --input: #243247;
@@ -350,7 +352,9 @@
    rendrait le texte illisible par-dessus un arrière-plan non flouté. Jamais un simple fond uni
    `--card` qui perdrait toute la bordure lumineuse/l'ombre caractéristiques du verre — seule la
    transparence profonde change. */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+@supports not (
+    (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
     .glass-panel {
         background: var(--card);
     }
@@ -401,9 +405,21 @@ body::before {
     z-index: -1;
     pointer-events: none;
     background-image:
-        radial-gradient(38vmax 38vmax at 12% 18%, var(--wash-1), transparent 70%),
-        radial-gradient(42vmax 42vmax at 88% 12%, var(--wash-2), transparent 70%),
-        radial-gradient(46vmax 46vmax at 50% 95%, var(--wash-3), transparent 70%);
+        radial-gradient(
+            38vmax 38vmax at 12% 18%,
+            var(--wash-1),
+            transparent 70%
+        ),
+        radial-gradient(
+            42vmax 42vmax at 88% 12%,
+            var(--wash-2),
+            transparent 70%
+        ),
+        radial-gradient(
+            46vmax 46vmax at 50% 95%,
+            var(--wash-3),
+            transparent 70%
+        );
     animation: drift-background 48s ease-in-out infinite alternate;
     will-change: transform;
 }
@@ -464,7 +480,12 @@ body::before {
         position: absolute;
         inset: 0;
         transform: translateX(-100%);
-        background: linear-gradient(90deg, transparent, oklch(1 0 0 / 0.35), transparent);
+        background: linear-gradient(
+            90deg,
+            transparent,
+            oklch(1 0 0 / 0.35),
+            transparent
+        );
         animation: skeleton-sweep 1.6s ease-in-out infinite;
     }
 }

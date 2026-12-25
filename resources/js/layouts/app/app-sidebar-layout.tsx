@@ -30,13 +30,15 @@ export default function AppSidebarLayout({
                     transition de page fluide sans toucher au contenu lui-même. */}
                 <div
                     key={url}
-                    className="animate-page-in mx-auto w-full max-w-6xl flex-1 px-4 pt-6 pb-24 md:px-8 md:py-8"
+                    className="mx-auto w-full max-w-6xl flex-1 animate-page-in px-4 pt-6 pb-24 md:px-8 md:py-8"
                 >
                     {children}
                 </div>
             </AppContent>
             <MobileBottomNav />
-            <EnableNotificationsPrompt subscribeUrl={storePushSubscription().url} />
+            <EnableNotificationsPrompt
+                subscribeUrl={storePushSubscription().url}
+            />
         </AppShell>
     );
 }

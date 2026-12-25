@@ -125,9 +125,7 @@ export default function ContractsIndex({
                             <SelectValue placeholder="Customer" />
                         </SelectTrigger>
                         <SelectContent>
-                            <SelectItem value="all">
-                                All customers
-                            </SelectItem>
+                            <SelectItem value="all">All customers</SelectItem>
                             {customers.map((customer) => (
                                 <SelectItem
                                     key={customer.id}
@@ -155,9 +153,7 @@ export default function ContractsIndex({
                             <SelectValue placeholder="Service" />
                         </SelectTrigger>
                         <SelectContent>
-                            <SelectItem value="all">
-                                All services
-                            </SelectItem>
+                            <SelectItem value="all">All services</SelectItem>
                             {services.map((service) => (
                                 <SelectItem
                                     key={service.id}
@@ -181,9 +177,7 @@ export default function ContractsIndex({
                             <SelectValue placeholder="Frequency" />
                         </SelectTrigger>
                         <SelectContent>
-                            <SelectItem value="all">
-                                All frequencies
-                            </SelectItem>
+                            <SelectItem value="all">All frequencies</SelectItem>
                             {(
                                 Object.keys(
                                     FREQUENCY_LABELS,

@@ -99,25 +99,49 @@ export default function CollectionsIndex({ invoices }: Props) {
                         {invoices.length === 0 ? (
                             <div className="flex flex-col items-center gap-2 py-12 text-center text-muted-foreground">
                                 <Banknote className="size-8" />
-                                <p className="text-sm">Nothing to collect right now.</p>
+                                <p className="text-sm">
+                                    Nothing to collect right now.
+                                </p>
                             </div>
                         ) : (
                             <ul className="divide-y">
                                 {invoices.map((invoice) => (
-                                    <li key={invoice.id} className="flex flex-wrap items-center justify-between gap-3 p-4">
+                                    <li
+                                        key={invoice.id}
+                                        className="flex flex-wrap items-center justify-between gap-3 p-4"
+                                    >
                                         <div>
                                             <p className="font-medium">
-                                                {invoice.customer_name} — {invoice.job_title ?? invoice.invoice_number}
+                                                {invoice.customer_name} —{' '}
+                                                {invoice.job_title ??
+                                                    invoice.invoice_number}
                                             </p>
                                             <p className="text-sm text-muted-foreground">
-                                                {formatMoney(invoice.total_amount, invoice.currency)}
-                                                {invoice.due_date && ` — due ${formatCalendarDate(invoice.due_date)}`}
+                                                {formatMoney(
+                                                    invoice.total_amount,
+                                                    invoice.currency,
+                                                )}
+                                                {invoice.due_date &&
+                                                    ` — due ${formatCalendarDate(invoice.due_date)}`}
                                             </p>
                                         </div>
                                         <div className="flex items-center gap-2">
-                                            <Badge variant={STATUS_VARIANT[invoice.status]}>{invoice.status_label}</Badge>
+                                            <Badge
+                                                variant={
+                                                    STATUS_VARIANT[
+                                                        invoice.status
+                                                    ]
+                                                }
+                                            >
+                                                {invoice.status_label}
+                                            </Badge>
                                             {invoice.can_declare && (
-                                                <Button size="sm" onClick={() => openDeclare(invoice)}>
+                                                <Button
+                                                    size="sm"
+                                                    onClick={() =>
+                                                        openDeclare(invoice)
+                                                    }
+                                                >
                                                     <Check />
                                                     Cash received
                                                 </Button>
@@ -131,13 +155,17 @@ export default function CollectionsIndex({ invoices }: Props) {
                 </Card>
             </div>
 
-            <Dialog open={declaring !== null} onOpenChange={(open) => !open && setDeclaring(null)}>
+            <Dialog
+                open={declaring !== null}
+                onOpenChange={(open) => !open && setDeclaring(null)}
+            >
                 <DialogContent>
                     <DialogHeader>
                         <DialogTitle>Declare cash received</DialogTitle>
                         <DialogDescription>
-                            A photo is optional for cash handed in person. Owner/manager still has to
-                            validate before the invoice is marked as paid.
+                            A photo is optional for cash handed in person.
+                            Owner/manager still has to validate before the
+                            invoice is marked as paid.
                         </DialogDescription>
                     </DialogHeader>
                     <div className="space-y-4">
@@ -149,26 +177,38 @@ export default function CollectionsIndex({ invoices }: Props) {
                                 step="0.01"
                                 min="0"
                                 value={amount}
-                                onChange={(event) => setAmount(event.target.value)}
+                                onChange={(event) =>
+                                    setAmount(event.target.value)
+                                }
                             />
                         </div>
                         <div className="grid gap-2">
                             <Label htmlFor="photo">
-                                Photo <span className="text-muted-foreground">(optional)</span>
+                                Photo{' '}
+                                <span className="text-muted-foreground">
+                                    (optional)
+                                </span>
                             </Label>
                             <Input
                                 id="photo"
                                 type="file"
                                 accept="image/*"
-                                onChange={(event) => setPhoto(event.target.files?.[0] ?? null)}
+                                onChange={(event) =>
+                                    setPhoto(event.target.files?.[0] ?? null)
+                                }
                             />
                         </div>
                     </div>
                     <DialogFooter className="gap-2">
                         <DialogClose asChild>
-                            <Button variant="secondary" type="button">Back</Button>
+                            <Button variant="secondary" type="button">
+                                Back
+                            </Button>
                         </DialogClose>
-                        <Button disabled={processing || !amount} onClick={submitDeclare}>
+                        <Button
+                            disabled={processing || !amount}
+                            onClick={submitDeclare}
+                        >
                             {processing && <Spinner />}
                             Confirm
                         </Button>

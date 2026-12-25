@@ -34,24 +34,30 @@ export default function BillingSuccess({ verified, plan }: Props) {
                         <CheckCircle2 className="size-12 text-success" />
                         <div className="space-y-2">
                             {verified ? (
-                                <p className="font-medium" data-test="billing-success-verified">
+                                <p
+                                    className="font-medium"
+                                    data-test="billing-success-verified"
+                                >
                                     Payment confirmed with Paddle — your
                                     {planLabel ? ` ${planLabel}` : ''} plan is
                                     now active.
                                 </p>
                             ) : (
                                 <>
-                                    <p className="font-medium" data-test="billing-success-pending">
+                                    <p
+                                        className="font-medium"
+                                        data-test="billing-success-pending"
+                                    >
                                         Payment received, activation in
                                         progress...
                                     </p>
                                     <p className="text-sm text-muted-foreground">
-                                        Your subscription is extended as soon
-                                        as Paddle notifies our server — this
+                                        Your subscription is extended as soon as
+                                        Paddle notifies our server — this
                                         usually happens within a few seconds,
                                         but can occasionally take a little
-                                        longer. Check your billing page for
-                                        the up-to-date status.
+                                        longer. Check your billing page for the
+                                        up-to-date status.
                                     </p>
                                 </>
                             )}

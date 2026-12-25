@@ -28,7 +28,9 @@ export default function FeatureCard({
                 <span
                     className={cn(
                         'flex items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110',
-                        spotlight ? 'size-12 bg-info/15 text-info' : 'size-10 bg-muted text-muted-foreground',
+                        spotlight
+                            ? 'size-12 bg-info/15 text-info'
+                            : 'size-10 bg-muted text-muted-foreground',
                     )}
                 >
                     <Icon className={spotlight ? 'size-6' : 'size-5'} />
@@ -36,10 +38,17 @@ export default function FeatureCard({
             </div>
 
             <div>
-                <h3 className={cn('font-semibold text-foreground', spotlight ? 'text-lg' : 'text-base')}>
+                <h3
+                    className={cn(
+                        'font-semibold text-foreground',
+                        spotlight ? 'text-lg' : 'text-base',
+                    )}
+                >
                     {title}
                 </h3>
-                <p className="mt-1.5 text-sm text-muted-foreground">{description}</p>
+                <p className="mt-1.5 text-sm text-muted-foreground">
+                    {description}
+                </p>
             </div>
         </div>
     );

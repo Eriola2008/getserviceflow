@@ -13,7 +13,8 @@ type BeforeInstallPromptEvent = Event & {
  * manual "Share > Add to Home Screen" instructions instead, rather than silently doing nothing.
  */
 export function useInstallPrompt() {
-    const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
+    const [deferredPrompt, setDeferredPrompt] =
+        useState<BeforeInstallPromptEvent | null>(null);
     const [isInstalled, setIsInstalled] = useState(false);
 
     useEffect(() => {
@@ -32,12 +33,18 @@ export function useInstallPrompt() {
             setIsInstalled(true);
         };
 
-        window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+        window.addEventListener(
+            'beforeinstallprompt',
+            handleBeforeInstallPrompt,
+        );
         window.addEventListener('appinstalled', handleAppInstalled);
 
         return () => {
             standaloneMql.removeEventListener('change', updateInstalled);
-            window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+            window.removeEventListener(
+                'beforeinstallprompt',
+                handleBeforeInstallPrompt,
+            );
             window.removeEventListener('appinstalled', handleAppInstalled);
         };
     }, []);

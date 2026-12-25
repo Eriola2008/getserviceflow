@@ -132,11 +132,7 @@ export default function AppointmentReportsCreate({
     return (
         <>
             <Head
-                title={
-                    correctedReport
-                        ? 'Correct report'
-                        : 'Submit a report'
-                }
+                title={correctedReport ? 'Correct report' : 'Submit a report'}
             />
 
             <div className="space-y-6">
@@ -151,8 +147,8 @@ export default function AppointmentReportsCreate({
 
                 {correctedReport && (
                     <p className="text-sm text-muted-foreground">
-                        This submission creates a new, separate report linked
-                        to the corrected report. The original report stays
+                        This submission creates a new, separate report linked to
+                        the corrected report. The original report stays
                         unchanged and remains viewable.
                     </p>
                 )}

@@ -36,6 +36,7 @@ Voici le document complet.
 # 19 — NOTIFICATION_AND_COMMUNICATION_SYSTEM_SPECIFICATIONS
 
 ## SERVICEFLOW
+
 ### Spécifications fonctionnelles et techniques du système de notifications et de communication
 
 **Identifiant :** SF-DOC-019  
@@ -709,12 +710,12 @@ L'utilisateur pourra configurer les notifications autorisées selon :
 
 Exemple :
 
-| Type | Interne | Email | SMS | Push |
-|---|---|---|---|---|
-| Réservation | Oui | Oui | Oui | Oui |
-| Paiement | Oui | Oui | Non | Oui |
-| Facturation | Oui | Oui | Non | Oui |
-| Actualités | Oui | Non | Non | Non |
+| Type        | Interne | Email | SMS | Push |
+| ----------- | ------- | ----- | --- | ---- |
+| Réservation | Oui     | Oui   | Oui | Oui  |
+| Paiement    | Oui     | Oui   | Non | Oui  |
+| Facturation | Oui     | Oui   | Non | Oui  |
+| Actualités  | Oui     | Non   | Non | Non  |
 
 Les valeurs du tableau sont illustratives et non des paramètres imposés.
 
@@ -860,17 +861,17 @@ Si une facture est payée, les rappels de paiement correspondants devront être 
 
 Le module Réservations devra pouvoir déclencher les communications suivantes :
 
-| Événement | Destinataire | Communication |
-|---|---|---|
-| Nouvelle réservation | Administrateur | Notification interne |
-| Nouvelle réservation | Employé | Notification interne |
-| Réservation créée | Client | Confirmation |
-| Réservation confirmée | Client | Confirmation |
-| Réservation modifiée | Client | Mise à jour |
-| Réservation annulée | Client | Annulation |
-| Réservation annulée | Employé | Notification interne |
-| Rappel de réservation | Client | Rappel automatique |
-| Nouvelle affectation | Employé | Notification interne |
+| Événement             | Destinataire   | Communication        |
+| --------------------- | -------------- | -------------------- |
+| Nouvelle réservation  | Administrateur | Notification interne |
+| Nouvelle réservation  | Employé        | Notification interne |
+| Réservation créée     | Client         | Confirmation         |
+| Réservation confirmée | Client         | Confirmation         |
+| Réservation modifiée  | Client         | Mise à jour          |
+| Réservation annulée   | Client         | Annulation           |
+| Réservation annulée   | Employé        | Notification interne |
+| Rappel de réservation | Client         | Rappel automatique   |
+| Nouvelle affectation  | Employé        | Notification interne |
 
 Les canaux seront déterminés selon les paramètres de communication et les préférences applicables.
 
@@ -988,15 +989,15 @@ L'architecture devra permettre :
 
 Files recommandées :
 
-| File | Responsabilité |
-|---|---|
-| notifications-internal | Notifications internes |
-| notifications-email | Emails |
-| notifications-sms | SMS |
-| notifications-whatsapp | WhatsApp |
-| notifications-push | Push PWA |
-| notifications-reminders | Rappels |
-| notifications-realtime | Événements temps réel |
+| File                    | Responsabilité         |
+| ----------------------- | ---------------------- |
+| notifications-internal  | Notifications internes |
+| notifications-email     | Emails                 |
+| notifications-sms       | SMS                    |
+| notifications-whatsapp  | WhatsApp               |
+| notifications-push      | Push PWA               |
+| notifications-reminders | Rappels                |
+| notifications-realtime  | Événements temps réel  |
 
 L'organisation exacte pourra être adaptée aux capacités de l'infrastructure.
 
@@ -1177,49 +1178,49 @@ Les noms ci-dessous représentent les endpoints fonctionnels recommandés. Leur 
 
 ## 22.2 API du centre de notifications
 
-| Méthode | Endpoint | Fonction |
-|---|---|---|
-| GET | /api/v1/notifications | Liste des notifications |
-| GET | /api/v1/notifications/unread-count | Nombre de notifications non lues |
-| GET | /api/v1/notifications/{id} | Détails |
-| PATCH | /api/v1/notifications/{id}/read | Marquer comme lue |
-| PATCH | /api/v1/notifications/read-all | Tout marquer comme lu |
-| DELETE | /api/v1/notifications/{id} | Supprimer de la liste |
+| Méthode | Endpoint                           | Fonction                         |
+| ------- | ---------------------------------- | -------------------------------- |
+| GET     | /api/v1/notifications              | Liste des notifications          |
+| GET     | /api/v1/notifications/unread-count | Nombre de notifications non lues |
+| GET     | /api/v1/notifications/{id}         | Détails                          |
+| PATCH   | /api/v1/notifications/{id}/read    | Marquer comme lue                |
+| PATCH   | /api/v1/notifications/read-all     | Tout marquer comme lu            |
+| DELETE  | /api/v1/notifications/{id}         | Supprimer de la liste            |
 
 ## 22.3 API des préférences
 
-| Méthode | Endpoint | Fonction |
-|---|---|---|
-| GET | /api/v1/notification-preferences | Consulter les préférences |
-| PUT | /api/v1/notification-preferences | Modifier les préférences |
-| GET | /api/v1/notification-preferences/channels | Canaux disponibles |
+| Méthode | Endpoint                                  | Fonction                  |
+| ------- | ----------------------------------------- | ------------------------- |
+| GET     | /api/v1/notification-preferences          | Consulter les préférences |
+| PUT     | /api/v1/notification-preferences          | Modifier les préférences  |
+| GET     | /api/v1/notification-preferences/channels | Canaux disponibles        |
 
 ## 22.4 API des souscriptions Push
 
-| Méthode | Endpoint | Fonction |
-|---|---|---|
-| POST | /api/v1/push-subscriptions | Enregistrer une souscription |
-| GET | /api/v1/push-subscriptions | Lister les appareils |
-| DELETE | /api/v1/push-subscriptions/{id} | Désactiver une souscription |
+| Méthode | Endpoint                        | Fonction                     |
+| ------- | ------------------------------- | ---------------------------- |
+| POST    | /api/v1/push-subscriptions      | Enregistrer une souscription |
+| GET     | /api/v1/push-subscriptions      | Lister les appareils         |
+| DELETE  | /api/v1/push-subscriptions/{id} | Désactiver une souscription  |
 
 ## 22.5 API de communication entreprise
 
-| Méthode | Endpoint | Fonction |
-|---|---|---|
-| GET | /api/v1/company/communication-settings | Consulter la configuration |
-| PUT | /api/v1/company/communication-settings | Modifier la configuration |
-| GET | /api/v1/company/communication-history | Consulter l'historique |
-| GET | /api/v1/company/message-templates | Lister les modèles |
-| POST | /api/v1/company/message-templates | Créer un modèle |
-| PUT | /api/v1/company/message-templates/{id} | Modifier un modèle |
-| DELETE | /api/v1/company/message-templates/{id} | Désactiver ou supprimer un modèle |
+| Méthode | Endpoint                               | Fonction                          |
+| ------- | -------------------------------------- | --------------------------------- |
+| GET     | /api/v1/company/communication-settings | Consulter la configuration        |
+| PUT     | /api/v1/company/communication-settings | Modifier la configuration         |
+| GET     | /api/v1/company/communication-history  | Consulter l'historique            |
+| GET     | /api/v1/company/message-templates      | Lister les modèles                |
+| POST    | /api/v1/company/message-templates      | Créer un modèle                   |
+| PUT     | /api/v1/company/message-templates/{id} | Modifier un modèle                |
+| DELETE  | /api/v1/company/message-templates/{id} | Désactiver ou supprimer un modèle |
 
 ## 22.6 API des rappels
 
-| Méthode | Endpoint | Fonction |
-|---|---|---|
-| GET | /api/v1/company/reminder-settings | Paramètres des rappels |
-| PUT | /api/v1/company/reminder-settings | Modifier les paramètres |
+| Méthode | Endpoint                          | Fonction                |
+| ------- | --------------------------------- | ----------------------- |
+| GET     | /api/v1/company/reminder-settings | Paramètres des rappels  |
+| PUT     | /api/v1/company/reminder-settings | Modifier les paramètres |
 
 ## 22.7 Webhooks
 
@@ -1423,41 +1424,41 @@ app/
 
 ├── Notifications/
 
-│   ├── Managers/
+│ ├── Managers/
 
-│   │   └── NotificationManager.php
+│ │ └── NotificationManager.php
 
-│   ├── Dispatchers/
+│ ├── Dispatchers/
 
-│   │   └── NotificationDispatcher.php
+│ │ └── NotificationDispatcher.php
 
-│   ├── Channels/
+│ ├── Channels/
 
-│   │   ├── InternalChannel.php
+│ │ ├── InternalChannel.php
 
-│   │   ├── EmailChannel.php
+│ │ ├── EmailChannel.php
 
-│   │   ├── SmsChannel.php
+│ │ ├── SmsChannel.php
 
-│   │   ├── WhatsAppChannel.php
+│ │ ├── WhatsAppChannel.php
 
-│   │   └── PushChannel.php
+│ │ └── PushChannel.php
 
-│   ├── Providers/
+│ ├── Providers/
 
-│   ├── Templates/
+│ ├── Templates/
 
-│   ├── Preferences/
+│ ├── Preferences/
 
-│   ├── Reminders/
+│ ├── Reminders/
 
-│   ├── Events/
+│ ├── Events/
 
-│   ├── Jobs/
+│ ├── Jobs/
 
-│   ├── Models/
+│ ├── Models/
 
-│   └── Services/
+│ └── Services/
 
 Les adaptateurs des fournisseurs externes devront être isolés des règles métier.
 
@@ -1887,26 +1888,26 @@ Développer :
 
 Les décisions suivantes sont retenues pour ServiceFlow :
 
-| Élément | Décision |
-|---|---|
-| Backend | Laravel |
-| Frontend | PWA |
-| Architecture | Multi-Tenant |
-| Notifications internes | Laravel Notifications |
-| Notifications email | Laravel Mail |
-| Notifications SMS | Adaptateurs fournisseurs |
-| WhatsApp | WhatsApp Business Platform |
-| Push | Web Push API |
-| Temps réel | Laravel Reverb |
-| Diffusion frontend | Laravel Echo |
-| Files d'attente | Laravel Queues |
-| Gestion Redis | Redis |
-| Monitoring des queues | Laravel Horizon |
-| Planification | Laravel Scheduler |
-| Modèles | Moteur centralisé |
-| Historique | Base de données |
-| Sécurité | Authentification et permissions |
-| Isolation | Par entreprise |
+| Élément                | Décision                        |
+| ---------------------- | ------------------------------- |
+| Backend                | Laravel                         |
+| Frontend               | PWA                             |
+| Architecture           | Multi-Tenant                    |
+| Notifications internes | Laravel Notifications           |
+| Notifications email    | Laravel Mail                    |
+| Notifications SMS      | Adaptateurs fournisseurs        |
+| WhatsApp               | WhatsApp Business Platform      |
+| Push                   | Web Push API                    |
+| Temps réel             | Laravel Reverb                  |
+| Diffusion frontend     | Laravel Echo                    |
+| Files d'attente        | Laravel Queues                  |
+| Gestion Redis          | Redis                           |
+| Monitoring des queues  | Laravel Horizon                 |
+| Planification          | Laravel Scheduler               |
+| Modèles                | Moteur centralisé               |
+| Historique             | Base de données                 |
+| Sécurité               | Authentification et permissions |
+| Isolation              | Par entreprise                  |
 
 Les versions exactes des dépendances devront être sélectionnées et validées au moment de l'implémentation.
 
@@ -1942,18 +1943,18 @@ Ce document constitue la référence fonctionnelle et technique pour le dévelop
 
 Le document 19 est maintenant rédigé.
 
-| N° | Document | Statut |
-|---|---|---|
-| 07 | TECHNICAL_ARCHITECTURE | Défini |
-| 11 | BUSINESS_LOGIC_AND_WORKFLOWS | Défini |
-| 12 | UI_UX_SPECIFICATIONS | Défini |
-| 13 | TESTING_AND_QUALITY_ASSURANCE | Défini |
-| 14 | DEPLOYMENT_AND_DEVOPS_SPECIFICATIONS | Défini |
-| 15 | INTEGRATIONS_AND_EXTERNAL_SERVICES_SPECIFICATIONS | Défini |
-| 16 | SUBSCRIPTION_AND_SAAS_BILLING_SPECIFICATIONS | Défini |
-| 17 | SUPER_ADMIN_AND_PLATFORM_MANAGEMENT_SPECIFICATIONS | Défini |
-| 18 | ONBOARDING_AND_COMPANY_REGISTRATION_SPECIFICATIONS | En cours |
-| 19 | NOTIFICATION_AND_COMMUNICATION_SYSTEM_SPECIFICATIONS | Rédigé |
+| N°  | Document                                             | Statut   |
+| --- | ---------------------------------------------------- | -------- |
+| 07  | TECHNICAL_ARCHITECTURE                               | Défini   |
+| 11  | BUSINESS_LOGIC_AND_WORKFLOWS                         | Défini   |
+| 12  | UI_UX_SPECIFICATIONS                                 | Défini   |
+| 13  | TESTING_AND_QUALITY_ASSURANCE                        | Défini   |
+| 14  | DEPLOYMENT_AND_DEVOPS_SPECIFICATIONS                 | Défini   |
+| 15  | INTEGRATIONS_AND_EXTERNAL_SERVICES_SPECIFICATIONS    | Défini   |
+| 16  | SUBSCRIPTION_AND_SAAS_BILLING_SPECIFICATIONS         | Défini   |
+| 17  | SUPER_ADMIN_AND_PLATFORM_MANAGEMENT_SPECIFICATIONS   | Défini   |
+| 18  | ONBOARDING_AND_COMPANY_REGISTRATION_SPECIFICATIONS   | En cours |
+| 19  | NOTIFICATION_AND_COMMUNICATION_SYSTEM_SPECIFICATIONS | Rédigé   |
 
 # PROCHAINE ÉTAPE RECOMMANDÉE
 
@@ -1990,7 +1991,6 @@ Il définira notamment :
 
 Nous avançons ainsi vers une architecture SaaS professionnelle et cohérente.
 
-
 Parfait. Nous passons maintenant au **document 20 de référence de ServiceFlow**.
 
 Ce document est particulièrement stratégique : la sécurité doit être intégrée dès la conception de ServiceFlow, et non ajoutée après le développement.
@@ -1998,4 +1998,3 @@ Ce document est particulièrement stratégique : la sécurité doit être intég
 Compte tenu de notre architecture technique (**Laravel + PWA + SaaS multi-tenant**), nous allons définir des règles de sécurité suffisamment précises pour guider les développeurs backend, frontend et DevOps.
 
 Voici le document de référence complet.
-

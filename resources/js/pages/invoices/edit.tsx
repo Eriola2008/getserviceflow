@@ -173,10 +173,9 @@ export default function InvoicesEdit({ invoice }: Props) {
 
                 {!isDraft && (
                     <p className="text-sm text-muted-foreground">
-                        This invoice has been issued: its line items and
-                        amounts are frozen and kept for historical record.
-                        Only status transitions and recording payments remain
-                        possible.
+                        This invoice has been issued: its line items and amounts
+                        are frozen and kept for historical record. Only status
+                        transitions and recording payments remain possible.
                     </p>
                 )}
 
@@ -412,7 +411,9 @@ export default function InvoicesEdit({ invoice }: Props) {
                             <Table>
                                 <TableHeader>
                                     <TableRow>
-                                        <TableHead className="pl-6">Date</TableHead>
+                                        <TableHead className="pl-6">
+                                            Date
+                                        </TableHead>
                                         <TableHead>Amount</TableHead>
                                         <TableHead>Method</TableHead>
                                         <TableHead>Reference</TableHead>
@@ -444,10 +445,12 @@ export default function InvoicesEdit({ invoice }: Props) {
                                                 }
                                             </TableCell>
                                             <TableCell className="text-muted-foreground">
-                                                {payment.payment_reference ?? '—'}
+                                                {payment.payment_reference ??
+                                                    '—'}
                                             </TableCell>
                                             <TableCell className="pr-6 text-muted-foreground">
-                                                {payment.received_by?.name ?? '—'}
+                                                {payment.received_by?.name ??
+                                                    '—'}
                                             </TableCell>
                                         </TableRow>
                                     ))}

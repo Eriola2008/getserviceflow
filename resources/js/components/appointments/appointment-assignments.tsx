@@ -25,7 +25,8 @@ export function AppointmentAssignments({ appointment, members }: Props) {
 
     const assignedMembers = appointment.assigned_members ?? [];
     const availableMembers = members.filter(
-        (member) => !assignedMembers.some((assigned) => assigned.id === member.id),
+        (member) =>
+            !assignedMembers.some((assigned) => assigned.id === member.id),
     );
 
     function assign() {
@@ -51,23 +52,36 @@ export function AppointmentAssignments({ appointment, members }: Props) {
     function unassign(assignmentId: number) {
         setRemovingId(assignmentId);
 
-        router.delete(AppointmentController.unassign.url({ appointment: appointment.id, assignment: assignmentId }), {
-            preserveScroll: true,
-            onFinish: () => setRemovingId(null),
-        });
+        router.delete(
+            AppointmentController.unassign.url({
+                appointment: appointment.id,
+                assignment: assignmentId,
+            }),
+            {
+                preserveScroll: true,
+                onFinish: () => setRemovingId(null),
+            },
+        );
     }
 
     return (
         <div className="space-y-4">
             {assignedMembers.length === 0 && (
-                <p className="text-sm text-muted-foreground">No team member assigned yet.</p>
+                <p className="text-sm text-muted-foreground">
+                    No team member assigned yet.
+                </p>
             )}
 
             {assignedMembers.length > 0 && (
                 <ul className="divide-y rounded-md border">
                     {assignedMembers.map((member) => (
-                        <li key={member.id} className="flex items-center justify-between px-4 py-2">
-                            <span className="text-sm font-medium">{member.user.name}</span>
+                        <li
+                            key={member.id}
+                            className="flex items-center justify-between px-4 py-2"
+                        >
+                            <span className="text-sm font-medium">
+                                {member.user.name}
+                            </span>
                             {appointment.can.assign && (
                                 <Button
                                     type="button"
@@ -77,7 +91,11 @@ export function AppointmentAssignments({ appointment, members }: Props) {
                                     onClick={() => unassign(member.id)}
                                     data-test={`unassign-${appointment.id}-${member.id}`}
                                 >
-                                    {removingId === member.id ? <Spinner /> : <UserMinus />}
+                                    {removingId === member.id ? (
+                                        <Spinner />
+                                    ) : (
+                                        <UserMinus />
+                                    )}
                                     <span className="sr-only">Remove</span>
                                 </Button>
                             )}
@@ -94,13 +112,21 @@ export function AppointmentAssignments({ appointment, members }: Props) {
                         </SelectTrigger>
                         <SelectContent>
                             {availableMembers.map((member) => (
-                                <SelectItem key={member.id} value={String(member.id)}>
+                                <SelectItem
+                                    key={member.id}
+                                    value={String(member.id)}
+                                >
                                     {member.user.name}
                                 </SelectItem>
                             ))}
                         </SelectContent>
                     </Select>
-                    <Button type="button" variant="outline" disabled={!selected || assigning} onClick={assign}>
+                    <Button
+                        type="button"
+                        variant="outline"
+                        disabled={!selected || assigning}
+                        onClick={assign}
+                    >
                         {assigning ? <Spinner /> : <UserPlus />}
                         Assign
                     </Button>

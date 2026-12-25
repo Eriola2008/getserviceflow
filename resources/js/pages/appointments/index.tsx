@@ -102,7 +102,13 @@ export default function AppointmentsIndex({
 
     // Correctif de précision (2026-12-25) : une mission nouvellement assignée apparaît ici sans
     // rechargement manuel — remplace la liste à chaque poll, jamais un doublon.
-    usePoll(15000, { only: ['appointments', 'pendingRequestsCount', 'awaitingValidationCount'] });
+    usePoll(15000, {
+        only: [
+            'appointments',
+            'pendingRequestsCount',
+            'awaitingValidationCount',
+        ],
+    });
 
     function updateFilters(next: Partial<Props['filters']>) {
         router.get(
@@ -150,7 +156,9 @@ export default function AppointmentsIndex({
                         className="flex items-center justify-between rounded-lg border border-warning/40 bg-warning/10 px-4 py-3 text-sm font-medium hover:bg-warning/15"
                     >
                         <span>
-                            {pendingRequestsCount} pending job request{pendingRequestsCount === 1 ? '' : 's'} from customers
+                            {pendingRequestsCount} pending job request
+                            {pendingRequestsCount === 1 ? '' : 's'} from
+                            customers
                         </span>
                         <span className="text-warning">Review →</span>
                     </Link>
@@ -158,12 +166,16 @@ export default function AppointmentsIndex({
 
                 {awaitingValidationCount > 0 && (
                     <Link
-                        href={index({ query: { status: 'awaiting_validation' } })}
+                        href={index({
+                            query: { status: 'awaiting_validation' },
+                        })}
                         className="flex items-center justify-between rounded-lg border border-warning/40 bg-warning/10 px-4 py-3 text-sm font-medium hover:bg-warning/15"
                         data-test="awaiting-validation-banner"
                     >
                         <span>
-                            {awaitingValidationCount} job{awaitingValidationCount === 1 ? '' : 's'} awaiting your validation
+                            {awaitingValidationCount} job
+                            {awaitingValidationCount === 1 ? '' : 's'} awaiting
+                            your validation
                         </span>
                         <span className="text-warning">Review →</span>
                     </Link>
@@ -205,9 +217,7 @@ export default function AppointmentsIndex({
                             <SelectValue placeholder="Customer" />
                         </SelectTrigger>
                         <SelectContent>
-                            <SelectItem value="all">
-                                All customers
-                            </SelectItem>
+                            <SelectItem value="all">All customers</SelectItem>
                             {customers.map((customer) => (
                                 <SelectItem
                                     key={customer.id}
@@ -235,9 +245,7 @@ export default function AppointmentsIndex({
                             <SelectValue placeholder="Service" />
                         </SelectTrigger>
                         <SelectContent>
-                            <SelectItem value="all">
-                                All services
-                            </SelectItem>
+                            <SelectItem value="all">All services</SelectItem>
                             {services.map((service) => (
                                 <SelectItem
                                     key={service.id}

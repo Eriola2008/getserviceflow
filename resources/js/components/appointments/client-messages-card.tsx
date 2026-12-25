@@ -16,7 +16,11 @@ import type { Appointment } from '@/types';
  * mission (voir `AppointmentPolicy::manageClientMessages()`, côté backend le payload entier est
  * omis pour un employé, pas seulement masqué ici).
  */
-export function ClientMessagesCard({ appointment }: { appointment: Appointment }) {
+export function ClientMessagesCard({
+    appointment,
+}: {
+    appointment: Appointment;
+}) {
     const timezone = useOrganizationTimezone();
     const [body, setBody] = useState('');
     const [processing, setProcessing] = useState(false);
@@ -51,7 +55,9 @@ export function ClientMessagesCard({ appointment }: { appointment: Appointment }
             </CardHeader>
             <CardContent className="space-y-4">
                 {(appointment.messages ?? []).length === 0 ? (
-                    <p className="text-sm text-muted-foreground">No messages yet.</p>
+                    <p className="text-sm text-muted-foreground">
+                        No messages yet.
+                    </p>
                 ) : (
                     <ul className="space-y-3">
                         {appointment.messages!.map((message) => (
@@ -64,8 +70,15 @@ export function ClientMessagesCard({ appointment }: { appointment: Appointment }
                                 }
                             >
                                 <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
-                                    <span className="font-medium text-foreground">{message.author_name}</span>
-                                    <span>{formatOrgDateTime(message.created_at, timezone)}</span>
+                                    <span className="font-medium text-foreground">
+                                        {message.author_name}
+                                    </span>
+                                    <span>
+                                        {formatOrgDateTime(
+                                            message.created_at,
+                                            timezone,
+                                        )}
+                                    </span>
                                 </div>
                                 <p className="mt-1">{message.body}</p>
                             </li>
@@ -80,7 +93,11 @@ export function ClientMessagesCard({ appointment }: { appointment: Appointment }
                         placeholder="Reply to the customer..."
                     />
                     <div className="flex justify-end">
-                        <Button size="sm" disabled={processing || body.trim() === ''} onClick={submit}>
+                        <Button
+                            size="sm"
+                            disabled={processing || body.trim() === ''}
+                            onClick={submit}
+                        >
                             {processing && <Spinner />}
                             <Send />
                             Send

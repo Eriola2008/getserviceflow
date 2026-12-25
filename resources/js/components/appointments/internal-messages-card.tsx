@@ -16,13 +16,23 @@ import type { Appointment } from '@/types';
  * jamais visible au client, jamais mélangé au fil "Messages" du client (voir
  * `AppointmentInternalMessagePolicy`, backend entièrement distinct).
  */
-export function InternalMessagesCard({ appointment }: { appointment: Appointment }) {
+export function InternalMessagesCard({
+    appointment,
+}: {
+    appointment: Appointment;
+}) {
     const timezone = useOrganizationTimezone();
     const [body, setBody] = useState('');
-    const [voice, setVoice] = useState<{ file: File; durationSeconds: number } | null>(null);
+    const [voice, setVoice] = useState<{
+        file: File;
+        durationSeconds: number;
+    } | null>(null);
     const [processing, setProcessing] = useState(false);
 
-    if (!appointment.can.postInternalMessage && (appointment.internal_messages ?? []).length === 0) {
+    if (
+        !appointment.can.postInternalMessage &&
+        (appointment.internal_messages ?? []).length === 0
+    ) {
         return null;
     }
 
@@ -34,7 +44,11 @@ export function InternalMessagesCard({ appointment }: { appointment: Appointment
         setProcessing(true);
         router.post(
             AppointmentInternalMessageController.store.url(appointment.id),
-            { body: body.trim() || null, voice: voice?.file ?? null, voice_duration_seconds: voice?.durationSeconds ?? null },
+            {
+                body: body.trim() || null,
+                voice: voice?.file ?? null,
+                voice_duration_seconds: voice?.durationSeconds ?? null,
+            },
             {
                 forceFormData: true,
                 preserveScroll: true,
@@ -54,12 +68,14 @@ export function InternalMessagesCard({ appointment }: { appointment: Appointment
             </CardHeader>
             <CardContent className="space-y-4">
                 <p className="text-xs text-muted-foreground">
-                    Visible to the team only (owner, manager, assigned member) — never shown to the
-                    customer.
+                    Visible to the team only (owner, manager, assigned member) —
+                    never shown to the customer.
                 </p>
 
                 {(appointment.internal_messages ?? []).length === 0 ? (
-                    <p className="text-sm text-muted-foreground">No internal notes yet.</p>
+                    <p className="text-sm text-muted-foreground">
+                        No internal notes yet.
+                    </p>
                 ) : (
                     <ul className="space-y-3">
                         {appointment.internal_messages!.map((message) => (
@@ -72,13 +88,27 @@ export function InternalMessagesCard({ appointment }: { appointment: Appointment
                                 }
                             >
                                 <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
-                                    <span className="font-medium text-foreground">{message.author_name}</span>
-                                    <span>{formatOrgDateTime(message.created_at, timezone)}</span>
+                                    <span className="font-medium text-foreground">
+                                        {message.author_name}
+                                    </span>
+                                    <span>
+                                        {formatOrgDateTime(
+                                            message.created_at,
+                                            timezone,
+                                        )}
+                                    </span>
                                 </div>
-                                {message.body && <p className="mt-1">{message.body}</p>}
-                                {message.has_voice_note && message.voice_url && (
-                                    <audio controls src={message.voice_url} className="mt-2 h-9 w-full" />
+                                {message.body && (
+                                    <p className="mt-1">{message.body}</p>
                                 )}
+                                {message.has_voice_note &&
+                                    message.voice_url && (
+                                        <audio
+                                            controls
+                                            src={message.voice_url}
+                                            className="mt-2 h-9 w-full"
+                                        />
+                                    )}
                             </li>
                         ))}
                     </ul>
@@ -95,7 +125,9 @@ export function InternalMessagesCard({ appointment }: { appointment: Appointment
                             <VoiceRecorder value={voice} onChange={setVoice} />
                             <Button
                                 size="sm"
-                                disabled={processing || (body.trim() === '' && !voice)}
+                                disabled={
+                                    processing || (body.trim() === '' && !voice)
+                                }
                                 onClick={submit}
                             >
                                 {processing && <Spinner />}

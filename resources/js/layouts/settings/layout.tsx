@@ -37,7 +37,10 @@ export default function SettingsLayout({ children }: PropsWithChildren) {
     // uniquement) — jamais affiché à un rôle qui recevrait un 403 en le suivant.
     const sidebarNavItems: NavItem[] =
         organization?.role === 'owner'
-            ? [...baseSidebarNavItems, { title: 'Email test', href: editMailTest(), icon: null }]
+            ? [
+                  ...baseSidebarNavItems,
+                  { title: 'Email test', href: editMailTest(), icon: null },
+              ]
             : baseSidebarNavItems;
 
     return (

@@ -8,23 +8,34 @@ import { useEffect, useState } from 'react';
  * ferait temporairement avant la prochaine synchronisation avec le serveur.
  */
 export function LiveChronometer({ startedAt }: { startedAt: string }) {
-    const [elapsedSeconds, setElapsedSeconds] = useState(() => secondsSince(startedAt));
+    const [elapsedSeconds, setElapsedSeconds] = useState(() =>
+        secondsSince(startedAt),
+    );
 
     useEffect(() => {
-        const interval = setInterval(() => setElapsedSeconds(secondsSince(startedAt)), 1000);
+        const interval = setInterval(
+            () => setElapsedSeconds(secondsSince(startedAt)),
+            1000,
+        );
 
         return () => clearInterval(interval);
     }, [startedAt]);
 
     return (
-        <span className="font-mono text-2xl font-bold tabular-nums text-primary" data-test="live-chronometer">
+        <span
+            className="font-mono text-2xl font-bold text-primary tabular-nums"
+            data-test="live-chronometer"
+        >
             {formatElapsed(elapsedSeconds)}
         </span>
     );
 }
 
 function secondsSince(isoDate: string): number {
-    return Math.max(0, Math.floor((Date.now() - new Date(isoDate).getTime()) / 1000));
+    return Math.max(
+        0,
+        Math.floor((Date.now() - new Date(isoDate).getTime()) / 1000),
+    );
 }
 
 function formatElapsed(totalSeconds: number): string {

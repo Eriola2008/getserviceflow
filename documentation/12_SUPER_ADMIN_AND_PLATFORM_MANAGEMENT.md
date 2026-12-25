@@ -6,7 +6,7 @@
 
 ---
 
-*(Contenu source — ancien identifiant de document : 17 — SUPER_ADMIN_AND_PLATFORM_MANAGEMENT_SPECIFICATIONS)*
+_(Contenu source — ancien identifiant de document : 17 — SUPER_ADMIN_AND_PLATFORM_MANAGEMENT_SPECIFICATIONS)_
 
 Ce document définira précisément le fonctionnement de l'administration centrale de ServiceFlow :
 
@@ -33,7 +33,6 @@ Ce document définira précisément le fonctionnement de l'administration centra
 
 Ce sera le document qui définira **le centre de contrôle complet de ServiceFlow**.
 
-
 Nous allons maintenant définir le **document 12 — SUPER_ADMIN_AND_PLATFORM_MANAGEMENT_SPECIFICATIONS** de ServiceFlow.
 
 Ce document est particulièrement stratégique : il définit l'administration centrale qui permettra à l'équipe propriétaire de ServiceFlow de contrôler, superviser, configurer et gérer l'ensemble de la plateforme SaaS.
@@ -44,7 +43,6 @@ Je vais le structurer comme un document de référence technique et fonctionnel 
 
 ---
 
-
 **Projet :** ServiceFlow  
 **Document :** 17  
 **Nom technique :** `SUPER_ADMIN_AND_PLATFORM_MANAGEMENT_SPECIFICATIONS`  
@@ -54,7 +52,7 @@ Je vais le structurer comme un document de référence technique et fonctionnel 
 **Backend :** Laravel API  
 **Frontend :** PWA  
 **Base de données :** PostgreSQL 16+ (décision définitive, voir `02_TECHNICAL_ARCHITECTURE.md`)  
-**Langue principale :** Français  
+**Langue principale :** Français
 
 ---
 
@@ -97,11 +95,11 @@ Les données administratives globales doivent être protégées par des permissi
 
 Le système sera organisé autour de trois espaces distincts.
 
-| Espace | Utilisateur | Accès |
-|---|---|---|
-| Administration centrale | Super Admin | Toute la plateforme |
-| Administration entreprise | Company Admin | Son entreprise |
-| Espace utilisateur | Employés et clients | Permissions attribuées |
+| Espace                    | Utilisateur         | Accès                  |
+| ------------------------- | ------------------- | ---------------------- |
+| Administration centrale   | Super Admin         | Toute la plateforme    |
+| Administration entreprise | Company Admin       | Son entreprise         |
+| Espace utilisateur        | Employés et clients | Permissions attribuées |
 
 ## 2.1 Architecture technique
 
@@ -123,6 +121,7 @@ Les données centrales seront séparées des données propres aux entreprises.
 Exemples :
 
 **Données globales :**
+
 - Plans d'abonnement.
 - Transactions SaaS.
 - Coupons.
@@ -131,6 +130,7 @@ Exemples :
 - Journaux administratifs.
 
 **Données des entreprises :**
+
 - Rendez-vous.
 - Clients.
 - Employés.
@@ -150,21 +150,21 @@ Le tableau de bord constitue la page d'accueil de l'administration centrale.
 
 Le tableau de bord devra afficher :
 
-| Indicateur | Description |
-|---|---|
-| Total entreprises | Nombre d'entreprises inscrites |
-| Entreprises actives | Entreprises actuellement opérationnelles |
-| Entreprises suspendues | Entreprises bloquées |
-| Nouveaux inscrits | Entreprises récemment créées |
-| Total utilisateurs | Nombre total de comptes utilisateurs |
-| Abonnements actifs | Abonnements actuellement actifs |
-| Abonnements expirés | Abonnements arrivés à expiration |
-| Revenus SaaS | Revenus issus des abonnements |
-| Revenus mensuels | Revenus encaissés sur le mois |
-| Revenus annuels | Revenus encaissés sur l'année |
-| Paiements échoués | Transactions non abouties |
-| Taux de renouvellement | Proportion des abonnements renouvelés |
-| Tickets ouverts | Nombre de demandes de support non résolues |
+| Indicateur             | Description                                |
+| ---------------------- | ------------------------------------------ |
+| Total entreprises      | Nombre d'entreprises inscrites             |
+| Entreprises actives    | Entreprises actuellement opérationnelles   |
+| Entreprises suspendues | Entreprises bloquées                       |
+| Nouveaux inscrits      | Entreprises récemment créées               |
+| Total utilisateurs     | Nombre total de comptes utilisateurs       |
+| Abonnements actifs     | Abonnements actuellement actifs            |
+| Abonnements expirés    | Abonnements arrivés à expiration           |
+| Revenus SaaS           | Revenus issus des abonnements              |
+| Revenus mensuels       | Revenus encaissés sur le mois              |
+| Revenus annuels        | Revenus encaissés sur l'année              |
+| Paiements échoués      | Transactions non abouties                  |
+| Taux de renouvellement | Proportion des abonnements renouvelés      |
+| Tickets ouverts        | Nombre de demandes de support non résolues |
 
 ## 3.2 Graphiques
 
@@ -223,17 +223,17 @@ Cette section permet de gérer toutes les entreprises inscrites sur ServiceFlow.
 
 La liste affichera :
 
-| Champ | Description |
-|---|---|
-| ID | Identifiant entreprise |
-| Nom | Nom commercial |
-| Email | Adresse email principale |
-| Téléphone | Téléphone principal |
-| Pays | Pays d'activité |
-| Secteur | Catégorie d'activité |
-| Abonnement | Formule actuelle |
-| Statut | État du compte |
-| Inscription | Date de création |
+| Champ             | Description                    |
+| ----------------- | ------------------------------ |
+| ID                | Identifiant entreprise         |
+| Nom               | Nom commercial                 |
+| Email             | Adresse email principale       |
+| Téléphone         | Téléphone principal            |
+| Pays              | Pays d'activité                |
+| Secteur           | Catégorie d'activité           |
+| Abonnement        | Formule actuelle               |
+| Statut            | État du compte                 |
+| Inscription       | Date de création               |
 | Dernière activité | Dernière connexion ou activité |
 
 ## 4.2 Recherche
@@ -264,6 +264,7 @@ Chaque entreprise disposera d'une fiche administrative.
 Elle contiendra :
 
 **Informations générales**
+
 - Identifiant.
 - Nom commercial.
 - Nom légal.
@@ -275,6 +276,7 @@ Elle contiendra :
 - Date de création.
 
 **Informations commerciales**
+
 - Formule actuelle.
 - Date de début d'abonnement.
 - Date d'expiration.
@@ -283,6 +285,7 @@ Elle contiendra :
 - Historique des changements de formule.
 
 **Informations d'utilisation**
+
 - Nombre d'utilisateurs.
 - Nombre de clients enregistrés.
 - Nombre de rendez-vous.
@@ -368,17 +371,17 @@ Cette section permettra de superviser tous les abonnements SaaS.
 
 ## 6.1 Liste des abonnements
 
-| Champ | Description |
-|---|---|
-| ID | Identifiant |
-| Entreprise | Entreprise concernée |
-| Formule | Plan souscrit |
-| Prix | Montant |
-| Cycle | Mensuel ou annuel |
-| Début | Date de début |
-| Fin | Date de fin |
-| Renouvellement | Date prévue |
-| Statut | État actuel |
+| Champ          | Description          |
+| -------------- | -------------------- |
+| ID             | Identifiant          |
+| Entreprise     | Entreprise concernée |
+| Formule        | Plan souscrit        |
+| Prix           | Montant              |
+| Cycle          | Mensuel ou annuel    |
+| Début          | Date de début        |
+| Fin            | Date de fin          |
+| Renouvellement | Date prévue          |
+| Statut         | État actuel          |
 
 ## 6.2 Statuts possibles
 
@@ -419,13 +422,13 @@ Le Super Admin pourra créer et administrer les différentes offres ServiceFlow.
 
 Les noms et tarifs ci-dessous sont indicatifs.
 
-| Formule | Positionnement |
-|---|---|
-| Free | Découverte |
-| Starter | Petite entreprise |
+| Formule      | Positionnement           |
+| ------------ | ------------------------ |
+| Free         | Découverte               |
+| Starter      | Petite entreprise        |
 | Professional | Entreprise en croissance |
-| Business | Entreprise structurée |
-| Enterprise | Grande organisation |
+| Business     | Entreprise structurée    |
+| Enterprise   | Grande organisation      |
 
 ## 7.2 Informations d'une formule
 
@@ -477,17 +480,17 @@ Attention : il faut distinguer les paiements SaaS effectués par les entreprises
 
 ## 8.1 Liste des transactions
 
-| Champ | Description |
-|---|---|
-| ID | Identifiant transaction |
-| Entreprise | Entreprise cliente |
-| Abonnement | Abonnement associé |
-| Montant | Montant payé |
-| Devise | Devise |
+| Champ      | Description             |
+| ---------- | ----------------------- |
+| ID         | Identifiant transaction |
+| Entreprise | Entreprise cliente      |
+| Abonnement | Abonnement associé      |
+| Montant    | Montant payé            |
+| Devise     | Devise                  |
 | Passerelle | Fournisseur de paiement |
-| Référence | Référence externe |
-| Date | Date de transaction |
-| Statut | Résultat |
+| Référence  | Référence externe       |
+| Date       | Date de transaction     |
+| Statut     | Résultat                |
 
 ## 8.2 Statuts
 
@@ -608,18 +611,18 @@ Le Super Admin pourra activer ou désactiver certaines fonctionnalités.
 
 Exemples :
 
-| Fonctionnalité | Clé technique |
-|---|---|
-| Gestion des rendez-vous | `appointments` |
-| Gestion des clients | `customers` |
-| Gestion des factures | `invoicing` |
-| Gestion des devis | `quotations` |
-| Gestion des stocks | `inventory` |
-| Gestion des employés | `employees` |
-| Notifications SMS | `sms_notifications` |
-| Notifications WhatsApp | `whatsapp_notifications` |
-| Rapports avancés | `advanced_reports` |
-| Multi-établissements | `multiple_branches` |
+| Fonctionnalité          | Clé technique            |
+| ----------------------- | ------------------------ |
+| Gestion des rendez-vous | `appointments`           |
+| Gestion des clients     | `customers`              |
+| Gestion des factures    | `invoicing`              |
+| Gestion des devis       | `quotations`             |
+| Gestion des stocks      | `inventory`              |
+| Gestion des employés    | `employees`              |
+| Notifications SMS       | `sms_notifications`      |
+| Notifications WhatsApp  | `whatsapp_notifications` |
+| Rapports avancés        | `advanced_reports`       |
+| Multi-établissements    | `multiple_branches`      |
 
 ## 11.2 Niveaux d'activation
 
@@ -888,15 +891,15 @@ Il ne faut pas attribuer automatiquement les mêmes permissions à tous.
 
 ## 17.1 Rôles proposés
 
-| Rôle | Responsabilité |
-|---|---|
-| Super Owner | Contrôle principal de la plateforme |
-| Super Admin | Administration globale |
-| Finance Admin | Paiements et remboursements |
-| Support Admin | Support client |
-| Technical Admin | Surveillance technique |
-| Marketing Admin | Coupons et communications |
-| Read Only Admin | Consultation uniquement |
+| Rôle            | Responsabilité                      |
+| --------------- | ----------------------------------- |
+| Super Owner     | Contrôle principal de la plateforme |
+| Super Admin     | Administration globale              |
+| Finance Admin   | Paiements et remboursements         |
+| Support Admin   | Support client                      |
+| Technical Admin | Surveillance technique              |
+| Marketing Admin | Coupons et communications           |
+| Read Only Admin | Consultation uniquement             |
 
 ## 17.2 Gestion
 
@@ -1220,27 +1223,27 @@ Les tables suivantes sont proposées pour le module administratif central.
 
 Elles devront être rapprochées du document 08 — DATABASE_SCHEMA avant les migrations définitives.
 
-| Table | Fonction |
-|---|---|
-| `platform_admins` | Administrateurs internes |
-| `platform_roles` | Rôles internes |
-| `platform_permissions` | Permissions internes |
-| `platform_admin_roles` | Association administrateurs-rôles |
-| `platform_role_permissions` | Association rôles-permissions |
-| `platform_settings` | Paramètres globaux |
-| `platform_audit_logs` | Journaux administratifs |
-| `platform_notifications` | Notifications globales |
-| `platform_notification_logs` | Historique d'envoi |
-| `platform_feature_flags` | Fonctionnalités globales |
-| `platform_feature_overrides` | Exceptions par entreprise |
-| `business_categories` | Catégories d'activités |
-| `support_tickets` | Tickets de support |
-| `support_ticket_messages` | Messages des tickets |
-| `support_ticket_attachments` | Pièces jointes |
-| `platform_announcements` | Annonces générales |
-| `platform_maintenance_logs` | Historique des maintenances |
-| `platform_system_alerts` | Alertes techniques |
-| `platform_backup_logs` | Historique des sauvegardes |
+| Table                        | Fonction                          |
+| ---------------------------- | --------------------------------- |
+| `platform_admins`            | Administrateurs internes          |
+| `platform_roles`             | Rôles internes                    |
+| `platform_permissions`       | Permissions internes              |
+| `platform_admin_roles`       | Association administrateurs-rôles |
+| `platform_role_permissions`  | Association rôles-permissions     |
+| `platform_settings`          | Paramètres globaux                |
+| `platform_audit_logs`        | Journaux administratifs           |
+| `platform_notifications`     | Notifications globales            |
+| `platform_notification_logs` | Historique d'envoi                |
+| `platform_feature_flags`     | Fonctionnalités globales          |
+| `platform_feature_overrides` | Exceptions par entreprise         |
+| `business_categories`        | Catégories d'activités            |
+| `support_tickets`            | Tickets de support                |
+| `support_ticket_messages`    | Messages des tickets              |
+| `support_ticket_attachments` | Pièces jointes                    |
+| `platform_announcements`     | Annonces générales                |
+| `platform_maintenance_logs`  | Historique des maintenances       |
+| `platform_system_alerts`     | Alertes techniques                |
+| `platform_backup_logs`       | Historique des sauvegardes        |
 
 ### 23.1 Règles de conception
 
@@ -1510,24 +1513,24 @@ Les règles suivantes sont obligatoires.
 
 Le module devra faire l'objet de tests spécifiques.
 
-| Test | Résultat attendu |
-|---|---|
-| Connexion Super Admin | Accès autorisé si authentifié |
-| Connexion Company Admin au Super Admin | Accès refusé |
-| Consultation des entreprises | Liste globale autorisée selon permission |
-| Suspension entreprise | Statut modifié et action journalisée |
-| Réactivation entreprise | Statut modifié correctement |
-| Modification d'un abonnement | Historique conservé |
-| Création d'une formule | Formule enregistrée |
-| Paiement échoué | Aucun revenu encaissé comptabilisé |
-| Remboursement supérieur au montant autorisé | Opération refusée |
-| Coupon expiré | Coupon refusé |
-| Feature flag désactivé globalement | Fonctionnalité inaccessible |
-| Ticket créé | Ticket visible dans le support |
-| Administrateur sans permission | Action refusée |
-| Dernier Super Owner supprimé | Opération refusée |
-| Accès exceptionnel | Motif et durée enregistrés |
-| Consultation des journaux | Accès contrôlé |
+| Test                                        | Résultat attendu                         |
+| ------------------------------------------- | ---------------------------------------- |
+| Connexion Super Admin                       | Accès autorisé si authentifié            |
+| Connexion Company Admin au Super Admin      | Accès refusé                             |
+| Consultation des entreprises                | Liste globale autorisée selon permission |
+| Suspension entreprise                       | Statut modifié et action journalisée     |
+| Réactivation entreprise                     | Statut modifié correctement              |
+| Modification d'un abonnement                | Historique conservé                      |
+| Création d'une formule                      | Formule enregistrée                      |
+| Paiement échoué                             | Aucun revenu encaissé comptabilisé       |
+| Remboursement supérieur au montant autorisé | Opération refusée                        |
+| Coupon expiré                               | Coupon refusé                            |
+| Feature flag désactivé globalement          | Fonctionnalité inaccessible              |
+| Ticket créé                                 | Ticket visible dans le support           |
+| Administrateur sans permission              | Action refusée                           |
+| Dernier Super Owner supprimé                | Opération refusée                        |
+| Accès exceptionnel                          | Motif et durée enregistrés               |
+| Consultation des journaux                   | Accès contrôlé                           |
 
 ## 27.1 Tests techniques obligatoires
 
@@ -1618,28 +1621,28 @@ SERVICEFLOW ADMIN
 
 Pour éviter les dépendances mal gérées, le développement devra suivre cet ordre :
 
-| Phase | Module | Priorité |
-|---|---|---|
-| 1 | Authentification Super Admin | Critique |
-| 2 | Rôles et permissions | Critique |
-| 3 | Dashboard | Haute |
-| 4 | Gestion des entreprises | Haute |
-| 5 | Gestion des utilisateurs | Haute |
-| 6 | Gestion des formules | Haute |
-| 7 | Gestion des abonnements | Haute |
-| 8 | Paiements SaaS | Haute |
-| 9 | Remboursements | Haute |
-| 10 | Coupons | Moyenne |
-| 11 | Feature Flags | Haute |
-| 12 | Catégories d'activités | Moyenne |
-| 13 | Paramètres globaux | Haute |
-| 14 | Notifications | Moyenne |
-| 15 | Support client | Haute |
-| 16 | Journaux d'activité | Critique |
-| 17 | Gestion des administrateurs | Haute |
-| 18 | Statistiques globales | Moyenne |
-| 19 | Surveillance | Haute |
-| 20 | Maintenance | Haute |
+| Phase | Module                       | Priorité |
+| ----- | ---------------------------- | -------- |
+| 1     | Authentification Super Admin | Critique |
+| 2     | Rôles et permissions         | Critique |
+| 3     | Dashboard                    | Haute    |
+| 4     | Gestion des entreprises      | Haute    |
+| 5     | Gestion des utilisateurs     | Haute    |
+| 6     | Gestion des formules         | Haute    |
+| 7     | Gestion des abonnements      | Haute    |
+| 8     | Paiements SaaS               | Haute    |
+| 9     | Remboursements               | Haute    |
+| 10    | Coupons                      | Moyenne  |
+| 11    | Feature Flags                | Haute    |
+| 12    | Catégories d'activités       | Moyenne  |
+| 13    | Paramètres globaux           | Haute    |
+| 14    | Notifications                | Moyenne  |
+| 15    | Support client               | Haute    |
+| 16    | Journaux d'activité          | Critique |
+| 17    | Gestion des administrateurs  | Haute    |
+| 18    | Statistiques globales        | Moyenne  |
+| 19    | Surveillance                 | Haute    |
+| 20    | Maintenance                  | Haute    |
 
 ---
 
@@ -1697,4 +1700,3 @@ Ce document constitue une référence pour le développement du back-office Supe
 Nous disposons maintenant de **17 grands documents de référence pour ServiceFlow**.
 
 Je recommande de préparer le document suivant :
-

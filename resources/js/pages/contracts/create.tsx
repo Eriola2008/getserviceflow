@@ -53,7 +53,11 @@ function defaultRuleFor(frequency: ContractFrequencyValue): RecurrenceRule {
     }
 }
 
-export default function ContractsCreate({ customers, services, defaultCurrency }: Props) {
+export default function ContractsCreate({
+    customers,
+    services,
+    defaultCurrency,
+}: Props) {
     const form = useForm<{
         customer_id: string;
         service_id: string;
@@ -91,7 +95,9 @@ export default function ContractsCreate({ customers, services, defaultCurrency }
     });
 
     function selectService(serviceId: string) {
-        const service = services.find((candidate) => String(candidate.id) === serviceId);
+        const service = services.find(
+            (candidate) => String(candidate.id) === serviceId,
+        );
 
         form.setData((data) => ({
             ...data,
@@ -121,7 +127,10 @@ export default function ContractsCreate({ customers, services, defaultCurrency }
 
         form.setData('schedule', {
             ...form.data.schedule,
-            recurrence_rule: { ...form.data.schedule.recurrence_rule, days_of_week: next },
+            recurrence_rule: {
+                ...form.data.schedule.recurrence_rule,
+                days_of_week: next,
+            },
         });
     }
 
@@ -157,7 +166,9 @@ export default function ContractsCreate({ customers, services, defaultCurrency }
                                 <Label htmlFor="customer_id">Customer</Label>
                                 <Select
                                     value={form.data.customer_id}
-                                    onValueChange={(value) => form.setData('customer_id', value)}
+                                    onValueChange={(value) =>
+                                        form.setData('customer_id', value)
+                                    }
                                 >
                                     <SelectTrigger id="customer_id">
                                         <SelectValue placeholder="Select a customer" />
@@ -178,13 +189,19 @@ export default function ContractsCreate({ customers, services, defaultCurrency }
 
                             <div className="grid gap-2">
                                 <Label htmlFor="service_id">Service</Label>
-                                <Select value={form.data.service_id} onValueChange={selectService}>
+                                <Select
+                                    value={form.data.service_id}
+                                    onValueChange={selectService}
+                                >
                                     <SelectTrigger id="service_id">
                                         <SelectValue placeholder="Select an active service" />
                                     </SelectTrigger>
                                     <SelectContent>
                                         {services.map((service) => (
-                                            <SelectItem key={service.id} value={String(service.id)}>
+                                            <SelectItem
+                                                key={service.id}
+                                                value={String(service.id)}
+                                            >
                                                 {service.name}
                                             </SelectItem>
                                         ))}
@@ -199,7 +216,12 @@ export default function ContractsCreate({ customers, services, defaultCurrency }
                                     id="title"
                                     required
                                     value={form.data.title}
-                                    onChange={(event) => form.setData('title', event.target.value)}
+                                    onChange={(event) =>
+                                        form.setData(
+                                            'title',
+                                            event.target.value,
+                                        )
+                                    }
                                 />
                                 <InputError message={form.errors.title} />
                             </div>
@@ -222,14 +244,21 @@ export default function ContractsCreate({ customers, services, defaultCurrency }
                                         required
                                         value={form.data.unit_price}
                                         onChange={(event) =>
-                                            form.setData('unit_price', event.target.value)
+                                            form.setData(
+                                                'unit_price',
+                                                event.target.value,
+                                            )
                                         }
                                     />
-                                    <InputError message={form.errors.unit_price} />
+                                    <InputError
+                                        message={form.errors.unit_price}
+                                    />
                                 </div>
 
                                 <div className="grid gap-2">
-                                    <Label htmlFor="tax_rate">Tax rate (%)</Label>
+                                    <Label htmlFor="tax_rate">
+                                        Tax rate (%)
+                                    </Label>
                                     <Input
                                         id="tax_rate"
                                         type="number"
@@ -239,10 +268,15 @@ export default function ContractsCreate({ customers, services, defaultCurrency }
                                         required
                                         value={form.data.tax_rate}
                                         onChange={(event) =>
-                                            form.setData('tax_rate', event.target.value)
+                                            form.setData(
+                                                'tax_rate',
+                                                event.target.value,
+                                            )
                                         }
                                     />
-                                    <InputError message={form.errors.tax_rate} />
+                                    <InputError
+                                        message={form.errors.tax_rate}
+                                    />
                                 </div>
 
                                 <div className="grid gap-2">
@@ -260,14 +294,17 @@ export default function ContractsCreate({ customers, services, defaultCurrency }
                                             )
                                         }
                                     />
-                                    <InputError message={form.errors.currency} />
+                                    <InputError
+                                        message={form.errors.currency}
+                                    />
                                 </div>
                             </div>
                             <p className="text-sm text-muted-foreground">
-                                Pre-filled from the selected service — freely editable. Once the
-                                contract is created, these values are never recalculated from the
-                                catalog again. If you change the currency, the price is never
-                                converted automatically.
+                                Pre-filled from the selected service — freely
+                                editable. Once the contract is created, these
+                                values are never recalculated from the catalog
+                                again. If you change the currency, the price is
+                                never converted automatically.
                             </p>
                         </CardContent>
                     </Card>
@@ -279,18 +316,31 @@ export default function ContractsCreate({ customers, services, defaultCurrency }
                         <CardContent className="space-y-4">
                             <div className="grid gap-2">
                                 <Label htmlFor="frequency">Frequency</Label>
-                                <Select value={frequency} onValueChange={selectFrequency}>
+                                <Select
+                                    value={frequency}
+                                    onValueChange={selectFrequency}
+                                >
                                     <SelectTrigger id="frequency">
                                         <SelectValue />
                                     </SelectTrigger>
                                     <SelectContent>
-                                        <SelectItem value="once">One time</SelectItem>
-                                        <SelectItem value="daily">Daily</SelectItem>
-                                        <SelectItem value="weekly">Weekly</SelectItem>
-                                        <SelectItem value="monthly">Monthly</SelectItem>
+                                        <SelectItem value="once">
+                                            One time
+                                        </SelectItem>
+                                        <SelectItem value="daily">
+                                            Daily
+                                        </SelectItem>
+                                        <SelectItem value="weekly">
+                                            Weekly
+                                        </SelectItem>
+                                        <SelectItem value="monthly">
+                                            Monthly
+                                        </SelectItem>
                                     </SelectContent>
                                 </Select>
-                                <InputError message={form.errors['schedule.frequency']} />
+                                <InputError
+                                    message={form.errors['schedule.frequency']}
+                                />
                             </div>
 
                             {frequency === 'once' && (
@@ -304,7 +354,9 @@ export default function ContractsCreate({ customers, services, defaultCurrency }
                                         onChange={(event) =>
                                             form.setData('schedule', {
                                                 ...form.data.schedule,
-                                                recurrence_rule: { date: event.target.value },
+                                                recurrence_rule: {
+                                                    date: event.target.value,
+                                                },
                                             })
                                         }
                                     />
@@ -335,7 +387,9 @@ export default function ContractsCreate({ customers, services, defaultCurrency }
                                                 ...form.data.schedule,
                                                 recurrence_rule: {
                                                     ...rule,
-                                                    interval: Number(event.target.value),
+                                                    interval: Number(
+                                                        event.target.value,
+                                                    ),
                                                 },
                                             })
                                         }
@@ -366,9 +420,9 @@ export default function ContractsCreate({ customers, services, defaultCurrency }
                                     </div>
                                     <InputError
                                         message={
-                                            form.errors['schedule.recurrence_rule'] as
-                                                | string
-                                                | undefined
+                                            form.errors[
+                                                'schedule.recurrence_rule'
+                                            ] as string | undefined
                                         }
                                     />
                                 </div>
@@ -376,7 +430,9 @@ export default function ContractsCreate({ customers, services, defaultCurrency }
 
                             {frequency === 'monthly' && (
                                 <div className="grid gap-2">
-                                    <Label htmlFor="rule_day_of_month">Day of the month</Label>
+                                    <Label htmlFor="rule_day_of_month">
+                                        Day of the month
+                                    </Label>
                                     <Input
                                         id="rule_day_of_month"
                                         type="number"
@@ -388,21 +444,26 @@ export default function ContractsCreate({ customers, services, defaultCurrency }
                                                 ...form.data.schedule,
                                                 recurrence_rule: {
                                                     ...rule,
-                                                    day_of_month: Number(event.target.value),
+                                                    day_of_month: Number(
+                                                        event.target.value,
+                                                    ),
                                                 },
                                             })
                                         }
                                     />
                                     <p className="text-sm text-muted-foreground">
-                                        If the month doesn't have this day, the job will be
-                                        generated on the last available day of the month.
+                                        If the month doesn't have this day, the
+                                        job will be generated on the last
+                                        available day of the month.
                                     </p>
                                 </div>
                             )}
 
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="grid gap-2">
-                                    <Label htmlFor="schedule_start_time">Start time</Label>
+                                    <Label htmlFor="schedule_start_time">
+                                        Start time
+                                    </Label>
                                     <Input
                                         id="schedule_start_time"
                                         type="time"
@@ -415,7 +476,11 @@ export default function ContractsCreate({ customers, services, defaultCurrency }
                                             })
                                         }
                                     />
-                                    <InputError message={form.errors['schedule.start_time']} />
+                                    <InputError
+                                        message={
+                                            form.errors['schedule.start_time']
+                                        }
+                                    />
                                 </div>
                             </div>
 
@@ -436,13 +501,19 @@ export default function ContractsCreate({ customers, services, defaultCurrency }
                                             })
                                         }
                                     />
-                                    <InputError message={form.errors['schedule.start_date']} />
+                                    <InputError
+                                        message={
+                                            form.errors['schedule.start_date']
+                                        }
+                                    />
                                 </div>
 
                                 <div className="grid gap-2">
                                     <Label htmlFor="schedule_end_date">
                                         Rule end date{' '}
-                                        <span className="text-muted-foreground">(optional)</span>
+                                        <span className="text-muted-foreground">
+                                            (optional)
+                                        </span>
                                     </Label>
                                     <Input
                                         id="schedule_end_date"
@@ -455,7 +526,11 @@ export default function ContractsCreate({ customers, services, defaultCurrency }
                                             })
                                         }
                                     />
-                                    <InputError message={form.errors['schedule.end_date']} />
+                                    <InputError
+                                        message={
+                                            form.errors['schedule.end_date']
+                                        }
+                                    />
                                 </div>
                             </div>
                         </CardContent>
@@ -468,44 +543,66 @@ export default function ContractsCreate({ customers, services, defaultCurrency }
                         <CardContent className="space-y-4">
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="grid gap-2">
-                                    <Label htmlFor="start_date">Contract start date</Label>
+                                    <Label htmlFor="start_date">
+                                        Contract start date
+                                    </Label>
                                     <Input
                                         id="start_date"
                                         type="date"
                                         required
                                         value={form.data.start_date}
                                         onChange={(event) =>
-                                            form.setData('start_date', event.target.value)
+                                            form.setData(
+                                                'start_date',
+                                                event.target.value,
+                                            )
                                         }
                                     />
-                                    <InputError message={form.errors.start_date} />
+                                    <InputError
+                                        message={form.errors.start_date}
+                                    />
                                 </div>
 
                                 <div className="grid gap-2">
                                     <Label htmlFor="end_date">
                                         End date{' '}
-                                        <span className="text-muted-foreground">(optional)</span>
+                                        <span className="text-muted-foreground">
+                                            (optional)
+                                        </span>
                                     </Label>
                                     <Input
                                         id="end_date"
                                         type="date"
                                         value={form.data.end_date}
                                         onChange={(event) =>
-                                            form.setData('end_date', event.target.value)
+                                            form.setData(
+                                                'end_date',
+                                                event.target.value,
+                                            )
                                         }
                                     />
-                                    <InputError message={form.errors.end_date} />
+                                    <InputError
+                                        message={form.errors.end_date}
+                                    />
                                 </div>
                             </div>
 
                             <div className="grid gap-2">
                                 <Label htmlFor="notes">
-                                    Notes <span className="text-muted-foreground">(optional)</span>
+                                    Notes{' '}
+                                    <span className="text-muted-foreground">
+                                        (optional)
+                                    </span>
                                 </Label>
                                 <Textarea
                                     id="notes"
                                     value={form.data.notes}
-                                    onChange={(event) => form.setData('notes', event.target.value)}
+                                    onChange={(event) =>
+                                        form.setData(
+                                            'notes',
+                                            event.target.value,
+                                        )
+                                    }
                                 />
                                 <InputError message={form.errors.notes} />
                             </div>

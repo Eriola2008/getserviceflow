@@ -27,7 +27,9 @@ export default function ClientMessagesIndex({ threads }: Props) {
             <Head title="Messages" />
 
             <div className="space-y-6">
-                <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">Messages</h1>
+                <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+                    Messages
+                </h1>
 
                 {threads.length === 0 ? (
                     <Card className="rounded-2xl border-dashed border-border shadow-none">
@@ -35,33 +37,53 @@ export default function ClientMessagesIndex({ threads }: Props) {
                             <div className="flex size-14 items-center justify-center rounded-full bg-secondary">
                                 <MessageCircle className="size-7 text-primary" />
                             </div>
-                            <p className="font-bold text-foreground">No messages yet</p>
+                            <p className="font-bold text-foreground">
+                                No messages yet
+                            </p>
                             <p className="text-sm text-muted-foreground">
-                                Open a service and tap "Message" to start a conversation with the team.
+                                Open a service and tap "Message" to start a
+                                conversation with the team.
                             </p>
                         </CardContent>
                     </Card>
                 ) : (
                     <div className="flex flex-col gap-3">
                         {threads.map((thread) => (
-                            <Link key={thread.appointment_id} href={show(thread.appointment_id)}>
+                            <Link
+                                key={thread.appointment_id}
+                                href={show(thread.appointment_id)}
+                            >
                                 <Card className="rounded-2xl border-border shadow-sm transition-colors hover:bg-secondary/40">
                                     <CardContent className="flex items-center gap-3 p-4">
                                         <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
                                             <MessageCircle className="size-5" />
                                         </div>
                                         <div className="min-w-0 flex-1">
-                                            <p className="truncate font-semibold text-foreground">{thread.title}</p>
+                                            <p className="truncate font-semibold text-foreground">
+                                                {thread.title}
+                                            </p>
                                             {thread.last_message && (
                                                 <>
                                                     <p className="truncate text-sm text-muted-foreground">
                                                         <span className="font-medium text-foreground">
-                                                            {thread.last_message.author_name}:
+                                                            {
+                                                                thread
+                                                                    .last_message
+                                                                    .author_name
+                                                            }
+                                                            :
                                                         </span>{' '}
-                                                        {thread.last_message.body}
+                                                        {
+                                                            thread.last_message
+                                                                .body
+                                                        }
                                                     </p>
                                                     <p className="text-xs text-muted-foreground/70">
-                                                        {formatJobCardDateTime(thread.last_message.created_at, timezone)}
+                                                        {formatJobCardDateTime(
+                                                            thread.last_message
+                                                                .created_at,
+                                                            timezone,
+                                                        )}
                                                     </p>
                                                 </>
                                             )}

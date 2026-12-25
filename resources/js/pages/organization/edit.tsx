@@ -68,12 +68,13 @@ export default function OrganizationEdit({
     const [currency, setCurrency] = useState(organizationDetails.currency);
 
     const selectedCountry = countryCode ? findCountry(countryCode) : undefined;
-    const timezoneOptions = selectedCountry && selectedCountry.timezones.length > 0
-        ? selectedCountry.timezones.map((tz) => ({
-              value: tz.name,
-              label: `${tz.name} — ${tz.mainCities.slice(0, 3).join(', ')}`,
-          }))
-        : FALLBACK_TIMEZONES.map((tz) => ({ value: tz, label: tz }));
+    const timezoneOptions =
+        selectedCountry && selectedCountry.timezones.length > 0
+            ? selectedCountry.timezones.map((tz) => ({
+                  value: tz.name,
+                  label: `${tz.name} — ${tz.mainCities.slice(0, 3).join(', ')}`,
+              }))
+            : FALLBACK_TIMEZONES.map((tz) => ({ value: tz, label: tz }));
 
     // Changer de pays suggère un nouveau fuseau/devise par défaut, mais ne les impose jamais
     // silencieusement : le patron reste libre d'ajuster les deux juste en dessous avant
@@ -235,8 +236,7 @@ export default function OrganizationEdit({
                                                     value={countryCode}
                                                     onChange={(event) =>
                                                         handleCountryChange(
-                                                            event.target
-                                                                .value,
+                                                            event.target.value,
                                                         )
                                                     }
                                                 >
@@ -303,9 +303,7 @@ export default function OrganizationEdit({
                                                     (option) => (
                                                         <option
                                                             key={option.value}
-                                                            value={
-                                                                option.value
-                                                            }
+                                                            value={option.value}
                                                         >
                                                             {option.label}
                                                         </option>
@@ -313,11 +311,10 @@ export default function OrganizationEdit({
                                                 )}
                                             </NativeSelect>
                                             <p className="text-sm text-muted-foreground">
-                                                All jobs for this
-                                                organization are displayed in
-                                                this time zone, regardless of
-                                                where each team member is
-                                                physically located.
+                                                All jobs for this organization
+                                                are displayed in this time zone,
+                                                regardless of where each team
+                                                member is physically located.
                                                 {selectedCountry &&
                                                     selectedCountry.timezones
                                                         .length > 1 &&
@@ -355,12 +352,11 @@ export default function OrganizationEdit({
                                                 )}
                                             </NativeSelect>
                                             <p className="text-sm text-muted-foreground">
-                                                Used for your customer
-                                                invoices. Never the currency
-                                                of your ServiceFlow
-                                                subscription itself, which is
-                                                always billed in USD through
-                                                Paddle.
+                                                Used for your customer invoices.
+                                                Never the currency of your
+                                                ServiceFlow subscription itself,
+                                                which is always billed in USD
+                                                through Paddle.
                                             </p>
                                             <InputError
                                                 message={errors.currency}
@@ -386,58 +382,86 @@ export default function OrganizationEdit({
 
                                         <div className="space-y-4 border-t pt-6">
                                             <div>
-                                                <h3 className="font-medium">Payment details for customers</h3>
+                                                <h3 className="font-medium">
+                                                    Payment details for
+                                                    customers
+                                                </h3>
                                                 <p className="text-sm text-muted-foreground">
-                                                    Shown on invoices when a customer pays you
-                                                    directly instead of handing cash to the team
-                                                    member on site. All optional.
+                                                    Shown on invoices when a
+                                                    customer pays you directly
+                                                    instead of handing cash to
+                                                    the team member on site. All
+                                                    optional.
                                                 </p>
                                             </div>
 
                                             <div className="grid gap-2">
                                                 <Label htmlFor="payment_mobile_money_number">
                                                     Mobile Money number{' '}
-                                                    <span className="text-muted-foreground">(optional)</span>
+                                                    <span className="text-muted-foreground">
+                                                        (optional)
+                                                    </span>
                                                 </Label>
                                                 <Input
                                                     id="payment_mobile_money_number"
                                                     name="payment_mobile_money_number"
                                                     defaultValue={
-                                                        organizationDetails.payment_mobile_money_number ?? ''
+                                                        organizationDetails.payment_mobile_money_number ??
+                                                        ''
                                                     }
                                                 />
-                                                <InputError message={errors.payment_mobile_money_number} />
+                                                <InputError
+                                                    message={
+                                                        errors.payment_mobile_money_number
+                                                    }
+                                                />
                                             </div>
 
                                             <div className="grid gap-2">
                                                 <Label htmlFor="payment_beneficiary_name">
                                                     Beneficiary name{' '}
-                                                    <span className="text-muted-foreground">(optional)</span>
+                                                    <span className="text-muted-foreground">
+                                                        (optional)
+                                                    </span>
                                                 </Label>
                                                 <Input
                                                     id="payment_beneficiary_name"
                                                     name="payment_beneficiary_name"
                                                     defaultValue={
-                                                        organizationDetails.payment_beneficiary_name ?? ''
+                                                        organizationDetails.payment_beneficiary_name ??
+                                                        ''
                                                     }
                                                 />
-                                                <InputError message={errors.payment_beneficiary_name} />
+                                                <InputError
+                                                    message={
+                                                        errors.payment_beneficiary_name
+                                                    }
+                                                />
                                             </div>
 
                                             <div className="grid gap-2">
                                                 <Label htmlFor="payment_instructions">
                                                     Payment instructions{' '}
-                                                    <span className="text-muted-foreground">(optional)</span>
+                                                    <span className="text-muted-foreground">
+                                                        (optional)
+                                                    </span>
                                                 </Label>
                                                 <textarea
                                                     id="payment_instructions"
                                                     name="payment_instructions"
-                                                    defaultValue={organizationDetails.payment_instructions ?? ''}
+                                                    defaultValue={
+                                                        organizationDetails.payment_instructions ??
+                                                        ''
+                                                    }
                                                     rows={3}
                                                     className="flex w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-xs outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
                                                     placeholder="e.g. Please include your invoice number as the payment reference."
                                                 />
-                                                <InputError message={errors.payment_instructions} />
+                                                <InputError
+                                                    message={
+                                                        errors.payment_instructions
+                                                    }
+                                                />
                                             </div>
                                         </div>
 
@@ -497,15 +521,21 @@ export default function OrganizationEdit({
                                 />
                                 <Field
                                     label="Mobile Money number"
-                                    value={organizationDetails.payment_mobile_money_number}
+                                    value={
+                                        organizationDetails.payment_mobile_money_number
+                                    }
                                 />
                                 <Field
                                     label="Beneficiary name"
-                                    value={organizationDetails.payment_beneficiary_name}
+                                    value={
+                                        organizationDetails.payment_beneficiary_name
+                                    }
                                 />
                                 <Field
                                     label="Payment instructions"
-                                    value={organizationDetails.payment_instructions}
+                                    value={
+                                        organizationDetails.payment_instructions
+                                    }
                                 />
                                 <p className="text-muted-foreground">
                                     Only the owner can change this information.

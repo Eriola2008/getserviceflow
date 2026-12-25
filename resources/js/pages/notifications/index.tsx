@@ -53,9 +53,16 @@ export default function NotificationsIndex({ notifications }: Props) {
 
             <div className="space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                    <Heading title="Notifications" description="Every alert, in one place" />
+                    <Heading
+                        title="Notifications"
+                        description="Every alert, in one place"
+                    />
                     {unreadCount > 0 && (
-                        <Button variant="outline" size="sm" onClick={handleMarkAllAsRead}>
+                        <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={handleMarkAllAsRead}
+                        >
                             Mark all as read
                         </Button>
                     )}
@@ -82,12 +89,23 @@ export default function NotificationsIndex({ notifications }: Props) {
                                             }
                                         >
                                             <div className="flex w-full items-center gap-2">
-                                                {!item.read_at && <span className="size-1.5 shrink-0 rounded-full bg-primary" />}
-                                                <span className="font-medium">{item.title}</span>
+                                                {!item.read_at && (
+                                                    <span className="size-1.5 shrink-0 rounded-full bg-primary" />
+                                                )}
+                                                <span className="font-medium">
+                                                    {item.title}
+                                                </span>
                                             </div>
-                                            {item.body && <span className="text-sm text-muted-foreground">{item.body}</span>}
+                                            {item.body && (
+                                                <span className="text-sm text-muted-foreground">
+                                                    {item.body}
+                                                </span>
+                                            )}
                                             <span className="text-xs text-muted-foreground/70">
-                                                {formatJobCardDateTime(item.created_at, timezone)}
+                                                {formatJobCardDateTime(
+                                                    item.created_at,
+                                                    timezone,
+                                                )}
                                             </span>
                                         </button>
                                     </li>

@@ -20,22 +20,23 @@ Notre contrainte principale reste la même : commencer avec presque 0 FCFA, sans
 
 ## Candidat A — ServiceFlow : gestion des entreprises de services
 
-C'est le marché de logiciels appelés *Field Service Management*.
+C'est le marché de logiciels appelés _Field Service Management_.
 
 ### Les entreprises concurrentes
 
-| Concurrent | Positionnement | Prix de départ indicatif |
-|---|---|---:|
-| Jobber | Gestion des entreprises de services | 39 $/mois |
-| Housecall Pro | Gestion des interventions | 79 $/mois |
-| Zoho FSM | Gestion des interventions | 30 $/mois |
-| FieldPulse | Gestion des équipes et interventions | Sur devis |
+| Concurrent    | Positionnement                       | Prix de départ indicatif |
+| ------------- | ------------------------------------ | -----------------------: |
+| Jobber        | Gestion des entreprises de services  |                39 $/mois |
+| Housecall Pro | Gestion des interventions            |                79 $/mois |
+| Zoho FSM      | Gestion des interventions            |                30 $/mois |
+| FieldPulse    | Gestion des équipes et interventions |                Sur devis |
 
 Sources : comparaison Capterra de novembre 2026. Les tarifs varient selon la facturation et les options. [Capterra](https://www.capterra.com/resources/best-field-service-management-software-for-small-business/?utm_source=chatgpt.com)
 
 ### Ce que les clients apprécient
 
 En analysant les avis :
+
 - Gestion des rendez-vous.
 - Planification des employés.
 - Centralisation des informations.
@@ -46,13 +47,13 @@ En analysant les avis :
 
 J'ai trouvé plusieurs problèmes récurrents :
 
-| Problème | Conséquence |
-|---|---|
-| Prix qui augmente avec les utilisateurs | Coût élevé pour les petites équipes |
-| Fonctionnalités supplémentaires payantes | Budget difficile à prévoir |
-| Application mobile parfois limitée | Difficultés sur le terrain |
-| Personnalisation insuffisante | Logiciel mal adapté à certaines activités |
-| Planification parfois compliquée | Perte de temps |
+| Problème                                 | Conséquence                               |
+| ---------------------------------------- | ----------------------------------------- |
+| Prix qui augmente avec les utilisateurs  | Coût élevé pour les petites équipes       |
+| Fonctionnalités supplémentaires payantes | Budget difficile à prévoir                |
+| Application mobile parfois limitée       | Difficultés sur le terrain                |
+| Personnalisation insuffisante            | Logiciel mal adapté à certaines activités |
+| Planification parfois compliquée         | Perte de temps                            |
 
 Ces problèmes ressortent notamment des synthèses d'avis G2 et Capterra. [G2](https://www.g2.com/categories/field-service-management?utm_source=chatgpt.com)
 
@@ -85,19 +86,20 @@ Ce marché est particulièrement intéressant compte tenu de tes contraintes fin
 
 ### Les concurrents
 
-| Concurrent | Spécialité |
-|---|---|
-| Chaser | Relance automatique des factures |
-| BILL | Gestion financière et facturation |
-| Upflow | Gestion des créances clients |
-| Zoho Books | Facturation et comptabilité |
-| QuickBooks | Comptabilité et facturation |
+| Concurrent | Spécialité                        |
+| ---------- | --------------------------------- |
+| Chaser     | Relance automatique des factures  |
+| BILL       | Gestion financière et facturation |
+| Upflow     | Gestion des créances clients      |
+| Zoho Books | Facturation et comptabilité       |
+| QuickBooks | Comptabilité et facturation       |
 
 Le marché est déjà important : G2 recense 709 produits dans sa catégorie Accounts Receivable en décembre 2026. Cela montre aussi que la concurrence est importante. [G2](https://www.g2.com/categories/accounts-receivable?utm_source=chatgpt.com)
 
 ### Les problèmes des utilisateurs
 
 Les entreprises rencontrent notamment :
+
 - Des factures impayées.
 - Des retards de paiement.
 - Des relances manuelles.
@@ -116,13 +118,14 @@ Un entrepreneur se connecte à son espace.
 
 Il voit :
 
-| Client | Facture | Montant | Statut |
-|---|---|---:|---|
-| Client A | FAC-001 | 500 € | En retard |
-| Client B | FAC-002 | 250 € | Payée |
-| Client C | FAC-003 | 800 € | En attente |
+| Client   | Facture | Montant | Statut     |
+| -------- | ------- | ------: | ---------- |
+| Client A | FAC-001 |   500 € | En retard  |
+| Client B | FAC-002 |   250 € | Payée      |
+| Client C | FAC-003 |   800 € | En attente |
 
 Il peut :
+
 - Enregistrer les factures.
 - Enregistrer les règlements manuellement.
 - Programmer des rappels.
@@ -135,6 +138,7 @@ L'IA pourrait ensuite aider à rédiger des relances professionnelles.
 ### Pourquoi cette idée est intéressante pour commencer
 
 Tu n'as pas besoin de :
+
 - Recevoir l'argent des clients.
 - Développer une passerelle bancaire.
 - Connecter immédiatement Mobile Money.
@@ -152,19 +156,20 @@ C'est probablement le projet qui présente le potentiel technologique le plus in
 
 ### Les concurrents
 
-| Concurrent | Spécialité |
-|---|---|
-| Nanonets | Extraction et automatisation documentaire |
-| Rossum | Traitement intelligent des factures |
-| Docsumo | Extraction de données |
-| ABBYY | Automatisation documentaire |
-| Parseur | Extraction depuis les documents et emails |
+| Concurrent | Spécialité                                |
+| ---------- | ----------------------------------------- |
+| Nanonets   | Extraction et automatisation documentaire |
+| Rossum     | Traitement intelligent des factures       |
+| Docsumo    | Extraction de données                     |
+| ABBYY      | Automatisation documentaire               |
+| Parseur    | Extraction depuis les documents et emails |
 
 ### Existe-t-il réellement une demande ?
 
 Oui, plusieurs indicateurs sont intéressants.
 
 Selon le rapport Nitro publié en juin 2026, portant sur plus de 1 300 professionnels :
+
 - 84 % des dirigeants interrogés considèrent l'IA documentaire comme une priorité.
 - Seulement 12 % des équipes interrogées l'ont pleinement intégrée à leurs processus.
 - 62 % des employés déclarent consacrer au moins six heures par semaine aux tâches documentaires manuelles. [gonitro.com](https://www.gonitro.com/resources/ai-document-workflows-report?utm_source=chatgpt.com)
@@ -174,6 +179,7 @@ Cela représente une possibilité commerciale.
 ### Les problèmes des solutions actuelles
 
 Les utilisateurs rencontrent notamment :
+
 - Des erreurs d'extraction.
 - Des difficultés avec les documents de mauvaise qualité.
 - Des problèmes d'intégration.
@@ -191,6 +197,7 @@ Exemple : les cabinets comptables.
 Un client envoie plusieurs factures PDF.
 
 Le système :
+
 1. Identifie chaque facture.
 2. Extrait les informations.
 3. Classe les documents.
@@ -205,16 +212,16 @@ Le problème est que ce projet nécessite une bonne maîtrise de l'extraction do
 
 Maintenant, comparons ces trois projets selon ta situation.
 
-| Critère | ServiceFlow | InvoiceFlow | DocumentFlow AI |
-|---|---:|---:|---:|
-| Difficulté du MVP | 6/10 | 4/10 | 8/10 |
-| Coût de développement initial | Faible à moyen | Faible | Moyen |
-| Besoin d'IA au départ | Non | Non | Oui, potentiellement |
-| Paiement intégré obligatoire | Non | Non | Non |
-| Possibilité de commencer seul | Oui | Oui | Oui, mais plus difficile |
-| Potentiel d'abonnement | Élevé | Élevé | Élevé |
-| Complexité internationale | Moyenne | Moyenne à élevée | Moyenne |
-| Potentiel d'expansion | Très élevé | Élevé | Très élevé |
+| Critère                       |    ServiceFlow |      InvoiceFlow |          DocumentFlow AI |
+| ----------------------------- | -------------: | ---------------: | -----------------------: |
+| Difficulté du MVP             |           6/10 |             4/10 |                     8/10 |
+| Coût de développement initial | Faible à moyen |           Faible |                    Moyen |
+| Besoin d'IA au départ         |            Non |              Non |     Oui, potentiellement |
+| Paiement intégré obligatoire  |            Non |              Non |                      Non |
+| Possibilité de commencer seul |            Oui |              Oui | Oui, mais plus difficile |
+| Potentiel d'abonnement        |          Élevé |            Élevé |                    Élevé |
+| Complexité internationale     |        Moyenne | Moyenne à élevée |                  Moyenne |
+| Potentiel d'expansion         |     Très élevé |            Élevé |               Très élevé |
 
 Ces notes sont mes estimations de difficulté et de potentiel, pas des mesures scientifiques.
 
@@ -222,11 +229,11 @@ Ces notes sont mes estimations de difficulté et de potentiel, pas des mesures s
 
 Voici mon classement pour une première entreprise.
 
-| Rang | Projet | Mon avis |
-|---|---|---|
-| 1 | ServiceFlow | Meilleure possibilité de construire une entreprise verticale durable |
-| 2 | InvoiceFlow | Meilleur point de départ pour développer un MVP accessible |
-| 3 | DocumentFlow AI | Intéressant, mais plus exigeant techniquement et financièrement |
+| Rang | Projet          | Mon avis                                                             |
+| ---- | --------------- | -------------------------------------------------------------------- |
+| 1    | ServiceFlow     | Meilleure possibilité de construire une entreprise verticale durable |
+| 2    | InvoiceFlow     | Meilleur point de départ pour développer un MVP accessible           |
+| 3    | DocumentFlow AI | Intéressant, mais plus exigeant techniquement et financièrement      |
 
 Pourquoi ServiceFlow arrive en première position ?
 
@@ -332,16 +339,16 @@ Je te propose de ne pas encore ouvrir VS Code pour commencer à programmer.
 
 Nous allons d'abord produire un dossier d'étude complet avec les parties suivantes :
 
-| Document | Contenu |
-|---|---|
-| 01_MARKET_RESEARCH | Étude du marché mondial |
-| 02_COMPETITOR_ANALYSIS | Analyse détaillée des concurrents |
-| 03_CUSTOMER_PROBLEMS | Problèmes réels des clients |
-| 04_MARKET_GAP | Opportunités d'amélioration |
-| 05_BUSINESS_MODEL | Abonnements et rentabilité |
-| 06_MVP_SPECIFICATION | Fonctionnalités de la première version |
-| 07_TECHNICAL_ARCHITECTURE | Architecture technique |
-| 08_DEVELOPMENT_ROADMAP | Plan de développement progressif |
+| Document                  | Contenu                                |
+| ------------------------- | -------------------------------------- |
+| 01_MARKET_RESEARCH        | Étude du marché mondial                |
+| 02_COMPETITOR_ANALYSIS    | Analyse détaillée des concurrents      |
+| 03_CUSTOMER_PROBLEMS      | Problèmes réels des clients            |
+| 04_MARKET_GAP             | Opportunités d'amélioration            |
+| 05_BUSINESS_MODEL         | Abonnements et rentabilité             |
+| 06_MVP_SPECIFICATION      | Fonctionnalités de la première version |
+| 07_TECHNICAL_ARCHITECTURE | Architecture technique                 |
+| 08_DEVELOPMENT_ROADMAP    | Plan de développement progressif       |
 
 Nous ne validerons le projet qu'après avoir obtenu des retours de véritables entreprises.
 
@@ -357,7 +364,6 @@ C'est cette validation qui doit décider de notre futur SaaS, pas notre enthousi
 
 Et notre objectif restera de construire une entreprise internationale, progressivement, sans avoir besoin de gros investissements dès le départ.
 
-
 Parfait. On va avancer dans l'ordre, sans commencer le développement trop tôt.
 
 Je comprends que tu parles du **document 06 — MVP\_SPECIFICATION** de notre projet ServiceFlow. Nous allons vérifier que le MVP est suffisamment précis, réaliste et réalisable avec peu de moyens, puis passer au **document 07 — TECHNICAL\_ARCHITECTURE**\.
@@ -368,16 +374,16 @@ Notre première cible reste les petites entreprises de nettoyage professionnel. 
 
 Voici le périmètre que je recommande pour la première version \:
 
-| Module | Fonctionnalités du MVP |
-|--------|--------|
-| Clients | Ajouter, modifier et consulter les clients |
-| Interventions | Créer une intervention, choisir la date et l'adresse |
-| Planning | Voir les interventions par jour et par semaine |
-| Employés | Enregistrer les employés et leur affecter des missions |
-| Suivi | Statuts : prévue, en cours, terminée, annulée |
-| Rapports | Ajouter des notes et quelques photos après intervention |
-| Factures | Enregistrer une facture et son statut de paiement manuellement |
-| Tableau de bord | Voir les interventions à venir, terminées et en retard |
+| Module          | Fonctionnalités du MVP                                         |
+| --------------- | -------------------------------------------------------------- |
+| Clients         | Ajouter, modifier et consulter les clients                     |
+| Interventions   | Créer une intervention, choisir la date et l'adresse           |
+| Planning        | Voir les interventions par jour et par semaine                 |
+| Employés        | Enregistrer les employés et leur affecter des missions         |
+| Suivi           | Statuts : prévue, en cours, terminée, annulée                  |
+| Rapports        | Ajouter des notes et quelques photos après intervention        |
+| Factures        | Enregistrer une facture et son statut de paiement manuellement |
+| Tableau de bord | Voir les interventions à venir, terminées et en retard         |
 
 **À ne pas développer dans le MVP \:** paiement en ligne, application mobile native, comptabilité complète, automatisations complexes et intelligence artificielle. Ces fonctions pourront venir après les premiers retours des clients.
 
@@ -438,15 +444,15 @@ C'est essentiel : nous construisons un seul logiciel qui pourra accueillir plusi
 
 ### Technologies proposées
 
-| Partie | Technologie |
-|--------|--------|
-| Backend | Laravel 13 |
-| Frontend | React + Inertia.js |
-| Interface | Tailwind CSS |
-| Base de données | PostgreSQL |
-| Authentification | Laravel |
-| Fichiers | Stockage compatible S3 |
-| Tests | PHPUnit ou Pest |
+| Partie              | Technologie            |
+| ------------------- | ---------------------- |
+| Backend             | Laravel 13             |
+| Frontend            | React + Inertia.js     |
+| Interface           | Tailwind CSS           |
+| Base de données     | PostgreSQL             |
+| Authentification    | Laravel                |
+| Fichiers            | Stockage compatible S3 |
+| Tests               | PHPUnit ou Pest        |
 | Déploiement initial | Hébergement économique |
 
 ## 4\. Structure du document 07
@@ -497,7 +503,6 @@ Je préfère comparer avant de choisir.
 
 Après cette décision, nous pourrons rédiger le document 07 en détail, puis préparer le plan de développement.
 
-
 Excellent. Nous retenons donc **ServiceFlow en PWA avec Laravel**\.
 
 Le choix est cohérent avec notre objectif : développer une seule application web qui fonctionne sur ordinateur et téléphone, peut être installée sur l'écran d'accueil et pourra évoluer sans devoir maintenir immédiatement deux applications mobiles séparées.
@@ -514,17 +519,17 @@ Voici le document technique complet, conçu pour servir de référence pendant l
 
 ---
 
-| Information | Valeur |
-|--------|--------|
-| Projet | ServiceFlow |
-| Version du document | 1.0 |
-| Type | SaaS B2B |
-| Produit | Gestion des entreprises de nettoyage |
-| Interface | PWA responsive |
-| Backend | Laravel |
-| Frontend | React + Inertia.js |
-| Base de données | PostgreSQL |
-| Approche | Monolithe modulaire |
+| Information         | Valeur                               |
+| ------------------- | ------------------------------------ |
+| Projet              | ServiceFlow                          |
+| Version du document | 1.0                                  |
+| Type                | SaaS B2B                             |
+| Produit             | Gestion des entreprises de nettoyage |
+| Interface           | PWA responsive                       |
+| Backend             | Laravel                              |
+| Frontend            | React + Inertia.js                   |
+| Base de données     | PostgreSQL                           |
+| Approche            | Monolithe modulaire                  |
 
 ## 1\. Objectif de l'architecture
 
@@ -574,18 +579,18 @@ Le choix initial sera un **monolithe modulaire**, et non une architecture compos
 
 ## 3\. Technologies et justification
 
-| Couche | Technologie retenue | Rôle |
-|--------|--------|--------|
-| Backend | Laravel 13 | Logique métier, sécurité et accès aux données |
-| Langage backend | PHP 8.3 minimum | Exécution de Laravel 13 |
-| Frontend | React 19 + TypeScript | Interfaces interactives |
-| Liaison frontend/backend | Inertia.js 3 | Communication entre Laravel et React |
-| CSS | Tailwind CSS | Mise en page responsive |
-| Composants UI | shadcn/ui | Composants réutilisables |
-| Base de données | PostgreSQL | Stockage des données |
-| PWA | Web App Manifest + Service Worker | Installation et expérience hors ligne limitée |
-| Tests | Pest ou PHPUnit | Tests automatisés |
-| Gestion des dépendances | Composer + npm | Dépendances PHP et JavaScript |
+| Couche                   | Technologie retenue               | Rôle                                          |
+| ------------------------ | --------------------------------- | --------------------------------------------- |
+| Backend                  | Laravel 13                        | Logique métier, sécurité et accès aux données |
+| Langage backend          | PHP 8.3 minimum                   | Exécution de Laravel 13                       |
+| Frontend                 | React 19 + TypeScript             | Interfaces interactives                       |
+| Liaison frontend/backend | Inertia.js 3                      | Communication entre Laravel et React          |
+| CSS                      | Tailwind CSS                      | Mise en page responsive                       |
+| Composants UI            | shadcn/ui                         | Composants réutilisables                      |
+| Base de données          | PostgreSQL                        | Stockage des données                          |
+| PWA                      | Web App Manifest + Service Worker | Installation et expérience hors ligne limitée |
+| Tests                    | Pest ou PHPUnit                   | Tests automatisés                             |
+| Gestion des dépendances  | Composer + npm                    | Dépendances PHP et JavaScript                 |
 
 Laravel 13 exige PHP 8.3 ou une version supérieure. Son kit officiel React utilise React 19, TypeScript et Inertia 3, ce qui correspond à notre choix technique. [laravel.com](https://laravel.com/php/docs/13.x/deployment)[laravel.com](https://laravel.com/starter-kits)[laravel.com](https://laravel.com/php/docs/releases)
 
@@ -656,10 +661,10 @@ Nous utiliserons des middleware, des scopes Eloquent, des Policies et des contr�
 
 ServiceFlow aura trois profils principaux dans chaque entreprise.
 
-| Rôle | Autorisations |
-|--------|--------|
-| Owner | Gestion complète de l'entreprise et de son espace |
-| Manager | Gestion des clients, employés, planning et rapports |
+| Rôle     | Autorisations                                                  |
+| -------- | -------------------------------------------------------------- |
+| Owner    | Gestion complète de l'entreprise et de son espace              |
+| Manager  | Gestion des clients, employés, planning et rapports            |
 | Employee | Consultation de ses missions et mise à jour de leur avancement |
 
 ### 5.1 Owner
@@ -712,24 +717,24 @@ La base sera relationnelle et organisée autour des principales entités métier
 
 ### 6.1 Tables principales
 
-| Table | Description |
-|--------|--------|
-| users | Comptes utilisateurs |
-| companies | Entreprises clientes |
-| company\_user | Appartenance des utilisateurs aux entreprises |
-| clients | Clients de chaque entreprise |
-| employees | Profils des employés |
-| services | Types de prestations proposées |
-| contracts | Contrats de nettoyage |
-| interventions | Missions planifiées |
-| intervention\_employees | Employés affectés aux missions |
-| checklists | Modèles de contrôle |
-| checklist\_items | Éléments d'une checklist |
-| intervention\_reports | Rapports des missions |
-| report\_photos | Photos jointes aux rapports |
-| invoices | Factures |
-| notifications | Notifications des utilisateurs |
-| activity\_logs | Historique des actions importantes |
+| Table                   | Description                                   |
+| ----------------------- | --------------------------------------------- |
+| users                   | Comptes utilisateurs                          |
+| companies               | Entreprises clientes                          |
+| company\_user           | Appartenance des utilisateurs aux entreprises |
+| clients                 | Clients de chaque entreprise                  |
+| employees               | Profils des employés                          |
+| services                | Types de prestations proposées                |
+| contracts               | Contrats de nettoyage                         |
+| interventions           | Missions planifiées                           |
+| intervention\_employees | Employés affectés aux missions                |
+| checklists              | Modèles de contrôle                           |
+| checklist\_items        | Éléments d'une checklist                      |
+| intervention\_reports   | Rapports des missions                         |
+| report\_photos          | Photos jointes aux rapports                   |
+| invoices                | Factures                                      |
+| notifications           | Notifications des utilisateurs                |
+| activity\_logs          | Historique des actions importantes            |
 
 ### 6.2 Relations essentielles
 
@@ -821,21 +826,21 @@ Le backend sera organisé par domaines fonctionnels. Chaque module devra avoir u
 
 ### 7.1 Modules métier
 
-| Module | Responsabilité |
-|--------|--------|
+| Module         | Responsabilité                                       |
+| -------------- | ---------------------------------------------------- |
 | Authentication | Connexion, inscription, récupération du mot de passe |
-| Companies | Création et gestion des entreprises |
-| Memberships | Invitations, appartenance et rôles |
-| Clients | Gestion des clients |
-| Employees | Profils et informations des employés |
-| Services | Catalogue des prestations |
-| Contracts | Contrats et récurrences |
-| Interventions | Planification et suivi des missions |
-| Checklists | Contrôles à effectuer |
-| Reports | Rapports et photos |
-| Invoices | Factures et suivi manuel des paiements |
-| Notifications | Alertes et notifications |
-| Dashboard | Indicateurs et synthèses |
+| Companies      | Création et gestion des entreprises                  |
+| Memberships    | Invitations, appartenance et rôles                   |
+| Clients        | Gestion des clients                                  |
+| Employees      | Profils et informations des employés                 |
+| Services       | Catalogue des prestations                            |
+| Contracts      | Contrats et récurrences                              |
+| Interventions  | Planification et suivi des missions                  |
+| Checklists     | Contrôles à effectuer                                |
+| Reports        | Rapports et photos                                   |
+| Invoices       | Factures et suivi manuel des paiements               |
+| Notifications  | Alertes et notifications                             |
+| Dashboard      | Indicateurs et synthèses                             |
 
 ### 7.2 Organisation du code
 
@@ -881,8 +886,6 @@ tests/
 ├── Feature/
 └── Unit/
 ```
-
-
 
 Cette organisation est indicative. Elle pourra être ajustée en fonction des conventions du starter kit Laravel retenu.
 
@@ -1055,8 +1058,6 @@ storage/
                     └── photos/
 ```
 
-
-
 En production, nous privilégierons un stockage objet compatible S3, plutôt que de dépendre uniquement du disque local du serveur.
 
 Les fichiers sensibles ne devront pas être exposés par des URL publiques permanentes.
@@ -1107,16 +1108,16 @@ Le développement pourra se faire localement sur Ubuntu avec \:
 
 L'environnement de production devra comprendre \:
 
-| Élément | Responsabilité |
-|--------|--------|
-| Serveur web | Recevoir les requêtes HTTPS |
-| Application Laravel | Exécuter le logiciel |
-| PostgreSQL | Stocker les données |
-| Stockage objet | Conserver les photos |
-| Queue worker | Exécuter les tâches en arrière-plan |
-| Scheduler | Déclencher les tâches périodiques |
-| Sauvegardes | Protéger les données |
-| Monitoring | Surveiller les erreurs et les performances |
+| Élément             | Responsabilité                             |
+| ------------------- | ------------------------------------------ |
+| Serveur web         | Recevoir les requêtes HTTPS                |
+| Application Laravel | Exécuter le logiciel                       |
+| PostgreSQL          | Stocker les données                        |
+| Stockage objet      | Conserver les photos                       |
+| Queue worker        | Exécuter les tâches en arrière-plan        |
+| Scheduler           | Déclencher les tâches périodiques          |
+| Sauvegardes         | Protéger les données                       |
+| Monitoring          | Surveiller les erreurs et les performances |
 
 ### 13.3 Déploiement
 
@@ -1189,44 +1190,49 @@ ServiceFlow doit pouvoir évoluer sans devoir tout reconstruire.
 ## Évolution prévue
 
 1. **Phase 1 — MVP**
-   
-   Clients, employés, planning, interventions, rapports et factures manuelles.
+
+    Clients, employés, planning, interventions, rapports et factures manuelles.
+
 2. **Phase 2 — Automatisation**
-   
-   Interventions récurrentes avancées, notifications et rappels.
+
+    Interventions récurrentes avancées, notifications et rappels.
+
 3. **Phase 3 — Gestion avancée**
-   
-   Statistiques, rapports PDF, gestion plus poussée des contrats et des équipes.
+
+    Statistiques, rapports PDF, gestion plus poussée des contrats et des équipes.
+
 4. **Phase 4 — SaaS commercial**
-   
-   Abonnements, gestion des offres, quotas et facturation des entreprises clientes.
+
+    Abonnements, gestion des offres, quotas et facturation des entreprises clientes.
+
 5. **Phase 5 — Intelligence artificielle**
-   
-   Assistance à la planification, analyse des performances et automatisation de tâches.
+
+    Assistance à la planification, analyse des performances et automatisation de tâches.
+
 6. **Phase 6 — Expansion**
-   
-   Nouveaux secteurs de services, API publique et éventuellement application mobile native.
+
+    Nouveaux secteurs de services, API publique et éventuellement application mobile native.
 
 Les paiements en ligne ne sont pas nécessaires au lancement du MVP. Nous pourrons d'abord tester le produit avec des entreprises pilotes et décider ensuite du système de facturation adapté au marché ciblé.
 
 ## 16\. Décisions techniques finales
 
-| Décision | Choix retenu |
-|--------|--------|
-| Architecture | Monolithe modulaire |
-| Type de produit | SaaS B2B multi-tenant |
-| Frontend | React + TypeScript |
-| Backend | Laravel 13 |
-| Liaison | Inertia.js |
-| Interface | Tailwind CSS |
-| Base de données | PostgreSQL |
-| PWA | Manifest + Service Worker |
-| Stockage | S3 compatible |
-| Isolation | Base partagée + company\_id |
-| Authentification | Laravel |
-| Autorisations | Policies et rôles |
-| Tests | Pest / PHPUnit |
-| Déploiement | Serveur Linux + HTTPS |
+| Décision         | Choix retenu                |
+| ---------------- | --------------------------- |
+| Architecture     | Monolithe modulaire         |
+| Type de produit  | SaaS B2B multi-tenant       |
+| Frontend         | React + TypeScript          |
+| Backend          | Laravel 13                  |
+| Liaison          | Inertia.js                  |
+| Interface        | Tailwind CSS                |
+| Base de données  | PostgreSQL                  |
+| PWA              | Manifest + Service Worker   |
+| Stockage         | S3 compatible               |
+| Isolation        | Base partagée + company\_id |
+| Authentification | Laravel                     |
+| Autorisations    | Policies et rôles           |
+| Tests            | Pest / PHPUnit              |
+| Déploiement      | Serveur Linux + HTTPS       |
 
 ## 17\. Conclusion
 
@@ -1278,18 +1284,18 @@ Laravel 13 est bien disponible depuis le 17 mars 2026 et demande PHP 8.3 à 8.5.
 
 Il y a toutefois quelques corrections à apporter au document 07 avant de le considérer comme référence.
 
-| Sujet | Correction retenue |
-|--------|--------|
+| Sujet                    | Correction retenue                                                                                                    |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------- |
 | Employés et utilisateurs | Éviter de créer deux comptes pour une même personne. Un utilisateur peut avoir un profil employé dans son entreprise. |
-| Multi-tenant | Centraliser le contexte de l'entreprise active et vérifier les autorisations dans chaque opération métier. |
-| Contrats récurrents | Séparer le contrat et ses règles de récurrence des interventions réellement créées. |
-| Factures | Prévoir un montant, une devise explicite, un statut et un historique des changements. |
-| Rapports | Prévoir un rapport par intervention, avec plusieurs photos et une date de soumission. |
-| PWA | Ne pas mettre en cache les pages privées ni les informations financières. |
-| Hors connexion | Limiter la première version à une page hors ligne et aux ressources statiques. |
-| Architecture | Garder un monolithe modulaire Laravel ; ne pas créer de microservices. |
-| Notifications | Commencer par les notifications dans l'application ; l'e-mail viendra ensuite. |
-| Paiements | Aucun encaissement en ligne dans le MVP. |
+| Multi-tenant             | Centraliser le contexte de l'entreprise active et vérifier les autorisations dans chaque opération métier.            |
+| Contrats récurrents      | Séparer le contrat et ses règles de récurrence des interventions réellement créées.                                   |
+| Factures                 | Prévoir un montant, une devise explicite, un statut et un historique des changements.                                 |
+| Rapports                 | Prévoir un rapport par intervention, avec plusieurs photos et une date de soumission.                                 |
+| PWA                      | Ne pas mettre en cache les pages privées ni les informations financières.                                             |
+| Hors connexion           | Limiter la première version à une page hors ligne et aux ressources statiques.                                        |
+| Architecture             | Garder un monolithe modulaire Laravel ; ne pas créer de microservices.                                                |
+| Notifications            | Commencer par les notifications dans l'application ; l'e-mail viendra ensuite.                                        |
+| Paiements                | Aucun encaissement en ligne dans le MVP.                                                                              |
 
 **Deux décisions importantes supplémentaires \:**
 
@@ -2488,8 +2494,6 @@ Le développement ne sera considéré comme réussi que lorsque des entreprises 
 
 **Document 08 — DEVELOPMENT_ROADMAP : version 1.0 proposée.**
 
-
-
 ## C. Les critères de passage au développement
 
 Avant de commencer à coder, voici les cinq conditions que je considère indispensables \:
@@ -2520,4 +2524,3 @@ Ensuite, nous pourrons construire le schéma relationnel complet, avec les champ
 Les choix techniques sont alignés sur la documentation officielle de Laravel 13 et de son Starter Kit React. [laravel.com](https://laravel.com/php/docs/13.x/starter-kits)[laravel.com](https://laravel.com/php/docs/13.x/releases)[laravel.com](https://laravel.com/php/docs/deployment)
 
 **Mon conseil \:** la première version doit être petite, mais fiable. Une entreprise qui peut réellement gérer ses interventions avec ServiceFlow vaut davantage qu'une application remplie de fonctionnalités encore inutilisées.
-

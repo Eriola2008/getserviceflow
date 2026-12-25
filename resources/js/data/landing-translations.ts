@@ -37,7 +37,11 @@ export type LandingBenefitItem = {
     description: string;
 };
 
-export type LandingProductImageKey = 'dashboard' | 'collaborators' | 'organization' | 'calendar';
+export type LandingProductImageKey =
+    | 'dashboard'
+    | 'collaborators'
+    | 'organization'
+    | 'calendar';
 
 export type LandingProductItem = {
     imageKey: LandingProductImageKey;
@@ -227,13 +231,15 @@ export const landingTranslations: Record<LandingLanguage, LandingStrings> = {
                 { label: 'One workspace per organization' },
                 { label: 'Secure, isolated company data' },
             ],
-            screenshotAlt: 'ServiceFlow dashboard showing active team members, pending invitations, unpaid invoices and monthly revenue',
+            screenshotAlt:
+                'ServiceFlow dashboard showing active team members, pending invitations, unpaid invoices and monthly revenue',
         },
         trust: {
             items: [
                 {
                     title: 'Role-based access',
-                    description: 'Owners, managers and employees each get exactly the access their role allows.',
+                    description:
+                        'Owners, managers and employees each get exactly the access their role allows.',
                 },
                 {
                     title: 'Isolated company workspace',
@@ -283,19 +289,23 @@ export const landingTranslations: Record<LandingLanguage, LandingStrings> = {
             solutions: [
                 {
                     title: 'One shared calendar',
-                    description: 'Every job, every assignment, visible to the right person — no double-booking.',
+                    description:
+                        'Every job, every assignment, visible to the right person — no double-booking.',
                 },
                 {
                     title: 'Required before/after photos',
-                    description: 'Every completed job is documented automatically, with checklists and a report.',
+                    description:
+                        'Every completed job is documented automatically, with checklists and a report.',
                 },
                 {
                     title: 'Invoicing tied to the job',
-                    description: 'Issue an invoice straight from a completed job and track every payment.',
+                    description:
+                        'Issue an invoice straight from a completed job and track every payment.',
                 },
                 {
                     title: 'One dashboard for everything',
-                    description: 'Team activity, upcoming jobs and revenue, in one place the moment you sign in.',
+                    description:
+                        'Team activity, upcoming jobs and revenue, in one place the moment you sign in.',
                 },
             ],
         },
@@ -332,7 +342,8 @@ export const landingTranslations: Record<LandingLanguage, LandingStrings> = {
                 {
                     icon: 'checklists',
                     title: 'Checklists',
-                    description: 'Build reusable checklists so every job meets the same quality standard, every time.',
+                    description:
+                        'Build reusable checklists so every job meets the same quality standard, every time.',
                 },
                 {
                     icon: 'photos',
@@ -343,22 +354,26 @@ export const landingTranslations: Record<LandingLanguage, LandingStrings> = {
                 {
                     icon: 'reports',
                     title: 'Job reports',
-                    description: 'Collect a complete completion report for every job, checklist results and photos included.',
+                    description:
+                        'Collect a complete completion report for every job, checklist results and photos included.',
                 },
                 {
                     icon: 'invoices',
                     title: 'Invoices',
-                    description: 'Create invoices from completed jobs and track their status from issued to paid.',
+                    description:
+                        'Create invoices from completed jobs and track their status from issued to paid.',
                 },
                 {
                     icon: 'payments',
                     title: 'Payments',
-                    description: 'Record payments against your invoices and always know what’s outstanding.',
+                    description:
+                        'Record payments against your invoices and always know what’s outstanding.',
                 },
                 {
                     icon: 'dashboard',
                     title: 'Dashboard',
-                    description: 'See your team activity, upcoming jobs and revenue at a glance, the moment you sign in.',
+                    description:
+                        'See your team activity, upcoming jobs and revenue at a glance, the moment you sign in.',
                 },
                 {
                     icon: 'organization',
@@ -397,12 +412,14 @@ export const landingTranslations: Record<LandingLanguage, LandingStrings> = {
             ],
             allInOneNote:
                 'Clients, scheduling, contracts, checklists, photo proof, reports, invoices and payments are already built in — your whole business runs from the same place today.',
-            photoAlt: 'Professional cleaning team working together in a modern home',
+            photoAlt:
+                'Professional cleaning team working together in a modern home',
         },
         product: {
             eyebrow: 'See it for yourself',
             title: 'A real look at ServiceFlow',
-            description: 'These are actual screens from the product, not mockups.',
+            description:
+                'These are actual screens from the product, not mockups.',
             items: [
                 {
                     imageKey: 'dashboard',
@@ -421,13 +438,15 @@ export const landingTranslations: Record<LandingLanguage, LandingStrings> = {
                 {
                     imageKey: 'organization',
                     title: 'Organization settings',
-                    description: 'Keep your company’s core information accurate and up to date.',
+                    description:
+                        'Keep your company’s core information accurate and up to date.',
                     alt: 'ServiceFlow organization settings page with company details',
                 },
                 {
                     imageKey: 'calendar',
                     title: 'Scheduling calendar',
-                    description: 'Every job on a month, week or day view, filterable by team member and status.',
+                    description:
+                        'Every job on a month, week or day view, filterable by team member and status.',
                     alt: 'ServiceFlow calendar showing jobs scheduled across a month for a cleaning company',
                 },
             ],
@@ -435,7 +454,8 @@ export const landingTranslations: Record<LandingLanguage, LandingStrings> = {
         workflow: {
             eyebrow: 'How it works',
             title: 'From a scheduled job to a paid invoice',
-            description: 'Here is exactly how a cleaning company runs a job with ServiceFlow, start to finish.',
+            description:
+                'Here is exactly how a cleaning company runs a job with ServiceFlow, start to finish.',
             steps: [
                 {
                     title: 'Set up your clients, services & team',
@@ -458,7 +478,8 @@ export const landingTranslations: Record<LandingLanguage, LandingStrings> = {
                         'A completion report is collected automatically, then you invoice the client and record the payment once it’s settled.',
                 },
             ],
-            photoAlt: 'Organized cleaning team walking together with their equipment',
+            photoAlt:
+                'Organized cleaning team walking together with their equipment',
         },
         dashboardShowcase: {
             eyebrow: 'Your daily starting point',
@@ -502,15 +523,55 @@ export const landingTranslations: Record<LandingLanguage, LandingStrings> = {
             },
             comparisonTitle: 'Compare plans in detail',
             comparisonRows: [
-                { label: 'Calendar & scheduling', starter: true, growth: true, pro: true },
-                { label: 'Required before/after photos', starter: true, growth: true, pro: true },
+                {
+                    label: 'Calendar & scheduling',
+                    starter: true,
+                    growth: true,
+                    pro: true,
+                },
+                {
+                    label: 'Required before/after photos',
+                    starter: true,
+                    growth: true,
+                    pro: true,
+                },
                 { label: 'Checklists', starter: true, growth: true, pro: true },
-                { label: 'Email notifications', starter: true, growth: true, pro: true },
-                { label: 'Financial dashboard', starter: false, growth: true, pro: true },
-                { label: 'Full reports', starter: false, growth: false, pro: true },
-                { label: 'Email support (48h)', starter: true, growth: true, pro: true },
-                { label: 'WhatsApp support (24h)', starter: false, growth: true, pro: true },
-                { label: 'Priority WhatsApp support (2h)', starter: false, growth: false, pro: true },
+                {
+                    label: 'Email notifications',
+                    starter: true,
+                    growth: true,
+                    pro: true,
+                },
+                {
+                    label: 'Financial dashboard',
+                    starter: false,
+                    growth: true,
+                    pro: true,
+                },
+                {
+                    label: 'Full reports',
+                    starter: false,
+                    growth: false,
+                    pro: true,
+                },
+                {
+                    label: 'Email support (48h)',
+                    starter: true,
+                    growth: true,
+                    pro: true,
+                },
+                {
+                    label: 'WhatsApp support (24h)',
+                    starter: false,
+                    growth: true,
+                    pro: true,
+                },
+                {
+                    label: 'Priority WhatsApp support (2h)',
+                    starter: false,
+                    growth: false,
+                    pro: true,
+                },
             ],
         },
         faq: {
@@ -520,33 +581,27 @@ export const landingTranslations: Record<LandingLanguage, LandingStrings> = {
             items: [
                 {
                     question: 'Who is ServiceFlow for?',
-                    answer:
-                        'ServiceFlow is built for professional cleaning companies that want to organize their clients, their team and their day-to-day operations from one place instead of spreadsheets, text messages and paper notebooks.',
+                    answer: 'ServiceFlow is built for professional cleaning companies that want to organize their clients, their team and their day-to-day operations from one place instead of spreadsheets, text messages and paper notebooks.',
                 },
                 {
                     question: 'What can I manage with ServiceFlow?',
-                    answer:
-                        'Your whole day-to-day: clients, your team and their roles, your service catalog and recurring contracts, scheduling and job completion with checklists and required before/after photos, completion reports, invoices and payments — all from one dashboard.',
+                    answer: 'Your whole day-to-day: clients, your team and their roles, your service catalog and recurring contracts, scheduling and job completion with checklists and required before/after photos, completion reports, invoices and payments — all from one dashboard.',
                 },
                 {
                     question: 'Can I invite my team?',
-                    answer:
-                        'Yes. As an owner or manager, you can invite collaborators by email, assign them a role, and manage their status. Invitations expire automatically after a set period if not accepted.',
+                    answer: 'Yes. As an owner or manager, you can invite collaborators by email, assign them a role, and manage their status. Invitations expire automatically after a set period if not accepted.',
                 },
                 {
                     question: 'Is my business data protected?',
-                    answer:
-                        'Yes. Each organization has its own secure, separate workspace. Your clients, your team and your company information are never mixed with those of another business using ServiceFlow.',
+                    answer: 'Yes. Each organization has its own secure, separate workspace. Your clients, your team and your company information are never mixed with those of another business using ServiceFlow.',
                 },
                 {
                     question: 'Can I use ServiceFlow on my phone?',
-                    answer:
-                        'Yes. ServiceFlow works directly in your phone’s web browser — there is nothing to install. The interface automatically adapts to smaller screens.',
+                    answer: 'Yes. ServiceFlow works directly in your phone’s web browser — there is nothing to install. The interface automatically adapts to smaller screens.',
                 },
                 {
                     question: 'How do I create my organization?',
-                    answer:
-                        'Sign up for a ServiceFlow account, then create your organization in a few steps. You are automatically set as the owner, and you can start inviting your team right away.',
+                    answer: 'Sign up for a ServiceFlow account, then create your organization in a few steps. You are automatically set as the owner, and you can start inviting your team right away.',
                 },
             ],
         },
@@ -560,13 +615,16 @@ export const landingTranslations: Record<LandingLanguage, LandingStrings> = {
                 'Manage your team on the go',
                 'No native app or install required — just open your browser',
             ],
-            screenshotAlt: 'ServiceFlow dashboard displayed on a phone-sized browser screen',
+            screenshotAlt:
+                'ServiceFlow dashboard displayed on a phone-sized browser screen',
         },
         finalCta: {
             title: 'Ready to better organize your cleaning business?',
-            description: 'Create your organization and invite your team in a few minutes.',
+            description:
+                'Create your organization and invite your team in a few minutes.',
             cta: 'Discover ServiceFlow',
-            photoAlt: 'Confident cleaning business professional in front of a service vehicle',
+            photoAlt:
+                'Confident cleaning business professional in front of a service vehicle',
         },
         footer: {
             mission:

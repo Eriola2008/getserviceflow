@@ -92,8 +92,15 @@ export default function Collaborators({
                                     : undefined
                             }
                         />
-                        <p className="mt-1 text-sm text-muted-foreground" data-test="employee-limit-usage">
-                            {formatPlanUsage(employeesUsed, employeeLimit, 'employees used on your current plan')}
+                        <p
+                            className="mt-1 text-sm text-muted-foreground"
+                            data-test="employee-limit-usage"
+                        >
+                            {formatPlanUsage(
+                                employeesUsed,
+                                employeeLimit,
+                                'employees used on your current plan',
+                            )}
                         </p>
                     </div>
                     <InviteCollaboratorDialog />
@@ -300,9 +307,7 @@ export default function Collaborators({
                                             <p className="text-muted-foreground">
                                                 Role
                                             </p>
-                                            <RoleBadge
-                                                role={invitation.role}
-                                            />
+                                            <RoleBadge role={invitation.role} />
                                         </div>
                                         <div>
                                             <p className="text-muted-foreground">
@@ -389,9 +394,7 @@ export default function Collaborators({
                                             <p className="text-muted-foreground">
                                                 Role
                                             </p>
-                                            <RoleBadge
-                                                role={invitation.role}
-                                            />
+                                            <RoleBadge role={invitation.role} />
                                         </div>
                                     </div>
                                 ))}

@@ -13,7 +13,11 @@ import {
     DialogTitle,
 } from '@/components/ui/dialog';
 import { Spinner } from '@/components/ui/spinner';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import {
+    Tooltip,
+    TooltipContent,
+    TooltipTrigger,
+} from '@/components/ui/tooltip';
 import { edit } from '@/routes/customers';
 import type { Customer } from '@/types';
 
@@ -21,12 +25,18 @@ export function CustomerRowActions({ customer }: { customer: Customer }) {
     const [confirmToggle, setConfirmToggle] = useState(false);
     const [togglingStatus, setTogglingStatus] = useState(false);
 
-    const canToggleStatus = customer.status === 'active' ? customer.can.archive : customer.can.restore;
+    const canToggleStatus =
+        customer.status === 'active'
+            ? customer.can.archive
+            : customer.can.restore;
 
     function confirmStatusToggle() {
         setTogglingStatus(true);
 
-        const action = customer.status === 'active' ? CustomerController.archive : CustomerController.restore;
+        const action =
+            customer.status === 'active'
+                ? CustomerController.archive
+                : CustomerController.restore;
 
         router.post(
             action.url(customer.id),
@@ -68,18 +78,29 @@ export function CustomerRowActions({ customer }: { customer: Customer }) {
                                 onClick={() => setConfirmToggle(true)}
                                 data-test={`toggle-status-${customer.id}`}
                             >
-                                {customer.status === 'active' ? <ArchiveIcon /> : <ArchiveRestore />}
+                                {customer.status === 'active' ? (
+                                    <ArchiveIcon />
+                                ) : (
+                                    <ArchiveRestore />
+                                )}
                                 <span className="sr-only">
-                                    {customer.status === 'active' ? 'Archive' : 'Restore'}
+                                    {customer.status === 'active'
+                                        ? 'Archive'
+                                        : 'Restore'}
                                 </span>
                             </Button>
                         </TooltipTrigger>
                         <TooltipContent>
-                            {customer.status === 'active' ? 'Archive this customer' : 'Restore this customer'}
+                            {customer.status === 'active'
+                                ? 'Archive this customer'
+                                : 'Restore this customer'}
                         </TooltipContent>
                     </Tooltip>
 
-                    <Dialog open={confirmToggle} onOpenChange={setConfirmToggle}>
+                    <Dialog
+                        open={confirmToggle}
+                        onOpenChange={setConfirmToggle}
+                    >
                         <DialogContent>
                             <DialogHeader>
                                 <DialogTitle>
@@ -100,13 +121,19 @@ export function CustomerRowActions({ customer }: { customer: Customer }) {
                                     </Button>
                                 </DialogClose>
                                 <Button
-                                    variant={customer.status === 'active' ? 'destructive' : 'default'}
+                                    variant={
+                                        customer.status === 'active'
+                                            ? 'destructive'
+                                            : 'default'
+                                    }
                                     disabled={togglingStatus}
                                     onClick={confirmStatusToggle}
                                     data-test={`confirm-toggle-status-${customer.id}`}
                                 >
                                     {togglingStatus && <Spinner />}
-                                    {customer.status === 'active' ? 'Archive' : 'Restore'}
+                                    {customer.status === 'active'
+                                        ? 'Archive'
+                                        : 'Restore'}
                                 </Button>
                             </DialogFooter>
                         </DialogContent>

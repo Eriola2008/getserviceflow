@@ -14,10 +14,14 @@ export default function LandingFinalCta() {
                         <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
                             {strings.finalCta.title}
                         </h2>
-                        <p className="text-lg text-muted-foreground">{strings.finalCta.description}</p>
+                        <p className="text-lg text-muted-foreground">
+                            {strings.finalCta.description}
+                        </p>
                         <div>
                             <Button size="lg" asChild>
-                                <Link href={register()}>{strings.finalCta.cta}</Link>
+                                <Link href={register()}>
+                                    {strings.finalCta.cta}
+                                </Link>
                             </Button>
                         </div>
                     </div>

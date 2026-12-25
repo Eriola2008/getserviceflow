@@ -6,7 +6,7 @@
 
 ---
 
-*(Contenu source — ancien identifiant de document : 18 — ONBOARDING_AND_COMPANY_REGISTRATION_SPECIFICATIONS)*
+_(Contenu source — ancien identifiant de document : 18 — ONBOARDING_AND_COMPANY_REGISTRATION_SPECIFICATIONS)_
 
 Ce document définira précisément le parcours d'inscription et de démarrage des entreprises sur ServiceFlow.
 
@@ -35,13 +35,11 @@ Il couvrira notamment :
 
 **Ce document sera essentiel : il définira comment une entreprise découvre ServiceFlow, s'inscrit et arrive jusqu'à son premier tableau de bord opérationnel.**
 
-
 Nous allons maintenant définir le **document 18 de référence de ServiceFlow**.
 
 Ce document est particulièrement important : il doit permettre à une nouvelle entreprise de créer son compte, configurer son organisation et accéder à un espace de travail immédiatement exploitable.
 
 Je vais le structurer comme un véritable document de spécifications fonctionnelles et techniques, destiné directement aux développeurs Laravel, frontend et backend.
-
 
 **Projet :** ServiceFlow  
 **Document :** 18  
@@ -1017,20 +1015,20 @@ ServiceFlow doit disposer d'un système centralisé de notifications email.
 
 ## 22.1 Emails obligatoires
 
-| Événement | Email |
-|---|---|
-| Création du compte | Bienvenue sur ServiceFlow |
-| Vérification email | Confirmez votre adresse |
-| Rappel de vérification | Vérifiez votre adresse email |
-| Vérification réussie | Adresse email confirmée |
-| Entreprise créée | Votre entreprise est créée |
-| Abonnement activé | Confirmation d'abonnement |
-| Paiement réussi | Confirmation de paiement |
-| Paiement échoué | Échec du paiement |
-| Début de période d'essai | Votre essai a commencé |
-| Fin prochaine d'essai | Votre essai arrive à expiration |
-| Invitation employé | Invitation à rejoindre une entreprise |
-| Onboarding terminé | Votre espace ServiceFlow est prêt |
+| Événement                | Email                                 |
+| ------------------------ | ------------------------------------- |
+| Création du compte       | Bienvenue sur ServiceFlow             |
+| Vérification email       | Confirmez votre adresse               |
+| Rappel de vérification   | Vérifiez votre adresse email          |
+| Vérification réussie     | Adresse email confirmée               |
+| Entreprise créée         | Votre entreprise est créée            |
+| Abonnement activé        | Confirmation d'abonnement             |
+| Paiement réussi          | Confirmation de paiement              |
+| Paiement échoué          | Échec du paiement                     |
+| Début de période d'essai | Votre essai a commencé                |
+| Fin prochaine d'essai    | Votre essai arrive à expiration       |
+| Invitation employé       | Invitation à rejoindre une entreprise |
+| Onboarding terminé       | Votre espace ServiceFlow est prêt     |
 
 ## 22.2 Caractéristiques
 
@@ -1373,27 +1371,27 @@ app/
 
 ├── Modules/
 
-│   ├── Authentication/
+│ ├── Authentication/
 
-│   ├── Users/
+│ ├── Users/
 
-│   ├── Companies/
+│ ├── Companies/
 
-│   ├── Industries/
+│ ├── Industries/
 
-│   ├── Onboarding/
+│ ├── Onboarding/
 
-│   ├── Subscriptions/
+│ ├── Subscriptions/
 
-│   ├── Payments/
+│ ├── Payments/
 
-│   ├── Locations/
+│ ├── Locations/
 
-│   ├── Employees/
+│ ├── Employees/
 
-│   ├── Services/
+│ ├── Services/
 
-│   └── Notifications/
+│ └── Notifications/
 
 Chaque module doit séparer :
 
@@ -1678,28 +1676,28 @@ Le système doit être couvert par des tests automatisés.
 
 Le module sera considéré comme terminé lorsque les conditions suivantes seront satisfaites.
 
-| ID | Critère | Priorité |
-|---|---|---|
-| ONB-001 | Création d'un compte utilisateur | Critique |
-| ONB-002 | Vérification email | Critique |
-| ONB-003 | Vérification téléphonique configurable | Haute |
-| ONB-004 | Création d'une entreprise | Critique |
-| ONB-005 | Sélection du secteur | Haute |
-| ONB-006 | Configuration générale | Haute |
-| ONB-007 | Sélection d'une formule | Critique |
-| ONB-008 | Activation d'un essai | Haute |
-| ONB-009 | Paiement initial | Critique |
-| ONB-010 | Création du premier établissement | Critique |
-| ONB-011 | Ajout des employés | Haute |
-| ONB-012 | Configuration des services | Haute |
-| ONB-013 | Personnalisation | Moyenne |
-| ONB-014 | Sauvegarde automatique | Critique |
-| ONB-015 | Reprise d'inscription | Critique |
-| ONB-016 | Finalisation | Critique |
-| ONB-017 | Protection multi-tenant | Critique |
-| ONB-018 | Gestion des inscriptions incomplètes | Haute |
-| ONB-019 | Emails automatiques | Haute |
-| ONB-020 | Administration Super Admin | Haute |
+| ID      | Critère                                | Priorité |
+| ------- | -------------------------------------- | -------- |
+| ONB-001 | Création d'un compte utilisateur       | Critique |
+| ONB-002 | Vérification email                     | Critique |
+| ONB-003 | Vérification téléphonique configurable | Haute    |
+| ONB-004 | Création d'une entreprise              | Critique |
+| ONB-005 | Sélection du secteur                   | Haute    |
+| ONB-006 | Configuration générale                 | Haute    |
+| ONB-007 | Sélection d'une formule                | Critique |
+| ONB-008 | Activation d'un essai                  | Haute    |
+| ONB-009 | Paiement initial                       | Critique |
+| ONB-010 | Création du premier établissement      | Critique |
+| ONB-011 | Ajout des employés                     | Haute    |
+| ONB-012 | Configuration des services             | Haute    |
+| ONB-013 | Personnalisation                       | Moyenne  |
+| ONB-014 | Sauvegarde automatique                 | Critique |
+| ONB-015 | Reprise d'inscription                  | Critique |
+| ONB-016 | Finalisation                           | Critique |
+| ONB-017 | Protection multi-tenant                | Critique |
+| ONB-018 | Gestion des inscriptions incomplètes   | Haute    |
+| ONB-019 | Emails automatiques                    | Haute    |
+| ONB-020 | Administration Super Admin             | Haute    |
 
 ---
 
@@ -1776,20 +1774,20 @@ Le développement doit suivre une progression logique.
 
 Ce document doit rester cohérent avec les autres spécifications ServiceFlow.
 
-| Document | Dépendance |
-|---|---|
-| 01 — Project Overview | Vision générale |
-| 02 — Functional Specifications | Fonctionnalités |
-| 03 — Modules Specifications | Modules métier |
-| 08 — Database Schema | Structure des données |
-| 09 — Security and Permissions | Sécurité et rôles |
-| 10 — API Specifications | Routes API |
-| 11 — Business Logic and Workflows | Règles métier |
-| 12 — UI/UX Specifications | Interfaces |
-| 13 — Testing and Quality Assurance | Tests |
-| 14 — Deployment and DevOps | Déploiement |
-| 15 — Integrations and External Services | Email, SMS, paiement |
-| 16 — Subscription and SaaS Billing | Abonnements |
+| Document                                 | Dépendance              |
+| ---------------------------------------- | ----------------------- |
+| 01 — Project Overview                    | Vision générale         |
+| 02 — Functional Specifications           | Fonctionnalités         |
+| 03 — Modules Specifications              | Modules métier          |
+| 08 — Database Schema                     | Structure des données   |
+| 09 — Security and Permissions            | Sécurité et rôles       |
+| 10 — API Specifications                  | Routes API              |
+| 11 — Business Logic and Workflows        | Règles métier           |
+| 12 — UI/UX Specifications                | Interfaces              |
+| 13 — Testing and Quality Assurance       | Tests                   |
+| 14 — Deployment and DevOps               | Déploiement             |
+| 15 — Integrations and External Services  | Email, SMS, paiement    |
+| 16 — Subscription and SaaS Billing       | Abonnements             |
 | 17 — Super Admin and Platform Management | Administration centrale |
 
 Les autres documents fonctionnels doivent également être respectés.
@@ -1830,7 +1828,7 @@ L'ensemble du processus doit être sécurisé, fluide, évolutif et automatisé.
 
 ---
 
-*(Fin du contenu source — ancien marqueur : FIN DU CONTENU SOURCE)*
+_(Fin du contenu source — ancien marqueur : FIN DU CONTENU SOURCE)_
 
 Nous disposons maintenant de **18 grands documents de référence pour ServiceFlow**.
 
@@ -1839,4 +1837,3 @@ Le système d'inscription et d'activation des entreprises est désormais spécif
 ## Prochaine étape recommandée
 
 Je recommande de préparer :
-

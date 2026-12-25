@@ -88,8 +88,12 @@ export default function InvoicesCreate({
         notes: string;
         items: ItemForm[];
     }>({
-        customer_id: prefillFromAppointment ? String(prefillFromAppointment.customer_id) : '',
-        appointment_id: prefillFromAppointment ? String(prefillFromAppointment.appointment_id) : '',
+        customer_id: prefillFromAppointment
+            ? String(prefillFromAppointment.customer_id)
+            : '',
+        appointment_id: prefillFromAppointment
+            ? String(prefillFromAppointment.appointment_id)
+            : '',
         due_date: '',
         currency: prefillFromAppointment?.currency ?? defaultCurrency ?? 'EUR',
         notes: '',
@@ -163,8 +167,9 @@ export default function InvoicesCreate({
 
                 {prefillFromAppointment && (
                     <p className="rounded-lg border border-border bg-secondary/40 px-4 py-2 text-sm text-muted-foreground">
-                        Pre-filled from the completed job — customer, description and the accepted
-                        price are already set below. Review and adjust before issuing if needed.
+                        Pre-filled from the completed job — customer,
+                        description and the accepted price are already set
+                        below. Review and adjust before issuing if needed.
                     </p>
                 )}
 
@@ -416,7 +421,10 @@ export default function InvoicesCreate({
                                         Tax
                                     </span>
                                     <span>
-                                        {formatMoney(totals.taxAmount, currency)}
+                                        {formatMoney(
+                                            totals.taxAmount,
+                                            currency,
+                                        )}
                                     </span>
                                 </div>
                                 <div className="flex justify-between font-medium">

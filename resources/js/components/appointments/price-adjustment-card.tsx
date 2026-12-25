@@ -32,9 +32,15 @@ const STATUS_VARIANT = {
  * owner/manager qui approuve (éventuellement en corrigeant) ou refuse. Les boutons affichés
  * dépendent entièrement de `appointment.can`, jamais d'une déduction de rôle côté frontend.
  */
-export function PriceAdjustmentCard({ appointment }: { appointment: Appointment }) {
+export function PriceAdjustmentCard({
+    appointment,
+}: {
+    appointment: Appointment;
+}) {
     const [proposing, setProposing] = useState(false);
-    const [reviewing, setReviewing] = useState<'approve' | 'decline' | null>(null);
+    const [reviewing, setReviewing] = useState<'approve' | 'decline' | null>(
+        null,
+    );
     const [newPrice, setNewPrice] = useState('');
     const [reason, setReason] = useState('');
     const [correctedPrice, setCorrectedPrice] = useState('');
@@ -43,7 +49,11 @@ export function PriceAdjustmentCard({ appointment }: { appointment: Appointment 
 
     const status = appointment.price_adjustment_status;
 
-    if (!appointment.can.proposePriceAdjustment && !appointment.can.reviewPriceAdjustment && status === null) {
+    if (
+        !appointment.can.proposePriceAdjustment &&
+        !appointment.can.reviewPriceAdjustment &&
+        status === null
+    ) {
         return null;
     }
 
@@ -100,59 +110,92 @@ export function PriceAdjustmentCard({ appointment }: { appointment: Appointment 
         <Card>
             <CardHeader className="flex flex-row items-center justify-between gap-3">
                 <CardTitle>On-site price adjustment</CardTitle>
-                {status && <Badge variant={STATUS_VARIANT[status]}>{status}</Badge>}
+                {status && (
+                    <Badge variant={STATUS_VARIANT[status]}>{status}</Badge>
+                )}
             </CardHeader>
             <CardContent className="space-y-3">
                 {status === null && (
                     <p className="text-sm text-muted-foreground">
-                        If the real work differs from the request, you can propose a new price
-                        before starting. The job cannot start until it is agreed by everyone.
+                        If the real work differs from the request, you can
+                        propose a new price before starting. The job cannot
+                        start until it is agreed by everyone.
                     </p>
                 )}
 
                 {status !== null && (
                     <dl className="grid grid-cols-2 gap-3 text-sm">
                         <div>
-                            <dt className="text-muted-foreground">Proposed price</dt>
+                            <dt className="text-muted-foreground">
+                                Proposed price
+                            </dt>
                             <dd className="font-medium">
-                                {formatMoney(appointment.adjusted_price ?? '0', appointment.currency)}
+                                {formatMoney(
+                                    appointment.adjusted_price ?? '0',
+                                    appointment.currency,
+                                )}
                             </dd>
                         </div>
                         <div>
-                            <dt className="text-muted-foreground">Proposed by</dt>
-                            <dd>{appointment.price_adjusted_by?.name ?? '—'}</dd>
+                            <dt className="text-muted-foreground">
+                                Proposed by
+                            </dt>
+                            <dd>
+                                {appointment.price_adjusted_by?.name ?? '—'}
+                            </dd>
                         </div>
                         {appointment.adjustment_reason && (
                             <div className="col-span-2">
-                                <dt className="text-muted-foreground">Reason</dt>
+                                <dt className="text-muted-foreground">
+                                    Reason
+                                </dt>
                                 <dd>{appointment.adjustment_reason}</dd>
                             </div>
                         )}
-                        {status === 'declined' && appointment.price_adjustment_decline_reason && (
-                            <div className="col-span-2">
-                                <dt className="text-muted-foreground">Decline reason</dt>
-                                <dd>{appointment.price_adjustment_decline_reason}</dd>
-                            </div>
-                        )}
+                        {status === 'declined' &&
+                            appointment.price_adjustment_decline_reason && (
+                                <div className="col-span-2">
+                                    <dt className="text-muted-foreground">
+                                        Decline reason
+                                    </dt>
+                                    <dd>
+                                        {
+                                            appointment.price_adjustment_decline_reason
+                                        }
+                                    </dd>
+                                </div>
+                            )}
                     </dl>
                 )}
 
                 <div className="flex flex-wrap gap-2">
                     {appointment.can.proposePriceAdjustment && (
-                        <Button size="sm" variant="outline" onClick={() => setProposing(true)}>
+                        <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => setProposing(true)}
+                        >
                             Propose a different price
                         </Button>
                     )}
-                    {appointment.can.reviewPriceAdjustment && status === 'pending' && (
-                        <>
-                            <Button size="sm" onClick={() => setReviewing('approve')}>
-                                Approve
-                            </Button>
-                            <Button size="sm" variant="outline" onClick={() => setReviewing('decline')}>
-                                Decline
-                            </Button>
-                        </>
-                    )}
+                    {appointment.can.reviewPriceAdjustment &&
+                        status === 'pending' && (
+                            <>
+                                <Button
+                                    size="sm"
+                                    onClick={() => setReviewing('approve')}
+                                >
+                                    Approve
+                                </Button>
+                                <Button
+                                    size="sm"
+                                    variant="outline"
+                                    onClick={() => setReviewing('decline')}
+                                >
+                                    Decline
+                                </Button>
+                            </>
+                        )}
                 </div>
             </CardContent>
 
@@ -161,8 +204,8 @@ export function PriceAdjustmentCard({ appointment }: { appointment: Appointment 
                     <DialogHeader>
                         <DialogTitle>Propose a new price</DialogTitle>
                         <DialogDescription>
-                            Sent to the owner/manager for review — the job cannot start until it
-                            is approved or declined.
+                            Sent to the owner/manager for review — the job
+                            cannot start until it is approved or declined.
                         </DialogDescription>
                     </DialogHeader>
                     <div className="space-y-4">
@@ -174,19 +217,32 @@ export function PriceAdjustmentCard({ appointment }: { appointment: Appointment 
                                 step="0.01"
                                 min="0"
                                 value={newPrice}
-                                onChange={(event) => setNewPrice(event.target.value)}
+                                onChange={(event) =>
+                                    setNewPrice(event.target.value)
+                                }
                             />
                         </div>
                         <div className="grid gap-2">
                             <Label htmlFor="reason">Reason</Label>
-                            <Textarea id="reason" value={reason} onChange={(event) => setReason(event.target.value)} />
+                            <Textarea
+                                id="reason"
+                                value={reason}
+                                onChange={(event) =>
+                                    setReason(event.target.value)
+                                }
+                            />
                         </div>
                     </div>
                     <DialogFooter className="gap-2">
                         <DialogClose asChild>
-                            <Button variant="secondary" type="button">Back</Button>
+                            <Button variant="secondary" type="button">
+                                Back
+                            </Button>
                         </DialogClose>
-                        <Button disabled={processing || !newPrice || !reason} onClick={submitPropose}>
+                        <Button
+                            disabled={processing || !newPrice || !reason}
+                            onClick={submitPropose}
+                        >
                             {processing && <Spinner />}
                             Send for review
                         </Button>
@@ -194,30 +250,42 @@ export function PriceAdjustmentCard({ appointment }: { appointment: Appointment 
                 </DialogContent>
             </Dialog>
 
-            <Dialog open={reviewing === 'approve'} onOpenChange={(open) => !open && setReviewing(null)}>
+            <Dialog
+                open={reviewing === 'approve'}
+                onOpenChange={(open) => !open && setReviewing(null)}
+            >
                 <DialogContent>
                     <DialogHeader>
                         <DialogTitle>Approve the price adjustment?</DialogTitle>
                         <DialogDescription>
                             Leave blank to approve exactly{' '}
-                            {formatMoney(appointment.adjusted_price ?? '0', appointment.currency)}, or enter
-                            your own corrected amount instead.
+                            {formatMoney(
+                                appointment.adjusted_price ?? '0',
+                                appointment.currency,
+                            )}
+                            , or enter your own corrected amount instead.
                         </DialogDescription>
                     </DialogHeader>
                     <div className="grid gap-2">
-                        <Label htmlFor="corrected_price">Corrected price (optional)</Label>
+                        <Label htmlFor="corrected_price">
+                            Corrected price (optional)
+                        </Label>
                         <Input
                             id="corrected_price"
                             type="number"
                             step="0.01"
                             min="0"
                             value={correctedPrice}
-                            onChange={(event) => setCorrectedPrice(event.target.value)}
+                            onChange={(event) =>
+                                setCorrectedPrice(event.target.value)
+                            }
                         />
                     </div>
                     <DialogFooter className="gap-2">
                         <DialogClose asChild>
-                            <Button variant="secondary" type="button">Back</Button>
+                            <Button variant="secondary" type="button">
+                                Back
+                            </Button>
                         </DialogClose>
                         <Button disabled={processing} onClick={submitApprove}>
                             {processing && <Spinner />}
@@ -227,25 +295,39 @@ export function PriceAdjustmentCard({ appointment }: { appointment: Appointment 
                 </DialogContent>
             </Dialog>
 
-            <Dialog open={reviewing === 'decline'} onOpenChange={(open) => !open && setReviewing(null)}>
+            <Dialog
+                open={reviewing === 'decline'}
+                onOpenChange={(open) => !open && setReviewing(null)}
+            >
                 <DialogContent>
                     <DialogHeader>
                         <DialogTitle>Decline the price adjustment?</DialogTitle>
-                        <DialogDescription>The original price stays unchanged. The team member is notified.</DialogDescription>
+                        <DialogDescription>
+                            The original price stays unchanged. The team member
+                            is notified.
+                        </DialogDescription>
                     </DialogHeader>
                     <div className="grid gap-2">
                         <Label htmlFor="decline_reason">Reason</Label>
                         <Textarea
                             id="decline_reason"
                             value={declineReason}
-                            onChange={(event) => setDeclineReason(event.target.value)}
+                            onChange={(event) =>
+                                setDeclineReason(event.target.value)
+                            }
                         />
                     </div>
                     <DialogFooter className="gap-2">
                         <DialogClose asChild>
-                            <Button variant="secondary" type="button">Back</Button>
+                            <Button variant="secondary" type="button">
+                                Back
+                            </Button>
                         </DialogClose>
-                        <Button variant="destructive" disabled={processing || !declineReason} onClick={submitDecline}>
+                        <Button
+                            variant="destructive"
+                            disabled={processing || !declineReason}
+                            onClick={submitDecline}
+                        >
                             {processing && <Spinner />}
                             Decline
                         </Button>

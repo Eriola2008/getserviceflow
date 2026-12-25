@@ -6,7 +6,8 @@
 
 ---
 
-*(Contenu source — ancien identifiant de document : 11 — BUSINESS_LOGIC_AND_WORKFLOWS)*
+_(Contenu source — ancien identifiant de document : 11 — BUSINESS_LOGIC_AND_WORKFLOWS)_
+
 ## ServiceFlow — Spécifications fonctionnelles et règles métier
 
 **Version :** 1.0  
@@ -23,6 +24,7 @@
 Ce document définit le fonctionnement interne de ServiceFlow.
 
 Les documents précédents décrivent notamment :
+
 - L'architecture technique.
 - La structure de la base de données.
 - Les rôles et permissions.
@@ -33,6 +35,7 @@ Le présent document complète ces spécifications en définissant ce qui doit r
 Exemple :
 
 Lorsqu'un utilisateur confirme un rendez-vous, ServiceFlow doit :
+
 1. Vérifier ses permissions.
 2. Vérifier que le rendez-vous existe dans son entreprise.
 3. Vérifier que le rendez-vous peut être confirmé.
@@ -63,22 +66,22 @@ Toutes les règles métier doivent respecter les principes suivants :
 
 ServiceFlow est organisé autour des modules suivants :
 
-| Module | Responsabilité |
-|---|---|
-| Gestion des entreprises | Gestion des espaces professionnels |
-| Utilisateurs | Gestion des comptes |
-| Équipe | Gestion des employés |
-| Clients | Gestion des clients |
-| Services | Catalogue des prestations |
-| Rendez-vous | Planification et suivi |
-| Devis | Création et validation des propositions commerciales |
-| Factures | Gestion de la facturation |
-| Paiements | Encaissements et remboursements |
-| Dépenses | Suivi des dépenses professionnelles |
-| Notifications | Communication avec les utilisateurs |
-| Rapports | Indicateurs et statistiques |
-| Abonnements | Gestion commerciale du SaaS |
-| Paramètres | Configuration de chaque entreprise |
+| Module                  | Responsabilité                                       |
+| ----------------------- | ---------------------------------------------------- |
+| Gestion des entreprises | Gestion des espaces professionnels                   |
+| Utilisateurs            | Gestion des comptes                                  |
+| Équipe                  | Gestion des employés                                 |
+| Clients                 | Gestion des clients                                  |
+| Services                | Catalogue des prestations                            |
+| Rendez-vous             | Planification et suivi                               |
+| Devis                   | Création et validation des propositions commerciales |
+| Factures                | Gestion de la facturation                            |
+| Paiements               | Encaissements et remboursements                      |
+| Dépenses                | Suivi des dépenses professionnelles                  |
+| Notifications           | Communication avec les utilisateurs                  |
+| Rapports                | Indicateurs et statistiques                          |
+| Abonnements             | Gestion commerciale du SaaS                          |
+| Paramètres              | Configuration de chaque entreprise                   |
 
 ## 2.1 Architecture des traitements métier
 
@@ -126,6 +129,7 @@ L'entreprise doit disposer de son propre espace de données.
 Seuls les utilisateurs disposant des permissions appropriées peuvent modifier les informations de l'entreprise.
 
 Les modifications peuvent concerner :
+
 - Nom commercial.
 - Logo.
 - Adresse.
@@ -143,6 +147,7 @@ Chaque modification sensible doit être historisée.
 La désactivation d'une entreprise ne doit pas entraîner la suppression immédiate de ses données.
 
 Le système doit :
+
 - Désactiver l'accès des utilisateurs concernés.
 - Suspendre les automatisations non essentielles.
 - Empêcher la création de nouveaux rendez-vous.
@@ -171,6 +176,7 @@ Processus :
 7. Attendre son acceptation.
 
 Une invitation doit :
+
 - Être liée à une seule entreprise.
 - Posséder un jeton sécurisé.
 - Avoir une date d'expiration.
@@ -193,6 +199,7 @@ Lorsque le destinataire accepte :
 ## 4.3 Modification d'un membre
 
 Les administrateurs autorisés peuvent :
+
 - Modifier le rôle.
 - Modifier les permissions.
 - Modifier le statut.
@@ -221,6 +228,7 @@ Les rendez-vous futurs qui lui sont attribués doivent être identifiés pour r�
 Un client appartient obligatoirement à une entreprise.
 
 Informations possibles :
+
 - Nom.
 - Prénom.
 - Téléphone.
@@ -232,6 +240,7 @@ Informations possibles :
 Le système doit vérifier les doublons potentiels au sein de la même entreprise.
 
 La vérification peut utiliser :
+
 - L'adresse électronique.
 - Le numéro de téléphone.
 
@@ -242,6 +251,7 @@ Un doublon potentiel doit être signalé avant la création, sans fusion automat
 Les utilisateurs autorisés peuvent modifier les informations du client.
 
 La modification ne doit pas altérer :
+
 - Les factures historiques.
 - Les paiements déjà enregistrés.
 - Les rendez-vous terminés.
@@ -254,6 +264,7 @@ Les documents historiques doivent conserver un instantané des informations néc
 La suppression physique est interdite lorsqu'un client possède des documents comptables ou des opérations historiques qui doivent être conservés.
 
 Dans ce cas, le système doit privilégier :
+
 - L'archivage.
 - L'anonymisation lorsque légalement possible.
 - La conservation des documents obligatoires.
@@ -282,6 +293,7 @@ Toutes ces données doivent respecter les permissions et l'isolation multi-tenan
 Un service représente une prestation proposée par une entreprise.
 
 Chaque service contient, en V1 (décision Phase 6, point 3) :
+
 - Nom.
 - Description.
 - Prix par défaut.
@@ -303,6 +315,7 @@ Lors de la création d'un rendez-vous ou d'un document commercial, les informati
 ## 6.3 Désactivation d'un service
 
 Un service désactivé (`is_active = false`) :
+
 - N'apparaît plus dans les nouvelles réservations.
 - Ne peut plus être sélectionné pour un nouveau contrat.
 - Reste visible dans les opérations historiques et sur les contrats existants qui le référencent.
@@ -316,6 +329,7 @@ Les opérations déjà créées restent valides.
 Un contrat associe un client existant, un service **actif** existant, une tarification contractuelle et au moins une règle de récurrence.
 
 Champs :
+
 - Client.
 - Service (actif uniquement — un service désactivé ne peut pas être sélectionné pour un nouveau contrat, §6.3).
 - Titre.
@@ -329,12 +343,14 @@ Aucune adresse d'intervention distincte en V1 (décision Phase 6, point 1) : le 
 ## 6.5 Tarification contractuelle
 
 Le prix, le taux de TVA **et la devise** d'un contrat sont des valeurs **propres au contrat** (`unit_price`, `tax_rate`, `currency`), distinctes du catalogue :
+
 - À la création, ils sont pré-remplis avec `services.default_price`/`default_tax_rate`/`currency` par commodité de saisie, mais modifiables librement avant enregistrement.
 - Une fois le contrat créé, ils ne sont plus jamais recalculés depuis le catalogue.
 - Une modification ultérieure de `services.default_price`/`default_tax_rate`/`currency` n'affecte aucun contrat existant, quelle que soit son ancienneté.
 - Une modification du prix/TVA d'un contrat existant reste possible (ex. renégociation) mais ne doit jamais réécrire rétroactivement des interventions déjà réalisées ou facturées (cohérent avec la règle générale de non-rétroactivité, §6.2 et `01_MVP_SPECIFICATIONS.md` §4).
 
 **Devise du contrat et absence de conversion (décision Phase 6, point A) :**
+
 - `organizations.currency` est la devise par défaut de toute l'organisation. `services.currency` en hérite à la création d'un service (§6.1). `contracts.currency` hérite à son tour de `services.currency` à la création du contrat.
 - Un contrat **peut** être enregistré dans une devise différente de celle du service choisi, si l'utilisateur la modifie explicitement avant l'enregistrement.
 - **Aucune conversion monétaire automatique n'est jamais effectuée.** Si la devise du contrat diffère de celle du service, le prix et le taux de TVA affichés restent des valeurs numériques brutes, non recalculées : c'est à l'utilisateur de les ajuster pour qu'elles soient cohérentes avec la devise choisie. Aucune table de taux de change, aucune conversion, en V1.
@@ -346,14 +362,14 @@ Statuts : `active`, `paused`, `ended`, `cancelled`.
 
 Transitions autorisées :
 
-| De | Vers | Déclenché par | Conséquence |
-|---|---|---|---|
-| `active` | `paused` | Owner, Manager | Le contrat cesse de produire de nouvelles interventions tant qu'il reste en pause (effectif dès que la génération existera, Phase 7). Les interventions déjà générées ne sont jamais affectées. |
-| `paused` | `active` | Owner, Manager | Reprise de la génération de nouvelles interventions à partir de la date de réactivation, jamais rétroactive sur la période de pause. |
-| `active` | `ended` | Owner, Manager | Fin normale et planifiée du contrat. `end_date` est renseignée (positionnée à la date de la transition si absente). Aucune nouvelle intervention générée après cette date. |
-| `paused` | `ended` | Owner, Manager | Idem, depuis l'état pause. |
-| `active` | `cancelled` | Owner, Manager | Arrêt anticipé et non planifié (ex. résiliation). Sémantiquement distinct de `ended` : signale une interruption, pas une fin de contrat arrivée à terme. |
-| `paused` | `cancelled` | Owner, Manager | Idem, depuis l'état pause. |
+| De       | Vers        | Déclenché par  | Conséquence                                                                                                                                                                                     |
+| -------- | ----------- | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `active` | `paused`    | Owner, Manager | Le contrat cesse de produire de nouvelles interventions tant qu'il reste en pause (effectif dès que la génération existera, Phase 7). Les interventions déjà générées ne sont jamais affectées. |
+| `paused` | `active`    | Owner, Manager | Reprise de la génération de nouvelles interventions à partir de la date de réactivation, jamais rétroactive sur la période de pause.                                                            |
+| `active` | `ended`     | Owner, Manager | Fin normale et planifiée du contrat. `end_date` est renseignée (positionnée à la date de la transition si absente). Aucune nouvelle intervention générée après cette date.                      |
+| `paused` | `ended`     | Owner, Manager | Idem, depuis l'état pause.                                                                                                                                                                      |
+| `active` | `cancelled` | Owner, Manager | Arrêt anticipé et non planifié (ex. résiliation). Sémantiquement distinct de `ended` : signale une interruption, pas une fin de contrat arrivée à terme.                                        |
+| `paused` | `cancelled` | Owner, Manager | Idem, depuis l'état pause.                                                                                                                                                                      |
 
 `ended` et `cancelled` sont des statuts **terminaux** : aucune transition sortante. Un contrat terminé ou annulé qui doit reprendre nécessite la création d'un **nouveau** contrat, jamais une réactivation de l'ancien.
 
@@ -364,6 +380,7 @@ Seuls les rôles `owner` et `manager` peuvent déclencher une transition (`04_SE
 Une règle de récurrence (`contract_schedules`) définit la cadence de génération future des interventions. La génération elle-même est hors périmètre Phase 6 (§6.8).
 
 Structure stricte de `recurrence_rule` selon `frequency` (validation serveur, aucune clé additionnelle acceptée) :
+
 - `once` : `{ "date": "YYYY-MM-DD" }` — date unique obligatoire.
 - `daily` : `{ "interval": N }` — `N` entier ≥ 1 (tous les N jours), défaut 1 si omis.
 - `weekly` : `{ "interval": N, "days_of_week": [...] }` — jours au format ISO-8601 (1 = lundi … 7 = dimanche), liste non vide, valeurs uniques.
@@ -372,6 +389,7 @@ Structure stricte de `recurrence_rule` selon `frequency` (validation serveur, au
 Règle de débordement `monthly` : si le mois cible ne comporte pas le jour `J`, l'intervention est générée le **dernier jour disponible du mois** (ex. une règle fixée au 31 devient le 30 avril, ou le 28/29 février). Règle fixe en V1, non configurable, validée explicitement.
 
 Dates et horaires :
+
 - `contract_schedules.start_date` ne peut jamais précéder `contracts.start_date`.
 - `contract_schedules.end_date`, si définie, ne peut jamais dépasser `contracts.end_date` (si celui-ci existe) et doit être postérieure ou égale à `start_date`.
 - `contract_schedules.start_time` est une heure locale ; le fuseau horaire appliqué est celui d'`organizations.timezone` (aucune colonne de fuseau horaire propre à la règle, cohérent avec `03_DATABASE_SCHEMA.md` §1).
@@ -394,15 +412,15 @@ Il doit permettre de gérer les réservations, les disponibilités, les confirma
 
 Les statuts officiels sont :
 
-| Statut | Signification |
-|---|---|
-| `pending` | Rendez-vous en attente de confirmation |
-| `confirmed` | Rendez-vous confirmé |
-| `in_progress` | Prestation en cours |
-| `completed` | Prestation terminée |
-| `cancelled` | Rendez-vous annulé |
-| `no_show` | Client absent |
-| `rescheduled` | Rendez-vous déplacé |
+| Statut        | Signification                          |
+| ------------- | -------------------------------------- |
+| `pending`     | Rendez-vous en attente de confirmation |
+| `confirmed`   | Rendez-vous confirmé                   |
+| `in_progress` | Prestation en cours                    |
+| `completed`   | Prestation terminée                    |
+| `cancelled`   | Rendez-vous annulé                     |
+| `no_show`     | Client absent                          |
+| `rescheduled` | Rendez-vous déplacé                    |
 
 Le statut `rescheduled` doit être utilisé uniquement si l'application conserve le rendez-vous initial comme élément historique. Le nouveau créneau doit être représenté par un nouveau rendez-vous lié au précédent.
 
@@ -450,6 +468,7 @@ Après création :
 ## 7.3 Confirmation d'un rendez-vous
 
 Conditions :
+
 - Le rendez-vous existe.
 - Il appartient à l'entreprise.
 - Il possède un statut compatible avec la confirmation.
@@ -471,6 +490,7 @@ Une confirmation répétée ne doit pas créer de nouvelles notifications identi
 Le passage à `in_progress` signifie que la prestation commence.
 
 Le système doit :
+
 - Vérifier que le rendez-vous est confirmé.
 - Vérifier que le rendez-vous n'est pas annulé.
 - Vérifier les permissions.
@@ -502,6 +522,7 @@ Toute correction doit être autorisée, historisée et justifiée.
 L'annulation doit respecter les règles configurées par l'entreprise.
 
 Informations à conserver :
+
 - Motif.
 - Auteur de l'annulation.
 - Date.
@@ -525,6 +546,7 @@ Si un acompte a déjà été encaissé, le système ne doit pas rembourser autom
 Le statut `no_show` est utilisé lorsqu'un client ne se présente pas.
 
 Le système doit :
+
 - Enregistrer l'utilisateur ayant constaté l'absence.
 - Enregistrer la date de constatation.
 - Conserver le rendez-vous dans l'historique.
@@ -552,20 +574,20 @@ L'historique initial doit rester accessible.
 
 ## 7.9 Tableau des transitions autorisées
 
-| Statut initial | Statut final | Autorisé |
-|---|---|---|
-| pending | confirmed | Oui |
-| pending | cancelled | Oui |
-| confirmed | in_progress | Oui |
-| confirmed | cancelled | Oui |
-| confirmed | no_show | Oui |
-| confirmed | rescheduled | Oui |
-| in_progress | completed | Oui |
-| in_progress | cancelled | Selon permission exceptionnelle |
-| completed | cancelled | Non |
-| cancelled | confirmed | Non |
-| no_show | confirmed | Non |
-| rescheduled | confirmed | Non |
+| Statut initial | Statut final | Autorisé                        |
+| -------------- | ------------ | ------------------------------- |
+| pending        | confirmed    | Oui                             |
+| pending        | cancelled    | Oui                             |
+| confirmed      | in_progress  | Oui                             |
+| confirmed      | cancelled    | Oui                             |
+| confirmed      | no_show      | Oui                             |
+| confirmed      | rescheduled  | Oui                             |
+| in_progress    | completed    | Oui                             |
+| in_progress    | cancelled    | Selon permission exceptionnelle |
+| completed      | cancelled    | Non                             |
+| cancelled      | confirmed    | Non                             |
+| no_show        | confirmed    | Non                             |
+| rescheduled    | confirmed    | Non                             |
 
 Toute transition non prévue doit être refusée par la logique métier.
 
@@ -576,6 +598,7 @@ Section absente de la documentation source — ajoutée ici lors de l'implément
 **Checklists** : catalogues de contrôle réutilisables, éventuellement liés à un service (`service_id` nullable — une checklist peut être générique ou spécifique). Jamais supprimées, seulement activées/désactivées (même règle que `services`, §6.3). La désactivation n'affecte aucun rapport déjà soumis (voir snapshot ci-dessous).
 
 **Soumission d'un rapport** :
+
 - Une intervention doit être au statut `completed` pour qu'un rapport puisse y être soumis — aucune soumission sur une intervention `scheduled`/`confirmed`/`in_progress`/`cancelled`/`no_show`.
 - Un owner/manager peut soumettre un rapport pour n'importe quelle intervention `completed` de son organisation. Un employee ne peut soumettre que pour une intervention `completed` à laquelle il est explicitement affecté (`appointment_assignments`).
 - Une checklist est optionnelle : un rapport peut ne contenir que des notes et/ou des photos.
@@ -584,6 +607,7 @@ Section absente de la documentation source — ajoutée ici lors de l'implément
 - L'auteur (`submitted_by`) et l'horodatage (`submitted_at`) sont systématiquement déterminés côté serveur depuis le contexte authentifié — jamais acceptés depuis le navigateur.
 
 **Immutabilité et corrections (append-only)** :
+
 - Un rapport soumis ne peut plus jamais être modifié ni supprimé depuis l'interface, quel que soit le rôle — y compris owner.
 - Si une correction est nécessaire, un **nouveau** rapport est soumis, référençant l'ancien via `corrects_report_id`. L'ancien rapport reste intégralement consultable, inchangé.
 - Une intervention peut ainsi porter plusieurs rapports au fil du temps (rapport initial + corrections successives) — aucune contrainte d'unicité sur `appointment_id`.
@@ -597,6 +621,7 @@ Section absente de la documentation source — ajoutée ici lors de l'implément
 ## 8.1 Horaires professionnels
 
 Chaque entreprise peut définir :
+
 - Jours travaillés.
 - Heure d'ouverture.
 - Heure de fermeture.
@@ -633,6 +658,7 @@ En cas de deux demandes simultanées, une seule réservation incompatible doit �
 Toutes les dates doivent être manipulées de manière cohérente.
 
 Recommandation :
+
 - Stockage des instants en UTC.
 - Conservation du fuseau horaire de l'entreprise.
 - Conversion pour l'affichage.
@@ -644,15 +670,15 @@ Recommandation :
 
 ## 9.1 Statuts officiels
 
-| Statut | Signification |
-|---|---|
-| `draft` | Brouillon |
-| `sent` | Envoyé au client |
-| `viewed` | Consulté par le client |
-| `accepted` | Accepté |
-| `rejected` | Refusé |
-| `expired` | Expiré |
-| `cancelled` | Annulé |
+| Statut      | Signification          |
+| ----------- | ---------------------- |
+| `draft`     | Brouillon              |
+| `sent`      | Envoyé au client       |
+| `viewed`    | Consulté par le client |
+| `accepted`  | Accepté                |
+| `rejected`  | Refusé                 |
+| `expired`   | Expiré                 |
+| `cancelled` | Annulé                 |
 
 ## 9.2 Création d'un devis
 
@@ -746,10 +772,12 @@ Lorsqu'un client refuse un devis :
 Une tâche planifiée doit identifier les devis dont la date d'expiration est dépassée.
 
 Conditions :
+
 - Statut `sent` ou `viewed`.
 - Date d'expiration dépassée.
 
 Actions :
+
 - Modifier le statut en `expired`.
 - Enregistrer l'événement.
 - Notifier l'entreprise si configuré.
@@ -763,6 +791,7 @@ Un devis en brouillon peut être modifié.
 Un devis déjà envoyé ne doit pas être modifié silencieusement.
 
 Si une correction est nécessaire :
+
 - Créer une nouvelle version.
 - Conserver l'ancienne.
 - Invalider l'ancienne proposition si nécessaire.
@@ -775,14 +804,14 @@ Si une correction est nécessaire :
 
 ## 10.1 Statuts officiels
 
-| Statut | Signification |
-|---|---|
-| `draft` | Brouillon |
-| `issued` | Émise |
-| `partially_paid` | Partiellement payée |
-| `paid` | Entièrement payée |
-| `overdue` | En retard |
-| `cancelled` | Annulée selon procédure autorisée |
+| Statut           | Signification                     |
+| ---------------- | --------------------------------- |
+| `draft`          | Brouillon                         |
+| `issued`         | Émise                             |
+| `partially_paid` | Partiellement payée               |
+| `paid`           | Entièrement payée                 |
+| `overdue`        | En retard                         |
+| `cancelled`      | Annulée selon procédure autorisée |
 
 Une facture émise doit être traitée comme un document historique.
 
@@ -826,6 +855,7 @@ Une facture émise ne doit pas pouvoir être supprimée comme un simple brouillo
 ## 10.4 Échéances
 
 Une facture peut posséder :
+
 - Une date d'émission.
 - Une date d'échéance.
 - Des conditions de paiement.
@@ -866,6 +896,7 @@ Le statut doit être déterminé à partir des paiements valides et comptabilis�
 Une facture émise ne doit jamais être supprimée physiquement pour corriger une erreur.
 
 Selon les règles applicables, utiliser :
+
 - Une facture rectificative.
 - Un avoir.
 - Une procédure d'annulation autorisée.
@@ -906,14 +937,14 @@ Un paiement doit contenir :
 
 ## 11.3 Statuts des paiements
 
-| Statut | Signification |
-|---|---|
-| `pending` | En attente |
-| `processing` | En cours de traitement |
-| `completed` | Paiement confirmé |
-| `failed` | Échec |
-| `cancelled` | Annulé |
-| `refunded` | Remboursé intégralement |
+| Statut               | Signification           |
+| -------------------- | ----------------------- |
+| `pending`            | En attente              |
+| `processing`         | En cours de traitement  |
+| `completed`          | Paiement confirmé       |
+| `failed`             | Échec                   |
+| `cancelled`          | Annulé                  |
+| `refunded`           | Remboursé intégralement |
 | `partially_refunded` | Partiellement remboursé |
 
 ## 11.4 Confirmation d'un paiement
@@ -948,6 +979,7 @@ Les webhooks doivent pouvoir être reçus plusieurs fois sans provoquer plusieur
 Le remboursement doit être une opération distincte du paiement initial.
 
 Conditions :
+
 - Le paiement existe.
 - Le paiement a été confirmé.
 - Le montant remboursé ne dépasse pas le montant restant remboursable.
@@ -981,6 +1013,7 @@ Si le prestataire refuse un remboursement :
 ## 11.8 Rapprochement financier
 
 Le système doit pouvoir identifier les écarts entre :
+
 - Paiements enregistrés.
 - Transactions du prestataire.
 - Remboursements.
@@ -1010,6 +1043,7 @@ Une dépense doit contenir :
 ## 12.2 Validation
 
 Une dépense peut être :
+
 - En brouillon.
 - En attente de validation.
 - Validée.
@@ -1040,6 +1074,7 @@ Ils doivent échanger des événements et maintenir une cohérence globale.
 ## 13.1 Rendez-vous → Clients
 
 Lorsqu'un rendez-vous est créé :
+
 - Associer le client.
 - Ajouter l'événement à son historique.
 - Mettre à jour les statistiques de fréquentation.
@@ -1047,6 +1082,7 @@ Lorsqu'un rendez-vous est créé :
 ## 13.2 Rendez-vous → Services
 
 Le rendez-vous conserve un instantané :
+
 - Nom du service.
 - Durée.
 - Prix.
@@ -1067,6 +1103,7 @@ Une même prestation ne doit pas être facturée deux fois par erreur.
 Un devis accepté peut être transformé en facture.
 
 Le système doit :
+
 - Reprendre les lignes.
 - Reprendre les montants.
 - Reprendre les informations client.
@@ -1078,6 +1115,7 @@ Plusieurs factures peuvent néanmoins être autorisées lorsque le processus mé
 ## 13.5 Factures → Paiements
 
 Lorsqu'un paiement est confirmé :
+
 - Mettre à jour le montant payé.
 - Recalculer le solde.
 - Actualiser le statut de la facture.
@@ -1096,6 +1134,7 @@ Les remboursements doivent être présentés séparément.
 L'abonnement détermine les limites d'utilisation.
 
 Il peut contrôler :
+
 - Nombre de membres.
 - Nombre de rendez-vous.
 - Nombre de clients.
@@ -1113,77 +1152,77 @@ ServiceFlow doit utiliser un système d'événements pour séparer les opératio
 
 ## 14.1 Événements des entreprises
 
-| Événement | Déclencheur |
-|---|---|
-| `company.created` | Création |
-| `company.updated` | Modification |
-| `company.suspended` | Suspension |
+| Événement           | Déclencheur  |
+| ------------------- | ------------ |
+| `company.created`   | Création     |
+| `company.updated`   | Modification |
+| `company.suspended` | Suspension   |
 | `company.activated` | Réactivation |
 
 ## 14.2 Événements des utilisateurs
 
-| Événement | Déclencheur |
-|---|---|
-| `user.invited` | Invitation |
-| `user.joined` | Acceptation |
-| `user.updated` | Modification |
-| `user.deactivated` | Désactivation |
+| Événement           | Déclencheur          |
+| ------------------- | -------------------- |
+| `user.invited`      | Invitation           |
+| `user.joined`       | Acceptation          |
+| `user.updated`      | Modification         |
+| `user.deactivated`  | Désactivation        |
 | `user.role_changed` | Modification du rôle |
 
 ## 14.3 Événements des clients
 
-| Événement | Déclencheur |
-|---|---|
-| `client.created` | Création |
-| `client.updated` | Modification |
-| `client.archived` | Archivage |
+| Événement         | Déclencheur  |
+| ----------------- | ------------ |
+| `client.created`  | Création     |
+| `client.updated`  | Modification |
+| `client.archived` | Archivage    |
 
 ## 14.4 Événements des rendez-vous
 
-| Événement | Déclencheur |
-|---|---|
-| `appointment.created` | Création |
-| `appointment.confirmed` | Confirmation |
-| `appointment.started` | Début |
-| `appointment.completed` | Fin |
-| `appointment.cancelled` | Annulation |
-| `appointment.rescheduled` | Déplacement |
-| `appointment.no_show` | Absence |
+| Événement                 | Déclencheur  |
+| ------------------------- | ------------ |
+| `appointment.created`     | Création     |
+| `appointment.confirmed`   | Confirmation |
+| `appointment.started`     | Début        |
+| `appointment.completed`   | Fin          |
+| `appointment.cancelled`   | Annulation   |
+| `appointment.rescheduled` | Déplacement  |
+| `appointment.no_show`     | Absence      |
 
 ## 14.5 Événements des devis
 
-| Événement | Déclencheur |
-|---|---|
-| `quote.created` | Création |
-| `quote.sent` | Envoi |
-| `quote.viewed` | Consultation |
-| `quote.accepted` | Acceptation |
-| `quote.rejected` | Refus |
-| `quote.expired` | Expiration |
-| `quote.cancelled` | Annulation |
+| Événement         | Déclencheur  |
+| ----------------- | ------------ |
+| `quote.created`   | Création     |
+| `quote.sent`      | Envoi        |
+| `quote.viewed`    | Consultation |
+| `quote.accepted`  | Acceptation  |
+| `quote.rejected`  | Refus        |
+| `quote.expired`   | Expiration   |
+| `quote.cancelled` | Annulation   |
 
 ## 14.6 Événements des factures
 
-| Événement | Déclencheur |
-|---|---|
-| `invoice.created` | Création |
-| `invoice.issued` | Émission |
-| `invoice.partially_paid` | Paiement partiel |
-| `invoice.paid` | Paiement intégral |
-| `invoice.overdue` | Retard |
-| `invoice.cancelled` | Annulation autorisée |
+| Événement                | Déclencheur          |
+| ------------------------ | -------------------- |
+| `invoice.created`        | Création             |
+| `invoice.issued`         | Émission             |
+| `invoice.partially_paid` | Paiement partiel     |
+| `invoice.paid`           | Paiement intégral    |
+| `invoice.overdue`        | Retard               |
+| `invoice.cancelled`      | Annulation autorisée |
 
 ## 14.7 Événements des paiements
 
-| Événement | Déclencheur |
-|---|---|
-| `payment.created` | Création |
-| `payment.processing` | Traitement |
-| `payment.completed` | Confirmation |
-| `payment.failed` | Échec |
-| `payment.refund_requested` | Demande de remboursement |
-| `payment.refunded` | Remboursement |
-| `payment.partially_refunded` | Remboursement partiel |
+| Événement                    | Déclencheur              |
+| ---------------------------- | ------------------------ |
+| `payment.created`            | Création                 |
+| `payment.processing`         | Traitement               |
+| `payment.completed`          | Confirmation             |
+| `payment.failed`             | Échec                    |
+| `payment.refund_requested`   | Demande de remboursement |
+| `payment.refunded`           | Remboursement            |
+| `payment.partially_refunded` | Remboursement partiel    |
 
 ---
 
@@ -1194,6 +1233,7 @@ ServiceFlow doit utiliser un système d'événements pour séparer les opératio
 Les notifications doivent informer les utilisateurs des événements importants.
 
 Elles peuvent être envoyées par :
+
 - Notification interne.
 - Email.
 - Notification push PWA.
@@ -1203,51 +1243,52 @@ La disponibilité de chaque canal doit être configurable.
 
 ## 15.2 Notifications liées aux rendez-vous
 
-| Événement | Destinataire | Notification |
-|---|---|---|
-| Rendez-vous créé | Employé | Nouveau rendez-vous |
-| Rendez-vous créé | Client | Confirmation de réception |
-| Rendez-vous confirmé | Client | Confirmation |
-| Rendez-vous déplacé | Client | Nouveau créneau |
-| Rendez-vous annulé | Client et employé | Annulation |
-| Rappel programmé | Client | Rappel |
-| Rendez-vous terminé | Client | Demande d'avis éventuelle |
+| Événement            | Destinataire      | Notification              |
+| -------------------- | ----------------- | ------------------------- |
+| Rendez-vous créé     | Employé           | Nouveau rendez-vous       |
+| Rendez-vous créé     | Client            | Confirmation de réception |
+| Rendez-vous confirmé | Client            | Confirmation              |
+| Rendez-vous déplacé  | Client            | Nouveau créneau           |
+| Rendez-vous annulé   | Client et employé | Annulation                |
+| Rappel programmé     | Client            | Rappel                    |
+| Rendez-vous terminé  | Client            | Demande d'avis éventuelle |
 
 ## 15.3 Notifications liées aux devis
 
-| Événement | Destinataire |
-|---|---|
-| Devis créé | Employé responsable |
-| Devis envoyé | Client |
-| Devis consulté | Entreprise |
-| Devis accepté | Entreprise |
-| Devis refusé | Entreprise |
-| Devis expiré | Entreprise |
+| Événement      | Destinataire        |
+| -------------- | ------------------- |
+| Devis créé     | Employé responsable |
+| Devis envoyé   | Client              |
+| Devis consulté | Entreprise          |
+| Devis accepté  | Entreprise          |
+| Devis refusé   | Entreprise          |
+| Devis expiré   | Entreprise          |
 
 ## 15.4 Notifications liées aux factures
 
-| Événement | Destinataire |
-|---|---|
-| Facture émise | Client |
-| Paiement reçu | Entreprise et client |
-| Facture bientôt échue | Entreprise |
-| Facture en retard | Entreprise |
-| Facture payée | Entreprise et client |
+| Événement             | Destinataire         |
+| --------------------- | -------------------- |
+| Facture émise         | Client               |
+| Paiement reçu         | Entreprise et client |
+| Facture bientôt échue | Entreprise           |
+| Facture en retard     | Entreprise           |
+| Facture payée         | Entreprise et client |
 
 ## 15.5 Notifications liées aux abonnements
 
-| Événement | Destinataire |
-|---|---|
-| Abonnement activé | Propriétaire |
+| Événement                      | Destinataire |
+| ------------------------------ | ------------ |
+| Abonnement activé              | Propriétaire |
 | Paiement d'abonnement confirmé | Propriétaire |
-| Paiement échoué | Propriétaire |
-| Renouvellement prochain | Propriétaire |
-| Abonnement suspendu | Propriétaire |
-| Abonnement expiré | Propriétaire |
+| Paiement échoué                | Propriétaire |
+| Renouvellement prochain        | Propriétaire |
+| Abonnement suspendu            | Propriétaire |
+| Abonnement expiré              | Propriétaire |
 
 ## 15.6 Gestion des échecs
 
 Si une notification échoue :
+
 - Enregistrer l'échec.
 - Conserver le message.
 - Identifier le canal concerné.
@@ -1270,11 +1311,11 @@ L'entreprise doit pouvoir configurer les rappels.
 
 Exemple de configuration :
 
-| Moment | Action |
-|---|---|
-| 24 heures avant | Premier rappel |
-| 2 heures avant | Deuxième rappel |
-| À la création | Notification de réservation |
+| Moment          | Action                      |
+| --------------- | --------------------------- |
+| 24 heures avant | Premier rappel              |
+| 2 heures avant  | Deuxième rappel             |
+| À la création   | Notification de réservation |
 
 Règles :
 
@@ -1291,6 +1332,7 @@ Une tâche planifiée doit rechercher les devis arrivés à expiration.
 Fréquence recommandée : toutes les heures.
 
 Actions :
+
 1. Identifier les devis concernés.
 2. Vérifier leur statut.
 3. Vérifier leur date d'expiration.
@@ -1307,6 +1349,7 @@ Une tâche quotidienne doit rechercher les factures dont :
 - Le statut n'est pas annulé.
 
 Le système doit :
+
 - Actualiser le statut.
 - Enregistrer le changement.
 - Déclencher les notifications.
@@ -1319,6 +1362,7 @@ Une facture partiellement payée peut devenir en retard si son solde restant n'e
 Le système doit surveiller les dates de renouvellement.
 
 Avant chaque renouvellement :
+
 1. Vérifier l'existence de l'abonnement.
 2. Vérifier son statut.
 3. Vérifier les informations de paiement.
@@ -1331,6 +1375,7 @@ Avant chaque renouvellement :
 ## 16.5 Nettoyage technique
 
 Des tâches périodiques peuvent gérer :
+
 - Invitations expirées.
 - Jetons expirés.
 - Notifications obsolètes.
@@ -1345,6 +1390,7 @@ Attention : le nettoyage technique ne doit jamais supprimer des documents compta
 Une tâche périodique doit identifier les transactions qui restent dans un état intermédiaire.
 
 Exemples :
+
 - Paiement `pending` depuis trop longtemps.
 - Paiement `processing` sans confirmation.
 - Remboursement en attente.
@@ -1363,6 +1409,7 @@ Ce module contrôle l'accès commercial aux fonctionnalités de ServiceFlow.
 Chaque entreprise possède un abonnement indépendant.
 
 L'abonnement détermine :
+
 - Les fonctionnalités accessibles.
 - Les limites d'utilisation.
 - La période de facturation.
@@ -1373,14 +1420,14 @@ Le propriétaire de l'entreprise est responsable de la gestion de l'abonnement.
 
 ## 17.2 Statuts des abonnements
 
-| Statut | Description |
-|---|---|
-| `trialing` | Période d'essai |
-| `active` | Abonnement actif |
-| `past_due` | Paiement en retard |
-| `suspended` | Accès suspendu |
-| `cancelled` | Abonnement annulé |
-| `expired` | Abonnement expiré |
+| Statut      | Description        |
+| ----------- | ------------------ |
+| `trialing`  | Période d'essai    |
+| `active`    | Abonnement actif   |
+| `past_due`  | Paiement en retard |
+| `suspended` | Accès suspendu     |
+| `cancelled` | Abonnement annulé  |
+| `expired`   | Abonnement expiré  |
 
 ## 17.3 Souscription
 
@@ -1403,6 +1450,7 @@ Une période d'essai peut être activée sans paiement initial si les règles du
 ## 17.4 Période d'essai
 
 La période d'essai doit posséder :
+
 - Une date de début.
 - Une date de fin.
 - Un plan associé.
@@ -1445,6 +1493,7 @@ En cas d'échec :
 Une période de grâce peut être configurée par plan.
 
 Pendant cette période :
+
 - L'entreprise conserve temporairement les droits prévus par la politique commerciale.
 - Des notifications sont envoyées.
 - Les nouvelles tentatives de paiement peuvent être effectuées.
@@ -1468,6 +1517,7 @@ La suspension ne doit pas supprimer les factures, rendez-vous ou clients.
 ## 17.9 Changement de formule
 
 Le système doit permettre :
+
 - La montée en gamme.
 - La descente en gamme.
 - Le changement de périodicité.
@@ -1477,6 +1527,7 @@ Pour une montée en gamme, l'application peut activer immédiatement les nouvell
 Pour une descente en gamme, les nouvelles limites doivent être appliquées selon une règle définie, idéalement à la prochaine période de facturation.
 
 Si une entreprise dépasse la limite de son nouveau plan :
+
 - Conserver les données existantes.
 - Bloquer les nouvelles créations dépassant la limite.
 - Informer le propriétaire.
@@ -1502,18 +1553,18 @@ Chaque plan doit définir des limites configurables.
 
 Exemple :
 
-| Fonctionnalité | Starter | Pro | Business |
-|---|---:|---:|---:|
-| Membres | 2 | 10 | Illimité* |
-| Clients | 200 | 2 000 | Illimité* |
-| Rendez-vous mensuels | 100 | 1 000 | Illimité* |
-| Devis | Limité | Étendu | Illimité* |
-| Factures | Limité | Étendu | Illimité* |
-| Rapports avancés | Non | Oui | Oui |
-| Notifications avancées | Non | Oui | Oui |
-| Gestion d'équipe | Basique | Avancée | Avancée |
+| Fonctionnalité         | Starter |     Pro |  Business |
+| ---------------------- | ------: | ------: | --------: |
+| Membres                |       2 |      10 | Illimité* |
+| Clients                |     200 |   2 000 | Illimité* |
+| Rendez-vous mensuels   |     100 |   1 000 | Illimité* |
+| Devis                  |  Limité |  Étendu | Illimité* |
+| Factures               |  Limité |  Étendu | Illimité* |
+| Rapports avancés       |     Non |     Oui |       Oui |
+| Notifications avancées |     Non |     Oui |       Oui |
+| Gestion d'équipe       | Basique | Avancée |   Avancée |
 
-*Illimité signifie qu'aucune limite commerciale fixe n'est appliquée, sous réserve des limites techniques et de la politique d'utilisation équitable.*
+_Illimité signifie qu'aucune limite commerciale fixe n'est appliquée, sous réserve des limites techniques et de la politique d'utilisation équitable._
 
 ## 18.1 Vérification des limites
 
@@ -1574,6 +1625,7 @@ Cet indicateur est un indicateur de gestion et ne doit pas être présenté comm
 ## 19.4 Indicateurs des rendez-vous
 
 Le système doit pouvoir calculer :
+
 - Nombre de rendez-vous créés.
 - Nombre de rendez-vous confirmés.
 - Nombre de rendez-vous terminés.
@@ -1595,6 +1647,7 @@ Le système doit pouvoir calculer :
 ## 19.6 Cohérence des rapports
 
 Les rapports doivent respecter :
+
 - Le tenant.
 - La période sélectionnée.
 - Le fuseau horaire.
@@ -1609,28 +1662,28 @@ Les opérations échouées, annulées ou non confirmées ne doivent pas être co
 
 Cette section définit les comportements attendus dans les situations inhabituelles.
 
-| Situation | Comportement attendu |
-|---|---|
-| Client inexistant | Refuser la création du rendez-vous |
-| Service désactivé | Refuser la nouvelle réservation |
-| Employé indisponible | Refuser le créneau |
-| Double réservation simultanée | Accepter une seule réservation incompatible |
-| Rendez-vous annulé déjà annulé | Retourner un résultat idempotent ou une erreur métier explicite |
-| Rendez-vous terminé | Refuser une annulation normale |
-| Devis expiré | Refuser son acceptation |
-| Devis déjà accepté | Empêcher une seconde acceptation |
-| Facture déjà payée | Empêcher un encaissement supplémentaire non justifié |
-| Paiement échoué | Ne pas actualiser le montant encaissé |
-| Webhook reçu plusieurs fois | Ne comptabiliser qu'une seule transaction |
-| Remboursement supérieur au montant disponible | Refuser l'opération |
-| Abonnement expiré | Appliquer les restrictions prévues |
-| Membre désactivé | Refuser ses accès |
-| Entreprise suspendue | Refuser les opérations non autorisées |
-| Notification échouée | Conserver l'opération métier |
-| Fournisseur de paiement indisponible | Conserver l'état intermédiaire et gérer la reprise |
-| Modification d'un service historique | Ne pas modifier les documents existants |
-| Suppression d'un client avec factures | Empêcher la suppression physique |
-| Dépassement du plan | Bloquer uniquement les opérations concernées |
+| Situation                                     | Comportement attendu                                            |
+| --------------------------------------------- | --------------------------------------------------------------- |
+| Client inexistant                             | Refuser la création du rendez-vous                              |
+| Service désactivé                             | Refuser la nouvelle réservation                                 |
+| Employé indisponible                          | Refuser le créneau                                              |
+| Double réservation simultanée                 | Accepter une seule réservation incompatible                     |
+| Rendez-vous annulé déjà annulé                | Retourner un résultat idempotent ou une erreur métier explicite |
+| Rendez-vous terminé                           | Refuser une annulation normale                                  |
+| Devis expiré                                  | Refuser son acceptation                                         |
+| Devis déjà accepté                            | Empêcher une seconde acceptation                                |
+| Facture déjà payée                            | Empêcher un encaissement supplémentaire non justifié            |
+| Paiement échoué                               | Ne pas actualiser le montant encaissé                           |
+| Webhook reçu plusieurs fois                   | Ne comptabiliser qu'une seule transaction                       |
+| Remboursement supérieur au montant disponible | Refuser l'opération                                             |
+| Abonnement expiré                             | Appliquer les restrictions prévues                              |
+| Membre désactivé                              | Refuser ses accès                                               |
+| Entreprise suspendue                          | Refuser les opérations non autorisées                           |
+| Notification échouée                          | Conserver l'opération métier                                    |
+| Fournisseur de paiement indisponible          | Conserver l'état intermédiaire et gérer la reprise              |
+| Modification d'un service historique          | Ne pas modifier les documents existants                         |
+| Suppression d'un client avec factures         | Empêcher la suppression physique                                |
+| Dépassement du plan                           | Bloquer uniquement les opérations concernées                    |
 
 ## 20.1 Erreurs métier
 
@@ -1638,21 +1691,21 @@ Les erreurs doivent être explicites.
 
 Exemples de codes internes :
 
-| Code | Signification |
-|---|---|
-| `APPOINTMENT_NOT_AVAILABLE` | Créneau indisponible |
-| `APPOINTMENT_INVALID_STATUS` | Transition interdite |
-| `CLIENT_NOT_FOUND` | Client introuvable |
-| `SERVICE_INACTIVE` | Service désactivé |
-| `QUOTE_EXPIRED` | Devis expiré |
-| `QUOTE_ALREADY_PROCESSED` | Devis déjà traité |
-| `INVOICE_ALREADY_PAID` | Facture déjà payée |
-| `PAYMENT_FAILED` | Paiement échoué |
-| `REFUND_AMOUNT_EXCEEDED` | Montant de remboursement dépassé |
-| `SUBSCRIPTION_INACTIVE` | Abonnement inactif |
-| `PLAN_LIMIT_REACHED` | Limite du plan atteinte |
-| `TENANT_ACCESS_DENIED` | Accès à une autre entreprise interdit |
-| `PERMISSION_DENIED` | Permission insuffisante |
+| Code                         | Signification                         |
+| ---------------------------- | ------------------------------------- |
+| `APPOINTMENT_NOT_AVAILABLE`  | Créneau indisponible                  |
+| `APPOINTMENT_INVALID_STATUS` | Transition interdite                  |
+| `CLIENT_NOT_FOUND`           | Client introuvable                    |
+| `SERVICE_INACTIVE`           | Service désactivé                     |
+| `QUOTE_EXPIRED`              | Devis expiré                          |
+| `QUOTE_ALREADY_PROCESSED`    | Devis déjà traité                     |
+| `INVOICE_ALREADY_PAID`       | Facture déjà payée                    |
+| `PAYMENT_FAILED`             | Paiement échoué                       |
+| `REFUND_AMOUNT_EXCEEDED`     | Montant de remboursement dépassé      |
+| `SUBSCRIPTION_INACTIVE`      | Abonnement inactif                    |
+| `PLAN_LIMIT_REACHED`         | Limite du plan atteinte               |
+| `TENANT_ACCESS_DENIED`       | Accès à une autre entreprise interdit |
+| `PERMISSION_DENIED`          | Permission insuffisante               |
 
 Les messages retournés au client ne doivent pas exposer d'informations techniques sensibles.
 
@@ -1690,6 +1743,7 @@ Exemples :
 - Deux administrateurs modifient le même membre.
 
 Les protections peuvent utiliser :
+
 - Transactions SQL.
 - Verrous pessimistes (`lockForUpdate`).
 - Contraintes d'unicité.
@@ -1713,6 +1767,7 @@ Les traitements suivants doivent être exécutés en arrière-plan lorsque cela 
 - Nettoyage technique.
 
 Les jobs doivent prévoir :
+
 - Un nombre maximal de tentatives.
 - Un délai entre les tentatives.
 - Une gestion des erreurs.
@@ -1758,6 +1813,7 @@ Les mots de passe, jetons secrets et données de paiement sensibles ne doivent j
 La logique métier ne doit pas être entièrement placée dans les contrôleurs API.
 
 Les contrôleurs doivent principalement :
+
 - Recevoir les requêtes.
 - Appeler les traitements appropriés.
 - Retourner les réponses.
@@ -1811,20 +1867,20 @@ app/
 
 ## 22.1 Responsabilités des composants
 
-| Composant | Responsabilité |
-|---|---|
-| Controllers | Gestion des requêtes HTTP |
-| Form Requests | Validation des données entrantes |
-| Services | Coordination de la logique métier |
-| Actions | Exécution d'une opération précise |
-| Models | Représentation des données |
-| Policies | Autorisation des opérations |
-| Events | Représentation des événements métier |
-| Listeners | Réaction aux événements |
-| Jobs | Traitements asynchrones |
-| Notifications | Communication avec les utilisateurs |
-| Enums | Gestion des statuts |
-| Exceptions | Gestion des erreurs métier |
+| Composant     | Responsabilité                       |
+| ------------- | ------------------------------------ |
+| Controllers   | Gestion des requêtes HTTP            |
+| Form Requests | Validation des données entrantes     |
+| Services      | Coordination de la logique métier    |
+| Actions       | Exécution d'une opération précise    |
+| Models        | Représentation des données           |
+| Policies      | Autorisation des opérations          |
+| Events        | Représentation des événements métier |
+| Listeners     | Réaction aux événements              |
+| Jobs          | Traitements asynchrones              |
+| Notifications | Communication avec les utilisateurs  |
+| Enums         | Gestion des statuts                  |
+| Exceptions    | Gestion des erreurs métier           |
 
 ## 22.2 Règle importante
 
@@ -1833,6 +1889,7 @@ Un contrôleur ne doit jamais être le seul endroit où une règle métier criti
 Par exemple, l'interdiction de doubler un paiement doit également être protégée dans le service métier et par les contraintes appropriées en base de données.
 
 Cela permet de garantir la même règle que l'opération soit déclenchée depuis :
+
 - L'API.
 - Une tâche planifiée.
 - Un job.
@@ -1845,18 +1902,18 @@ Cela permet de garantir la même règle que l'opération soit déclenchée depui
 
 Les tâches suivantes doivent être intégrées au système de planification Laravel.
 
-| Tâche | Fréquence recommandée |
-|---|---|
-| Rappels des rendez-vous | Toutes les 5 minutes |
-| Expiration des devis | Toutes les heures |
-| Détection des factures en retard | Une fois par jour |
-| Vérification des abonnements | Toutes les heures |
-| Vérification des paiements en attente | Toutes les 15 minutes |
-| Vérification des remboursements | Toutes les 30 minutes |
-| Expiration des invitations | Toutes les heures |
-| Nettoyage des fichiers temporaires | Une fois par jour |
+| Tâche                                 | Fréquence recommandée           |
+| ------------------------------------- | ------------------------------- |
+| Rappels des rendez-vous               | Toutes les 5 minutes            |
+| Expiration des devis                  | Toutes les heures               |
+| Détection des factures en retard      | Une fois par jour               |
+| Vérification des abonnements          | Toutes les heures               |
+| Vérification des paiements en attente | Toutes les 15 minutes           |
+| Vérification des remboursements       | Toutes les 30 minutes           |
+| Expiration des invitations            | Toutes les heures               |
+| Nettoyage des fichiers temporaires    | Une fois par jour               |
 | Nettoyage des notifications anciennes | Selon politique de conservation |
-| Vérification des événements Outbox | Toutes les minutes |
+| Vérification des événements Outbox    | Toutes les minutes              |
 
 Ces fréquences sont des valeurs initiales recommandées. Elles pourront être ajustées selon la charge réelle.
 
@@ -1906,6 +1963,7 @@ Vérifier notamment :
 ## 24.4 Tests de concurrence
 
 Tester :
+
 - Deux réservations simultanées.
 - Deux paiements avec la même référence.
 - Deux tentatives d'acceptation d'un devis.
@@ -1914,6 +1972,7 @@ Tester :
 ## 24.5 Tests des automatisations
 
 Vérifier :
+
 - Envoi des rappels.
 - Expiration des devis.
 - Retards de paiement.
@@ -1927,26 +1986,26 @@ Vérifier :
 
 Le développement du système métier sera considéré comme conforme lorsque les conditions suivantes seront satisfaites.
 
-| ID | Critère | Priorité |
-|---|---|---|
-| BL-001 | Les entreprises disposent de données isolées | Critique |
-| BL-002 | Les permissions sont vérifiées pour chaque opération | Critique |
-| BL-003 | Les rendez-vous respectent les transitions autorisées | Critique |
-| BL-004 | Les doubles réservations incompatibles sont empêchées | Critique |
-| BL-005 | Les devis respectent leur cycle de vie | Haute |
-| BL-006 | Les devis acceptés peuvent être transformés en factures | Haute |
-| BL-007 | Les factures conservent leur historique | Critique |
+| ID     | Critère                                                   | Priorité |
+| ------ | --------------------------------------------------------- | -------- |
+| BL-001 | Les entreprises disposent de données isolées              | Critique |
+| BL-002 | Les permissions sont vérifiées pour chaque opération      | Critique |
+| BL-003 | Les rendez-vous respectent les transitions autorisées     | Critique |
+| BL-004 | Les doubles réservations incompatibles sont empêchées     | Critique |
+| BL-005 | Les devis respectent leur cycle de vie                    | Haute    |
+| BL-006 | Les devis acceptés peuvent être transformés en factures   | Haute    |
+| BL-007 | Les factures conservent leur historique                   | Critique |
 | BL-008 | Les paiements ne peuvent pas être comptabilisés deux fois | Critique |
-| BL-009 | Les remboursements respectent les montants disponibles | Critique |
-| BL-010 | Les abonnements contrôlent les fonctionnalités | Critique |
-| BL-011 | Les limites des plans sont contrôlées côté serveur | Haute |
-| BL-012 | Les événements métier sont historisés | Haute |
-| BL-013 | Les notifications sont déclenchées selon les événements | Haute |
-| BL-014 | Les automatisations fonctionnent sans doublons | Haute |
-| BL-015 | Les rapports utilisent des données cohérentes | Haute |
-| BL-016 | Les opérations critiques sont transactionnelles | Critique |
-| BL-017 | Les échecs de traitements sont journalisés | Haute |
-| BL-018 | Les tests métier automatisés sont disponibles | Critique |
+| BL-009 | Les remboursements respectent les montants disponibles    | Critique |
+| BL-010 | Les abonnements contrôlent les fonctionnalités            | Critique |
+| BL-011 | Les limites des plans sont contrôlées côté serveur        | Haute    |
+| BL-012 | Les événements métier sont historisés                     | Haute    |
+| BL-013 | Les notifications sont déclenchées selon les événements   | Haute    |
+| BL-014 | Les automatisations fonctionnent sans doublons            | Haute    |
+| BL-015 | Les rapports utilisent des données cohérentes             | Haute    |
+| BL-016 | Les opérations critiques sont transactionnelles           | Critique |
+| BL-017 | Les échecs de traitements sont journalisés                | Haute    |
+| BL-018 | Les tests métier automatisés sont disponibles             | Critique |
 
 ---
 
@@ -1954,24 +2013,24 @@ Le développement du système métier sera considéré comme conforme lorsque le
 
 Pour éviter de développer les modules dans un ordre incohérent, voici la séquence recommandée.
 
-| Phase | Modules | Objectif |
-|---|---|---|
-| 1 | Entreprises et utilisateurs | Fondations multi-tenant |
-| 2 | Rôles et permissions | Sécurité |
-| 3 | Clients | Gestion de la clientèle |
-| 4 | Services | Catalogue des prestations |
-| 5 | Disponibilités | Gestion des calendriers |
-| 6 | Rendez-vous | Réservation et suivi |
-| 7 | Devis | Propositions commerciales |
-| 8 | Factures | Facturation |
-| 9 | Paiements | Encaissements |
-| 10 | Remboursements | Gestion des retours financiers |
-| 11 | Dépenses | Gestion des sorties financières |
-| 12 | Notifications | Communication |
-| 13 | Abonnements | Monétisation SaaS |
-| 14 | Rapports | Analyse de l'activité |
-| 15 | Automatisations | Traitements périodiques |
-| 16 | Tests globaux | Validation et stabilisation |
+| Phase | Modules                     | Objectif                        |
+| ----- | --------------------------- | ------------------------------- |
+| 1     | Entreprises et utilisateurs | Fondations multi-tenant         |
+| 2     | Rôles et permissions        | Sécurité                        |
+| 3     | Clients                     | Gestion de la clientèle         |
+| 4     | Services                    | Catalogue des prestations       |
+| 5     | Disponibilités              | Gestion des calendriers         |
+| 6     | Rendez-vous                 | Réservation et suivi            |
+| 7     | Devis                       | Propositions commerciales       |
+| 8     | Factures                    | Facturation                     |
+| 9     | Paiements                   | Encaissements                   |
+| 10    | Remboursements              | Gestion des retours financiers  |
+| 11    | Dépenses                    | Gestion des sorties financières |
+| 12    | Notifications               | Communication                   |
+| 13    | Abonnements                 | Monétisation SaaS               |
+| 14    | Rapports                    | Analyse de l'activité           |
+| 15    | Automatisations             | Traitements périodiques         |
+| 16    | Tests globaux               | Validation et stabilisation     |
 
 Les fondations de sécurité et de multi-tenant doivent être développées avant les fonctionnalités métier.
 
@@ -1981,23 +2040,23 @@ Les fondations de sécurité et de multi-tenant doivent être développées avan
 
 Certaines décisions nécessitent une validation définitive avant leur implémentation.
 
-| ID | Décision | Proposition initiale |
-|---|---|---|
-| DEC-001 | Fuseau horaire | Fuseau configurable par entreprise |
-| DEC-002 | Devise | Devise configurable par entreprise |
-| DEC-003 | Réservation | Confirmation manuelle ou automatique selon configuration |
-| DEC-004 | Rappels | 24 h et 2 h avant |
-| DEC-005 | Annulation | Règles configurables par entreprise |
-| DEC-006 | Acomptes | Facultatifs |
-| DEC-007 | Devis | Acceptation via lien sécurisé |
-| DEC-008 | Factures | Numérotation contrôlée et non ambiguë |
-| DEC-009 | Paiements | Confirmation par prestataire ou enregistrement manuel autorisé |
-| DEC-010 | Remboursements | Validation par utilisateur autorisé |
-| DEC-011 | Abonnements | Mensuels et annuels |
-| DEC-012 | Période de grâce | Configurable |
-| DEC-013 | Notifications | Canaux configurables |
-| DEC-014 | Archivage | Conservation selon les obligations applicables |
-| DEC-015 | Changement de plan | Application selon les conditions commerciales |
+| ID      | Décision           | Proposition initiale                                           |
+| ------- | ------------------ | -------------------------------------------------------------- |
+| DEC-001 | Fuseau horaire     | Fuseau configurable par entreprise                             |
+| DEC-002 | Devise             | Devise configurable par entreprise                             |
+| DEC-003 | Réservation        | Confirmation manuelle ou automatique selon configuration       |
+| DEC-004 | Rappels            | 24 h et 2 h avant                                              |
+| DEC-005 | Annulation         | Règles configurables par entreprise                            |
+| DEC-006 | Acomptes           | Facultatifs                                                    |
+| DEC-007 | Devis              | Acceptation via lien sécurisé                                  |
+| DEC-008 | Factures           | Numérotation contrôlée et non ambiguë                          |
+| DEC-009 | Paiements          | Confirmation par prestataire ou enregistrement manuel autorisé |
+| DEC-010 | Remboursements     | Validation par utilisateur autorisé                            |
+| DEC-011 | Abonnements        | Mensuels et annuels                                            |
+| DEC-012 | Période de grâce   | Configurable                                                   |
+| DEC-013 | Notifications      | Canaux configurables                                           |
+| DEC-014 | Archivage          | Conservation selon les obligations applicables                 |
+| DEC-015 | Changement de plan | Application selon les conditions commerciales                  |
 
 Ces décisions doivent être confrontées aux documents 08, 09 et 10 avant leur validation définitive.
 
@@ -2038,22 +2097,23 @@ Les règles suivantes doivent être respectées sur l'ensemble du projet.
 
 Source de vérité : `app/Enums/AppointmentStatus.php`.
 
-| Statut réel | Différence avec §7.1 |
-|---|---|
-| `scheduled` | remplace `pending` |
-| `confirmed` | inchangé |
-| `in_progress` | inchangé |
-| `awaiting_validation` | **nouveau** (Lot 1) — voir 28bis.2 |
-| `completed` | atteint uniquement depuis `awaiting_validation`, jamais directement |
-| `cancelled` | inchangé |
-| `no_show` | inchangé |
-| `rescheduled` | n'existe pas comme statut stocké ; un déplacement crée un nouveau rendez-vous et relie l'ancien via `rescheduled_to_appointment_id`, sans changer son statut final (`cancelled` ou laissé tel quel selon le contexte) |
+| Statut réel           | Différence avec §7.1                                                                                                                                                                                                  |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `scheduled`           | remplace `pending`                                                                                                                                                                                                    |
+| `confirmed`           | inchangé                                                                                                                                                                                                              |
+| `in_progress`         | inchangé                                                                                                                                                                                                              |
+| `awaiting_validation` | **nouveau** (Lot 1) — voir 28bis.2                                                                                                                                                                                    |
+| `completed`           | atteint uniquement depuis `awaiting_validation`, jamais directement                                                                                                                                                   |
+| `cancelled`           | inchangé                                                                                                                                                                                                              |
+| `no_show`             | inchangé                                                                                                                                                                                                              |
+| `rescheduled`         | n'existe pas comme statut stocké ; un déplacement crée un nouveau rendez-vous et relie l'ancien via `rescheduled_to_appointment_id`, sans changer son statut final (`cancelled` ou laissé tel quel selon le contexte) |
 
 ## 28bis.2 Validation finale isolée (Lot 1)
 
 Un employé qui termine son travail (`CompleteAppointment`) ne fait plus jamais passer la mission
 à `completed` directement — seulement à `awaiting_validation`. Seul un owner/manager peut
 ensuite :
+
 - **Valider** (`ValidateAppointment`) → `completed`, seul moment où le client est notifié
   (`JobCompletedNotification`) ;
 - **Renvoyer pour correction** (`RequestAppointmentCorrection`) → retour à `in_progress`, motif
@@ -2123,7 +2183,8 @@ Un fil de messages strictement interne à l'équipe (owner/manager/employé assi
 jamais visible du client, permet de laisser une note texte et/ou vocale sur une mission
 (`AppointmentInternalMessage`, table dédiée — jamais un simple drapeau sur le fil client
 existant). Les fichiers audio suivent la même règle que les photos d'intervention : disque privé
-+ Gate systématique, jamais d'URL publique.
+
+- Gate systématique, jamais d'URL publique.
 
 ## 28bis.8 Portée des notifications opérationnelles owner/manager (corrige implicitement §15, correctif 2026-12-25)
 
@@ -2154,13 +2215,13 @@ Il définit les règles applicables aux différents modules, les transitions de 
 
 Il doit être utilisé conjointement avec :
 
-| Document | Nom | Responsabilité |
-|---|---|---|
-| 07 | TECHNICAL_ARCHITECTURE | Architecture technique |
-| 08 | DATABASE_SCHEMA | Structure de la base de données |
-| 09 | SECURITY_AND_PERMISSIONS | Sécurité et autorisations |
-| 10 | API_SPECIFICATIONS | Contrats API |
-| 11 | BUSINESS_LOGIC_AND_WORKFLOWS | Comportement métier |
+| Document | Nom                          | Responsabilité                  |
+| -------- | ---------------------------- | ------------------------------- |
+| 07       | TECHNICAL_ARCHITECTURE       | Architecture technique          |
+| 08       | DATABASE_SCHEMA              | Structure de la base de données |
+| 09       | SECURITY_AND_PERMISSIONS     | Sécurité et autorisations       |
+| 10       | API_SPECIFICATIONS           | Contrats API                    |
+| 11       | BUSINESS_LOGIC_AND_WORKFLOWS | Comportement métier             |
 
 **Règle de référence :** si une implémentation technique contredit une règle métier validée dans ce document, l'implémentation doit être corrigée ou faire l'objet d'une modification formelle des spécifications.
 
@@ -2169,4 +2230,3 @@ Il doit être utilisé conjointement avec :
 ## PROCHAINE ÉTAPE RECOMMANDÉE
 
 Je recommande maintenant de préparer :
-

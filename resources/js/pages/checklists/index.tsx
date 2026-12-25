@@ -4,12 +4,7 @@ import { ChecklistRowActions } from '@/components/checklists/checklist-row-actio
 import { ChecklistStatusBadge } from '@/components/checklists/checklist-status-badge';
 import Heading from '@/components/heading';
 import { Button } from '@/components/ui/button';
-import {
-    Card,
-    CardContent,
-    CardHeader,
-    CardTitle,
-} from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Pagination } from '@/components/ui/pagination';
 import {
     Table,
@@ -81,7 +76,8 @@ export default function ChecklistsIndex({ checklists, filters, can }: Props) {
                 <Card>
                     <CardHeader>
                         <CardTitle>
-                            {checklists.total} checklist{checklists.total === 1 ? '' : 's'}
+                            {checklists.total} checklist
+                            {checklists.total === 1 ? '' : 's'}
                         </CardTitle>
                     </CardHeader>
                     <CardContent className="px-0">
@@ -96,8 +92,12 @@ export default function ChecklistsIndex({ checklists, filters, can }: Props) {
                                 <Table>
                                     <TableHeader>
                                         <TableRow>
-                                            <TableHead className="pl-6">Name</TableHead>
-                                            <TableHead>Associated service</TableHead>
+                                            <TableHead className="pl-6">
+                                                Name
+                                            </TableHead>
+                                            <TableHead>
+                                                Associated service
+                                            </TableHead>
                                             <TableHead>Items</TableHead>
                                             <TableHead>Status</TableHead>
                                             <TableHead className="pr-6 text-right">
@@ -112,16 +112,24 @@ export default function ChecklistsIndex({ checklists, filters, can }: Props) {
                                                     {checklist.name}
                                                 </TableCell>
                                                 <TableCell className="text-muted-foreground">
-                                                    {checklist.service?.name ?? 'Generic'}
+                                                    {checklist.service?.name ??
+                                                        'Generic'}
                                                 </TableCell>
                                                 <TableCell className="text-muted-foreground">
-                                                    {checklist.items_count ?? checklist.items.length}
+                                                    {checklist.items_count ??
+                                                        checklist.items.length}
                                                 </TableCell>
                                                 <TableCell>
-                                                    <ChecklistStatusBadge isActive={checklist.is_active} />
+                                                    <ChecklistStatusBadge
+                                                        isActive={
+                                                            checklist.is_active
+                                                        }
+                                                    />
                                                 </TableCell>
                                                 <TableCell className="pr-6">
-                                                    <ChecklistRowActions checklist={checklist} />
+                                                    <ChecklistRowActions
+                                                        checklist={checklist}
+                                                    />
                                                 </TableCell>
                                             </TableRow>
                                         ))}
@@ -133,18 +141,32 @@ export default function ChecklistsIndex({ checklists, filters, can }: Props) {
                         {checklists.data.length > 0 && (
                             <ul className="divide-y xl:hidden">
                                 {checklists.data.map((checklist) => (
-                                    <li key={checklist.id} className="space-y-3 px-4 py-4">
+                                    <li
+                                        key={checklist.id}
+                                        className="space-y-3 px-4 py-4"
+                                    >
                                         <div className="flex items-start justify-between gap-2">
                                             <div>
-                                                <div className="font-medium">{checklist.name}</div>
+                                                <div className="font-medium">
+                                                    {checklist.name}
+                                                </div>
                                                 <div className="text-sm text-muted-foreground">
-                                                    {checklist.service?.name ?? 'Generic'} ·{' '}
-                                                    {checklist.items_count ?? checklist.items.length} item(s)
+                                                    {checklist.service?.name ??
+                                                        'Generic'}{' '}
+                                                    ·{' '}
+                                                    {checklist.items_count ??
+                                                        checklist.items
+                                                            .length}{' '}
+                                                    item(s)
                                                 </div>
                                             </div>
-                                            <ChecklistStatusBadge isActive={checklist.is_active} />
+                                            <ChecklistStatusBadge
+                                                isActive={checklist.is_active}
+                                            />
                                         </div>
-                                        <ChecklistRowActions checklist={checklist} />
+                                        <ChecklistRowActions
+                                            checklist={checklist}
+                                        />
                                     </li>
                                 ))}
                             </ul>

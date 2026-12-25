@@ -41,7 +41,9 @@ export function VoiceRecorder({
         setError(null);
 
         try {
-            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            const stream = await navigator.mediaDevices.getUserMedia({
+                audio: true,
+            });
             const recorder = new MediaRecorder(stream);
             chunksRef.current = [];
 
@@ -54,9 +56,13 @@ export function VoiceRecorder({
             recorder.onstop = () => {
                 stream.getTracks().forEach((track) => track.stop());
 
-                const blob = new Blob(chunksRef.current, { type: recorder.mimeType || 'audio/webm' });
+                const blob = new Blob(chunksRef.current, {
+                    type: recorder.mimeType || 'audio/webm',
+                });
                 const extension = blob.type.includes('mp4') ? 'm4a' : 'webm';
-                const file = new File([blob], `voice-note.${extension}`, { type: blob.type });
+                const file = new File([blob], `voice-note.${extension}`, {
+                    type: blob.type,
+                });
 
                 if (previewUrlRef.current) {
                     URL.revokeObjectURL(previewUrlRef.current);
@@ -72,9 +78,14 @@ export function VoiceRecorder({
             recorder.start();
             setRecording(true);
             setElapsedSeconds(0);
-            intervalRef.current = setInterval(() => setElapsedSeconds((s) => s + 1), 1000);
+            intervalRef.current = setInterval(
+                () => setElapsedSeconds((s) => s + 1),
+                1000,
+            );
         } catch {
-            setError("Couldn't access the microphone — check your browser permissions.");
+            setError(
+                "Couldn't access the microphone — check your browser permissions.",
+            );
         }
     }
 
@@ -101,7 +112,12 @@ export function VoiceRecorder({
         return (
             <div className="flex items-center gap-2 rounded-md border border-border bg-secondary/40 px-3 py-2">
                 <audio controls src={previewUrl} className="h-9 flex-1" />
-                <Button type="button" variant="ghost" size="icon" onClick={remove}>
+                <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    onClick={remove}
+                >
                     <Trash2 className="size-4" />
                 </Button>
             </div>
@@ -116,8 +132,14 @@ export function VoiceRecorder({
                 size="sm"
                 onClick={recording ? stopRecording : startRecording}
             >
-                {recording ? <Square className="size-4" /> : <Mic className="size-4" />}
-                {recording ? `Stop (${elapsedSeconds}s)` : 'Record a voice note'}
+                {recording ? (
+                    <Square className="size-4" />
+                ) : (
+                    <Mic className="size-4" />
+                )}
+                {recording
+                    ? `Stop (${elapsedSeconds}s)`
+                    : 'Record a voice note'}
             </Button>
             {error && <p className="text-xs text-destructive">{error}</p>}
         </div>

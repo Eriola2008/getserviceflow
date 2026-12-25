@@ -80,7 +80,8 @@ export default function ContractsEdit({ contract }: Props) {
         notes: contract.notes ?? '',
         schedule: {
             frequency: schedule?.frequency ?? 'weekly',
-            recurrence_rule: schedule?.recurrence_rule ?? defaultRuleFor('weekly'),
+            recurrence_rule:
+                schedule?.recurrence_rule ?? defaultRuleFor('weekly'),
             start_date: toDateInputValue(schedule?.start_date ?? null),
             end_date: toDateInputValue(schedule?.end_date ?? null),
             start_time: schedule?.start_time?.slice(0, 5) ?? '09:00',
@@ -103,16 +104,22 @@ export default function ContractsEdit({ contract }: Props) {
 
         form.setData('schedule', {
             ...form.data.schedule,
-            recurrence_rule: { ...form.data.schedule.recurrence_rule, days_of_week: next },
+            recurrence_rule: {
+                ...form.data.schedule.recurrence_rule,
+                days_of_week: next,
+            },
         });
     }
 
     function submit() {
-        form.patch(ContractController.update.url(contract.id), { preserveScroll: true });
+        form.patch(ContractController.update.url(contract.id), {
+            preserveScroll: true,
+        });
     }
 
     const { frequency, recurrence_rule: rule } = form.data.schedule;
-    const isTerminal = contract.status === 'ended' || contract.status === 'cancelled';
+    const isTerminal =
+        contract.status === 'ended' || contract.status === 'cancelled';
 
     return (
         <>
@@ -131,7 +138,8 @@ export default function ContractsEdit({ contract }: Props) {
 
                 {isTerminal && (
                     <p className="text-sm text-muted-foreground">
-                        This contract is in a terminal state ({contract.status === 'ended' ? 'ended' : 'cancelled'}):
+                        This contract is in a terminal state (
+                        {contract.status === 'ended' ? 'ended' : 'cancelled'}):
                         the information below is kept for historical reference.
                     </p>
                 )}
@@ -155,7 +163,12 @@ export default function ContractsEdit({ contract }: Props) {
                                     required
                                     disabled={isTerminal}
                                     value={form.data.title}
-                                    onChange={(event) => form.setData('title', event.target.value)}
+                                    onChange={(event) =>
+                                        form.setData(
+                                            'title',
+                                            event.target.value,
+                                        )
+                                    }
                                 />
                                 <InputError message={form.errors.title} />
                             </div>
@@ -179,14 +192,21 @@ export default function ContractsEdit({ contract }: Props) {
                                         disabled={isTerminal}
                                         value={form.data.unit_price}
                                         onChange={(event) =>
-                                            form.setData('unit_price', event.target.value)
+                                            form.setData(
+                                                'unit_price',
+                                                event.target.value,
+                                            )
                                         }
                                     />
-                                    <InputError message={form.errors.unit_price} />
+                                    <InputError
+                                        message={form.errors.unit_price}
+                                    />
                                 </div>
 
                                 <div className="grid gap-2">
-                                    <Label htmlFor="tax_rate">Tax rate (%)</Label>
+                                    <Label htmlFor="tax_rate">
+                                        Tax rate (%)
+                                    </Label>
                                     <Input
                                         id="tax_rate"
                                         type="number"
@@ -197,10 +217,15 @@ export default function ContractsEdit({ contract }: Props) {
                                         disabled={isTerminal}
                                         value={form.data.tax_rate}
                                         onChange={(event) =>
-                                            form.setData('tax_rate', event.target.value)
+                                            form.setData(
+                                                'tax_rate',
+                                                event.target.value,
+                                            )
                                         }
                                     />
-                                    <InputError message={form.errors.tax_rate} />
+                                    <InputError
+                                        message={form.errors.tax_rate}
+                                    />
                                 </div>
 
                                 <div className="grid gap-2">
@@ -219,7 +244,9 @@ export default function ContractsEdit({ contract }: Props) {
                                             )
                                         }
                                     />
-                                    <InputError message={form.errors.currency} />
+                                    <InputError
+                                        message={form.errors.currency}
+                                    />
                                 </div>
                             </div>
                         </CardContent>
@@ -241,13 +268,23 @@ export default function ContractsEdit({ contract }: Props) {
                                         <SelectValue />
                                     </SelectTrigger>
                                     <SelectContent>
-                                        <SelectItem value="once">One time</SelectItem>
-                                        <SelectItem value="daily">Daily</SelectItem>
-                                        <SelectItem value="weekly">Weekly</SelectItem>
-                                        <SelectItem value="monthly">Monthly</SelectItem>
+                                        <SelectItem value="once">
+                                            One time
+                                        </SelectItem>
+                                        <SelectItem value="daily">
+                                            Daily
+                                        </SelectItem>
+                                        <SelectItem value="weekly">
+                                            Weekly
+                                        </SelectItem>
+                                        <SelectItem value="monthly">
+                                            Monthly
+                                        </SelectItem>
                                     </SelectContent>
                                 </Select>
-                                <InputError message={form.errors['schedule.frequency']} />
+                                <InputError
+                                    message={form.errors['schedule.frequency']}
+                                />
                             </div>
 
                             {frequency === 'once' && (
@@ -262,7 +299,9 @@ export default function ContractsEdit({ contract }: Props) {
                                         onChange={(event) =>
                                             form.setData('schedule', {
                                                 ...form.data.schedule,
-                                                recurrence_rule: { date: event.target.value },
+                                                recurrence_rule: {
+                                                    date: event.target.value,
+                                                },
                                             })
                                         }
                                     />
@@ -273,7 +312,9 @@ export default function ContractsEdit({ contract }: Props) {
                                 frequency === 'weekly' ||
                                 frequency === 'monthly') && (
                                 <div className="grid gap-2">
-                                    <Label htmlFor="rule_interval">Interval</Label>
+                                    <Label htmlFor="rule_interval">
+                                        Interval
+                                    </Label>
                                     <Input
                                         id="rule_interval"
                                         type="number"
@@ -286,7 +327,9 @@ export default function ContractsEdit({ contract }: Props) {
                                                 ...form.data.schedule,
                                                 recurrence_rule: {
                                                     ...rule,
-                                                    interval: Number(event.target.value),
+                                                    interval: Number(
+                                                        event.target.value,
+                                                    ),
                                                 },
                                             })
                                         }
@@ -321,7 +364,9 @@ export default function ContractsEdit({ contract }: Props) {
 
                             {frequency === 'monthly' && (
                                 <div className="grid gap-2">
-                                    <Label htmlFor="rule_day_of_month">Day of the month</Label>
+                                    <Label htmlFor="rule_day_of_month">
+                                        Day of the month
+                                    </Label>
                                     <Input
                                         id="rule_day_of_month"
                                         type="number"
@@ -334,7 +379,9 @@ export default function ContractsEdit({ contract }: Props) {
                                                 ...form.data.schedule,
                                                 recurrence_rule: {
                                                     ...rule,
-                                                    day_of_month: Number(event.target.value),
+                                                    day_of_month: Number(
+                                                        event.target.value,
+                                                    ),
                                                 },
                                             })
                                         }
@@ -344,7 +391,9 @@ export default function ContractsEdit({ contract }: Props) {
 
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="grid gap-2">
-                                    <Label htmlFor="schedule_start_time">Start time</Label>
+                                    <Label htmlFor="schedule_start_time">
+                                        Start time
+                                    </Label>
                                     <Input
                                         id="schedule_start_time"
                                         type="time"
@@ -358,7 +407,11 @@ export default function ContractsEdit({ contract }: Props) {
                                             })
                                         }
                                     />
-                                    <InputError message={form.errors['schedule.start_time']} />
+                                    <InputError
+                                        message={
+                                            form.errors['schedule.start_time']
+                                        }
+                                    />
                                 </div>
                             </div>
 
@@ -380,13 +433,19 @@ export default function ContractsEdit({ contract }: Props) {
                                             })
                                         }
                                     />
-                                    <InputError message={form.errors['schedule.start_date']} />
+                                    <InputError
+                                        message={
+                                            form.errors['schedule.start_date']
+                                        }
+                                    />
                                 </div>
 
                                 <div className="grid gap-2">
                                     <Label htmlFor="schedule_end_date">
                                         Rule end date{' '}
-                                        <span className="text-muted-foreground">(optional)</span>
+                                        <span className="text-muted-foreground">
+                                            (optional)
+                                        </span>
                                     </Label>
                                     <Input
                                         id="schedule_end_date"
@@ -400,7 +459,11 @@ export default function ContractsEdit({ contract }: Props) {
                                             })
                                         }
                                     />
-                                    <InputError message={form.errors['schedule.end_date']} />
+                                    <InputError
+                                        message={
+                                            form.errors['schedule.end_date']
+                                        }
+                                    />
                                 </div>
                             </div>
                         </CardContent>
@@ -413,7 +476,9 @@ export default function ContractsEdit({ contract }: Props) {
                         <CardContent className="space-y-4">
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="grid gap-2">
-                                    <Label htmlFor="start_date">Contract start date</Label>
+                                    <Label htmlFor="start_date">
+                                        Contract start date
+                                    </Label>
                                     <Input
                                         id="start_date"
                                         type="date"
@@ -421,16 +486,23 @@ export default function ContractsEdit({ contract }: Props) {
                                         disabled={isTerminal}
                                         value={form.data.start_date}
                                         onChange={(event) =>
-                                            form.setData('start_date', event.target.value)
+                                            form.setData(
+                                                'start_date',
+                                                event.target.value,
+                                            )
                                         }
                                     />
-                                    <InputError message={form.errors.start_date} />
+                                    <InputError
+                                        message={form.errors.start_date}
+                                    />
                                 </div>
 
                                 <div className="grid gap-2">
                                     <Label htmlFor="end_date">
                                         End date{' '}
-                                        <span className="text-muted-foreground">(optional)</span>
+                                        <span className="text-muted-foreground">
+                                            (optional)
+                                        </span>
                                     </Label>
                                     <Input
                                         id="end_date"
@@ -438,22 +510,35 @@ export default function ContractsEdit({ contract }: Props) {
                                         disabled={isTerminal}
                                         value={form.data.end_date}
                                         onChange={(event) =>
-                                            form.setData('end_date', event.target.value)
+                                            form.setData(
+                                                'end_date',
+                                                event.target.value,
+                                            )
                                         }
                                     />
-                                    <InputError message={form.errors.end_date} />
+                                    <InputError
+                                        message={form.errors.end_date}
+                                    />
                                 </div>
                             </div>
 
                             <div className="grid gap-2">
                                 <Label htmlFor="notes">
-                                    Notes <span className="text-muted-foreground">(optional)</span>
+                                    Notes{' '}
+                                    <span className="text-muted-foreground">
+                                        (optional)
+                                    </span>
                                 </Label>
                                 <Textarea
                                     id="notes"
                                     disabled={isTerminal}
                                     value={form.data.notes}
-                                    onChange={(event) => form.setData('notes', event.target.value)}
+                                    onChange={(event) =>
+                                        form.setData(
+                                            'notes',
+                                            event.target.value,
+                                        )
+                                    }
                                 />
                                 <InputError message={form.errors.notes} />
                             </div>

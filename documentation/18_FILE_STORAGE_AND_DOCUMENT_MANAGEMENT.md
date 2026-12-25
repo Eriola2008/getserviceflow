@@ -6,7 +6,7 @@
 
 ---
 
-*(Contenu source — ancien identifiant de document : 27 — FILE_STORAGE_DOCUMENT_MANAGEMENT_AND_MEDIA_LIBRARY_SPECIFICATIONS)*
+_(Contenu source — ancien identifiant de document : 27 — FILE_STORAGE_DOCUMENT_MANAGEMENT_AND_MEDIA_LIBRARY_SPECIFICATIONS)_
 
 Ce document définira entièrement le système de gestion des fichiers et documents de ServiceFlow.
 
@@ -34,8 +34,6 @@ Il couvrira notamment :
 20. Architecture de stockage multi-tenant.
 
 Ce sera un document particulièrement important, car presque tous les modules de ServiceFlow auront besoin de gérer des fichiers : clients, projets, tâches, factures, contrats et communications.
-
-
 
 **Projet :** ServiceFlow  
 **Type de produit :** SaaS de gestion d'entreprise multi-tenant  
@@ -124,28 +122,28 @@ Le système devra respecter les principes suivants :
 
 Le système documentaire comprendra les sous-systèmes suivants :
 
-| Code | Sous-système | Description |
-|---|---|---|
-| FMS-001 | File Management | Gestion générale des fichiers |
-| FMS-002 | File Upload | Téléversement des fichiers |
-| FMS-003 | File Download | Téléchargement des fichiers |
-| FMS-004 | Document Library | Bibliothèque documentaire |
-| FMS-005 | Folder Management | Organisation des dossiers |
-| FMS-006 | File Attachments | Pièces jointes |
-| FMS-007 | Media Management | Images, vidéos et médias |
-| FMS-008 | File Versioning | Gestion des versions |
-| FMS-009 | File Preview | Prévisualisation |
-| FMS-010 | Access Control | Gestion des permissions |
-| FMS-011 | Cloud Storage | Stockage cloud |
-| FMS-012 | Storage Quotas | Gestion des quotas |
-| FMS-013 | File Optimization | Compression et optimisation |
-| FMS-014 | File Security | Sécurité documentaire |
-| FMS-015 | Antivirus Scanning | Analyse antivirus |
-| FMS-016 | File Archiving | Archivage |
-| FMS-017 | File Search | Recherche documentaire |
-| FMS-018 | File API | API de gestion documentaire |
-| FMS-019 | File Interface | Interface PWA |
-| FMS-020 | Multi-Tenant Storage | Isolation des stockages |
+| Code    | Sous-système         | Description                   |
+| ------- | -------------------- | ----------------------------- |
+| FMS-001 | File Management      | Gestion générale des fichiers |
+| FMS-002 | File Upload          | Téléversement des fichiers    |
+| FMS-003 | File Download        | Téléchargement des fichiers   |
+| FMS-004 | Document Library     | Bibliothèque documentaire     |
+| FMS-005 | Folder Management    | Organisation des dossiers     |
+| FMS-006 | File Attachments     | Pièces jointes                |
+| FMS-007 | Media Management     | Images, vidéos et médias      |
+| FMS-008 | File Versioning      | Gestion des versions          |
+| FMS-009 | File Preview         | Prévisualisation              |
+| FMS-010 | Access Control       | Gestion des permissions       |
+| FMS-011 | Cloud Storage        | Stockage cloud                |
+| FMS-012 | Storage Quotas       | Gestion des quotas            |
+| FMS-013 | File Optimization    | Compression et optimisation   |
+| FMS-014 | File Security        | Sécurité documentaire         |
+| FMS-015 | Antivirus Scanning   | Analyse antivirus             |
+| FMS-016 | File Archiving       | Archivage                     |
+| FMS-017 | File Search          | Recherche documentaire        |
+| FMS-018 | File API             | API de gestion documentaire   |
+| FMS-019 | File Interface       | Interface PWA                 |
+| FMS-020 | Multi-Tenant Storage | Isolation des stockages       |
 
 ## 2.2. Fonctionnalités hors périmètre direct
 
@@ -273,27 +271,27 @@ Chaque fichier enregistré dans ServiceFlow devra posséder une fiche documentai
 
 Chaque fichier devra disposer des informations suivantes :
 
-| Champ | Description |
-|---|---|
-| ID | Identifiant unique |
-| Tenant ID | Entreprise propriétaire |
-| Uploaded By | Utilisateur ayant envoyé le fichier |
-| Original Name | Nom original |
-| Stored Name | Nom interne généré |
-| MIME Type | Type MIME |
-| Extension | Extension du fichier |
-| File Size | Taille en octets |
-| Storage Disk | Fournisseur de stockage |
-| Storage Path | Emplacement physique |
-| Folder ID | Dossier associé |
-| File Category | Catégorie documentaire |
-| Visibility | Niveau de visibilité |
-| Status | État du fichier |
-| Checksum | Empreinte d'intégrité |
-| Version Number | Numéro de version |
-| Created At | Date de création |
-| Updated At | Dernière modification |
-| Deleted At | Date de suppression logique |
+| Champ          | Description                         |
+| -------------- | ----------------------------------- |
+| ID             | Identifiant unique                  |
+| Tenant ID      | Entreprise propriétaire             |
+| Uploaded By    | Utilisateur ayant envoyé le fichier |
+| Original Name  | Nom original                        |
+| Stored Name    | Nom interne généré                  |
+| MIME Type      | Type MIME                           |
+| Extension      | Extension du fichier                |
+| File Size      | Taille en octets                    |
+| Storage Disk   | Fournisseur de stockage             |
+| Storage Path   | Emplacement physique                |
+| Folder ID      | Dossier associé                     |
+| File Category  | Catégorie documentaire              |
+| Visibility     | Niveau de visibilité                |
+| Status         | État du fichier                     |
+| Checksum       | Empreinte d'intégrité               |
+| Version Number | Numéro de version                   |
+| Created At     | Date de création                    |
+| Updated At     | Dernière modification               |
+| Deleted At     | Date de suppression logique         |
 
 Les informations techniques internes ne devront pas être directement exposées aux utilisateurs non autorisés.
 
@@ -321,19 +319,19 @@ Les catégories pourront être complétées par des catégories personnalisées 
 
 Chaque fichier devra posséder un statut.
 
-| Statut | Signification |
-|---|---|
-| uploading | Téléversement en cours |
-| uploaded | Téléversement terminé |
+| Statut       | Signification                  |
+| ------------ | ------------------------------ |
+| uploading    | Téléversement en cours         |
+| uploaded     | Téléversement terminé          |
 | pending_scan | En attente d'analyse antivirus |
-| scanning | Analyse en cours |
-| processing | Traitement en cours |
-| available | Disponible |
-| rejected | Fichier refusé |
-| quarantined | Fichier mis en quarantaine |
-| archived | Fichier archivé |
-| deleted | Fichier supprimé |
-| failed | Échec du traitement |
+| scanning     | Analyse en cours               |
+| processing   | Traitement en cours            |
+| available    | Disponible                     |
+| rejected     | Fichier refusé                 |
+| quarantined  | Fichier mis en quarantaine     |
+| archived     | Fichier archivé                |
+| deleted      | Fichier supprimé               |
+| failed       | Échec du traitement            |
 
 Un fichier ne devra pas être accessible au téléchargement normal tant que les contrôles de sécurité obligatoires ne sont pas terminés.
 
@@ -721,17 +719,17 @@ Permettre à tous les modules métier de joindre des fichiers à leurs enregistr
 
 ## 9.2. Modules concernés
 
-| Module | Exemples de pièces jointes |
-|---|---|
-| Clients | Logos, documents, justificatifs |
-| Projets | Cahiers des charges, livrables |
-| Tâches | Images, documents de travail |
-| Factures | Documents justificatifs |
-| Contrats | Contrats et annexes |
-| Communications | Images et documents |
-| Employés | Documents professionnels |
-| Dépenses | Reçus et justificatifs |
-| Paiements | Justificatifs de paiement |
+| Module         | Exemples de pièces jointes      |
+| -------------- | ------------------------------- |
+| Clients        | Logos, documents, justificatifs |
+| Projets        | Cahiers des charges, livrables  |
+| Tâches         | Images, documents de travail    |
+| Factures       | Documents justificatifs         |
+| Contrats       | Contrats et annexes             |
+| Communications | Images et documents             |
+| Employés       | Documents professionnels        |
+| Dépenses       | Reçus et justificatifs          |
+| Paiements      | Justificatifs de paiement       |
 
 ## 9.3. Association des fichiers
 
@@ -783,16 +781,16 @@ Le système devra permettre :
 
 Le système devra prévoir la prise en charge des formats suivants, sous réserve de configuration et de validation de sécurité.
 
-| Catégorie | Formats |
-|---|---|
-| Images | JPG, JPEG, PNG, WebP, GIF |
-| Documents | PDF, DOCX, DOC, TXT |
-| Tableurs | XLSX, XLS, CSV |
-| Présentations | PPTX, PPT |
-| Vidéos | MP4, MOV, WebM |
-| Audio | MP3, WAV, M4A |
-| Archives | ZIP, 7Z |
-| Autres | Formats configurés par l'administrateur |
+| Catégorie     | Formats                                 |
+| ------------- | --------------------------------------- |
+| Images        | JPG, JPEG, PNG, WebP, GIF               |
+| Documents     | PDF, DOCX, DOC, TXT                     |
+| Tableurs      | XLSX, XLS, CSV                          |
+| Présentations | PPTX, PPT                               |
+| Vidéos        | MP4, MOV, WebM                          |
+| Audio         | MP3, WAV, M4A                           |
+| Archives      | ZIP, 7Z                                 |
+| Autres        | Formats configurés par l'administrateur |
 
 Les formats actifs dépendront des capacités techniques et des règles de sécurité de ServiceFlow.
 
@@ -919,19 +917,19 @@ Permettre de consulter un fichier sans devoir systématiquement le télécharger
 
 ## 12.2. Formats prévisualisables
 
-| Format | Prévisualisation |
-|---|---|
-| PDF | Lecteur PDF |
-| JPG | Visionneuse image |
-| PNG | Visionneuse image |
-| WebP | Visionneuse image |
-| GIF | Visionneuse image |
-| MP4 | Lecteur vidéo compatible |
-| MP3 | Lecteur audio |
-| DOCX | Aperçu converti si disponible |
-| XLSX | Aperçu tabulaire si disponible |
-| PPTX | Aperçu converti si disponible |
-| TXT | Lecteur texte |
+| Format | Prévisualisation               |
+| ------ | ------------------------------ |
+| PDF    | Lecteur PDF                    |
+| JPG    | Visionneuse image              |
+| PNG    | Visionneuse image              |
+| WebP   | Visionneuse image              |
+| GIF    | Visionneuse image              |
+| MP4    | Lecteur vidéo compatible       |
+| MP3    | Lecteur audio                  |
+| DOCX   | Aperçu converti si disponible  |
+| XLSX   | Aperçu tabulaire si disponible |
+| PPTX   | Aperçu converti si disponible  |
+| TXT    | Lecteur texte                  |
 
 Les fichiers non compatibles afficheront une information indiquant que la prévisualisation n'est pas disponible.
 
@@ -968,23 +966,23 @@ Garantir que seuls les utilisateurs autorisés puissent consulter, modifier, té
 
 ## 13.2. Permissions principales
 
-| Permission | Description |
-|---|---|
-| files.view | Consulter les fichiers |
-| files.upload | Ajouter des fichiers |
-| files.download | Télécharger |
-| files.update | Modifier les informations |
-| files.rename | Renommer |
-| files.move | Déplacer |
-| files.copy | Copier |
-| files.delete | Supprimer |
-| files.restore | Restaurer |
-| files.archive | Archiver |
-| files.share | Partager |
-| files.manage_versions | Gérer les versions |
-| files.manage_permissions | Gérer les accès |
-| files.manage_folders | Gérer les dossiers |
-| files.manage_storage | Gérer le stockage |
+| Permission               | Description               |
+| ------------------------ | ------------------------- |
+| files.view               | Consulter les fichiers    |
+| files.upload             | Ajouter des fichiers      |
+| files.download           | Télécharger               |
+| files.update             | Modifier les informations |
+| files.rename             | Renommer                  |
+| files.move               | Déplacer                  |
+| files.copy               | Copier                    |
+| files.delete             | Supprimer                 |
+| files.restore            | Restaurer                 |
+| files.archive            | Archiver                  |
+| files.share              | Partager                  |
+| files.manage_versions    | Gérer les versions        |
+| files.manage_permissions | Gérer les accès           |
+| files.manage_folders     | Gérer les dossiers        |
+| files.manage_storage     | Gérer le stockage         |
 
 ## 13.3. Niveaux de visibilité
 
@@ -1147,13 +1145,13 @@ Les limites de stockage pourront dépendre du plan d'abonnement.
 
 Exemple de configuration indicative :
 
-| Plan | Stockage |
-|---|---:|
-| Free | 1 Go |
-| Starter | 10 Go |
-| Professional | 50 Go |
-| Business | 200 Go |
-| Enterprise | Personnalisable |
+| Plan         |        Stockage |
+| ------------ | --------------: |
+| Free         |            1 Go |
+| Starter      |           10 Go |
+| Professional |           50 Go |
+| Business     |          200 Go |
+| Enterprise   | Personnalisable |
 
 Ces valeurs sont des propositions initiales et ne constituent pas encore la grille commerciale définitive de ServiceFlow.
 
@@ -1401,13 +1399,13 @@ AVAILABLE          QUARANTINE
 
 ## 18.4. Résultats possibles
 
-| Résultat | Action |
-|---|---|
-| Clean | Autoriser le traitement |
-| Infected | Mise en quarantaine |
-| Suspicious | Bloquer et examiner |
-| Error | Maintenir le blocage |
-| Timeout | Relancer selon la politique |
+| Résultat   | Action                      |
+| ---------- | --------------------------- |
+| Clean      | Autoriser le traitement     |
+| Infected   | Mise en quarantaine         |
+| Suspicious | Bloquer et examiner         |
+| Error      | Maintenir le blocage        |
+| Timeout    | Relancer selon la politique |
 
 Un fichier dont l'analyse a échoué ne devra pas être considéré comme sain.
 
@@ -1575,27 +1573,27 @@ La conception détaillée des colonnes, types SQL, index, contraintes et migrati
 
 ## 21.2. Tables principales
 
-| Table | Responsabilité |
-|---|---|
-| files | Métadonnées principales |
-| file_versions | Versions |
-| folders | Dossiers |
-| file_attachments | Associations métier |
-| file_permissions | Permissions spécifiques |
-| file_shares | Partages |
-| file_download_logs | Historique des téléchargements |
-| file_activity_logs | Historique des opérations |
-| file_favorites | Favoris |
-| file_tags | Étiquettes |
-| file_tag_assignments | Associations des étiquettes |
-| storage_disks | Configuration des stockages |
-| storage_usage | Consommation par entreprise |
-| file_upload_sessions | Sessions de téléversement |
-| file_upload_chunks | Fragments de téléversement |
-| file_scans | Résultats antivirus |
-| file_previews | Prévisualisations générées |
-| file_processing_jobs | Suivi des traitements |
-| file_retention_policies | Règles de conservation |
+| Table                   | Responsabilité                 |
+| ----------------------- | ------------------------------ |
+| files                   | Métadonnées principales        |
+| file_versions           | Versions                       |
+| folders                 | Dossiers                       |
+| file_attachments        | Associations métier            |
+| file_permissions        | Permissions spécifiques        |
+| file_shares             | Partages                       |
+| file_download_logs      | Historique des téléchargements |
+| file_activity_logs      | Historique des opérations      |
+| file_favorites          | Favoris                        |
+| file_tags               | Étiquettes                     |
+| file_tag_assignments    | Associations des étiquettes    |
+| storage_disks           | Configuration des stockages    |
+| storage_usage           | Consommation par entreprise    |
+| file_upload_sessions    | Sessions de téléversement      |
+| file_upload_chunks      | Fragments de téléversement     |
+| file_scans              | Résultats antivirus            |
+| file_previews           | Prévisualisations générées     |
+| file_processing_jobs    | Suivi des traitements          |
+| file_retention_policies | Règles de conservation         |
 
 ## 21.3. Table files
 
@@ -1763,43 +1761,43 @@ Préfixe proposé :
 
 ## 22.2. API des fichiers
 
-| Méthode | Endpoint | Fonction |
-|---|---|---|
-| GET | /api/v1/files | Liste des fichiers |
-| POST | /api/v1/files | Création d'un fichier |
-| GET | /api/v1/files/{id} | Détails d'un fichier |
-| PATCH | /api/v1/files/{id} | Modification |
-| DELETE | /api/v1/files/{id} | Suppression |
-| POST | /api/v1/files/{id}/restore | Restauration |
-| POST | /api/v1/files/{id}/archive | Archivage |
-| POST | /api/v1/files/{id}/download | Téléchargement autorisé |
-| GET | /api/v1/files/{id}/preview | Prévisualisation |
-| GET | /api/v1/files/{id}/versions | Historique des versions |
-| POST | /api/v1/files/{id}/versions | Nouvelle version |
-| POST | /api/v1/files/{id}/share | Partage |
-| GET | /api/v1/files/{id}/activity | Historique |
+| Méthode | Endpoint                    | Fonction                |
+| ------- | --------------------------- | ----------------------- |
+| GET     | /api/v1/files               | Liste des fichiers      |
+| POST    | /api/v1/files               | Création d'un fichier   |
+| GET     | /api/v1/files/{id}          | Détails d'un fichier    |
+| PATCH   | /api/v1/files/{id}          | Modification            |
+| DELETE  | /api/v1/files/{id}          | Suppression             |
+| POST    | /api/v1/files/{id}/restore  | Restauration            |
+| POST    | /api/v1/files/{id}/archive  | Archivage               |
+| POST    | /api/v1/files/{id}/download | Téléchargement autorisé |
+| GET     | /api/v1/files/{id}/preview  | Prévisualisation        |
+| GET     | /api/v1/files/{id}/versions | Historique des versions |
+| POST    | /api/v1/files/{id}/versions | Nouvelle version        |
+| POST    | /api/v1/files/{id}/share    | Partage                 |
+| GET     | /api/v1/files/{id}/activity | Historique              |
 
 ## 22.3. API de téléversement
 
-| Méthode | Endpoint | Fonction |
-|---|---|---|
-| POST | /api/v1/uploads | Initialiser un upload |
-| POST | /api/v1/uploads/{id}/chunks | Envoyer un fragment |
-| GET | /api/v1/uploads/{id} | État du transfert |
-| POST | /api/v1/uploads/{id}/complete | Finaliser |
-| DELETE | /api/v1/uploads/{id} | Annuler |
+| Méthode | Endpoint                      | Fonction              |
+| ------- | ----------------------------- | --------------------- |
+| POST    | /api/v1/uploads               | Initialiser un upload |
+| POST    | /api/v1/uploads/{id}/chunks   | Envoyer un fragment   |
+| GET     | /api/v1/uploads/{id}          | État du transfert     |
+| POST    | /api/v1/uploads/{id}/complete | Finaliser             |
+| DELETE  | /api/v1/uploads/{id}          | Annuler               |
 
 ## 22.4. API des dossiers
 
-| Méthode | Endpoint | Fonction |
-|---|---|---|
-| GET | /api/v1/folders | Liste des dossiers |
-| POST | /api/v1/folders | Créer un dossier |
-| GET | /api/v1/folders/{id} | Détails |
-| PATCH | /api/v1/folders/{id} | Modifier |
-| DELETE | /api/v1/folders/{id} | Supprimer |
-| POST | /api/v1/folders/{id}/move | Déplacer |
-| GET | /api/v1/folders/{id}/contents | Contenu |
+| Méthode | Endpoint                      | Fonction           |
+| ------- | ----------------------------- | ------------------ |
+| GET     | /api/v1/folders               | Liste des dossiers |
+| POST    | /api/v1/folders               | Créer un dossier   |
+| GET     | /api/v1/folders/{id}          | Détails            |
+| PATCH   | /api/v1/folders/{id}          | Modifier           |
+| DELETE  | /api/v1/folders/{id}          | Supprimer          |
+| POST    | /api/v1/folders/{id}/move     | Déplacer           |
+| GET     | /api/v1/folders/{id}/contents | Contenu            |
 
 ## 22.5. API de recherche
 
@@ -1848,16 +1846,16 @@ Exemple :
 
 ```json
 {
-  "success": true,
-  "message": "File uploaded successfully.",
-  "data": {
-    "id": "file_uuid",
-    "name": "contract.pdf",
-    "mime_type": "application/pdf",
-    "size": 245760,
-    "status": "pending_scan"
-  },
-  "meta": null
+    "success": true,
+    "message": "File uploaded successfully.",
+    "data": {
+        "id": "file_uuid",
+        "name": "contract.pdf",
+        "mime_type": "application/pdf",
+        "size": 245760,
+        "status": "pending_scan"
+    },
+    "meta": null
 }
 ```
 
@@ -1880,18 +1878,18 @@ Créer une interface documentaire moderne, simple et cohérente avec le design s
 
 ## 23.2. Pages principales
 
-| Page | Fonction |
-|---|---|
-| /files | Bibliothèque documentaire |
-| /files/recent | Documents récents |
-| /files/shared | Documents partagés |
-| /files/favorites | Favoris |
-| /files/trash | Corbeille |
-| /files/archived | Archives |
-| /files/folders/{id} | Contenu d'un dossier |
-| /files/{id} | Détails d'un fichier |
-| /files/{id}/versions | Versions |
-| /settings/storage | Paramètres de stockage |
+| Page                 | Fonction                  |
+| -------------------- | ------------------------- |
+| /files               | Bibliothèque documentaire |
+| /files/recent        | Documents récents         |
+| /files/shared        | Documents partagés        |
+| /files/favorites     | Favoris                   |
+| /files/trash         | Corbeille                 |
+| /files/archived      | Archives                  |
+| /files/folders/{id}  | Contenu d'un dossier      |
+| /files/{id}          | Détails d'un fichier      |
+| /files/{id}/versions | Versions                  |
+| /settings/storage    | Paramètres de stockage    |
 
 Les routes définitives devront respecter l'organisation frontend du document 23.
 
@@ -1900,18 +1898,21 @@ Les routes définitives devront respecter l'organisation frontend du document 23
 La page principale affichera :
 
 **En-tête :**
+
 - Titre Documents.
 - Barre de recherche.
 - Bouton Nouveau dossier.
 - Bouton Importer.
 
 **Statistiques :**
+
 - Nombre de fichiers.
 - Stockage utilisé.
 - Stockage disponible.
 - Documents récents.
 
 **Navigation :**
+
 - Tous les fichiers.
 - Mes fichiers.
 - Partagés.
@@ -1920,6 +1921,7 @@ La page principale affichera :
 - Corbeille.
 
 **Zone principale :**
+
 - Dossiers.
 - Documents.
 - Filtres.
@@ -2043,26 +2045,26 @@ Un document dont les droits ont été révoqués ne devra plus être considéré
 
 Le système documentaire devra être utilisable par l'ensemble des modules.
 
-| Module | Intégration |
-|---|---|
-| Dashboard | Documents récents et statistiques |
-| CRM | Documents clients |
-| Clients | Pièces jointes |
-| Contacts | Documents associés |
-| Projets | Dossiers et livrables |
-| Tâches | Fichiers de travail |
-| Équipes | Documents partagés |
-| Employés | Documents professionnels |
-| Facturation | Factures et justificatifs |
-| Paiements | Justificatifs |
-| Dépenses | Reçus |
-| Contrats | Documents contractuels |
-| Communications | Pièces jointes |
-| Notifications | Liens sécurisés vers les documents |
-| Recherche globale | Résultats documentaires |
-| Audit Trail | Historique documentaire |
-| Administration | Gestion des quotas |
-| Abonnements | Limites de stockage |
+| Module            | Intégration                        |
+| ----------------- | ---------------------------------- |
+| Dashboard         | Documents récents et statistiques  |
+| CRM               | Documents clients                  |
+| Clients           | Pièces jointes                     |
+| Contacts          | Documents associés                 |
+| Projets           | Dossiers et livrables              |
+| Tâches            | Fichiers de travail                |
+| Équipes           | Documents partagés                 |
+| Employés          | Documents professionnels           |
+| Facturation       | Factures et justificatifs          |
+| Paiements         | Justificatifs                      |
+| Dépenses          | Reçus                              |
+| Contrats          | Documents contractuels             |
+| Communications    | Pièces jointes                     |
+| Notifications     | Liens sécurisés vers les documents |
+| Recherche globale | Résultats documentaires            |
+| Audit Trail       | Historique documentaire            |
+| Administration    | Gestion des quotas                 |
+| Abonnements       | Limites de stockage                |
 
 ## 25.1. Règle d'intégration
 
@@ -2222,13 +2224,13 @@ Le stockage devra permettre :
 
 Les objectifs initiaux seront :
 
-| Opération | Objectif |
-|---|---|
-| Affichage de la bibliothèque | Moins de 2 secondes |
-| Consultation des métadonnées | Moins de 1 seconde |
-| Recherche simple | Moins de 2 secondes |
-| Création d'un dossier | Moins de 1 seconde |
-| Génération d'une URL temporaire | Moins de 1 seconde |
+| Opération                       | Objectif            |
+| ------------------------------- | ------------------- |
+| Affichage de la bibliothèque    | Moins de 2 secondes |
+| Consultation des métadonnées    | Moins de 1 seconde  |
+| Recherche simple                | Moins de 2 secondes |
+| Création d'un dossier           | Moins de 1 seconde  |
+| Génération d'une URL temporaire | Moins de 1 seconde  |
 
 Ces objectifs concernent les opérations applicatives dans des conditions normales. Les transferts de fichiers dépendront notamment de la taille et de la connexion Internet.
 
@@ -2273,17 +2275,17 @@ Les procédures de reprise devront être documentées dans le futur document Bac
 
 Le système devra pouvoir déclencher des notifications lorsqu'un événement documentaire important survient.
 
-| Événement | Notification |
-|---|---|
-| Nouveau fichier partagé | Notification utilisateur |
-| Nouveau document dans un projet | Notification équipe concernée |
-| Nouvelle version | Notification abonnés au document |
-| Partage externe | Notification propriétaire |
-| Quota proche de la limite | Notification administrateur |
-| Quota atteint | Notification administrateur |
-| Fichier refusé | Notification utilisateur |
-| Analyse antivirus échouée | Notification administrateur |
-| Document restauré | Notification utilisateur concerné |
+| Événement                       | Notification                      |
+| ------------------------------- | --------------------------------- |
+| Nouveau fichier partagé         | Notification utilisateur          |
+| Nouveau document dans un projet | Notification équipe concernée     |
+| Nouvelle version                | Notification abonnés au document  |
+| Partage externe                 | Notification propriétaire         |
+| Quota proche de la limite       | Notification administrateur       |
+| Quota atteint                   | Notification administrateur       |
+| Fichier refusé                  | Notification utilisateur          |
+| Analyse antivirus échouée       | Notification administrateur       |
+| Document restauré               | Notification utilisateur concerné |
 
 Les notifications devront utiliser le système centralisé défini dans le document 19.
 
@@ -2338,22 +2340,22 @@ Les responsabilités devront être séparées entre :
 
 Le système devra prévoir une gestion uniforme des erreurs.
 
-| Code | Situation |
-|---|---|
-| FILE_NOT_FOUND | Fichier introuvable |
-| FILE_ACCESS_DENIED | Accès refusé |
-| FILE_TOO_LARGE | Fichier trop volumineux |
-| FILE_TYPE_NOT_ALLOWED | Format interdit |
-| STORAGE_QUOTA_EXCEEDED | Quota dépassé |
-| UPLOAD_FAILED | Téléversement échoué |
-| UPLOAD_EXPIRED | Session expirée |
-| FILE_SCAN_FAILED | Analyse antivirus échouée |
-| FILE_QUARANTINED | Fichier en quarantaine |
-| STORAGE_UNAVAILABLE | Stockage indisponible |
-| FILE_VERSION_NOT_FOUND | Version introuvable |
-| FOLDER_NOT_FOUND | Dossier introuvable |
-| INVALID_FILE_OPERATION | Opération invalide |
-| FILE_PROCESSING_FAILED | Traitement échoué |
+| Code                   | Situation                 |
+| ---------------------- | ------------------------- |
+| FILE_NOT_FOUND         | Fichier introuvable       |
+| FILE_ACCESS_DENIED     | Accès refusé              |
+| FILE_TOO_LARGE         | Fichier trop volumineux   |
+| FILE_TYPE_NOT_ALLOWED  | Format interdit           |
+| STORAGE_QUOTA_EXCEEDED | Quota dépassé             |
+| UPLOAD_FAILED          | Téléversement échoué      |
+| UPLOAD_EXPIRED         | Session expirée           |
+| FILE_SCAN_FAILED       | Analyse antivirus échouée |
+| FILE_QUARANTINED       | Fichier en quarantaine    |
+| STORAGE_UNAVAILABLE    | Stockage indisponible     |
+| FILE_VERSION_NOT_FOUND | Version introuvable       |
+| FOLDER_NOT_FOUND       | Dossier introuvable       |
+| INVALID_FILE_OPERATION | Opération invalide        |
+| FILE_PROCESSING_FAILED | Traitement échoué         |
 
 Les messages affichés aux utilisateurs devront être compréhensibles.
 
@@ -2434,33 +2436,33 @@ Ils devront vérifier :
 
 Le système documentaire sera considéré comme fonctionnellement acceptable lorsque les conditions suivantes seront satisfaites.
 
-| N° | Critère | Résultat attendu |
-|---|---|---|
-| 1 | Upload | Ajouter des fichiers |
-| 2 | Multi-upload | Ajouter plusieurs fichiers |
-| 3 | Download | Télécharger les fichiers autorisés |
-| 4 | Bibliothèque | Consulter les documents |
-| 5 | Dossiers | Créer et organiser des dossiers |
-| 6 | Pièces jointes | Associer des fichiers aux modules |
-| 7 | Versions | Conserver plusieurs versions |
-| 8 | Preview | Prévisualiser les formats compatibles |
-| 9 | Permissions | Contrôler les accès |
-| 10 | Cloud | Utiliser plusieurs fournisseurs compatibles |
-| 11 | Quotas | Contrôler la consommation |
-| 12 | Optimisation | Optimiser les médias |
-| 13 | Antivirus | Analyser les fichiers |
-| 14 | Corbeille | Supprimer et restaurer |
-| 15 | Archivage | Archiver les documents |
-| 16 | Recherche | Retrouver les fichiers |
-| 17 | API | Exposer les opérations nécessaires |
-| 18 | PWA | Fournir une interface responsive |
-| 19 | Multi-tenant | Isoler les entreprises |
-| 20 | Audit | Tracer les opérations |
-| 21 | Notifications | Informer les utilisateurs |
-| 22 | Administration | Configurer le système |
-| 23 | Performance | Respecter les objectifs définis |
-| 24 | Sauvegardes | Récupérer les documents |
-| 25 | Tests | Valider le fonctionnement global |
+| N°  | Critère        | Résultat attendu                            |
+| --- | -------------- | ------------------------------------------- |
+| 1   | Upload         | Ajouter des fichiers                        |
+| 2   | Multi-upload   | Ajouter plusieurs fichiers                  |
+| 3   | Download       | Télécharger les fichiers autorisés          |
+| 4   | Bibliothèque   | Consulter les documents                     |
+| 5   | Dossiers       | Créer et organiser des dossiers             |
+| 6   | Pièces jointes | Associer des fichiers aux modules           |
+| 7   | Versions       | Conserver plusieurs versions                |
+| 8   | Preview        | Prévisualiser les formats compatibles       |
+| 9   | Permissions    | Contrôler les accès                         |
+| 10  | Cloud          | Utiliser plusieurs fournisseurs compatibles |
+| 11  | Quotas         | Contrôler la consommation                   |
+| 12  | Optimisation   | Optimiser les médias                        |
+| 13  | Antivirus      | Analyser les fichiers                       |
+| 14  | Corbeille      | Supprimer et restaurer                      |
+| 15  | Archivage      | Archiver les documents                      |
+| 16  | Recherche      | Retrouver les fichiers                      |
+| 17  | API            | Exposer les opérations nécessaires          |
+| 18  | PWA            | Fournir une interface responsive            |
+| 19  | Multi-tenant   | Isoler les entreprises                      |
+| 20  | Audit          | Tracer les opérations                       |
+| 21  | Notifications  | Informer les utilisateurs                   |
+| 22  | Administration | Configurer le système                       |
+| 23  | Performance    | Respecter les objectifs définis             |
+| 24  | Sauvegardes    | Récupérer les documents                     |
+| 25  | Tests          | Valider le fonctionnement global            |
 
 ---
 
@@ -2468,22 +2470,22 @@ Le système documentaire sera considéré comme fonctionnellement acceptable lor
 
 Voici les composants techniques que nous recommandons pour l'implémentation de ce système.
 
-| Composant | Technologie envisagée |
-|---|---|
-| Backend | Laravel |
-| Frontend | PWA |
-| Base de données | PostgreSQL 16+ |
-| Stockage | Amazon S3 / Cloudflare R2 |
-| Abstraction stockage | Laravel Filesystem |
-| Traitements asynchrones | Laravel Queues |
-| Gestion des queues | Redis |
-| Antivirus | ClamAV |
-| Cache | Redis |
-| Génération PDF | Outils de conversion isolés |
-| Optimisation images | Intervention Image |
-| Recherche | Laravel Scout et moteur compatible |
-| Authentification | Architecture définie dans le document 20 |
-| API | REST API |
+| Composant               | Technologie envisagée                    |
+| ----------------------- | ---------------------------------------- |
+| Backend                 | Laravel                                  |
+| Frontend                | PWA                                      |
+| Base de données         | PostgreSQL 16+                           |
+| Stockage                | Amazon S3 / Cloudflare R2                |
+| Abstraction stockage    | Laravel Filesystem                       |
+| Traitements asynchrones | Laravel Queues                           |
+| Gestion des queues      | Redis                                    |
+| Antivirus               | ClamAV                                   |
+| Cache                   | Redis                                    |
+| Génération PDF          | Outils de conversion isolés              |
+| Optimisation images     | Intervention Image                       |
+| Recherche               | Laravel Scout et moteur compatible       |
+| Authentification        | Architecture définie dans le document 20 |
+| API                     | REST API                                 |
 
 Ces technologies constituent des recommandations d'implémentation. Leur choix définitif devra être validé avec les documents d'architecture technique, de sécurité et de base de données.
 
@@ -2493,28 +2495,28 @@ Ces technologies constituent des recommandations d'implémentation. Leur choix d
 
 Pour faciliter le développement futur, le système devra être construit progressivement.
 
-| Phase | Module | Priorité |
-|---|---|---|
-| 1 | Architecture documentaire | Critique |
-| 2 | Base de données | Critique |
-| 3 | Stockage et abstraction | Critique |
-| 4 | Upload et download | Critique |
-| 5 | Gestion des dossiers | Haute |
-| 6 | Bibliothèque documentaire | Haute |
-| 7 | Permissions | Critique |
-| 8 | Multi-tenant | Critique |
-| 9 | Pièces jointes | Haute |
-| 10 | Gestion des versions | Haute |
-| 11 | Prévisualisation | Haute |
-| 12 | Quotas | Haute |
-| 13 | Antivirus | Critique |
-| 14 | Optimisation | Moyenne |
-| 15 | Recherche | Haute |
-| 16 | Corbeille et archivage | Haute |
-| 17 | Audit | Haute |
-| 18 | Notifications | Moyenne |
-| 19 | Administration | Haute |
-| 20 | Tests et validation | Critique |
+| Phase | Module                    | Priorité |
+| ----- | ------------------------- | -------- |
+| 1     | Architecture documentaire | Critique |
+| 2     | Base de données           | Critique |
+| 3     | Stockage et abstraction   | Critique |
+| 4     | Upload et download        | Critique |
+| 5     | Gestion des dossiers      | Haute    |
+| 6     | Bibliothèque documentaire | Haute    |
+| 7     | Permissions               | Critique |
+| 8     | Multi-tenant              | Critique |
+| 9     | Pièces jointes            | Haute    |
+| 10    | Gestion des versions      | Haute    |
+| 11    | Prévisualisation          | Haute    |
+| 12    | Quotas                    | Haute    |
+| 13    | Antivirus                 | Critique |
+| 14    | Optimisation              | Moyenne  |
+| 15    | Recherche                 | Haute    |
+| 16    | Corbeille et archivage    | Haute    |
+| 17    | Audit                     | Haute    |
+| 18    | Notifications             | Moyenne  |
+| 19    | Administration            | Haute    |
+| 20    | Tests et validation       | Critique |
 
 L'ordre exact pourra être ajusté selon les dépendances techniques découvertes pendant la préparation du développement.
 
@@ -2572,20 +2574,20 @@ Le système devra également garantir la sécurité, la traçabilité et l'inté
 
 Ce document devra rester cohérent avec les références suivantes :
 
-| Document | Dépendance |
-|---|---|
-| 07 — Technical Architecture | Architecture générale |
-| 18 — Onboarding & Company Registration | Création des entreprises |
-| 19 — Notification System | Notifications documentaires |
-| 20 — Security & Access Control | Permissions et sécurité |
-| 21 — Database & Data Model | Structures relationnelles |
-| 22 — API Architecture | Endpoints documentaires |
-| 23 — Frontend Architecture | Interface documentaire |
-| 24 — Administration & Configuration | Paramètres |
-| 25 — Search & Filtering | Recherche globale |
-| 26 — Activity Log & Audit Trail | Traçabilité |
-| 28 — Import & Export | Échanges de fichiers |
-| 33 — Backup & Disaster Recovery | Sauvegardes et récupération |
+| Document                               | Dépendance                  |
+| -------------------------------------- | --------------------------- |
+| 07 — Technical Architecture            | Architecture générale       |
+| 18 — Onboarding & Company Registration | Création des entreprises    |
+| 19 — Notification System               | Notifications documentaires |
+| 20 — Security & Access Control         | Permissions et sécurité     |
+| 21 — Database & Data Model             | Structures relationnelles   |
+| 22 — API Architecture                  | Endpoints documentaires     |
+| 23 — Frontend Architecture             | Interface documentaire      |
+| 24 — Administration & Configuration    | Paramètres                  |
+| 25 — Search & Filtering                | Recherche globale           |
+| 26 — Activity Log & Audit Trail        | Traçabilité                 |
+| 28 — Import & Export                   | Échanges de fichiers        |
+| 33 — Backup & Disaster Recovery        | Sauvegardes et récupération |
 
 Les références 28 et 33 correspondent à la suite prévisionnelle de notre documentation.
 
@@ -2660,4 +2662,3 @@ Le document couvre les 20 domaines initialement demandés et ajoute les domaines
 # PROCHAINE ÉTAPE RECOMMANDÉE
 
 Nous pouvons maintenant passer au :
-

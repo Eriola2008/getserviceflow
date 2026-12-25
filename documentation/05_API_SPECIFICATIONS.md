@@ -6,7 +6,7 @@
 
 ---
 
-*(Contenu source — ancien identifiant de document : 10 — API_SPECIFICATIONS)*
+_(Contenu source — ancien identifiant de document : 10 — API_SPECIFICATIONS)_
 
 **Projet :** ServiceFlow  
 **Type :** SaaS Multi-Tenant  
@@ -67,13 +67,13 @@ Exemples :
 
 Les méthodes HTTP respectent les conventions suivantes :
 
-| Méthode | Utilisation |
-|---|---|
-| GET | Récupérer des données |
-| POST | Créer une ressource |
-| PUT | Remplacer une ressource |
-| PATCH | Modifier partiellement une ressource |
-| DELETE | Supprimer une ressource |
+| Méthode | Utilisation                          |
+| ------- | ------------------------------------ |
+| GET     | Récupérer des données                |
+| POST    | Créer une ressource                  |
+| PUT     | Remplacer une ressource              |
+| PATCH   | Modifier partiellement une ressource |
+| DELETE  | Supprimer une ressource              |
 
 ## 2.2 Préfixe de version
 
@@ -131,22 +131,22 @@ Exemple :
 
 Paramètres :
 
-| Paramètre | Type | Valeur |
-|---|---|---|
-| page | Integer | 1 par défaut |
-| per_page | Integer | 20 par défaut |
-| per_page maximum | Integer | 100 |
+| Paramètre        | Type    | Valeur        |
+| ---------------- | ------- | ------------- |
+| page             | Integer | 1 par défaut  |
+| per_page         | Integer | 20 par défaut |
+| per_page maximum | Integer | 100           |
 
 Réponse :
 
 {
-  "data": [],
-  "meta": {
-    "current_page": 1,
-    "per_page": 20,
-    "total": 150,
-    "last_page": 8
-  }
+"data": [],
+"meta": {
+"current_page": 1,
+"per_page": 20,
+"total": 150,
+"last_page": 8
+}
 }
 
 ## 2.7 Filtrage et recherche
@@ -179,15 +179,15 @@ Les tokens personnels peuvent être utilisés pour les intégrations autorisées
 
 ## 3.2 Middlewares globaux
 
-| Middleware | Fonction |
-|---|---|
-| `api` | Groupe des routes API |
-| `auth:sanctum` | Vérification de l'authentification |
-| `verified` | Vérification de l'adresse email |
-| `throttle` | Limitation du nombre de requêtes |
-| `tenant.resolve` | Identification du tenant |
-| `tenant.active` | Vérification de son statut |
-| `permission` | Vérification des autorisations |
+| Middleware       | Fonction                           |
+| ---------------- | ---------------------------------- |
+| `api`            | Groupe des routes API              |
+| `auth:sanctum`   | Vérification de l'authentification |
+| `verified`       | Vérification de l'adresse email    |
+| `throttle`       | Limitation du nombre de requêtes   |
+| `tenant.resolve` | Identification du tenant           |
+| `tenant.active`  | Vérification de son statut         |
+| `permission`     | Vérification des autorisations     |
 | `account.active` | Vérification du compte utilisateur |
 
 Les noms personnalisés sont des alias à enregistrer dans Laravel.
@@ -240,13 +240,13 @@ Les permissions réelles doivent correspondre au catalogue défini dans le docum
 ## 4.1 Réponse de succès
 
 {
-  "success": true,
-  "message": "Client récupéré avec succès.",
-  "data": {
-    "id": "uuid",
-    "name": "Jean Dupont",
-    "email": "jean@example.com"
-  }
+"success": true,
+"message": "Client récupéré avec succès.",
+"data": {
+"id": "uuid",
+"name": "Jean Dupont",
+"email": "jean@example.com"
+}
 }
 
 ## 4.2 Réponse de création
@@ -254,12 +254,12 @@ Les permissions réelles doivent correspondre au catalogue défini dans le docum
 Code HTTP : 201.
 
 {
-  "success": true,
-  "message": "Client créé avec succès.",
-  "data": {
-    "id": "uuid",
-    "name": "Jean Dupont"
-  }
+"success": true,
+"message": "Client créé avec succès.",
+"data": {
+"id": "uuid",
+"name": "Jean Dupont"
+}
 }
 
 ## 4.3 Réponse d'erreur de validation
@@ -267,16 +267,16 @@ Code HTTP : 201.
 Code HTTP : 422.
 
 {
-  "success": false,
-  "message": "Les données fournies sont invalides.",
-  "errors": {
-    "email": [
-      "Cette adresse email est déjà utilisée."
-    ],
-    "name": [
-      "Le nom est obligatoire."
-    ]
-  }
+"success": false,
+"message": "Les données fournies sont invalides.",
+"errors": {
+"email": [
+"Cette adresse email est déjà utilisée."
+],
+"name": [
+"Le nom est obligatoire."
+]
+}
 }
 
 ## 4.4 Réponse non authentifiée
@@ -284,9 +284,9 @@ Code HTTP : 422.
 Code HTTP : 401.
 
 {
-  "success": false,
-  "message": "Authentification requise.",
-  "code": "UNAUTHENTICATED"
+"success": false,
+"message": "Authentification requise.",
+"code": "UNAUTHENTICATED"
 }
 
 ## 4.5 Réponse interdite
@@ -294,9 +294,9 @@ Code HTTP : 401.
 Code HTTP : 403.
 
 {
-  "success": false,
-  "message": "Vous ne disposez pas des permissions nécessaires.",
-  "code": "FORBIDDEN"
+"success": false,
+"message": "Vous ne disposez pas des permissions nécessaires.",
+"code": "FORBIDDEN"
 }
 
 ## 4.6 Ressource introuvable
@@ -304,9 +304,9 @@ Code HTTP : 403.
 Code HTTP : 404.
 
 {
-  "success": false,
-  "message": "Ressource introuvable.",
-  "code": "RESOURCE_NOT_FOUND"
+"success": false,
+"message": "Ressource introuvable.",
+"code": "RESOURCE_NOT_FOUND"
 }
 
 ## 4.7 Erreur serveur
@@ -314,9 +314,9 @@ Code HTTP : 404.
 Code HTTP : 500.
 
 {
-  "success": false,
-  "message": "Une erreur interne est survenue.",
-  "code": "INTERNAL_SERVER_ERROR"
+"success": false,
+"message": "Une erreur interne est survenue.",
+"code": "INTERNAL_SERVER_ERROR"
 }
 
 Les messages d'erreur internes, traces d'exécution et informations sensibles ne doivent jamais être exposés en production.
@@ -339,10 +339,10 @@ Objectif : créer un compte utilisateur.
 Données :
 
 {
-  "name": "Jean Dupont",
-  "email": "jean@example.com",
-  "password": "StrongPassword123",
-  "password_confirmation": "StrongPassword123"
+"name": "Jean Dupont",
+"email": "jean@example.com",
+"password": "StrongPassword123",
+"password_confirmation": "StrongPassword123"
 }
 
 Validations :
@@ -368,8 +368,8 @@ Réponse : 201.
 Données :
 
 {
-  "email": "jean@example.com",
-  "password": "StrongPassword123"
+"email": "jean@example.com",
+"password": "StrongPassword123"
 }
 
 Validations :
@@ -435,7 +435,7 @@ Réponse : 200.
 Données :
 
 {
-  "email": "jean@example.com"
+"email": "jean@example.com"
 }
 
 Validation :
@@ -453,10 +453,10 @@ Réponse : 200.
 Données :
 
 {
-  "email": "jean@example.com",
-  "token": "RESET_TOKEN",
-  "password": "NewStrongPassword123",
-  "password_confirmation": "NewStrongPassword123"
+"email": "jean@example.com",
+"token": "RESET_TOKEN",
+"password": "NewStrongPassword123",
+"password_confirmation": "NewStrongPassword123"
 }
 
 Réponse : 200.
@@ -497,10 +497,10 @@ Permissions :
 Données :
 
 {
-  "name": "Entreprise Exemple",
-  "slug": "entreprise-exemple",
-  "timezone": "Africa/Porto-Novo",
-  "currency": "XOF"
+"name": "Entreprise Exemple",
+"slug": "entreprise-exemple",
+"timezone": "Africa/Porto-Novo",
+"currency": "XOF"
 }
 
 Validations :
@@ -534,9 +534,9 @@ Permission : `organization.view`.
 Données possibles :
 
 {
-  "name": "Nouvelle Entreprise",
-  "timezone": "Africa/Porto-Novo",
-  "currency": "XOF"
+"name": "Nouvelle Entreprise",
+"timezone": "Africa/Porto-Novo",
+"currency": "XOF"
 }
 
 Permission : `organization.update`.
@@ -592,8 +592,8 @@ Permission : `users.view`.
 Données :
 
 {
-  "email": "collaborateur@example.com",
-  "role_id": "uuid"
+"email": "collaborateur@example.com",
+"role_id": "uuid"
 }
 
 Validations :
@@ -618,7 +618,7 @@ Permission : `users.invite`.
 Données :
 
 {
-  "role_id": "uuid"
+"role_id": "uuid"
 }
 
 Permission : `users.manage_roles`.
@@ -636,7 +636,7 @@ Restrictions :
 Données :
 
 {
-  "status": "inactive"
+"status": "inactive"
 }
 
 Permission : `users.manage`.
@@ -680,13 +680,13 @@ Permission : `clients.view`.
 Données :
 
 {
-  "first_name": "Jean",
-  "last_name": "Dupont",
-  "email": "jean@example.com",
-  "phone": "+22990000000",
-  "company_name": null,
-  "address": "Porto-Novo",
-  "notes": "Client professionnel"
+"first_name": "Jean",
+"last_name": "Dupont",
+"email": "jean@example.com",
+"phone": "+22990000000",
+"company_name": null,
+"address": "Porto-Novo",
+"notes": "Client professionnel"
 }
 
 Validations :
@@ -782,11 +782,11 @@ Permission : `services.view`.
 Données :
 
 {
-  "name": "Consultation",
-  "description": "Service de consultation",
-  "price": 15000,
-  "duration_minutes": 60,
-  "status": "active"
+"name": "Consultation",
+"description": "Service de consultation",
+"price": 15000,
+"duration_minutes": 60,
+"status": "active"
 }
 
 Validations :
@@ -859,12 +859,12 @@ Permission : `appointments.view`.
 Données :
 
 {
-  "client_id": "uuid",
-  "service_id": "uuid",
-  "assigned_member_ids": ["uuid", "uuid"],
-  "start_at": "2026-12-15T09:00:00Z",
-  "end_at": "2026-12-15T10:00:00Z",
-  "notes": "Première consultation"
+"client_id": "uuid",
+"service_id": "uuid",
+"assigned_member_ids": ["uuid", "uuid"],
+"start_at": "2026-12-15T09:00:00Z",
+"end_at": "2026-12-15T10:00:00Z",
+"notes": "Première consultation"
 }
 
 Validations :
@@ -930,7 +930,7 @@ Permission : `appointments.view`.
 Données :
 
 {
-  "organization_member_id": "uuid"
+"organization_member_id": "uuid"
 }
 
 Validations : `organization_member_id` requis, doit appartenir au tenant, doit être actif, ne doit pas déjà être affecté à ce rendez-vous (`UNIQUE(appointment_id, organization_member_id)`).
@@ -962,7 +962,7 @@ Permission : `appointments.confirm`.
 Données :
 
 {
-  "reason": "Demande du client"
+"reason": "Demande du client"
 }
 
 Permission : `appointments.cancel`.
@@ -1013,10 +1013,10 @@ Permission : `availability.view`.
 Données :
 
 {
-  "user_id": "uuid",
-  "day_of_week": 1,
-  "start_time": "09:00",
-  "end_time": "17:00"
+"user_id": "uuid",
+"day_of_week": 1,
+"start_time": "09:00",
+"end_time": "17:00"
 }
 
 Validations :
@@ -1069,17 +1069,17 @@ Permission : `quotes.view`.
 Données :
 
 {
-  "client_id": "uuid",
-  "valid_until": "2026-12-31",
-  "notes": "Devis de prestation",
-  "items": [
-    {
-      "description": "Prestation principale",
-      "quantity": 2,
-      "unit_price": 15000,
-      "tax_rate": 18
-    }
-  ]
+"client_id": "uuid",
+"valid_until": "2026-12-31",
+"notes": "Devis de prestation",
+"items": [
+{
+"description": "Prestation principale",
+"quantity": 2,
+"unit_price": 15000,
+"tax_rate": 18
+}
+]
 }
 
 Validations :
@@ -1137,7 +1137,7 @@ Permission : `quotes.accept`.
 Données :
 
 {
-  "reason": "Prestation non retenue"
+"reason": "Prestation non retenue"
 }
 
 Permission : `quotes.reject`.
@@ -1190,17 +1190,17 @@ Permission : `invoices.view`.
 Données :
 
 {
-  "client_id": "uuid",
-  "due_date": "2026-12-31",
-  "notes": "Facture de prestation",
-  "items": [
-    {
-      "description": "Prestation",
-      "quantity": 1,
-      "unit_price": 25000,
-      "tax_rate": 18
-    }
-  ]
+"client_id": "uuid",
+"due_date": "2026-12-31",
+"notes": "Facture de prestation",
+"items": [
+{
+"description": "Prestation",
+"quantity": 1,
+"unit_price": 25000,
+"tax_rate": 18
+}
+]
 }
 
 Validations :
@@ -1267,7 +1267,7 @@ Permission : `invoices.send`.
 Données :
 
 {
-  "reason": "Erreur de facturation"
+"reason": "Erreur de facturation"
 }
 
 Permission : `invoices.cancel`.
@@ -1315,11 +1315,11 @@ Permission : `payments.view`.
 Données :
 
 {
-  "invoice_id": "uuid",
-  "amount": 25000,
-  "method": "bank_transfer",
-  "reference": "PAY-001",
-  "paid_at": "2026-12-10T10:00:00Z"
+"invoice_id": "uuid",
+"amount": 25000,
+"method": "bank_transfer",
+"reference": "PAY-001",
+"paid_at": "2026-12-10T10:00:00Z"
 }
 
 Validations :
@@ -1356,8 +1356,8 @@ Permission : `payments.view`.
 Données :
 
 {
-  "amount": 10000,
-  "reason": "Remboursement partiel"
+"amount": 10000,
+"reason": "Remboursement partiel"
 }
 
 Permission : `payments.refund`.
@@ -1379,13 +1379,13 @@ Permission : `dashboard.view`.
 Données retournées :
 
 {
-  "data": {
-    "clients_count": 120,
-    "appointments_count": 45,
-    "invoices_count": 32,
-    "revenue": 850000,
-    "pending_payments": 120000
-  }
+"data": {
+"clients_count": 120,
+"appointments_count": 45,
+"invoices_count": 32,
+"revenue": 850000,
+"pending_payments": 120000
+}
 }
 
 Les valeurs sont des exemples de structure, pas des données réelles.
@@ -1446,9 +1446,9 @@ Permission : utilisateur authentifié.
 Réponse :
 
 {
-  "data": {
-    "unread_count": 5
-  }
+"data": {
+"unread_count": 5
+}
 }
 
 ## 16.3 Marquer une notification comme lue
@@ -1490,9 +1490,9 @@ Permission : `settings.view`.
 Données possibles :
 
 {
-  "timezone": "Africa/Porto-Novo",
-  "currency": "XOF",
-  "language": "fr"
+"timezone": "Africa/Porto-Novo",
+"currency": "XOF",
+"language": "fr"
 }
 
 Permission : `settings.manage`.
@@ -1510,8 +1510,8 @@ Permission : utilisateur authentifié.
 Données possibles :
 
 {
-  "language": "fr",
-  "timezone": "Africa/Porto-Novo"
+"language": "fr",
+"timezone": "Africa/Porto-Novo"
 }
 
 Permission : utilisateur authentifié.
@@ -1596,24 +1596,24 @@ Les entrées d'audit ne peuvent pas être modifiées ou supprimées par les util
 
 # 20. CODES HTTP
 
-| Code | Signification |
-|---|---|
-| 200 | Succès |
-| 201 | Ressource créée |
-| 202 | Traitement accepté |
-| 204 | Succès sans contenu |
-| 400 | Requête incorrecte |
-| 401 | Non authentifié |
-| 403 | Accès interdit |
-| 404 | Ressource introuvable |
-| 405 | Méthode non autorisée |
-| 409 | Conflit |
-| 413 | Fichier trop volumineux |
-| 415 | Type de contenu non accepté |
-| 422 | Erreur de validation |
-| 429 | Trop de requêtes |
-| 500 | Erreur interne |
-| 503 | Service indisponible |
+| Code | Signification               |
+| ---- | --------------------------- |
+| 200  | Succès                      |
+| 201  | Ressource créée             |
+| 202  | Traitement accepté          |
+| 204  | Succès sans contenu         |
+| 400  | Requête incorrecte          |
+| 401  | Non authentifié             |
+| 403  | Accès interdit              |
+| 404  | Ressource introuvable       |
+| 405  | Méthode non autorisée       |
+| 409  | Conflit                     |
+| 413  | Fichier trop volumineux     |
+| 415  | Type de contenu non accepté |
+| 422  | Erreur de validation        |
+| 429  | Trop de requêtes            |
+| 500  | Erreur interne              |
+| 503  | Service indisponible        |
 
 # 21. GESTION DES CONFLITS ET ERREURS MÉTIER
 
@@ -1626,9 +1626,9 @@ Exemples :
 Code : 409.
 
 {
-  "success": false,
-  "message": "Ce créneau n'est plus disponible.",
-  "code": "APPOINTMENT_SLOT_UNAVAILABLE"
+"success": false,
+"message": "Ce créneau n'est plus disponible.",
+"code": "APPOINTMENT_SLOT_UNAVAILABLE"
 }
 
 **Facture déjà payée**
@@ -1636,9 +1636,9 @@ Code : 409.
 Code : 409.
 
 {
-  "success": false,
-  "message": "Cette facture est déjà réglée.",
-  "code": "INVOICE_ALREADY_PAID"
+"success": false,
+"message": "Cette facture est déjà réglée.",
+"code": "INVOICE_ALREADY_PAID"
 }
 
 **Devis déjà accepté**
@@ -1646,9 +1646,9 @@ Code : 409.
 Code : 409.
 
 {
-  "success": false,
-  "message": "Ce devis ne peut plus être modifié.",
-  "code": "QUOTE_ALREADY_ACCEPTED"
+"success": false,
+"message": "Ce devis ne peut plus être modifié.",
+"code": "QUOTE_ALREADY_ACCEPTED"
 }
 
 **Organisation suspendue**
@@ -1656,9 +1656,9 @@ Code : 409.
 Code : 403.
 
 {
-  "success": false,
-  "message": "Cette organisation est suspendue.",
-  "code": "ORGANIZATION_SUSPENDED"
+"success": false,
+"message": "Cette organisation est suspendue.",
+"code": "ORGANIZATION_SUSPENDED"
 }
 
 # 22. SÉCURITÉ DES REQUÊTES
@@ -1669,13 +1669,13 @@ Les limites doivent être configurées par catégorie.
 
 Exemples de politiques initiales :
 
-| Catégorie | Limite indicative |
-|---|---|
-| Connexion | 5 tentatives/minute |
-| Inscription | 5 requêtes/minute |
-| Réinitialisation | 3 requêtes/minute |
+| Catégorie        | Limite indicative   |
+| ---------------- | ------------------- |
+| Connexion        | 5 tentatives/minute |
+| Inscription      | 5 requêtes/minute   |
+| Réinitialisation | 3 requêtes/minute   |
 | API authentifiée | 120 requêtes/minute |
-| Upload | 20 requêtes/minute |
+| Upload           | 20 requêtes/minute  |
 
 Ces limites sont configurables selon la charge réelle et les risques.
 
@@ -1772,24 +1772,24 @@ Les mécanismes de synchronisation doivent utiliser des curseurs sécurisés, un
 Organisation indicative du backend :
 
 app/
-  Http/
-    Controllers/
-      Api/
-        V1/
-          Auth/
-          Organization/
-          User/
-          Client/
-          Service/
-          Appointment/
-          Quote/
-          Invoice/
-          Payment/
-          Dashboard/
-          Notification/
-          Setting/
-          File/
-          Audit/
+Http/
+Controllers/
+Api/
+V1/
+Auth/
+Organization/
+User/
+Client/
+Service/
+Appointment/
+Quote/
+Invoice/
+Payment/
+Dashboard/
+Notification/
+Setting/
+File/
+Audit/
 
     Requests/
       Api/
@@ -1799,24 +1799,24 @@ app/
       Api/
         V1/
 
-  Models/
+Models/
 
-  Policies/
+Policies/
 
-  Services/
+Services/
 
-  Actions/
+Actions/
 
-  Jobs/
+Jobs/
 
-  Events/
+Events/
 
-  Listeners/
+Listeners/
 
-  Exceptions/
+Exceptions/
 
 routes/
-  api.php
+api.php
 
 ## 25.1 Controllers
 
@@ -1953,90 +1953,90 @@ Les opérations critiques doivent être testées lorsque plusieurs utilisateurs 
 
 # 29. TABLEAU RÉCAPITULATIF DES ENDPOINTS
 
-| Module | Méthode | Endpoint |
-|---|---|---|
-| Auth | POST | /auth/register |
-| Auth | POST | /auth/login |
-| Auth | GET | /auth/me |
-| Auth | POST | /auth/logout |
-| Auth | POST | /auth/forgot-password |
-| Auth | POST | /auth/reset-password |
-| Organisations | GET | /organizations |
-| Organisations | POST | /organizations |
-| Organisations | GET | /organizations/{id} |
-| Organisations | PATCH | /organizations/{id} |
-| Organisations | POST | /organizations/{id}/switch |
-| Utilisateurs | GET | /users |
-| Utilisateurs | GET | /users/{id} |
-| Utilisateurs | POST | /users/invitations |
-| Utilisateurs | PATCH | /users/{id}/role |
-| Utilisateurs | PATCH | /users/{id}/status |
-| Utilisateurs | DELETE | /users/{id} |
-| Clients | GET | /clients |
-| Clients | POST | /clients |
-| Clients | GET | /clients/{id} |
-| Clients | PUT | /clients/{id} |
-| Clients | PATCH | /clients/{id} |
-| Clients | DELETE | /clients/{id} |
-| Services | GET | /services |
-| Services | POST | /services |
-| Services | GET | /services/{id} |
-| Services | PATCH | /services/{id} |
-| Services | DELETE | /services/{id} |
-| Rendez-vous | GET | /appointments |
-| Rendez-vous | POST | /appointments |
-| Rendez-vous | GET | /appointments/{id} |
-| Rendez-vous | PATCH | /appointments/{id} |
-| Rendez-vous | POST | /appointments/{id}/confirm |
-| Rendez-vous | POST | /appointments/{id}/cancel |
-| Rendez-vous | POST | /appointments/{id}/complete |
-| Rendez-vous | GET | /appointments/{id}/assignments |
-| Rendez-vous | POST | /appointments/{id}/assignments |
-| Rendez-vous | DELETE | /appointments/{id}/assignments/{member_id} |
-| Disponibilités | GET | /availability |
-| Disponibilités | POST | /availability |
-| Disponibilités | PATCH | /availability/{id} |
-| Disponibilités | DELETE | /availability/{id} |
-| Devis | GET | /quotes |
-| Devis | POST | /quotes |
-| Devis | GET | /quotes/{id} |
-| Devis | PATCH | /quotes/{id} |
-| Devis | POST | /quotes/{id}/send |
-| Devis | POST | /quotes/{id}/accept |
-| Devis | POST | /quotes/{id}/reject |
-| Devis | POST | /quotes/{id}/convert-to-invoice |
-| Factures | GET | /invoices |
-| Factures | POST | /invoices |
-| Factures | GET | /invoices/{id} |
-| Factures | PATCH | /invoices/{id} |
-| Factures | POST | /invoices/{id}/issue |
-| Factures | POST | /invoices/{id}/send |
-| Factures | POST | /invoices/{id}/cancel |
-| Factures | GET | /invoices/{id}/pdf |
-| Paiements | GET | /payments |
-| Paiements | POST | /payments |
-| Paiements | GET | /payments/{id} |
-| Paiements | POST | /payments/{id}/refund |
-| Dashboard | GET | /dashboard/overview |
-| Dashboard | GET | /dashboard/recent-activity |
-| Dashboard | GET | /dashboard/financial-statistics |
-| Dashboard | GET | /dashboard/appointment-statistics |
-| Notifications | GET | /notifications |
-| Notifications | GET | /notifications/unread-count |
-| Notifications | PATCH | /notifications/{id}/read |
-| Notifications | POST | /notifications/read-all |
-| Notifications | DELETE | /notifications/{id} |
-| Paramètres | GET | /settings/organization |
-| Paramètres | PATCH | /settings/organization |
-| Paramètres | GET | /settings/profile |
-| Paramètres | PATCH | /settings/profile |
-| Fichiers | POST | /files |
-| Fichiers | GET | /files/{id}/download |
-| Fichiers | DELETE | /files/{id} |
-| Audit | GET | /audit-logs |
-| Audit | GET | /audit-logs/{id} |
-| Synchronisation | GET | /sync/pull |
-| Synchronisation | POST | /sync/push |
+| Module          | Méthode | Endpoint                                   |
+| --------------- | ------- | ------------------------------------------ |
+| Auth            | POST    | /auth/register                             |
+| Auth            | POST    | /auth/login                                |
+| Auth            | GET     | /auth/me                                   |
+| Auth            | POST    | /auth/logout                               |
+| Auth            | POST    | /auth/forgot-password                      |
+| Auth            | POST    | /auth/reset-password                       |
+| Organisations   | GET     | /organizations                             |
+| Organisations   | POST    | /organizations                             |
+| Organisations   | GET     | /organizations/{id}                        |
+| Organisations   | PATCH   | /organizations/{id}                        |
+| Organisations   | POST    | /organizations/{id}/switch                 |
+| Utilisateurs    | GET     | /users                                     |
+| Utilisateurs    | GET     | /users/{id}                                |
+| Utilisateurs    | POST    | /users/invitations                         |
+| Utilisateurs    | PATCH   | /users/{id}/role                           |
+| Utilisateurs    | PATCH   | /users/{id}/status                         |
+| Utilisateurs    | DELETE  | /users/{id}                                |
+| Clients         | GET     | /clients                                   |
+| Clients         | POST    | /clients                                   |
+| Clients         | GET     | /clients/{id}                              |
+| Clients         | PUT     | /clients/{id}                              |
+| Clients         | PATCH   | /clients/{id}                              |
+| Clients         | DELETE  | /clients/{id}                              |
+| Services        | GET     | /services                                  |
+| Services        | POST    | /services                                  |
+| Services        | GET     | /services/{id}                             |
+| Services        | PATCH   | /services/{id}                             |
+| Services        | DELETE  | /services/{id}                             |
+| Rendez-vous     | GET     | /appointments                              |
+| Rendez-vous     | POST    | /appointments                              |
+| Rendez-vous     | GET     | /appointments/{id}                         |
+| Rendez-vous     | PATCH   | /appointments/{id}                         |
+| Rendez-vous     | POST    | /appointments/{id}/confirm                 |
+| Rendez-vous     | POST    | /appointments/{id}/cancel                  |
+| Rendez-vous     | POST    | /appointments/{id}/complete                |
+| Rendez-vous     | GET     | /appointments/{id}/assignments             |
+| Rendez-vous     | POST    | /appointments/{id}/assignments             |
+| Rendez-vous     | DELETE  | /appointments/{id}/assignments/{member_id} |
+| Disponibilités  | GET     | /availability                              |
+| Disponibilités  | POST    | /availability                              |
+| Disponibilités  | PATCH   | /availability/{id}                         |
+| Disponibilités  | DELETE  | /availability/{id}                         |
+| Devis           | GET     | /quotes                                    |
+| Devis           | POST    | /quotes                                    |
+| Devis           | GET     | /quotes/{id}                               |
+| Devis           | PATCH   | /quotes/{id}                               |
+| Devis           | POST    | /quotes/{id}/send                          |
+| Devis           | POST    | /quotes/{id}/accept                        |
+| Devis           | POST    | /quotes/{id}/reject                        |
+| Devis           | POST    | /quotes/{id}/convert-to-invoice            |
+| Factures        | GET     | /invoices                                  |
+| Factures        | POST    | /invoices                                  |
+| Factures        | GET     | /invoices/{id}                             |
+| Factures        | PATCH   | /invoices/{id}                             |
+| Factures        | POST    | /invoices/{id}/issue                       |
+| Factures        | POST    | /invoices/{id}/send                        |
+| Factures        | POST    | /invoices/{id}/cancel                      |
+| Factures        | GET     | /invoices/{id}/pdf                         |
+| Paiements       | GET     | /payments                                  |
+| Paiements       | POST    | /payments                                  |
+| Paiements       | GET     | /payments/{id}                             |
+| Paiements       | POST    | /payments/{id}/refund                      |
+| Dashboard       | GET     | /dashboard/overview                        |
+| Dashboard       | GET     | /dashboard/recent-activity                 |
+| Dashboard       | GET     | /dashboard/financial-statistics            |
+| Dashboard       | GET     | /dashboard/appointment-statistics          |
+| Notifications   | GET     | /notifications                             |
+| Notifications   | GET     | /notifications/unread-count                |
+| Notifications   | PATCH   | /notifications/{id}/read                   |
+| Notifications   | POST    | /notifications/read-all                    |
+| Notifications   | DELETE  | /notifications/{id}                        |
+| Paramètres      | GET     | /settings/organization                     |
+| Paramètres      | PATCH   | /settings/organization                     |
+| Paramètres      | GET     | /settings/profile                          |
+| Paramètres      | PATCH   | /settings/profile                          |
+| Fichiers        | POST    | /files                                     |
+| Fichiers        | GET     | /files/{id}/download                       |
+| Fichiers        | DELETE  | /files/{id}                                |
+| Audit           | GET     | /audit-logs                                |
+| Audit           | GET     | /audit-logs/{id}                           |
+| Synchronisation | GET     | /sync/pull                                 |
+| Synchronisation | POST    | /sync/push                                 |
 
 # 30. RÈGLES DE VALIDATION FINALE
 
@@ -2092,5 +2092,3 @@ Ce document définira précisément le comportement interne de ServiceFlow :
 - Les cas particuliers et les exceptions.
 
 **C'est une étape essentielle : connaître les routes API ne suffit pas, il faut également définir exactement ce que chaque action doit faire.**
-
-

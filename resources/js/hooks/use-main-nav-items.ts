@@ -47,10 +47,30 @@ export function useMainNavItems(): NavItem[] {
 
     if (isEmployee) {
         return [
-            { title: 'Dashboard', shortTitle: 'Home', href: dashboard(), icon: LayoutGrid },
-            { title: 'Jobs', href: appointmentsIndex(), icon: CalendarClock, badge: navCounts?.jobs },
-            { title: 'Checklists', href: checklistsIndex(), icon: CheckSquare, badge: navCounts?.checklists },
-            { title: 'Payments', href: collectionsIndex(), icon: Wallet, badge: navCounts?.payments },
+            {
+                title: 'Dashboard',
+                shortTitle: 'Home',
+                href: dashboard(),
+                icon: LayoutGrid,
+            },
+            {
+                title: 'Jobs',
+                href: appointmentsIndex(),
+                icon: CalendarClock,
+                badge: navCounts?.jobs,
+            },
+            {
+                title: 'Checklists',
+                href: checklistsIndex(),
+                icon: CheckSquare,
+                badge: navCounts?.checklists,
+            },
+            {
+                title: 'Payments',
+                href: collectionsIndex(),
+                icon: Wallet,
+                badge: navCounts?.payments,
+            },
             { title: 'Notifications', href: notificationsPage(), icon: Bell },
         ];
     }
@@ -65,7 +85,11 @@ export function useMainNavItems(): NavItem[] {
     ];
 
     if (organization?.canManageCustomers) {
-        items.push({ title: 'Customers', href: customersIndex(), icon: Contact });
+        items.push({
+            title: 'Customers',
+            href: customersIndex(),
+            icon: Contact,
+        });
     }
 
     if (organization?.canManageServices) {
@@ -73,31 +97,62 @@ export function useMainNavItems(): NavItem[] {
     }
 
     if (organization?.canManageContracts) {
-        items.push({ title: 'Contracts', href: contractsIndex(), icon: FileText });
+        items.push({
+            title: 'Contracts',
+            href: contractsIndex(),
+            icon: FileText,
+        });
     }
 
     if (organization?.canManageAppointments) {
-        items.push({ title: 'Jobs', href: appointmentsIndex(), icon: CalendarClock, badge: navCounts?.jobs });
+        items.push({
+            title: 'Jobs',
+            href: appointmentsIndex(),
+            icon: CalendarClock,
+            badge: navCounts?.jobs,
+        });
         // Correctif de précision (2026-12-25) : visible directement dans la sidebar, jamais
         // seulement derrière la bannière de la page Jobs.
-        items.push({ title: 'Requests', href: appointmentRequestsIndex(), icon: Inbox, badge: navCounts?.requests });
+        items.push({
+            title: 'Requests',
+            href: appointmentRequestsIndex(),
+            icon: Inbox,
+            badge: navCounts?.requests,
+        });
     }
 
     if (organization?.canManageChecklists) {
-        items.push({ title: 'Checklists', href: checklistsIndex(), icon: CheckSquare });
+        items.push({
+            title: 'Checklists',
+            href: checklistsIndex(),
+            icon: CheckSquare,
+        });
     }
 
     if (organization?.canManageInvoices) {
-        items.push({ title: 'Invoices', href: invoicesIndex(), icon: Receipt, badge: navCounts?.invoices });
+        items.push({
+            title: 'Invoices',
+            href: invoicesIndex(),
+            icon: Receipt,
+            badge: navCounts?.invoices,
+        });
         items.push({ title: 'Payments', href: paymentsIndex(), icon: Wallet });
     }
 
     if (organization?.canManageCollaborators) {
-        items.push({ title: 'Team members', href: collaborators(), icon: Users });
+        items.push({
+            title: 'Team members',
+            href: collaborators(),
+            icon: Users,
+        });
     }
 
     if (organization?.role === 'owner') {
-        items.push({ title: 'Billing', href: billingIndex(), icon: CreditCard });
+        items.push({
+            title: 'Billing',
+            href: billingIndex(),
+            icon: CreditCard,
+        });
     }
 
     return items;

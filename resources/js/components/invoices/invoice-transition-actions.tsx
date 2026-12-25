@@ -34,7 +34,7 @@ const TRANSITION_CONFIG: Record<
         action: (id) => InvoiceController.issue.url(id),
         confirmTitle: 'Issue this invoice?',
         confirmDescription:
-            'It will be assigned a final number, appear in the customer\'s portal, and the customer will be notified immediately. It can no longer be edited after this — this action is irreversible.',
+            "It will be assigned a final number, appear in the customer's portal, and the customer will be notified immediately. It can no longer be edited after this — this action is irreversible.",
         variant: 'default',
     },
     send: {

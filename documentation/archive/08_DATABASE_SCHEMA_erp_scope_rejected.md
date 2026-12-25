@@ -29,7 +29,6 @@ Il définira précisément :
 
 Nous devons éviter de commencer le développement avec une base de données improvisée.
 
-
 Nous passons maintenant au **document 21 de référence de ServiceFlow**.
 
 Ce document est particulièrement stratégique : il constituera le pont entre les spécifications fonctionnelles et le développement réel de l'application avec Laravel.
@@ -94,11 +93,11 @@ Toutes les données appartenant à une entreprise doivent être associées à ce
 
 Exemple :
 
-| ID | company_id | name |
-|---|---|---|
-| UUID-001 | COMPANY-A | Entreprise Alpha |
-| UUID-002 | COMPANY-A | Entreprise Beta |
-| UUID-003 | COMPANY-B | Entreprise Gamma |
+| ID       | company_id | name             |
+| -------- | ---------- | ---------------- |
+| UUID-001 | COMPANY-A  | Entreprise Alpha |
+| UUID-002 | COMPANY-A  | Entreprise Beta  |
+| UUID-003 | COMPANY-B  | Entreprise Gamma |
 
 Une entreprise ne doit jamais pouvoir consulter les données d'une autre entreprise.
 
@@ -198,15 +197,15 @@ Les identifiants ne constituent cependant pas un mécanisme de sécurité : les 
 
 Les tables principales devront utiliser les colonnes suivantes lorsqu'elles sont pertinentes :
 
-| Colonne | Type | Description |
-|---|---|---|
-| id | UUID | Identifiant principal |
-| company_id | UUID | Entreprise propriétaire |
-| created_at | TIMESTAMP | Date de création |
-| updated_at | TIMESTAMP | Dernière modification |
-| deleted_at | TIMESTAMP NULL | Suppression logique |
-| created_by | UUID NULL | Utilisateur créateur |
-| updated_by | UUID NULL | Dernier utilisateur ayant modifié |
+| Colonne    | Type           | Description                       |
+| ---------- | -------------- | --------------------------------- |
+| id         | UUID           | Identifiant principal             |
+| company_id | UUID           | Entreprise propriétaire           |
+| created_at | TIMESTAMP      | Date de création                  |
+| updated_at | TIMESTAMP      | Dernière modification             |
+| deleted_at | TIMESTAMP NULL | Suppression logique               |
+| created_by | UUID NULL      | Utilisateur créateur              |
+| updated_by | UUID NULL      | Dernier utilisateur ayant modifié |
 
 Les tables techniques et les tables de liaison ne devront pas recevoir automatiquement toutes ces colonnes.
 
@@ -286,15 +285,15 @@ Elles sont généralement globales et ne doivent pas être filtrées par `compan
 
 Configuration globale de la plateforme.
 
-| Colonne | Type | Description |
-|---|---|---|
-| id | UUID | Identifiant |
-| key | VARCHAR(150) | Clé de configuration |
-| value | JSONB | Valeur |
-| description | TEXT NULL | Description |
-| is_public | BOOLEAN | Accessible publiquement |
-| created_at | TIMESTAMP | Création |
-| updated_at | TIMESTAMP | Modification |
+| Colonne     | Type         | Description             |
+| ----------- | ------------ | ----------------------- |
+| id          | UUID         | Identifiant             |
+| key         | VARCHAR(150) | Clé de configuration    |
+| value       | JSONB        | Valeur                  |
+| description | TEXT NULL    | Description             |
+| is_public   | BOOLEAN      | Accessible publiquement |
+| created_at  | TIMESTAMP    | Création                |
+| updated_at  | TIMESTAMP    | Modification            |
 
 Contrainte : `key` unique.
 
@@ -302,31 +301,31 @@ Contrainte : `key` unique.
 
 Annonces globales de la plateforme.
 
-| Colonne | Type | Description |
-|---|---|---|
-| id | UUID | Identifiant |
-| title | VARCHAR(255) | Titre |
-| content | TEXT | Contenu |
-| type | VARCHAR(50) | Type d'annonce |
-| status | VARCHAR(30) | Statut |
-| starts_at | TIMESTAMP NULL | Début |
-| ends_at | TIMESTAMP NULL | Fin |
-| created_by | UUID | Super Admin créateur |
-| created_at | TIMESTAMP | Création |
-| updated_at | TIMESTAMP | Modification |
+| Colonne    | Type           | Description          |
+| ---------- | -------------- | -------------------- |
+| id         | UUID           | Identifiant          |
+| title      | VARCHAR(255)   | Titre                |
+| content    | TEXT           | Contenu              |
+| type       | VARCHAR(50)    | Type d'annonce       |
+| status     | VARCHAR(30)    | Statut               |
+| starts_at  | TIMESTAMP NULL | Début                |
+| ends_at    | TIMESTAMP NULL | Fin                  |
+| created_by | UUID           | Super Admin créateur |
+| created_at | TIMESTAMP      | Création             |
+| updated_at | TIMESTAMP      | Modification         |
 
 ## 5.3. Table `platform_admins`
 
 Comptes administrateurs de la plateforme.
 
-| Colonne | Type | Description |
-|---|---|---|
-| id | UUID | Identifiant |
-| user_id | UUID | Utilisateur associé |
+| Colonne     | Type        | Description             |
+| ----------- | ----------- | ----------------------- |
+| id          | UUID        | Identifiant             |
+| user_id     | UUID        | Utilisateur associé     |
 | admin_level | VARCHAR(50) | Niveau d'administration |
-| status | VARCHAR(30) | Statut |
-| created_at | TIMESTAMP | Création |
-| updated_at | TIMESTAMP | Modification |
+| status      | VARCHAR(30) | Statut                  |
+| created_at  | TIMESTAMP   | Création                |
+| updated_at  | TIMESTAMP   | Modification            |
 
 Contrainte : `user_id` unique.
 
@@ -334,18 +333,18 @@ Contrainte : `user_id` unique.
 
 Journal des opérations administratives centrales.
 
-| Colonne | Type | Description |
-|---|---|---|
-| id | UUID | Identifiant |
-| admin_id | UUID NULL | Administrateur |
-| action | VARCHAR(150) | Action |
-| entity_type | VARCHAR(150) | Type d'entité |
-| entity_id | UUID NULL | Identifiant concerné |
-| old_values | JSONB NULL | Anciennes valeurs |
-| new_values | JSONB NULL | Nouvelles valeurs |
-| ip_address | INET NULL | Adresse IP |
-| user_agent | TEXT NULL | Navigateur |
-| created_at | TIMESTAMP | Date |
+| Colonne     | Type         | Description          |
+| ----------- | ------------ | -------------------- |
+| id          | UUID         | Identifiant          |
+| admin_id    | UUID NULL    | Administrateur       |
+| action      | VARCHAR(150) | Action               |
+| entity_type | VARCHAR(150) | Type d'entité        |
+| entity_id   | UUID NULL    | Identifiant concerné |
+| old_values  | JSONB NULL   | Anciennes valeurs    |
+| new_values  | JSONB NULL   | Nouvelles valeurs    |
+| ip_address  | INET NULL    | Adresse IP           |
+| user_agent  | TEXT NULL    | Navigateur           |
+| created_at  | TIMESTAMP    | Date                 |
 
 # 6. STRUCTURE DES TABLES — AUTHENTICATION & USERS
 
@@ -353,24 +352,24 @@ Journal des opérations administratives centrales.
 
 Table centrale des utilisateurs.
 
-| Colonne | Type | Description |
-|---|---|---|
-| id | UUID | Identifiant |
-| first_name | VARCHAR(100) | Prénom |
-| last_name | VARCHAR(100) | Nom |
-| email | VARCHAR(255) | Adresse email |
-| phone | VARCHAR(30) NULL | Téléphone |
-| password | VARCHAR(255) | Mot de passe hashé |
-| avatar | VARCHAR(500) NULL | Image de profil |
-| email_verified_at | TIMESTAMP NULL | Vérification email |
-| phone_verified_at | TIMESTAMP NULL | Vérification téléphone |
-| status | VARCHAR(30) | Statut |
-| locale | VARCHAR(10) | Langue |
-| timezone | VARCHAR(100) | Fuseau horaire |
-| last_login_at | TIMESTAMP NULL | Dernière connexion |
-| created_at | TIMESTAMP | Création |
-| updated_at | TIMESTAMP | Modification |
-| deleted_at | TIMESTAMP NULL | Suppression logique |
+| Colonne           | Type              | Description            |
+| ----------------- | ----------------- | ---------------------- |
+| id                | UUID              | Identifiant            |
+| first_name        | VARCHAR(100)      | Prénom                 |
+| last_name         | VARCHAR(100)      | Nom                    |
+| email             | VARCHAR(255)      | Adresse email          |
+| phone             | VARCHAR(30) NULL  | Téléphone              |
+| password          | VARCHAR(255)      | Mot de passe hashé     |
+| avatar            | VARCHAR(500) NULL | Image de profil        |
+| email_verified_at | TIMESTAMP NULL    | Vérification email     |
+| phone_verified_at | TIMESTAMP NULL    | Vérification téléphone |
+| status            | VARCHAR(30)       | Statut                 |
+| locale            | VARCHAR(10)       | Langue                 |
+| timezone          | VARCHAR(100)      | Fuseau horaire         |
+| last_login_at     | TIMESTAMP NULL    | Dernière connexion     |
+| created_at        | TIMESTAMP         | Création               |
+| updated_at        | TIMESTAMP         | Modification           |
+| deleted_at        | TIMESTAMP NULL    | Suppression logique    |
 
 Contraintes :
 
@@ -384,17 +383,17 @@ Association entre utilisateurs et entreprises.
 
 Cette table permet notamment à un utilisateur d'appartenir à plusieurs espaces de travail.
 
-| Colonne | Type | Description |
-|---|---|---|
-| id | UUID | Identifiant |
-| company_id | UUID | Entreprise |
-| user_id | UUID | Utilisateur |
-| status | VARCHAR(30) | Statut de participation |
-| is_owner | BOOLEAN | Propriétaire principal |
-| joined_at | TIMESTAMP NULL | Date d'adhésion |
-| invited_by | UUID NULL | Utilisateur invitant |
-| created_at | TIMESTAMP | Création |
-| updated_at | TIMESTAMP | Modification |
+| Colonne    | Type           | Description             |
+| ---------- | -------------- | ----------------------- |
+| id         | UUID           | Identifiant             |
+| company_id | UUID           | Entreprise              |
+| user_id    | UUID           | Utilisateur             |
+| status     | VARCHAR(30)    | Statut de participation |
+| is_owner   | BOOLEAN        | Propriétaire principal  |
+| joined_at  | TIMESTAMP NULL | Date d'adhésion         |
+| invited_by | UUID NULL      | Utilisateur invitant    |
+| created_at | TIMESTAMP      | Création                |
+| updated_at | TIMESTAMP      | Modification            |
 
 Contrainte : couple `company_id + user_id` unique.
 
@@ -402,17 +401,17 @@ Contrainte : couple `company_id + user_id` unique.
 
 Gestion des sessions utilisateur lorsque cette table est utilisée par le système d'authentification.
 
-| Colonne | Type | Description |
-|---|---|---|
-| id | UUID | Identifiant |
-| user_id | UUID | Utilisateur |
-| company_id | UUID NULL | Contexte entreprise |
-| session_token_hash | VARCHAR(255) | Empreinte du jeton |
-| ip_address | INET NULL | Adresse IP |
-| user_agent | TEXT NULL | Navigateur |
-| last_activity_at | TIMESTAMP | Dernière activité |
-| expires_at | TIMESTAMP | Expiration |
-| created_at | TIMESTAMP | Création |
+| Colonne            | Type         | Description         |
+| ------------------ | ------------ | ------------------- |
+| id                 | UUID         | Identifiant         |
+| user_id            | UUID         | Utilisateur         |
+| company_id         | UUID NULL    | Contexte entreprise |
+| session_token_hash | VARCHAR(255) | Empreinte du jeton  |
+| ip_address         | INET NULL    | Adresse IP          |
+| user_agent         | TEXT NULL    | Navigateur          |
+| last_activity_at   | TIMESTAMP    | Dernière activité   |
+| expires_at         | TIMESTAMP    | Expiration          |
+| created_at         | TIMESTAMP    | Création            |
 
 Les jetons de session doivent être stockés sous une forme sécurisée.
 
@@ -420,11 +419,11 @@ Les jetons de session doivent être stockés sous une forme sécurisée.
 
 Gestion des demandes de réinitialisation.
 
-| Colonne | Type | Description |
-|---|---|---|
-| email | VARCHAR(255) | Email utilisateur |
-| token | VARCHAR(255) | Jeton sécurisé |
-| created_at | TIMESTAMP | Création |
+| Colonne    | Type         | Description       |
+| ---------- | ------------ | ----------------- |
+| email      | VARCHAR(255) | Email utilisateur |
+| token      | VARCHAR(255) | Jeton sécurisé    |
+| created_at | TIMESTAMP    | Création          |
 
 Cette table peut suivre le format du système de réinitialisation natif de Laravel.
 
@@ -449,16 +448,16 @@ Colonnes principales :
 
 Gestion des appareils connectés.
 
-| Colonne | Type | Description |
-|---|---|---|
-| id | UUID | Identifiant |
-| user_id | UUID | Utilisateur |
-| device_name | VARCHAR(150) | Nom appareil |
-| device_type | VARCHAR(50) | Type |
-| browser | VARCHAR(100) NULL | Navigateur |
-| platform | VARCHAR(100) NULL | Système |
-| last_seen_at | TIMESTAMP NULL | Dernière activité |
-| created_at | TIMESTAMP | Création |
+| Colonne      | Type              | Description       |
+| ------------ | ----------------- | ----------------- |
+| id           | UUID              | Identifiant       |
+| user_id      | UUID              | Utilisateur       |
+| device_name  | VARCHAR(150)      | Nom appareil      |
+| device_type  | VARCHAR(50)       | Type              |
+| browser      | VARCHAR(100) NULL | Navigateur        |
+| platform     | VARCHAR(100) NULL | Système           |
+| last_seen_at | TIMESTAMP NULL    | Dernière activité |
+| created_at   | TIMESTAMP         | Création          |
 
 # 7. STRUCTURE DES TABLES — COMPANIES
 
@@ -466,41 +465,41 @@ Gestion des appareils connectés.
 
 Table centrale des entreprises clientes.
 
-| Colonne | Type | Description |
-|---|---|---|
-| id | UUID | Identifiant |
-| name | VARCHAR(255) | Nom entreprise |
-| legal_name | VARCHAR(255) NULL | Raison sociale |
-| slug | VARCHAR(150) | Identifiant URL |
-| email | VARCHAR(255) | Email |
-| phone | VARCHAR(30) NULL | Téléphone |
-| website | VARCHAR(255) NULL | Site web |
-| logo | VARCHAR(500) NULL | Logo |
-| industry | VARCHAR(150) NULL | Secteur |
-| country | VARCHAR(100) | Pays |
-| city | VARCHAR(100) NULL | Ville |
-| address | TEXT NULL | Adresse |
-| tax_number | VARCHAR(100) NULL | Identifiant fiscal |
-| registration_number | VARCHAR(100) NULL | Registre légal |
-| currency | CHAR(3) | Devise |
-| timezone | VARCHAR(100) | Fuseau horaire |
-| status | VARCHAR(30) | Statut |
-| created_at | TIMESTAMP | Création |
-| updated_at | TIMESTAMP | Modification |
-| deleted_at | TIMESTAMP NULL | Suppression |
+| Colonne             | Type              | Description        |
+| ------------------- | ----------------- | ------------------ |
+| id                  | UUID              | Identifiant        |
+| name                | VARCHAR(255)      | Nom entreprise     |
+| legal_name          | VARCHAR(255) NULL | Raison sociale     |
+| slug                | VARCHAR(150)      | Identifiant URL    |
+| email               | VARCHAR(255)      | Email              |
+| phone               | VARCHAR(30) NULL  | Téléphone          |
+| website             | VARCHAR(255) NULL | Site web           |
+| logo                | VARCHAR(500) NULL | Logo               |
+| industry            | VARCHAR(150) NULL | Secteur            |
+| country             | VARCHAR(100)      | Pays               |
+| city                | VARCHAR(100) NULL | Ville              |
+| address             | TEXT NULL         | Adresse            |
+| tax_number          | VARCHAR(100) NULL | Identifiant fiscal |
+| registration_number | VARCHAR(100) NULL | Registre légal     |
+| currency            | CHAR(3)           | Devise             |
+| timezone            | VARCHAR(100)      | Fuseau horaire     |
+| status              | VARCHAR(30)       | Statut             |
+| created_at          | TIMESTAMP         | Création           |
+| updated_at          | TIMESTAMP         | Modification       |
+| deleted_at          | TIMESTAMP NULL    | Suppression        |
 
 ## 7.2. Table `company_settings`
 
 Paramètres propres à chaque entreprise.
 
-| Colonne | Type | Description |
-|---|---|---|
-| id | UUID | Identifiant |
-| company_id | UUID | Entreprise |
-| setting_key | VARCHAR(150) | Clé |
-| setting_value | JSONB | Valeur |
-| created_at | TIMESTAMP | Création |
-| updated_at | TIMESTAMP | Modification |
+| Colonne       | Type         | Description  |
+| ------------- | ------------ | ------------ |
+| id            | UUID         | Identifiant  |
+| company_id    | UUID         | Entreprise   |
+| setting_key   | VARCHAR(150) | Clé          |
+| setting_value | JSONB        | Valeur       |
+| created_at    | TIMESTAMP    | Création     |
+| updated_at    | TIMESTAMP    | Modification |
 
 Contrainte : `company_id + setting_key` unique.
 
@@ -508,20 +507,20 @@ Contrainte : `company_id + setting_key` unique.
 
 Gestion des établissements et succursales.
 
-| Colonne | Type | Description |
-|---|---|---|
-| id | UUID | Identifiant |
-| company_id | UUID | Entreprise |
-| name | VARCHAR(255) | Nom |
-| code | VARCHAR(50) | Code établissement |
-| address | TEXT NULL | Adresse |
-| city | VARCHAR(100) NULL | Ville |
-| country | VARCHAR(100) | Pays |
-| phone | VARCHAR(30) NULL | Téléphone |
-| manager_id | UUID NULL | Responsable |
-| status | VARCHAR(30) | Statut |
-| created_at | TIMESTAMP | Création |
-| updated_at | TIMESTAMP | Modification |
+| Colonne    | Type              | Description        |
+| ---------- | ----------------- | ------------------ |
+| id         | UUID              | Identifiant        |
+| company_id | UUID              | Entreprise         |
+| name       | VARCHAR(255)      | Nom                |
+| code       | VARCHAR(50)       | Code établissement |
+| address    | TEXT NULL         | Adresse            |
+| city       | VARCHAR(100) NULL | Ville              |
+| country    | VARCHAR(100)      | Pays               |
+| phone      | VARCHAR(30) NULL  | Téléphone          |
+| manager_id | UUID NULL         | Responsable        |
+| status     | VARCHAR(30)       | Statut             |
+| created_at | TIMESTAMP         | Création           |
+| updated_at | TIMESTAMP         | Modification       |
 
 # 8. STRUCTURE DES TABLES — ROLES & PERMISSIONS
 
@@ -529,52 +528,52 @@ ServiceFlow utilisera une gestion centralisée des rôles et permissions.
 
 ## 8.1. Table `roles`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID NULL |
-| name | VARCHAR(100) |
-| slug | VARCHAR(100) |
-| description | TEXT NULL |
-| is_system | BOOLEAN |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| Colonne     | Type         |
+| ----------- | ------------ |
+| id          | UUID         |
+| company_id  | UUID NULL    |
+| name        | VARCHAR(100) |
+| slug        | VARCHAR(100) |
+| description | TEXT NULL    |
+| is_system   | BOOLEAN      |
+| created_at  | TIMESTAMP    |
+| updated_at  | TIMESTAMP    |
 
 Les rôles système peuvent être communs à plusieurs entreprises. Les rôles personnalisés sont associés à une entreprise.
 
 ## 8.2. Table `permissions`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| name | VARCHAR(150) |
-| slug | VARCHAR(150) |
-| module | VARCHAR(100) |
-| description | TEXT NULL |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| Colonne     | Type         |
+| ----------- | ------------ |
+| id          | UUID         |
+| name        | VARCHAR(150) |
+| slug        | VARCHAR(150) |
+| module      | VARCHAR(100) |
+| description | TEXT NULL    |
+| created_at  | TIMESTAMP    |
+| updated_at  | TIMESTAMP    |
 
 ## 8.3. Table `role_permissions`
 
-| Colonne | Type |
-|---|---|
-| role_id | UUID |
-| permission_id | UUID |
-| created_at | TIMESTAMP |
+| Colonne       | Type      |
+| ------------- | --------- |
+| role_id       | UUID      |
+| permission_id | UUID      |
+| created_at    | TIMESTAMP |
 
 Contrainte : couple `role_id + permission_id` unique.
 
 ## 8.4. Table `user_roles`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| user_id | UUID |
-| role_id | UUID |
-| branch_id | UUID NULL |
+| Colonne     | Type      |
+| ----------- | --------- |
+| id          | UUID      |
+| company_id  | UUID      |
+| user_id     | UUID      |
+| role_id     | UUID      |
+| branch_id   | UUID NULL |
 | assigned_by | UUID NULL |
-| created_at | TIMESTAMP |
+| created_at  | TIMESTAMP |
 
 Cette structure permet d'attribuer des rôles différents au même utilisateur selon l'entreprise ou l'établissement.
 
@@ -586,26 +585,26 @@ Cette structure permet d'attribuer des rôles différents au même utilisateur s
 
 ## 9.1. Table `customers`
 
-| Colonne | Type | Description |
-|---|---|---|
-| id | UUID | Identifiant |
-| company_id | UUID | Entreprise |
-| customer_code | VARCHAR(50) | Code client |
-| customer_type | VARCHAR(30) | Individu ou entreprise |
-| name | VARCHAR(255) | Nom |
-| email | VARCHAR(255) NULL | Email |
-| phone | VARCHAR(30) NULL | Téléphone |
-| tax_number | VARCHAR(100) NULL | Identifiant fiscal |
-| address | TEXT NULL | Adresse |
-| city | VARCHAR(100) NULL | Ville |
-| country | VARCHAR(100) NULL | Pays |
-| credit_limit | DECIMAL(18,2) | Plafond de crédit |
-| payment_terms | INTEGER NULL | Délai de paiement |
-| notes | TEXT NULL | Notes |
-| status | VARCHAR(30) | Statut |
-| created_at | TIMESTAMP | Création |
-| updated_at | TIMESTAMP | Modification |
-| deleted_at | TIMESTAMP NULL | Suppression |
+| Colonne       | Type              | Description            |
+| ------------- | ----------------- | ---------------------- |
+| id            | UUID              | Identifiant            |
+| company_id    | UUID              | Entreprise             |
+| customer_code | VARCHAR(50)       | Code client            |
+| customer_type | VARCHAR(30)       | Individu ou entreprise |
+| name          | VARCHAR(255)      | Nom                    |
+| email         | VARCHAR(255) NULL | Email                  |
+| phone         | VARCHAR(30) NULL  | Téléphone              |
+| tax_number    | VARCHAR(100) NULL | Identifiant fiscal     |
+| address       | TEXT NULL         | Adresse                |
+| city          | VARCHAR(100) NULL | Ville                  |
+| country       | VARCHAR(100) NULL | Pays                   |
+| credit_limit  | DECIMAL(18,2)     | Plafond de crédit      |
+| payment_terms | INTEGER NULL      | Délai de paiement      |
+| notes         | TEXT NULL         | Notes                  |
+| status        | VARCHAR(30)       | Statut                 |
+| created_at    | TIMESTAMP         | Création               |
+| updated_at    | TIMESTAMP         | Modification           |
+| deleted_at    | TIMESTAMP NULL    | Suppression            |
 
 Contrainte : `company_id + customer_code` unique.
 
@@ -613,74 +612,74 @@ Contrainte : `company_id + customer_code` unique.
 
 Gestion des contacts associés aux clients professionnels.
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| customer_id | UUID |
-| name | VARCHAR(255) |
-| position | VARCHAR(150) NULL |
-| email | VARCHAR(255) NULL |
-| phone | VARCHAR(30) NULL |
-| is_primary | BOOLEAN |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| Colonne     | Type              |
+| ----------- | ----------------- |
+| id          | UUID              |
+| company_id  | UUID              |
+| customer_id | UUID              |
+| name        | VARCHAR(255)      |
+| position    | VARCHAR(150) NULL |
+| email       | VARCHAR(255) NULL |
+| phone       | VARCHAR(30) NULL  |
+| is_primary  | BOOLEAN           |
+| created_at  | TIMESTAMP         |
+| updated_at  | TIMESTAMP         |
 
 ## 9.3. Table `customer_addresses`
 
 Gestion de plusieurs adresses par client.
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| customer_id | UUID |
-| label | VARCHAR(100) |
-| address | TEXT |
-| city | VARCHAR(100) |
-| country | VARCHAR(100) |
+| Colonne     | Type             |
+| ----------- | ---------------- |
+| id          | UUID             |
+| company_id  | UUID             |
+| customer_id | UUID             |
+| label       | VARCHAR(100)     |
+| address     | TEXT             |
+| city        | VARCHAR(100)     |
+| country     | VARCHAR(100)     |
 | postal_code | VARCHAR(30) NULL |
-| is_default | BOOLEAN |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| is_default  | BOOLEAN          |
+| created_at  | TIMESTAMP        |
+| updated_at  | TIMESTAMP        |
 
 # 10. STRUCTURE DES TABLES — SUPPLIERS
 
 ## 10.1. Table `suppliers`
 
-| Colonne | Type | Description |
-|---|---|---|
-| id | UUID | Identifiant |
-| company_id | UUID | Entreprise |
-| supplier_code | VARCHAR(50) | Code fournisseur |
-| name | VARCHAR(255) | Nom |
-| email | VARCHAR(255) NULL | Email |
-| phone | VARCHAR(30) NULL | Téléphone |
-| tax_number | VARCHAR(100) NULL | Identifiant fiscal |
-| address | TEXT NULL | Adresse |
-| country | VARCHAR(100) NULL | Pays |
-| payment_terms | INTEGER NULL | Conditions paiement |
-| notes | TEXT NULL | Notes |
-| status | VARCHAR(30) | Statut |
-| created_at | TIMESTAMP | Création |
-| updated_at | TIMESTAMP | Modification |
-| deleted_at | TIMESTAMP NULL | Suppression |
+| Colonne       | Type              | Description         |
+| ------------- | ----------------- | ------------------- |
+| id            | UUID              | Identifiant         |
+| company_id    | UUID              | Entreprise          |
+| supplier_code | VARCHAR(50)       | Code fournisseur    |
+| name          | VARCHAR(255)      | Nom                 |
+| email         | VARCHAR(255) NULL | Email               |
+| phone         | VARCHAR(30) NULL  | Téléphone           |
+| tax_number    | VARCHAR(100) NULL | Identifiant fiscal  |
+| address       | TEXT NULL         | Adresse             |
+| country       | VARCHAR(100) NULL | Pays                |
+| payment_terms | INTEGER NULL      | Conditions paiement |
+| notes         | TEXT NULL         | Notes               |
+| status        | VARCHAR(30)       | Statut              |
+| created_at    | TIMESTAMP         | Création            |
+| updated_at    | TIMESTAMP         | Modification        |
+| deleted_at    | TIMESTAMP NULL    | Suppression         |
 
 Contrainte : `company_id + supplier_code` unique.
 
 ## 10.2. Table `supplier_contacts`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| supplier_id | UUID |
-| name | VARCHAR(255) |
-| email | VARCHAR(255) NULL |
-| phone | VARCHAR(30) NULL |
-| position | VARCHAR(150) NULL |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| Colonne     | Type              |
+| ----------- | ----------------- |
+| id          | UUID              |
+| company_id  | UUID              |
+| supplier_id | UUID              |
+| name        | VARCHAR(255)      |
+| email       | VARCHAR(255) NULL |
+| phone       | VARCHAR(30) NULL  |
+| position    | VARCHAR(150) NULL |
+| created_at  | TIMESTAMP         |
+| updated_at  | TIMESTAMP         |
 
 ---
 
@@ -688,40 +687,40 @@ Contrainte : `company_id + supplier_code` unique.
 
 ## 11.1. Table `product_categories`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| parent_id | UUID NULL |
-| name | VARCHAR(150) |
-| description | TEXT NULL |
-| status | VARCHAR(30) |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| Colonne     | Type         |
+| ----------- | ------------ |
+| id          | UUID         |
+| company_id  | UUID         |
+| parent_id   | UUID NULL    |
+| name        | VARCHAR(150) |
+| description | TEXT NULL    |
+| status      | VARCHAR(30)  |
+| created_at  | TIMESTAMP    |
+| updated_at  | TIMESTAMP    |
 
 Permet de créer des catégories hiérarchiques.
 
 ## 11.2. Table `products`
 
-| Colonne | Type | Description |
-|---|---|---|
-| id | UUID | Identifiant |
-| company_id | UUID | Entreprise |
-| category_id | UUID NULL | Catégorie |
-| sku | VARCHAR(100) | Référence |
-| barcode | VARCHAR(100) NULL | Code-barres |
-| name | VARCHAR(255) | Nom |
-| description | TEXT NULL | Description |
-| product_type | VARCHAR(30) | Produit ou service |
-| purchase_price | DECIMAL(18,2) | Prix achat |
-| selling_price | DECIMAL(18,2) | Prix vente |
-| tax_rate | DECIMAL(7,4) | Taux de taxe |
-| unit | VARCHAR(50) | Unité |
-| track_inventory | BOOLEAN | Suivi du stock |
-| status | VARCHAR(30) | Statut |
-| created_at | TIMESTAMP | Création |
-| updated_at | TIMESTAMP | Modification |
-| deleted_at | TIMESTAMP NULL | Suppression |
+| Colonne         | Type              | Description        |
+| --------------- | ----------------- | ------------------ |
+| id              | UUID              | Identifiant        |
+| company_id      | UUID              | Entreprise         |
+| category_id     | UUID NULL         | Catégorie          |
+| sku             | VARCHAR(100)      | Référence          |
+| barcode         | VARCHAR(100) NULL | Code-barres        |
+| name            | VARCHAR(255)      | Nom                |
+| description     | TEXT NULL         | Description        |
+| product_type    | VARCHAR(30)       | Produit ou service |
+| purchase_price  | DECIMAL(18,2)     | Prix achat         |
+| selling_price   | DECIMAL(18,2)     | Prix vente         |
+| tax_rate        | DECIMAL(7,4)      | Taux de taxe       |
+| unit            | VARCHAR(50)       | Unité              |
+| track_inventory | BOOLEAN           | Suivi du stock     |
+| status          | VARCHAR(30)       | Statut             |
+| created_at      | TIMESTAMP         | Création           |
+| updated_at      | TIMESTAMP         | Modification       |
+| deleted_at      | TIMESTAMP NULL    | Suppression        |
 
 Contrainte : `company_id + sku` unique.
 
@@ -729,30 +728,30 @@ Contrainte : `company_id + sku` unique.
 
 Gestion des variantes.
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| product_id | UUID |
-| sku | VARCHAR(100) |
-| name | VARCHAR(255) |
-| attributes | JSONB |
+| Colonne          | Type          |
+| ---------------- | ------------- |
+| id               | UUID          |
+| company_id       | UUID          |
+| product_id       | UUID          |
+| sku              | VARCHAR(100)  |
+| name             | VARCHAR(255)  |
+| attributes       | JSONB         |
 | price_adjustment | DECIMAL(18,2) |
-| status | VARCHAR(30) |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| status           | VARCHAR(30)   |
+| created_at       | TIMESTAMP     |
+| updated_at       | TIMESTAMP     |
 
 ## 11.4. Table `product_images`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| product_id | UUID |
-| file_path | VARCHAR(500) |
-| is_primary | BOOLEAN |
-| sort_order | INTEGER |
-| created_at | TIMESTAMP |
+| Colonne    | Type         |
+| ---------- | ------------ |
+| id         | UUID         |
+| company_id | UUID         |
+| product_id | UUID         |
+| file_path  | VARCHAR(500) |
+| is_primary | BOOLEAN      |
+| sort_order | INTEGER      |
+| created_at | TIMESTAMP    |
 
 ---
 
@@ -762,33 +761,33 @@ Le système de stock doit prendre en charge plusieurs établissements, les entr�
 
 ## 12.1. Table `warehouses`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| branch_id | UUID NULL |
-| name | VARCHAR(150) |
-| code | VARCHAR(50) |
-| address | TEXT NULL |
-| status | VARCHAR(30) |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| Colonne    | Type         |
+| ---------- | ------------ |
+| id         | UUID         |
+| company_id | UUID         |
+| branch_id  | UUID NULL    |
+| name       | VARCHAR(150) |
+| code       | VARCHAR(50)  |
+| address    | TEXT NULL    |
+| status     | VARCHAR(30)  |
+| created_at | TIMESTAMP    |
+| updated_at | TIMESTAMP    |
 
 ## 12.2. Table `inventory_stocks`
 
 État courant du stock par produit et entrepôt.
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| warehouse_id | UUID |
-| product_id | UUID |
-| variant_id | UUID NULL |
-| quantity_on_hand | DECIMAL(18,4) |
+| Colonne           | Type          |
+| ----------------- | ------------- |
+| id                | UUID          |
+| company_id        | UUID          |
+| warehouse_id      | UUID          |
+| product_id        | UUID          |
+| variant_id        | UUID NULL     |
+| quantity_on_hand  | DECIMAL(18,4) |
 | quantity_reserved | DECIMAL(18,4) |
-| reorder_level | DECIMAL(18,4) |
-| updated_at | TIMESTAMP |
+| reorder_level     | DECIMAL(18,4) |
+| updated_at        | TIMESTAMP     |
 
 Contrainte : unicité de `company_id + warehouse_id + product_id + variant_id`.
 
@@ -796,21 +795,21 @@ Contrainte : unicité de `company_id + warehouse_id + product_id + variant_id`.
 
 Historique des mouvements.
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| warehouse_id | UUID |
-| product_id | UUID |
-| variant_id | UUID NULL |
-| movement_type | VARCHAR(50) |
-| quantity | DECIMAL(18,4) |
-| reference_type | VARCHAR(100) NULL |
-| reference_id | UUID NULL |
-| unit_cost | DECIMAL(18,2) NULL |
-| notes | TEXT NULL |
-| performed_by | UUID |
-| created_at | TIMESTAMP |
+| Colonne        | Type               |
+| -------------- | ------------------ |
+| id             | UUID               |
+| company_id     | UUID               |
+| warehouse_id   | UUID               |
+| product_id     | UUID               |
+| variant_id     | UUID NULL          |
+| movement_type  | VARCHAR(50)        |
+| quantity       | DECIMAL(18,4)      |
+| reference_type | VARCHAR(100) NULL  |
+| reference_id   | UUID NULL          |
+| unit_cost      | DECIMAL(18,2) NULL |
+| notes          | TEXT NULL          |
+| performed_by   | UUID               |
+| created_at     | TIMESTAMP          |
 
 Les mouvements validés ne doivent pas être supprimés arbitrairement.
 
@@ -818,62 +817,62 @@ Une correction doit produire un mouvement inverse ou une écriture corrective tr
 
 ## 12.4. Table `stock_transfers`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| transfer_number | VARCHAR(50) |
-| source_warehouse_id | UUID |
-| destination_warehouse_id | UUID |
-| status | VARCHAR(30) |
-| requested_by | UUID |
-| approved_by | UUID NULL |
-| transferred_at | TIMESTAMP NULL |
-| received_at | TIMESTAMP NULL |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| Colonne                  | Type           |
+| ------------------------ | -------------- |
+| id                       | UUID           |
+| company_id               | UUID           |
+| transfer_number          | VARCHAR(50)    |
+| source_warehouse_id      | UUID           |
+| destination_warehouse_id | UUID           |
+| status                   | VARCHAR(30)    |
+| requested_by             | UUID           |
+| approved_by              | UUID NULL      |
+| transferred_at           | TIMESTAMP NULL |
+| received_at              | TIMESTAMP NULL |
+| created_at               | TIMESTAMP      |
+| updated_at               | TIMESTAMP      |
 
 ## 12.5. Table `stock_transfer_items`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| transfer_id | UUID |
-| product_id | UUID |
-| variant_id | UUID NULL |
-| quantity | DECIMAL(18,4) |
+| Colonne           | Type          |
+| ----------------- | ------------- |
+| id                | UUID          |
+| company_id        | UUID          |
+| transfer_id       | UUID          |
+| product_id        | UUID          |
+| variant_id        | UUID NULL     |
+| quantity          | DECIMAL(18,4) |
 | received_quantity | DECIMAL(18,4) |
-| created_at | TIMESTAMP |
+| created_at        | TIMESTAMP     |
 
 ## 12.6. Table `stock_adjustments`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| warehouse_id | UUID |
+| Colonne           | Type        |
+| ----------------- | ----------- |
+| id                | UUID        |
+| company_id        | UUID        |
+| warehouse_id      | UUID        |
 | adjustment_number | VARCHAR(50) |
-| reason | TEXT |
-| status | VARCHAR(30) |
-| created_by | UUID |
-| approved_by | UUID NULL |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| reason            | TEXT        |
+| status            | VARCHAR(30) |
+| created_by        | UUID        |
+| approved_by       | UUID NULL   |
+| created_at        | TIMESTAMP   |
+| updated_at        | TIMESTAMP   |
 
 ## 12.7. Table `stock_adjustment_items`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| adjustment_id | UUID |
-| product_id | UUID |
-| variant_id | UUID NULL |
-| system_quantity | DECIMAL(18,4) |
+| Colonne          | Type          |
+| ---------------- | ------------- |
+| id               | UUID          |
+| company_id       | UUID          |
+| adjustment_id    | UUID          |
+| product_id       | UUID          |
+| variant_id       | UUID NULL     |
+| system_quantity  | DECIMAL(18,4) |
 | counted_quantity | DECIMAL(18,4) |
-| difference | DECIMAL(18,4) |
-| created_at | TIMESTAMP |
+| difference       | DECIMAL(18,4) |
+| created_at       | TIMESTAMP     |
 
 ---
 
@@ -883,76 +882,76 @@ Une correction doit produire un mouvement inverse ou une écriture corrective tr
 
 Devis commerciaux.
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| customer_id | UUID |
-| quote_number | VARCHAR(50) |
-| issue_date | DATE |
-| expiry_date | DATE NULL |
-| subtotal | DECIMAL(18,2) |
+| Colonne        | Type          |
+| -------------- | ------------- |
+| id             | UUID          |
+| company_id     | UUID          |
+| customer_id    | UUID          |
+| quote_number   | VARCHAR(50)   |
+| issue_date     | DATE          |
+| expiry_date    | DATE NULL     |
+| subtotal       | DECIMAL(18,2) |
 | discount_total | DECIMAL(18,2) |
-| tax_total | DECIMAL(18,2) |
-| total | DECIMAL(18,2) |
-| currency | CHAR(3) |
-| status | VARCHAR(30) |
-| notes | TEXT NULL |
-| created_by | UUID |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| tax_total      | DECIMAL(18,2) |
+| total          | DECIMAL(18,2) |
+| currency       | CHAR(3)       |
+| status         | VARCHAR(30)   |
+| notes          | TEXT NULL     |
+| created_by     | UUID          |
+| created_at     | TIMESTAMP     |
+| updated_at     | TIMESTAMP     |
 
 ## 13.2. Table `quote_items`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| quote_id | UUID |
-| product_id | UUID NULL |
-| description | TEXT |
-| quantity | DECIMAL(18,4) |
-| unit_price | DECIMAL(18,2) |
+| Colonne         | Type          |
+| --------------- | ------------- |
+| id              | UUID          |
+| company_id      | UUID          |
+| quote_id        | UUID          |
+| product_id      | UUID NULL     |
+| description     | TEXT          |
+| quantity        | DECIMAL(18,4) |
+| unit_price      | DECIMAL(18,2) |
 | discount_amount | DECIMAL(18,2) |
-| tax_rate | DECIMAL(7,4) |
-| line_total | DECIMAL(18,2) |
-| created_at | TIMESTAMP |
+| tax_rate        | DECIMAL(7,4)  |
+| line_total      | DECIMAL(18,2) |
+| created_at      | TIMESTAMP     |
 
 ## 13.3. Table `sales_orders`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| customer_id | UUID |
-| order_number | VARCHAR(50) |
-| quote_id | UUID NULL |
-| order_date | DATE |
-| delivery_date | DATE NULL |
-| subtotal | DECIMAL(18,2) |
-| tax_total | DECIMAL(18,2) |
+| Colonne        | Type          |
+| -------------- | ------------- |
+| id             | UUID          |
+| company_id     | UUID          |
+| customer_id    | UUID          |
+| order_number   | VARCHAR(50)   |
+| quote_id       | UUID NULL     |
+| order_date     | DATE          |
+| delivery_date  | DATE NULL     |
+| subtotal       | DECIMAL(18,2) |
+| tax_total      | DECIMAL(18,2) |
 | discount_total | DECIMAL(18,2) |
-| total | DECIMAL(18,2) |
-| currency | CHAR(3) |
-| status | VARCHAR(30) |
-| created_by | UUID |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| total          | DECIMAL(18,2) |
+| currency       | CHAR(3)       |
+| status         | VARCHAR(30)   |
+| created_by     | UUID          |
+| created_at     | TIMESTAMP     |
+| updated_at     | TIMESTAMP     |
 
 ## 13.4. Table `sales_order_items`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| sales_order_id | UUID |
-| product_id | UUID NULL |
-| description | TEXT |
-| quantity | DECIMAL(18,4) |
-| unit_price | DECIMAL(18,2) |
-| tax_rate | DECIMAL(7,4) |
-| line_total | DECIMAL(18,2) |
-| created_at | TIMESTAMP |
+| Colonne        | Type          |
+| -------------- | ------------- |
+| id             | UUID          |
+| company_id     | UUID          |
+| sales_order_id | UUID          |
+| product_id     | UUID NULL     |
+| description    | TEXT          |
+| quantity       | DECIMAL(18,4) |
+| unit_price     | DECIMAL(18,2) |
+| tax_rate       | DECIMAL(7,4)  |
+| line_total     | DECIMAL(18,2) |
+| created_at     | TIMESTAMP     |
 
 ---
 
@@ -962,29 +961,29 @@ La facturation doit être conçue pour conserver une trace fiable de chaque docu
 
 ## 14.1. Table `invoices`
 
-| Colonne | Type | Description |
-|---|---|---|
-| id | UUID | Identifiant |
-| company_id | UUID | Entreprise |
-| customer_id | UUID | Client |
-| sales_order_id | UUID NULL | Commande |
-| invoice_number | VARCHAR(50) | Numéro |
-| invoice_type | VARCHAR(30) | Type |
-| issue_date | DATE | Date émission |
-| due_date | DATE NULL | Échéance |
-| subtotal | DECIMAL(18,2) | Sous-total |
-| discount_total | DECIMAL(18,2) | Remises |
-| tax_total | DECIMAL(18,2) | Taxes |
-| total | DECIMAL(18,2) | Total |
-| amount_paid | DECIMAL(18,2) | Montant payé |
-| amount_due | DECIMAL(18,2) | Solde |
-| currency | CHAR(3) | Devise |
-| status | VARCHAR(30) | Statut |
-| notes | TEXT NULL | Notes |
-| created_by | UUID | Créateur |
-| issued_at | TIMESTAMP NULL | Émission |
-| created_at | TIMESTAMP | Création |
-| updated_at | TIMESTAMP | Modification |
+| Colonne        | Type           | Description   |
+| -------------- | -------------- | ------------- |
+| id             | UUID           | Identifiant   |
+| company_id     | UUID           | Entreprise    |
+| customer_id    | UUID           | Client        |
+| sales_order_id | UUID NULL      | Commande      |
+| invoice_number | VARCHAR(50)    | Numéro        |
+| invoice_type   | VARCHAR(30)    | Type          |
+| issue_date     | DATE           | Date émission |
+| due_date       | DATE NULL      | Échéance      |
+| subtotal       | DECIMAL(18,2)  | Sous-total    |
+| discount_total | DECIMAL(18,2)  | Remises       |
+| tax_total      | DECIMAL(18,2)  | Taxes         |
+| total          | DECIMAL(18,2)  | Total         |
+| amount_paid    | DECIMAL(18,2)  | Montant payé  |
+| amount_due     | DECIMAL(18,2)  | Solde         |
+| currency       | CHAR(3)        | Devise        |
+| status         | VARCHAR(30)    | Statut        |
+| notes          | TEXT NULL      | Notes         |
+| created_by     | UUID           | Créateur      |
+| issued_at      | TIMESTAMP NULL | Émission      |
+| created_at     | TIMESTAMP      | Création      |
+| updated_at     | TIMESTAMP      | Modification  |
 
 Les informations d'identité du vendeur et du client doivent également être conservées sous forme d'instantanés documentaires lors de l'émission.
 
@@ -992,36 +991,36 @@ Cela évite qu'une modification ultérieure des coordonnées du client altère l
 
 ## 14.2. Table `invoice_items`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| invoice_id | UUID |
-| product_id | UUID NULL |
-| description | TEXT |
-| quantity | DECIMAL(18,4) |
-| unit_price | DECIMAL(18,2) |
+| Colonne         | Type          |
+| --------------- | ------------- |
+| id              | UUID          |
+| company_id      | UUID          |
+| invoice_id      | UUID          |
+| product_id      | UUID NULL     |
+| description     | TEXT          |
+| quantity        | DECIMAL(18,4) |
+| unit_price      | DECIMAL(18,2) |
 | discount_amount | DECIMAL(18,2) |
-| tax_rate | DECIMAL(7,4) |
-| tax_amount | DECIMAL(18,2) |
-| line_total | DECIMAL(18,2) |
-| created_at | TIMESTAMP |
+| tax_rate        | DECIMAL(7,4)  |
+| tax_amount      | DECIMAL(18,2) |
+| line_total      | DECIMAL(18,2) |
+| created_at      | TIMESTAMP     |
 
 ## 14.3. Table `invoice_sequences`
 
 Gestion des numérotations.
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| document_type | VARCHAR(50) |
-| fiscal_year | INTEGER |
-| prefix | VARCHAR(30) |
-| next_number | BIGINT |
+| Colonne       | Type         |
+| ------------- | ------------ |
+| id            | UUID         |
+| company_id    | UUID         |
+| document_type | VARCHAR(50)  |
+| fiscal_year   | INTEGER      |
+| prefix        | VARCHAR(30)  |
+| next_number   | BIGINT       |
 | number_format | VARCHAR(100) |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| created_at    | TIMESTAMP    |
+| updated_at    | TIMESTAMP    |
 
 Contrainte : unicité de `company_id + document_type + fiscal_year`.
 
@@ -1031,37 +1030,37 @@ La génération des numéros doit être transactionnelle pour éviter les doublo
 
 Gestion des avoirs.
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| invoice_id | UUID |
-| customer_id | UUID |
-| credit_note_number | VARCHAR(50) |
-| issue_date | DATE |
-| reason | TEXT |
-| subtotal | DECIMAL(18,2) |
-| tax_total | DECIMAL(18,2) |
-| total | DECIMAL(18,2) |
-| status | VARCHAR(30) |
-| created_by | UUID |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| Colonne            | Type          |
+| ------------------ | ------------- |
+| id                 | UUID          |
+| company_id         | UUID          |
+| invoice_id         | UUID          |
+| customer_id        | UUID          |
+| credit_note_number | VARCHAR(50)   |
+| issue_date         | DATE          |
+| reason             | TEXT          |
+| subtotal           | DECIMAL(18,2) |
+| tax_total          | DECIMAL(18,2) |
+| total              | DECIMAL(18,2) |
+| status             | VARCHAR(30)   |
+| created_by         | UUID          |
+| created_at         | TIMESTAMP     |
+| updated_at         | TIMESTAMP     |
 
 ## 14.5. Table `credit_note_items`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| credit_note_id | UUID |
-| invoice_item_id | UUID NULL |
-| description | TEXT |
-| quantity | DECIMAL(18,4) |
-| unit_price | DECIMAL(18,2) |
-| tax_rate | DECIMAL(7,4) |
-| line_total | DECIMAL(18,2) |
-| created_at | TIMESTAMP |
+| Colonne         | Type          |
+| --------------- | ------------- |
+| id              | UUID          |
+| company_id      | UUID          |
+| credit_note_id  | UUID          |
+| invoice_item_id | UUID NULL     |
+| description     | TEXT          |
+| quantity        | DECIMAL(18,4) |
+| unit_price      | DECIMAL(18,2) |
+| tax_rate        | DECIMAL(7,4)  |
+| line_total      | DECIMAL(18,2) |
+| created_at      | TIMESTAMP     |
 
 ---
 
@@ -1069,38 +1068,38 @@ Gestion des avoirs.
 
 ## 15.1. Table `payments`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| customer_id | UUID NULL |
-| supplier_id | UUID NULL |
-| payment_number | VARCHAR(50) |
-| payment_type | VARCHAR(30) |
-| payment_method | VARCHAR(50) |
-| amount | DECIMAL(18,2) |
-| currency | CHAR(3) |
+| Colonne               | Type              |
+| --------------------- | ----------------- |
+| id                    | UUID              |
+| company_id            | UUID              |
+| customer_id           | UUID NULL         |
+| supplier_id           | UUID NULL         |
+| payment_number        | VARCHAR(50)       |
+| payment_type          | VARCHAR(30)       |
+| payment_method        | VARCHAR(50)       |
+| amount                | DECIMAL(18,2)     |
+| currency              | CHAR(3)           |
 | transaction_reference | VARCHAR(255) NULL |
-| payment_date | TIMESTAMP |
-| status | VARCHAR(30) |
-| notes | TEXT NULL |
-| created_by | UUID |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| payment_date          | TIMESTAMP         |
+| status                | VARCHAR(30)       |
+| notes                 | TEXT NULL         |
+| created_by            | UUID              |
+| created_at            | TIMESTAMP         |
+| updated_at            | TIMESTAMP         |
 
 ## 15.2. Table `payment_allocations`
 
 Association entre les paiements et les documents financiers.
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| payment_id | UUID |
-| invoice_id | UUID NULL |
-| supplier_bill_id | UUID NULL |
+| Colonne          | Type          |
+| ---------------- | ------------- |
+| id               | UUID          |
+| company_id       | UUID          |
+| payment_id       | UUID          |
+| invoice_id       | UUID NULL     |
+| supplier_bill_id | UUID NULL     |
 | allocated_amount | DECIMAL(18,2) |
-| created_at | TIMESTAMP |
+| created_at       | TIMESTAMP     |
 
 Une allocation ne doit pas dépasser le montant disponible du paiement ni le solde du document.
 
@@ -1108,34 +1107,34 @@ Une allocation ne doit pas dépasser le montant disponible du paiement ni le sol
 
 Historique des transactions avec les prestataires de paiement.
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| payment_id | UUID |
-| provider | VARCHAR(100) |
-| provider_reference | VARCHAR(255) NULL |
+| Colonne                 | Type              |
+| ----------------------- | ----------------- |
+| id                      | UUID              |
+| company_id              | UUID              |
+| payment_id              | UUID              |
+| provider                | VARCHAR(100)      |
+| provider_reference      | VARCHAR(255) NULL |
 | provider_transaction_id | VARCHAR(255) NULL |
-| status | VARCHAR(50) |
-| request_data | JSONB NULL |
-| response_data | JSONB NULL |
-| processed_at | TIMESTAMP NULL |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| status                  | VARCHAR(50)       |
+| request_data            | JSONB NULL        |
+| response_data           | JSONB NULL        |
+| processed_at            | TIMESTAMP NULL    |
+| created_at              | TIMESTAMP         |
+| updated_at              | TIMESTAMP         |
 
 Les données sensibles de paiement ne doivent jamais être enregistrées sans protection appropriée.
 
 ## 15.4. Table `payment_methods`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| name | VARCHAR(100) |
-| code | VARCHAR(50) |
-| is_active | BOOLEAN |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| Colonne    | Type         |
+| ---------- | ------------ |
+| id         | UUID         |
+| company_id | UUID         |
+| name       | VARCHAR(100) |
+| code       | VARCHAR(50)  |
+| is_active  | BOOLEAN      |
+| created_at | TIMESTAMP    |
+| updated_at | TIMESTAMP    |
 
 ---
 
@@ -1143,88 +1142,88 @@ Les données sensibles de paiement ne doivent jamais être enregistrées sans pr
 
 ## 16.1. Table `expense_categories`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| name | VARCHAR(150) |
-| description | TEXT NULL |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| Colonne     | Type         |
+| ----------- | ------------ |
+| id          | UUID         |
+| company_id  | UUID         |
+| name        | VARCHAR(150) |
+| description | TEXT NULL    |
+| created_at  | TIMESTAMP    |
+| updated_at  | TIMESTAMP    |
 
 ## 16.2. Table `expenses`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| category_id | UUID |
-| supplier_id | UUID NULL |
-| expense_number | VARCHAR(50) |
-| description | TEXT |
-| amount | DECIMAL(18,2) |
-| tax_amount | DECIMAL(18,2) |
-| currency | CHAR(3) |
-| expense_date | DATE |
-| payment_status | VARCHAR(30) |
-| status | VARCHAR(30) |
-| created_by | UUID |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| Colonne        | Type          |
+| -------------- | ------------- |
+| id             | UUID          |
+| company_id     | UUID          |
+| category_id    | UUID          |
+| supplier_id    | UUID NULL     |
+| expense_number | VARCHAR(50)   |
+| description    | TEXT          |
+| amount         | DECIMAL(18,2) |
+| tax_amount     | DECIMAL(18,2) |
+| currency       | CHAR(3)       |
+| expense_date   | DATE          |
+| payment_status | VARCHAR(30)   |
+| status         | VARCHAR(30)   |
+| created_by     | UUID          |
+| created_at     | TIMESTAMP     |
+| updated_at     | TIMESTAMP     |
 
 ## 16.3. Table `purchase_orders`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| supplier_id | UUID |
-| purchase_order_number | VARCHAR(50) |
-| order_date | DATE |
-| expected_delivery_date | DATE NULL |
-| subtotal | DECIMAL(18,2) |
-| tax_total | DECIMAL(18,2) |
-| total | DECIMAL(18,2) |
-| status | VARCHAR(30) |
-| created_by | UUID |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| Colonne                | Type          |
+| ---------------------- | ------------- |
+| id                     | UUID          |
+| company_id             | UUID          |
+| supplier_id            | UUID          |
+| purchase_order_number  | VARCHAR(50)   |
+| order_date             | DATE          |
+| expected_delivery_date | DATE NULL     |
+| subtotal               | DECIMAL(18,2) |
+| tax_total              | DECIMAL(18,2) |
+| total                  | DECIMAL(18,2) |
+| status                 | VARCHAR(30)   |
+| created_by             | UUID          |
+| created_at             | TIMESTAMP     |
+| updated_at             | TIMESTAMP     |
 
 ## 16.4. Table `purchase_order_items`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| purchase_order_id | UUID |
-| product_id | UUID |
-| quantity | DECIMAL(18,4) |
-| unit_cost | DECIMAL(18,2) |
-| tax_rate | DECIMAL(7,4) |
-| line_total | DECIMAL(18,2) |
-| created_at | TIMESTAMP |
+| Colonne           | Type          |
+| ----------------- | ------------- |
+| id                | UUID          |
+| company_id        | UUID          |
+| purchase_order_id | UUID          |
+| product_id        | UUID          |
+| quantity          | DECIMAL(18,4) |
+| unit_cost         | DECIMAL(18,2) |
+| tax_rate          | DECIMAL(7,4)  |
+| line_total        | DECIMAL(18,2) |
+| created_at        | TIMESTAMP     |
 
 ## 16.5. Table `supplier_bills`
 
 Factures reçues des fournisseurs.
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| supplier_id | UUID |
-| purchase_order_id | UUID NULL |
-| bill_number | VARCHAR(50) |
+| Colonne                 | Type              |
+| ----------------------- | ----------------- |
+| id                      | UUID              |
+| company_id              | UUID              |
+| supplier_id             | UUID              |
+| purchase_order_id       | UUID NULL         |
+| bill_number             | VARCHAR(50)       |
 | supplier_invoice_number | VARCHAR(100) NULL |
-| issue_date | DATE |
-| due_date | DATE NULL |
-| subtotal | DECIMAL(18,2) |
-| tax_total | DECIMAL(18,2) |
-| total | DECIMAL(18,2) |
-| currency | CHAR(3) |
-| status | VARCHAR(30) |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| issue_date              | DATE              |
+| due_date                | DATE NULL         |
+| subtotal                | DECIMAL(18,2)     |
+| tax_total               | DECIMAL(18,2)     |
+| total                   | DECIMAL(18,2)     |
+| currency                | CHAR(3)           |
+| status                  | VARCHAR(30)       |
+| created_at              | TIMESTAMP         |
+| updated_at              | TIMESTAMP         |
 
 ---
 
@@ -1232,99 +1231,99 @@ Factures reçues des fournisseurs.
 
 ## 17.1. Table `projects`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| project_code | VARCHAR(50) |
-| name | VARCHAR(255) |
-| description | TEXT NULL |
-| customer_id | UUID NULL |
-| manager_id | UUID NULL |
-| start_date | DATE NULL |
-| end_date | DATE NULL |
-| budget | DECIMAL(18,2) NULL |
-| currency | CHAR(3) |
-| priority | VARCHAR(30) |
-| status | VARCHAR(30) |
-| progress | DECIMAL(5,2) |
-| created_by | UUID |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
-| deleted_at | TIMESTAMP NULL |
+| Colonne      | Type               |
+| ------------ | ------------------ |
+| id           | UUID               |
+| company_id   | UUID               |
+| project_code | VARCHAR(50)        |
+| name         | VARCHAR(255)       |
+| description  | TEXT NULL          |
+| customer_id  | UUID NULL          |
+| manager_id   | UUID NULL          |
+| start_date   | DATE NULL          |
+| end_date     | DATE NULL          |
+| budget       | DECIMAL(18,2) NULL |
+| currency     | CHAR(3)            |
+| priority     | VARCHAR(30)        |
+| status       | VARCHAR(30)        |
+| progress     | DECIMAL(5,2)       |
+| created_by   | UUID               |
+| created_at   | TIMESTAMP          |
+| updated_at   | TIMESTAMP          |
+| deleted_at   | TIMESTAMP NULL     |
 
 ## 17.2. Table `project_members`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| project_id | UUID |
-| user_id | UUID |
+| Colonne      | Type         |
+| ------------ | ------------ |
+| id           | UUID         |
+| company_id   | UUID         |
+| project_id   | UUID         |
+| user_id      | UUID         |
 | project_role | VARCHAR(100) |
-| joined_at | TIMESTAMP |
-| created_at | TIMESTAMP |
+| joined_at    | TIMESTAMP    |
+| created_at   | TIMESTAMP    |
 
 Contrainte : `project_id + user_id` unique.
 
 ## 17.3. Table `tasks`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| project_id | UUID NULL |
-| parent_task_id | UUID NULL |
-| title | VARCHAR(255) |
-| description | TEXT NULL |
-| assigned_to | UUID NULL |
-| created_by | UUID |
-| priority | VARCHAR(30) |
-| status | VARCHAR(30) |
-| start_date | TIMESTAMP NULL |
-| due_date | TIMESTAMP NULL |
-| completed_at | TIMESTAMP NULL |
+| Colonne         | Type              |
+| --------------- | ----------------- |
+| id              | UUID              |
+| company_id      | UUID              |
+| project_id      | UUID NULL         |
+| parent_task_id  | UUID NULL         |
+| title           | VARCHAR(255)      |
+| description     | TEXT NULL         |
+| assigned_to     | UUID NULL         |
+| created_by      | UUID              |
+| priority        | VARCHAR(30)       |
+| status          | VARCHAR(30)       |
+| start_date      | TIMESTAMP NULL    |
+| due_date        | TIMESTAMP NULL    |
+| completed_at    | TIMESTAMP NULL    |
 | estimated_hours | DECIMAL(8,2) NULL |
-| actual_hours | DECIMAL(8,2) NULL |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
-| deleted_at | TIMESTAMP NULL |
+| actual_hours    | DECIMAL(8,2) NULL |
+| created_at      | TIMESTAMP         |
+| updated_at      | TIMESTAMP         |
+| deleted_at      | TIMESTAMP NULL    |
 
 ## 17.4. Table `task_comments`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| task_id | UUID |
-| user_id | UUID |
-| content | TEXT |
+| Colonne    | Type      |
+| ---------- | --------- |
+| id         | UUID      |
+| company_id | UUID      |
+| task_id    | UUID      |
+| user_id    | UUID      |
+| content    | TEXT      |
 | created_at | TIMESTAMP |
 | updated_at | TIMESTAMP |
 
 ## 17.5. Table `task_attachments`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| task_id | UUID |
-| file_id | UUID |
-| uploaded_by | UUID |
-| created_at | TIMESTAMP |
+| Colonne     | Type      |
+| ----------- | --------- |
+| id          | UUID      |
+| company_id  | UUID      |
+| task_id     | UUID      |
+| file_id     | UUID      |
+| uploaded_by | UUID      |
+| created_at  | TIMESTAMP |
 
 ## 17.6. Table `project_activities`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| project_id | UUID |
-| user_id | UUID |
+| Colonne       | Type         |
+| ------------- | ------------ |
+| id            | UUID         |
+| company_id    | UUID         |
+| project_id    | UUID         |
+| user_id       | UUID         |
 | activity_type | VARCHAR(100) |
-| description | TEXT |
-| metadata | JSONB NULL |
-| created_at | TIMESTAMP |
+| description   | TEXT         |
+| metadata      | JSONB NULL   |
+| created_at    | TIMESTAMP    |
 
 ---
 
@@ -1334,63 +1333,63 @@ Ce domaine permettra la gestion des collaborateurs.
 
 ## 18.1. Table `employees`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| user_id | UUID NULL |
-| employee_number | VARCHAR(50) |
-| branch_id | UUID NULL |
-| department_id | UUID NULL |
-| job_title | VARCHAR(150) NULL |
-| hire_date | DATE NULL |
-| employment_status | VARCHAR(30) |
-| manager_id | UUID NULL |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| Colonne           | Type              |
+| ----------------- | ----------------- |
+| id                | UUID              |
+| company_id        | UUID              |
+| user_id           | UUID NULL         |
+| employee_number   | VARCHAR(50)       |
+| branch_id         | UUID NULL         |
+| department_id     | UUID NULL         |
+| job_title         | VARCHAR(150) NULL |
+| hire_date         | DATE NULL         |
+| employment_status | VARCHAR(30)       |
+| manager_id        | UUID NULL         |
+| created_at        | TIMESTAMP         |
+| updated_at        | TIMESTAMP         |
 
 ## 18.2. Table `departments`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| name | VARCHAR(150) |
-| description | TEXT NULL |
-| manager_id | UUID NULL |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| Colonne     | Type         |
+| ----------- | ------------ |
+| id          | UUID         |
+| company_id  | UUID         |
+| name        | VARCHAR(150) |
+| description | TEXT NULL    |
+| manager_id  | UUID NULL    |
+| created_at  | TIMESTAMP    |
+| updated_at  | TIMESTAMP    |
 
 ## 18.3. Table `leave_requests`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| employee_id | UUID |
-| leave_type | VARCHAR(50) |
-| start_date | DATE |
-| end_date | DATE |
-| reason | TEXT NULL |
-| status | VARCHAR(30) |
-| approved_by | UUID NULL |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| Colonne     | Type        |
+| ----------- | ----------- |
+| id          | UUID        |
+| company_id  | UUID        |
+| employee_id | UUID        |
+| leave_type  | VARCHAR(50) |
+| start_date  | DATE        |
+| end_date    | DATE        |
+| reason      | TEXT NULL   |
+| status      | VARCHAR(30) |
+| approved_by | UUID NULL   |
+| created_at  | TIMESTAMP   |
+| updated_at  | TIMESTAMP   |
 
 ## 18.4. Table `attendance_records`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| employee_id | UUID |
-| check_in_at | TIMESTAMP NULL |
-| check_out_at | TIMESTAMP NULL |
-| attendance_date | DATE |
-| status | VARCHAR(30) |
-| notes | TEXT NULL |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| Colonne         | Type           |
+| --------------- | -------------- |
+| id              | UUID           |
+| company_id      | UUID           |
+| employee_id     | UUID           |
+| check_in_at     | TIMESTAMP NULL |
+| check_out_at    | TIMESTAMP NULL |
+| attendance_date | DATE           |
+| status          | VARCHAR(30)    |
+| notes           | TEXT NULL      |
+| created_at      | TIMESTAMP      |
+| updated_at      | TIMESTAMP      |
 
 ---
 
@@ -1400,67 +1399,67 @@ Ce domaine permettra la gestion des collaborateurs.
 
 Centre de notifications.
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID NULL |
-| user_id | UUID |
-| type | VARCHAR(100) |
-| title | VARCHAR(255) |
-| message | TEXT |
-| data | JSONB NULL |
-| channel | VARCHAR(50) |
-| read_at | TIMESTAMP NULL |
-| created_at | TIMESTAMP |
+| Colonne    | Type           |
+| ---------- | -------------- |
+| id         | UUID           |
+| company_id | UUID NULL      |
+| user_id    | UUID           |
+| type       | VARCHAR(100)   |
+| title      | VARCHAR(255)   |
+| message    | TEXT           |
+| data       | JSONB NULL     |
+| channel    | VARCHAR(50)    |
+| read_at    | TIMESTAMP NULL |
+| created_at | TIMESTAMP      |
 
 ## 19.2. Table `notification_preferences`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| user_id | UUID |
-| company_id | UUID NULL |
+| Colonne           | Type         |
+| ----------------- | ------------ |
+| id                | UUID         |
+| user_id           | UUID         |
+| company_id        | UUID NULL    |
 | notification_type | VARCHAR(100) |
-| channel | VARCHAR(50) |
-| is_enabled | BOOLEAN |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| channel           | VARCHAR(50)  |
+| is_enabled        | BOOLEAN      |
+| created_at        | TIMESTAMP    |
+| updated_at        | TIMESTAMP    |
 
 ## 19.3. Table `notification_templates`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID NULL |
-| template_key | VARCHAR(150) |
-| channel | VARCHAR(50) |
-| subject | VARCHAR(255) NULL |
-| content | TEXT |
-| language | VARCHAR(10) |
-| variables | JSONB NULL |
-| is_active | BOOLEAN |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| Colonne      | Type              |
+| ------------ | ----------------- |
+| id           | UUID              |
+| company_id   | UUID NULL         |
+| template_key | VARCHAR(150)      |
+| channel      | VARCHAR(50)       |
+| subject      | VARCHAR(255) NULL |
+| content      | TEXT              |
+| language     | VARCHAR(10)       |
+| variables    | JSONB NULL        |
+| is_active    | BOOLEAN           |
+| created_at   | TIMESTAMP         |
+| updated_at   | TIMESTAMP         |
 
 ## 19.4. Table `notification_deliveries`
 
 Historique des envois.
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID NULL |
-| notification_id | UUID NULL |
-| user_id | UUID NULL |
-| channel | VARCHAR(50) |
-| recipient | VARCHAR(255) |
-| provider | VARCHAR(100) NULL |
+| Colonne            | Type              |
+| ------------------ | ----------------- |
+| id                 | UUID              |
+| company_id         | UUID NULL         |
+| notification_id    | UUID NULL         |
+| user_id            | UUID NULL         |
+| channel            | VARCHAR(50)       |
+| recipient          | VARCHAR(255)      |
+| provider           | VARCHAR(100) NULL |
 | provider_reference | VARCHAR(255) NULL |
-| status | VARCHAR(30) |
-| error_message | TEXT NULL |
-| sent_at | TIMESTAMP NULL |
-| delivered_at | TIMESTAMP NULL |
-| created_at | TIMESTAMP |
+| status             | VARCHAR(30)       |
+| error_message      | TEXT NULL         |
+| sent_at            | TIMESTAMP NULL    |
+| delivered_at       | TIMESTAMP NULL    |
+| created_at         | TIMESTAMP         |
 
 ---
 
@@ -1472,98 +1471,98 @@ Elles doivent être distinctes de la facturation commerciale des entreprises cli
 
 ## 20.1. Table `subscription_plans`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| name | VARCHAR(150) |
-| slug | VARCHAR(100) |
-| description | TEXT NULL |
+| Colonne       | Type          |
+| ------------- | ------------- |
+| id            | UUID          |
+| name          | VARCHAR(150)  |
+| slug          | VARCHAR(100)  |
+| description   | TEXT NULL     |
 | price_monthly | DECIMAL(18,2) |
-| price_yearly | DECIMAL(18,2) |
-| currency | CHAR(3) |
-| trial_days | INTEGER |
-| is_active | BOOLEAN |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| price_yearly  | DECIMAL(18,2) |
+| currency      | CHAR(3)       |
+| trial_days    | INTEGER       |
+| is_active     | BOOLEAN       |
+| created_at    | TIMESTAMP     |
+| updated_at    | TIMESTAMP     |
 
 ## 20.2. Table `plan_features`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| plan_id | UUID |
-| feature_key | VARCHAR(150) |
-| feature_name | VARCHAR(150) |
-| limit_value | BIGINT NULL |
-| is_enabled | BOOLEAN |
-| configuration | JSONB NULL |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| Colonne       | Type         |
+| ------------- | ------------ |
+| id            | UUID         |
+| plan_id       | UUID         |
+| feature_key   | VARCHAR(150) |
+| feature_name  | VARCHAR(150) |
+| limit_value   | BIGINT NULL  |
+| is_enabled    | BOOLEAN      |
+| configuration | JSONB NULL   |
+| created_at    | TIMESTAMP    |
+| updated_at    | TIMESTAMP    |
 
 ## 20.3. Table `subscriptions`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| plan_id | UUID |
-| billing_cycle | VARCHAR(30) |
-| status | VARCHAR(30) |
-| starts_at | TIMESTAMP |
-| trial_ends_at | TIMESTAMP NULL |
-| current_period_start | TIMESTAMP |
-| current_period_end | TIMESTAMP |
-| canceled_at | TIMESTAMP NULL |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| Colonne              | Type           |
+| -------------------- | -------------- |
+| id                   | UUID           |
+| company_id           | UUID           |
+| plan_id              | UUID           |
+| billing_cycle        | VARCHAR(30)    |
+| status               | VARCHAR(30)    |
+| starts_at            | TIMESTAMP      |
+| trial_ends_at        | TIMESTAMP NULL |
+| current_period_start | TIMESTAMP      |
+| current_period_end   | TIMESTAMP      |
+| canceled_at          | TIMESTAMP NULL |
+| created_at           | TIMESTAMP      |
+| updated_at           | TIMESTAMP      |
 
 ## 20.4. Table `subscription_invoices`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| subscription_id | UUID |
-| invoice_number | VARCHAR(50) |
-| subtotal | DECIMAL(18,2) |
-| tax_total | DECIMAL(18,2) |
-| total | DECIMAL(18,2) |
-| currency | CHAR(3) |
-| status | VARCHAR(30) |
-| issued_at | TIMESTAMP |
-| due_at | TIMESTAMP NULL |
-| paid_at | TIMESTAMP NULL |
-| created_at | TIMESTAMP |
+| Colonne         | Type           |
+| --------------- | -------------- |
+| id              | UUID           |
+| company_id      | UUID           |
+| subscription_id | UUID           |
+| invoice_number  | VARCHAR(50)    |
+| subtotal        | DECIMAL(18,2)  |
+| tax_total       | DECIMAL(18,2)  |
+| total           | DECIMAL(18,2)  |
+| currency        | CHAR(3)        |
+| status          | VARCHAR(30)    |
+| issued_at       | TIMESTAMP      |
+| due_at          | TIMESTAMP NULL |
+| paid_at         | TIMESTAMP NULL |
+| created_at      | TIMESTAMP      |
 
 ## 20.5. Table `subscription_payments`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| subscription_invoice_id | UUID |
-| provider | VARCHAR(100) |
-| transaction_reference | VARCHAR(255) NULL |
-| amount | DECIMAL(18,2) |
-| currency | CHAR(3) |
-| status | VARCHAR(30) |
-| paid_at | TIMESTAMP NULL |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| Colonne                 | Type              |
+| ----------------------- | ----------------- |
+| id                      | UUID              |
+| company_id              | UUID              |
+| subscription_invoice_id | UUID              |
+| provider                | VARCHAR(100)      |
+| transaction_reference   | VARCHAR(255) NULL |
+| amount                  | DECIMAL(18,2)     |
+| currency                | CHAR(3)           |
+| status                  | VARCHAR(30)       |
+| paid_at                 | TIMESTAMP NULL    |
+| created_at              | TIMESTAMP         |
+| updated_at              | TIMESTAMP         |
 
 ## 20.6. Table `subscription_usage`
 
 Suivi des consommations.
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| feature_key | VARCHAR(150) |
-| usage_value | BIGINT |
-| period_start | DATE |
-| period_end | DATE |
-| calculated_at | TIMESTAMP |
+| Colonne       | Type         |
+| ------------- | ------------ |
+| id            | UUID         |
+| company_id    | UUID         |
+| feature_key   | VARCHAR(150) |
+| usage_value   | BIGINT       |
+| period_start  | DATE         |
+| period_end    | DATE         |
+| calculated_at | TIMESTAMP    |
 
 Contrainte : unicité selon `company_id + feature_key + period_start + period_end`.
 
@@ -1571,16 +1570,16 @@ Contrainte : unicité selon `company_id + feature_key + period_start + period_en
 
 Historique des changements d'abonnement.
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| subscription_id | UUID |
-| event_type | VARCHAR(100) |
-| previous_values | JSONB NULL |
-| new_values | JSONB NULL |
-| created_by | UUID NULL |
-| created_at | TIMESTAMP |
+| Colonne         | Type         |
+| --------------- | ------------ |
+| id              | UUID         |
+| company_id      | UUID         |
+| subscription_id | UUID         |
+| event_type      | VARCHAR(100) |
+| previous_values | JSONB NULL   |
+| new_values      | JSONB NULL   |
+| created_by      | UUID NULL    |
+| created_at      | TIMESTAMP    |
 
 ---
 
@@ -1590,49 +1589,49 @@ Historique des changements d'abonnement.
 
 Référentiel des fichiers.
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID NULL |
-| uploaded_by | UUID |
-| original_name | VARCHAR(255) |
-| stored_name | VARCHAR(255) |
-| disk | VARCHAR(100) |
-| path | VARCHAR(1000) |
-| mime_type | VARCHAR(150) |
-| extension | VARCHAR(20) |
-| size | BIGINT |
-| checksum | VARCHAR(128) NULL |
-| visibility | VARCHAR(30) |
-| created_at | TIMESTAMP |
-| deleted_at | TIMESTAMP NULL |
+| Colonne       | Type              |
+| ------------- | ----------------- |
+| id            | UUID              |
+| company_id    | UUID NULL         |
+| uploaded_by   | UUID              |
+| original_name | VARCHAR(255)      |
+| stored_name   | VARCHAR(255)      |
+| disk          | VARCHAR(100)      |
+| path          | VARCHAR(1000)     |
+| mime_type     | VARCHAR(150)      |
+| extension     | VARCHAR(20)       |
+| size          | BIGINT            |
+| checksum      | VARCHAR(128) NULL |
+| visibility    | VARCHAR(30)       |
+| created_at    | TIMESTAMP         |
+| deleted_at    | TIMESTAMP NULL    |
 
 ## 21.2. Table `document_attachments`
 
 Association des fichiers aux documents métier.
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| file_id | UUID |
+| Colonne       | Type         |
+| ------------- | ------------ |
+| id            | UUID         |
+| company_id    | UUID         |
+| file_id       | UUID         |
 | document_type | VARCHAR(100) |
-| document_id | UUID |
-| created_at | TIMESTAMP |
+| document_id   | UUID         |
+| created_at    | TIMESTAMP    |
 
 L'association polymorphique doit être encadrée par une validation stricte de l'appartenance au tenant.
 
 ## 21.3. Table `document_versions`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| file_id | UUID |
-| version_number | INTEGER |
-| uploaded_by | UUID |
+| Colonne            | Type      |
+| ------------------ | --------- |
+| id                 | UUID      |
+| company_id         | UUID      |
+| file_id            | UUID      |
+| version_number     | INTEGER   |
+| uploaded_by        | UUID      |
 | change_description | TEXT NULL |
-| created_at | TIMESTAMP |
+| created_at         | TIMESTAMP |
 
 ---
 
@@ -1642,20 +1641,20 @@ L'association polymorphique doit être encadrée par une validation stricte de l
 
 Historique des actions sensibles.
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID NULL |
-| user_id | UUID NULL |
-| action | VARCHAR(150) |
+| Colonne     | Type         |
+| ----------- | ------------ |
+| id          | UUID         |
+| company_id  | UUID NULL    |
+| user_id     | UUID NULL    |
+| action      | VARCHAR(150) |
 | entity_type | VARCHAR(150) |
-| entity_id | UUID NULL |
-| old_values | JSONB NULL |
-| new_values | JSONB NULL |
-| ip_address | INET NULL |
-| user_agent | TEXT NULL |
-| request_id | UUID NULL |
-| created_at | TIMESTAMP |
+| entity_id   | UUID NULL    |
+| old_values  | JSONB NULL   |
+| new_values  | JSONB NULL   |
+| ip_address  | INET NULL    |
+| user_agent  | TEXT NULL    |
+| request_id  | UUID NULL    |
+| created_at  | TIMESTAMP    |
 
 Les journaux d'audit doivent être protégés contre les modifications et suppressions non autorisées.
 
@@ -1663,17 +1662,17 @@ Les journaux d'audit doivent être protégés contre les modifications et suppre
 
 Historique des activités métier.
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| user_id | UUID NULL |
-| activity_type | VARCHAR(100) |
-| description | TEXT |
-| subject_type | VARCHAR(150) NULL |
-| subject_id | UUID NULL |
-| properties | JSONB NULL |
-| created_at | TIMESTAMP |
+| Colonne       | Type              |
+| ------------- | ----------------- |
+| id            | UUID              |
+| company_id    | UUID              |
+| user_id       | UUID NULL         |
+| activity_type | VARCHAR(100)      |
+| description   | TEXT              |
+| subject_type  | VARCHAR(150) NULL |
+| subject_id    | UUID NULL         |
+| properties    | JSONB NULL        |
+| created_at    | TIMESTAMP         |
 
 ## 22.3. Table `failed_jobs`
 
@@ -1709,18 +1708,18 @@ Structure compatible avec le système de queues Laravel :
 
 ## 23.1. Table `integrations`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID NULL |
-| provider | VARCHAR(100) |
-| integration_type | VARCHAR(100) |
-| configuration | JSONB |
+| Colonne               | Type              |
+| --------------------- | ----------------- |
+| id                    | UUID              |
+| company_id            | UUID NULL         |
+| provider              | VARCHAR(100)      |
+| integration_type      | VARCHAR(100)      |
+| configuration         | JSONB             |
 | credentials_reference | VARCHAR(255) NULL |
-| status | VARCHAR(30) |
-| connected_at | TIMESTAMP NULL |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| status                | VARCHAR(30)       |
+| connected_at          | TIMESTAMP NULL    |
+| created_at            | TIMESTAMP         |
+| updated_at            | TIMESTAMP         |
 
 Les secrets ne doivent pas être conservés en clair dans la colonne JSONB.
 
@@ -1728,47 +1727,47 @@ Ils doivent être stockés dans un gestionnaire de secrets ou un système de chi
 
 ## 23.2. Table `webhook_endpoints`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| url | VARCHAR(1000) |
-| secret_hash | VARCHAR(255) |
-| events | JSONB |
-| status | VARCHAR(30) |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| Colonne     | Type          |
+| ----------- | ------------- |
+| id          | UUID          |
+| company_id  | UUID          |
+| url         | VARCHAR(1000) |
+| secret_hash | VARCHAR(255)  |
+| events      | JSONB         |
+| status      | VARCHAR(30)   |
+| created_at  | TIMESTAMP     |
+| updated_at  | TIMESTAMP     |
 
 ## 23.3. Table `webhook_deliveries`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| webhook_endpoint_id | UUID |
-| event_name | VARCHAR(150) |
-| payload | JSONB |
-| response_code | INTEGER NULL |
-| status | VARCHAR(30) |
-| attempts | INTEGER |
-| next_retry_at | TIMESTAMP NULL |
-| delivered_at | TIMESTAMP NULL |
-| created_at | TIMESTAMP |
+| Colonne             | Type           |
+| ------------------- | -------------- |
+| id                  | UUID           |
+| company_id          | UUID           |
+| webhook_endpoint_id | UUID           |
+| event_name          | VARCHAR(150)   |
+| payload             | JSONB          |
+| response_code       | INTEGER NULL   |
+| status              | VARCHAR(30)    |
+| attempts            | INTEGER        |
+| next_retry_at       | TIMESTAMP NULL |
+| delivered_at        | TIMESTAMP NULL |
+| created_at          | TIMESTAMP      |
 
 ## 23.4. Table `idempotency_keys`
 
 Gestion des requêtes devant être exécutées une seule fois.
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
+| Colonne         | Type         |
+| --------------- | ------------ |
+| id              | UUID         |
+| company_id      | UUID         |
 | idempotency_key | VARCHAR(255) |
-| request_hash | VARCHAR(128) |
-| response_code | INTEGER NULL |
-| response_body | JSONB NULL |
-| expires_at | TIMESTAMP |
-| created_at | TIMESTAMP |
+| request_hash    | VARCHAR(128) |
+| response_code   | INTEGER NULL |
+| response_body   | JSONB NULL   |
+| expires_at      | TIMESTAMP    |
+| created_at      | TIMESTAMP    |
 
 Contrainte : unicité de `company_id + idempotency_key`.
 
@@ -1778,34 +1777,34 @@ Contrainte : unicité de `company_id + idempotency_key`.
 
 Les relations suivantes doivent être implémentées dans Laravel Eloquent.
 
-| Entité principale | Relation | Entité associée |
-|---|---|---|
-| Company | HasMany | CompanyUsers |
-| User | BelongsToMany | Companies |
-| Company | HasMany | Customers |
-| Company | HasMany | Suppliers |
-| Company | HasMany | Products |
-| Company | HasMany | Invoices |
-| Company | HasMany | Projects |
-| Company | HasMany | Employees |
-| Customer | HasMany | CustomerContacts |
-| Customer | HasMany | CustomerAddresses |
-| Supplier | HasMany | SupplierContacts |
-| Product | BelongsTo | ProductCategory |
-| Product | HasMany | ProductVariants |
-| Product | HasMany | StockMovements |
-| Warehouse | HasMany | InventoryStocks |
-| Invoice | HasMany | InvoiceItems |
-| Invoice | BelongsTo | Customer |
-| Invoice | HasMany | PaymentAllocations |
-| Payment | HasMany | PaymentAllocations |
-| Project | HasMany | Tasks |
-| Project | BelongsToMany | Users |
-| Task | HasMany | TaskComments |
-| User | BelongsToMany | Roles |
-| Role | BelongsToMany | Permissions |
-| Company | HasMany | Subscriptions |
-| Subscription | BelongsTo | SubscriptionPlan |
+| Entité principale | Relation      | Entité associée    |
+| ----------------- | ------------- | ------------------ |
+| Company           | HasMany       | CompanyUsers       |
+| User              | BelongsToMany | Companies          |
+| Company           | HasMany       | Customers          |
+| Company           | HasMany       | Suppliers          |
+| Company           | HasMany       | Products           |
+| Company           | HasMany       | Invoices           |
+| Company           | HasMany       | Projects           |
+| Company           | HasMany       | Employees          |
+| Customer          | HasMany       | CustomerContacts   |
+| Customer          | HasMany       | CustomerAddresses  |
+| Supplier          | HasMany       | SupplierContacts   |
+| Product           | BelongsTo     | ProductCategory    |
+| Product           | HasMany       | ProductVariants    |
+| Product           | HasMany       | StockMovements     |
+| Warehouse         | HasMany       | InventoryStocks    |
+| Invoice           | HasMany       | InvoiceItems       |
+| Invoice           | BelongsTo     | Customer           |
+| Invoice           | HasMany       | PaymentAllocations |
+| Payment           | HasMany       | PaymentAllocations |
+| Project           | HasMany       | Tasks              |
+| Project           | BelongsToMany | Users              |
+| Task              | HasMany       | TaskComments       |
+| User              | BelongsToMany | Roles              |
+| Role              | BelongsToMany | Permissions        |
+| Company           | HasMany       | Subscriptions      |
+| Subscription      | BelongsTo     | SubscriptionPlan   |
 
 Toutes ces relations doivent également respecter l'appartenance à l'entreprise concernée.
 
@@ -1855,18 +1854,18 @@ Cette règle doit être appliquée aux relations métier sensibles.
 
 Politique recommandée :
 
-| Type de données | Politique |
-|---|---|
-| Utilisateurs | Soft Delete selon le contexte |
-| Clients | Soft Delete |
-| Fournisseurs | Soft Delete |
-| Produits | Soft Delete |
-| Factures émises | Conservation |
-| Paiements confirmés | Conservation |
-| Mouvements de stock | Conservation |
-| Journaux d'audit | Conservation protégée |
-| Notifications | Suppression selon rétention |
-| Sessions expirées | Nettoyage automatique |
+| Type de données     | Politique                     |
+| ------------------- | ----------------------------- |
+| Utilisateurs        | Soft Delete selon le contexte |
+| Clients             | Soft Delete                   |
+| Fournisseurs        | Soft Delete                   |
+| Produits            | Soft Delete                   |
+| Factures émises     | Conservation                  |
+| Paiements confirmés | Conservation                  |
+| Mouvements de stock | Conservation                  |
+| Journaux d'audit    | Conservation protégée         |
+| Notifications       | Suppression selon rétention   |
+| Sessions expirées   | Nettoyage automatique         |
 
 Les documents financiers ne doivent pas être supprimés simplement parce qu'un client ou un utilisateur est supprimé.
 
@@ -1947,21 +1946,21 @@ Il faudra éviter de multiplier inutilement les index, car ils augmentent le co�
 
 Les types suivants sont recommandés.
 
-| Donnée | Type PostgreSQL |
-|---|---|
-| Identifiant | UUID |
-| Nom | VARCHAR |
-| Description | TEXT |
-| Montant financier | NUMERIC(18,2) |
-| Quantité | NUMERIC(18,4) |
-| Pourcentage | NUMERIC(7,4) |
-| Date | DATE |
-| Date et heure | TIMESTAMPTZ |
-| Vrai/Faux | BOOLEAN |
-| Configuration structurée | JSONB |
-| Adresse IP | INET |
-| Compteur | BIGINT |
-| Code devise | CHAR(3) |
+| Donnée                   | Type PostgreSQL |
+| ------------------------ | --------------- |
+| Identifiant              | UUID            |
+| Nom                      | VARCHAR         |
+| Description              | TEXT            |
+| Montant financier        | NUMERIC(18,2)   |
+| Quantité                 | NUMERIC(18,4)   |
+| Pourcentage              | NUMERIC(7,4)    |
+| Date                     | DATE            |
+| Date et heure            | TIMESTAMPTZ     |
+| Vrai/Faux                | BOOLEAN         |
+| Configuration structurée | JSONB           |
+| Adresse IP               | INET            |
+| Compteur                 | BIGINT          |
+| Code devise              | CHAR(3)         |
 
 **Important :** les calculs financiers ne doivent jamais utiliser les types `FLOAT` ou `REAL`.
 
@@ -2115,10 +2114,10 @@ La procédure doit permettre :
 
 Objectifs initiaux recommandés :
 
-| Indicateur | Objectif |
-|---|---|
-| RPO | 15 minutes maximum |
-| RTO | 4 heures maximum |
+| Indicateur | Objectif           |
+| ---------- | ------------------ |
+| RPO        | 15 minutes maximum |
+| RTO        | 4 heures maximum   |
 
 Ces objectifs devront être validés selon le coût de l'infrastructure et les capacités réelles du système de sauvegarde.
 
@@ -2202,18 +2201,18 @@ Seul le backend Laravel doit communiquer avec elle.
 
 Avant la mise en production, les éléments suivants doivent être testés.
 
-| Test | Objectif |
-|---|---|
-| Création des tables | Vérifier les migrations |
-| Clés étrangères | Vérifier les relations |
-| Contraintes uniques | Éviter les doublons |
-| Isolation multi-tenant | Empêcher les fuites |
-| Transactions | Garantir la cohérence |
-| Suppression logique | Vérifier Soft Delete |
-| Index | Mesurer les performances |
-| Sauvegardes | Vérifier la récupération |
-| Concurrence | Éviter les conflits |
-| Permissions | Vérifier les accès |
+| Test                   | Objectif                 |
+| ---------------------- | ------------------------ |
+| Création des tables    | Vérifier les migrations  |
+| Clés étrangères        | Vérifier les relations   |
+| Contraintes uniques    | Éviter les doublons      |
+| Isolation multi-tenant | Empêcher les fuites      |
+| Transactions           | Garantir la cohérence    |
+| Suppression logique    | Vérifier Soft Delete     |
+| Index                  | Mesurer les performances |
+| Sauvegardes            | Vérifier la récupération |
+| Concurrence            | Éviter les conflits      |
+| Permissions            | Vérifier les accès       |
 
 Un test particulièrement important consiste à vérifier qu'un utilisateur de l'entreprise A ne peut pas récupérer une facture appartenant à l'entreprise B, même en connaissant son UUID.
 
@@ -2223,29 +2222,29 @@ Un test particulièrement important consiste à vérifier qu'un utilisateur de l
 
 Voici le récapitulatif de l'organisation prévue.
 
-| N° | Domaine | Tables principales |
-|---|---|---|
-| 01 | Platform Management | platform_settings, platform_admins, system_announcements, platform_activity_logs |
-| 02 | Authentication | users, user_sessions, user_devices, password_reset_tokens, personal_access_tokens |
-| 03 | Companies | companies, company_users, company_settings, company_branches |
-| 04 | Permissions | roles, permissions, role_permissions, user_roles |
-| 05 | Customers | customers, customer_contacts, customer_addresses |
-| 06 | Suppliers | suppliers, supplier_contacts |
-| 07 | Products | products, product_categories, product_variants, product_images |
-| 08 | Inventory | warehouses, inventory_stocks, stock_movements, stock_transfers, stock_adjustments |
-| 09 | Sales | quotes, quote_items, sales_orders, sales_order_items |
-| 10 | Invoicing | invoices, invoice_items, invoice_sequences, credit_notes |
-| 11 | Payments | payments, payment_allocations, payment_transactions, payment_methods |
-| 12 | Purchases | purchase_orders, purchase_order_items, supplier_bills |
-| 13 | Expenses | expenses, expense_categories |
-| 14 | Projects | projects, project_members, tasks, task_comments, project_activities |
-| 15 | HR | employees, departments, leave_requests, attendance_records |
-| 16 | Notifications | notifications, notification_preferences, notification_templates, notification_deliveries |
-| 17 | SaaS Billing | subscription_plans, plan_features, subscriptions, subscription_invoices, subscription_payments, subscription_usage |
-| 18 | Documents | files, document_attachments, document_versions |
-| 19 | Audit | audit_logs, activity_logs |
-| 20 | Integrations | integrations, webhook_endpoints, webhook_deliveries, idempotency_keys |
-| 21 | Laravel Infrastructure | jobs, failed_jobs |
+| N°  | Domaine                | Tables principales                                                                                                 |
+| --- | ---------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| 01  | Platform Management    | platform_settings, platform_admins, system_announcements, platform_activity_logs                                   |
+| 02  | Authentication         | users, user_sessions, user_devices, password_reset_tokens, personal_access_tokens                                  |
+| 03  | Companies              | companies, company_users, company_settings, company_branches                                                       |
+| 04  | Permissions            | roles, permissions, role_permissions, user_roles                                                                   |
+| 05  | Customers              | customers, customer_contacts, customer_addresses                                                                   |
+| 06  | Suppliers              | suppliers, supplier_contacts                                                                                       |
+| 07  | Products               | products, product_categories, product_variants, product_images                                                     |
+| 08  | Inventory              | warehouses, inventory_stocks, stock_movements, stock_transfers, stock_adjustments                                  |
+| 09  | Sales                  | quotes, quote_items, sales_orders, sales_order_items                                                               |
+| 10  | Invoicing              | invoices, invoice_items, invoice_sequences, credit_notes                                                           |
+| 11  | Payments               | payments, payment_allocations, payment_transactions, payment_methods                                               |
+| 12  | Purchases              | purchase_orders, purchase_order_items, supplier_bills                                                              |
+| 13  | Expenses               | expenses, expense_categories                                                                                       |
+| 14  | Projects               | projects, project_members, tasks, task_comments, project_activities                                                |
+| 15  | HR                     | employees, departments, leave_requests, attendance_records                                                         |
+| 16  | Notifications          | notifications, notification_preferences, notification_templates, notification_deliveries                           |
+| 17  | SaaS Billing           | subscription_plans, plan_features, subscriptions, subscription_invoices, subscription_payments, subscription_usage |
+| 18  | Documents              | files, document_attachments, document_versions                                                                     |
+| 19  | Audit                  | audit_logs, activity_logs                                                                                          |
+| 20  | Integrations           | integrations, webhook_endpoints, webhook_deliveries, idempotency_keys                                              |
+| 21  | Laravel Infrastructure | jobs, failed_jobs                                                                                                  |
 
 Cette structure constitue le socle initial. Les tables supplémentaires nécessaires aux autres fonctionnalités des documents précédents devront être intégrées avant la validation définitive du schéma.
 
@@ -2305,23 +2304,23 @@ Ces fonctionnalités devront pouvoir être ajoutées par de nouvelles migrations
 
 Les décisions suivantes constituent les orientations de référence pour les développeurs.
 
-| Élément | Décision |
-|---|---|
-| SGBD | PostgreSQL 16+ |
-| Architecture | Base partagée, schéma partagé |
-| Multi-tenant | Isolation logique par company_id |
-| Identifiants | UUID |
-| ORM | Laravel Eloquent |
-| Migrations | Laravel Migrations |
-| Données structurées | JSONB |
-| Montants | NUMERIC(18,2) |
-| Quantités | NUMERIC(18,4) |
-| Dates | TIMESTAMPTZ pour les instants |
-| Suppression | Soft Delete lorsque pertinent |
-| Cache | Redis |
-| Files d'attente | Laravel Queues |
-| Sécurité supplémentaire | PostgreSQL RLS |
-| Sauvegardes | Automatiques et chiffrées |
+| Élément                 | Décision                         |
+| ----------------------- | -------------------------------- |
+| SGBD                    | PostgreSQL 16+                   |
+| Architecture            | Base partagée, schéma partagé    |
+| Multi-tenant            | Isolation logique par company_id |
+| Identifiants            | UUID                             |
+| ORM                     | Laravel Eloquent                 |
+| Migrations              | Laravel Migrations               |
+| Données structurées     | JSONB                            |
+| Montants                | NUMERIC(18,2)                    |
+| Quantités               | NUMERIC(18,4)                    |
+| Dates                   | TIMESTAMPTZ pour les instants    |
+| Suppression             | Soft Delete lorsque pertinent    |
+| Cache                   | Redis                            |
+| Files d'attente         | Laravel Queues                   |
+| Sécurité supplémentaire | PostgreSQL RLS                   |
+| Sauvegardes             | Automatiques et chiffrées        |
 
 **Point important :** PostgreSQL est ici le choix architectural recommandé. Il faudra confirmer sa compatibilité avec l'environnement d'hébergement et les autres décisions techniques du document 07 avant de figer les migrations.
 
@@ -2373,4 +2372,3 @@ L'ensemble des tables devra être développé avec Laravel Migrations et contrô
 Nous avons maintenant préparé le document 21.
 
 Je recommande de passer au :
-
