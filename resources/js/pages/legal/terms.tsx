@@ -28,7 +28,7 @@ export default function TermsOfService() {
                 ServiceFlow about your own clients and business.
             </p>
 
-            <h2>Subscription, billing and auto-renewal</h2>
+            <h2>Subscription, billing and renewal</h2>
             <ul>
                 <li>
                     New organizations get a 14-day free trial of their chosen
@@ -37,17 +37,15 @@ export default function TermsOfService() {
                 <li>
                     Paid plans (Starter, Growth, Pro) are billed in US Dollars
                     by Paddle.com, our payment provider and merchant of record,
-                    for a 1, 3, or 6-month period that you choose.
+                    as a one-time payment for a 1, 3, or 6-month period that
+                    you choose.
                 </li>
                 <li>
-                    Your subscription renews automatically at the end of each
-                    period, at the price shown for that plan and duration at the
-                    time, until you cancel.
-                </li>
-                <li>
-                    You can cancel anytime from the Billing page in your
-                    account. Cancelling stops future renewals; you keep access
-                    for the period you've already paid for.
+                    There is no automatic renewal and no recurring charge.
+                    Each payment simply extends your access by the period you
+                    paid for. When that period ends, access pauses until you
+                    choose to pay again — you decide if and when to extend,
+                    and there is nothing to cancel.
                 </li>
             </ul>
             <p>

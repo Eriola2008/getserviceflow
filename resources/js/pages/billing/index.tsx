@@ -392,13 +392,13 @@ export default function BillingIndex({
                                 <>
                                     You'll be redirected to Paddle's secure
                                     checkout — we never see or store your card
-                                    details, and any plan change is only applied
-                                    once Paddle confirms the payment to our
-                                    server. Billing renews automatically every{' '}
-                                    {months} month
-                                    {months === 1 ? '' : 's'} at the price shown
-                                    until you cancel — you can manage or cancel
-                                    anytime once your subscription is active.
+                                    details. This is a one-time payment, not a
+                                    recurring subscription: once Paddle
+                                    confirms it to our server, your access is
+                                    simply extended by {months} month
+                                    {months === 1 ? '' : 's'}. There's no
+                                    automatic renewal and nothing to cancel —
+                                    you choose if and when to pay again.
                                 </>
                             ) : (
                                 'Compare the 3 plans and pick the one that fits — online payment is being set up and will be available shortly.'
