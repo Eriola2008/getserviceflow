@@ -129,7 +129,7 @@ class ClientAppointmentRequestController extends Controller
             return $appointmentRequest;
         });
 
-        $appointmentRequest->organization->notifyOwners(new NewJobRequestNotification($appointmentRequest->load(['customer', 'service'])));
+        $appointmentRequest->organization->notifyOwnersAndManagers(new NewJobRequestNotification($appointmentRequest->load(['customer', 'service'])));
 
         Inertia::flash('toast', ['type' => 'success', 'message' => "Request sent — we'll confirm shortly."]);
 

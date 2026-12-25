@@ -78,6 +78,28 @@ class Organization extends Model
             ->each(fn (User $user) => $user->notify($notification));
     }
 
+    /**
+     * Correctif de précision (Lot 6, 2026-12-25) : les notifications OPÉRATIONNELLES (nouvelle
+     * demande client, message reçu, reprogrammation/annulation demandée, preuve de paiement
+     * soumise, ajustement de prix proposé...) doivent atteindre owner ET manager — le manager a un
+     * rôle FULL identique à owner sur ces modules (`04_SECURITY_AND_PERMISSIONS.md` §3.1), jamais
+     * seulement READ. `notifyOwners()` ci-dessus reste volontairement réservée aux notifications
+     * propres à l'abonnement ServiceFlow lui-même (essai, paiement d'abonnement, résiliation) —
+     * un manager n'a et ne doit avoir aucun accès à la facturation de l'organisation (nav
+     * "Billing", owner uniquement), donc jamais destinataire de celles-ci.
+     */
+    public function notifyOwnersAndManagers(NotificationClass $notification): void
+    {
+        $this->members()
+            ->whereIn('role', ['owner', 'manager'])
+            ->where('status', 'active')
+            ->with('user')
+            ->get()
+            ->pluck('user')
+            ->filter()
+            ->each(fn (User $user) => $user->notify($notification));
+    }
+
     public function isActive(): bool
     {
         return $this->status === 'active';

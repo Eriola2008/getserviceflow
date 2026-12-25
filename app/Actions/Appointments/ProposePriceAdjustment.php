@@ -52,7 +52,7 @@ class ProposePriceAdjustment
             return $locked->fresh();
         });
 
-        $updated->organization->notifyOwners(new PriceAdjustmentProposedNotification($updated));
+        $updated->organization->notifyOwnersAndManagers(new PriceAdjustmentProposedNotification($updated));
 
         return $updated;
     }

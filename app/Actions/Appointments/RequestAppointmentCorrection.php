@@ -6,6 +6,7 @@ use App\Actions\Appointments\Concerns\TransitionsAppointmentStatus;
 use App\Enums\AppointmentStatus;
 use App\Models\Appointment;
 use App\Models\User;
+use App\Notifications\JobSentBackForCorrectionNotification;
 
 /**
  * Lot 1 (validation finale isolée, 2026-12-25) : un owner/manager refuse la validation d'une
@@ -19,7 +20,7 @@ class RequestAppointmentCorrection
 
     public function handle(Appointment $appointment, User $actor, string $reason): Appointment
     {
-        return $this->applyTransition(
+        $updated = $this->applyTransition(
             $appointment,
             AppointmentStatus::InProgress,
             $actor,
@@ -28,5 +29,15 @@ class RequestAppointmentCorrection
             extraAttributes: ['correction_reason' => $reason],
             comment: $reason,
         );
+
+        // Lot 6 (2026-12-25) : l'employé assigné n'avait auparavant aucun moyen de savoir que sa
+        // mission a été renvoyée pour correction, sinon en la rouvrant par hasard.
+        $updated->loadMissing('assignedMembers.user');
+        $updated->assignedMembers
+            ->pluck('user')
+            ->filter()
+            ->each(fn (User $user) => $user->notify(new JobSentBackForCorrectionNotification($updated, $reason)));
+
+        return $updated;
     }
 }

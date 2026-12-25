@@ -137,7 +137,7 @@ class ClientAppointmentController extends Controller
             'reason' => ['nullable', 'string', 'max:1000'],
         ]);
 
-        $appointment->organization->notifyOwners(
+        $appointment->organization->notifyOwnersAndManagers(
             new JobRescheduleRequestedNotification($appointment, $validated['reason'] ?? null),
         );
 
@@ -154,7 +154,7 @@ class ClientAppointmentController extends Controller
             'reason' => ['nullable', 'string', 'max:1000'],
         ]);
 
-        $appointment->organization->notifyOwners(
+        $appointment->organization->notifyOwnersAndManagers(
             new JobCancellationRequestedNotification($appointment, $validated['reason'] ?? null),
         );
 
@@ -180,7 +180,7 @@ class ClientAppointmentController extends Controller
             'body' => $validated['body'],
         ]);
 
-        $appointment->organization->notifyOwners(new JobMessageReceivedNotification($message));
+        $appointment->organization->notifyOwnersAndManagers(new JobMessageReceivedNotification($message));
 
         return back();
     }

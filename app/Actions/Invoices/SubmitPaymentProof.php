@@ -73,7 +73,7 @@ class SubmitPaymentProof
         });
 
         // Envoyé APRÈS le commit de la transaction — même principe que `ConfirmAppointment`.
-        $invoice->organization->notifyOwners(new PaymentProofSubmittedNotification($proof->fresh(['invoice'])));
+        $invoice->organization->notifyOwnersAndManagers(new PaymentProofSubmittedNotification($proof->fresh(['invoice'])));
 
         return $proof;
     }

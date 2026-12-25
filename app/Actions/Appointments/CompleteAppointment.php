@@ -7,6 +7,7 @@ use App\Enums\AppointmentStatus;
 use App\Exceptions\Appointments\RequiredAppointmentPhotoMissingException;
 use App\Models\Appointment;
 use App\Models\User;
+use App\Notifications\JobAwaitingValidationNotification;
 
 /**
  * Marque le travail de l'employé comme terminé — passe à `awaiting_validation`, PLUS JAMAIS
@@ -29,7 +30,7 @@ class CompleteAppointment
             throw new RequiredAppointmentPhotoMissingException('after');
         }
 
-        return $this->applyTransition(
+        $updated = $this->applyTransition(
             $appointment,
             AppointmentStatus::AwaitingValidation,
             $actor,
@@ -39,5 +40,11 @@ class CompleteAppointment
             extraAttributes: fn (Appointment $locked) => ['completed_at' => $locked->completed_at ?? now()],
             comment: $notes,
         );
+
+        // Lot 6 (2026-12-25) : owner/manager n'étaient auparavant alertés par aucune notification
+        // active de ce changement — seul le badge du tableau de bord le signalait.
+        $updated->organization->notifyOwnersAndManagers(new JobAwaitingValidationNotification($updated));
+
+        return $updated;
     }
 }

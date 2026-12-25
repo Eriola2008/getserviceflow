@@ -50,7 +50,7 @@ class ConfirmAppointmentByCustomer
             return $locked->fresh();
         });
 
-        $confirmed->organization->notifyOwners(new JobConfirmedByCustomerNotification($confirmed));
+        $confirmed->organization->notifyOwnersAndManagers(new JobConfirmedByCustomerNotification($confirmed));
 
         return $confirmed;
     }

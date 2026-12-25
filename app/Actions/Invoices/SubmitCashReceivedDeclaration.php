@@ -75,7 +75,7 @@ class SubmitCashReceivedDeclaration
             return $proof;
         });
 
-        $invoice->organization->notifyOwners(new PaymentProofSubmittedNotification($proof->fresh(['invoice'])));
+        $invoice->organization->notifyOwnersAndManagers(new PaymentProofSubmittedNotification($proof->fresh(['invoice'])));
 
         return $proof;
     }
