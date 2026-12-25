@@ -59,12 +59,21 @@ To enable it in an environment, set in `.env`:
 PADDLE_API_KEY=            # server secret — never exposed to the frontend
 PADDLE_CLIENT_SIDE_TOKEN=  # public, safe to expose to Paddle.js (checkout only)
 PADDLE_WEBHOOK_SECRET=     # used to verify the Paddle-Signature header
-PADDLE_PRODUCT_ID=
-PADDLE_PRICE_ID=
 PADDLE_SANDBOX=true        # keep true until using real production Paddle credentials
+
+# One-time (never recurring) Paddle price per plan and duration — 9 total, 3 plans x 1/3/6 months.
+PADDLE_PRICE_ID_STARTER_1M=
+PADDLE_PRICE_ID_STARTER_3M=
+PADDLE_PRICE_ID_STARTER_6M=
+PADDLE_PRICE_ID_GROWTH_1M=
+PADDLE_PRICE_ID_GROWTH_3M=
+PADDLE_PRICE_ID_GROWTH_6M=
+PADDLE_PRICE_ID_PRO_1M=
+PADDLE_PRICE_ID_PRO_3M=
+PADDLE_PRICE_ID_PRO_6M=
 ```
 
-Until `PADDLE_CLIENT_SIDE_TOKEN` and `PADDLE_PRICE_ID` are both set, the `/billing` page stays in its explicit "not configured" state and no checkout can be started. Once a real subscription exists (`PADDLE_API_KEY` set and a Paddle customer has paid), the billing page also offers a "Manage subscription" link generated through Paddle's customer portal API — this has only been implemented and tested against a faked HTTP response in this environment; it has not been exercised against a real Paddle account and must be validated with real sandbox/production credentials before launch.
+Until `PADDLE_CLIENT_SIDE_TOKEN` and all 9 duration price IDs above are set, the `/billing` page stays in its explicit "not configured" state and no checkout can be started. `PADDLE_PRICE_ID_STARTER`/`GROWTH`/`PRO` (no duration) still exist as an optional, legacy fallback for a historical webhook code path — the billing page itself never checks them. Once a real subscription exists (`PADDLE_API_KEY` set and a Paddle customer has paid), the billing page also offers a "Manage subscription" link generated through Paddle's customer portal API — this has only been implemented and tested against a faked HTTP response in this environment; it has not been exercised against a real Paddle account and must be validated with real sandbox/production credentials before launch.
 
 The webhook endpoint is `POST /paddle/webhook` — point your Paddle notification settings at `{APP_URL}/paddle/webhook`.
 

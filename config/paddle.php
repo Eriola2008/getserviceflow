@@ -26,11 +26,11 @@ return [
 
     'webhook_secret' => env('PADDLE_WEBHOOK_SECRET'),
 
-    'product_id' => env('PADDLE_PRODUCT_ID'),
-
-    // Un Price Paddle distinct par formule (STARTER/GROWTH/PRO, toutes mensuelles — mission,
-    // Partie 2.1). `ProcessPaddleWebhookEvent` fait le chemin inverse (price_id -> plan) à partir
-    // de cette même table, jamais d'une correspondance dupliquée ailleurs.
+    // Legacy/optionnel : sert uniquement de repli pour `ProcessPaddleWebhookEvent`'s chemin
+    // `subscription.*` historique (jamais emprunté par la page Billing actuelle, qui n'utilise
+    // que les 9 `renewal_price_ids` ci-dessous). `paddle.ready` (BillingController::index()) ne
+    // regarde jamais ces 3 clés — NE JAMAIS les ajouter à Railway pour faire fonctionner le
+    // checkout, elles n'y sont pour rien.
     'price_ids' => [
         'starter' => env('PADDLE_PRICE_ID_STARTER'),
         'growth' => env('PADDLE_PRICE_ID_GROWTH'),
