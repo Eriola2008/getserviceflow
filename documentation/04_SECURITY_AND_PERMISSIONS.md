@@ -130,6 +130,8 @@ Aucun de ces middleware ne doit accepter un `organization_id` transmis par le cl
 
 `CustomerPolicy`, `ContractPolicy`, `ServicePolicy`, `AppointmentPolicy`, `AppointmentAssignmentPolicy`, `ChecklistPolicy`, `AppointmentReportPolicy`, `InvoicePolicy`, `PaymentPolicy`, `OrganizationMemberPolicy`, `OrganizationSettingPolicy`, `ActivityLogPolicy`, `FilePolicy`.
 
+> Ajouté lors de l'architecture à trois portails (2026-12-25) : `AppointmentPhotoPolicy`, `PaymentProofPolicy` (FULL owner/FULL manager/NONE employee, Lot 8c) et `AppointmentInternalMessagePolicy` (owner/manager toujours, employé seulement sur une mission qui lui est assignée — fil de messages interne à l'équipe, jamais exposé au client, voir `06_BUSINESS_LOGIC.md` §28bis.7).
+
 Chaque Policy doit, avant toute vérification de rôle, confirmer que la ressource appartient à l'organisation active de l'utilisateur (`$resource->organization_id === $user->activeOrganization->id`), puis appliquer la matrice de la section 3.1.
 
 ### 7.3 Gates globaux

@@ -2025,6 +2025,127 @@ Les règles suivantes doivent être respectées sur l'ensemble du projet.
 
 ---
 
+# 28bis. ADDENDUM — Architecture à trois portails, lots 0 à 8c (2026-12-21 à 2026-12-25)
+
+> Écart documentaire assumé (même convention qu'en `04_SECURITY_AND_PERMISSIONS.md` §9bis) : les
+> sections 7 et 10 ci-dessus décrivent la conception fonctionnelle d'origine. L'implémentation
+> réelle de l'espace owner/manager/employé et du portail client (branche
+> `feature/three-portal-architecture`) s'en écarte sur plusieurs points, listés ici comme
+> référence à jour. En cas de contradiction avec les sections 7/10, **cet addendum fait foi**,
+> et le code source cité (`app/Enums/*.php`) reste la source de vérité ultime.
+
+## 28bis.1 Statuts réels des rendez-vous (corrige §7.1/§7.9)
+
+Source de vérité : `app/Enums/AppointmentStatus.php`.
+
+| Statut réel | Différence avec §7.1 |
+|---|---|
+| `scheduled` | remplace `pending` |
+| `confirmed` | inchangé |
+| `in_progress` | inchangé |
+| `awaiting_validation` | **nouveau** (Lot 1) — voir 28bis.2 |
+| `completed` | atteint uniquement depuis `awaiting_validation`, jamais directement |
+| `cancelled` | inchangé |
+| `no_show` | inchangé |
+| `rescheduled` | n'existe pas comme statut stocké ; un déplacement crée un nouveau rendez-vous et relie l'ancien via `rescheduled_to_appointment_id`, sans changer son statut final (`cancelled` ou laissé tel quel selon le contexte) |
+
+## 28bis.2 Validation finale isolée (Lot 1)
+
+Un employé qui termine son travail (`CompleteAppointment`) ne fait plus jamais passer la mission
+à `completed` directement — seulement à `awaiting_validation`. Seul un owner/manager peut
+ensuite :
+- **Valider** (`ValidateAppointment`) → `completed`, seul moment où le client est notifié
+  (`JobCompletedNotification`) ;
+- **Renvoyer pour correction** (`RequestAppointmentCorrection`) → retour à `in_progress`, motif
+  obligatoire, l'employé assigné est notifié (`JobSentBackForCorrectionNotification`, Lot 6).
+
+Le client ne voit jamais `awaiting_validation` comme étape distincte : son suivi 4 étapes
+l'affiche comme `in_progress` jusqu'à validation effective.
+
+## 28bis.3 Demande client en texte libre et négociation de prix à un seul tour (corrige §7.2, Lot 2)
+
+Un client n'est plus limité au catalogue de services (`service_id` optionnel, `title` en texte
+libre obligatoire, photos et note vocale facultatives). Le prix n'est jamais négocié en
+plusieurs tours :
+
+1. Le client propose un prix indicatif (`proposed_price`, facultatif) et choisit son moyen de
+   paiement prévu (`payment_collection_method` : espèces à l'employé ou paiement direct à
+   l'entreprise).
+2. Owner/manager répond par **une seule offre ferme** (prix + date/heure + employé pressenti,
+   `AppointmentRequestController::offerPrice()`) — statut `awaiting_price_acceptance`.
+3. Le client accepte (`ClientAppointmentRequestController::acceptOffer()`, crée la véritable
+   `Appointment` via `CreateAppointment`) ou refuse (`declineOffer()`) — aucune contre-offre
+   possible dans les deux cas.
+
+Aucun employé n'est affecté, aucune mission réelle n'existe, tant que cette acceptation
+explicite n'a pas eu lieu.
+
+## 28bis.4 Ajustement de prix sur place (Lot 3)
+
+Avant de démarrer une mission (jamais après), l'employé assigné peut proposer un nouveau prix si
+le travail réel diffère de la demande (`ProposePriceAdjustment`). Owner/manager approuve (en
+conservant le montant proposé ou en le corrigeant, `ApprovePriceAdjustment`) ou refuse
+(`DeclinePriceAdjustment`). `StartAppointment` refuse explicitement de démarrer tant qu'un
+ajustement reste `pending` — le prix doit être clair pour tout le monde avant le premier geste.
+
+## 28bis.5 Chronomètre de mission (Lot 3)
+
+`started_at`/`completed_at` sont des horodatages fixés exclusivement côté serveur (jamais
+l'horloge du téléphone de l'employé, qui ne sert qu'à l'affichage d'un compteur local). La durée
+réelle (`Appointment::actualDurationMinutes()`) est visible sur la page de la mission (owner,
+manager, employé assigné) et dans le portail client une fois la mission démarrée/terminée.
+
+## 28bis.6 Statuts réels des factures et règle de preuve de paiement (corrige §10.1, Lots 8c et correctif 2026-12-25)
+
+Source de vérité : `app/Enums/InvoiceStatus.php` — `draft`/`issued`/`sent`/
+`payment_pending_verification`/`paid`/`cancelled` (`partially_paid`/`overdue` ne sont jamais
+stockés, calculés à la demande).
+
+Une facture n'est **jamais** marquée `paid` par une simple déclaration de paiement, qu'elle
+vienne du client ou de l'employé :
+
+- **Paiement à distance** (Mobile Money, virement, tout moyen où le client paie directement
+  l'entreprise) : preuve **obligatoire** (photo/capture, montant, date, référence) —
+  `SubmitPaymentProof`, sans preuve la soumission est impossible.
+- **Espèces remises en main propre à l'employé** : preuve photo **facultative** — l'employé
+  déclare simplement "espèces reçues" (`SubmitCashReceivedDeclaration`), avec une photo en
+  complément optionnel seulement.
+
+Dans les deux cas, la facture passe à `payment_pending_verification` ("paiement à vérifier"),
+jamais directement à `paid`. Seule la validation explicite d'un owner/manager
+(`ValidatePaymentProof`) crée le paiement réel et marque la facture payée ; un refus
+(`DeclinePaymentProof`) la rouvre vers son statut précédent avec motif obligatoire, le client
+étant notifié dans les deux cas.
+
+## 28bis.7 Messagerie interne vocale et textuelle (Lot 5)
+
+Un fil de messages strictement interne à l'équipe (owner/manager/employé assigné à la mission),
+jamais visible du client, permet de laisser une note texte et/ou vocale sur une mission
+(`AppointmentInternalMessage`, table dédiée — jamais un simple drapeau sur le fil client
+existant). Les fichiers audio suivent la même règle que les photos d'intervention : disque privé
++ Gate systématique, jamais d'URL publique.
+
+## 28bis.8 Portée des notifications opérationnelles owner/manager (corrige implicitement §15, correctif 2026-12-25)
+
+Toute notification opérationnelle (nouvelle demande, message client, reprogrammation/annulation
+demandée, preuve de paiement soumise, ajustement de prix proposé, mission en attente de
+validation) atteint **owner ET manager** (`Organization::notifyOwnersAndManagers()`), le manager
+ayant un accès FULL identique à owner sur ces modules (`04_SECURITY_AND_PERMISSIONS.md` §3.1).
+Seules les notifications propres à l'abonnement ServiceFlow lui-même (essai, paiement
+d'abonnement, résiliation) restent réservées à owner (`Organization::notifyOwners()`), cohérent
+avec l'entrée de navigation "Billing", strictement owner-only.
+
+## 28bis.9 Espace employé simplifié
+
+La sidebar de l'employé ne comporte que Dashboard, Jobs, Checklists, Payments (montants en
+espèces à encaisser sur ses propres missions uniquement) et Notifications — jamais Customers,
+Services (présentation seulement, la lecture du catalogue reste autorisée en Policy),
+Contracts, Team members ni Billing. La page des paramètres de l'organisation (coordonnées de
+paiement comprises) n'est accessible qu'à owner (édition) et manager (lecture seule), jamais à
+l'employé.
+
+---
+
 # 29. CONCLUSION
 
 Le document 06 — BUSINESS_LOGIC_AND_WORKFLOWS constitue la référence fonctionnelle du comportement interne de ServiceFlow.
