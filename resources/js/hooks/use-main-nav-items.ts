@@ -47,7 +47,7 @@ export function useMainNavItems(): NavItem[] {
         return [
             { title: 'Dashboard', shortTitle: 'Home', href: dashboard(), icon: LayoutGrid },
             { title: 'Jobs', href: appointmentsIndex(), icon: CalendarClock, badge: navCounts?.jobs },
-            { title: 'Checklists', href: checklistsIndex(), icon: CheckSquare },
+            { title: 'Checklists', href: checklistsIndex(), icon: CheckSquare, badge: navCounts?.checklists },
             { title: 'Payments', href: collectionsIndex(), icon: Wallet, badge: navCounts?.payments },
             { title: 'Notifications', href: notificationsPage(), icon: Bell },
         ];

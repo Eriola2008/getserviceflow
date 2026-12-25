@@ -30,6 +30,7 @@ use App\Http\Requests\Appointments\UpdateAppointmentRequest;
 use App\Models\Appointment;
 use App\Models\AppointmentAssignment;
 use App\Models\AppointmentInternalMessage;
+use App\Models\AppointmentMessage;
 use App\Models\AppointmentPhoto;
 use App\Models\AppointmentReport;
 use App\Models\AppointmentRequest;
@@ -37,6 +38,7 @@ use App\Models\Contract;
 use App\Models\Customer;
 use App\Models\OrganizationMember;
 use App\Models\Service;
+use App\Notifications\JobMessageRepliedNotification;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -290,6 +292,14 @@ class AppointmentController extends Controller
         Gate::authorize('view', $appointment);
 
         $user = request()->user();
+        $canManageClientMessages = $user->can('manageClientMessages', $appointment);
+
+        // Correctif de précision (2026-12-25) : le fil de messages CLIENT n'est jamais chargé du
+        // tout pour un employé — jamais seulement masqué côté React, l'employé ne doit même pas
+        // recevoir ces données dans le payload Inertia.
+        if ($canManageClientMessages) {
+            $appointment->load('messages');
+        }
 
         return Inertia::render('appointments/edit', [
             'appointment' => [
@@ -312,6 +322,15 @@ class AppointmentController extends Controller
                         : null,
                     'can' => ['delete' => $user->can('delete', $photo)],
                 ]),
+                'messages' => $canManageClientMessages
+                    ? $appointment->messages->map(fn (AppointmentMessage $message) => [
+                        'id' => $message->id,
+                        'author_type' => $message->author_type,
+                        'author_name' => $message->author_name,
+                        'body' => $message->body,
+                        'created_at' => $message->created_at,
+                    ])
+                    : [],
                 'internal_messages' => $appointment->internalMessages->map(fn (AppointmentInternalMessage $message) => [
                     'id' => $message->id,
                     'author_name' => $message->author_name,
@@ -354,6 +373,7 @@ class AppointmentController extends Controller
                     'proposePriceAdjustment' => $user->can('proposePriceAdjustment', $appointment),
                     'reviewPriceAdjustment' => $user->can('reviewPriceAdjustment', $appointment),
                     'postInternalMessage' => $user->can('create', [AppointmentInternalMessage::class, $appointment]),
+                    'manageClientMessages' => $canManageClientMessages,
                 ],
             ],
             'members' => OrganizationMember::query()
@@ -620,6 +640,34 @@ class AppointmentController extends Controller
         $action->handle($appointmentModel, $request->user(), $validated['reason']);
 
         Inertia::flash('toast', ['type' => 'success', 'message' => 'Price adjustment declined.']);
+
+        return back();
+    }
+
+    /**
+     * Correctif de précision (2026-12-25) : owner/manager répond dans le MÊME fil que le client
+     * (`AppointmentMessage`, `author_type = 'owner'`) — jamais l'employé, même assigné (voir
+     * `AppointmentPolicy::manageClientMessages()`).
+     */
+    public function sendMessage(Request $request, int $appointment): RedirectResponse
+    {
+        $appointmentModel = Appointment::findOrFail($appointment);
+
+        Gate::authorize('manageClientMessages', $appointmentModel);
+
+        $validated = $request->validate([
+            'body' => ['required', 'string', 'max:2000'],
+        ]);
+
+        $message = AppointmentMessage::create([
+            'organization_id' => $appointmentModel->organization_id,
+            'appointment_id' => $appointmentModel->id,
+            'author_type' => 'owner',
+            'author_name' => $request->user()->name,
+            'body' => $validated['body'],
+        ]);
+
+        $appointmentModel->customer?->notify(new JobMessageRepliedNotification($message));
 
         return back();
     }

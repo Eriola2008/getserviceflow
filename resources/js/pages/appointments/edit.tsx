@@ -1,4 +1,4 @@
-import { Head, Link, useForm } from '@inertiajs/react';
+import { Head, Link, useForm, usePoll } from '@inertiajs/react';
 import AppointmentController from '@/actions/App/Http/Controllers/AppointmentController';
 import { AppointmentAssignments } from '@/components/appointments/appointment-assignments';
 import { AppointmentPhotos } from '@/components/appointments/appointment-photos';
@@ -7,6 +7,7 @@ import {
     APPOINTMENT_STATUS_LABELS,
 } from '@/components/appointments/appointment-status-badge';
 import { AppointmentTransitionActions } from '@/components/appointments/appointment-transition-actions';
+import { ClientMessagesCard } from '@/components/appointments/client-messages-card';
 import { InternalMessagesCard } from '@/components/appointments/internal-messages-card';
 import { LiveChronometer } from '@/components/appointments/live-chronometer';
 import { PriceAdjustmentCard } from '@/components/appointments/price-adjustment-card';
@@ -33,6 +34,11 @@ type Props = {
 
 export default function AppointmentsEdit({ appointment, members }: Props) {
     const timezone = useOrganizationTimezone();
+
+    // Correctif de précision (2026-12-25) : un nouveau message client, une note interne ou un
+    // ajustement de prix doivent apparaître ici sans rechargement manuel.
+    usePoll(15000, { only: ['appointment'] });
+
     const form = useForm<{ title: string; description: string; address: string }>({
         title: appointment.title,
         description: appointment.description ?? '',
@@ -486,6 +492,8 @@ export default function AppointmentsEdit({ appointment, members }: Props) {
                                 ))}
                             </CardContent>
                         </Card>
+
+                        <ClientMessagesCard appointment={appointment} />
 
                         <InternalMessagesCard appointment={appointment} />
                     </div>

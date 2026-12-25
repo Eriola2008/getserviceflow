@@ -143,6 +143,16 @@ class HandleInertiaRequests extends Middleware
                         ->where('payment_collection_method', PaymentCollectionMethod::CashToEmployee->value)
                         ->whereHas('assignments', fn ($assignmentQuery) => $assignmentQuery->where('organization_member_id', $memberId)))
                     ->count(),
+                // Correctif de précision (2026-12-25) : signal réel — une mission terminée,
+                // assignée à cet employé, dont le service a une checklist active, et pour
+                // laquelle aucun rapport n'a encore été soumis (donc la checklist n'a jamais été
+                // ouverte). Jamais une valeur fictive : zéro réellement s'il n'y a rien à faire.
+                'checklists' => Appointment::query()
+                    ->where('status', AppointmentStatus::Completed->value)
+                    ->whereHas('assignments', fn ($query) => $query->where('organization_member_id', $memberId))
+                    ->whereHas('service.checklists', fn ($query) => $query->where('is_active', true))
+                    ->doesntHave('reports')
+                    ->count(),
             ];
         }
 

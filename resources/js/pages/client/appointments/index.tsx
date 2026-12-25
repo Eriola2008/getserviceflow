@@ -1,4 +1,4 @@
-import { Head, Link, router } from '@inertiajs/react';
+import { Head, Link, router, usePoll } from '@inertiajs/react';
 import { Calendar, Check, ChevronRight, Plus, User, Wrench, X } from 'lucide-react';
 import { useState } from 'react';
 import { AppointmentStatusBadge } from '@/components/appointments/appointment-status-badge';
@@ -46,6 +46,10 @@ export default function ClientAppointmentsIndex({ appointments, requests }: Prop
     const timezone = useOrganizationTimezone();
     const [tab, setTab] = useState<'upcoming' | 'past'>('upcoming');
     const [respondingId, setRespondingId] = useState<number | null>(null);
+
+    // Correctif de précision (2026-12-25) : une offre de prix ou une nouvelle mission assignée
+    // doivent apparaître ici sans rechargement manuel.
+    usePoll(15000, { only: ['appointments', 'requests'] });
 
     const upcoming = appointments.filter((a) => !PAST_STATUSES.includes(a.status));
     const past = appointments.filter((a) => PAST_STATUSES.includes(a.status));

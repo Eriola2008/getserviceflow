@@ -1,4 +1,4 @@
-import { Head, useForm } from '@inertiajs/react';
+import { Head, useForm, usePoll } from '@inertiajs/react';
 import { Download, Receipt, Upload } from 'lucide-react';
 import { useState } from 'react';
 import { InvoiceStatusBadge } from '@/components/invoices/invoice-status-badge';
@@ -73,6 +73,10 @@ export default function ClientInvoicesIndex({ invoices, paymentDetails }: Props)
         paymentDetails.mobile_money_number || paymentDetails.beneficiary_name || paymentDetails.instructions,
     );
     const [submittingFor, setSubmittingFor] = useState<ClientInvoice | null>(null);
+
+    // Correctif de précision (2026-12-25) : une facture nouvellement émise, ou un paiement
+    // validé/refusé, doivent apparaître ici sans rechargement manuel.
+    usePoll(15000, { only: ['invoices'] });
 
     const form = useForm<{
         amount: string;

@@ -68,6 +68,7 @@ export type Appointment = {
     status_history?: AppointmentStatusHistoryEntry[];
     photos?: AppointmentPhoto[];
     reports?: AppointmentReport[];
+    messages?: AppointmentClientMessage[];
     internal_messages?: AppointmentInternalMessage[];
     can: {
         update: boolean;
@@ -85,7 +86,16 @@ export type Appointment = {
         proposePriceAdjustment: boolean;
         reviewPriceAdjustment: boolean;
         postInternalMessage: boolean;
+        manageClientMessages: boolean;
     };
+};
+
+export type AppointmentClientMessage = {
+    id: number;
+    author_type: 'customer' | 'owner';
+    author_name: string;
+    body: string;
+    created_at: string;
 };
 
 export type AppointmentInternalMessage = {

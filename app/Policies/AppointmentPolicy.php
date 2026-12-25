@@ -153,6 +153,17 @@ class AppointmentPolicy
             && $appointment->price_adjustment_status === PriceAdjustmentStatus::Pending;
     }
 
+    /**
+     * Correctif de précision (2026-12-25) : le fil de messages avec le CLIENT (distinct du fil
+     * interne `AppointmentInternalMessage`) n'est jamais accessible à un employé, pas même sur sa
+     * propre mission assignée — contrairement au reste de la Policy, être l'employé assigné ne
+     * suffit jamais ici. Owner/manager uniquement, pour consulter ET répondre.
+     */
+    public function manageClientMessages(User $user, Appointment $appointment): bool
+    {
+        return $this->belongsToActiveOrganization($user, $appointment) && $this->isOwnerOrManager($user);
+    }
+
     private function isOwnerOrManager(User $user): bool
     {
         return in_array($user->roleInActiveOrganization(), [OrganizationRole::Owner, OrganizationRole::Manager], true);

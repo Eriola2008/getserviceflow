@@ -1,4 +1,4 @@
-import { Head, router } from '@inertiajs/react';
+import { Head, router, usePoll } from '@inertiajs/react';
 import { Check, X } from 'lucide-react';
 import { useState } from 'react';
 import Heading from '@/components/heading';
@@ -66,6 +66,10 @@ export default function AppointmentRequestsIndex({ requests, members }: Props) {
     const [memberId, setMemberId] = useState('');
     const [declineReason, setDeclineReason] = useState('');
     const [processing, setProcessing] = useState(false);
+
+    // Correctif de précision (2026-12-25) : une nouvelle demande client doit apparaître ici sans
+    // rechargement manuel.
+    usePoll(15000, { only: ['requests'] });
 
     function openOfferDialog(request: AppointmentRequestRecord) {
         setFinalPrice(request.proposed_price ?? '');

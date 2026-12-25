@@ -1,11 +1,12 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../wayfinder'
 import internalMessages from './internal-messages'
+import messages from './messages'
 import priceAdjustment from './price-adjustment'
 import photos from './photos'
 import reports from './reports'
 /**
 * @see \App\Http\Controllers\AppointmentController::index
-* @see app/Http/Controllers/AppointmentController.php:49
+* @see app/Http/Controllers/AppointmentController.php:51
 * @route '/appointments'
 */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -20,7 +21,7 @@ index.definition = {
 
 /**
 * @see \App\Http\Controllers\AppointmentController::index
-* @see app/Http/Controllers/AppointmentController.php:49
+* @see app/Http/Controllers/AppointmentController.php:51
 * @route '/appointments'
 */
 index.url = (options?: RouteQueryOptions) => {
@@ -29,7 +30,7 @@ index.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\AppointmentController::index
-* @see app/Http/Controllers/AppointmentController.php:49
+* @see app/Http/Controllers/AppointmentController.php:51
 * @route '/appointments'
 */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -39,7 +40,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\AppointmentController::index
-* @see app/Http/Controllers/AppointmentController.php:49
+* @see app/Http/Controllers/AppointmentController.php:51
 * @route '/appointments'
 */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -49,7 +50,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\AppointmentController::index
-* @see app/Http/Controllers/AppointmentController.php:49
+* @see app/Http/Controllers/AppointmentController.php:51
 * @route '/appointments'
 */
 const indexForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -59,7 +60,7 @@ const indexForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => (
 
 /**
 * @see \App\Http\Controllers\AppointmentController::index
-* @see app/Http/Controllers/AppointmentController.php:49
+* @see app/Http/Controllers/AppointmentController.php:51
 * @route '/appointments'
 */
 indexForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -69,7 +70,7 @@ indexForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\AppointmentController::index
-* @see app/Http/Controllers/AppointmentController.php:49
+* @see app/Http/Controllers/AppointmentController.php:51
 * @route '/appointments'
 */
 indexForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -86,7 +87,7 @@ index.form = indexForm
 
 /**
 * @see \App\Http\Controllers\AppointmentController::calendar
-* @see app/Http/Controllers/AppointmentController.php:149
+* @see app/Http/Controllers/AppointmentController.php:151
 * @route '/appointments/calendar'
 */
 export const calendar = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -101,7 +102,7 @@ calendar.definition = {
 
 /**
 * @see \App\Http\Controllers\AppointmentController::calendar
-* @see app/Http/Controllers/AppointmentController.php:149
+* @see app/Http/Controllers/AppointmentController.php:151
 * @route '/appointments/calendar'
 */
 calendar.url = (options?: RouteQueryOptions) => {
@@ -110,7 +111,7 @@ calendar.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\AppointmentController::calendar
-* @see app/Http/Controllers/AppointmentController.php:149
+* @see app/Http/Controllers/AppointmentController.php:151
 * @route '/appointments/calendar'
 */
 calendar.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -120,7 +121,7 @@ calendar.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\AppointmentController::calendar
-* @see app/Http/Controllers/AppointmentController.php:149
+* @see app/Http/Controllers/AppointmentController.php:151
 * @route '/appointments/calendar'
 */
 calendar.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -130,7 +131,7 @@ calendar.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\AppointmentController::calendar
-* @see app/Http/Controllers/AppointmentController.php:149
+* @see app/Http/Controllers/AppointmentController.php:151
 * @route '/appointments/calendar'
 */
 const calendarForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -140,7 +141,7 @@ const calendarForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> =
 
 /**
 * @see \App\Http\Controllers\AppointmentController::calendar
-* @see app/Http/Controllers/AppointmentController.php:149
+* @see app/Http/Controllers/AppointmentController.php:151
 * @route '/appointments/calendar'
 */
 calendarForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -150,7 +151,7 @@ calendarForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => 
 
 /**
 * @see \App\Http\Controllers\AppointmentController::calendar
-* @see app/Http/Controllers/AppointmentController.php:149
+* @see app/Http/Controllers/AppointmentController.php:151
 * @route '/appointments/calendar'
 */
 calendarForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -167,7 +168,7 @@ calendar.form = calendarForm
 
 /**
 * @see \App\Http\Controllers\AppointmentController::create
-* @see app/Http/Controllers/AppointmentController.php:238
+* @see app/Http/Controllers/AppointmentController.php:240
 * @route '/appointments/create'
 */
 export const create = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -182,7 +183,7 @@ create.definition = {
 
 /**
 * @see \App\Http\Controllers\AppointmentController::create
-* @see app/Http/Controllers/AppointmentController.php:238
+* @see app/Http/Controllers/AppointmentController.php:240
 * @route '/appointments/create'
 */
 create.url = (options?: RouteQueryOptions) => {
@@ -191,7 +192,7 @@ create.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\AppointmentController::create
-* @see app/Http/Controllers/AppointmentController.php:238
+* @see app/Http/Controllers/AppointmentController.php:240
 * @route '/appointments/create'
 */
 create.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -201,7 +202,7 @@ create.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\AppointmentController::create
-* @see app/Http/Controllers/AppointmentController.php:238
+* @see app/Http/Controllers/AppointmentController.php:240
 * @route '/appointments/create'
 */
 create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -211,7 +212,7 @@ create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\AppointmentController::create
-* @see app/Http/Controllers/AppointmentController.php:238
+* @see app/Http/Controllers/AppointmentController.php:240
 * @route '/appointments/create'
 */
 const createForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -221,7 +222,7 @@ const createForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => 
 
 /**
 * @see \App\Http\Controllers\AppointmentController::create
-* @see app/Http/Controllers/AppointmentController.php:238
+* @see app/Http/Controllers/AppointmentController.php:240
 * @route '/appointments/create'
 */
 createForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -231,7 +232,7 @@ createForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\AppointmentController::create
-* @see app/Http/Controllers/AppointmentController.php:238
+* @see app/Http/Controllers/AppointmentController.php:240
 * @route '/appointments/create'
 */
 createForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -248,7 +249,7 @@ create.form = createForm
 
 /**
 * @see \App\Http\Controllers\AppointmentController::store
-* @see app/Http/Controllers/AppointmentController.php:259
+* @see app/Http/Controllers/AppointmentController.php:261
 * @route '/appointments'
 */
 export const store = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -263,7 +264,7 @@ store.definition = {
 
 /**
 * @see \App\Http\Controllers\AppointmentController::store
-* @see app/Http/Controllers/AppointmentController.php:259
+* @see app/Http/Controllers/AppointmentController.php:261
 * @route '/appointments'
 */
 store.url = (options?: RouteQueryOptions) => {
@@ -272,7 +273,7 @@ store.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\AppointmentController::store
-* @see app/Http/Controllers/AppointmentController.php:259
+* @see app/Http/Controllers/AppointmentController.php:261
 * @route '/appointments'
 */
 store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -282,7 +283,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\AppointmentController::store
-* @see app/Http/Controllers/AppointmentController.php:259
+* @see app/Http/Controllers/AppointmentController.php:261
 * @route '/appointments'
 */
 const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -292,7 +293,7 @@ const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => 
 
 /**
 * @see \App\Http\Controllers\AppointmentController::store
-* @see app/Http/Controllers/AppointmentController.php:259
+* @see app/Http/Controllers/AppointmentController.php:261
 * @route '/appointments'
 */
 storeForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -304,7 +305,7 @@ store.form = storeForm
 
 /**
 * @see \App\Http\Controllers\AppointmentController::edit
-* @see app/Http/Controllers/AppointmentController.php:274
+* @see app/Http/Controllers/AppointmentController.php:276
 * @route '/appointments/{appointment}/edit'
 */
 export const edit = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -319,7 +320,7 @@ edit.definition = {
 
 /**
 * @see \App\Http\Controllers\AppointmentController::edit
-* @see app/Http/Controllers/AppointmentController.php:274
+* @see app/Http/Controllers/AppointmentController.php:276
 * @route '/appointments/{appointment}/edit'
 */
 edit.url = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -346,7 +347,7 @@ edit.url = (args: { appointment: string | number } | [appointment: string | numb
 
 /**
 * @see \App\Http\Controllers\AppointmentController::edit
-* @see app/Http/Controllers/AppointmentController.php:274
+* @see app/Http/Controllers/AppointmentController.php:276
 * @route '/appointments/{appointment}/edit'
 */
 edit.get = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -356,7 +357,7 @@ edit.get = (args: { appointment: string | number } | [appointment: string | numb
 
 /**
 * @see \App\Http\Controllers\AppointmentController::edit
-* @see app/Http/Controllers/AppointmentController.php:274
+* @see app/Http/Controllers/AppointmentController.php:276
 * @route '/appointments/{appointment}/edit'
 */
 edit.head = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -366,7 +367,7 @@ edit.head = (args: { appointment: string | number } | [appointment: string | num
 
 /**
 * @see \App\Http\Controllers\AppointmentController::edit
-* @see app/Http/Controllers/AppointmentController.php:274
+* @see app/Http/Controllers/AppointmentController.php:276
 * @route '/appointments/{appointment}/edit'
 */
 const editForm = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -376,7 +377,7 @@ const editForm = (args: { appointment: string | number } | [appointment: string 
 
 /**
 * @see \App\Http\Controllers\AppointmentController::edit
-* @see app/Http/Controllers/AppointmentController.php:274
+* @see app/Http/Controllers/AppointmentController.php:276
 * @route '/appointments/{appointment}/edit'
 */
 editForm.get = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -386,7 +387,7 @@ editForm.get = (args: { appointment: string | number } | [appointment: string | 
 
 /**
 * @see \App\Http\Controllers\AppointmentController::edit
-* @see app/Http/Controllers/AppointmentController.php:274
+* @see app/Http/Controllers/AppointmentController.php:276
 * @route '/appointments/{appointment}/edit'
 */
 editForm.head = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -403,7 +404,7 @@ edit.form = editForm
 
 /**
 * @see \App\Http\Controllers\AppointmentController::update
-* @see app/Http/Controllers/AppointmentController.php:367
+* @see app/Http/Controllers/AppointmentController.php:387
 * @route '/appointments/{appointment}'
 */
 export const update = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -418,7 +419,7 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\AppointmentController::update
-* @see app/Http/Controllers/AppointmentController.php:367
+* @see app/Http/Controllers/AppointmentController.php:387
 * @route '/appointments/{appointment}'
 */
 update.url = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -445,7 +446,7 @@ update.url = (args: { appointment: string | number } | [appointment: string | nu
 
 /**
 * @see \App\Http\Controllers\AppointmentController::update
-* @see app/Http/Controllers/AppointmentController.php:367
+* @see app/Http/Controllers/AppointmentController.php:387
 * @route '/appointments/{appointment}'
 */
 update.patch = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -455,7 +456,7 @@ update.patch = (args: { appointment: string | number } | [appointment: string | 
 
 /**
 * @see \App\Http\Controllers\AppointmentController::update
-* @see app/Http/Controllers/AppointmentController.php:367
+* @see app/Http/Controllers/AppointmentController.php:387
 * @route '/appointments/{appointment}'
 */
 const updateForm = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -470,7 +471,7 @@ const updateForm = (args: { appointment: string | number } | [appointment: strin
 
 /**
 * @see \App\Http\Controllers\AppointmentController::update
-* @see app/Http/Controllers/AppointmentController.php:367
+* @see app/Http/Controllers/AppointmentController.php:387
 * @route '/appointments/{appointment}'
 */
 updateForm.patch = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -487,7 +488,7 @@ update.form = updateForm
 
 /**
 * @see \App\Http\Controllers\AppointmentController::cancel
-* @see app/Http/Controllers/AppointmentController.php:380
+* @see app/Http/Controllers/AppointmentController.php:400
 * @route '/appointments/{appointment}/cancel'
 */
 export const cancel = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -502,7 +503,7 @@ cancel.definition = {
 
 /**
 * @see \App\Http\Controllers\AppointmentController::cancel
-* @see app/Http/Controllers/AppointmentController.php:380
+* @see app/Http/Controllers/AppointmentController.php:400
 * @route '/appointments/{appointment}/cancel'
 */
 cancel.url = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -529,7 +530,7 @@ cancel.url = (args: { appointment: string | number } | [appointment: string | nu
 
 /**
 * @see \App\Http\Controllers\AppointmentController::cancel
-* @see app/Http/Controllers/AppointmentController.php:380
+* @see app/Http/Controllers/AppointmentController.php:400
 * @route '/appointments/{appointment}/cancel'
 */
 cancel.post = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -539,7 +540,7 @@ cancel.post = (args: { appointment: string | number } | [appointment: string | n
 
 /**
 * @see \App\Http\Controllers\AppointmentController::cancel
-* @see app/Http/Controllers/AppointmentController.php:380
+* @see app/Http/Controllers/AppointmentController.php:400
 * @route '/appointments/{appointment}/cancel'
 */
 const cancelForm = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -549,7 +550,7 @@ const cancelForm = (args: { appointment: string | number } | [appointment: strin
 
 /**
 * @see \App\Http\Controllers\AppointmentController::cancel
-* @see app/Http/Controllers/AppointmentController.php:380
+* @see app/Http/Controllers/AppointmentController.php:400
 * @route '/appointments/{appointment}/cancel'
 */
 cancelForm.post = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -561,7 +562,7 @@ cancel.form = cancelForm
 
 /**
 * @see \App\Http\Controllers\AppointmentController::reschedule
-* @see app/Http/Controllers/AppointmentController.php:401
+* @see app/Http/Controllers/AppointmentController.php:421
 * @route '/appointments/{appointment}/reschedule'
 */
 export const reschedule = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -576,7 +577,7 @@ reschedule.definition = {
 
 /**
 * @see \App\Http\Controllers\AppointmentController::reschedule
-* @see app/Http/Controllers/AppointmentController.php:401
+* @see app/Http/Controllers/AppointmentController.php:421
 * @route '/appointments/{appointment}/reschedule'
 */
 reschedule.url = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -603,7 +604,7 @@ reschedule.url = (args: { appointment: string | number } | [appointment: string 
 
 /**
 * @see \App\Http\Controllers\AppointmentController::reschedule
-* @see app/Http/Controllers/AppointmentController.php:401
+* @see app/Http/Controllers/AppointmentController.php:421
 * @route '/appointments/{appointment}/reschedule'
 */
 reschedule.post = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -613,7 +614,7 @@ reschedule.post = (args: { appointment: string | number } | [appointment: string
 
 /**
 * @see \App\Http\Controllers\AppointmentController::reschedule
-* @see app/Http/Controllers/AppointmentController.php:401
+* @see app/Http/Controllers/AppointmentController.php:421
 * @route '/appointments/{appointment}/reschedule'
 */
 const rescheduleForm = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -623,7 +624,7 @@ const rescheduleForm = (args: { appointment: string | number } | [appointment: s
 
 /**
 * @see \App\Http\Controllers\AppointmentController::reschedule
-* @see app/Http/Controllers/AppointmentController.php:401
+* @see app/Http/Controllers/AppointmentController.php:421
 * @route '/appointments/{appointment}/reschedule'
 */
 rescheduleForm.post = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -635,7 +636,7 @@ reschedule.form = rescheduleForm
 
 /**
 * @see \App\Http\Controllers\AppointmentController::assign
-* @see app/Http/Controllers/AppointmentController.php:425
+* @see app/Http/Controllers/AppointmentController.php:445
 * @route '/appointments/{appointment}/assign'
 */
 export const assign = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -650,7 +651,7 @@ assign.definition = {
 
 /**
 * @see \App\Http\Controllers\AppointmentController::assign
-* @see app/Http/Controllers/AppointmentController.php:425
+* @see app/Http/Controllers/AppointmentController.php:445
 * @route '/appointments/{appointment}/assign'
 */
 assign.url = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -677,7 +678,7 @@ assign.url = (args: { appointment: string | number } | [appointment: string | nu
 
 /**
 * @see \App\Http\Controllers\AppointmentController::assign
-* @see app/Http/Controllers/AppointmentController.php:425
+* @see app/Http/Controllers/AppointmentController.php:445
 * @route '/appointments/{appointment}/assign'
 */
 assign.post = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -687,7 +688,7 @@ assign.post = (args: { appointment: string | number } | [appointment: string | n
 
 /**
 * @see \App\Http\Controllers\AppointmentController::assign
-* @see app/Http/Controllers/AppointmentController.php:425
+* @see app/Http/Controllers/AppointmentController.php:445
 * @route '/appointments/{appointment}/assign'
 */
 const assignForm = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -697,7 +698,7 @@ const assignForm = (args: { appointment: string | number } | [appointment: strin
 
 /**
 * @see \App\Http\Controllers\AppointmentController::assign
-* @see app/Http/Controllers/AppointmentController.php:425
+* @see app/Http/Controllers/AppointmentController.php:445
 * @route '/appointments/{appointment}/assign'
 */
 assignForm.post = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -709,7 +710,7 @@ assign.form = assignForm
 
 /**
 * @see \App\Http\Controllers\AppointmentController::unassign
-* @see app/Http/Controllers/AppointmentController.php:444
+* @see app/Http/Controllers/AppointmentController.php:464
 * @route '/appointments/{appointment}/assignments/{assignment}'
 */
 export const unassign = (args: { appointment: string | number, assignment: string | number } | [appointment: string | number, assignment: string | number ], options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -724,7 +725,7 @@ unassign.definition = {
 
 /**
 * @see \App\Http\Controllers\AppointmentController::unassign
-* @see app/Http/Controllers/AppointmentController.php:444
+* @see app/Http/Controllers/AppointmentController.php:464
 * @route '/appointments/{appointment}/assignments/{assignment}'
 */
 unassign.url = (args: { appointment: string | number, assignment: string | number } | [appointment: string | number, assignment: string | number ], options?: RouteQueryOptions) => {
@@ -750,7 +751,7 @@ unassign.url = (args: { appointment: string | number, assignment: string | numbe
 
 /**
 * @see \App\Http\Controllers\AppointmentController::unassign
-* @see app/Http/Controllers/AppointmentController.php:444
+* @see app/Http/Controllers/AppointmentController.php:464
 * @route '/appointments/{appointment}/assignments/{assignment}'
 */
 unassign.delete = (args: { appointment: string | number, assignment: string | number } | [appointment: string | number, assignment: string | number ], options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -760,7 +761,7 @@ unassign.delete = (args: { appointment: string | number, assignment: string | nu
 
 /**
 * @see \App\Http\Controllers\AppointmentController::unassign
-* @see app/Http/Controllers/AppointmentController.php:444
+* @see app/Http/Controllers/AppointmentController.php:464
 * @route '/appointments/{appointment}/assignments/{assignment}'
 */
 const unassignForm = (args: { appointment: string | number, assignment: string | number } | [appointment: string | number, assignment: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -775,7 +776,7 @@ const unassignForm = (args: { appointment: string | number, assignment: string |
 
 /**
 * @see \App\Http\Controllers\AppointmentController::unassign
-* @see app/Http/Controllers/AppointmentController.php:444
+* @see app/Http/Controllers/AppointmentController.php:464
 * @route '/appointments/{appointment}/assignments/{assignment}'
 */
 unassignForm.delete = (args: { appointment: string | number, assignment: string | number } | [appointment: string | number, assignment: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -792,7 +793,7 @@ unassign.form = unassignForm
 
 /**
 * @see \App\Http\Controllers\AppointmentController::confirm
-* @see app/Http/Controllers/AppointmentController.php:481
+* @see app/Http/Controllers/AppointmentController.php:501
 * @route '/appointments/{appointment}/confirm'
 */
 export const confirm = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -807,7 +808,7 @@ confirm.definition = {
 
 /**
 * @see \App\Http\Controllers\AppointmentController::confirm
-* @see app/Http/Controllers/AppointmentController.php:481
+* @see app/Http/Controllers/AppointmentController.php:501
 * @route '/appointments/{appointment}/confirm'
 */
 confirm.url = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -834,7 +835,7 @@ confirm.url = (args: { appointment: string | number } | [appointment: string | n
 
 /**
 * @see \App\Http\Controllers\AppointmentController::confirm
-* @see app/Http/Controllers/AppointmentController.php:481
+* @see app/Http/Controllers/AppointmentController.php:501
 * @route '/appointments/{appointment}/confirm'
 */
 confirm.post = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -844,7 +845,7 @@ confirm.post = (args: { appointment: string | number } | [appointment: string | 
 
 /**
 * @see \App\Http\Controllers\AppointmentController::confirm
-* @see app/Http/Controllers/AppointmentController.php:481
+* @see app/Http/Controllers/AppointmentController.php:501
 * @route '/appointments/{appointment}/confirm'
 */
 const confirmForm = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -854,7 +855,7 @@ const confirmForm = (args: { appointment: string | number } | [appointment: stri
 
 /**
 * @see \App\Http\Controllers\AppointmentController::confirm
-* @see app/Http/Controllers/AppointmentController.php:481
+* @see app/Http/Controllers/AppointmentController.php:501
 * @route '/appointments/{appointment}/confirm'
 */
 confirmForm.post = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -866,7 +867,7 @@ confirm.form = confirmForm
 
 /**
 * @see \App\Http\Controllers\AppointmentController::start
-* @see app/Http/Controllers/AppointmentController.php:486
+* @see app/Http/Controllers/AppointmentController.php:506
 * @route '/appointments/{appointment}/start'
 */
 export const start = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -881,7 +882,7 @@ start.definition = {
 
 /**
 * @see \App\Http\Controllers\AppointmentController::start
-* @see app/Http/Controllers/AppointmentController.php:486
+* @see app/Http/Controllers/AppointmentController.php:506
 * @route '/appointments/{appointment}/start'
 */
 start.url = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -908,7 +909,7 @@ start.url = (args: { appointment: string | number } | [appointment: string | num
 
 /**
 * @see \App\Http\Controllers\AppointmentController::start
-* @see app/Http/Controllers/AppointmentController.php:486
+* @see app/Http/Controllers/AppointmentController.php:506
 * @route '/appointments/{appointment}/start'
 */
 start.post = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -918,7 +919,7 @@ start.post = (args: { appointment: string | number } | [appointment: string | nu
 
 /**
 * @see \App\Http\Controllers\AppointmentController::start
-* @see app/Http/Controllers/AppointmentController.php:486
+* @see app/Http/Controllers/AppointmentController.php:506
 * @route '/appointments/{appointment}/start'
 */
 const startForm = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -928,7 +929,7 @@ const startForm = (args: { appointment: string | number } | [appointment: string
 
 /**
 * @see \App\Http\Controllers\AppointmentController::start
-* @see app/Http/Controllers/AppointmentController.php:486
+* @see app/Http/Controllers/AppointmentController.php:506
 * @route '/appointments/{appointment}/start'
 */
 startForm.post = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -940,7 +941,7 @@ start.form = startForm
 
 /**
 * @see \App\Http\Controllers\AppointmentController::complete
-* @see app/Http/Controllers/AppointmentController.php:496
+* @see app/Http/Controllers/AppointmentController.php:516
 * @route '/appointments/{appointment}/complete'
 */
 export const complete = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -955,7 +956,7 @@ complete.definition = {
 
 /**
 * @see \App\Http\Controllers\AppointmentController::complete
-* @see app/Http/Controllers/AppointmentController.php:496
+* @see app/Http/Controllers/AppointmentController.php:516
 * @route '/appointments/{appointment}/complete'
 */
 complete.url = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -982,7 +983,7 @@ complete.url = (args: { appointment: string | number } | [appointment: string | 
 
 /**
 * @see \App\Http\Controllers\AppointmentController::complete
-* @see app/Http/Controllers/AppointmentController.php:496
+* @see app/Http/Controllers/AppointmentController.php:516
 * @route '/appointments/{appointment}/complete'
 */
 complete.post = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -992,7 +993,7 @@ complete.post = (args: { appointment: string | number } | [appointment: string |
 
 /**
 * @see \App\Http\Controllers\AppointmentController::complete
-* @see app/Http/Controllers/AppointmentController.php:496
+* @see app/Http/Controllers/AppointmentController.php:516
 * @route '/appointments/{appointment}/complete'
 */
 const completeForm = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -1002,7 +1003,7 @@ const completeForm = (args: { appointment: string | number } | [appointment: str
 
 /**
 * @see \App\Http\Controllers\AppointmentController::complete
-* @see app/Http/Controllers/AppointmentController.php:496
+* @see app/Http/Controllers/AppointmentController.php:516
 * @route '/appointments/{appointment}/complete'
 */
 completeForm.post = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -1014,7 +1015,7 @@ complete.form = completeForm
 
 /**
 * @see \App\Http\Controllers\AppointmentController::validate
-* @see app/Http/Controllers/AppointmentController.php:521
+* @see app/Http/Controllers/AppointmentController.php:541
 * @route '/appointments/{appointment}/validate'
 */
 export const validate = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -1029,7 +1030,7 @@ validate.definition = {
 
 /**
 * @see \App\Http\Controllers\AppointmentController::validate
-* @see app/Http/Controllers/AppointmentController.php:521
+* @see app/Http/Controllers/AppointmentController.php:541
 * @route '/appointments/{appointment}/validate'
 */
 validate.url = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -1056,7 +1057,7 @@ validate.url = (args: { appointment: string | number } | [appointment: string | 
 
 /**
 * @see \App\Http\Controllers\AppointmentController::validate
-* @see app/Http/Controllers/AppointmentController.php:521
+* @see app/Http/Controllers/AppointmentController.php:541
 * @route '/appointments/{appointment}/validate'
 */
 validate.post = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -1066,7 +1067,7 @@ validate.post = (args: { appointment: string | number } | [appointment: string |
 
 /**
 * @see \App\Http\Controllers\AppointmentController::validate
-* @see app/Http/Controllers/AppointmentController.php:521
+* @see app/Http/Controllers/AppointmentController.php:541
 * @route '/appointments/{appointment}/validate'
 */
 const validateForm = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -1076,7 +1077,7 @@ const validateForm = (args: { appointment: string | number } | [appointment: str
 
 /**
 * @see \App\Http\Controllers\AppointmentController::validate
-* @see app/Http/Controllers/AppointmentController.php:521
+* @see app/Http/Controllers/AppointmentController.php:541
 * @route '/appointments/{appointment}/validate'
 */
 validateForm.post = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -1088,7 +1089,7 @@ validate.form = validateForm
 
 /**
 * @see \App\Http\Controllers\AppointmentController::requestCorrection
-* @see app/Http/Controllers/AppointmentController.php:544
+* @see app/Http/Controllers/AppointmentController.php:564
 * @route '/appointments/{appointment}/request-correction'
 */
 export const requestCorrection = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -1103,7 +1104,7 @@ requestCorrection.definition = {
 
 /**
 * @see \App\Http\Controllers\AppointmentController::requestCorrection
-* @see app/Http/Controllers/AppointmentController.php:544
+* @see app/Http/Controllers/AppointmentController.php:564
 * @route '/appointments/{appointment}/request-correction'
 */
 requestCorrection.url = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -1130,7 +1131,7 @@ requestCorrection.url = (args: { appointment: string | number } | [appointment: 
 
 /**
 * @see \App\Http\Controllers\AppointmentController::requestCorrection
-* @see app/Http/Controllers/AppointmentController.php:544
+* @see app/Http/Controllers/AppointmentController.php:564
 * @route '/appointments/{appointment}/request-correction'
 */
 requestCorrection.post = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -1140,7 +1141,7 @@ requestCorrection.post = (args: { appointment: string | number } | [appointment:
 
 /**
 * @see \App\Http\Controllers\AppointmentController::requestCorrection
-* @see app/Http/Controllers/AppointmentController.php:544
+* @see app/Http/Controllers/AppointmentController.php:564
 * @route '/appointments/{appointment}/request-correction'
 */
 const requestCorrectionForm = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -1150,7 +1151,7 @@ const requestCorrectionForm = (args: { appointment: string | number } | [appoint
 
 /**
 * @see \App\Http\Controllers\AppointmentController::requestCorrection
-* @see app/Http/Controllers/AppointmentController.php:544
+* @see app/Http/Controllers/AppointmentController.php:564
 * @route '/appointments/{appointment}/request-correction'
 */
 requestCorrectionForm.post = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -1162,7 +1163,7 @@ requestCorrection.form = requestCorrectionForm
 
 /**
 * @see \App\Http\Controllers\AppointmentController::noShow
-* @see app/Http/Controllers/AppointmentController.php:567
+* @see app/Http/Controllers/AppointmentController.php:587
 * @route '/appointments/{appointment}/no-show'
 */
 export const noShow = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -1177,7 +1178,7 @@ noShow.definition = {
 
 /**
 * @see \App\Http\Controllers\AppointmentController::noShow
-* @see app/Http/Controllers/AppointmentController.php:567
+* @see app/Http/Controllers/AppointmentController.php:587
 * @route '/appointments/{appointment}/no-show'
 */
 noShow.url = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -1204,7 +1205,7 @@ noShow.url = (args: { appointment: string | number } | [appointment: string | nu
 
 /**
 * @see \App\Http\Controllers\AppointmentController::noShow
-* @see app/Http/Controllers/AppointmentController.php:567
+* @see app/Http/Controllers/AppointmentController.php:587
 * @route '/appointments/{appointment}/no-show'
 */
 noShow.post = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -1214,7 +1215,7 @@ noShow.post = (args: { appointment: string | number } | [appointment: string | n
 
 /**
 * @see \App\Http\Controllers\AppointmentController::noShow
-* @see app/Http/Controllers/AppointmentController.php:567
+* @see app/Http/Controllers/AppointmentController.php:587
 * @route '/appointments/{appointment}/no-show'
 */
 const noShowForm = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -1224,7 +1225,7 @@ const noShowForm = (args: { appointment: string | number } | [appointment: strin
 
 /**
 * @see \App\Http\Controllers\AppointmentController::noShow
-* @see app/Http/Controllers/AppointmentController.php:567
+* @see app/Http/Controllers/AppointmentController.php:587
 * @route '/appointments/{appointment}/no-show'
 */
 noShowForm.post = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -1252,6 +1253,7 @@ const appointments = {
     requestCorrection: Object.assign(requestCorrection, requestCorrection),
     noShow: Object.assign(noShow, noShow),
     internalMessages: Object.assign(internalMessages, internalMessages),
+    messages: Object.assign(messages, messages),
     priceAdjustment: Object.assign(priceAdjustment, priceAdjustment),
     photos: Object.assign(photos, photos),
     reports: Object.assign(reports, reports),

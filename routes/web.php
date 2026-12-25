@@ -214,6 +214,10 @@ Route::middleware(['auth', 'tenant'])->prefix('appointments')->name('appointment
 
     // Lot 5 : messagerie interne à l'équipe (texte et/ou note vocale), jamais exposée au client.
     Route::post('{appointment}/internal-messages', [AppointmentInternalMessageController::class, 'store'])->name('internal-messages.store');
+
+    // Correctif de précision (2026-12-25) : owner/manager répond dans le fil CLIENT existant —
+    // jamais l'employé (voir `AppointmentPolicy::manageClientMessages()`).
+    Route::post('{appointment}/messages', [AppointmentController::class, 'sendMessage'])->name('messages.store');
     Route::get('{appointment}/internal-messages/{message}/voice', [AppointmentInternalMessageController::class, 'showVoice'])->name('internal-messages.voice');
 
     // AJOUT 2 C (ajustement de prix sur place) : proposé par l'employé, validé/corrigé ou refusé

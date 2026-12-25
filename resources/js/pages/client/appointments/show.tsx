@@ -1,4 +1,4 @@
-import { Head, router } from '@inertiajs/react';
+import { Head, router, usePoll } from '@inertiajs/react';
 import {
     CheckCircle2,
     MapPin,
@@ -103,6 +103,10 @@ export default function ClientAppointmentShow({ appointment }: Props) {
     const [reason, setReason] = useState('');
     const [messageBody, setMessageBody] = useState('');
     const [processing, setProcessing] = useState(false);
+
+    // Correctif de précision (2026-12-25) : une réponse de l'équipe ou un changement de statut
+    // doivent apparaître ici sans rechargement manuel.
+    usePoll(15000, { only: ['appointment'] });
 
     const displayStatus = clientDisplayStatus(appointment.status);
     const currentStepIndex = TIMELINE_STEPS.findIndex((step) => step.status === displayStatus);
