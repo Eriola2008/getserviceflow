@@ -10,17 +10,17 @@
 
 ServiceFlow est né d'une démarche volontaire de validation de marché plutôt que d'une idée développée à l'aveugle. Trois candidats ont été comparés avant de choisir un projet :
 
-| Candidat | Positionnement |
-|---|---|
+| Candidat        | Positionnement                                                 |
+| --------------- | -------------------------------------------------------------- |
 | **ServiceFlow** | Gestion des entreprises de services (Field Service Management) |
-| InvoiceFlow | Suivi des factures, impayés et relances |
-| DocumentFlow AI | Automatisation du traitement des documents professionnels |
+| InvoiceFlow     | Suivi des factures, impayés et relances                        |
+| DocumentFlow AI | Automatisation du traitement des documents professionnels      |
 
 La contrainte de départ : démarrer avec un budget quasi nul, sans dépendre d'une intégration de paiement, en construisant progressivement un produit à vocation internationale.
 
 ## 2. Pourquoi ServiceFlow a été choisi
 
-Le marché du *Field Service Management* est déjà validé commercialement (Jobber, Housecall Pro, Zoho FSM, FieldPulse), avec des utilisateurs payants réels et des insatisfactions documentées :
+Le marché du _Field Service Management_ est déjà validé commercialement (Jobber, Housecall Pro, Zoho FSM, FieldPulse), avec des utilisateurs payants réels et des insatisfactions documentées :
 
 - Prix qui augmente fortement avec le nombre d'utilisateurs.
 - Fonctionnalités supplémentaires payantes rendant le budget imprévisible.
@@ -43,6 +43,7 @@ Plutôt que de concurrencer frontalement ces acteurs généralistes, le choix st
 Une limite de cette étude doit être rappelée explicitement : les données de marché exploitées sont majoritairement nord-américaines. Elles ne prouvent pas qu'une petite entreprise de nettoyage locale achètera le produit. La validation réelle (Phase 0 du plan de développement, voir `01_MVP_SPECIFICATIONS.md`) reste nécessaire avant tout engagement commercial.
 
 ServiceFlow **n'est pas** :
+
 - Un ERP généraliste (pas de gestion de stock, fournisseurs, achats, RH ou projets — une dérive de périmètre dans ce sens a été identifiée et explicitement rejetée lors de l'arbitrage architectural, voir `archive/08_DATABASE_SCHEMA_erp_scope_rejected.md`).
 - Un outil de comptabilité complète.
 - Une solution de paiement en ligne dès sa première version.

@@ -2,6 +2,7 @@ export type AppointmentStatusValue =
     | 'scheduled'
     | 'confirmed'
     | 'in_progress'
+    | 'awaiting_validation'
     | 'completed'
     | 'cancelled'
     | 'no_show';
@@ -30,6 +31,8 @@ export type AppointmentStatusHistoryEntry = {
     } | null;
 };
 
+export type PriceAdjustmentStatusValue = 'pending' | 'approved' | 'declined';
+
 export type Appointment = {
     id: number;
     organization_id: number;
@@ -42,11 +45,17 @@ export type Appointment = {
     unit_price: string;
     tax_rate: string;
     currency: string;
+    payment_collection_method: 'cash_to_employee' | 'pay_directly' | null;
     scheduled_start_at: string;
     scheduled_end_at: string;
     started_at: string | null;
     completed_at: string | null;
     actual_duration_minutes: number | null;
+    adjusted_price: string | null;
+    adjustment_reason: string | null;
+    price_adjustment_status: PriceAdjustmentStatusValue | null;
+    price_adjustment_decline_reason: string | null;
+    price_adjusted_by: { id: number; name: string } | null;
     status: AppointmentStatusValue;
     cancellation_reason: string | null;
     rescheduled_to_appointment_id: number | null;
@@ -59,6 +68,8 @@ export type Appointment = {
     status_history?: AppointmentStatusHistoryEntry[];
     photos?: AppointmentPhoto[];
     reports?: AppointmentReport[];
+    messages?: AppointmentClientMessage[];
+    internal_messages?: AppointmentInternalMessage[];
     can: {
         update: boolean;
         cancel: boolean;
@@ -67,10 +78,35 @@ export type Appointment = {
         confirm: boolean;
         start: boolean;
         complete: boolean;
+        validate: boolean;
+        requestCorrection: boolean;
         noShow: boolean;
         managePhotos: boolean;
         submitReport: boolean;
+        proposePriceAdjustment: boolean;
+        reviewPriceAdjustment: boolean;
+        postInternalMessage: boolean;
+        manageClientMessages: boolean;
     };
+};
+
+export type AppointmentClientMessage = {
+    id: number;
+    author_type: 'customer' | 'owner';
+    author_name: string;
+    body: string;
+    created_at: string;
+};
+
+export type AppointmentInternalMessage = {
+    id: number;
+    author_name: string;
+    is_mine: boolean;
+    body: string | null;
+    has_voice_note: boolean;
+    voice_duration_seconds: number | null;
+    voice_url: string | null;
+    created_at: string;
 };
 
 /**

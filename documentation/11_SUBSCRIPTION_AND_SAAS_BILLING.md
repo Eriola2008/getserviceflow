@@ -6,7 +6,7 @@
 
 ---
 
-*(Contenu source — ancien identifiant de document : 16 — SUBSCRIPTION_AND_SAAS_BILLING_SPECIFICATIONS)*
+_(Contenu source — ancien identifiant de document : 16 — SUBSCRIPTION_AND_SAAS_BILLING_SPECIFICATIONS)_
 
 **Projet :** ServiceFlow  
 **Type :** Spécifications fonctionnelles et techniques  
@@ -122,26 +122,26 @@ ServiceFlow utilisera initialement quatre formules commerciales.
 
 Les tarifs ci-dessous constituent une proposition de lancement. Ils devront être configurables depuis le Super Admin.
 
-| Fonctionnalités | Starter | Pro | Business | Enterprise |
-|---|---:|---:|---:|---:|
-| Prix mensuel | 5 000 FCFA | 10 000 FCFA | 20 000 FCFA | Sur devis |
-| Prix annuel | 50 000 FCFA | 100 000 FCFA | 200 000 FCFA | Sur devis |
-| Utilisateurs | 2 | 5 | 15 | Personnalisé |
-| Rendez-vous | 200/mois | Illimités | Illimités | Illimités |
-| Clients | 300 | Illimités | Illimités | Illimités |
-| Services | 10 | Illimités | Illimités | Illimités |
-| Personnel | 2 | 5 | 15 | Personnalisé |
-| Gestion des rendez-vous | Oui | Oui | Oui | Oui |
-| Gestion des clients | Oui | Oui | Oui | Oui |
-| Devis | Oui | Oui | Oui | Oui |
-| Factures | Oui | Oui | Oui | Oui |
-| Dépenses | Non | Oui | Oui | Oui |
-| Rapports avancés | Non | Oui | Oui | Oui |
-| Notifications SMS | Non | En option | Incluses selon quota | Personnalisées |
-| Notifications WhatsApp | Non | En option | En option | Personnalisées |
-| API | Non | Non | Limitée | Complète |
-| Multi-sites | Non | Non | Oui | Oui |
-| Support | Standard | Prioritaire | Prioritaire | Dédié |
+| Fonctionnalités         |     Starter |          Pro |             Business |     Enterprise |
+| ----------------------- | ----------: | -----------: | -------------------: | -------------: |
+| Prix mensuel            |  5 000 FCFA |  10 000 FCFA |          20 000 FCFA |      Sur devis |
+| Prix annuel             | 50 000 FCFA | 100 000 FCFA |         200 000 FCFA |      Sur devis |
+| Utilisateurs            |           2 |            5 |                   15 |   Personnalisé |
+| Rendez-vous             |    200/mois |    Illimités |            Illimités |      Illimités |
+| Clients                 |         300 |    Illimités |            Illimités |      Illimités |
+| Services                |          10 |    Illimités |            Illimités |      Illimités |
+| Personnel               |           2 |            5 |                   15 |   Personnalisé |
+| Gestion des rendez-vous |         Oui |          Oui |                  Oui |            Oui |
+| Gestion des clients     |         Oui |          Oui |                  Oui |            Oui |
+| Devis                   |         Oui |          Oui |                  Oui |            Oui |
+| Factures                |         Oui |          Oui |                  Oui |            Oui |
+| Dépenses                |         Non |          Oui |                  Oui |            Oui |
+| Rapports avancés        |         Non |          Oui |                  Oui |            Oui |
+| Notifications SMS       |         Non |    En option | Incluses selon quota | Personnalisées |
+| Notifications WhatsApp  |         Non |    En option |            En option | Personnalisées |
+| API                     |         Non |          Non |              Limitée |       Complète |
+| Multi-sites             |         Non |          Non |                  Oui |            Oui |
+| Support                 |    Standard |  Prioritaire |          Prioritaire |          Dédié |
 
 ### 3.1 Règles importantes
 
@@ -182,22 +182,22 @@ Exemple :
 
 ```json
 {
-  "plan": "starter",
-  "features": {
-    "appointments": true,
-    "customers": true,
-    "invoices": true,
-    "expenses": false,
-    "advanced_reports": false,
-    "api_access": false
-  },
-  "limits": {
-    "users": 2,
-    "appointments_per_month": 200,
-    "customers": 300,
-    "services": 10,
-    "staff": 2
-  }
+    "plan": "starter",
+    "features": {
+        "appointments": true,
+        "customers": true,
+        "invoices": true,
+        "expenses": false,
+        "advanced_reports": false,
+        "api_access": false
+    },
+    "limits": {
+        "users": 2,
+        "appointments_per_month": 200,
+        "customers": 300,
+        "services": 10,
+        "staff": 2
+    }
 }
 ```
 
@@ -263,16 +263,16 @@ Le système crée :
 
 Les statuts suivants sont recommandés :
 
-| Statut | Signification |
-|---|---|
-| trialing | Période d'essai |
-| active | Abonnement actif |
-| past_due | Paiement en retard |
-| suspended | Accès suspendu |
-| canceled | Abonnement résilié |
-| expired | Abonnement expiré |
-| incomplete | Paiement initial non terminé |
-| unpaid | Paiement définitivement échoué |
+| Statut     | Signification                  |
+| ---------- | ------------------------------ |
+| trialing   | Période d'essai                |
+| active     | Abonnement actif               |
+| past_due   | Paiement en retard             |
+| suspended  | Accès suspendu                 |
+| canceled   | Abonnement résilié             |
+| expired    | Abonnement expiré              |
+| incomplete | Paiement initial non terminé   |
+| unpaid     | Paiement définitivement échoué |
 
 Les transitions doivent être contrôlées par le Subscription Engine.
 
@@ -340,13 +340,13 @@ Le Super Admin pourra modifier cette durée.
 
 Notifications recommandées :
 
-| Moment | Notification |
-|---|---|
-| Début | Confirmation de l'essai |
-| J-7 | Rappel |
-| J-3 | Rappel |
-| J-1 | Dernier rappel |
-| Expiration | Fin de l'essai |
+| Moment     | Notification            |
+| ---------- | ----------------------- |
+| Début      | Confirmation de l'essai |
+| J-7        | Rappel                  |
+| J-3        | Rappel                  |
+| J-1        | Dernier rappel          |
+| Expiration | Fin de l'essai          |
 
 Le système doit empêcher les abus évidents, notamment la création répétée de comptes pour bénéficier indéfiniment des essais gratuits.
 
@@ -436,14 +436,14 @@ Une facture doit contenir :
 
 ## 8.2 Statuts
 
-| Statut | Description |
-|---|---|
-| draft | Brouillon |
-| open | En attente de paiement |
-| paid | Payée |
-| overdue | En retard |
-| void | Annulée |
-| refunded | Remboursée |
+| Statut   | Description            |
+| -------- | ---------------------- |
+| draft    | Brouillon              |
+| open     | En attente de paiement |
+| paid     | Payée                  |
+| overdue  | En retard              |
+| void     | Annulée                |
+| refunded | Remboursée             |
 
 ## 8.3 Numérotation
 
@@ -559,13 +559,13 @@ Un paiement peut échouer pour plusieurs raisons :
 
 Configuration initiale proposée :
 
-| Tentative | Moment |
-|---|---|
-| Première | Jour de l'échéance |
-| Deuxième | J+1 |
-| Troisième | J+3 |
-| Quatrième | J+5 |
-| Dernière | J+7 |
+| Tentative | Moment             |
+| --------- | ------------------ |
+| Première  | Jour de l'échéance |
+| Deuxième  | J+1                |
+| Troisième | J+3                |
+| Quatrième | J+5                |
+| Dernière  | J+7                |
 
 Cette politique doit être configurable.
 
@@ -784,15 +784,15 @@ ServiceFlow doit pouvoir vendre des fonctionnalités additionnelles.
 
 Exemples :
 
-| Option | Modèle de facturation |
-|---|---|
-| SMS supplémentaires | Par volume |
-| Notifications WhatsApp | Par volume ou forfait |
-| Utilisateur supplémentaire | Mensuel |
-| Site supplémentaire | Mensuel |
-| Stockage supplémentaire | Mensuel |
-| API avancée | Mensuel |
-| Rapports avancés | Mensuel |
+| Option                     | Modèle de facturation |
+| -------------------------- | --------------------- |
+| SMS supplémentaires        | Par volume            |
+| Notifications WhatsApp     | Par volume ou forfait |
+| Utilisateur supplémentaire | Mensuel               |
+| Site supplémentaire        | Mensuel               |
+| Stockage supplémentaire    | Mensuel               |
+| API avancée                | Mensuel               |
+| Rapports avancés           | Mensuel               |
 
 Ces options doivent être gérées par un système d'Add-ons.
 
@@ -1029,19 +1029,19 @@ Canaux :
 
 Événements déclencheurs :
 
-| Événement | Notification |
-|---|---|
+| Événement           | Notification |
+| ------------------- | ------------ |
 | Création abonnement | Confirmation |
-| Début essai | Bienvenue |
-| Fin essai proche | Rappel |
-| Paiement réussi | Reçu |
-| Paiement échoué | Alerte |
-| Échéance proche | Rappel |
-| Suspension | Alerte |
-| Réactivation | Confirmation |
-| Changement formule | Confirmation |
-| Résiliation | Confirmation |
-| Remboursement | Confirmation |
+| Début essai         | Bienvenue    |
+| Fin essai proche    | Rappel       |
+| Paiement réussi     | Reçu         |
+| Paiement échoué     | Alerte       |
+| Échéance proche     | Rappel       |
+| Suspension          | Alerte       |
+| Réactivation        | Confirmation |
+| Changement formule  | Confirmation |
+| Résiliation         | Confirmation |
+| Remboursement       | Confirmation |
 
 Les notifications commerciales doivent pouvoir être configurées indépendamment des notifications financières essentielles.
 
@@ -1053,92 +1053,92 @@ Les tables suivantes doivent être créées dans la base centrale de ServiceFlow
 
 ## 23.1 Table `subscription_plans`
 
-| Colonne | Type |
-|---|---|
-| id | BIGINT |
-| name | VARCHAR |
-| slug | VARCHAR |
-| description | TEXT |
-| is_active | BOOLEAN |
-| is_public | BOOLEAN |
-| sort_order | INTEGER |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| Colonne     | Type      |
+| ----------- | --------- |
+| id          | BIGINT    |
+| name        | VARCHAR   |
+| slug        | VARCHAR   |
+| description | TEXT      |
+| is_active   | BOOLEAN   |
+| is_public   | BOOLEAN   |
+| sort_order  | INTEGER   |
+| created_at  | TIMESTAMP |
+| updated_at  | TIMESTAMP |
 
 ## 23.2 Table `subscription_plan_versions`
 
-| Colonne | Type |
-|---|---|
-| id | BIGINT |
-| plan_id | BIGINT |
-| version | INTEGER |
-| monthly_price | DECIMAL |
-| yearly_price | DECIMAL |
-| currency | VARCHAR(3) |
-| features | JSON |
-| limits | JSON |
-| effective_from | TIMESTAMP |
+| Colonne         | Type           |
+| --------------- | -------------- |
+| id              | BIGINT         |
+| plan_id         | BIGINT         |
+| version         | INTEGER        |
+| monthly_price   | DECIMAL        |
+| yearly_price    | DECIMAL        |
+| currency        | VARCHAR(3)     |
+| features        | JSON           |
+| limits          | JSON           |
+| effective_from  | TIMESTAMP      |
 | effective_until | TIMESTAMP NULL |
-| created_at | TIMESTAMP |
+| created_at      | TIMESTAMP      |
 
 Cette table conserve l'historique des conditions commerciales.
 
 ## 23.3 Table `subscriptions`
 
-| Colonne | Type |
-|---|---|
-| id | BIGINT |
-| organization_id | BIGINT |
-| plan_id | BIGINT |
-| plan_version_id | BIGINT |
-| status | VARCHAR |
-| billing_interval | VARCHAR |
-| currency | VARCHAR(3) |
-| amount | DECIMAL |
-| trial_starts_at | TIMESTAMP NULL |
-| trial_ends_at | TIMESTAMP NULL |
-| current_period_start | TIMESTAMP |
-| current_period_end | TIMESTAMP |
-| next_billing_at | TIMESTAMP NULL |
-| cancel_at_period_end | BOOLEAN |
-| canceled_at | TIMESTAMP NULL |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| Colonne              | Type           |
+| -------------------- | -------------- |
+| id                   | BIGINT         |
+| organization_id      | BIGINT         |
+| plan_id              | BIGINT         |
+| plan_version_id      | BIGINT         |
+| status               | VARCHAR        |
+| billing_interval     | VARCHAR        |
+| currency             | VARCHAR(3)     |
+| amount               | DECIMAL        |
+| trial_starts_at      | TIMESTAMP NULL |
+| trial_ends_at        | TIMESTAMP NULL |
+| current_period_start | TIMESTAMP      |
+| current_period_end   | TIMESTAMP      |
+| next_billing_at      | TIMESTAMP NULL |
+| cancel_at_period_end | BOOLEAN        |
+| canceled_at          | TIMESTAMP NULL |
+| created_at           | TIMESTAMP      |
+| updated_at           | TIMESTAMP      |
 
 ## 23.4 Table `subscription_invoices`
 
-| Colonne | Type |
-|---|---|
-| id | BIGINT |
-| organization_id | BIGINT |
-| subscription_id | BIGINT |
-| invoice_number | VARCHAR |
-| subtotal | DECIMAL |
-| discount_amount | DECIMAL |
-| tax_amount | DECIMAL |
-| total | DECIMAL |
-| currency | VARCHAR(3) |
-| status | VARCHAR |
-| issued_at | TIMESTAMP |
-| due_at | TIMESTAMP |
-| paid_at | TIMESTAMP NULL |
-| created_at | TIMESTAMP |
+| Colonne         | Type           |
+| --------------- | -------------- |
+| id              | BIGINT         |
+| organization_id | BIGINT         |
+| subscription_id | BIGINT         |
+| invoice_number  | VARCHAR        |
+| subtotal        | DECIMAL        |
+| discount_amount | DECIMAL        |
+| tax_amount      | DECIMAL        |
+| total           | DECIMAL        |
+| currency        | VARCHAR(3)     |
+| status          | VARCHAR        |
+| issued_at       | TIMESTAMP      |
+| due_at          | TIMESTAMP      |
+| paid_at         | TIMESTAMP NULL |
+| created_at      | TIMESTAMP      |
 
 ## 23.5 Table `subscription_payments`
 
-| Colonne | Type |
-|---|---|
-| id | BIGINT |
-| organization_id | BIGINT |
-| invoice_id | BIGINT |
-| subscription_id | BIGINT |
-| gateway | VARCHAR |
-| gateway_reference | VARCHAR |
-| amount | DECIMAL |
-| currency | VARCHAR(3) |
-| status | VARCHAR |
-| paid_at | TIMESTAMP NULL |
-| created_at | TIMESTAMP |
+| Colonne           | Type           |
+| ----------------- | -------------- |
+| id                | BIGINT         |
+| organization_id   | BIGINT         |
+| invoice_id        | BIGINT         |
+| subscription_id   | BIGINT         |
+| gateway           | VARCHAR        |
+| gateway_reference | VARCHAR        |
+| amount            | DECIMAL        |
+| currency          | VARCHAR(3)     |
+| status            | VARCHAR        |
+| paid_at           | TIMESTAMP NULL |
+| created_at        | TIMESTAMP      |
 
 ## 23.6 Table `subscription_payment_attempts`
 
@@ -1414,14 +1414,14 @@ Les webhooks doivent être isolés des routes API destinées aux utilisateurs.
 
 Les rôles suivants doivent être pris en charge :
 
-| Rôle | Autorisations |
-|---|---|
-| Super Admin | Contrôle global |
-| Billing Admin | Gestion financière SaaS |
-| Support Admin | Consultation et assistance |
-| Company Owner | Gestion de son abonnement |
-| Company Admin | Consultation selon permissions |
-| Company User | Aucun contrôle financier global |
+| Rôle          | Autorisations                   |
+| ------------- | ------------------------------- |
+| Super Admin   | Contrôle global                 |
+| Billing Admin | Gestion financière SaaS         |
+| Support Admin | Consultation et assistance      |
+| Company Owner | Gestion de son abonnement       |
+| Company Admin | Consultation selon permissions  |
+| Company User  | Aucun contrôle financier global |
 
 ## Règles obligatoires
 
@@ -1463,18 +1463,18 @@ Ce journal permettra de suivre les encaissements, remboursements, avoirs et ajus
 
 Les traitements suivants doivent être exécutés en arrière-plan.
 
-| Job | Fonction |
-|---|---|
-| ProcessSubscriptionRenewals | Renouvellements |
-| GenerateSubscriptionInvoices | Factures récurrentes |
-| ProcessFailedPayments | Nouvelles tentatives |
-| ExpireTrials | Expiration des essais |
-| SuspendOverdueSubscriptions | Suspensions |
-| ReactivatePaidSubscriptions | Réactivations |
-| CalculateSubscriptionUsage | Quotas |
-| SendBillingNotifications | Notifications |
-| ReconcileGatewayPayments | Rapprochement |
-| CalculateSaaSMetrics | Statistiques |
+| Job                          | Fonction              |
+| ---------------------------- | --------------------- |
+| ProcessSubscriptionRenewals  | Renouvellements       |
+| GenerateSubscriptionInvoices | Factures récurrentes  |
+| ProcessFailedPayments        | Nouvelles tentatives  |
+| ExpireTrials                 | Expiration des essais |
+| SuspendOverdueSubscriptions  | Suspensions           |
+| ReactivatePaidSubscriptions  | Réactivations         |
+| CalculateSubscriptionUsage   | Quotas                |
+| SendBillingNotifications     | Notifications         |
+| ReconcileGatewayPayments     | Rapprochement         |
+| CalculateSaaSMetrics         | Statistiques          |
 
 Les jobs doivent utiliser les files d'attente Laravel.
 
@@ -1641,26 +1641,26 @@ Le module sera considéré comme fonctionnel lorsque :
 
 Les décisions suivantes constituent les règles de référence pour le développement.
 
-| Élément | Décision |
-|---|---|
-| Modèle économique | SaaS par abonnement |
-| Formules | Starter, Pro, Business, Enterprise |
-| Périodicité | Mensuelle et annuelle |
-| Essai gratuit | 14 jours configurables |
-| Gestion abonnements | Laravel central |
-| Contrôle des fonctionnalités | Entitlements Engine |
-| Paiements | Adaptateurs indépendants |
-| Factures | Génération Laravel |
-| Renouvellements | Automatiques si le fournisseur le permet |
-| Relances | Automatisées |
-| Suspension | Automatique selon règles |
-| Réactivation | Automatique après vérification |
-| Coupons | Pris en charge |
-| Add-ons | Pris en charge |
-| Statistiques | MRR, ARR, Churn, ARPU, LTV |
-| Interface | PWA |
-| Administration | Super Admin |
-| Isolation financière | Obligatoire |
+| Élément                      | Décision                                 |
+| ---------------------------- | ---------------------------------------- |
+| Modèle économique            | SaaS par abonnement                      |
+| Formules                     | Starter, Pro, Business, Enterprise       |
+| Périodicité                  | Mensuelle et annuelle                    |
+| Essai gratuit                | 14 jours configurables                   |
+| Gestion abonnements          | Laravel central                          |
+| Contrôle des fonctionnalités | Entitlements Engine                      |
+| Paiements                    | Adaptateurs indépendants                 |
+| Factures                     | Génération Laravel                       |
+| Renouvellements              | Automatiques si le fournisseur le permet |
+| Relances                     | Automatisées                             |
+| Suspension                   | Automatique selon règles                 |
+| Réactivation                 | Automatique après vérification           |
+| Coupons                      | Pris en charge                           |
+| Add-ons                      | Pris en charge                           |
+| Statistiques                 | MRR, ARR, Churn, ARPU, LTV               |
+| Interface                    | PWA                                      |
+| Administration               | Super Admin                              |
+| Isolation financière         | Obligatoire                              |
 
 ---
 
@@ -1734,4 +1734,3 @@ L'architecture proposée permet également d'ajouter ultérieurement :
 Nous avons maintenant défini 16 grands documents de référence pour ServiceFlow.
 
 Je recommande de préparer :
-

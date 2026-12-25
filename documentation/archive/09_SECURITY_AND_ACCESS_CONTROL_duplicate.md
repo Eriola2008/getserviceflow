@@ -1260,16 +1260,16 @@ Chaque module de ServiceFlow doit respecter les règles de permissions.
 
 Exemples :
 
-| Module | Permission | Contrôle |
-|---|---|---|
-| Clients | customers.view | Consulter les clients autorisés |
-| Clients | customers.create | Créer un client |
-| Factures | invoices.create | Créer une facture |
-| Factures | invoices.validate | Valider une facture |
-| Employés | employees.manage | Gérer les employés |
-| Stock | inventory.update | Modifier le stock |
-| Rapports | reports.export | Exporter les rapports |
-| Paramètres | settings.update | Modifier les paramètres |
+| Module     | Permission        | Contrôle                        |
+| ---------- | ----------------- | ------------------------------- |
+| Clients    | customers.view    | Consulter les clients autorisés |
+| Clients    | customers.create  | Créer un client                 |
+| Factures   | invoices.create   | Créer une facture               |
+| Factures   | invoices.validate | Valider une facture             |
+| Employés   | employees.manage  | Gérer les employés              |
+| Stock      | inventory.update  | Modifier le stock               |
+| Rapports   | reports.export    | Exporter les rapports           |
+| Paramètres | settings.update   | Modifier les paramètres         |
 
 La visibilité d'un menu ne constitue jamais une autorisation de sécurité.
 
@@ -1281,22 +1281,22 @@ Laravel devra utiliser les composants adaptés à la sécurité.
 
 Technologies et mécanismes recommandés :
 
-| Fonction | Solution |
-|---|---|
-| Authentification | Laravel Fortify ou mécanisme équivalent |
-| API Authentication | Laravel Sanctum |
-| Hashage | Argon2id |
-| Autorisations | Policies et Gates |
-| RBAC | Spatie Laravel Permission ou solution équivalente |
-| Validation | Laravel Form Requests |
-| Protection CSRF | Middleware Laravel |
-| Sessions | Laravel Session |
-| Limitation des requêtes | Laravel Rate Limiting |
-| Chiffrement | Laravel Encryption |
-| Journalisation | Laravel Logging |
-| Audit | Système d'audit dédié |
-| File uploads | Validation Laravel |
-| Gestion des secrets | Variables d'environnement et gestionnaire de secrets |
+| Fonction                | Solution                                             |
+| ----------------------- | ---------------------------------------------------- |
+| Authentification        | Laravel Fortify ou mécanisme équivalent              |
+| API Authentication      | Laravel Sanctum                                      |
+| Hashage                 | Argon2id                                             |
+| Autorisations           | Policies et Gates                                    |
+| RBAC                    | Spatie Laravel Permission ou solution équivalente    |
+| Validation              | Laravel Form Requests                                |
+| Protection CSRF         | Middleware Laravel                                   |
+| Sessions                | Laravel Session                                      |
+| Limitation des requêtes | Laravel Rate Limiting                                |
+| Chiffrement             | Laravel Encryption                                   |
+| Journalisation          | Laravel Logging                                      |
+| Audit                   | Système d'audit dédié                                |
+| File uploads            | Validation Laravel                                   |
+| Gestion des secrets     | Variables d'environnement et gestionnaire de secrets |
 
 Le choix des packages devra tenir compte de leur maintenance, de leur compatibilité et de leur sécurité.
 
@@ -1307,32 +1307,32 @@ Le backend devra intégrer des composants dédiés.
 Structure indicative :
 
 app/
-  Security/
-    Authentication/
-    Authorization/
-    Tenant/
-    Audit/
-    Monitoring/
-    IncidentManagement/
-    Encryption/
+Security/
+Authentication/
+Authorization/
+Tenant/
+Audit/
+Monitoring/
+IncidentManagement/
+Encryption/
 
 app/
-  Http/
-    Middleware/
-      Authenticate.php
-      EnsureTenant.php
-      CheckPermission.php
-      SecurityHeaders.php
+Http/
+Middleware/
+Authenticate.php
+EnsureTenant.php
+CheckPermission.php
+SecurityHeaders.php
 
 app/
-  Policies/
+Policies/
 
 app/
-  Services/
-    SecurityService.php
-    SessionSecurityService.php
-    AuditService.php
-    TenantSecurityService.php
+Services/
+SecurityService.php
+SessionSecurityService.php
+AuditService.php
+TenantSecurityService.php
 
 Cette organisation est indicative et pourra être adaptée à l'architecture Laravel retenue.
 
@@ -1406,18 +1406,18 @@ Les informations secrètes et les données d'authentification devront être prot
 
 # 32. MATRICE DES RESPONSABILITÉS
 
-| Fonction | Utilisateur | Admin entreprise | Super Admin |
-|---|---|---|---|
-| Modifier son profil | Oui | Oui | Oui |
-| Changer son mot de passe | Oui | Oui | Oui |
-| Consulter ses sessions | Oui | Oui | Oui |
-| Gérer les utilisateurs de son entreprise | Non | Oui | Selon autorisation |
-| Gérer les rôles de son entreprise | Non | Oui | Selon autorisation |
-| Consulter les données de son entreprise | Selon permissions | Selon permissions | Selon autorisation |
-| Gérer les abonnements | Non | Selon permissions | Oui |
-| Gérer les entreprises | Non | Non | Oui |
-| Gérer les paramètres globaux | Non | Non | Oui |
-| Consulter les audits globaux | Non | Non | Oui, selon autorisation |
+| Fonction                                 | Utilisateur       | Admin entreprise  | Super Admin             |
+| ---------------------------------------- | ----------------- | ----------------- | ----------------------- |
+| Modifier son profil                      | Oui               | Oui               | Oui                     |
+| Changer son mot de passe                 | Oui               | Oui               | Oui                     |
+| Consulter ses sessions                   | Oui               | Oui               | Oui                     |
+| Gérer les utilisateurs de son entreprise | Non               | Oui               | Selon autorisation      |
+| Gérer les rôles de son entreprise        | Non               | Oui               | Selon autorisation      |
+| Consulter les données de son entreprise  | Selon permissions | Selon permissions | Selon autorisation      |
+| Gérer les abonnements                    | Non               | Selon permissions | Oui                     |
+| Gérer les entreprises                    | Non               | Non               | Oui                     |
+| Gérer les paramètres globaux             | Non               | Non               | Oui                     |
+| Consulter les audits globaux             | Non               | Non               | Oui, selon autorisation |
 
 Cette matrice constitue une base. Les permissions granulaires restent prioritaires.
 
@@ -1485,12 +1485,12 @@ Chaque vulnérabilité identifiée doit être enregistrée et classée.
 
 Classification recommandée :
 
-| Niveau | Priorité de traitement |
-|---|---|
-| Critique | Immédiate |
-| Élevée | Très urgente |
-| Moyenne | Planifiée rapidement |
-| Faible | Selon le calendrier de maintenance |
+| Niveau   | Priorité de traitement             |
+| -------- | ---------------------------------- |
+| Critique | Immédiate                          |
+| Élevée   | Très urgente                       |
+| Moyenne  | Planifiée rapidement               |
+| Faible   | Selon le calendrier de maintenance |
 
 Les délais exacts devront être définis dans les procédures opérationnelles.
 
@@ -1587,4 +1587,3 @@ Le document 20 complète un ensemble particulièrement important : l'architectur
 ## Prochaine étape recommandée
 
 Je recommande de préparer :
-

@@ -23,7 +23,10 @@ const LOCALE_BY_CURRENCY: Record<string, string> = {
 
 const DEFAULT_LOCALE = 'en-US';
 
-export function formatMoney(amount: string | number, currencyCode: string): string {
+export function formatMoney(
+    amount: string | number,
+    currencyCode: string,
+): string {
     const locale = LOCALE_BY_CURRENCY[currencyCode] ?? DEFAULT_LOCALE;
 
     return new Intl.NumberFormat(locale, {

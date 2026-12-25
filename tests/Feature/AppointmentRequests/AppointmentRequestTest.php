@@ -8,8 +8,9 @@ use App\Models\Organization;
 use App\Models\OrganizationMember;
 use App\Models\Service;
 use App\Models\User;
-use App\Notifications\JobRequestApprovedNotification;
+use App\Notifications\JobOfferRespondedNotification;
 use App\Notifications\JobRequestDeclinedNotification;
+use App\Notifications\JobRequestPriceOfferedNotification;
 use App\Notifications\NewJobRequestNotification;
 use App\Support\TenantContext;
 use Illuminate\Support\Facades\Notification;
@@ -19,7 +20,7 @@ function makeOrgOwnerCustomerAndService(): array
     $organization = Organization::factory()->create();
     $owner = User::factory()->create(['email_verified_at' => now()]);
 
-    OrganizationMember::factory()->create([
+    $ownerMembership = OrganizationMember::factory()->create([
         'organization_id' => $organization->id,
         'user_id' => $owner->id,
         'role' => OrganizationRole::Owner,
@@ -32,11 +33,29 @@ function makeOrgOwnerCustomerAndService(): array
 
     $service = Service::factory()->create(['organization_id' => $organization->id]);
 
-    return [$organization, $owner, $customer, $service];
+    return [$organization, $owner, $customer, $service, $ownerMembership];
 }
 
 afterEach(function () {
     app(TenantContext::class)->markUnresolved();
+});
+
+it('lets a customer request a job with a free-text title and no catalog service', function () {
+    Notification::fake();
+    [, $owner, $customer] = makeOrgOwnerCustomerAndService();
+
+    $this->actingAs($customer, 'customer')->post(route('client.appointment-requests.store'), [
+        'title' => 'Fix a leaking kitchen faucet',
+        'payment_collection_method' => 'pay_directly',
+    ])->assertRedirect(route('client.appointments.index'));
+
+    $appointmentRequest = AppointmentRequest::where('customer_id', $customer->id)->sole();
+
+    expect($appointmentRequest->title)->toBe('Fix a leaking kitchen faucet')
+        ->and($appointmentRequest->service_id)->toBeNull()
+        ->and($appointmentRequest->status->value)->toBe('pending');
+
+    Notification::assertSentTo($owner, NewJobRequestNotification::class);
 });
 
 it('lets a customer request a job for a service visible to all customers', function () {
@@ -44,9 +63,11 @@ it('lets a customer request a job for a service visible to all customers', funct
     [, $owner, $customer, $service] = makeOrgOwnerCustomerAndService();
 
     $this->actingAs($customer, 'customer')->post(route('client.appointment-requests.store'), [
+        'title' => 'Routine service',
         'service_id' => $service->id,
         'requested_start_at' => now()->addDays(3)->toDateTimeString(),
         'notes' => 'Prefer the morning',
+        'payment_collection_method' => 'cash_to_employee',
     ])->assertRedirect(route('client.appointments.index'));
 
     expect(AppointmentRequest::where('customer_id', $customer->id)->where('service_id', $service->id)->exists())->toBeTrue();
@@ -60,40 +81,140 @@ it('blocks a customer from requesting a service targeted at other customers only
     $restrictedService = Service::factory()->specificTo($otherCustomer)->create(['organization_id' => $organization->id]);
 
     $this->actingAs($customer, 'customer')->post(route('client.appointment-requests.store'), [
+        'title' => 'Routine service',
         'service_id' => $restrictedService->id,
-        'requested_start_at' => now()->addDays(3)->toDateTimeString(),
+        'payment_collection_method' => 'pay_directly',
     ])->assertForbidden();
 
     expect(AppointmentRequest::where('customer_id', $customer->id)->exists())->toBeFalse();
 });
 
-it('lets the owner approve a request, creating the real job and notifying the customer', function () {
+it('requires the customer to choose a payment collection method', function () {
+    [, , $customer] = makeOrgOwnerCustomerAndService();
+
+    $this->actingAs($customer, 'customer')->post(route('client.appointment-requests.store'), [
+        'title' => 'Routine service',
+    ])->assertInvalid(['payment_collection_method']);
+});
+
+it('lets the owner send a firm price offer, and the customer accepting it creates the real job with no further negotiation', function () {
     Notification::fake();
-    [$organization, $owner, $customer, $service] = makeOrgOwnerCustomerAndService();
+    [$organization, $owner, $customer, $service, $ownerMembership] = makeOrgOwnerCustomerAndService();
 
     app(TenantContext::class)->setOrganization($organization->id);
     $appointmentRequest = AppointmentRequest::create([
         'organization_id' => $organization->id,
         'customer_id' => $customer->id,
         'service_id' => $service->id,
-        'requested_start_at' => now()->addDays(2),
-        'notes' => null,
+        'title' => 'Routine service',
+        'proposed_price' => 40,
+        'payment_collection_method' => 'pay_directly',
     ]);
     app(TenantContext::class)->markUnresolved();
 
-    $this->actingAs($owner)->post(route('appointment-requests.approve', $appointmentRequest))
-        ->assertRedirect(route('appointment-requests.index'));
+    $offeredStart = now()->addDays(2)->format('Y-m-d\TH:i');
+
+    $this->actingAs($owner)->post(route('appointment-requests.offer-price', $appointmentRequest), [
+        'final_price' => 55,
+        'offered_start_at' => $offeredStart,
+        'offered_member_id' => $ownerMembership->id,
+    ])->assertRedirect(route('appointment-requests.index'));
+
+    $appointmentRequest->refresh();
+
+    expect($appointmentRequest->status->value)->toBe('awaiting_price_acceptance')
+        ->and((float) $appointmentRequest->final_price)->toBe(55.0)
+        ->and($appointmentRequest->appointment_id)->toBeNull();
+
+    Notification::assertSentTo($customer, JobRequestPriceOfferedNotification::class);
+
+    // Pas encore de mission tant que le client n'a pas accepté — aucun employé envoyé.
+    expect(Appointment::where('customer_id', $customer->id)->exists())->toBeFalse();
+
+    $this->actingAs($customer, 'customer')
+        ->post(route('client.appointment-requests.accept-offer', $appointmentRequest))
+        ->assertRedirect();
 
     $appointmentRequest->refresh();
 
     expect($appointmentRequest->status->value)->toBe('approved')
-        ->and($appointmentRequest->appointment_id)->not->toBeNull()
-        ->and(Appointment::where('customer_id', $customer->id)->where('service_id', $service->id)->exists())->toBeTrue();
+        ->and($appointmentRequest->appointment_id)->not->toBeNull();
 
-    Notification::assertSentTo($customer, JobRequestApprovedNotification::class);
+    $appointment = Appointment::findOrFail($appointmentRequest->appointment_id);
+
+    expect((float) $appointment->unit_price)->toBe(55.0)
+        ->and($appointment->payment_collection_method->value)->toBe('pay_directly')
+        ->and($appointment->customer_id)->toBe($customer->id);
+
+    Notification::assertSentTo($owner, JobOfferRespondedNotification::class);
 });
 
-it('lets the owner decline a request without creating a job, and notifies the customer', function () {
+it('lets the customer decline a firm price offer without creating a job, in a single round with no counter-offer', function () {
+    Notification::fake();
+    [$organization, $owner, $customer, $service, $ownerMembership] = makeOrgOwnerCustomerAndService();
+
+    app(TenantContext::class)->setOrganization($organization->id);
+    $appointmentRequest = AppointmentRequest::create([
+        'organization_id' => $organization->id,
+        'customer_id' => $customer->id,
+        'service_id' => $service->id,
+        'title' => 'Routine service',
+        'payment_collection_method' => 'pay_directly',
+        'final_price' => 55,
+        'offered_start_at' => now()->addDays(2),
+        'offered_member_id' => $ownerMembership->id,
+        'price_set_by' => $owner->id,
+        'price_set_at' => now(),
+        'status' => 'awaiting_price_acceptance',
+    ]);
+    app(TenantContext::class)->markUnresolved();
+
+    $this->actingAs($customer, 'customer')
+        ->post(route('client.appointment-requests.decline-offer', $appointmentRequest))
+        ->assertRedirect(route('client.appointments.index'));
+
+    $appointmentRequest->refresh();
+
+    expect($appointmentRequest->status->value)->toBe('declined')
+        ->and($appointmentRequest->appointment_id)->toBeNull()
+        ->and(Appointment::where('customer_id', $customer->id)->exists())->toBeFalse();
+
+    Notification::assertSentTo($owner, JobOfferRespondedNotification::class);
+
+    // Un seul tour : le client ne peut plus répondre à une offre déjà tranchée.
+    $this->actingAs($customer, 'customer')
+        ->post(route('client.appointment-requests.accept-offer', $appointmentRequest))
+        ->assertStatus(409);
+});
+
+it('never lets a customer accept or decline another customer\'s price offer', function () {
+    [$organization, $owner, $customer, $service, $ownerMembership] = makeOrgOwnerCustomerAndService();
+    $otherCustomer = Customer::factory()->create(['organization_id' => $organization->id]);
+
+    app(TenantContext::class)->setOrganization($organization->id);
+    $appointmentRequest = AppointmentRequest::create([
+        'organization_id' => $organization->id,
+        'customer_id' => $customer->id,
+        'service_id' => $service->id,
+        'title' => 'Routine service',
+        'payment_collection_method' => 'pay_directly',
+        'final_price' => 55,
+        'offered_start_at' => now()->addDays(2),
+        'offered_member_id' => $ownerMembership->id,
+        'price_set_by' => $owner->id,
+        'price_set_at' => now(),
+        'status' => 'awaiting_price_acceptance',
+    ]);
+    app(TenantContext::class)->markUnresolved();
+
+    $this->actingAs($otherCustomer, 'customer')
+        ->post(route('client.appointment-requests.accept-offer', $appointmentRequest))
+        ->assertNotFound();
+
+    expect($appointmentRequest->refresh()->status->value)->toBe('awaiting_price_acceptance');
+});
+
+it('lets the owner decline a request directly from pending without creating a job, and notifies the customer', function () {
     Notification::fake();
     [$organization, $owner, $customer, $service] = makeOrgOwnerCustomerAndService();
 
@@ -102,8 +223,8 @@ it('lets the owner decline a request without creating a job, and notifies the cu
         'organization_id' => $organization->id,
         'customer_id' => $customer->id,
         'service_id' => $service->id,
-        'requested_start_at' => now()->addDays(2),
-        'notes' => null,
+        'title' => 'Routine service',
+        'payment_collection_method' => 'pay_directly',
     ]);
     app(TenantContext::class)->markUnresolved();
 
@@ -116,8 +237,8 @@ it('lets the owner decline a request without creating a job, and notifies the cu
     Notification::assertSentTo($customer, JobRequestDeclinedNotification::class);
 });
 
-it('never lets an owner from another organization approve or decline a request', function () {
-    [$organization, , $customer, $service] = makeOrgOwnerCustomerAndService();
+it('never lets an owner from another organization offer a price or decline a request', function () {
+    [$organization, , $customer, $service, $ownerMembership] = makeOrgOwnerCustomerAndService();
     [, $otherOwner] = makeOrgOwnerCustomerAndService();
 
     app(TenantContext::class)->setOrganization($organization->id);
@@ -125,13 +246,16 @@ it('never lets an owner from another organization approve or decline a request',
         'organization_id' => $organization->id,
         'customer_id' => $customer->id,
         'service_id' => $service->id,
-        'requested_start_at' => now()->addDays(2),
-        'notes' => null,
+        'title' => 'Routine service',
+        'payment_collection_method' => 'pay_directly',
     ]);
     app(TenantContext::class)->markUnresolved();
 
-    $this->actingAs($otherOwner)->post(route('appointment-requests.approve', $appointmentRequest))
-        ->assertNotFound();
+    $this->actingAs($otherOwner)->post(route('appointment-requests.offer-price', $appointmentRequest), [
+        'final_price' => 55,
+        'offered_start_at' => now()->addDays(2)->format('Y-m-d\TH:i'),
+        'offered_member_id' => $ownerMembership->id,
+    ])->assertNotFound();
 
     expect($appointmentRequest->refresh()->status->value)->toBe('pending');
 });

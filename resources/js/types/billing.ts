@@ -44,7 +44,10 @@ export type PaddleConfig = {
     ready: boolean;
     client_side_token: string | null;
     /** Keyed by plan id, then by duration (1/3/6) — all 9 prices, not just the current plan's. */
-    renewal_price_ids: Record<SubscriptionPlanId, Record<string, string | null>>;
+    renewal_price_ids: Record<
+        SubscriptionPlanId,
+        Record<string, string | null>
+    >;
     sandbox: boolean;
     success_url: string;
 };

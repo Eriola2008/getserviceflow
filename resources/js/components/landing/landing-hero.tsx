@@ -16,7 +16,7 @@ export default function LandingHero() {
         <section className="relative overflow-hidden">
             <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_1px_1px,var(--color-border)_1px,transparent_0)] bg-[size:28px_28px] [mask-image:radial-gradient(ellipse_70%_60%_at_60%_20%,black_40%,transparent_100%)]"
+                className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_1px_1px,var(--color-border)_1px,transparent_0)] [mask-image:radial-gradient(ellipse_70%_60%_at_60%_20%,black_40%,transparent_100%)] bg-[size:28px_28px]"
             />
             <div
                 aria-hidden="true"
@@ -28,14 +28,18 @@ export default function LandingHero() {
             />
 
             <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-12 lg:gap-8 lg:py-28">
-                <div className="motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-6 motion-safe:duration-700 lg:col-span-6">
-                    <SectionEyebrow icon={Building2}>{strings.hero.eyebrow}</SectionEyebrow>
+                <div className="motion-safe:animate-in motion-safe:duration-700 motion-safe:fade-in motion-safe:slide-in-from-bottom-6 lg:col-span-6">
+                    <SectionEyebrow icon={Building2}>
+                        {strings.hero.eyebrow}
+                    </SectionEyebrow>
 
                     <h1 className="mt-6 text-4xl leading-[1.1] font-semibold tracking-tight text-balance sm:text-5xl lg:text-[3.25rem]">
                         {strings.hero.titleBefore}{' '}
                         <span className="relative inline-block whitespace-nowrap">
                             <span className="absolute inset-x-0 bottom-1 h-3 rounded-sm bg-info/25" />
-                            <span className="relative">{strings.hero.titleHighlight}</span>
+                            <span className="relative">
+                                {strings.hero.titleHighlight}
+                            </span>
                         </span>{' '}
                         {strings.hero.titleAfter}
                     </h1>
@@ -46,10 +50,14 @@ export default function LandingHero() {
 
                     <div className="mt-8 flex flex-wrap items-center gap-3">
                         <Button size="lg" asChild>
-                            <Link href={register()}>{strings.hero.primaryCta}</Link>
+                            <Link href={register()}>
+                                {strings.hero.primaryCta}
+                            </Link>
                         </Button>
                         <Button size="lg" variant="outline" asChild>
-                            <Link href={login()}>{strings.hero.secondaryCta}</Link>
+                            <Link href={login()}>
+                                {strings.hero.secondaryCta}
+                            </Link>
                         </Button>
                     </div>
 
@@ -72,7 +80,7 @@ export default function LandingHero() {
                     </ul>
                 </div>
 
-                <div className="motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-8 motion-safe:delay-150 motion-safe:duration-700 lg:col-span-6">
+                <div className="motion-safe:animate-in motion-safe:delay-150 motion-safe:duration-700 motion-safe:fade-in motion-safe:slide-in-from-bottom-8 lg:col-span-6">
                     <ProductScreenshotFrame
                         src="/images/landing/dashboard-screenshot.png"
                         alt={strings.hero.screenshotAlt}

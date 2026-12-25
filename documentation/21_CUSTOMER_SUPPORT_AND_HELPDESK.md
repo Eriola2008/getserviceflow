@@ -6,7 +6,7 @@
 
 ---
 
-*(Contenu source — ancien identifiant de document : 33 — CUSTOMER_SUPPORT_HELPDESK_AND_TICKET_MANAGEMENT_SPECIFICATIONS)*
+_(Contenu source — ancien identifiant de document : 33 — CUSTOMER_SUPPORT_HELPDESK_AND_TICKET_MANAGEMENT_SPECIFICATIONS)_
 
 Ce document définira entièrement le système de support client de ServiceFlow.
 
@@ -32,5 +32,3 @@ Il couvrira notamment :
 18. Tableau de bord administrateur.
 
 Ce sera le système qui permettra aux entreprises utilisatrices de ServiceFlow de bénéficier d'une assistance directement depuis la plateforme.
-
-

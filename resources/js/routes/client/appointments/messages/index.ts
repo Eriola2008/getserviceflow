@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Client\ClientAppointmentController::store
-* @see app/Http/Controllers/Client/ClientAppointmentController.php:141
+* @see app/Http/Controllers/Client/ClientAppointmentController.php:166
 * @route '/client/appointments/{appointment}/messages'
 */
 export const store = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ store.definition = {
 
 /**
 * @see \App\Http\Controllers\Client\ClientAppointmentController::store
-* @see app/Http/Controllers/Client/ClientAppointmentController.php:141
+* @see app/Http/Controllers/Client/ClientAppointmentController.php:166
 * @route '/client/appointments/{appointment}/messages'
 */
 store.url = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -43,7 +43,7 @@ store.url = (args: { appointment: string | number } | [appointment: string | num
 
 /**
 * @see \App\Http\Controllers\Client\ClientAppointmentController::store
-* @see app/Http/Controllers/Client/ClientAppointmentController.php:141
+* @see app/Http/Controllers/Client/ClientAppointmentController.php:166
 * @route '/client/appointments/{appointment}/messages'
 */
 store.post = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -53,7 +53,7 @@ store.post = (args: { appointment: string | number } | [appointment: string | nu
 
 /**
 * @see \App\Http\Controllers\Client\ClientAppointmentController::store
-* @see app/Http/Controllers/Client/ClientAppointmentController.php:141
+* @see app/Http/Controllers/Client/ClientAppointmentController.php:166
 * @route '/client/appointments/{appointment}/messages'
 */
 const storeForm = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -63,7 +63,7 @@ const storeForm = (args: { appointment: string | number } | [appointment: string
 
 /**
 * @see \App\Http\Controllers\Client\ClientAppointmentController::store
-* @see app/Http/Controllers/Client/ClientAppointmentController.php:141
+* @see app/Http/Controllers/Client/ClientAppointmentController.php:166
 * @route '/client/appointments/{appointment}/messages'
 */
 storeForm.post = (args: { appointment: string | number } | [appointment: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

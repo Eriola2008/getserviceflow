@@ -93,7 +93,7 @@ it('denies employee any status transition on an appointment they are not assigne
         ->and($this->employee->can('updateStatus', [$this->appointment, AppointmentStatus::Completed]))->toBeFalse();
 });
 
-it('allows an assigned employee to transition only to in_progress and completed, never confirmed/cancelled/no_show', function () {
+it('allows an assigned employee to transition only to in_progress and awaiting_validation, never confirmed/cancelled/no_show/completed', function () {
     $member = OrganizationMember::where('organization_id', $this->organization->id)
         ->where('user_id', $this->employee->id)
         ->first();
@@ -106,20 +106,30 @@ it('allows an assigned employee to transition only to in_progress and completed,
 
     // Depuis `scheduled` (fixture par défaut) : seul in_progress est réellement atteignable
     // d'après la machine à états (`AppointmentStatus::allowedTransitions()`) — jamais confirmed/
-    // cancelled/no_show pour un employé, et jamais completed sans passer par in_progress d'abord.
+    // cancelled/no_show pour un employé, et jamais completed (Lot 1 : réservé à
+    // `validateCompletion()`, owner/manager seulement).
     expect($this->employee->can('updateStatus', [$this->appointment, AppointmentStatus::InProgress]))->toBeTrue()
         ->and($this->employee->can('updateStatus', [$this->appointment, AppointmentStatus::Completed]))->toBeFalse()
         ->and($this->employee->can('updateStatus', [$this->appointment, AppointmentStatus::Confirmed]))->toBeFalse()
         ->and($this->employee->can('updateStatus', [$this->appointment, AppointmentStatus::Cancelled]))->toBeFalse()
         ->and($this->employee->can('updateStatus', [$this->appointment, AppointmentStatus::NoShow]))->toBeFalse();
 
-    // Une fois réellement en cours, completed devient atteignable — toujours jamais les autres.
+    // Une fois réellement en cours, awaiting_validation devient atteignable (jamais completed
+    // directement) — toujours jamais les autres.
     $this->appointment->update(['status' => AppointmentStatus::InProgress, 'started_at' => now()]);
 
-    expect($this->employee->can('updateStatus', [$this->appointment, AppointmentStatus::Completed]))->toBeTrue()
+    expect($this->employee->can('updateStatus', [$this->appointment, AppointmentStatus::AwaitingValidation]))->toBeTrue()
+        ->and($this->employee->can('updateStatus', [$this->appointment, AppointmentStatus::Completed]))->toBeFalse()
         ->and($this->employee->can('updateStatus', [$this->appointment, AppointmentStatus::Confirmed]))->toBeFalse()
         ->and($this->employee->can('updateStatus', [$this->appointment, AppointmentStatus::Cancelled]))->toBeFalse()
         ->and($this->employee->can('updateStatus', [$this->appointment, AppointmentStatus::NoShow]))->toBeFalse();
+
+    // Même une fois `awaiting_validation`, l'employé ne peut ni valider ni renvoyer en
+    // correction — réservé aux named abilities `validateCompletion`/`requestCorrection`.
+    $this->appointment->update(['status' => AppointmentStatus::AwaitingValidation]);
+
+    expect($this->employee->can('validateCompletion', $this->appointment))->toBeFalse()
+        ->and($this->employee->can('requestCorrection', $this->appointment))->toBeFalse();
 });
 
 it('denies access to an appointment belonging to another organization even for an owner', function () {

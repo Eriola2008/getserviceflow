@@ -84,6 +84,19 @@ const TIMELINE_STEPS: { status: string; label: string }[] = [
     { status: 'completed', label: 'Completed' },
 ];
 
+/**
+ * The client's mental model stays the simple 4-step timeline above — `awaiting_validation`
+ * (Lot 1, 2026-12-25) is an internal admin-review state between the employee finishing and the
+ * owner/manager signing off, never surfaced to the client as a distinct step or status label: it
+ * displays identically to `in_progress` until validated, at which point it jumps straight to
+ * `completed` (and only then does the client get notified).
+ */
+function clientDisplayStatus(
+    status: AppointmentStatusValue,
+): AppointmentStatusValue {
+    return status === 'awaiting_validation' ? 'in_progress' : status;
+}
+
 const QUICK_LINKS = [
     { label: 'My Services', href: appointmentRoutes.index(), icon: Wrench },
     { label: 'Contracts', href: contracts.index(), icon: FileText },
@@ -114,20 +127,34 @@ export default function ClientDashboard({
         Invoices: unpaidInvoicesCount,
     };
 
-    const requiredActionsCount = unpaidInvoicesCount + awaitingConfirmationCount;
-    const currentStepIndex = nextAppointment
-        ? TIMELINE_STEPS.findIndex((step) => step.status === nextAppointment.status)
+    const requiredActionsCount =
+        unpaidInvoicesCount + awaitingConfirmationCount;
+    const nextAppointmentDisplayStatus = nextAppointment
+        ? clientDisplayStatus(nextAppointment.status)
+        : null;
+    const currentStepIndex = nextAppointmentDisplayStatus
+        ? TIMELINE_STEPS.findIndex(
+              (step) => step.status === nextAppointmentDisplayStatus,
+          )
         : -1;
     const initial = customer.first_name.charAt(0).toUpperCase();
 
     function submitSearch() {
-        router.visit(createRequest({ query: search.trim() === '' ? {} : { q: search.trim() } }).url);
+        router.visit(
+            createRequest({
+                query: search.trim() === '' ? {} : { q: search.trim() },
+            }).url,
+        );
     }
 
     function submitConfirm() {
         if (!nextAppointment) return;
         setProcessing(true);
-        router.post(confirm(nextAppointment.id).url, {}, { preserveScroll: true, onFinish: () => setProcessing(false) });
+        router.post(
+            confirm(nextAppointment.id).url,
+            {},
+            { preserveScroll: true, onFinish: () => setProcessing(false) },
+        );
     }
 
     function submitReschedule() {
@@ -136,7 +163,14 @@ export default function ClientDashboard({
         router.post(
             requestReschedule(nextAppointment.id).url,
             { reason },
-            { preserveScroll: true, onFinish: () => { setProcessing(false); setRescheduling(false); setReason(''); } },
+            {
+                preserveScroll: true,
+                onFinish: () => {
+                    setProcessing(false);
+                    setRescheduling(false);
+                    setReason('');
+                },
+            },
         );
     }
 
@@ -146,7 +180,14 @@ export default function ClientDashboard({
         router.post(
             requestCancellation(nextAppointment.id).url,
             { reason },
-            { preserveScroll: true, onFinish: () => { setProcessing(false); setCancelling(false); setReason(''); } },
+            {
+                preserveScroll: true,
+                onFinish: () => {
+                    setProcessing(false);
+                    setCancelling(false);
+                    setReason('');
+                },
+            },
         );
     }
 
@@ -156,7 +197,14 @@ export default function ClientDashboard({
         router.post(
             appointmentRoutes.messages.store(nextAppointment.id).url,
             { body: messageBody },
-            { preserveScroll: true, onFinish: () => { setProcessing(false); setMessaging(false); setMessageBody(''); } },
+            {
+                preserveScroll: true,
+                onFinish: () => {
+                    setProcessing(false);
+                    setMessaging(false);
+                    setMessageBody('');
+                },
+            },
         );
     }
 
@@ -171,15 +219,15 @@ export default function ClientDashboard({
                             {initial}
                         </div>
                         <div>
-                            <p className="text-sm text-muted-foreground">Hello,</p>
-                            <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{customer.first_name}</h1>
+                            <p className="text-sm text-muted-foreground">
+                                Hello,
+                            </p>
+                            <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+                                {customer.first_name}
+                            </h1>
                         </div>
                     </div>
-                    <Button
-                        asChild
-                        size="lg"
-                        className="bg-amber-500 text-white shadow-sm hover:bg-amber-600"
-                    >
+                    <Button asChild size="lg" className="shadow-sm">
                         <Link href={createRequest()}>
                             <Plus />
                             New service request
@@ -208,42 +256,65 @@ export default function ClientDashboard({
                         <CardContent className="space-y-5 p-6">
                             <div className="flex items-start justify-between gap-3">
                                 <div>
-                                    <p className="text-xs font-semibold tracking-wide text-primary uppercase">Next service</p>
+                                    <p className="text-xs font-semibold tracking-wide text-primary uppercase">
+                                        Next service
+                                    </p>
                                     <h2 className="mt-1 text-xl font-bold text-foreground sm:text-2xl">
-                                        {nextAppointment.service_name ?? nextAppointment.title}
+                                        {nextAppointment.service_name ??
+                                            nextAppointment.title}
                                     </h2>
                                     <p className="mt-1 flex items-center gap-1.5 text-sm font-medium text-muted-foreground">
                                         <CalendarClock className="size-4" />
-                                        {formatJobCountdown(nextAppointment.scheduled_start_at, timezone)} ·{' '}
-                                        {formatJobCardDateTime(nextAppointment.scheduled_start_at, timezone)}
+                                        {formatJobCountdown(
+                                            nextAppointment.scheduled_start_at,
+                                            timezone,
+                                        )}{' '}
+                                        ·{' '}
+                                        {formatJobCardDateTime(
+                                            nextAppointment.scheduled_start_at,
+                                            timezone,
+                                        )}
                                     </p>
                                 </div>
-                                <AppointmentStatusBadge status={nextAppointment.status} />
+                                <AppointmentStatusBadge
+                                    status={
+                                        nextAppointmentDisplayStatus ??
+                                        nextAppointment.status
+                                    }
+                                />
                             </div>
 
                             {currentStepIndex >= 0 && (
                                 <div className="flex items-center">
                                     {TIMELINE_STEPS.map((step, index) => (
-                                        <div key={step.status} className="flex flex-1 items-center last:flex-none">
+                                        <div
+                                            key={step.status}
+                                            className="flex flex-1 items-center last:flex-none"
+                                        >
                                             <div className="flex flex-col items-center gap-1.5">
                                                 <div
                                                     className={
-                                                        index <= currentStepIndex
+                                                        index <=
+                                                        currentStepIndex
                                                             ? 'flex size-7 items-center justify-center rounded-full bg-primary text-primary-foreground'
                                                             : 'flex size-7 items-center justify-center rounded-full bg-muted text-muted-foreground'
                                                     }
                                                 >
-                                                    {index < currentStepIndex ? (
+                                                    {index <
+                                                    currentStepIndex ? (
                                                         <CheckCircle2 className="size-4" />
                                                     ) : (
-                                                        <span className="text-xs font-bold">{index + 1}</span>
+                                                        <span className="text-xs font-bold">
+                                                            {index + 1}
+                                                        </span>
                                                     )}
                                                 </div>
                                                 <span className="max-w-16 text-center text-[11px] font-medium text-muted-foreground">
                                                     {step.label}
                                                 </span>
                                             </div>
-                                            {index < TIMELINE_STEPS.length - 1 && (
+                                            {index <
+                                                TIMELINE_STEPS.length - 1 && (
                                                 <div
                                                     className={
                                                         index < currentStepIndex
@@ -262,16 +333,26 @@ export default function ClientDashboard({
                                     <div className="flex items-center justify-between gap-3">
                                         <div className="flex items-center gap-2.5">
                                             <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">
-                                                {nextAppointment.assigned_member.charAt(0).toUpperCase()}
+                                                {nextAppointment.assigned_member
+                                                    .charAt(0)
+                                                    .toUpperCase()}
                                             </div>
                                             <div>
                                                 <p className="text-sm font-semibold text-foreground">
-                                                    {nextAppointment.assigned_member}
+                                                    {
+                                                        nextAppointment.assigned_member
+                                                    }
                                                 </p>
-                                                <p className="text-xs text-muted-foreground">Your provider</p>
+                                                <p className="text-xs text-muted-foreground">
+                                                    Your provider
+                                                </p>
                                             </div>
                                         </div>
-                                        <Button variant="outline" size="sm" onClick={() => setMessaging(true)}>
+                                        <Button
+                                            variant="outline"
+                                            size="sm"
+                                            onClick={() => setMessaging(true)}
+                                        >
                                             <MessageCircle />
                                             Message
                                         </Button>
@@ -284,7 +365,11 @@ export default function ClientDashboard({
                                             <MapPin className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
                                             {nextAppointment.address}
                                         </p>
-                                        <Button variant="outline" size="sm" asChild>
+                                        <Button
+                                            variant="outline"
+                                            size="sm"
+                                            asChild
+                                        >
                                             <a
                                                 href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(nextAppointment.address)}`}
                                                 target="_blank"
@@ -302,7 +387,11 @@ export default function ClientDashboard({
                                         <p className="text-sm text-muted-foreground">
                                             Estimated price:{' '}
                                             <span className="font-semibold text-foreground">
-                                                {formatMoney(nextAppointment.estimated_price, nextAppointment.currency ?? 'USD')}
+                                                {formatMoney(
+                                                    nextAppointment.estimated_price,
+                                                    nextAppointment.currency ??
+                                                        'USD',
+                                                )}
                                             </span>
                                         </p>
                                     </div>
@@ -312,7 +401,6 @@ export default function ClientDashboard({
                             <div className="flex flex-wrap items-center gap-2">
                                 {nextAppointment.can.confirm && (
                                     <Button
-                                        className="bg-amber-500 text-white hover:bg-amber-600"
                                         disabled={processing}
                                         onClick={submitConfirm}
                                     >
@@ -322,12 +410,18 @@ export default function ClientDashboard({
                                     </Button>
                                 )}
                                 {nextAppointment.can.requestReschedule && (
-                                    <Button variant="outline" onClick={() => setRescheduling(true)}>
+                                    <Button
+                                        variant="outline"
+                                        onClick={() => setRescheduling(true)}
+                                    >
                                         Reschedule
                                     </Button>
                                 )}
                                 {nextAppointment.can.requestCancellation && (
-                                    <Button variant="outline" onClick={() => setCancelling(true)}>
+                                    <Button
+                                        variant="outline"
+                                        onClick={() => setCancelling(true)}
+                                    >
                                         <XCircle />
                                         Cancel
                                     </Button>
@@ -344,43 +438,56 @@ export default function ClientDashboard({
                     </Card>
                 ) : (
                     <Card className="rounded-2xl border-dashed border-border shadow-none">
-                        <CardContent className="flex flex-col items-center gap-3 py-12 text-center">
-                            <div className="flex size-16 items-center justify-center rounded-full bg-secondary">
-                                <Sparkles className="size-8 text-primary" />
+                        {/* A single page-level CTA ("New service request" in the header above) is
+                            enough — this empty state stays purely informational, never a second
+                            button for the same action. */}
+                        <CardContent className="flex flex-col items-center gap-2 py-10 text-center">
+                            <div className="flex size-14 items-center justify-center rounded-full bg-secondary">
+                                <Sparkles className="size-7 text-primary" />
                             </div>
                             <div>
-                                <p className="text-lg font-bold text-foreground">No service scheduled</p>
-                                <p className="text-sm text-muted-foreground">Book a service whenever you need us.</p>
+                                <p className="text-lg font-bold text-foreground">
+                                    No service scheduled
+                                </p>
+                                <p className="text-sm text-muted-foreground">
+                                    Book a service whenever you need us.
+                                </p>
                             </div>
-                            <Button asChild size="lg" className="bg-amber-500 text-white hover:bg-amber-600">
-                                <Link href={createRequest()}>
-                                    <Plus />
-                                    Book a service
-                                </Link>
-                            </Button>
                         </CardContent>
                     </Card>
                 )}
 
                 {requiredActionsCount > 0 && (
                     <div className="space-y-3">
-                        <h2 className="text-lg font-bold text-foreground">Required actions</h2>
+                        <h2 className="text-lg font-bold text-foreground">
+                            Required actions
+                        </h2>
                         <div className="grid gap-3 sm:grid-cols-2">
-                            {awaitingConfirmationCount > 0 && nextAppointment && (
-                                <Link href={showAppointment(nextAppointment.id)}>
-                                    <Card className="rounded-2xl border-border shadow-sm transition-colors hover:bg-secondary/40">
-                                        <CardContent className="flex items-center gap-3 p-4">
-                                            <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-destructive text-xs font-bold text-destructive-foreground">
-                                                {awaitingConfirmationCount}
-                                            </span>
-                                            <div>
-                                                <p className="text-sm font-semibold text-foreground">Confirm your service</p>
-                                                <p className="text-xs text-muted-foreground">Please confirm the scheduled time</p>
-                                            </div>
-                                        </CardContent>
-                                    </Card>
-                                </Link>
-                            )}
+                            {awaitingConfirmationCount > 0 &&
+                                nextAppointment && (
+                                    <Link
+                                        href={showAppointment(
+                                            nextAppointment.id,
+                                        )}
+                                    >
+                                        <Card className="rounded-2xl border-border shadow-sm transition-colors hover:bg-secondary/40">
+                                            <CardContent className="flex items-center gap-3 p-4">
+                                                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-destructive text-xs font-bold text-destructive-foreground">
+                                                    {awaitingConfirmationCount}
+                                                </span>
+                                                <div>
+                                                    <p className="text-sm font-semibold text-foreground">
+                                                        Confirm your service
+                                                    </p>
+                                                    <p className="text-xs text-muted-foreground">
+                                                        Please confirm the
+                                                        scheduled time
+                                                    </p>
+                                                </div>
+                                            </CardContent>
+                                        </Card>
+                                    </Link>
+                                )}
                             {unpaidInvoicesCount > 0 && (
                                 <Link href={invoices.index()}>
                                     <Card className="rounded-2xl border-border shadow-sm transition-colors hover:bg-secondary/40">
@@ -390,9 +497,15 @@ export default function ClientDashboard({
                                             </span>
                                             <div>
                                                 <p className="text-sm font-semibold text-foreground">
-                                                    Invoice{unpaidInvoicesCount === 1 ? '' : 's'} to pay
+                                                    Invoice
+                                                    {unpaidInvoicesCount === 1
+                                                        ? ''
+                                                        : 's'}{' '}
+                                                    to pay
                                                 </p>
-                                                <p className="text-xs text-muted-foreground">Please arrange payment</p>
+                                                <p className="text-xs text-muted-foreground">
+                                                    Please arrange payment
+                                                </p>
                                             </div>
                                         </CardContent>
                                     </Card>
@@ -404,22 +517,32 @@ export default function ClientDashboard({
 
                 {nextAppointment === null && popularServices.length > 0 && (
                     <div className="space-y-3">
-                        <h2 className="text-lg font-bold text-foreground">Popular services</h2>
+                        <h2 className="text-lg font-bold text-foreground">
+                            Popular services
+                        </h2>
                         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                             {popularServices.map((service) => (
                                 <Link
                                     key={service.id}
-                                    href={createRequest({ query: { service: service.id } })}
+                                    href={createRequest({
+                                        query: { service: service.id },
+                                    })}
                                 >
                                     <Card className="h-full rounded-2xl border-border shadow-sm transition-colors hover:bg-secondary/40">
                                         <CardContent className="flex flex-col items-center gap-2 p-4 text-center">
                                             <div className="flex size-10 items-center justify-center rounded-full bg-primary/10 text-primary">
                                                 <Wrench className="size-5" />
                                             </div>
-                                            <p className="text-sm font-semibold text-foreground">{service.name}</p>
+                                            <p className="text-sm font-semibold text-foreground">
+                                                {service.name}
+                                            </p>
                                             {service.default_price && (
                                                 <p className="text-xs text-muted-foreground">
-                                                    From {formatMoney(service.default_price, service.currency)}
+                                                    From{' '}
+                                                    {formatMoney(
+                                                        service.default_price,
+                                                        service.currency,
+                                                    )}
                                                 </p>
                                             )}
                                         </CardContent>
@@ -439,8 +562,12 @@ export default function ClientDashboard({
                                 <Card className="rounded-2xl border-border shadow-sm transition-colors hover:bg-secondary/40">
                                     <CardContent className="flex flex-col items-center gap-2 p-4 text-center">
                                         <Icon className="size-5 text-primary" />
-                                        <span className="text-lg font-bold text-foreground">{counts[link.label]}</span>
-                                        <span className="text-xs text-muted-foreground">{link.label}</span>
+                                        <span className="text-lg font-bold text-foreground">
+                                            {counts[link.label]}
+                                        </span>
+                                        <span className="text-xs text-muted-foreground">
+                                            {link.label}
+                                        </span>
                                     </CardContent>
                                 </Card>
                             </Link>
@@ -454,7 +581,8 @@ export default function ClientDashboard({
                     <DialogHeader>
                         <DialogTitle>Request a reschedule</DialogTitle>
                         <DialogDescription>
-                            We'll let the team know right away. They'll get back to you to confirm a new time.
+                            We'll let the team know right away. They'll get back
+                            to you to confirm a new time.
                         </DialogDescription>
                     </DialogHeader>
                     <Textarea
@@ -464,9 +592,14 @@ export default function ClientDashboard({
                     />
                     <DialogFooter className="gap-2">
                         <DialogClose asChild>
-                            <Button variant="secondary" type="button">Back</Button>
+                            <Button variant="secondary" type="button">
+                                Back
+                            </Button>
                         </DialogClose>
-                        <Button disabled={processing} onClick={submitReschedule}>
+                        <Button
+                            disabled={processing}
+                            onClick={submitReschedule}
+                        >
                             {processing && <Spinner />}
                             Send request
                         </Button>
@@ -479,7 +612,8 @@ export default function ClientDashboard({
                     <DialogHeader>
                         <DialogTitle>Request a cancellation</DialogTitle>
                         <DialogDescription>
-                            We'll let the team know right away and they'll confirm the cancellation with you.
+                            We'll let the team know right away and they'll
+                            confirm the cancellation with you.
                         </DialogDescription>
                     </DialogHeader>
                     <Textarea
@@ -489,9 +623,15 @@ export default function ClientDashboard({
                     />
                     <DialogFooter className="gap-2">
                         <DialogClose asChild>
-                            <Button variant="secondary" type="button">Back</Button>
+                            <Button variant="secondary" type="button">
+                                Back
+                            </Button>
                         </DialogClose>
-                        <Button variant="destructive" disabled={processing} onClick={submitCancellation}>
+                        <Button
+                            variant="destructive"
+                            disabled={processing}
+                            onClick={submitCancellation}
+                        >
                             {processing && <Spinner />}
                             Send request
                         </Button>
@@ -503,7 +643,9 @@ export default function ClientDashboard({
                 <DialogContent>
                     <DialogHeader>
                         <DialogTitle>Message your provider</DialogTitle>
-                        <DialogDescription>They'll be notified right away.</DialogDescription>
+                        <DialogDescription>
+                            They'll be notified right away.
+                        </DialogDescription>
                     </DialogHeader>
                     <Textarea
                         value={messageBody}
@@ -513,9 +655,14 @@ export default function ClientDashboard({
                     />
                     <DialogFooter className="gap-2">
                         <DialogClose asChild>
-                            <Button variant="secondary" type="button">Back</Button>
+                            <Button variant="secondary" type="button">
+                                Back
+                            </Button>
                         </DialogClose>
-                        <Button disabled={processing || messageBody.trim() === ''} onClick={submitMessage}>
+                        <Button
+                            disabled={processing || messageBody.trim() === ''}
+                            onClick={submitMessage}
+                        >
                             {processing && <Spinner />}
                             Send
                         </Button>

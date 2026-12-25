@@ -21,7 +21,9 @@ export function isPushSupported(): boolean {
  */
 function urlBase64ToUint8Array(base64String: string): Uint8Array<ArrayBuffer> {
     const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
-    const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+    const base64 = (base64String + padding)
+        .replace(/-/g, '+')
+        .replace(/_/g, '/');
     const rawData = window.atob(base64);
     const outputArray = new Uint8Array(new ArrayBuffer(rawData.length));
 
@@ -37,7 +39,10 @@ type SubscriptionJson = {
     keys: { p256dh: string; auth: string };
 };
 
-export async function subscribeToPush(vapidPublicKey: string, subscribeUrl: string): Promise<void> {
+export async function subscribeToPush(
+    vapidPublicKey: string,
+    subscribeUrl: string,
+): Promise<void> {
     const registration = await navigator.serviceWorker.ready;
 
     let subscription = await registration.pushManager.getSubscription();
@@ -63,7 +68,9 @@ export async function subscribeToPush(vapidPublicKey: string, subscribeUrl: stri
     });
 }
 
-export async function unsubscribeFromPush(unsubscribeUrl: string): Promise<void> {
+export async function unsubscribeFromPush(
+    unsubscribeUrl: string,
+): Promise<void> {
     const registration = await navigator.serviceWorker.ready;
     const subscription = await registration.pushManager.getSubscription();
 

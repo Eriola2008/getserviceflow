@@ -1,11 +1,25 @@
 import { Link } from '@inertiajs/react';
-import { Facebook, Instagram, Linkedin, Mail, MessageCircle } from 'lucide-react';
+import {
+    Facebook,
+    Instagram,
+    Linkedin,
+    Mail,
+    MessageCircle,
+} from 'lucide-react';
 import AppLogoFull from '@/components/app-logo-full';
 import { useLandingLanguage } from '@/lib/landing-i18n';
 
 const SOCIAL_LINKS = [
-    { label: 'Instagram', href: 'https://www.instagram.com/dine_eriola/', icon: Instagram },
-    { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61590504548904', icon: Facebook },
+    {
+        label: 'Instagram',
+        href: 'https://www.instagram.com/dine_eriola/',
+        icon: Instagram,
+    },
+    {
+        label: 'Facebook',
+        href: 'https://www.facebook.com/profile.php?id=61590504548904',
+        icon: Facebook,
+    },
     {
         label: 'LinkedIn',
         href: 'https://www.linkedin.com/in/abiola-odjoulari-romdone-eriola-523b8a457',
@@ -54,7 +68,9 @@ export default function LandingFooter() {
                                     <li key={link.href}>
                                         <a
                                             href={link.href}
-                                            onClick={scrollToSection(link.href.replace('#', ''))}
+                                            onClick={scrollToSection(
+                                                link.href.replace('#', ''),
+                                            )}
                                             className="text-sm text-muted-foreground transition-colors hover:text-foreground"
                                         >
                                             {link.label}
@@ -146,7 +162,9 @@ export default function LandingFooter() {
                     <p className="text-xs text-muted-foreground">
                         © {new Date().getFullYear()} {strings.footer.copyright}
                     </p>
-                    <p className="text-[10px] text-muted-foreground/50">{strings.footer.founderCredit}</p>
+                    <p className="text-[10px] text-muted-foreground/50">
+                        {strings.footer.founderCredit}
+                    </p>
                 </div>
             </div>
         </footer>

@@ -29,7 +29,6 @@ Il couvrira notamment :
 
 C'est une étape essentielle avant de commencer le développement réel de ServiceFlow.
 
-
 Nous passons maintenant au **document 22 de ServiceFlow**.
 
 Ce document est particulièrement important : le document 21 définit où et comment les données sont stockées dans la base de données, tandis que le document 22 définit comment le frontend PWA et les autres services peuvent accéder à ces données à travers le backend Laravel.
@@ -39,6 +38,7 @@ Je vais le structurer comme un véritable cahier des spécifications techniques 
 # 22 — API_ARCHITECTURE_AND_ENDPOINTS_SPECIFICATIONS
 
 # SERVICEFLOW
+
 # 22 — API ARCHITECTURE AND ENDPOINTS SPECIFICATIONS
 
 **Nom du projet :** ServiceFlow  
@@ -304,19 +304,19 @@ Chaque token devra être associé à des capacités spécifiques lorsque cela es
 
 ## 6.3 Endpoints d'authentification
 
-| Méthode | Endpoint | Fonction |
-|---|---|---|
-| POST | /auth/register | Inscription |
-| POST | /auth/login | Connexion |
-| POST | /auth/logout | Déconnexion |
-| POST | /auth/forgot-password | Demande de réinitialisation |
-| POST | /auth/reset-password | Réinitialisation |
-| POST | /auth/verify-email | Vérification email |
-| POST | /auth/resend-verification | Renvoi de vérification |
-| GET | /auth/me | Utilisateur connecté |
-| POST | /auth/refresh | Renouvellement selon le mécanisme retenu |
-| GET | /auth/sessions | Sessions actives |
-| DELETE | /auth/sessions/{id} | Révocation d'une session |
+| Méthode | Endpoint                  | Fonction                                 |
+| ------- | ------------------------- | ---------------------------------------- |
+| POST    | /auth/register            | Inscription                              |
+| POST    | /auth/login               | Connexion                                |
+| POST    | /auth/logout              | Déconnexion                              |
+| POST    | /auth/forgot-password     | Demande de réinitialisation              |
+| POST    | /auth/reset-password      | Réinitialisation                         |
+| POST    | /auth/verify-email        | Vérification email                       |
+| POST    | /auth/resend-verification | Renvoi de vérification                   |
+| GET     | /auth/me                  | Utilisateur connecté                     |
+| POST    | /auth/refresh             | Renouvellement selon le mécanisme retenu |
+| GET     | /auth/sessions            | Sessions actives                         |
+| DELETE  | /auth/sessions/{id}       | Révocation d'une session                 |
 
 L'endpoint refresh ne devra pas être utilisé comme mécanisme générique si l'authentification repose sur les sessions Sanctum.
 
@@ -342,18 +342,18 @@ Base :
 
 ## 7.1 Gestion des utilisateurs
 
-| Méthode | Endpoint | Description |
-|---|---|---|
-| GET | /users | Liste des utilisateurs |
-| POST | /users | Créer un utilisateur |
-| GET | /users/{id} | Consulter un utilisateur |
-| PUT | /users/{id} | Modifier un utilisateur |
-| PATCH | /users/{id} | Modification partielle |
-| DELETE | /users/{id} | Désactiver ou supprimer selon les règles |
-| GET | /users/{id}/roles | Consulter les rôles |
-| PUT | /users/{id}/roles | Attribuer les rôles |
-| GET | /users/{id}/permissions | Consulter les permissions |
-| PATCH | /users/{id}/status | Modifier le statut |
+| Méthode | Endpoint                | Description                              |
+| ------- | ----------------------- | ---------------------------------------- |
+| GET     | /users                  | Liste des utilisateurs                   |
+| POST    | /users                  | Créer un utilisateur                     |
+| GET     | /users/{id}             | Consulter un utilisateur                 |
+| PUT     | /users/{id}             | Modifier un utilisateur                  |
+| PATCH   | /users/{id}             | Modification partielle                   |
+| DELETE  | /users/{id}             | Désactiver ou supprimer selon les règles |
+| GET     | /users/{id}/roles       | Consulter les rôles                      |
+| PUT     | /users/{id}/roles       | Attribuer les rôles                      |
+| GET     | /users/{id}/permissions | Consulter les permissions                |
+| PATCH   | /users/{id}/status      | Modifier le statut                       |
 
 ## 7.2 Informations utilisateur
 
@@ -379,19 +379,19 @@ Base :
 
 /api/v1/companies
 
-| Méthode | Endpoint | Description |
-|---|---|---|
-| GET | /companies/current | Entreprise actuelle |
-| GET | /companies | Liste autorisée |
-| POST | /companies | Création |
-| GET | /companies/{id} | Consultation |
-| PUT | /companies/{id} | Modification |
-| PATCH | /companies/{id}/status | Modification du statut |
-| GET | /companies/{id}/branches | Agences |
-| POST | /companies/{id}/branches | Création d'une agence |
-| GET | /companies/{id}/settings | Paramètres |
-| PUT | /companies/{id}/settings | Modification des paramètres |
-| GET | /companies/{id}/users | Utilisateurs de l'entreprise |
+| Méthode | Endpoint                 | Description                  |
+| ------- | ------------------------ | ---------------------------- |
+| GET     | /companies/current       | Entreprise actuelle          |
+| GET     | /companies               | Liste autorisée              |
+| POST    | /companies               | Création                     |
+| GET     | /companies/{id}          | Consultation                 |
+| PUT     | /companies/{id}          | Modification                 |
+| PATCH   | /companies/{id}/status   | Modification du statut       |
+| GET     | /companies/{id}/branches | Agences                      |
+| POST    | /companies/{id}/branches | Création d'une agence        |
+| GET     | /companies/{id}/settings | Paramètres                   |
+| PUT     | /companies/{id}/settings | Modification des paramètres  |
+| GET     | /companies/{id}/users    | Utilisateurs de l'entreprise |
 
 Un utilisateur appartenant à une entreprise ne devra pas pouvoir consulter ou modifier les données d'une autre entreprise sans autorisation explicite.
 
@@ -420,18 +420,18 @@ Base :
 
 /api/v1/customers
 
-| Méthode | Endpoint | Description |
-|---|---|---|
-| GET | /customers | Liste des clients |
-| POST | /customers | Créer un client |
-| GET | /customers/{id} | Consulter |
-| PUT | /customers/{id} | Modifier |
-| DELETE | /customers/{id} | Supprimer selon les règles |
-| GET | /customers/{id}/invoices | Factures |
-| GET | /customers/{id}/payments | Paiements |
-| GET | /customers/{id}/transactions | Historique |
-| GET | /customers/{id}/balance | Solde |
-| GET | /customers/{id}/activities | Activités |
+| Méthode | Endpoint                     | Description                |
+| ------- | ---------------------------- | -------------------------- |
+| GET     | /customers                   | Liste des clients          |
+| POST    | /customers                   | Créer un client            |
+| GET     | /customers/{id}              | Consulter                  |
+| PUT     | /customers/{id}              | Modifier                   |
+| DELETE  | /customers/{id}              | Supprimer selon les règles |
+| GET     | /customers/{id}/invoices     | Factures                   |
+| GET     | /customers/{id}/payments     | Paiements                  |
+| GET     | /customers/{id}/transactions | Historique                 |
+| GET     | /customers/{id}/balance      | Solde                      |
+| GET     | /customers/{id}/activities   | Activités                  |
 
 ## 9.2 Fournisseurs
 
@@ -439,16 +439,16 @@ Base :
 
 /api/v1/suppliers
 
-| Méthode | Endpoint | Description |
-|---|---|---|
-| GET | /suppliers | Liste |
-| POST | /suppliers | Création |
-| GET | /suppliers/{id} | Consultation |
-| PUT | /suppliers/{id} | Modification |
-| DELETE | /suppliers/{id} | Suppression |
-| GET | /suppliers/{id}/purchases | Achats |
-| GET | /suppliers/{id}/payments | Paiements |
-| GET | /suppliers/{id}/transactions | Historique |
+| Méthode | Endpoint                     | Description  |
+| ------- | ---------------------------- | ------------ |
+| GET     | /suppliers                   | Liste        |
+| POST    | /suppliers                   | Création     |
+| GET     | /suppliers/{id}              | Consultation |
+| PUT     | /suppliers/{id}              | Modification |
+| DELETE  | /suppliers/{id}              | Suppression  |
+| GET     | /suppliers/{id}/purchases    | Achats       |
+| GET     | /suppliers/{id}/payments     | Paiements    |
+| GET     | /suppliers/{id}/transactions | Historique   |
 
 # 10. ENDPOINTS PRODUITS ET STOCKS
 
@@ -458,16 +458,16 @@ Base :
 
 /api/v1/products
 
-| Méthode | Endpoint | Description |
-|---|---|---|
-| GET | /products | Liste |
-| POST | /products | Création |
-| GET | /products/{id} | Consultation |
-| PUT | /products/{id} | Modification |
-| DELETE | /products/{id} | Suppression logique |
-| GET | /products/{id}/stock | Quantités disponibles |
-| GET | /products/{id}/movements | Historique des mouvements |
-| GET | /products/{id}/categories | Catégories |
+| Méthode | Endpoint                  | Description               |
+| ------- | ------------------------- | ------------------------- |
+| GET     | /products                 | Liste                     |
+| POST    | /products                 | Création                  |
+| GET     | /products/{id}            | Consultation              |
+| PUT     | /products/{id}            | Modification              |
+| DELETE  | /products/{id}            | Suppression logique       |
+| GET     | /products/{id}/stock      | Quantités disponibles     |
+| GET     | /products/{id}/movements  | Historique des mouvements |
+| GET     | /products/{id}/categories | Catégories                |
 
 ## 10.2 Catégories
 
@@ -489,16 +489,16 @@ Base :
 
 /api/v1/stock
 
-| Méthode | Endpoint | Description |
-|---|---|---|
-| GET | /stock | État global |
-| GET | /stock/products | Stock par produit |
-| GET | /stock/movements | Mouvements |
-| POST | /stock/adjustments | Ajustement |
-| POST | /stock/transfers | Transfert |
-| GET | /stock/low-stock | Stocks faibles |
-| GET | /stock/out-of-stock | Ruptures |
-| GET | /stock/valuation | Valorisation |
+| Méthode | Endpoint            | Description       |
+| ------- | ------------------- | ----------------- |
+| GET     | /stock              | État global       |
+| GET     | /stock/products     | Stock par produit |
+| GET     | /stock/movements    | Mouvements        |
+| POST    | /stock/adjustments  | Ajustement        |
+| POST    | /stock/transfers    | Transfert         |
+| GET     | /stock/low-stock    | Stocks faibles    |
+| GET     | /stock/out-of-stock | Ruptures          |
+| GET     | /stock/valuation    | Valorisation      |
 
 ## 10.4 Entrepôts
 
@@ -520,15 +520,15 @@ Base :
 
 /api/v1/inventory
 
-| Méthode | Endpoint | Description |
-|---|---|---|
-| GET | /inventory | Liste des inventaires |
-| POST | /inventory | Créer un inventaire |
-| GET | /inventory/{id} | Consulter |
-| PUT | /inventory/{id} | Modifier |
-| POST | /inventory/{id}/items | Ajouter des articles |
-| POST | /inventory/{id}/validate | Valider |
-| POST | /inventory/{id}/cancel | Annuler |
+| Méthode | Endpoint                 | Description           |
+| ------- | ------------------------ | --------------------- |
+| GET     | /inventory               | Liste des inventaires |
+| POST    | /inventory               | Créer un inventaire   |
+| GET     | /inventory/{id}          | Consulter             |
+| PUT     | /inventory/{id}          | Modifier              |
+| POST    | /inventory/{id}/items    | Ajouter des articles  |
+| POST    | /inventory/{id}/validate | Valider               |
+| POST    | /inventory/{id}/cancel   | Annuler               |
 
 Les opérations de stock devront être transactionnelles.
 
@@ -542,17 +542,17 @@ Base :
 
 /api/v1/quotes
 
-| Méthode | Endpoint | Description |
-|---|---|---|
-| GET | /quotes | Liste |
-| POST | /quotes | Création |
-| GET | /quotes/{id} | Consultation |
-| PUT | /quotes/{id} | Modification |
-| POST | /quotes/{id}/send | Envoi |
-| POST | /quotes/{id}/accept | Acceptation |
-| POST | /quotes/{id}/reject | Refus |
-| POST | /quotes/{id}/convert | Conversion en facture |
-| GET | /quotes/{id}/pdf | Génération PDF |
+| Méthode | Endpoint             | Description           |
+| ------- | -------------------- | --------------------- |
+| GET     | /quotes              | Liste                 |
+| POST    | /quotes              | Création              |
+| GET     | /quotes/{id}         | Consultation          |
+| PUT     | /quotes/{id}         | Modification          |
+| POST    | /quotes/{id}/send    | Envoi                 |
+| POST    | /quotes/{id}/accept  | Acceptation           |
+| POST    | /quotes/{id}/reject  | Refus                 |
+| POST    | /quotes/{id}/convert | Conversion en facture |
+| GET     | /quotes/{id}/pdf     | Génération PDF        |
 
 ## 11.2 Factures
 
@@ -560,18 +560,18 @@ Base :
 
 /api/v1/invoices
 
-| Méthode | Endpoint | Description |
-|---|---|---|
-| GET | /invoices | Liste |
-| POST | /invoices | Création |
-| GET | /invoices/{id} | Consultation |
-| PUT | /invoices/{id} | Modification autorisée |
-| POST | /invoices/{id}/send | Envoi |
-| POST | /invoices/{id}/validate | Validation |
-| POST | /invoices/{id}/cancel | Annulation |
-| GET | /invoices/{id}/pdf | Génération PDF |
-| GET | /invoices/{id}/payments | Paiements |
-| GET | /invoices/{id}/history | Historique |
+| Méthode | Endpoint                | Description            |
+| ------- | ----------------------- | ---------------------- |
+| GET     | /invoices               | Liste                  |
+| POST    | /invoices               | Création               |
+| GET     | /invoices/{id}          | Consultation           |
+| PUT     | /invoices/{id}          | Modification autorisée |
+| POST    | /invoices/{id}/send     | Envoi                  |
+| POST    | /invoices/{id}/validate | Validation             |
+| POST    | /invoices/{id}/cancel   | Annulation             |
+| GET     | /invoices/{id}/pdf      | Génération PDF         |
+| GET     | /invoices/{id}/payments | Paiements              |
+| GET     | /invoices/{id}/history  | Historique             |
 
 Une facture finalisée ne devra pas être modifiée librement.
 
@@ -583,14 +583,14 @@ Base :
 
 /api/v1/payments
 
-| Méthode | Endpoint | Description |
-|---|---|---|
-| GET | /payments | Liste |
-| POST | /payments | Enregistrer un paiement |
-| GET | /payments/{id} | Consultation |
-| POST | /payments/{id}/refund | Remboursement autorisé |
-| GET | /payments/{id}/receipt | Reçu |
-| GET | /payments/methods | Moyens disponibles |
+| Méthode | Endpoint               | Description             |
+| ------- | ---------------------- | ----------------------- |
+| GET     | /payments              | Liste                   |
+| POST    | /payments              | Enregistrer un paiement |
+| GET     | /payments/{id}         | Consultation            |
+| POST    | /payments/{id}/refund  | Remboursement autorisé  |
+| GET     | /payments/{id}/receipt | Reçu                    |
+| GET     | /payments/methods      | Moyens disponibles      |
 
 Les moyens de paiement pourront inclure :
 
@@ -643,18 +643,18 @@ Base :
 
 /api/v1/projects
 
-| Méthode | Endpoint | Description |
-|---|---|---|
-| GET | /projects | Liste |
-| POST | /projects | Création |
-| GET | /projects/{id} | Consultation |
-| PUT | /projects/{id} | Modification |
-| DELETE | /projects/{id} | Suppression autorisée |
-| GET | /projects/{id}/tasks | Tâches |
-| GET | /projects/{id}/members | Membres |
-| POST | /projects/{id}/members | Ajouter un membre |
-| DELETE | /projects/{id}/members/{userId} | Retirer un membre |
-| GET | /projects/{id}/activities | Activités |
+| Méthode | Endpoint                        | Description           |
+| ------- | ------------------------------- | --------------------- |
+| GET     | /projects                       | Liste                 |
+| POST    | /projects                       | Création              |
+| GET     | /projects/{id}                  | Consultation          |
+| PUT     | /projects/{id}                  | Modification          |
+| DELETE  | /projects/{id}                  | Suppression autorisée |
+| GET     | /projects/{id}/tasks            | Tâches                |
+| GET     | /projects/{id}/members          | Membres               |
+| POST    | /projects/{id}/members          | Ajouter un membre     |
+| DELETE  | /projects/{id}/members/{userId} | Retirer un membre     |
+| GET     | /projects/{id}/activities       | Activités             |
 
 ## 12.2 Tâches
 
@@ -717,16 +717,16 @@ Base :
 
 /api/v1/notifications
 
-| Méthode | Endpoint | Description |
-|---|---|---|
-| GET | /notifications | Liste |
-| GET | /notifications/unread | Non lues |
-| GET | /notifications/{id} | Consultation |
-| PATCH | /notifications/{id}/read | Marquer comme lue |
-| POST | /notifications/read-all | Tout marquer comme lu |
-| DELETE | /notifications/{id} | Supprimer |
-| GET | /notifications/preferences | Préférences |
-| PUT | /notifications/preferences | Modifier les préférences |
+| Méthode | Endpoint                   | Description              |
+| ------- | -------------------------- | ------------------------ |
+| GET     | /notifications             | Liste                    |
+| GET     | /notifications/unread      | Non lues                 |
+| GET     | /notifications/{id}        | Consultation             |
+| PATCH   | /notifications/{id}/read   | Marquer comme lue        |
+| POST    | /notifications/read-all    | Tout marquer comme lu    |
+| DELETE  | /notifications/{id}        | Supprimer                |
+| GET     | /notifications/preferences | Préférences              |
+| PUT     | /notifications/preferences | Modifier les préférences |
 
 ## 14.2 Messages
 
@@ -763,15 +763,15 @@ Base :
 
 /api/v1/subscriptions
 
-| Méthode | Endpoint | Description |
-|---|---|---|
-| GET | /subscriptions/current | Abonnement actuel |
-| GET | /subscriptions/history | Historique |
-| POST | /subscriptions | Souscription |
-| POST | /subscriptions/change-plan | Changement de formule |
-| POST | /subscriptions/cancel | Annulation |
-| POST | /subscriptions/reactivate | Réactivation |
-| GET | /subscriptions/invoices | Factures SaaS |
+| Méthode | Endpoint                   | Description           |
+| ------- | -------------------------- | --------------------- |
+| GET     | /subscriptions/current     | Abonnement actuel     |
+| GET     | /subscriptions/history     | Historique            |
+| POST    | /subscriptions             | Souscription          |
+| POST    | /subscriptions/change-plan | Changement de formule |
+| POST    | /subscriptions/cancel      | Annulation            |
+| POST    | /subscriptions/reactivate  | Réactivation          |
+| GET     | /subscriptions/invoices    | Factures SaaS         |
 
 ## 15.2 Formules commerciales
 
@@ -888,46 +888,46 @@ Toutes les API devront retourner des structures JSON cohérentes.
 Exemple :
 
 {
-  "success": true,
-  "message": "Opération effectuée avec succès.",
-  "data": {
-    "id": 125,
-    "name": "Entreprise Exemple",
-    "status": "active"
-  },
-  "meta": null
+"success": true,
+"message": "Opération effectuée avec succès.",
+"data": {
+"id": 125,
+"name": "Entreprise Exemple",
+"status": "active"
+},
+"meta": null
 }
 
 ## 18.2 Réponse avec collection
 
 {
-  "success": true,
-  "message": "Données récupérées avec succès.",
-  "data": [
-    {
-      "id": 1,
-      "name": "Client A"
-    },
-    {
-      "id": 2,
-      "name": "Client B"
-    }
-  ],
-  "meta": {
-    "current_page": 1,
-    "per_page": 20,
-    "total": 2,
-    "last_page": 1
-  }
+"success": true,
+"message": "Données récupérées avec succès.",
+"data": [
+{
+"id": 1,
+"name": "Client A"
+},
+{
+"id": 2,
+"name": "Client B"
+}
+],
+"meta": {
+"current_page": 1,
+"per_page": 20,
+"total": 2,
+"last_page": 1
+}
 }
 
 ## 18.3 Réponse sans données
 
 {
-  "success": true,
-  "message": "Opération effectuée avec succès.",
-  "data": null,
-  "meta": null
+"success": true,
+"message": "Opération effectuée avec succès.",
+"data": null,
+"meta": null
 }
 
 Les réponses de téléchargement de fichiers et les réponses HTTP 204 pourront utiliser des formats adaptés.
@@ -936,37 +936,37 @@ Les réponses de téléchargement de fichiers et les réponses HTTP 204 pourront
 
 Les codes HTTP suivants devront être utilisés correctement.
 
-| Code | Signification | Utilisation |
-|---|---|---|
-| 200 | OK | Opération réussie |
-| 201 | Created | Ressource créée |
-| 202 | Accepted | Traitement accepté |
-| 204 | No Content | Opération sans contenu |
-| 400 | Bad Request | Requête incorrecte |
-| 401 | Unauthorized | Non authentifié |
-| 403 | Forbidden | Permission insuffisante |
-| 404 | Not Found | Ressource introuvable |
-| 409 | Conflict | Conflit métier |
-| 413 | Payload Too Large | Fichier trop volumineux |
-| 415 | Unsupported Media Type | Format non supporté |
-| 422 | Unprocessable Entity | Erreur de validation |
-| 429 | Too Many Requests | Limite dépassée |
-| 500 | Internal Server Error | Erreur serveur |
-| 503 | Service Unavailable | Service indisponible |
+| Code | Signification          | Utilisation             |
+| ---- | ---------------------- | ----------------------- |
+| 200  | OK                     | Opération réussie       |
+| 201  | Created                | Ressource créée         |
+| 202  | Accepted               | Traitement accepté      |
+| 204  | No Content             | Opération sans contenu  |
+| 400  | Bad Request            | Requête incorrecte      |
+| 401  | Unauthorized           | Non authentifié         |
+| 403  | Forbidden              | Permission insuffisante |
+| 404  | Not Found              | Ressource introuvable   |
+| 409  | Conflict               | Conflit métier          |
+| 413  | Payload Too Large      | Fichier trop volumineux |
+| 415  | Unsupported Media Type | Format non supporté     |
+| 422  | Unprocessable Entity   | Erreur de validation    |
+| 429  | Too Many Requests      | Limite dépassée         |
+| 500  | Internal Server Error  | Erreur serveur          |
+| 503  | Service Unavailable    | Service indisponible    |
 
 ## 19.1 Format des erreurs
 
 Exemple :
 
 {
-  "success": false,
-  "message": "Les données envoyées sont invalides.",
-  "errors": {
-    "email": [
-      "Cette adresse email est déjà utilisée."
-    ]
-  },
-  "error_code": "VALIDATION_ERROR"
+"success": false,
+"message": "Les données envoyées sont invalides.",
+"errors": {
+"email": [
+"Cette adresse email est déjà utilisée."
+]
+},
+"error_code": "VALIDATION_ERROR"
 }
 
 Les messages retournés ne devront jamais exposer :
@@ -1367,12 +1367,12 @@ POST /api/v1/reports/exports
 Réponse :
 
 {
-  "success": true,
-  "message": "Export accepté.",
-  "data": {
-    "export_id": "EXP-2026-001",
-    "status": "processing"
-  }
+"success": true,
+"message": "Export accepté.",
+"data": {
+"export_id": "EXP-2026-001",
+"status": "processing"
+}
 }
 
 Consultation :
@@ -1450,29 +1450,29 @@ Structure recommandée :
 app/
 │
 ├── Http/
-│   ├── Controllers/
-│   │   └── Api/
-│   │       └── V1/
-│   │           ├── Auth/
-│   │           ├── Users/
-│   │           ├── Companies/
-│   │           ├── Customers/
-│   │           ├── Suppliers/
-│   │           ├── Products/
-│   │           ├── Stock/
-│   │           ├── Invoices/
-│   │           ├── Payments/
-│   │           ├── Projects/
-│   │           ├── Tasks/
-│   │           └── SuperAdmin/
-│   │
-│   ├── Requests/
-│   │   └── Api/
-│   │
-│   ├── Resources/
-│   │   └── Api/
-│   │
-│   └── Middleware/
+│ ├── Controllers/
+│ │ └── Api/
+│ │ └── V1/
+│ │ ├── Auth/
+│ │ ├── Users/
+│ │ ├── Companies/
+│ │ ├── Customers/
+│ │ ├── Suppliers/
+│ │ ├── Products/
+│ │ ├── Stock/
+│ │ ├── Invoices/
+│ │ ├── Payments/
+│ │ ├── Projects/
+│ │ ├── Tasks/
+│ │ └── SuperAdmin/
+│ │
+│ ├── Requests/
+│ │ └── Api/
+│ │
+│ ├── Resources/
+│ │ └── Api/
+│ │
+│ └── Middleware/
 │
 ├── Models/
 │
@@ -1704,29 +1704,29 @@ Le document sera considéré comme correctement implémenté lorsque :
 
 Les décisions suivantes constituent les références de développement de ServiceFlow.
 
-| Élément | Décision |
-|---|---|
-| Architecture | REST API |
-| Backend | Laravel |
-| Frontend | PWA |
-| Format | JSON |
-| Protocole | HTTPS |
-| Version initiale | v1 |
-| Préfixe | /api/v1/ |
-| Authentification web | Laravel Sanctum avec sessions |
-| Authentification par token | Laravel Sanctum |
-| Autorisations | RBAC |
-| Contrôle des ressources | Laravel Policies |
-| Validation | Form Requests |
-| Réponses | API Resources |
-| Traitements asynchrones | Laravel Queues |
-| Temps réel | Laravel Broadcasting |
-| Documentation | OpenAPI / Swagger |
-| Tests | PHPUnit ou Pest |
-| Base de données | Conforme au document 21 |
-| Isolation | Multi-tenant |
-| Pagination | Obligatoire pour les collections |
-| Sécurité | HTTPS, CSRF, CORS, Rate Limiting |
+| Élément                    | Décision                         |
+| -------------------------- | -------------------------------- |
+| Architecture               | REST API                         |
+| Backend                    | Laravel                          |
+| Frontend                   | PWA                              |
+| Format                     | JSON                             |
+| Protocole                  | HTTPS                            |
+| Version initiale           | v1                               |
+| Préfixe                    | /api/v1/                         |
+| Authentification web       | Laravel Sanctum avec sessions    |
+| Authentification par token | Laravel Sanctum                  |
+| Autorisations              | RBAC                             |
+| Contrôle des ressources    | Laravel Policies                 |
+| Validation                 | Form Requests                    |
+| Réponses                   | API Resources                    |
+| Traitements asynchrones    | Laravel Queues                   |
+| Temps réel                 | Laravel Broadcasting             |
+| Documentation              | OpenAPI / Swagger                |
+| Tests                      | PHPUnit ou Pest                  |
+| Base de données            | Conforme au document 21          |
+| Isolation                  | Multi-tenant                     |
+| Pagination                 | Obligatoire pour les collections |
+| Sécurité                   | HTTPS, CSRF, CORS, Rate Limiting |
 
 # 40. RELATION AVEC LES AUTRES DOCUMENTS DE SERVICEFLOW
 
@@ -1791,4 +1791,3 @@ Ce document constitue la base de conception des API Laravel de ServiceFlow.
 Nous avons maintenant défini **22 grands documents de référence pour ServiceFlow**.
 
 Je recommande de passer au :
-

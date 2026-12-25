@@ -23,11 +23,16 @@ class JobRequestDeclinedNotification extends Notification
         return ['mail', 'database', WebPushChannel::class];
     }
 
+    private function label(): string
+    {
+        return $this->request->service?->name ?? $this->request->title;
+    }
+
     public function toWebPush(object $notifiable, self $notification): WebPushMessage
     {
         return (new WebPushMessage)
             ->title('Job request declined')
-            ->body("Your request for \"{$this->request->service?->name}\" was declined.");
+            ->body("Your request for \"{$this->label()}\" was declined.");
     }
 
     public function toMail(object $notifiable): MailMessage
@@ -35,7 +40,7 @@ class JobRequestDeclinedNotification extends Notification
         return (new MailMessage)
             ->subject('About your job request')
             ->greeting('Hello,')
-            ->line("Your request for \"{$this->request->service?->name}\" could not be scheduled this time.")
+            ->line("Your request for \"{$this->label()}\" could not be scheduled this time.")
             ->line('Please contact us directly if you have any questions.');
     }
 
@@ -46,7 +51,7 @@ class JobRequestDeclinedNotification extends Notification
     {
         return [
             'title' => 'Job request declined',
-            'body' => "Your request for \"{$this->request->service?->name}\" was declined.",
+            'body' => "Your request for \"{$this->label()}\" was declined.",
             'url' => null,
         ];
     }

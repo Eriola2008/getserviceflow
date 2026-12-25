@@ -5,6 +5,7 @@ const STATUS_LABELS: Record<InvoiceStatusValue, string> = {
     draft: 'Draft',
     issued: 'Issued',
     sent: 'Sent',
+    payment_pending_verification: 'Payment to verify',
     paid: 'Paid',
     cancelled: 'Cancelled',
 };
@@ -16,6 +17,7 @@ const STATUS_VARIANTS: Record<
     draft: 'outline',
     issued: 'warning',
     sent: 'warning',
+    payment_pending_verification: 'warning',
     paid: 'success',
     cancelled: 'destructive',
 };

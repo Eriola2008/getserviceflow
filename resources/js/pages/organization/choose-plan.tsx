@@ -15,9 +15,14 @@ type Props = {
     eligibleForTrial: boolean;
 };
 
-export default function ChoosePlan({ pendingOrganizationName, eligibleForTrial }: Props) {
+export default function ChoosePlan({
+    pendingOrganizationName,
+    eligibleForTrial,
+}: Props) {
     const { subscriptionPlans, subscriptionTrialDays } = usePage().props;
-    const [selectedPlan, setSelectedPlan] = useState<SubscriptionPlanId | null>(null);
+    const [selectedPlan, setSelectedPlan] = useState<SubscriptionPlanId | null>(
+        null,
+    );
 
     return (
         <>
@@ -27,16 +32,18 @@ export default function ChoosePlan({ pendingOrganizationName, eligibleForTrial }
                 {eligibleForTrial ? (
                     <p className="flex items-start gap-2 rounded-md border border-dashed border-info/30 bg-info/5 p-3 text-sm text-muted-foreground">
                         <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-info" />
-                        "{pendingOrganizationName}" gets a {subscriptionTrialDays}-day free trial on
-                        the plan you pick below — no card required. You'll only be charged for this
-                        plan once the trial ends.
+                        "{pendingOrganizationName}" gets a{' '}
+                        {subscriptionTrialDays}-day free trial on the plan you
+                        pick below — no card required. You'll only be charged
+                        for this plan once the trial ends.
                     </p>
                 ) : (
                     <p className="flex items-start gap-2 rounded-md border border-dashed border-destructive/30 bg-destructive/5 p-3 text-sm text-muted-foreground">
                         <TriangleAlert className="mt-0.5 size-4 shrink-0 text-destructive" />
-                        You've already used your free trial on a previous organization, so this one
-                        won't get a second one. Pick a plan below — you'll be asked to pay for it on
-                        the Billing page before you can start creating jobs.
+                        You've already used your free trial on a previous
+                        organization, so this one won't get a second one. Pick a
+                        plan below — you'll be asked to pay for it on the
+                        Billing page before you can start creating jobs.
                     </p>
                 )}
 
@@ -46,7 +53,11 @@ export default function ChoosePlan({ pendingOrganizationName, eligibleForTrial }
                 >
                     {({ processing, errors }) => (
                         <>
-                            <input type="hidden" name="plan" value={selectedPlan ?? ''} />
+                            <input
+                                type="hidden"
+                                name="plan"
+                                value={selectedPlan ?? ''}
+                            />
 
                             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                                 {subscriptionPlans.map((plan) => {
@@ -57,9 +68,14 @@ export default function ChoosePlan({ pendingOrganizationName, eligibleForTrial }
                                             key={plan.id}
                                             role="button"
                                             tabIndex={0}
-                                            onClick={() => setSelectedPlan(plan.id)}
+                                            onClick={() =>
+                                                setSelectedPlan(plan.id)
+                                            }
                                             onKeyDown={(event) => {
-                                                if (event.key === 'Enter' || event.key === ' ') {
+                                                if (
+                                                    event.key === 'Enter' ||
+                                                    event.key === ' '
+                                                ) {
                                                     setSelectedPlan(plan.id);
                                                 }
                                             }}
@@ -83,22 +99,31 @@ export default function ChoosePlan({ pendingOrganizationName, eligibleForTrial }
                                             <CardHeader>
                                                 <CardTitle className="flex items-center justify-between text-base">
                                                     {plan.label}
-                                                    {isSelected && <CheckCircle2 className="size-5 text-primary" />}
+                                                    {isSelected && (
+                                                        <CheckCircle2 className="size-5 text-primary" />
+                                                    )}
                                                 </CardTitle>
                                             </CardHeader>
 
                                             <CardContent className="flex flex-col gap-2">
                                                 <div className="flex items-baseline gap-1">
                                                     <span className="text-2xl font-semibold tracking-tight">
-                                                        ${plan.monthly_price_usd}
+                                                        $
+                                                        {plan.monthly_price_usd}
                                                     </span>
-                                                    <span className="text-sm text-muted-foreground">/ month</span>
+                                                    <span className="text-sm text-muted-foreground">
+                                                        / month
+                                                    </span>
                                                 </div>
                                                 <p className="text-sm text-muted-foreground">
-                                                    {plan.employee_limit ?? 'Unlimited'} team members
+                                                    {plan.employee_limit ??
+                                                        'Unlimited'}{' '}
+                                                    team members
                                                 </p>
                                                 <p className="text-sm text-muted-foreground">
-                                                    {plan.appointments_per_month_limit ?? 'Unlimited'} jobs / month
+                                                    {plan.appointments_per_month_limit ??
+                                                        'Unlimited'}{' '}
+                                                    jobs / month
                                                 </p>
                                             </CardContent>
                                         </Card>
@@ -108,9 +133,16 @@ export default function ChoosePlan({ pendingOrganizationName, eligibleForTrial }
 
                             <InputError message={errors.plan} />
 
-                            <Button type="submit" className="w-full" disabled={processing || !selectedPlan} data-test="choose-plan-submit">
+                            <Button
+                                type="submit"
+                                className="w-full"
+                                disabled={processing || !selectedPlan}
+                                data-test="choose-plan-submit"
+                            >
                                 {processing && <Spinner />}
-                                {eligibleForTrial ? `Start my ${subscriptionTrialDays}-day free trial` : 'Continue'}
+                                {eligibleForTrial
+                                    ? `Start my ${subscriptionTrialDays}-day free trial`
+                                    : 'Continue'}
                             </Button>
                         </>
                     )}

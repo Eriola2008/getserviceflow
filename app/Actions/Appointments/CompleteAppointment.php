@@ -7,12 +7,14 @@ use App\Enums\AppointmentStatus;
 use App\Exceptions\Appointments\RequiredAppointmentPhotoMissingException;
 use App\Models\Appointment;
 use App\Models\User;
-use App\Notifications\JobCompletedNotification;
+use App\Notifications\JobAwaitingValidationNotification;
 
 /**
- * 06_BUSINESS_LOGIC.md §7.5 : « un rendez-vous terminé ne peut pas être modifié librement » — ce
- * statut est terminal (`AppointmentStatus::Completed->isTerminal()`), aucune autre Action ne doit
- * pouvoir en sortir.
+ * Marque le travail de l'employé comme terminé — passe à `awaiting_validation`, PLUS JAMAIS
+ * directement `completed` (Lot 1, 2026-12-25, autorisation explicite) : seul un owner/manager
+ * peut faire passer la mission à `completed` via `ValidateAppointment`, qui seul déclenche la
+ * notification client. `completed_at` reste fixé ICI (horodatage réel de fin de travail par
+ * l'employé, distinct de `validated_at` qui trace la validation administrative).
  */
 class CompleteAppointment
 {
@@ -28,20 +30,21 @@ class CompleteAppointment
             throw new RequiredAppointmentPhotoMissingException('after');
         }
 
-        $completed = $this->applyTransition(
+        $updated = $this->applyTransition(
             $appointment,
-            AppointmentStatus::Completed,
+            AppointmentStatus::AwaitingValidation,
             $actor,
-            'appointment.completed',
-            'completed',
+            'appointment.awaiting_validation',
+            'marked as done, awaiting validation',
             // Horodatage réel, fixé côté serveur — même garde défensive que `StartAppointment`.
             extraAttributes: fn (Appointment $locked) => ['completed_at' => $locked->completed_at ?? now()],
             comment: $notes,
         );
 
-        // Envoyé APRÈS le commit de la transaction — même principe que `ConfirmAppointment`.
-        $completed->customer?->notify(new JobCompletedNotification($completed));
+        // Lot 6 (2026-12-25) : owner/manager n'étaient auparavant alertés par aucune notification
+        // active de ce changement — seul le badge du tableau de bord le signalait.
+        $updated->organization->notifyOwnersAndManagers(new JobAwaitingValidationNotification($updated));
 
-        return $completed;
+        return $updated;
     }
 }

@@ -38,8 +38,8 @@ export default function AcceptInvitation({
                     <AlertTriangle />
                     <AlertTitle>This invitation is no longer valid</AlertTitle>
                     <AlertDescription>
-                        It may have already been used, revoked, or expired.
-                        Ask whoever invited you to send a new invitation.
+                        It may have already been used, revoked, or expired. Ask
+                        whoever invited you to send a new invitation.
                     </AlertDescription>
                 </Alert>
 
@@ -65,8 +65,7 @@ export default function AcceptInvitation({
                 <span className="font-medium text-foreground">
                     {organizationName}
                 </span>{' '}
-                as{' '}
-                <span className="font-medium text-foreground">{role}</span>.
+                as <span className="font-medium text-foreground">{role}</span>.
             </div>
 
             {emailMismatch ? (
@@ -76,10 +75,9 @@ export default function AcceptInvitation({
                         <AlertTitle>Different email address</AlertTitle>
                         <AlertDescription>
                             This invitation was sent to{' '}
-                            <strong>{invitedEmail}</strong>, but you're
-                            signed in as{' '}
-                            <strong>{authenticatedEmail}</strong>.
-                            Sign out, then reopen this link.
+                            <strong>{invitedEmail}</strong>, but you're signed
+                            in as <strong>{authenticatedEmail}</strong>. Sign
+                            out, then reopen this link.
                         </AlertDescription>
                     </Alert>
 
@@ -144,9 +142,7 @@ export default function AcceptInvitation({
                                 </div>
 
                                 <div className="grid gap-2">
-                                    <Label htmlFor="password">
-                                        Password
-                                    </Label>
+                                    <Label htmlFor="password">Password</Label>
                                     <PasswordInput
                                         id="password"
                                         name="password"

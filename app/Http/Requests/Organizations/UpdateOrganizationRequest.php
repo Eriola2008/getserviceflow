@@ -38,6 +38,11 @@ class UpdateOrganizationRequest extends FormRequest
             // Devise modifiable manuellement par le patron (retour terrain d'Abiola, Partie 6) —
             // voir la note équivalente dans `CreateOrganizationRequest`.
             'currency' => ['required', 'string', 'regex:/^[A-Z]{3}$/'],
+            // Lot 8b : coordonnées de réception de paiement, affichées au client sur ses
+            // factures — tout optionnel, aucune organisation n'est forcée de les renseigner.
+            'payment_mobile_money_number' => ['nullable', 'string', 'max:40'],
+            'payment_beneficiary_name' => ['nullable', 'string', 'max:255'],
+            'payment_instructions' => ['nullable', 'string', 'max:2000'],
         ];
     }
 }

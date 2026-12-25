@@ -11,6 +11,12 @@ const STATUS_VARIANTS: Record<CustomerStatusValue, 'success' | 'outline'> = {
     archived: 'outline',
 };
 
-export function CustomerStatusBadge({ status }: { status: CustomerStatusValue }) {
-    return <Badge variant={STATUS_VARIANTS[status]}>{STATUS_LABELS[status]}</Badge>;
+export function CustomerStatusBadge({
+    status,
+}: {
+    status: CustomerStatusValue;
+}) {
+    return (
+        <Badge variant={STATUS_VARIANTS[status]}>{STATUS_LABELS[status]}</Badge>
+    );
 }

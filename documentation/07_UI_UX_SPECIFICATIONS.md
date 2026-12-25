@@ -6,7 +6,7 @@
 
 ---
 
-*(Contenu source — ancien identifiant de document : 12 — UI_UX_SPECIFICATIONS)*
+_(Contenu source — ancien identifiant de document : 12 — UI_UX_SPECIFICATIONS)_
 
 Ce document définira précisément l'interface et l'expérience utilisateur de ServiceFlow.
 
@@ -30,7 +30,6 @@ Il couvrira :
 
 **Objectif :** obtenir une documentation suffisamment précise pour développer ServiceFlow sans improviser les écrans, les comportements ou la navigation en cours de programmation.
 
-
 Nous passons maintenant au **document 07 — UI_UX_SPECIFICATIONS** de ServiceFlow.
 
 Ce document sera la référence officielle pour concevoir et développer toutes les interfaces de notre application PWA.
@@ -39,7 +38,7 @@ Je vais le structurer comme un véritable cahier des charges professionnel desti
 
 L'objectif est de définir les écrans, les composants, les interactions et les comportements avec suffisamment de précision pour éviter les décisions improvisées pendant le développement.
 
-*(Contenu source — ancien identifiant de document : 12 — UI_UX_SPECIFICATIONS)*
+_(Contenu source — ancien identifiant de document : 12 — UI_UX_SPECIFICATIONS)_
 
 **Nom du projet :** ServiceFlow  
 **Type de produit :** SaaS de gestion d'activités de services  
@@ -170,6 +169,7 @@ La barre latérale constitue le principal moyen de navigation sur ordinateur.
 Elle contient :
 
 **Zone supérieure :**
+
 - Logo ServiceFlow.
 - Nom de l'entreprise active.
 - Sélecteur d'entreprise si l'utilisateur possède plusieurs espaces autorisés.
@@ -189,6 +189,7 @@ Elle contient :
 11. Rapports.
 
 **Navigation secondaire :**
+
 - Notifications.
 - Paramètres.
 - Aide et assistance.
@@ -271,21 +272,21 @@ Les informations doivent rester prioritaires sur les effets décoratifs.
 
 Palette initiale recommandée :
 
-| Élément | Couleur | Code |
-|---|---|---|
-| Couleur primaire | Bleu professionnel | #2563EB |
-| Primaire foncé | Bleu profond | #1D4ED8 |
-| Couleur secondaire | Ardoise | #475569 |
-| Succès | Vert | #16A34A |
-| Avertissement | Orange | #D97706 |
-| Erreur | Rouge | #DC2626 |
-| Information | Bleu clair | #0284C7 |
-| Fond principal | Gris très clair | #F8FAFC |
-| Fond secondaire | Gris clair | #F1F5F9 |
-| Texte principal | Gris foncé | #0F172A |
-| Texte secondaire | Gris | #64748B |
-| Bordures | Gris clair | #E2E8F0 |
-| Surface | Blanc | #FFFFFF |
+| Élément            | Couleur            | Code    |
+| ------------------ | ------------------ | ------- |
+| Couleur primaire   | Bleu professionnel | #2563EB |
+| Primaire foncé     | Bleu profond       | #1D4ED8 |
+| Couleur secondaire | Ardoise            | #475569 |
+| Succès             | Vert               | #16A34A |
+| Avertissement      | Orange             | #D97706 |
+| Erreur             | Rouge              | #DC2626 |
+| Information        | Bleu clair         | #0284C7 |
+| Fond principal     | Gris très clair    | #F8FAFC |
+| Fond secondaire    | Gris clair         | #F1F5F9 |
+| Texte principal    | Gris foncé         | #0F172A |
+| Texte secondaire   | Gris               | #64748B |
+| Bordures           | Gris clair         | #E2E8F0 |
+| Surface            | Blanc              | #FFFFFF |
 
 Les couleurs de statut doivent toujours être accompagnées d'un libellé textuel ou d'un autre indicateur compréhensible.
 
@@ -297,15 +298,15 @@ Police recommandée :
 
 Hiérarchie :
 
-| Élément | Taille |
-|---|---:|
+| Élément            |     Taille |
+| ------------------ | ---------: |
 | Titre principal H1 | 28 à 32 px |
-| Titre H2 | 22 à 24 px |
-| Titre H3 | 18 à 20 px |
-| Texte normal | 14 à 16 px |
-| Texte secondaire | 13 à 14 px |
-| Légende | 12 px |
-| Boutons | 14 à 15 px |
+| Titre H2           | 22 à 24 px |
+| Titre H3           | 18 à 20 px |
+| Texte normal       | 14 à 16 px |
+| Texte secondaire   | 13 à 14 px |
+| Légende            |      12 px |
+| Boutons            | 14 à 15 px |
 
 Les titres doivent respecter une hiérarchie cohérente.
 
@@ -313,29 +314,29 @@ Les titres doivent respecter une hiérarchie cohérente.
 
 Utiliser une échelle basée sur 4 px.
 
-| Token | Valeur |
-|---|---:|
-| space-1 | 4 px |
-| space-2 | 8 px |
-| space-3 | 12 px |
-| space-4 | 16 px |
-| space-5 | 20 px |
-| space-6 | 24 px |
-| space-8 | 32 px |
-| space-10 | 40 px |
-| space-12 | 48 px |
-| space-16 | 64 px |
+| Token    | Valeur |
+| -------- | -----: |
+| space-1  |   4 px |
+| space-2  |   8 px |
+| space-3  |  12 px |
+| space-4  |  16 px |
+| space-5  |  20 px |
+| space-6  |  24 px |
+| space-8  |  32 px |
+| space-10 |  40 px |
+| space-12 |  48 px |
+| space-16 |  64 px |
 
 ## 4.5. Bordures et arrondis
 
-| Élément | Rayon |
-|---|---:|
-| Petits éléments | 4 px |
-| Champs | 6 px |
-| Boutons | 8 px |
-| Cartes | 12 px |
-| Fenêtres modales | 12 px |
-| Badges | 999 px |
+| Élément          |  Rayon |
+| ---------------- | -----: |
+| Petits éléments  |   4 px |
+| Champs           |   6 px |
+| Boutons          |   8 px |
+| Cartes           |  12 px |
+| Fenêtres modales |  12 px |
+| Badges           | 999 px |
 
 ## 4.6. Boutons
 
@@ -513,10 +514,12 @@ Ces raccourcis doivent respecter les permissions.
 ### Validation
 
 E-mail :
+
 - Obligatoire.
 - Format valide.
 
 Mot de passe :
+
 - Obligatoire.
 
 ### États
@@ -569,15 +572,15 @@ Actions :
 
 Colonnes :
 
-| Colonne | Description |
-|---|---|
-| Client | Nom complet |
-| Téléphone | Numéro principal |
-| E-mail | Adresse e-mail |
-| Rendez-vous | Nombre de rendez-vous |
+| Colonne           | Description                     |
+| ----------------- | ------------------------------- |
+| Client            | Nom complet                     |
+| Téléphone         | Numéro principal                |
+| E-mail            | Adresse e-mail                  |
+| Rendez-vous       | Nombre de rendez-vous           |
 | Dernière activité | Dernière interaction pertinente |
-| Statut | État du client |
-| Actions | Voir, modifier, autres actions |
+| Statut            | État du client                  |
+| Actions           | Voir, modifier, autres actions  |
 
 ### Filtres
 
@@ -601,18 +604,21 @@ Prévoir :
 Champs :
 
 **Informations générales :**
+
 - Prénom.
 - Nom.
 - Téléphone.
 - E-mail.
 
 **Informations complémentaires :**
+
 - Adresse.
 - Ville.
 - Pays.
 - Notes internes.
 
 **Informations professionnelles :**
+
 - Entreprise, si applicable.
 - Identifiant fiscal, si nécessaire au contexte métier.
 
@@ -1263,16 +1269,16 @@ Les permissions sont organisées par module.
 
 Exemples :
 
-| Module | Permissions possibles |
-|---|---|
-| Clients | Voir, créer, modifier, supprimer |
-| Rendez-vous | Voir, créer, modifier, annuler |
-| Devis | Voir, créer, modifier, envoyer |
-| Factures | Voir, créer, envoyer |
-| Paiements | Voir, enregistrer |
-| Dépenses | Voir, créer, modifier |
-| Rapports | Consulter, exporter |
-| Équipe | Voir, gérer |
+| Module      | Permissions possibles            |
+| ----------- | -------------------------------- |
+| Clients     | Voir, créer, modifier, supprimer |
+| Rendez-vous | Voir, créer, modifier, annuler   |
+| Devis       | Voir, créer, modifier, envoyer   |
+| Factures    | Voir, créer, envoyer             |
+| Paiements   | Voir, enregistrer                |
+| Dépenses    | Voir, créer, modifier            |
+| Rapports    | Consulter, exporter              |
+| Équipe      | Voir, gérer                      |
 
 Les permissions sensibles ne doivent être modifiables que par les utilisateurs autorisés.
 
@@ -1579,12 +1585,12 @@ Les erreurs API doivent être converties en messages compréhensibles.
 Exemple :
 
 {
-  "message": "Les données fournies sont invalides.",
-  "errors": {
-    "email": [
-      "Cette adresse e-mail est invalide."
-    ]
-  }
+"message": "Les données fournies sont invalides.",
+"errors": {
+"email": [
+"Cette adresse e-mail est invalide."
+]
+}
 }
 
 Le frontend doit associer chaque erreur au champ correspondant.
@@ -1613,6 +1619,7 @@ Les filtres doivent être combinables.
 Exemple :
 
 Afficher les rendez-vous :
+
 - Entre deux dates.
 - Pour un collaborateur.
 - Avec un statut précis.
@@ -1646,6 +1653,7 @@ Titre : Confirmer la suppression ?
 Message : Cette action peut être irréversible. Vérifiez les conséquences avant de continuer.
 
 Boutons :
+
 - Annuler.
 - Confirmer.
 
@@ -1717,13 +1725,13 @@ Afficher une page 404 avec un retour vers le tableau de bord lorsque l'utilisate
 
 Valeurs de référence :
 
-| Appareil | Largeur |
-|---|---|
-| Petit mobile | 320 à 374 px |
-| Mobile | 375 à 767 px |
-| Tablette | 768 à 1023 px |
-| Ordinateur | 1024 à 1439 px |
-| Grand écran | 1440 px et plus |
+| Appareil     | Largeur         |
+| ------------ | --------------- |
+| Petit mobile | 320 à 374 px    |
+| Mobile       | 375 à 767 px    |
+| Tablette     | 768 à 1023 px   |
+| Ordinateur   | 1024 à 1439 px  |
+| Grand écran  | 1440 px et plus |
 
 ## 24.2. Mobile
 
@@ -2021,11 +2029,11 @@ Les indicateurs Core Web Vitals doivent être suivis.
 
 Objectifs recommandés :
 
-| Indicateur | Objectif |
-|---|---|
-| LCP | ≤ 2,5 secondes |
-| INP | ≤ 200 ms |
-| CLS | ≤ 0,1 |
+| Indicateur | Objectif       |
+| ---------- | -------------- |
+| LCP        | ≤ 2,5 secondes |
+| INP        | ≤ 200 ms       |
+| CLS        | ≤ 0,1          |
 
 Ces objectifs sont mesurés dans des conditions représentatives d'utilisation.
 
@@ -2039,7 +2047,7 @@ Structure indicative :
 
 resources/
 
-  js/
+js/
 
     app/
 
@@ -2252,33 +2260,39 @@ Avant de commencer l'intégration complète, les livrables suivants doivent êtr
 La première version exploitable de ServiceFlow doit impérativement proposer :
 
 ### Authentification
+
 - Connexion.
 - Déconnexion.
 - Récupération du mot de passe.
 
 ### Tableau de bord
+
 - Indicateurs essentiels.
 - Activité récente.
 - Rendez-vous à venir.
 
 ### Clients
+
 - Liste.
 - Création.
 - Modification.
 - Consultation.
 
 ### Services
+
 - Liste.
 - Création.
 - Modification.
 
 ### Contrats
+
 - Liste.
 - Création.
 - Modification.
 - Transitions de statut (pause, fin, annulation).
 
 ### Rendez-vous
+
 - Liste.
 - Création.
 - Modification.
@@ -2288,22 +2302,26 @@ La première version exploitable de ServiceFlow doit impérativement proposer :
 > Devis : hors périmètre V1, différé en V2 (`01_MVP_SPECIFICATIONS.md` §3) — volontairement absent de cette liste MVP (correction Phase 6, point B). Ne pas développer avant validation explicite du palier V2.
 
 ### Factures
+
 - Création.
 - Consultation.
 - Prévisualisation.
 - Export PDF.
 
 ### Paiements
+
 - Enregistrement.
 - Consultation.
 - Historique.
 
 ### Équipe
+
 - Consultation.
 - Invitation.
 - Gestion des accès autorisée.
 
 ### Paramètres
+
 - Profil.
 - Entreprise.
 - Préférences essentielles.
@@ -2318,14 +2336,14 @@ Le présent document définit les règles de conception et d'expérience utilisa
 
 Il doit être utilisé conjointement avec les documents précédents :
 
-| Document | Référence |
-|---|---|
-| 07 | TECHNICAL_ARCHITECTURE |
-| 08 | DATABASE_SCHEMA |
-| 09 | SECURITY_AND_PERMISSIONS |
-| 10 | API_SPECIFICATIONS |
-| 11 | BUSINESS_LOGIC_AND_WORKFLOWS |
-| 12 | UI_UX_SPECIFICATIONS |
+| Document | Référence                    |
+| -------- | ---------------------------- |
+| 07       | TECHNICAL_ARCHITECTURE       |
+| 08       | DATABASE_SCHEMA              |
+| 09       | SECURITY_AND_PERMISSIONS     |
+| 10       | API_SPECIFICATIONS           |
+| 11       | BUSINESS_LOGIC_AND_WORKFLOWS |
+| 12       | UI_UX_SPECIFICATIONS         |
 
 Aucune interface ne doit introduire une fonctionnalité incompatible avec les règles métier, les permissions ou les contraintes techniques définies dans ces documents.
 
@@ -2368,5 +2386,3 @@ Il définira :
 13. Les procédures de validation avant mise en production.
 
 **Mon conseil :** ne commençons pas encore à programmer les modules. Terminons d'abord les spécifications fonctionnelles, techniques et les stratégies de test. Nous aurons ainsi une base documentaire beaucoup plus solide pour développer ServiceFlow sans multiplier les corrections coûteuses.
-
-

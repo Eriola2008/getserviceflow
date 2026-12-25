@@ -23,7 +23,7 @@ class ClientDashboardController extends Controller
 
         $nextAppointment = $customer->appointments()
             ->with(['service:id,name', 'assignedMembers.user:id,name'])
-            ->whereIn('status', ['scheduled', 'confirmed', 'in_progress'])
+            ->whereIn('status', ['scheduled', 'confirmed', 'in_progress', 'awaiting_validation'])
             ->orderBy('scheduled_start_at')
             ->first(['id', 'title', 'scheduled_start_at', 'status', 'service_id', 'address', 'unit_price', 'tax_rate', 'currency']);
 
@@ -42,7 +42,7 @@ class ClientDashboardController extends Controller
                 'email' => $customer->email,
             ],
             'upcomingJobsCount' => $customer->appointments()
-                ->whereIn('status', ['scheduled', 'confirmed', 'in_progress'])
+                ->whereIn('status', ['scheduled', 'confirmed', 'in_progress', 'awaiting_validation'])
                 ->count(),
             'activeContractsCount' => $customer->contracts()->where('status', 'active')->count(),
             'unpaidInvoicesCount' => $unpaidInvoicesCount,

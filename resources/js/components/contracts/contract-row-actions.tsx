@@ -2,7 +2,11 @@ import { Link } from '@inertiajs/react';
 import { Pencil } from 'lucide-react';
 import { ContractTransitionActions } from '@/components/contracts/contract-transition-actions';
 import { Button } from '@/components/ui/button';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import {
+    Tooltip,
+    TooltipContent,
+    TooltipTrigger,
+} from '@/components/ui/tooltip';
 import { edit } from '@/routes/contracts';
 import type { Contract } from '@/types';
 

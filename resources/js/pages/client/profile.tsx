@@ -47,11 +47,15 @@ export default function ClientProfile({ customer }: Props) {
             <Head title="Profile" />
 
             <div className="space-y-6">
-                <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">Profile</h1>
+                <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+                    Profile
+                </h1>
 
                 <Card className="rounded-2xl border-border shadow-sm">
                     <CardHeader>
-                        <CardTitle className="text-base">Your details</CardTitle>
+                        <CardTitle className="text-base">
+                            Your details
+                        </CardTitle>
                     </CardHeader>
                     <CardContent>
                         <form
@@ -67,7 +71,12 @@ export default function ClientProfile({ customer }: Props) {
                                     id="name"
                                     required
                                     value={profileForm.data.name}
-                                    onChange={(event) => profileForm.setData('name', event.target.value)}
+                                    onChange={(event) =>
+                                        profileForm.setData(
+                                            'name',
+                                            event.target.value,
+                                        )
+                                    }
                                 />
                                 <InputError message={profileForm.errors.name} />
                             </div>
@@ -79,36 +88,66 @@ export default function ClientProfile({ customer }: Props) {
                                     type="email"
                                     required
                                     value={profileForm.data.email}
-                                    onChange={(event) => profileForm.setData('email', event.target.value)}
+                                    onChange={(event) =>
+                                        profileForm.setData(
+                                            'email',
+                                            event.target.value,
+                                        )
+                                    }
                                 />
-                                <InputError message={profileForm.errors.email} />
+                                <InputError
+                                    message={profileForm.errors.email}
+                                />
                             </div>
 
                             <div className="grid gap-2">
                                 <Label htmlFor="phone">
-                                    Phone <span className="text-muted-foreground">(optional)</span>
+                                    Phone{' '}
+                                    <span className="text-muted-foreground">
+                                        (optional)
+                                    </span>
                                 </Label>
                                 <Input
                                     id="phone"
                                     value={profileForm.data.phone}
-                                    onChange={(event) => profileForm.setData('phone', event.target.value)}
+                                    onChange={(event) =>
+                                        profileForm.setData(
+                                            'phone',
+                                            event.target.value,
+                                        )
+                                    }
                                 />
-                                <InputError message={profileForm.errors.phone} />
+                                <InputError
+                                    message={profileForm.errors.phone}
+                                />
                             </div>
 
                             <div className="grid gap-2">
                                 <Label htmlFor="address">
-                                    Address <span className="text-muted-foreground">(optional)</span>
+                                    Address{' '}
+                                    <span className="text-muted-foreground">
+                                        (optional)
+                                    </span>
                                 </Label>
                                 <Input
                                     id="address"
                                     value={profileForm.data.address}
-                                    onChange={(event) => profileForm.setData('address', event.target.value)}
+                                    onChange={(event) =>
+                                        profileForm.setData(
+                                            'address',
+                                            event.target.value,
+                                        )
+                                    }
                                 />
-                                <InputError message={profileForm.errors.address} />
+                                <InputError
+                                    message={profileForm.errors.address}
+                                />
                             </div>
 
-                            <Button type="submit" className="bg-amber-500 text-white hover:bg-amber-600" disabled={profileForm.processing}>
+                            <Button
+                                type="submit"
+                                disabled={profileForm.processing}
+                            >
                                 {profileForm.processing && <Spinner />}
                                 Save
                             </Button>
@@ -129,16 +168,25 @@ export default function ClientProfile({ customer }: Props) {
                             className="space-y-4"
                         >
                             <div className="grid gap-2">
-                                <Label htmlFor="current_password">Current password</Label>
+                                <Label htmlFor="current_password">
+                                    Current password
+                                </Label>
                                 <PasswordInput
                                     id="current_password"
                                     name="current_password"
                                     value={passwordForm.data.current_password}
                                     onChange={(event) =>
-                                        passwordForm.setData('current_password', event.target.value)
+                                        passwordForm.setData(
+                                            'current_password',
+                                            event.target.value,
+                                        )
                                     }
                                 />
-                                <InputError message={passwordForm.errors.current_password} />
+                                <InputError
+                                    message={
+                                        passwordForm.errors.current_password
+                                    }
+                                />
                             </div>
 
                             <div className="grid gap-2">
@@ -147,24 +195,41 @@ export default function ClientProfile({ customer }: Props) {
                                     id="password"
                                     name="password"
                                     value={passwordForm.data.password}
-                                    onChange={(event) => passwordForm.setData('password', event.target.value)}
+                                    onChange={(event) =>
+                                        passwordForm.setData(
+                                            'password',
+                                            event.target.value,
+                                        )
+                                    }
                                 />
-                                <InputError message={passwordForm.errors.password} />
+                                <InputError
+                                    message={passwordForm.errors.password}
+                                />
                             </div>
 
                             <div className="grid gap-2">
-                                <Label htmlFor="password_confirmation">Confirm new password</Label>
+                                <Label htmlFor="password_confirmation">
+                                    Confirm new password
+                                </Label>
                                 <PasswordInput
                                     id="password_confirmation"
                                     name="password_confirmation"
-                                    value={passwordForm.data.password_confirmation}
+                                    value={
+                                        passwordForm.data.password_confirmation
+                                    }
                                     onChange={(event) =>
-                                        passwordForm.setData('password_confirmation', event.target.value)
+                                        passwordForm.setData(
+                                            'password_confirmation',
+                                            event.target.value,
+                                        )
                                     }
                                 />
                             </div>
 
-                            <Button type="submit" className="bg-amber-500 text-white hover:bg-amber-600" disabled={passwordForm.processing}>
+                            <Button
+                                type="submit"
+                                disabled={passwordForm.processing}
+                            >
                                 {passwordForm.processing && <Spinner />}
                                 Update password
                             </Button>

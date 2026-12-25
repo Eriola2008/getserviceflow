@@ -3,10 +3,12 @@
 namespace App\Models;
 
 use App\Enums\AppointmentRequestStatus;
+use App\Enums\PaymentCollectionMethod;
 use App\Models\Concerns\BelongsToOrganization;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class AppointmentRequest extends Model
 {
@@ -15,8 +17,21 @@ class AppointmentRequest extends Model
     protected $fillable = [
         'customer_id',
         'service_id',
+        'title',
         'requested_start_at',
         'notes',
+        'proposed_price',
+        'final_price',
+        'price_set_by',
+        'price_set_at',
+        'offered_start_at',
+        'offered_member_id',
+        'payment_collection_method',
+        'decline_reason',
+        'voice_disk',
+        'voice_path',
+        'voice_duration_seconds',
+        'voice_mime_type',
         'status',
         'appointment_id',
         'reviewed_at',
@@ -28,6 +43,11 @@ class AppointmentRequest extends Model
             'requested_start_at' => 'datetime',
             'status' => AppointmentRequestStatus::class,
             'reviewed_at' => 'datetime',
+            'proposed_price' => 'decimal:2',
+            'final_price' => 'decimal:2',
+            'price_set_at' => 'datetime',
+            'offered_start_at' => 'datetime',
+            'payment_collection_method' => PaymentCollectionMethod::class,
         ];
     }
 
@@ -46,8 +66,28 @@ class AppointmentRequest extends Model
         return $this->belongsTo(Appointment::class);
     }
 
+    public function photos(): HasMany
+    {
+        return $this->hasMany(AppointmentRequestPhoto::class);
+    }
+
+    public function offeredMember(): BelongsTo
+    {
+        return $this->belongsTo(OrganizationMember::class, 'offered_member_id');
+    }
+
+    public function priceSetBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'price_set_by');
+    }
+
     public function isPending(): bool
     {
         return $this->status === AppointmentRequestStatus::Pending;
+    }
+
+    public function hasVoiceNote(): bool
+    {
+        return $this->voice_path !== null;
     }
 }

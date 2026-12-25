@@ -6,7 +6,7 @@
 
 ---
 
-*(Contenu source — ancien identifiant de document : 14 — DEPLOYMENT_AND_DEVOPS_SPECIFICATIONS)*
+_(Contenu source — ancien identifiant de document : 14 — DEPLOYMENT_AND_DEVOPS_SPECIFICATIONS)_
 
 **Projet :** ServiceFlow  
 **Catégorie :** Infrastructure, Hébergement, Déploiement et DevOps  
@@ -16,7 +16,7 @@
 **Base de données :** PostgreSQL  
 **Serveur web :** Nginx  
 **Environnement d'exécution :** Linux + PHP  
-**Architecture applicative :** SaaS multi-tenant  
+**Architecture applicative :** SaaS multi-tenant
 
 ---
 
@@ -104,21 +104,21 @@ Architecture logique :
 
 ## 2.2 Composants principaux
 
-| Composant | Technologie | Fonction |
-|---|---|---|
-| Frontend | PWA | Interface utilisateur |
-| Backend | Laravel | Logique métier et API |
-| Runtime | PHP-FPM | Exécution PHP |
-| Serveur web | Nginx | Reverse proxy et fichiers statiques |
-| Base de données | PostgreSQL | Stockage des données |
-| Cache | Redis | Cache applicatif |
-| Queues | Laravel Queue + Redis | Traitements asynchrones |
-| Scheduler | Laravel Scheduler | Tâches programmées |
-| Stockage | S3 compatible | Fichiers et documents |
-| CDN | CDN compatible | Distribution des ressources |
-| SSL | Let's Encrypt | Certificats HTTPS |
-| CI/CD | GitHub Actions | Automatisation des déploiements |
-| Monitoring | Sentry + Prometheus/Grafana | Surveillance |
+| Composant       | Technologie                 | Fonction                            |
+| --------------- | --------------------------- | ----------------------------------- |
+| Frontend        | PWA                         | Interface utilisateur               |
+| Backend         | Laravel                     | Logique métier et API               |
+| Runtime         | PHP-FPM                     | Exécution PHP                       |
+| Serveur web     | Nginx                       | Reverse proxy et fichiers statiques |
+| Base de données | PostgreSQL                  | Stockage des données                |
+| Cache           | Redis                       | Cache applicatif                    |
+| Queues          | Laravel Queue + Redis       | Traitements asynchrones             |
+| Scheduler       | Laravel Scheduler           | Tâches programmées                  |
+| Stockage        | S3 compatible               | Fichiers et documents               |
+| CDN             | CDN compatible              | Distribution des ressources         |
+| SSL             | Let's Encrypt               | Certificats HTTPS                   |
+| CI/CD           | GitHub Actions              | Automatisation des déploiements     |
+| Monitoring      | Sentry + Prometheus/Grafana | Surveillance                        |
 
 Les composants pourront être répartis sur plusieurs serveurs à mesure que ServiceFlow grandira.
 
@@ -132,13 +132,13 @@ Pour la première version commerciale, ServiceFlow utilisera une architecture mo
 
 Configuration recommandée :
 
-| Serveur | Configuration initiale | Fonction |
-|---|---|---|
-| Application | 4 vCPU / 8 Go RAM | Laravel, PHP-FPM, Nginx |
-| Base de données | 2 à 4 vCPU / 8 Go RAM | PostgreSQL |
-| Redis | 1 à 2 vCPU / 2 Go RAM | Cache et queues |
-| Stockage | S3 compatible | Documents et fichiers |
-| CDN | Service externe | Distribution PWA |
+| Serveur         | Configuration initiale | Fonction                |
+| --------------- | ---------------------- | ----------------------- |
+| Application     | 4 vCPU / 8 Go RAM      | Laravel, PHP-FPM, Nginx |
+| Base de données | 2 à 4 vCPU / 8 Go RAM  | PostgreSQL              |
+| Redis           | 1 à 2 vCPU / 2 Go RAM  | Cache et queues         |
+| Stockage        | S3 compatible          | Documents et fichiers   |
+| CDN             | Service externe        | Distribution PWA        |
 
 Cette architecture est une cible de départ et non une obligation de dimensionnement définitive. Les ressources devront être ajustées selon les tests de charge.
 
@@ -586,12 +586,12 @@ serviceflow.com
 
 Sous-domaines :
 
-| Domaine | Fonction |
-|---|---|
-| serviceflow.com | Site vitrine |
-| app.serviceflow.com | Application PWA |
-| api.serviceflow.com | API Laravel |
-| docs.serviceflow.com | Documentation |
+| Domaine                | Fonction            |
+| ---------------------- | ------------------- |
+| serviceflow.com        | Site vitrine        |
+| app.serviceflow.com    | Application PWA     |
+| api.serviceflow.com    | API Laravel         |
+| docs.serviceflow.com   | Documentation       |
 | status.serviceflow.com | Statut des services |
 
 ## 9.2 Multi-tenant
@@ -764,25 +764,25 @@ Mettre en place un système permettant de restaurer ServiceFlow après :
 
 ## 12.2 Éléments à sauvegarder
 
-| Élément | Sauvegarde |
-|---|---|
-| PostgreSQL | Obligatoire |
-| Fichiers S3 | Obligatoire |
-| Configuration | Obligatoire |
-| Variables sensibles | Sauvegarde sécurisée |
-| Scripts de déploiement | Git |
-| Logs importants | Selon politique |
-| Certificats et configuration TLS | Selon politique |
+| Élément                          | Sauvegarde           |
+| -------------------------------- | -------------------- |
+| PostgreSQL                       | Obligatoire          |
+| Fichiers S3                      | Obligatoire          |
+| Configuration                    | Obligatoire          |
+| Variables sensibles              | Sauvegarde sécurisée |
+| Scripts de déploiement           | Git                  |
+| Logs importants                  | Selon politique      |
+| Certificats et configuration TLS | Selon politique      |
 
 ## 12.3 Fréquence recommandée
 
-| Élément | Fréquence |
-|---|---|
-| Sauvegarde PostgreSQL | Quotidienne |
-| Journaux WAL | Continu ou fréquent |
-| Sauvegarde fichiers | Quotidienne ou selon changements |
-| Configuration | À chaque modification |
-| Snapshot serveur | Hebdomadaire |
+| Élément               | Fréquence                        |
+| --------------------- | -------------------------------- |
+| Sauvegarde PostgreSQL | Quotidienne                      |
+| Journaux WAL          | Continu ou fréquent              |
+| Sauvegarde fichiers   | Quotidienne ou selon changements |
+| Configuration         | À chaque modification            |
+| Snapshot serveur      | Hebdomadaire                     |
 
 La sauvegarde PostgreSQL devra permettre une restauration à un instant donné (PITR).
 
@@ -817,10 +817,10 @@ Une sauvegarde non testée ne devra pas être considérée comme une garantie de
 
 Objectifs initiaux proposés :
 
-| Indicateur | Objectif |
-|---|---|
-| RPO | 15 minutes |
-| RTO | 4 heures |
+| Indicateur | Objectif   |
+| ---------- | ---------- |
+| RPO        | 15 minutes |
+| RTO        | 4 heures   |
 
 **RPO :** quantité maximale de données que l'on accepte de perdre.
 
@@ -854,15 +854,15 @@ GenerateReportJob
 
 ## 13.3 Organisation des queues
 
-| Queue | Priorité | Fonction |
-|---|---|---|
-| critical | Très haute | Traitements critiques |
-| payments | Très haute | Traitements de paiement |
-| notifications | Haute | Notifications |
-| emails | Normale | Emails |
-| documents | Normale | Génération PDF |
-| reports | Basse | Rapports |
-| imports | Basse | Importations |
+| Queue         | Priorité   | Fonction                |
+| ------------- | ---------- | ----------------------- |
+| critical      | Très haute | Traitements critiques   |
+| payments      | Très haute | Traitements de paiement |
+| notifications | Haute      | Notifications           |
+| emails        | Normale    | Emails                  |
+| documents     | Normale    | Génération PDF          |
+| reports       | Basse      | Rapports                |
+| imports       | Basse      | Importations            |
 
 Les priorités devront être adaptées aux besoins métier.
 
@@ -907,18 +907,18 @@ Une seule entrée cron sera nécessaire sur chaque environnement concerné :
 
 ## 14.2 Tâches prévues
 
-| Tâche | Fréquence |
-|---|---|
-| Vérification des rendez-vous | Chaque minute ou selon besoin |
-| Rappels de rendez-vous | Toutes les minutes |
-| Vérification des factures échues | Quotidienne |
-| Notifications automatiques | Selon événements |
-| Nettoyage des fichiers temporaires | Quotidienne |
-| Nettoyage des sessions expirées | Selon configuration |
-| Vérification des abonnements | Quotidienne |
-| Génération des rapports | Selon programmation |
-| Nettoyage des anciens logs | Selon politique |
-| Vérification des jobs échoués | Régulière |
+| Tâche                              | Fréquence                     |
+| ---------------------------------- | ----------------------------- |
+| Vérification des rendez-vous       | Chaque minute ou selon besoin |
+| Rappels de rendez-vous             | Toutes les minutes            |
+| Vérification des factures échues   | Quotidienne                   |
+| Notifications automatiques         | Selon événements              |
+| Nettoyage des fichiers temporaires | Quotidienne                   |
+| Nettoyage des sessions expirées    | Selon configuration           |
+| Vérification des abonnements       | Quotidienne                   |
+| Génération des rapports            | Selon programmation           |
+| Nettoyage des anciens logs         | Selon politique               |
+| Vérification des jobs échoués      | Régulière                     |
 
 ## 14.3 Protection contre les doublons
 
@@ -1152,14 +1152,14 @@ Détecter rapidement :
 
 Solutions recommandées :
 
-| Outil | Fonction |
-|---|---|
-| Sentry | Erreurs applicatives |
-| Prometheus | Collecte de métriques |
-| Grafana | Visualisation |
-| Uptime Kuma | Surveillance disponibilité |
-| Loki | Centralisation des logs |
-| Alertmanager | Gestion des alertes |
+| Outil        | Fonction                   |
+| ------------ | -------------------------- |
+| Sentry       | Erreurs applicatives       |
+| Prometheus   | Collecte de métriques      |
+| Grafana      | Visualisation              |
+| Uptime Kuma  | Surveillance disponibilité |
+| Loki         | Centralisation des logs    |
+| Alertmanager | Gestion des alertes        |
 
 ## 17.3 Métriques à surveiller
 
@@ -1225,12 +1225,12 @@ Les alertes critiques devront être envoyées aux personnes responsables de l'ex
 
 ## 18.1 Classification
 
-| Niveau | Gravité | Exemple |
-|---|---|---|
-| P1 | Critique | Application totalement indisponible |
-| P2 | Élevée | Fonction métier essentielle indisponible |
-| P3 | Moyenne | Fonction secondaire dégradée |
-| P4 | Faible | Problème visuel ou mineur |
+| Niveau | Gravité  | Exemple                                  |
+| ------ | -------- | ---------------------------------------- |
+| P1     | Critique | Application totalement indisponible      |
+| P2     | Élevée   | Fonction métier essentielle indisponible |
+| P3     | Moyenne  | Fonction secondaire dégradée             |
+| P4     | Faible   | Problème visuel ou mineur                |
 
 ## 18.2 Procédure
 
@@ -1518,16 +1518,16 @@ Opérations régulières :
 
 ## 22.3 Fréquence
 
-| Opération | Fréquence |
-|---|---|
-| Vérification des sauvegardes | Quotidienne |
-| Surveillance infrastructure | Continue |
-| Vérification des erreurs | Quotidienne |
-| Analyse des performances | Hebdomadaire |
-| Mises à jour de sécurité | Dès disponibilité et validation |
-| Maintenance technique | Mensuelle |
-| Test de restauration | Trimestriel |
-| Audit infrastructure | Semestriel |
+| Opération                    | Fréquence                       |
+| ---------------------------- | ------------------------------- |
+| Vérification des sauvegardes | Quotidienne                     |
+| Surveillance infrastructure  | Continue                        |
+| Vérification des erreurs     | Quotidienne                     |
+| Analyse des performances     | Hebdomadaire                    |
+| Mises à jour de sécurité     | Dès disponibilité et validation |
+| Maintenance technique        | Mensuelle                       |
+| Test de restauration         | Trimestriel                     |
+| Audit infrastructure         | Semestriel                      |
 
 ---
 
@@ -1550,14 +1550,14 @@ Seuls les ports nécessaires seront ouverts.
 
 Exemple :
 
-| Port | Service | Accès |
-|---|---|---|
-| 22 | SSH | IP autorisées |
-| 80 | HTTP | Public |
-| 443 | HTTPS | Public |
-| 5432 | PostgreSQL | Réseau privé |
-| 6379 | Redis | Réseau privé |
-| 9000 | PHP-FPM | Local uniquement |
+| Port | Service    | Accès            |
+| ---- | ---------- | ---------------- |
+| 22   | SSH        | IP autorisées    |
+| 80   | HTTP       | Public           |
+| 443  | HTTPS      | Public           |
+| 5432 | PostgreSQL | Réseau privé     |
+| 6379 | Redis      | Réseau privé     |
+| 9000 | PHP-FPM    | Local uniquement |
 
 Les ports internes ne devront jamais être exposés inutilement à Internet.
 
@@ -1597,13 +1597,13 @@ ServiceFlow devra être capable d'évoluer progressivement.
 
 Les objectifs suivants sont des scénarios de planification, et non des capacités garanties.
 
-| Phase | Entreprises clientes | Architecture |
-|---|---:|---|
-| Phase 1 | 1 à 100 | Infrastructure initiale |
-| Phase 2 | 100 à 500 | Optimisation et séparation des services |
-| Phase 3 | 500 à 2 000 | Plusieurs instances applicatives |
-| Phase 4 | 2 000 à 10 000 | Architecture distribuée |
-| Phase 5 | 10 000+ | Infrastructure avancée |
+| Phase   | Entreprises clientes | Architecture                            |
+| ------- | -------------------: | --------------------------------------- |
+| Phase 1 |              1 à 100 | Infrastructure initiale                 |
+| Phase 2 |            100 à 500 | Optimisation et séparation des services |
+| Phase 3 |          500 à 2 000 | Plusieurs instances applicatives        |
+| Phase 4 |       2 000 à 10 000 | Architecture distribuée                 |
+| Phase 5 |              10 000+ | Infrastructure avancée                  |
 
 Le nombre d'entreprises ne suffit pas à déterminer la capacité réelle.
 
@@ -1629,15 +1629,15 @@ Assurer la continuité de ServiceFlow après une panne majeure.
 
 ## 25.2 Scénarios
 
-| Incident | Mesure prévue |
-|---|---|
-| Panne applicative | Redémarrage ou nouvelle release |
-| Panne Redis | Redémarrage et reconstruction du cache |
-| Panne PostgreSQL | Restauration ou bascule vers une réplica |
-| Perte de fichiers | Restauration depuis sauvegarde |
-| Panne serveur | Reconstruction sur une nouvelle instance |
-| Erreur de déploiement | Rollback |
-| Incident de sécurité | Isolement, investigation et restauration contrôlée |
+| Incident              | Mesure prévue                                      |
+| --------------------- | -------------------------------------------------- |
+| Panne applicative     | Redémarrage ou nouvelle release                    |
+| Panne Redis           | Redémarrage et reconstruction du cache             |
+| Panne PostgreSQL      | Restauration ou bascule vers une réplica           |
+| Perte de fichiers     | Restauration depuis sauvegarde                     |
+| Panne serveur         | Reconstruction sur une nouvelle instance           |
+| Erreur de déploiement | Rollback                                           |
+| Incident de sécurité  | Isolement, investigation et restauration contrôlée |
 
 ## 25.3 Documentation
 
@@ -1731,30 +1731,30 @@ Avant toute ouverture commerciale, les points suivants devront être validés.
 
 Les décisions suivantes constituent la base de référence pour le développement et l'exploitation de ServiceFlow.
 
-| Élément | Décision |
-|---|---|
-| Architecture | SaaS multi-tenant |
-| Backend | Laravel |
-| API | REST API |
-| Frontend | PWA |
-| Base de données | PostgreSQL |
-| Cache | Redis |
-| Queue | Laravel Queue + Redis |
-| Scheduler | Laravel Scheduler |
-| Serveur web | Nginx |
-| Runtime PHP | PHP-FPM |
-| Système serveur | Ubuntu Server LTS |
-| Stockage fichiers | S3 compatible |
-| SSL | Let's Encrypt |
-| CI/CD | GitHub Actions |
-| Gestion du code | Git |
-| Monitoring erreurs | Sentry |
-| Monitoring infrastructure | Prometheus + Grafana |
-| Logs | Centralisation des logs |
-| Environnements | Development, Staging, Production |
-| Déploiement | Releases versionnées |
-| Rollback | Retour à une release précédente |
-| Sauvegardes | Automatiques et externalisées |
+| Élément                   | Décision                         |
+| ------------------------- | -------------------------------- |
+| Architecture              | SaaS multi-tenant                |
+| Backend                   | Laravel                          |
+| API                       | REST API                         |
+| Frontend                  | PWA                              |
+| Base de données           | PostgreSQL                       |
+| Cache                     | Redis                            |
+| Queue                     | Laravel Queue + Redis            |
+| Scheduler                 | Laravel Scheduler                |
+| Serveur web               | Nginx                            |
+| Runtime PHP               | PHP-FPM                          |
+| Système serveur           | Ubuntu Server LTS                |
+| Stockage fichiers         | S3 compatible                    |
+| SSL                       | Let's Encrypt                    |
+| CI/CD                     | GitHub Actions                   |
+| Gestion du code           | Git                              |
+| Monitoring erreurs        | Sentry                           |
+| Monitoring infrastructure | Prometheus + Grafana             |
+| Logs                      | Centralisation des logs          |
+| Environnements            | Development, Staging, Production |
+| Déploiement               | Releases versionnées             |
+| Rollback                  | Retour à une release précédente  |
+| Sauvegardes               | Automatiques et externalisées    |
 
 ---
 
@@ -1831,5 +1831,3 @@ Il couvrira notamment :
 15. La sécurisation des échanges externes.
 
 **Mon conseil :** terminons ce document avant le développement afin que chaque fonctionnalité dépendant d'un service externe dispose d'une architecture, d'une méthode d'intégration et d'une stratégie de secours clairement définies.
-
-

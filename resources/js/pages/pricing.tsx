@@ -3,7 +3,10 @@ import { Check, X } from 'lucide-react';
 import LandingFooter from '@/components/landing/landing-footer';
 import LandingNavbar from '@/components/landing/landing-navbar';
 import PricingPlans from '@/components/landing/pricing-plans';
-import { LandingLanguageProvider, useLandingLanguage } from '@/lib/landing-i18n';
+import {
+    LandingLanguageProvider,
+    useLandingLanguage,
+} from '@/lib/landing-i18n';
 import { cn } from '@/lib/utils';
 
 function PricingContent() {
@@ -29,7 +32,9 @@ function PricingContent() {
                                 <h1 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
                                     {copy.title}
                                 </h1>
-                                <p className="mt-4 text-lg text-muted-foreground">{copy.description}</p>
+                                <p className="mt-4 text-lg text-muted-foreground">
+                                    {copy.description}
+                                </p>
                             </div>
 
                             <div className="mt-12">
@@ -67,8 +72,13 @@ function PricingContent() {
                                     </thead>
                                     <tbody>
                                         {copy.comparisonRows.map((row) => (
-                                            <tr key={row.label} className="border-b last:border-b-0">
-                                                <td className="py-3 pr-4 text-foreground">{row.label}</td>
+                                            <tr
+                                                key={row.label}
+                                                className="border-b last:border-b-0"
+                                            >
+                                                <td className="py-3 pr-4 text-foreground">
+                                                    {row.label}
+                                                </td>
                                                 <td className="px-4 py-3 text-center">
                                                     {row.starter ? (
                                                         <Check className="mx-auto size-4 text-success" />
@@ -97,44 +107,62 @@ function PricingContent() {
                             </div>
 
                             <div className="mt-10 flex flex-col gap-6 md:hidden">
-                                {(['Starter', 'Growth', 'Pro'] as const).map((planLabel) => {
-                                    const key = planLabel.toLowerCase() as 'starter' | 'growth' | 'pro';
+                                {(['Starter', 'Growth', 'Pro'] as const).map(
+                                    (planLabel) => {
+                                        const key = planLabel.toLowerCase() as
+                                            | 'starter'
+                                            | 'growth'
+                                            | 'pro';
 
-                                    return (
-                                        <div
-                                            key={planLabel}
-                                            className={cn(
-                                                'rounded-xl border p-4',
-                                                key === 'growth' ? 'border-success/40 bg-success/5' : 'border-border/70',
-                                            )}
-                                        >
-                                            <h3
+                                        return (
+                                            <div
+                                                key={planLabel}
                                                 className={cn(
-                                                    'mb-3 font-semibold',
-                                                    key === 'growth' ? 'text-success' : 'text-foreground',
+                                                    'rounded-xl border p-4',
+                                                    key === 'growth'
+                                                        ? 'border-success/40 bg-success/5'
+                                                        : 'border-border/70',
                                                 )}
                                             >
-                                                {planLabel}
-                                            </h3>
-                                            <ul className="flex flex-col gap-2.5">
-                                                {copy.comparisonRows.map((row) => (
-                                                    <li key={row.label} className="flex items-center gap-2.5 text-sm">
-                                                        {row[key] ? (
-                                                            <Check className="size-4 shrink-0 text-success" />
-                                                        ) : (
-                                                            <X className="size-4 shrink-0 text-muted-foreground" />
-                                                        )}
-                                                        <span
-                                                            className={row[key] ? 'text-foreground' : 'text-muted-foreground line-through'}
-                                                        >
-                                                            {row.label}
-                                                        </span>
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        </div>
-                                    );
-                                })}
+                                                <h3
+                                                    className={cn(
+                                                        'mb-3 font-semibold',
+                                                        key === 'growth'
+                                                            ? 'text-success'
+                                                            : 'text-foreground',
+                                                    )}
+                                                >
+                                                    {planLabel}
+                                                </h3>
+                                                <ul className="flex flex-col gap-2.5">
+                                                    {copy.comparisonRows.map(
+                                                        (row) => (
+                                                            <li
+                                                                key={row.label}
+                                                                className="flex items-center gap-2.5 text-sm"
+                                                            >
+                                                                {row[key] ? (
+                                                                    <Check className="size-4 shrink-0 text-success" />
+                                                                ) : (
+                                                                    <X className="size-4 shrink-0 text-muted-foreground" />
+                                                                )}
+                                                                <span
+                                                                    className={
+                                                                        row[key]
+                                                                            ? 'text-foreground'
+                                                                            : 'text-muted-foreground line-through'
+                                                                    }
+                                                                >
+                                                                    {row.label}
+                                                                </span>
+                                                            </li>
+                                                        ),
+                                                    )}
+                                                </ul>
+                                            </div>
+                                        );
+                                    },
+                                )}
                             </div>
                         </div>
                     </section>

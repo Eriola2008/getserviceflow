@@ -1,10 +1,12 @@
 <?php
 
 use App\Http\Controllers\AppointmentController;
+use App\Http\Controllers\AppointmentInternalMessageController;
 use App\Http\Controllers\AppointmentPhotoController;
 use App\Http\Controllers\AppointmentReportController;
 use App\Http\Controllers\AppointmentRequestController;
 use App\Http\Controllers\BillingController;
+use App\Http\Controllers\CashCollectionController;
 use App\Http\Controllers\ChecklistController;
 use App\Http\Controllers\ContractController;
 use App\Http\Controllers\CustomerController;
@@ -18,6 +20,7 @@ use App\Http\Controllers\OrganizationInvitationController;
 use App\Http\Controllers\OrganizationMemberController;
 use App\Http\Controllers\PaddleWebhookController;
 use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\PaymentProofController;
 use App\Http\Controllers\PushSubscriptionController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\SubscriptionPlanSelectionController;
@@ -77,8 +80,19 @@ Route::middleware(['auth'])->group(function () {
 // notification appartient à une personne, jamais à un tenant.
 Route::middleware(['auth'])->prefix('notifications')->name('notifications.')->group(function () {
     Route::get('/', [NotificationController::class, 'index'])->name('index');
+    // Correctif de précision (2026-12-25) : entrée de sidebar "Notifications" dédiée (espace
+    // employé) — page Inertia complète, distincte de `index()` ci-dessus (JSON, dropdown de la
+    // cloche uniquement). Même source de données, deux présentations.
+    Route::get('history', [NotificationController::class, 'page'])->name('page');
     Route::post('{notification}/read', [NotificationController::class, 'markAsRead'])->name('read');
     Route::post('read-all', [NotificationController::class, 'markAllAsRead'])->name('read-all');
+});
+
+// Correctif de précision (2026-12-25) : entrée de sidebar "Payments" de l'espace employé — jamais
+// les finances de l'organisation entière (voir garde d'isolation dans `CashCollectionController`).
+Route::middleware(['auth', 'tenant'])->prefix('collections')->name('collections.')->group(function () {
+    Route::get('/', [CashCollectionController::class, 'index'])->name('index');
+    Route::post('{invoice}/declare-cash-received', [CashCollectionController::class, 'declare'])->name('declare');
 });
 
 // Abonnements push (notifications navigateur, 2026-12-24) — même raisonnement que le groupe
@@ -194,7 +208,23 @@ Route::middleware(['auth', 'tenant'])->prefix('appointments')->name('appointment
     Route::post('{appointment}/confirm', [AppointmentController::class, 'confirm'])->name('confirm');
     Route::post('{appointment}/start', [AppointmentController::class, 'start'])->name('start');
     Route::post('{appointment}/complete', [AppointmentController::class, 'complete'])->name('complete');
+    Route::post('{appointment}/validate', [AppointmentController::class, 'validateCompletion'])->name('validate');
+    Route::post('{appointment}/request-correction', [AppointmentController::class, 'requestCorrection'])->name('request-correction');
     Route::post('{appointment}/no-show', [AppointmentController::class, 'noShow'])->name('no-show');
+
+    // Lot 5 : messagerie interne à l'équipe (texte et/ou note vocale), jamais exposée au client.
+    Route::post('{appointment}/internal-messages', [AppointmentInternalMessageController::class, 'store'])->name('internal-messages.store');
+
+    // Correctif de précision (2026-12-25) : owner/manager répond dans le fil CLIENT existant —
+    // jamais l'employé (voir `AppointmentPolicy::manageClientMessages()`).
+    Route::post('{appointment}/messages', [AppointmentController::class, 'sendMessage'])->name('messages.store');
+    Route::get('{appointment}/internal-messages/{message}/voice', [AppointmentInternalMessageController::class, 'showVoice'])->name('internal-messages.voice');
+
+    // AJOUT 2 C (ajustement de prix sur place) : proposé par l'employé, validé/corrigé ou refusé
+    // par owner/manager — jamais appliqué tant que ce dernier n'a pas tranché.
+    Route::post('{appointment}/price-adjustment', [AppointmentController::class, 'proposePriceAdjustment'])->name('price-adjustment.propose');
+    Route::post('{appointment}/price-adjustment/approve', [AppointmentController::class, 'approvePriceAdjustment'])->name('price-adjustment.approve');
+    Route::post('{appointment}/price-adjustment/decline', [AppointmentController::class, 'declinePriceAdjustment'])->name('price-adjustment.decline');
 
     // Photos d'intervention (Phase 7.1) — `show` sert les octets eux-mêmes, jamais une URL
     // publique/`storage:link` : disque `local` privé + Policy à chaque requête.
@@ -213,7 +243,9 @@ Route::middleware(['auth', 'tenant'])->prefix('appointments')->name('appointment
 // d'un client).
 Route::middleware(['auth', 'tenant'])->prefix('appointment-requests')->name('appointment-requests.')->group(function () {
     Route::get('/', [AppointmentRequestController::class, 'index'])->name('index');
-    Route::post('{appointmentRequest}/approve', [AppointmentRequestController::class, 'approve'])->name('approve');
+    Route::get('{appointmentRequest}/photos/{photo}', [AppointmentRequestController::class, 'showPhoto'])->name('photos.show');
+    Route::get('{appointmentRequest}/voice', [AppointmentRequestController::class, 'showVoice'])->name('voice.show');
+    Route::post('{appointmentRequest}/offer-price', [AppointmentRequestController::class, 'offerPrice'])->name('offer-price');
     Route::post('{appointmentRequest}/decline', [AppointmentRequestController::class, 'decline'])->name('decline');
 });
 
@@ -230,6 +262,14 @@ Route::middleware(['auth', 'tenant'])->prefix('invoices')->name('invoices.')->gr
     Route::post('{invoice}/send', [InvoiceController::class, 'send'])->name('send');
     Route::post('{invoice}/cancel', [InvoiceController::class, 'cancel'])->name('cancel');
     Route::post('{invoice}/payments', [InvoiceController::class, 'recordPayment'])->name('payments.store');
+});
+
+// Lot 8c : preuves de paiement manuel soumises par le client (ou l'employé, "espèces reçues") —
+// owner/manager seulement (PaymentProofPolicy), jamais l'employé.
+Route::middleware(['auth', 'tenant'])->prefix('payment-proofs')->name('payment-proofs.')->group(function () {
+    Route::get('{proof}/photo', [PaymentProofController::class, 'showPhoto'])->name('photo');
+    Route::post('{proof}/validate', [PaymentProofController::class, 'validate'])->name('validate');
+    Route::post('{proof}/decline', [PaymentProofController::class, 'decline'])->name('decline');
 });
 
 Route::middleware(['auth', 'tenant'])->prefix('payments')->name('payments.')->group(function () {

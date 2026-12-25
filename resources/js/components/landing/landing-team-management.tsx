@@ -16,7 +16,9 @@ export default function LandingTeamManagement() {
                     <h2 className="mt-5 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
                         {item.title}
                     </h2>
-                    <p className="mt-4 text-lg text-muted-foreground">{item.description}</p>
+                    <p className="mt-4 text-lg text-muted-foreground">
+                        {item.description}
+                    </p>
                 </div>
 
                 <div className="lg:col-span-7">

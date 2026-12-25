@@ -84,7 +84,7 @@ it('lets a mission start and complete end-to-end once a before then an after pho
     ])->assertRedirect();
 
     $this->actingAs($employeeUser)->post(route('appointments.complete', $appointment))->assertRedirect();
-    expect($appointment->refresh()->status)->toBe(AppointmentStatus::Completed);
+    expect($appointment->refresh()->status)->toBe(AppointmentStatus::AwaitingValidation);
 
     app(TenantContext::class)->setOrganization($organization->id);
     expect(AppointmentPhoto::where('appointment_id', $appointment->id)->where('photo_type', 'before')->count())->toBe(1)

@@ -51,7 +51,7 @@ Never commit a real `.env` or real secret values.
 
 ## Subscriptions (Paddle)
 
-ServiceFlow's own SaaS subscription (what an organization pays ServiceFlow, distinct from the manual invoices an organization issues to *its* customers) is billed through [Paddle](https://www.paddle.com) as Merchant of Record. See `config/paddle.php` and `documentation/11_SUBSCRIPTION_AND_SAAS_BILLING.md` for the full picture; `IMPLEMENTATION_ROADMAP.md` ("Mission Paddle") documents exactly what is implemented.
+ServiceFlow's own SaaS subscription (what an organization pays ServiceFlow, distinct from the manual invoices an organization issues to _its_ customers) is billed through [Paddle](https://www.paddle.com) as Merchant of Record. See `config/paddle.php` and `documentation/11_SUBSCRIPTION_AND_SAAS_BILLING.md` for the full picture; `IMPLEMENTATION_ROADMAP.md` ("Mission Paddle") documents exactly what is implemented.
 
 To enable it in an environment, set in `.env`:
 

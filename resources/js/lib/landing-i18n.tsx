@@ -1,4 +1,11 @@
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import {
+    createContext,
+    useContext,
+    useEffect,
+    useMemo,
+    useState,
+    type ReactNode,
+} from 'react';
 import {
     LANDING_LANGUAGE_STORAGE_KEY,
     LANDING_LANGUAGES,
@@ -13,7 +20,8 @@ type LandingLanguageContextValue = {
     strings: LandingStrings;
 };
 
-const LandingLanguageContext = createContext<LandingLanguageContextValue | null>(null);
+const LandingLanguageContext =
+    createContext<LandingLanguageContextValue | null>(null);
 
 const isLandingLanguage = (value: string | null): value is LandingLanguage =>
     value !== null && (LANDING_LANGUAGES as readonly string[]).includes(value);
@@ -52,18 +60,28 @@ export function LandingLanguageProvider({ children }: { children: ReactNode }) {
     };
 
     const value = useMemo<LandingLanguageContextValue>(
-        () => ({ language, setLanguage, strings: landingTranslations[language] }),
+        () => ({
+            language,
+            setLanguage,
+            strings: landingTranslations[language],
+        }),
         [language],
     );
 
-    return <LandingLanguageContext.Provider value={value}>{children}</LandingLanguageContext.Provider>;
+    return (
+        <LandingLanguageContext.Provider value={value}>
+            {children}
+        </LandingLanguageContext.Provider>
+    );
 }
 
 export function useLandingLanguage(): LandingLanguageContextValue {
     const context = useContext(LandingLanguageContext);
 
     if (!context) {
-        throw new Error('useLandingLanguage must be used within a LandingLanguageProvider');
+        throw new Error(
+            'useLandingLanguage must be used within a LandingLanguageProvider',
+        );
     }
 
     return context;

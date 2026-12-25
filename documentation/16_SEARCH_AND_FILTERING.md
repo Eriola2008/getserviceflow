@@ -6,7 +6,7 @@
 
 ---
 
-*(Contenu source — ancien identifiant de document : 25 — SEARCH_GLOBAL_SEARCH_AND_FILTERING_SPECIFICATIONS)*
+_(Contenu source — ancien identifiant de document : 25 — SEARCH_GLOBAL_SEARCH_AND_FILTERING_SPECIFICATIONS)_
 
 Ce document définira le système de recherche de ServiceFlow.
 
@@ -41,7 +41,6 @@ Ce sera un document essentiel pour rendre ServiceFlow rapide, intuitif et agréa
 
 **Objectif : construire un véritable système de recherche centralisé, professionnel et évolutif.**
 
-
 Nous passons donc au **document 25 de ServiceFlow**.
 
 Ce document est particulièrement important : il permettra aux utilisateurs de retrouver rapidement n'importe quelle information dans la plateforme, même lorsque leur entreprise possède des dizaines de milliers d'enregistrements.
@@ -55,7 +54,6 @@ Je vais conserver les choix architecturaux déjà établis pour ServiceFlow :
 - **Sécurité :** RBAC et isolation multi-tenant définis dans le document 20.
 
 Voici le document de référence.
-
 
 **Projet :** ServiceFlow  
 **Catégorie :** Fonctionnalités centrales de la plateforme  
@@ -904,12 +902,14 @@ Chaque module disposera de ses propres statuts.
 Exemples :
 
 Clients :
+
 - Prospect.
 - Actif.
 - Inactif.
 - Archivé.
 
 Projets :
+
 - En préparation.
 - En cours.
 - En pause.
@@ -917,6 +917,7 @@ Projets :
 - Annulé.
 
 Tâches :
+
 - À faire.
 - En cours.
 - En révision.
@@ -924,6 +925,7 @@ Tâches :
 - Annulée.
 
 Factures :
+
 - Brouillon.
 - Envoyée.
 - Payée.
@@ -1074,25 +1076,25 @@ Exemple :
 
 ```json
 {
-  "module": "invoices",
-  "filters": [
-    {
-      "field": "status",
-      "operator": "equals",
-      "value": "unpaid"
+    "module": "invoices",
+    "filters": [
+        {
+            "field": "status",
+            "operator": "equals",
+            "value": "unpaid"
+        },
+        {
+            "field": "total",
+            "operator": "greater_than",
+            "value": 100000
+        }
+    ],
+    "sort": {
+        "field": "created_at",
+        "direction": "desc"
     },
-    {
-      "field": "total",
-      "operator": "greater_than",
-      "value": 100000
-    }
-  ],
-  "sort": {
-    "field": "created_at",
-    "direction": "desc"
-  },
-  "page": 1,
-  "per_page": 20
+    "page": 1,
+    "per_page": 20
 }
 ```
 
@@ -1124,32 +1126,32 @@ Exemple :
 
 ```json
 {
-  "success": true,
-  "data": {
-    "query": "dupont",
-    "total": 2,
-    "results": [
-      {
-        "type": "client",
-        "id": 125,
-        "title": "Jean Dupont",
-        "subtitle": "jean@example.com",
-        "url": "/clients/125"
-      },
-      {
-        "type": "project",
-        "id": 48,
-        "title": "Projet Dupont",
-        "subtitle": "En cours",
-        "url": "/projects/48"
-      }
-    ]
-  },
-  "meta": {
-    "execution_time_ms": 42,
-    "page": 1,
-    "per_page": 20
-  }
+    "success": true,
+    "data": {
+        "query": "dupont",
+        "total": 2,
+        "results": [
+            {
+                "type": "client",
+                "id": 125,
+                "title": "Jean Dupont",
+                "subtitle": "jean@example.com",
+                "url": "/clients/125"
+            },
+            {
+                "type": "project",
+                "id": 48,
+                "title": "Projet Dupont",
+                "subtitle": "En cours",
+                "url": "/projects/48"
+            }
+        ]
+    },
+    "meta": {
+        "execution_time_ms": 42,
+        "page": 1,
+        "per_page": 20
+    }
 }
 ```
 
@@ -1165,55 +1167,55 @@ Les tables suivantes seront nécessaires, sous réserve de leur absence dans le 
 
 ## 19.1 search_histories
 
-| Colonne | Type | Description |
-|---|---|---|
-| id | BIGINT | Identifiant |
-| organization_id | BIGINT | Entreprise |
-| user_id | BIGINT | Utilisateur |
-| query | TEXT | Recherche |
-| module | VARCHAR | Module |
-| filters | JSON | Filtres |
-| searched_at | TIMESTAMP | Date |
+| Colonne         | Type      | Description |
+| --------------- | --------- | ----------- |
+| id              | BIGINT    | Identifiant |
+| organization_id | BIGINT    | Entreprise  |
+| user_id         | BIGINT    | Utilisateur |
+| query           | TEXT      | Recherche   |
+| module          | VARCHAR   | Module      |
+| filters         | JSON      | Filtres     |
+| searched_at     | TIMESTAMP | Date        |
 
 ## 19.2 saved_searches
 
-| Colonne | Type | Description |
-|---|---|---|
-| id | BIGINT | Identifiant |
-| organization_id | BIGINT | Entreprise |
-| user_id | BIGINT | Propriétaire |
-| name | VARCHAR | Nom |
-| description | TEXT | Description |
-| module | VARCHAR | Module |
-| query | TEXT | Recherche |
-| filters | JSON | Configuration |
-| sort_config | JSON | Tri |
-| visibility | VARCHAR | Visibilité |
-| created_at | TIMESTAMP | Création |
-| updated_at | TIMESTAMP | Modification |
+| Colonne         | Type      | Description   |
+| --------------- | --------- | ------------- |
+| id              | BIGINT    | Identifiant   |
+| organization_id | BIGINT    | Entreprise    |
+| user_id         | BIGINT    | Propriétaire  |
+| name            | VARCHAR   | Nom           |
+| description     | TEXT      | Description   |
+| module          | VARCHAR   | Module        |
+| query           | TEXT      | Recherche     |
+| filters         | JSON      | Configuration |
+| sort_config     | JSON      | Tri           |
+| visibility      | VARCHAR   | Visibilité    |
+| created_at      | TIMESTAMP | Création      |
+| updated_at      | TIMESTAMP | Modification  |
 
 ## 19.3 saved_search_shares
 
-| Colonne | Type | Description |
-|---|---|---|
-| id | BIGINT | Identifiant |
-| saved_search_id | BIGINT | Recherche |
-| user_id | BIGINT | Utilisateur |
-| team_id | BIGINT | Équipe |
-| created_at | TIMESTAMP | Partage |
+| Colonne         | Type      | Description |
+| --------------- | --------- | ----------- |
+| id              | BIGINT    | Identifiant |
+| saved_search_id | BIGINT    | Recherche   |
+| user_id         | BIGINT    | Utilisateur |
+| team_id         | BIGINT    | Équipe      |
+| created_at      | TIMESTAMP | Partage     |
 
 ## 19.4 search_preferences
 
-| Colonne | Type | Description |
-|---|---|---|
-| id | BIGINT | Identifiant |
-| organization_id | BIGINT | Entreprise |
-| user_id | BIGINT | Utilisateur |
-| history_enabled | BOOLEAN | Historique activé |
-| default_module | VARCHAR | Module préféré |
-| results_per_page | INTEGER | Résultats par page |
-| created_at | TIMESTAMP | Création |
-| updated_at | TIMESTAMP | Modification |
+| Colonne          | Type      | Description        |
+| ---------------- | --------- | ------------------ |
+| id               | BIGINT    | Identifiant        |
+| organization_id  | BIGINT    | Entreprise         |
+| user_id          | BIGINT    | Utilisateur        |
+| history_enabled  | BOOLEAN   | Historique activé  |
+| default_module   | VARCHAR   | Module préféré     |
+| results_per_page | INTEGER   | Résultats par page |
+| created_at       | TIMESTAMP | Création           |
+| updated_at       | TIMESTAMP | Modification       |
 
 ## 19.5 Indexation
 
@@ -1292,11 +1294,11 @@ Le moteur de recherche sera un système secondaire destiné à accélérer la r�
 
 Objectifs initiaux :
 
-| Opération | Objectif |
-|---|---|
-| Suggestions | P95 inférieur à 300 ms |
-| Recherche simple | P95 inférieur à 500 ms |
-| Recherche globale | P95 inférieur à 800 ms |
+| Opération         | Objectif                 |
+| ----------------- | ------------------------ |
+| Suggestions       | P95 inférieur à 300 ms   |
+| Recherche simple  | P95 inférieur à 500 ms   |
+| Recherche globale | P95 inférieur à 800 ms   |
 | Recherche avancée | P95 inférieur à 1 200 ms |
 
 Ces objectifs concernent le temps de réponse du backend dans des conditions de charge définies, hors latence réseau et rendu frontend.
@@ -1666,4 +1668,3 @@ Son architecture devra permettre à ServiceFlow de fonctionner efficacement auss
 Nous disposons maintenant de **25 grands documents de référence pour ServiceFlow**.
 
 Je recommande de préparer le document suivant :
-

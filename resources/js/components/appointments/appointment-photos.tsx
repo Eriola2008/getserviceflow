@@ -87,12 +87,22 @@ function BeforeAfterSlot({
             {photo ? (
                 <div className="overflow-hidden rounded-md border">
                     <a
-                        href={show({ appointment: appointmentId, photo: photo.id }).url}
+                        href={
+                            show({
+                                appointment: appointmentId,
+                                photo: photo.id,
+                            }).url
+                        }
                         target="_blank"
                         rel="noreferrer"
                     >
                         <img
-                            src={show({ appointment: appointmentId, photo: photo.id }).url}
+                            src={
+                                show({
+                                    appointment: appointmentId,
+                                    photo: photo.id,
+                                }).url
+                            }
                             alt={label}
                             loading="lazy"
                             className="aspect-square w-full object-cover"
@@ -122,7 +132,11 @@ function BeforeAfterSlot({
                         onClick={() => inputRef.current?.click()}
                         data-test={`capture-${photoType}-photo-${appointmentId}`}
                     >
-                        {uploading ? <Spinner /> : <Camera className="size-6" />}
+                        {uploading ? (
+                            <Spinner />
+                        ) : (
+                            <Camera className="size-6" />
+                        )}
                         <span className="text-xs">Take photo</span>
                     </Button>
                 </div>
@@ -138,7 +152,9 @@ function BeforeAfterSlot({
 export function AppointmentPhotos({ appointmentId, photos, canUpload }: Props) {
     const inputRef = useRef<HTMLInputElement>(null);
     const [uploading, setUploading] = useState(false);
-    const [pendingDelete, setPendingDelete] = useState<AppointmentPhoto | null>(null);
+    const [pendingDelete, setPendingDelete] = useState<AppointmentPhoto | null>(
+        null,
+    );
     const [deleting, setDeleting] = useState(false);
 
     const beforePhoto = photos.find((photo) => photo.photo_type === 'before');
@@ -178,13 +194,16 @@ export function AppointmentPhotos({ appointmentId, photos, canUpload }: Props) {
 
         setDeleting(true);
 
-        router.delete(destroy({ appointment: appointmentId, photo: pendingDelete.id }), {
-            preserveScroll: true,
-            onFinish: () => {
-                setDeleting(false);
-                setPendingDelete(null);
+        router.delete(
+            destroy({ appointment: appointmentId, photo: pendingDelete.id }),
+            {
+                preserveScroll: true,
+                onFinish: () => {
+                    setDeleting(false);
+                    setPendingDelete(null);
+                },
             },
-        });
+        );
     }
 
     return (
@@ -248,10 +267,27 @@ export function AppointmentPhotos({ appointmentId, photos, canUpload }: Props) {
                 {otherPhotos.length > 0 && (
                     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                         {otherPhotos.map((photo) => (
-                            <div key={photo.id} className="group relative overflow-hidden rounded-md border">
-                                <a href={show({ appointment: appointmentId, photo: photo.id }).url} target="_blank" rel="noreferrer">
+                            <div
+                                key={photo.id}
+                                className="group relative overflow-hidden rounded-md border"
+                            >
+                                <a
+                                    href={
+                                        show({
+                                            appointment: appointmentId,
+                                            photo: photo.id,
+                                        }).url
+                                    }
+                                    target="_blank"
+                                    rel="noreferrer"
+                                >
                                     <img
-                                        src={show({ appointment: appointmentId, photo: photo.id }).url}
+                                        src={
+                                            show({
+                                                appointment: appointmentId,
+                                                photo: photo.id,
+                                            }).url
+                                        }
                                         alt={photo.original_filename}
                                         loading="lazy"
                                         className="aspect-square w-full object-cover"
@@ -259,7 +295,9 @@ export function AppointmentPhotos({ appointmentId, photos, canUpload }: Props) {
                                 </a>
                                 <div className="absolute inset-x-0 bottom-0 bg-black/60 px-2 py-1 text-xs text-white">
                                     {formatSize(photo.size_bytes)}
-                                    {photo.uploaded_by ? ` · ${photo.uploaded_by.name}` : ''}
+                                    {photo.uploaded_by
+                                        ? ` · ${photo.uploaded_by.name}`
+                                        : ''}
                                 </div>
                                 {photo.can.delete && (
                                     <Button
@@ -280,11 +318,16 @@ export function AppointmentPhotos({ appointmentId, photos, canUpload }: Props) {
                 )}
             </div>
 
-            <Dialog open={pendingDelete !== null} onOpenChange={(open) => !open && setPendingDelete(null)}>
+            <Dialog
+                open={pendingDelete !== null}
+                onOpenChange={(open) => !open && setPendingDelete(null)}
+            >
                 <DialogContent>
                     <DialogHeader>
                         <DialogTitle>Delete this photo?</DialogTitle>
-                        <DialogDescription>This action is permanent.</DialogDescription>
+                        <DialogDescription>
+                            This action is permanent.
+                        </DialogDescription>
                     </DialogHeader>
                     <DialogFooter className="gap-2">
                         <DialogClose asChild>
@@ -292,7 +335,11 @@ export function AppointmentPhotos({ appointmentId, photos, canUpload }: Props) {
                                 Back
                             </Button>
                         </DialogClose>
-                        <Button variant="destructive" disabled={deleting} onClick={confirmDelete}>
+                        <Button
+                            variant="destructive"
+                            disabled={deleting}
+                            onClick={confirmDelete}
+                        >
                             {deleting && <Spinner />}
                             Delete
                         </Button>

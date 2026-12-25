@@ -51,7 +51,7 @@ const TRANSITION_CONFIG: Record<
         action: (id) => ContractController.end.url(id),
         confirmTitle: (title) => `End ${title}?`,
         confirmDescription:
-            "Normal, planned end of the contract. This status is final: it cannot be reactivated, a new contract must be created if the relationship resumes.",
+            'Normal, planned end of the contract. This status is final: it cannot be reactivated, a new contract must be created if the relationship resumes.',
         variant: 'destructive',
     },
     cancel: {
@@ -60,12 +60,16 @@ const TRANSITION_CONFIG: Record<
         action: (id) => ContractController.cancel.url(id),
         confirmTitle: (title) => `Cancel ${title}?`,
         confirmDescription:
-            "Early, unplanned termination of the contract. This status is final: it cannot be reactivated, a new contract must be created if the relationship resumes.",
+            'Early, unplanned termination of the contract. This status is final: it cannot be reactivated, a new contract must be created if the relationship resumes.',
         variant: 'destructive',
     },
 };
 
-export function ContractTransitionActions({ contract }: { contract: Contract }) {
+export function ContractTransitionActions({
+    contract,
+}: {
+    contract: Contract;
+}) {
     const [pending, setPending] = useState<TransitionKey | null>(null);
     const [processing, setProcessing] = useState(false);
 
@@ -125,16 +129,24 @@ export function ContractTransitionActions({ contract }: { contract: Contract }) 
                 );
             })}
 
-            <Dialog open={pending !== null} onOpenChange={(open) => !open && setPending(null)}>
+            <Dialog
+                open={pending !== null}
+                onOpenChange={(open) => !open && setPending(null)}
+            >
                 <DialogContent>
                     {pending && (
                         <>
                             <DialogHeader>
                                 <DialogTitle>
-                                    {TRANSITION_CONFIG[pending].confirmTitle(contract.title)}
+                                    {TRANSITION_CONFIG[pending].confirmTitle(
+                                        contract.title,
+                                    )}
                                 </DialogTitle>
                                 <DialogDescription>
-                                    {TRANSITION_CONFIG[pending].confirmDescription}
+                                    {
+                                        TRANSITION_CONFIG[pending]
+                                            .confirmDescription
+                                    }
                                 </DialogDescription>
                             </DialogHeader>
                             <DialogFooter className="gap-2">

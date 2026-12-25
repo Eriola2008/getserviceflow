@@ -49,7 +49,11 @@ export default function ClientLogin() {
                         </div>
 
                         <div className="flex items-center space-x-3">
-                            <Checkbox id="remember" name="remember" tabIndex={3} />
+                            <Checkbox
+                                id="remember"
+                                name="remember"
+                                tabIndex={3}
+                            />
                             <Label htmlFor="remember">Remember me</Label>
                         </div>
 

@@ -100,6 +100,11 @@ class Customer extends Model implements AuthenticatableContract
         return $this->hasMany(Appointment::class);
     }
 
+    public function appointmentRequests(): HasMany
+    {
+        return $this->hasMany(AppointmentRequest::class);
+    }
+
     public function contracts(): HasMany
     {
         return $this->hasMany(Contract::class);

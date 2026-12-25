@@ -110,7 +110,8 @@ export function formatJobCountdown(value: string, timeZone: string): string {
     }
 
     const dayDiff = Math.round(
-        (new Date(`${targetKey}T00:00:00Z`).getTime() - new Date(`${todayKey}T00:00:00Z`).getTime()) /
+        (new Date(`${targetKey}T00:00:00Z`).getTime() -
+            new Date(`${todayKey}T00:00:00Z`).getTime()) /
             (1000 * 60 * 60 * 24),
     );
 

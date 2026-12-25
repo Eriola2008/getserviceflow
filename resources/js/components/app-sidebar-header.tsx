@@ -12,13 +12,20 @@ export function AppSidebarHeader({
     breadcrumbs?: BreadcrumbItemType[];
 }) {
     return (
-        <header className="glass-panel sticky top-0 z-10 flex h-16 shrink-0 items-center justify-between gap-2 rounded-none px-6 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12 md:px-4">
+        <header className="sticky top-0 z-10 flex h-16 shrink-0 items-center justify-between gap-2 rounded-none glass-panel px-6 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12 md:px-4">
             <div className="flex items-center gap-2">
-                <SidebarTrigger className="-ml-1" data-test="sidebar-hamburger" />
+                <SidebarTrigger
+                    className="-ml-1"
+                    data-test="sidebar-hamburger"
+                />
                 {/* Logo visible à côté du bouton menu uniquement sur mobile (comme
                     Facebook/WhatsApp) : sur desktop, le logo est déjà affiché en permanence dans
                     l'en-tête de la sidebar elle-même (`AppSidebar`), jamais dupliqué ici. */}
-                <Link href={dashboard()} className="flex items-center md:hidden" aria-label="ServiceFlow">
+                <Link
+                    href={dashboard()}
+                    className="flex items-center md:hidden"
+                    aria-label="ServiceFlow"
+                >
                     <AppLogoIcon className="size-7" />
                 </Link>
                 <Breadcrumbs breadcrumbs={breadcrumbs} />

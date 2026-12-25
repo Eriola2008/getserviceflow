@@ -3,6 +3,7 @@ import { Plus, Trash2 } from 'lucide-react';
 import InvoiceController from '@/actions/App/Http/Controllers/InvoiceController';
 import { InvoiceStatusBadge } from '@/components/invoices/invoice-status-badge';
 import { InvoiceTransitionActions } from '@/components/invoices/invoice-transition-actions';
+import { PaymentProofsCard } from '@/components/invoices/payment-proofs-card';
 import { RecordPaymentDialog } from '@/components/invoices/record-payment-dialog';
 import Heading from '@/components/heading';
 import InputError from '@/components/input-error';
@@ -172,10 +173,9 @@ export default function InvoicesEdit({ invoice }: Props) {
 
                 {!isDraft && (
                     <p className="text-sm text-muted-foreground">
-                        This invoice has been issued: its line items and
-                        amounts are frozen and kept for historical record.
-                        Only status transitions and recording payments remain
-                        possible.
+                        This invoice has been issued: its line items and amounts
+                        are frozen and kept for historical record. Only status
+                        transitions and recording payments remain possible.
                     </p>
                 )}
 
@@ -394,6 +394,8 @@ export default function InvoicesEdit({ invoice }: Props) {
                     )}
                 </form>
 
+                <PaymentProofsCard invoice={invoice} />
+
                 <Card>
                     <CardHeader>
                         <CardTitle>Payment history</CardTitle>
@@ -409,7 +411,9 @@ export default function InvoicesEdit({ invoice }: Props) {
                             <Table>
                                 <TableHeader>
                                     <TableRow>
-                                        <TableHead className="pl-6">Date</TableHead>
+                                        <TableHead className="pl-6">
+                                            Date
+                                        </TableHead>
                                         <TableHead>Amount</TableHead>
                                         <TableHead>Method</TableHead>
                                         <TableHead>Reference</TableHead>
@@ -441,10 +445,12 @@ export default function InvoicesEdit({ invoice }: Props) {
                                                 }
                                             </TableCell>
                                             <TableCell className="text-muted-foreground">
-                                                {payment.payment_reference ?? '—'}
+                                                {payment.payment_reference ??
+                                                    '—'}
                                             </TableCell>
                                             <TableCell className="pr-6 text-muted-foreground">
-                                                {payment.received_by?.name ?? '—'}
+                                                {payment.received_by?.name ??
+                                                    '—'}
                                             </TableCell>
                                         </TableRow>
                                     ))}

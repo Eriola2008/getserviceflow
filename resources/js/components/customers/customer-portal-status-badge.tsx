@@ -7,12 +7,21 @@ const STATUS_LABELS: Record<CustomerPortalStatusValue, string> = {
     active: 'Account active',
 };
 
-const STATUS_VARIANTS: Record<CustomerPortalStatusValue, 'success' | 'outline' | 'secondary'> = {
+const STATUS_VARIANTS: Record<
+    CustomerPortalStatusValue,
+    'success' | 'outline' | 'secondary'
+> = {
     not_invited: 'outline',
     invited: 'secondary',
     active: 'success',
 };
 
-export function CustomerPortalStatusBadge({ status }: { status: CustomerPortalStatusValue }) {
-    return <Badge variant={STATUS_VARIANTS[status]}>{STATUS_LABELS[status]}</Badge>;
+export function CustomerPortalStatusBadge({
+    status,
+}: {
+    status: CustomerPortalStatusValue;
+}) {
+    return (
+        <Badge variant={STATUS_VARIANTS[status]}>{STATUS_LABELS[status]}</Badge>
+    );
 }

@@ -1,4 +1,4 @@
-import { Head, Link, router } from '@inertiajs/react';
+import { Head, Link, router, usePoll } from '@inertiajs/react';
 import { Plus } from 'lucide-react';
 import { InvoiceRowActions } from '@/components/invoices/invoice-row-actions';
 import { InvoiceStatusBadge } from '@/components/invoices/invoice-status-badge';
@@ -51,6 +51,11 @@ function formatDate(value: string | null): string {
 }
 
 export default function InvoicesIndex({ invoices, customers, filters }: Props) {
+    // Correctif de précision (2026-12-25) : une preuve de paiement soumise par un client/employé
+    // doit apparaître ici sans rechargement manuel — remplace la liste à chaque poll, jamais un
+    // ajout en double (`only` ne renvoie que cette prop, Inertia la remplace intégralement).
+    usePoll(15000, { only: ['invoices'] });
+
     function updateFilters(next: Partial<Props['filters']>) {
         router.get(
             index(),
@@ -113,9 +118,7 @@ export default function InvoicesIndex({ invoices, customers, filters }: Props) {
                             <SelectValue placeholder="Customer" />
                         </SelectTrigger>
                         <SelectContent>
-                            <SelectItem value="all">
-                                All customers
-                            </SelectItem>
+                            <SelectItem value="all">All customers</SelectItem>
                             {customers.map((customer) => (
                                 <SelectItem
                                     key={customer.id}
@@ -206,7 +209,9 @@ export default function InvoicesIndex({ invoices, customers, filters }: Props) {
                                             <TableCell>
                                                 <InvoiceStatusBadge
                                                     status={invoice.status}
-                                                    isOverdue={invoice.is_overdue}
+                                                    isOverdue={
+                                                        invoice.is_overdue
+                                                    }
                                                 />
                                             </TableCell>
                                             <TableCell className="pr-6">
@@ -249,9 +254,7 @@ export default function InvoicesIndex({ invoices, customers, filters }: Props) {
                                                 Issued
                                             </p>
                                             <p>
-                                                {formatDate(
-                                                    invoice.issue_date,
-                                                )}
+                                                {formatDate(invoice.issue_date)}
                                             </p>
                                         </div>
                                         <div>

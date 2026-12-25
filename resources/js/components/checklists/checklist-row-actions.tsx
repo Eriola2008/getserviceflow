@@ -13,7 +13,11 @@ import {
     DialogTitle,
 } from '@/components/ui/dialog';
 import { Spinner } from '@/components/ui/spinner';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import {
+    Tooltip,
+    TooltipContent,
+    TooltipTrigger,
+} from '@/components/ui/tooltip';
 import { edit } from '@/routes/checklists';
 import type { Checklist } from '@/types';
 
@@ -21,12 +25,16 @@ export function ChecklistRowActions({ checklist }: { checklist: Checklist }) {
     const [confirmToggle, setConfirmToggle] = useState(false);
     const [togglingStatus, setTogglingStatus] = useState(false);
 
-    const canToggleStatus = checklist.is_active ? checklist.can.deactivate : checklist.can.reactivate;
+    const canToggleStatus = checklist.is_active
+        ? checklist.can.deactivate
+        : checklist.can.reactivate;
 
     function confirmStatusToggle() {
         setTogglingStatus(true);
 
-        const action = checklist.is_active ? ChecklistController.deactivate : ChecklistController.reactivate;
+        const action = checklist.is_active
+            ? ChecklistController.deactivate
+            : ChecklistController.reactivate;
 
         router.post(
             action.url(checklist.id),
@@ -68,18 +76,29 @@ export function ChecklistRowActions({ checklist }: { checklist: Checklist }) {
                                 onClick={() => setConfirmToggle(true)}
                                 data-test={`toggle-status-${checklist.id}`}
                             >
-                                {checklist.is_active ? <Ban /> : <CheckCircle2 />}
+                                {checklist.is_active ? (
+                                    <Ban />
+                                ) : (
+                                    <CheckCircle2 />
+                                )}
                                 <span className="sr-only">
-                                    {checklist.is_active ? 'Deactivate' : 'Reactivate'}
+                                    {checklist.is_active
+                                        ? 'Deactivate'
+                                        : 'Reactivate'}
                                 </span>
                             </Button>
                         </TooltipTrigger>
                         <TooltipContent>
-                            {checklist.is_active ? 'Deactivate this checklist' : 'Reactivate this checklist'}
+                            {checklist.is_active
+                                ? 'Deactivate this checklist'
+                                : 'Reactivate this checklist'}
                         </TooltipContent>
                     </Tooltip>
 
-                    <Dialog open={confirmToggle} onOpenChange={setConfirmToggle}>
+                    <Dialog
+                        open={confirmToggle}
+                        onOpenChange={setConfirmToggle}
+                    >
                         <DialogContent>
                             <DialogHeader>
                                 <DialogTitle>
@@ -89,7 +108,7 @@ export function ChecklistRowActions({ checklist }: { checklist: Checklist }) {
                                 </DialogTitle>
                                 <DialogDescription>
                                     {checklist.is_active
-                                        ? "This checklist can no longer be selected for a new report. Reports already submitted using it remain fully viewable."
+                                        ? 'This checklist can no longer be selected for a new report. Reports already submitted using it remain fully viewable.'
                                         : 'This checklist becomes selectable again for a new report.'}
                                 </DialogDescription>
                             </DialogHeader>
@@ -100,13 +119,19 @@ export function ChecklistRowActions({ checklist }: { checklist: Checklist }) {
                                     </Button>
                                 </DialogClose>
                                 <Button
-                                    variant={checklist.is_active ? 'destructive' : 'default'}
+                                    variant={
+                                        checklist.is_active
+                                            ? 'destructive'
+                                            : 'default'
+                                    }
                                     disabled={togglingStatus}
                                     onClick={confirmStatusToggle}
                                     data-test={`confirm-toggle-status-${checklist.id}`}
                                 >
                                     {togglingStatus && <Spinner />}
-                                    {checklist.is_active ? 'Deactivate' : 'Reactivate'}
+                                    {checklist.is_active
+                                        ? 'Deactivate'
+                                        : 'Reactivate'}
                                 </Button>
                             </DialogFooter>
                         </DialogContent>

@@ -15,4 +15,8 @@ export type NavItem = {
     // un libellé plus court que `title` (utilisé par la sidebar/le menu complet, bien plus large)
     // y est affiché à la place quand il est fourni, jamais tronqué visuellement.
     shortTitle?: string;
+    // Correctif de précision (2026-12-25) : compteur "nouveau" affiché à côté de l'entrée —
+    // toujours un compte réel (`navCounts`, prop partagée), jamais une valeur fictive. `undefined`
+    // ou `0` n'affiche aucun badge.
+    badge?: number;
 };

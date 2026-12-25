@@ -13,7 +13,6 @@ import { useState } from 'react';
 import AppLogoIcon from '@/components/app-logo-icon';
 import { ClientNotificationBell } from '@/components/client/client-notification-bell';
 import EnableNotificationsPrompt from '@/components/enable-notifications-prompt';
-import { Button } from '@/components/ui/button';
 import {
     Sheet,
     SheetClose,
@@ -52,13 +51,19 @@ const MORE_LINKS = [
 ];
 
 /**
- * Client portal shell — "Uber / Airbnb" warm, reassuring style (owner request, 2026-12-24):
- * solid cream theme (`.client-theme`, see app.css), never the Liquid Glass blur used by the rest
- * of the site. Desktop gets a fixed left sidebar (this portal has no admin sidebar to collapse
- * into, so a dedicated one is safe to add here without clashing with anything); mobile keeps a
- * bottom tab bar — never a sidebar stretched/collapsed awkwardly on small screens.
+ * Client portal shell — shares the single unified ServiceFlow palette (Lot 0, 2026-12-25, see
+ * `:root` in app.css) with the owner and employee portals, no more scoped `.client-theme`
+ * override. Deliberately flat here (no Liquid Glass blur/animated wash) for simplicity and mobile
+ * performance — a styling choice independent from color, not a separate palette. Desktop gets a
+ * fixed left sidebar (this portal has no admin sidebar to collapse into, so a dedicated one is
+ * safe to add here without clashing with anything); mobile keeps a bottom tab bar — never a
+ * sidebar stretched/collapsed awkwardly on small screens.
  */
-export default function ClientLayout({ children }: { children: React.ReactNode }) {
+export default function ClientLayout({
+    children,
+}: {
+    children: React.ReactNode;
+}) {
     const page = usePage();
     const { url } = page;
     const [moreOpen, setMoreOpen] = useState(false);
@@ -69,15 +74,19 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
     // `/client/invoices`, etc.) — it must only ever match exactly, or "Home" would stay
     // highlighted active on every other page too.
     const isActive = (href: { url: string }) =>
-        href.url === dashboardUrl ? url === href.url : url === href.url || url.startsWith(`${href.url}/`);
+        href.url === dashboardUrl
+            ? url === href.url
+            : url === href.url || url.startsWith(`${href.url}/`);
 
     return (
-        <div className="client-theme min-h-svh bg-background text-foreground">
+        <div className="min-h-svh bg-background text-foreground">
             {/* Desktop sidebar */}
             <aside className="fixed inset-y-0 left-0 z-20 hidden w-64 flex-col border-r border-border bg-card lg:flex">
                 <div className="flex items-center gap-2 px-6 py-6">
                     <AppLogoIcon className="size-8 rounded-lg" />
-                    <span className="text-lg font-bold tracking-tight text-foreground">ServiceFlow</span>
+                    <span className="text-lg font-bold tracking-tight text-foreground">
+                        ServiceFlow
+                    </span>
                 </div>
 
                 <nav className="flex flex-1 flex-col gap-1 px-3">
@@ -120,7 +129,10 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
             {/* Mobile top bar */}
             <header className="sticky top-0 z-20 border-b border-border bg-card/95 backdrop-blur-sm lg:hidden">
                 <div className="flex items-center justify-between gap-4 px-4 py-3">
-                    <Link href={dashboard()} className="flex items-center gap-2 font-semibold text-foreground">
+                    <Link
+                        href={dashboard()}
+                        className="flex items-center gap-2 font-semibold text-foreground"
+                    >
                         <AppLogoIcon className="size-7 rounded-md" />
                         <span>ServiceFlow</span>
                     </Link>
@@ -134,7 +146,9 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
             </div>
 
             <main className="px-4 pb-28 lg:pb-12 lg:pl-64">
-                <div className="mx-auto w-full max-w-[1100px] py-6 lg:px-8 lg:py-8">{children}</div>
+                <div className="mx-auto w-full max-w-[1100px] py-6 lg:px-8 lg:py-8">
+                    {children}
+                </div>
             </main>
 
             {/* Mobile bottom nav */}
@@ -152,8 +166,10 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
                             href={tab.href}
                             prefetch
                             className={cn(
-                                'press-scale flex min-h-16 flex-1 flex-col items-center justify-center gap-1 text-xs font-medium',
-                                active ? 'text-primary' : 'text-muted-foreground',
+                                'flex min-h-16 flex-1 press-scale flex-col items-center justify-center gap-1 text-xs font-medium',
+                                active
+                                    ? 'text-primary'
+                                    : 'text-muted-foreground',
                             )}
                         >
                             <Icon className="size-5" />
@@ -167,12 +183,15 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
                         type="button"
                         data-test="client-bottom-nav-more"
                         onClick={() => setMoreOpen(true)}
-                        className="press-scale flex min-h-16 flex-1 flex-col items-center justify-center gap-1 text-xs font-medium text-muted-foreground"
+                        className="flex min-h-16 flex-1 press-scale flex-col items-center justify-center gap-1 text-xs font-medium text-muted-foreground"
                     >
                         <Menu className="size-5" />
                         <span>More</span>
                     </button>
-                    <SheetContent side="bottom" className="rounded-t-2xl border-x-0 border-b-0 bg-card">
+                    <SheetContent
+                        side="bottom"
+                        className="rounded-t-2xl border-x-0 border-b-0 bg-card"
+                    >
                         <SheetHeader>
                             <SheetTitle>More</SheetTitle>
                         </SheetHeader>
@@ -208,7 +227,9 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
                 </Sheet>
             </nav>
 
-            <EnableNotificationsPrompt subscribeUrl={storeClientPushSubscription().url} />
+            <EnableNotificationsPrompt
+                subscribeUrl={storeClientPushSubscription().url}
+            />
         </div>
     );
 }

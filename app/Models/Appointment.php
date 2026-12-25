@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use App\Enums\AppointmentStatus;
+use App\Enums\PaymentCollectionMethod;
+use App\Enums\PriceAdjustmentStatus;
 use App\Models\Concerns\BelongsToOrganization;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -33,6 +35,18 @@ class Appointment extends Model
         'cancellation_reason',
         'rescheduled_to_appointment_id',
         'created_by',
+        'validated_at',
+        'validated_by',
+        'correction_reason',
+        'adjusted_price',
+        'adjustment_reason',
+        'price_adjusted_by',
+        'price_adjusted_at',
+        'price_adjustment_status',
+        'price_adjustment_decline_reason',
+        'price_adjustment_reviewed_by',
+        'price_adjustment_reviewed_at',
+        'payment_collection_method',
     ];
 
     protected function casts(): array
@@ -45,7 +59,18 @@ class Appointment extends Model
             'scheduled_end_at' => 'datetime',
             'started_at' => 'datetime',
             'completed_at' => 'datetime',
+            'validated_at' => 'datetime',
+            'adjusted_price' => 'decimal:2',
+            'price_adjusted_at' => 'datetime',
+            'price_adjustment_status' => PriceAdjustmentStatus::class,
+            'price_adjustment_reviewed_at' => 'datetime',
+            'payment_collection_method' => PaymentCollectionMethod::class,
         ];
+    }
+
+    public function hasPendingPriceAdjustment(): bool
+    {
+        return $this->price_adjustment_status === PriceAdjustmentStatus::Pending;
     }
 
     /**
@@ -115,9 +140,19 @@ class Appointment extends Model
         return $this->hasMany(AppointmentMessage::class)->oldest('created_at');
     }
 
+    public function internalMessages(): HasMany
+    {
+        return $this->hasMany(AppointmentInternalMessage::class)->oldest('created_at');
+    }
+
     public function invoices(): HasMany
     {
         return $this->hasMany(Invoice::class);
+    }
+
+    public function priceAdjustedBy(): BelongsTo
+    {
+        return $this->belongsTo(OrganizationMember::class, 'price_adjusted_by');
     }
 
     public function isTerminal(): bool

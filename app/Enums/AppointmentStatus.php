@@ -23,12 +23,20 @@ namespace App\Enums;
  * un owner/manager veut confirmer avant le jour J) mais n'est plus un passage obligé pour
  * démarrer une mission — le parcours employé réel à trois états (Prévue/En cours/Terminée) prime
  * sur la machine à quatre états d'origine.
+ *
+ * **Validation finale (Lot 1, 2026-12-25, autorisation explicite) :** un employé qui termine une
+ * mission (`CompleteAppointment`) ne la rend plus directement `completed` — elle passe par
+ * `awaiting_validation`. Seul un owner/manager peut la faire passer à `completed` (action
+ * `ValidateAppointment`, qui déclenche alors — et alors seulement — la notification client) ou la
+ * renvoyer en correction vers `in_progress` (`RequestAppointmentCorrection`, motif obligatoire).
+ * `completed` reste terminal.
  */
 enum AppointmentStatus: string
 {
     case Scheduled = 'scheduled';
     case Confirmed = 'confirmed';
     case InProgress = 'in_progress';
+    case AwaitingValidation = 'awaiting_validation';
     case Completed = 'completed';
     case Cancelled = 'cancelled';
     case NoShow = 'no_show';
@@ -39,6 +47,7 @@ enum AppointmentStatus: string
             self::Scheduled => 'Scheduled',
             self::Confirmed => 'Confirmed',
             self::InProgress => 'In progress',
+            self::AwaitingValidation => 'Awaiting validation',
             self::Completed => 'Completed',
             self::Cancelled => 'Cancelled',
             self::NoShow => 'No-show',
@@ -53,7 +62,8 @@ enum AppointmentStatus: string
         return match ($this) {
             self::Scheduled => [self::Confirmed, self::InProgress, self::Cancelled, self::NoShow],
             self::Confirmed => [self::InProgress, self::Cancelled, self::NoShow],
-            self::InProgress => [self::Completed],
+            self::InProgress => [self::AwaitingValidation],
+            self::AwaitingValidation => [self::Completed, self::InProgress],
             self::Completed, self::Cancelled, self::NoShow => [],
         };
     }

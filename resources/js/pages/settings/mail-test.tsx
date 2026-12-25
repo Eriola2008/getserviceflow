@@ -38,8 +38,13 @@ export default function MailTest({
                 />
 
                 <div className="flex flex-wrap items-center gap-2 text-sm">
-                    <span className="text-muted-foreground">Active mailer:</span>
-                    <Badge variant={isLogMailer ? 'destructive' : 'success'} data-test="active-mailer-badge">
+                    <span className="text-muted-foreground">
+                        Active mailer:
+                    </span>
+                    <Badge
+                        variant={isLogMailer ? 'destructive' : 'success'}
+                        data-test="active-mailer-badge"
+                    >
                         {mailer}
                         {host ? ` (${host})` : ''}
                     </Badge>
@@ -49,11 +54,13 @@ export default function MailTest({
 
                 {isLogMailer && (
                     <p className="rounded-md border border-dashed border-destructive/30 bg-destructive/5 p-3 text-sm text-muted-foreground">
-                        The <code>log</code> mailer only writes emails to the server log — nothing
-                        is ever actually sent. Set <code>MAIL_MAILER=smtp</code> in your production{' '}
-                        <code>.env</code> with a real provider (Brevo, Resend, Gmail...) before
-                        relying on password resets, invitations, job confirmations or
-                        invoice emails reaching anyone.
+                        The <code>log</code> mailer only writes emails to the
+                        server log — nothing is ever actually sent. Set{' '}
+                        <code>MAIL_MAILER=smtp</code> in your production{' '}
+                        <code>.env</code> with a real provider (Brevo, Resend,
+                        Gmail...) before relying on password resets,
+                        invitations, job confirmations or invoice emails
+                        reaching anyone.
                     </p>
                 )}
 
@@ -65,7 +72,9 @@ export default function MailTest({
                     {({ processing, errors }) => (
                         <>
                             <div className="grid max-w-sm gap-2">
-                                <Label htmlFor="email">Send test email to</Label>
+                                <Label htmlFor="email">
+                                    Send test email to
+                                </Label>
                                 <Input
                                     id="email"
                                     type="email"
@@ -93,9 +102,9 @@ export default function MailTest({
                 </Form>
 
                 <p className="text-sm text-muted-foreground">
-                    A successful result here only means the mailer accepted the message for
-                    delivery — always check the destination inbox (and its spam folder) to confirm
-                    it really arrived.
+                    A successful result here only means the mailer accepted the
+                    message for delivery — always check the destination inbox
+                    (and its spam folder) to confirm it really arrived.
                 </p>
             </div>
         </>

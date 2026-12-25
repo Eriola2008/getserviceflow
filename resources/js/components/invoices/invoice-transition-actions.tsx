@@ -34,15 +34,16 @@ const TRANSITION_CONFIG: Record<
         action: (id) => InvoiceController.issue.url(id),
         confirmTitle: 'Issue this invoice?',
         confirmDescription:
-            'It will be assigned a final number and can no longer be edited. This action is irreversible.',
+            "It will be assigned a final number, appear in the customer's portal, and the customer will be notified immediately. It can no longer be edited after this — this action is irreversible.",
         variant: 'default',
     },
     send: {
-        label: 'Send',
+        label: 'Mark as sent',
         icon: Send,
         action: (id) => InvoiceController.send.url(id),
         confirmTitle: 'Mark this invoice as sent?',
-        confirmDescription: 'Indicates that the invoice was sent to the customer.',
+        confirmDescription:
+            'The customer was already notified when the invoice was issued — this only records that you also sent it through another channel (e.g. a printed or emailed copy).',
         variant: 'default',
     },
     cancel: {

@@ -10,11 +10,15 @@ export default function LandingWorkflow() {
         <section className="border-t bg-muted/30 py-20 sm:py-24">
             <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10">
                 <div className="lg:col-span-6">
-                    <SectionEyebrow icon={Workflow}>{strings.workflow.eyebrow}</SectionEyebrow>
+                    <SectionEyebrow icon={Workflow}>
+                        {strings.workflow.eyebrow}
+                    </SectionEyebrow>
                     <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
                         {strings.workflow.title}
                     </h2>
-                    <p className="mt-4 text-lg text-muted-foreground">{strings.workflow.description}</p>
+                    <p className="mt-4 text-lg text-muted-foreground">
+                        {strings.workflow.description}
+                    </p>
 
                     <div className="mt-10">
                         {strings.workflow.steps.map((step, index) => (
@@ -23,7 +27,9 @@ export default function LandingWorkflow() {
                                 index={index + 1}
                                 title={step.title}
                                 description={step.description}
-                                isLast={index === strings.workflow.steps.length - 1}
+                                isLast={
+                                    index === strings.workflow.steps.length - 1
+                                }
                             />
                         ))}
                     </div>

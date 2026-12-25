@@ -80,7 +80,9 @@ export function usePaddleCheckout(
 
                     const separator = successUrl.includes('?') ? '&' : '?';
 
-                    router.visit(`${successUrl}${separator}_ptxn=${encodeURIComponent(transactionId)}`);
+                    router.visit(
+                        `${successUrl}${separator}_ptxn=${encodeURIComponent(transactionId)}`,
+                    );
                 },
             });
             initialized.current = true;

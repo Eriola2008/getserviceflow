@@ -1823,8 +1823,6 @@ Document suivant recommandé :
 
 **09 — API_AND_INTEGRATION_SPECIFICATION** ou, selon l'ordre retenu dans le dossier documentaire, le document consacré à la sécurité et aux autorisations.
 
-
-
 ---
 
 ## Points importants à retenir avant le développement
@@ -1843,7 +1841,6 @@ Je recommande de préparer le document **09 — SECURITY\_AND\_PERMISSIONS**, af
 
 Le document 08 constitue notre base de référence pour les futures migrations Laravel.
 
-
 Nous passons donc au document **09 — SECURITY_AND_PERMISSIONS** de ServiceFlow.
 
 Ce document est particulièrement important : il définira qui peut accéder à quoi, quelles actions chaque utilisateur peut effectuer et comment empêcher un client de consulter ou de modifier les données d'une autre entreprise.
@@ -1855,21 +1852,22 @@ Je vais le structurer comme un véritable document de spécifications techniques
 # DOCUMENT 09 — SECURITY_AND_PERMISSIONS
 
 ## ServiceFlow
+
 ### Architecture de sécurité, rôles et gestion des autorisations
 
-| Information | Valeur |
-|---|---|
-| Nom du projet | ServiceFlow |
-| Numéro du document | 09 |
-| Nom technique | SECURITY_AND_PERMISSIONS |
-| Catégorie | Sécurité et contrôle des accès |
-| Architecture | SaaS Multi-Tenant |
-| Backend | Laravel |
-| Frontend | Progressive Web App (PWA) |
-| Base de données | Conforme au document 08 — DATABASE_SCHEMA |
-| Statut | Spécification technique |
-| Version | 1.0 |
-| Date | 10 décembre 2026 |
+| Information        | Valeur                                    |
+| ------------------ | ----------------------------------------- |
+| Nom du projet      | ServiceFlow                               |
+| Numéro du document | 09                                        |
+| Nom technique      | SECURITY_AND_PERMISSIONS                  |
+| Catégorie          | Sécurité et contrôle des accès            |
+| Architecture       | SaaS Multi-Tenant                         |
+| Backend            | Laravel                                   |
+| Frontend           | Progressive Web App (PWA)                 |
+| Base de données    | Conforme au document 08 — DATABASE_SCHEMA |
+| Statut             | Spécification technique                   |
+| Version            | 1.0                                       |
+| Date               | 10 décembre 2026                          |
 
 ---
 
@@ -1935,12 +1933,14 @@ Les utilisateurs peuvent appartenir à une entreprise et posséder différents r
 Exemple :
 
 Entreprise A :
+
 - Administrateur.
 - Manager.
 - Agent.
 - Technicien.
 
 Entreprise B :
+
 - Administrateur.
 - Manager.
 - Agent.
@@ -2206,21 +2206,21 @@ Légende :
 - OWN : accès uniquement à ses propres ressources.
 - NONE : aucun accès.
 
-| Fonctionnalité | SUPER_ADMIN | OWNER | ADMIN | MANAGER | AGENT | TECHNICIAN | CUSTOMER |
-|---|---|---|---|---|---|---|---|
-| Administration plateforme | FULL | NONE | NONE | NONE | NONE | NONE | NONE |
-| Paramètres entreprise | NONE* | FULL | LIMITED | READ | NONE | NONE | NONE |
-| Gestion utilisateurs | NONE* | FULL | FULL | READ | NONE | NONE | NONE |
-| Gestion clients | NONE* | FULL | FULL | FULL | LIMITED | LIMITED | OWN |
-| Gestion services | NONE* | FULL | FULL | FULL | READ | READ | READ |
-| Gestion rendez-vous | NONE* | FULL | FULL | FULL | LIMITED | LIMITED | OWN |
-| Gestion tâches | NONE* | FULL | FULL | FULL | LIMITED | LIMITED | OWN |
-| Gestion interventions | NONE* | FULL | FULL | FULL | LIMITED | OWN | OWN |
-| Gestion factures | NONE* | FULL | FULL | READ | NONE | NONE | OWN |
-| Gestion paiements | NONE* | FULL | FULL | READ | NONE | NONE | OWN |
-| Rapports financiers | NONE* | FULL | FULL | NONE | NONE | NONE | NONE |
-| Rapports opérationnels | NONE* | FULL | FULL | FULL | LIMITED | OWN | NONE |
-| Notifications | NONE* | FULL | FULL | FULL | OWN | OWN | OWN |
+| Fonctionnalité            | SUPER_ADMIN | OWNER | ADMIN   | MANAGER | AGENT   | TECHNICIAN | CUSTOMER |
+| ------------------------- | ----------- | ----- | ------- | ------- | ------- | ---------- | -------- |
+| Administration plateforme | FULL        | NONE  | NONE    | NONE    | NONE    | NONE       | NONE     |
+| Paramètres entreprise     | NONE*       | FULL  | LIMITED | READ    | NONE    | NONE       | NONE     |
+| Gestion utilisateurs      | NONE*       | FULL  | FULL    | READ    | NONE    | NONE       | NONE     |
+| Gestion clients           | NONE*       | FULL  | FULL    | FULL    | LIMITED | LIMITED    | OWN      |
+| Gestion services          | NONE*       | FULL  | FULL    | FULL    | READ    | READ       | READ     |
+| Gestion rendez-vous       | NONE*       | FULL  | FULL    | FULL    | LIMITED | LIMITED    | OWN      |
+| Gestion tâches            | NONE*       | FULL  | FULL    | FULL    | LIMITED | LIMITED    | OWN      |
+| Gestion interventions     | NONE*       | FULL  | FULL    | FULL    | LIMITED | OWN        | OWN      |
+| Gestion factures          | NONE*       | FULL  | FULL    | READ    | NONE    | NONE       | OWN      |
+| Gestion paiements         | NONE*       | FULL  | FULL    | READ    | NONE    | NONE       | OWN      |
+| Rapports financiers       | NONE*       | FULL  | FULL    | NONE    | NONE    | NONE       | NONE     |
+| Rapports opérationnels    | NONE*       | FULL  | FULL    | FULL    | LIMITED | OWN        | NONE     |
+| Notifications             | NONE*       | FULL  | FULL    | FULL    | OWN     | OWN        | OWN      |
 
 *Les accès exceptionnels du SUPER_ADMIN sont soumis à une procédure distincte, avec autorisation et journalisation.
 
@@ -2259,72 +2259,72 @@ Exemples :
 
 ## 5.1 Permissions utilisateurs
 
-| Permission | Description |
-|---|---|
-| users.view | Consulter les utilisateurs |
-| users.invite | Inviter un collaborateur |
-| users.create | Créer un utilisateur |
-| users.update | Modifier un utilisateur |
-| users.update_role | Modifier un rôle |
-| users.suspend | Suspendre un utilisateur |
-| users.remove | Retirer un utilisateur du tenant |
+| Permission        | Description                      |
+| ----------------- | -------------------------------- |
+| users.view        | Consulter les utilisateurs       |
+| users.invite      | Inviter un collaborateur         |
+| users.create      | Créer un utilisateur             |
+| users.update      | Modifier un utilisateur          |
+| users.update_role | Modifier un rôle                 |
+| users.suspend     | Suspendre un utilisateur         |
+| users.remove      | Retirer un utilisateur du tenant |
 
 ## 5.2 Permissions clients
 
-| Permission | Description |
-|---|---|
-| customers.view | Consulter les clients |
-| customers.create | Créer un client |
-| customers.update | Modifier un client |
-| customers.archive | Archiver un client |
-| customers.delete | Supprimer définitivement un client |
+| Permission        | Description                        |
+| ----------------- | ---------------------------------- |
+| customers.view    | Consulter les clients              |
+| customers.create  | Créer un client                    |
+| customers.update  | Modifier un client                 |
+| customers.archive | Archiver un client                 |
+| customers.delete  | Supprimer définitivement un client |
 
 ## 5.3 Permissions rendez-vous
 
-| Permission | Description |
-|---|---|
-| appointments.view | Consulter les rendez-vous |
-| appointments.create | Créer un rendez-vous |
-| appointments.update | Modifier un rendez-vous |
-| appointments.cancel | Annuler un rendez-vous |
-| appointments.assign | Affecter un responsable |
-| appointments.delete | Supprimer un rendez-vous |
+| Permission          | Description               |
+| ------------------- | ------------------------- |
+| appointments.view   | Consulter les rendez-vous |
+| appointments.create | Créer un rendez-vous      |
+| appointments.update | Modifier un rendez-vous   |
+| appointments.cancel | Annuler un rendez-vous    |
+| appointments.assign | Affecter un responsable   |
+| appointments.delete | Supprimer un rendez-vous  |
 
 ## 5.4 Permissions tâches et interventions
 
-| Permission | Description |
-|---|---|
-| tasks.view | Consulter les tâches |
-| tasks.create | Créer une tâche |
-| tasks.update | Modifier une tâche |
-| tasks.assign | Affecter une tâche |
-| tasks.update_status | Modifier le statut |
-| tasks.complete | Terminer une tâche |
-| tasks.delete | Supprimer une tâche |
+| Permission          | Description          |
+| ------------------- | -------------------- |
+| tasks.view          | Consulter les tâches |
+| tasks.create        | Créer une tâche      |
+| tasks.update        | Modifier une tâche   |
+| tasks.assign        | Affecter une tâche   |
+| tasks.update_status | Modifier le statut   |
+| tasks.complete      | Terminer une tâche   |
+| tasks.delete        | Supprimer une tâche  |
 
 ## 5.5 Permissions financières
 
-| Permission | Description |
-|---|---|
-| invoices.view | Consulter les factures |
-| invoices.create | Créer une facture |
-| invoices.update | Modifier une facture autorisée |
-| invoices.issue | Émettre une facture |
+| Permission      | Description                                 |
+| --------------- | ------------------------------------------- |
+| invoices.view   | Consulter les factures                      |
+| invoices.create | Créer une facture                           |
+| invoices.update | Modifier une facture autorisée              |
+| invoices.issue  | Émettre une facture                         |
 | invoices.cancel | Annuler une facture selon les règles métier |
-| payments.view | Consulter les paiements |
-| payments.record | Enregistrer un paiement |
-| payments.refund | Autoriser un remboursement |
+| payments.view   | Consulter les paiements                     |
+| payments.record | Enregistrer un paiement                     |
+| payments.refund | Autoriser un remboursement                  |
 
 ## 5.6 Permissions de configuration
 
-| Permission | Description |
-|---|---|
-| settings.view | Consulter les paramètres |
-| settings.update | Modifier les paramètres |
-| billing.view | Consulter la facturation de l'abonnement |
-| billing.manage | Gérer l'abonnement |
-| reports.view | Consulter les rapports |
-| audit_logs.view | Consulter les journaux d'activité |
+| Permission      | Description                              |
+| --------------- | ---------------------------------------- |
+| settings.view   | Consulter les paramètres                 |
+| settings.update | Modifier les paramètres                  |
+| billing.view    | Consulter la facturation de l'abonnement |
+| billing.manage  | Gérer l'abonnement                       |
+| reports.view    | Consulter les rapports                   |
+| audit_logs.view | Consulter les journaux d'activité        |
 
 ---
 
@@ -2517,14 +2517,14 @@ La durée des sessions doit être configurable.
 
 Valeurs initiales proposées :
 
-| Paramètre | Valeur |
-|---|---|
-| Inactivité maximale | 30 minutes |
-| Durée maximale de session | 12 heures |
-| Rotation après connexion | Obligatoire |
-| Déconnexion | Révocation de la session |
-| Cookie Secure | Oui en production |
-| Cookie HttpOnly | Oui |
+| Paramètre                 | Valeur                   |
+| ------------------------- | ------------------------ |
+| Inactivité maximale       | 30 minutes               |
+| Durée maximale de session | 12 heures                |
+| Rotation après connexion  | Obligatoire              |
+| Déconnexion               | Révocation de la session |
+| Cookie Secure             | Oui en production        |
+| Cookie HttpOnly           | Oui                      |
 
 Ces valeurs constituent une politique initiale à valider avant la mise en production.
 
@@ -2700,21 +2700,21 @@ Les téléchargements doivent passer par une route authentifiée ou une URL temp
 
 ServiceFlow doit intégrer des protections contre les menaces suivantes.
 
-| Menace | Protection |
-|---|---|
-| SQL Injection | Eloquent et requêtes paramétrées |
-| XSS | Échappement des sorties |
-| CSRF | Protection CSRF Laravel |
-| IDOR | Policies et vérification du tenant |
-| Brute Force | Rate limiting |
-| Session Hijacking | Sessions sécurisées |
-| Privilege Escalation | Contrôle des rôles |
-| Mass Assignment | Validation et $fillable |
-| Data Leakage | Isolation tenant |
-| Path Traversal | Stockage contrôlé |
-| File Upload Attacks | Validation des fichiers |
-| Account Enumeration | Réponses uniformes |
-| Token Theft | Protection et révocation des tokens |
+| Menace               | Protection                          |
+| -------------------- | ----------------------------------- |
+| SQL Injection        | Eloquent et requêtes paramétrées    |
+| XSS                  | Échappement des sorties             |
+| CSRF                 | Protection CSRF Laravel             |
+| IDOR                 | Policies et vérification du tenant  |
+| Brute Force          | Rate limiting                       |
+| Session Hijacking    | Sessions sécurisées                 |
+| Privilege Escalation | Contrôle des rôles                  |
+| Mass Assignment      | Validation et $fillable             |
+| Data Leakage         | Isolation tenant                    |
+| Path Traversal       | Stockage contrôlé                   |
+| File Upload Attacks  | Validation des fichiers             |
+| Account Enumeration  | Réponses uniformes                  |
+| Token Theft          | Protection et révocation des tokens |
 
 Aucune donnée sensible ne doit être exposée dans les réponses API ou les messages d'erreur.
 
@@ -2773,14 +2773,14 @@ Les actions administratives doivent également être traçables.
 
 Les réponses doivent être cohérentes.
 
-| Situation | Code HTTP |
-|---|---|
-| Non authentifié | 401 |
-| Authentifié mais non autorisé | 403 |
-| Ressource inexistante | 404 |
-| Données invalides | 422 |
-| Trop de requêtes | 429 |
-| Erreur serveur | 500 |
+| Situation                     | Code HTTP |
+| ----------------------------- | --------- |
+| Non authentifié               | 401       |
+| Authentifié mais non autorisé | 403       |
+| Ressource inexistante         | 404       |
+| Données invalides             | 422       |
+| Trop de requêtes              | 429       |
+| Erreur serveur                | 500       |
 
 Les messages d'erreur ne doivent pas révéler :
 
@@ -2855,18 +2855,18 @@ Exemple :
 
 ```json
 {
-  "user": {
-    "id": 25,
-    "name": "Utilisateur",
-    "role": "MANAGER"
-  },
-  "permissions": [
-    "customers.view",
-    "customers.create",
-    "appointments.view",
-    "appointments.create",
-    "tasks.assign"
-  ]
+    "user": {
+        "id": 25,
+        "name": "Utilisateur",
+        "role": "MANAGER"
+    },
+    "permissions": [
+        "customers.view",
+        "customers.create",
+        "appointments.view",
+        "appointments.create",
+        "tasks.assign"
+    ]
 }
 ```
 
@@ -2930,16 +2930,16 @@ ServiceFlow doit intégrer des limites d'utilisation.
 
 Exemples :
 
-| Action | Protection |
-|---|---|
-| Connexion | Rate limiting |
-| Inscription | Rate limiting |
-| Mot de passe oublié | Rate limiting |
-| Envoi d'invitations | Limitation configurable |
-| API publique | Limitation par IP |
-| API authentifiée | Limitation par utilisateur |
-| Téléchargement | Vérification des permissions |
-| Actions financières | Autorisation renforcée |
+| Action              | Protection                   |
+| ------------------- | ---------------------------- |
+| Connexion           | Rate limiting                |
+| Inscription         | Rate limiting                |
+| Mot de passe oublié | Rate limiting                |
+| Envoi d'invitations | Limitation configurable      |
+| API publique        | Limitation par IP            |
+| API authentifiée    | Limitation par utilisateur   |
+| Téléchargement      | Vérification des permissions |
+| Actions financières | Autorisation renforcée       |
 
 Les limites doivent être configurables selon les besoins de la plateforme.
 
@@ -3093,13 +3093,13 @@ ServiceFlow devra prévoir :
 
 Objectifs initiaux proposés :
 
-| Indicateur | Objectif |
-|---|---|
-| RPO | 24 heures maximum |
-| RTO | 8 heures maximum |
-| Sauvegarde | Quotidienne |
-| Test de restauration | Trimestriel |
-| Chiffrement | Obligatoire |
+| Indicateur           | Objectif          |
+| -------------------- | ----------------- |
+| RPO                  | 24 heures maximum |
+| RTO                  | 8 heures maximum  |
+| Sauvegarde           | Quotidienne       |
+| Test de restauration | Trimestriel       |
+| Chiffrement          | Obligatoire       |
 
 Ces objectifs devront être adaptés aux capacités de l'infrastructure et aux engagements de disponibilité.
 
@@ -3168,26 +3168,26 @@ Ces objectifs devront être adaptés aux capacités de l'infrastructure et aux e
 
 Les décisions suivantes constituent la référence pour le développement de ServiceFlow.
 
-| ID | Décision | Statut |
-|---|---|---|
-| SEC-001 | Architecture SaaS multi-tenant | Obligatoire |
-| SEC-002 | Isolation logique par tenant_id | Obligatoire |
-| SEC-003 | Authentification Laravel | Obligatoire |
-| SEC-004 | Laravel Sanctum pour l'authentification PWA/API | Retenu |
-| SEC-005 | Gestion des permissions RBAC | Obligatoire |
-| SEC-006 | Vérification des permissions côté backend | Obligatoire |
-| SEC-007 | Policies Laravel | Obligatoire |
-| SEC-008 | Middleware de contexte tenant | Obligatoire |
-| SEC-009 | Journaux d'audit | Obligatoire |
-| SEC-010 | Protection des fichiers privés | Obligatoire |
-| SEC-011 | HTTPS | Obligatoire |
-| SEC-012 | Protection CSRF | Obligatoire |
-| SEC-013 | Rate limiting | Obligatoire |
-| SEC-014 | Protection des sessions | Obligatoire |
-| SEC-015 | Tests de sécurité automatisés | Obligatoire |
-| SEC-016 | Protection du rôle OWNER | Obligatoire |
-| SEC-017 | Administration plateforme séparée | Obligatoire |
-| SEC-018 | Protection des données hors connexion | Obligatoire |
+| ID      | Décision                                        | Statut      |
+| ------- | ----------------------------------------------- | ----------- |
+| SEC-001 | Architecture SaaS multi-tenant                  | Obligatoire |
+| SEC-002 | Isolation logique par tenant_id                 | Obligatoire |
+| SEC-003 | Authentification Laravel                        | Obligatoire |
+| SEC-004 | Laravel Sanctum pour l'authentification PWA/API | Retenu      |
+| SEC-005 | Gestion des permissions RBAC                    | Obligatoire |
+| SEC-006 | Vérification des permissions côté backend       | Obligatoire |
+| SEC-007 | Policies Laravel                                | Obligatoire |
+| SEC-008 | Middleware de contexte tenant                   | Obligatoire |
+| SEC-009 | Journaux d'audit                                | Obligatoire |
+| SEC-010 | Protection des fichiers privés                  | Obligatoire |
+| SEC-011 | HTTPS                                           | Obligatoire |
+| SEC-012 | Protection CSRF                                 | Obligatoire |
+| SEC-013 | Rate limiting                                   | Obligatoire |
+| SEC-014 | Protection des sessions                         | Obligatoire |
+| SEC-015 | Tests de sécurité automatisés                   | Obligatoire |
+| SEC-016 | Protection du rôle OWNER                        | Obligatoire |
+| SEC-017 | Administration plateforme séparée               | Obligatoire |
+| SEC-018 | Protection des données hors connexion           | Obligatoire |
 
 ---
 
@@ -3195,17 +3195,17 @@ Les décisions suivantes constituent la référence pour le développement de Se
 
 Ce document dépend des spécifications précédentes.
 
-| Document | Relation |
-|---|---|
-| 01 — PRODUCT_OVERVIEW | Définition générale de ServiceFlow |
-| 02 — BUSINESS_REQUIREMENTS | Règles métier |
-| 03 — FUNCTIONAL_SPECIFICATIONS | Fonctionnalités |
-| 04 — USER_FLOWS | Parcours utilisateurs |
-| 05 — UI_UX_SPECIFICATIONS | Interfaces et expérience utilisateur |
-| 06 — PRODUCT_SCOPE | Périmètre fonctionnel |
-| 07 — TECHNICAL_ARCHITECTURE | Architecture Laravel et PWA |
-| 08 — DATABASE_SCHEMA | Structure des données |
-| 09 — SECURITY_AND_PERMISSIONS | Sécurité et autorisations |
+| Document                       | Relation                             |
+| ------------------------------ | ------------------------------------ |
+| 01 — PRODUCT_OVERVIEW          | Définition générale de ServiceFlow   |
+| 02 — BUSINESS_REQUIREMENTS     | Règles métier                        |
+| 03 — FUNCTIONAL_SPECIFICATIONS | Fonctionnalités                      |
+| 04 — USER_FLOWS                | Parcours utilisateurs                |
+| 05 — UI_UX_SPECIFICATIONS      | Interfaces et expérience utilisateur |
+| 06 — PRODUCT_SCOPE             | Périmètre fonctionnel                |
+| 07 — TECHNICAL_ARCHITECTURE    | Architecture Laravel et PWA          |
+| 08 — DATABASE_SCHEMA           | Structure des données                |
+| 09 — SECURITY_AND_PERMISSIONS  | Sécurité et autorisations            |
 
 Le document 09 doit être respecté lors de l'implémentation des migrations, modèles, middlewares, policies, services, contrôleurs et routes API.
 
@@ -3230,11 +3230,11 @@ Aucune fonctionnalité ne doit contourner ces règles.
 
 ## Documents de référence : état d'avancement
 
-| Document | Nom | Statut |
-|---|---|---|
-| 07 | TECHNICAL_ARCHITECTURE | Défini |
-| 08 | DATABASE_SCHEMA | Préparé |
-| 09 | SECURITY_AND_PERMISSIONS | Préparé |
+| Document | Nom                      | Statut  |
+| -------- | ------------------------ | ------- |
+| 07       | TECHNICAL_ARCHITECTURE   | Défini  |
+| 08       | DATABASE_SCHEMA          | Préparé |
+| 09       | SECURITY_AND_PERMISSIONS | Préparé |
 
 ## Prochaine étape recommandée
 
@@ -3255,7 +3255,6 @@ Il définira précisément :
 - Les relations avec les tables du document 08.
 
 Ce sera le document qui fera le lien entre notre base de données, notre backend Laravel et notre frontend PWA, avant de commencer l'implémentation.
-
 
 Nous passons donc au **document 10 — API_SPECIFICATIONS** de ServiceFlow.
 
@@ -3338,13 +3337,13 @@ Exemples :
 
 Les méthodes HTTP respectent les conventions suivantes :
 
-| Méthode | Utilisation |
-|---|---|
-| GET | Récupérer des données |
-| POST | Créer une ressource |
-| PUT | Remplacer une ressource |
-| PATCH | Modifier partiellement une ressource |
-| DELETE | Supprimer une ressource |
+| Méthode | Utilisation                          |
+| ------- | ------------------------------------ |
+| GET     | Récupérer des données                |
+| POST    | Créer une ressource                  |
+| PUT     | Remplacer une ressource              |
+| PATCH   | Modifier partiellement une ressource |
+| DELETE  | Supprimer une ressource              |
 
 ## 2.2 Préfixe de version
 
@@ -3402,22 +3401,22 @@ Exemple :
 
 Paramètres :
 
-| Paramètre | Type | Valeur |
-|---|---|---|
-| page | Integer | 1 par défaut |
-| per_page | Integer | 20 par défaut |
-| per_page maximum | Integer | 100 |
+| Paramètre        | Type    | Valeur        |
+| ---------------- | ------- | ------------- |
+| page             | Integer | 1 par défaut  |
+| per_page         | Integer | 20 par défaut |
+| per_page maximum | Integer | 100           |
 
 Réponse :
 
 {
-  "data": [],
-  "meta": {
-    "current_page": 1,
-    "per_page": 20,
-    "total": 150,
-    "last_page": 8
-  }
+"data": [],
+"meta": {
+"current_page": 1,
+"per_page": 20,
+"total": 150,
+"last_page": 8
+}
 }
 
 ## 2.7 Filtrage et recherche
@@ -3450,15 +3449,15 @@ Les tokens personnels peuvent être utilisés pour les intégrations autorisées
 
 ## 3.2 Middlewares globaux
 
-| Middleware | Fonction |
-|---|---|
-| `api` | Groupe des routes API |
-| `auth:sanctum` | Vérification de l'authentification |
-| `verified` | Vérification de l'adresse email |
-| `throttle` | Limitation du nombre de requêtes |
-| `tenant.resolve` | Identification du tenant |
-| `tenant.active` | Vérification de son statut |
-| `permission` | Vérification des autorisations |
+| Middleware       | Fonction                           |
+| ---------------- | ---------------------------------- |
+| `api`            | Groupe des routes API              |
+| `auth:sanctum`   | Vérification de l'authentification |
+| `verified`       | Vérification de l'adresse email    |
+| `throttle`       | Limitation du nombre de requêtes   |
+| `tenant.resolve` | Identification du tenant           |
+| `tenant.active`  | Vérification de son statut         |
+| `permission`     | Vérification des autorisations     |
 | `account.active` | Vérification du compte utilisateur |
 
 Les noms personnalisés sont des alias à enregistrer dans Laravel.
@@ -3511,13 +3510,13 @@ Les permissions réelles doivent correspondre au catalogue défini dans le docum
 ## 4.1 Réponse de succès
 
 {
-  "success": true,
-  "message": "Client récupéré avec succès.",
-  "data": {
-    "id": "uuid",
-    "name": "Jean Dupont",
-    "email": "jean@example.com"
-  }
+"success": true,
+"message": "Client récupéré avec succès.",
+"data": {
+"id": "uuid",
+"name": "Jean Dupont",
+"email": "jean@example.com"
+}
 }
 
 ## 4.2 Réponse de création
@@ -3525,12 +3524,12 @@ Les permissions réelles doivent correspondre au catalogue défini dans le docum
 Code HTTP : 201.
 
 {
-  "success": true,
-  "message": "Client créé avec succès.",
-  "data": {
-    "id": "uuid",
-    "name": "Jean Dupont"
-  }
+"success": true,
+"message": "Client créé avec succès.",
+"data": {
+"id": "uuid",
+"name": "Jean Dupont"
+}
 }
 
 ## 4.3 Réponse d'erreur de validation
@@ -3538,16 +3537,16 @@ Code HTTP : 201.
 Code HTTP : 422.
 
 {
-  "success": false,
-  "message": "Les données fournies sont invalides.",
-  "errors": {
-    "email": [
-      "Cette adresse email est déjà utilisée."
-    ],
-    "name": [
-      "Le nom est obligatoire."
-    ]
-  }
+"success": false,
+"message": "Les données fournies sont invalides.",
+"errors": {
+"email": [
+"Cette adresse email est déjà utilisée."
+],
+"name": [
+"Le nom est obligatoire."
+]
+}
 }
 
 ## 4.4 Réponse non authentifiée
@@ -3555,9 +3554,9 @@ Code HTTP : 422.
 Code HTTP : 401.
 
 {
-  "success": false,
-  "message": "Authentification requise.",
-  "code": "UNAUTHENTICATED"
+"success": false,
+"message": "Authentification requise.",
+"code": "UNAUTHENTICATED"
 }
 
 ## 4.5 Réponse interdite
@@ -3565,9 +3564,9 @@ Code HTTP : 401.
 Code HTTP : 403.
 
 {
-  "success": false,
-  "message": "Vous ne disposez pas des permissions nécessaires.",
-  "code": "FORBIDDEN"
+"success": false,
+"message": "Vous ne disposez pas des permissions nécessaires.",
+"code": "FORBIDDEN"
 }
 
 ## 4.6 Ressource introuvable
@@ -3575,9 +3574,9 @@ Code HTTP : 403.
 Code HTTP : 404.
 
 {
-  "success": false,
-  "message": "Ressource introuvable.",
-  "code": "RESOURCE_NOT_FOUND"
+"success": false,
+"message": "Ressource introuvable.",
+"code": "RESOURCE_NOT_FOUND"
 }
 
 ## 4.7 Erreur serveur
@@ -3585,9 +3584,9 @@ Code HTTP : 404.
 Code HTTP : 500.
 
 {
-  "success": false,
-  "message": "Une erreur interne est survenue.",
-  "code": "INTERNAL_SERVER_ERROR"
+"success": false,
+"message": "Une erreur interne est survenue.",
+"code": "INTERNAL_SERVER_ERROR"
 }
 
 Les messages d'erreur internes, traces d'exécution et informations sensibles ne doivent jamais être exposés en production.
@@ -3610,10 +3609,10 @@ Objectif : créer un compte utilisateur.
 Données :
 
 {
-  "name": "Jean Dupont",
-  "email": "jean@example.com",
-  "password": "StrongPassword123",
-  "password_confirmation": "StrongPassword123"
+"name": "Jean Dupont",
+"email": "jean@example.com",
+"password": "StrongPassword123",
+"password_confirmation": "StrongPassword123"
 }
 
 Validations :
@@ -3639,8 +3638,8 @@ Réponse : 201.
 Données :
 
 {
-  "email": "jean@example.com",
-  "password": "StrongPassword123"
+"email": "jean@example.com",
+"password": "StrongPassword123"
 }
 
 Validations :
@@ -3706,7 +3705,7 @@ Réponse : 200.
 Données :
 
 {
-  "email": "jean@example.com"
+"email": "jean@example.com"
 }
 
 Validation :
@@ -3724,10 +3723,10 @@ Réponse : 200.
 Données :
 
 {
-  "email": "jean@example.com",
-  "token": "RESET_TOKEN",
-  "password": "NewStrongPassword123",
-  "password_confirmation": "NewStrongPassword123"
+"email": "jean@example.com",
+"token": "RESET_TOKEN",
+"password": "NewStrongPassword123",
+"password_confirmation": "NewStrongPassword123"
 }
 
 Réponse : 200.
@@ -3768,10 +3767,10 @@ Permissions :
 Données :
 
 {
-  "name": "Entreprise Exemple",
-  "slug": "entreprise-exemple",
-  "timezone": "Africa/Porto-Novo",
-  "currency": "XOF"
+"name": "Entreprise Exemple",
+"slug": "entreprise-exemple",
+"timezone": "Africa/Porto-Novo",
+"currency": "XOF"
 }
 
 Validations :
@@ -3805,9 +3804,9 @@ Permission : `organization.view`.
 Données possibles :
 
 {
-  "name": "Nouvelle Entreprise",
-  "timezone": "Africa/Porto-Novo",
-  "currency": "XOF"
+"name": "Nouvelle Entreprise",
+"timezone": "Africa/Porto-Novo",
+"currency": "XOF"
 }
 
 Permission : `organization.update`.
@@ -3863,8 +3862,8 @@ Permission : `users.view`.
 Données :
 
 {
-  "email": "collaborateur@example.com",
-  "role_id": "uuid"
+"email": "collaborateur@example.com",
+"role_id": "uuid"
 }
 
 Validations :
@@ -3889,7 +3888,7 @@ Permission : `users.invite`.
 Données :
 
 {
-  "role_id": "uuid"
+"role_id": "uuid"
 }
 
 Permission : `users.manage_roles`.
@@ -3907,7 +3906,7 @@ Restrictions :
 Données :
 
 {
-  "status": "inactive"
+"status": "inactive"
 }
 
 Permission : `users.manage`.
@@ -3951,13 +3950,13 @@ Permission : `clients.view`.
 Données :
 
 {
-  "first_name": "Jean",
-  "last_name": "Dupont",
-  "email": "jean@example.com",
-  "phone": "+22990000000",
-  "company_name": null,
-  "address": "Porto-Novo",
-  "notes": "Client professionnel"
+"first_name": "Jean",
+"last_name": "Dupont",
+"email": "jean@example.com",
+"phone": "+22990000000",
+"company_name": null,
+"address": "Porto-Novo",
+"notes": "Client professionnel"
 }
 
 Validations :
@@ -4053,11 +4052,11 @@ Permission : `services.view`.
 Données :
 
 {
-  "name": "Consultation",
-  "description": "Service de consultation",
-  "price": 15000,
-  "duration_minutes": 60,
-  "status": "active"
+"name": "Consultation",
+"description": "Service de consultation",
+"price": 15000,
+"duration_minutes": 60,
+"status": "active"
 }
 
 Validations :
@@ -4127,12 +4126,12 @@ Permission : `appointments.view`.
 Données :
 
 {
-  "client_id": "uuid",
-  "service_id": "uuid",
-  "assigned_user_id": "uuid",
-  "start_at": "2026-12-15T09:00:00Z",
-  "end_at": "2026-12-15T10:00:00Z",
-  "notes": "Première consultation"
+"client_id": "uuid",
+"service_id": "uuid",
+"assigned_user_id": "uuid",
+"start_at": "2026-12-15T09:00:00Z",
+"end_at": "2026-12-15T10:00:00Z",
+"notes": "Première consultation"
 }
 
 Validations :
@@ -4194,7 +4193,7 @@ Permission : `appointments.confirm`.
 Données :
 
 {
-  "reason": "Demande du client"
+"reason": "Demande du client"
 }
 
 Permission : `appointments.cancel`.
@@ -4245,10 +4244,10 @@ Permission : `availability.view`.
 Données :
 
 {
-  "user_id": "uuid",
-  "day_of_week": 1,
-  "start_time": "09:00",
-  "end_time": "17:00"
+"user_id": "uuid",
+"day_of_week": 1,
+"start_time": "09:00",
+"end_time": "17:00"
 }
 
 Validations :
@@ -4301,17 +4300,17 @@ Permission : `quotes.view`.
 Données :
 
 {
-  "client_id": "uuid",
-  "valid_until": "2026-12-31",
-  "notes": "Devis de prestation",
-  "items": [
-    {
-      "description": "Prestation principale",
-      "quantity": 2,
-      "unit_price": 15000,
-      "tax_rate": 18
-    }
-  ]
+"client_id": "uuid",
+"valid_until": "2026-12-31",
+"notes": "Devis de prestation",
+"items": [
+{
+"description": "Prestation principale",
+"quantity": 2,
+"unit_price": 15000,
+"tax_rate": 18
+}
+]
 }
 
 Validations :
@@ -4369,7 +4368,7 @@ Permission : `quotes.accept`.
 Données :
 
 {
-  "reason": "Prestation non retenue"
+"reason": "Prestation non retenue"
 }
 
 Permission : `quotes.reject`.
@@ -4422,17 +4421,17 @@ Permission : `invoices.view`.
 Données :
 
 {
-  "client_id": "uuid",
-  "due_date": "2026-12-31",
-  "notes": "Facture de prestation",
-  "items": [
-    {
-      "description": "Prestation",
-      "quantity": 1,
-      "unit_price": 25000,
-      "tax_rate": 18
-    }
-  ]
+"client_id": "uuid",
+"due_date": "2026-12-31",
+"notes": "Facture de prestation",
+"items": [
+{
+"description": "Prestation",
+"quantity": 1,
+"unit_price": 25000,
+"tax_rate": 18
+}
+]
 }
 
 Validations :
@@ -4499,7 +4498,7 @@ Permission : `invoices.send`.
 Données :
 
 {
-  "reason": "Erreur de facturation"
+"reason": "Erreur de facturation"
 }
 
 Permission : `invoices.cancel`.
@@ -4547,11 +4546,11 @@ Permission : `payments.view`.
 Données :
 
 {
-  "invoice_id": "uuid",
-  "amount": 25000,
-  "method": "bank_transfer",
-  "reference": "PAY-001",
-  "paid_at": "2026-12-10T10:00:00Z"
+"invoice_id": "uuid",
+"amount": 25000,
+"method": "bank_transfer",
+"reference": "PAY-001",
+"paid_at": "2026-12-10T10:00:00Z"
 }
 
 Validations :
@@ -4588,8 +4587,8 @@ Permission : `payments.view`.
 Données :
 
 {
-  "amount": 10000,
-  "reason": "Remboursement partiel"
+"amount": 10000,
+"reason": "Remboursement partiel"
 }
 
 Permission : `payments.refund`.
@@ -4611,13 +4610,13 @@ Permission : `dashboard.view`.
 Données retournées :
 
 {
-  "data": {
-    "clients_count": 120,
-    "appointments_count": 45,
-    "invoices_count": 32,
-    "revenue": 850000,
-    "pending_payments": 120000
-  }
+"data": {
+"clients_count": 120,
+"appointments_count": 45,
+"invoices_count": 32,
+"revenue": 850000,
+"pending_payments": 120000
+}
 }
 
 Les valeurs sont des exemples de structure, pas des données réelles.
@@ -4678,9 +4677,9 @@ Permission : utilisateur authentifié.
 Réponse :
 
 {
-  "data": {
-    "unread_count": 5
-  }
+"data": {
+"unread_count": 5
+}
 }
 
 ## 16.3 Marquer une notification comme lue
@@ -4722,9 +4721,9 @@ Permission : `settings.view`.
 Données possibles :
 
 {
-  "timezone": "Africa/Porto-Novo",
-  "currency": "XOF",
-  "language": "fr"
+"timezone": "Africa/Porto-Novo",
+"currency": "XOF",
+"language": "fr"
 }
 
 Permission : `settings.manage`.
@@ -4742,8 +4741,8 @@ Permission : utilisateur authentifié.
 Données possibles :
 
 {
-  "language": "fr",
-  "timezone": "Africa/Porto-Novo"
+"language": "fr",
+"timezone": "Africa/Porto-Novo"
 }
 
 Permission : utilisateur authentifié.
@@ -4828,24 +4827,24 @@ Les entrées d'audit ne peuvent pas être modifiées ou supprimées par les util
 
 # 20. CODES HTTP
 
-| Code | Signification |
-|---|---|
-| 200 | Succès |
-| 201 | Ressource créée |
-| 202 | Traitement accepté |
-| 204 | Succès sans contenu |
-| 400 | Requête incorrecte |
-| 401 | Non authentifié |
-| 403 | Accès interdit |
-| 404 | Ressource introuvable |
-| 405 | Méthode non autorisée |
-| 409 | Conflit |
-| 413 | Fichier trop volumineux |
-| 415 | Type de contenu non accepté |
-| 422 | Erreur de validation |
-| 429 | Trop de requêtes |
-| 500 | Erreur interne |
-| 503 | Service indisponible |
+| Code | Signification               |
+| ---- | --------------------------- |
+| 200  | Succès                      |
+| 201  | Ressource créée             |
+| 202  | Traitement accepté          |
+| 204  | Succès sans contenu         |
+| 400  | Requête incorrecte          |
+| 401  | Non authentifié             |
+| 403  | Accès interdit              |
+| 404  | Ressource introuvable       |
+| 405  | Méthode non autorisée       |
+| 409  | Conflit                     |
+| 413  | Fichier trop volumineux     |
+| 415  | Type de contenu non accepté |
+| 422  | Erreur de validation        |
+| 429  | Trop de requêtes            |
+| 500  | Erreur interne              |
+| 503  | Service indisponible        |
 
 # 21. GESTION DES CONFLITS ET ERREURS MÉTIER
 
@@ -4858,9 +4857,9 @@ Exemples :
 Code : 409.
 
 {
-  "success": false,
-  "message": "Ce créneau n'est plus disponible.",
-  "code": "APPOINTMENT_SLOT_UNAVAILABLE"
+"success": false,
+"message": "Ce créneau n'est plus disponible.",
+"code": "APPOINTMENT_SLOT_UNAVAILABLE"
 }
 
 **Facture déjà payée**
@@ -4868,9 +4867,9 @@ Code : 409.
 Code : 409.
 
 {
-  "success": false,
-  "message": "Cette facture est déjà réglée.",
-  "code": "INVOICE_ALREADY_PAID"
+"success": false,
+"message": "Cette facture est déjà réglée.",
+"code": "INVOICE_ALREADY_PAID"
 }
 
 **Devis déjà accepté**
@@ -4878,9 +4877,9 @@ Code : 409.
 Code : 409.
 
 {
-  "success": false,
-  "message": "Ce devis ne peut plus être modifié.",
-  "code": "QUOTE_ALREADY_ACCEPTED"
+"success": false,
+"message": "Ce devis ne peut plus être modifié.",
+"code": "QUOTE_ALREADY_ACCEPTED"
 }
 
 **Organisation suspendue**
@@ -4888,9 +4887,9 @@ Code : 409.
 Code : 403.
 
 {
-  "success": false,
-  "message": "Cette organisation est suspendue.",
-  "code": "ORGANIZATION_SUSPENDED"
+"success": false,
+"message": "Cette organisation est suspendue.",
+"code": "ORGANIZATION_SUSPENDED"
 }
 
 # 22. SÉCURITÉ DES REQUÊTES
@@ -4901,13 +4900,13 @@ Les limites doivent être configurées par catégorie.
 
 Exemples de politiques initiales :
 
-| Catégorie | Limite indicative |
-|---|---|
-| Connexion | 5 tentatives/minute |
-| Inscription | 5 requêtes/minute |
-| Réinitialisation | 3 requêtes/minute |
+| Catégorie        | Limite indicative   |
+| ---------------- | ------------------- |
+| Connexion        | 5 tentatives/minute |
+| Inscription      | 5 requêtes/minute   |
+| Réinitialisation | 3 requêtes/minute   |
 | API authentifiée | 120 requêtes/minute |
-| Upload | 20 requêtes/minute |
+| Upload           | 20 requêtes/minute  |
 
 Ces limites sont configurables selon la charge réelle et les risques.
 
@@ -5004,24 +5003,24 @@ Les mécanismes de synchronisation doivent utiliser des curseurs sécurisés, un
 Organisation indicative du backend :
 
 app/
-  Http/
-    Controllers/
-      Api/
-        V1/
-          Auth/
-          Organization/
-          User/
-          Client/
-          Service/
-          Appointment/
-          Quote/
-          Invoice/
-          Payment/
-          Dashboard/
-          Notification/
-          Setting/
-          File/
-          Audit/
+Http/
+Controllers/
+Api/
+V1/
+Auth/
+Organization/
+User/
+Client/
+Service/
+Appointment/
+Quote/
+Invoice/
+Payment/
+Dashboard/
+Notification/
+Setting/
+File/
+Audit/
 
     Requests/
       Api/
@@ -5031,24 +5030,24 @@ app/
       Api/
         V1/
 
-  Models/
+Models/
 
-  Policies/
+Policies/
 
-  Services/
+Services/
 
-  Actions/
+Actions/
 
-  Jobs/
+Jobs/
 
-  Events/
+Events/
 
-  Listeners/
+Listeners/
 
-  Exceptions/
+Exceptions/
 
 routes/
-  api.php
+api.php
 
 ## 25.1 Controllers
 
@@ -5185,87 +5184,87 @@ Les opérations critiques doivent être testées lorsque plusieurs utilisateurs 
 
 # 29. TABLEAU RÉCAPITULATIF DES ENDPOINTS
 
-| Module | Méthode | Endpoint |
-|---|---|---|
-| Auth | POST | /auth/register |
-| Auth | POST | /auth/login |
-| Auth | GET | /auth/me |
-| Auth | POST | /auth/logout |
-| Auth | POST | /auth/forgot-password |
-| Auth | POST | /auth/reset-password |
-| Organisations | GET | /organizations |
-| Organisations | POST | /organizations |
-| Organisations | GET | /organizations/{id} |
-| Organisations | PATCH | /organizations/{id} |
-| Organisations | POST | /organizations/{id}/switch |
-| Utilisateurs | GET | /users |
-| Utilisateurs | GET | /users/{id} |
-| Utilisateurs | POST | /users/invitations |
-| Utilisateurs | PATCH | /users/{id}/role |
-| Utilisateurs | PATCH | /users/{id}/status |
-| Utilisateurs | DELETE | /users/{id} |
-| Clients | GET | /clients |
-| Clients | POST | /clients |
-| Clients | GET | /clients/{id} |
-| Clients | PUT | /clients/{id} |
-| Clients | PATCH | /clients/{id} |
-| Clients | DELETE | /clients/{id} |
-| Services | GET | /services |
-| Services | POST | /services |
-| Services | GET | /services/{id} |
-| Services | PATCH | /services/{id} |
-| Services | DELETE | /services/{id} |
-| Rendez-vous | GET | /appointments |
-| Rendez-vous | POST | /appointments |
-| Rendez-vous | GET | /appointments/{id} |
-| Rendez-vous | PATCH | /appointments/{id} |
-| Rendez-vous | POST | /appointments/{id}/confirm |
-| Rendez-vous | POST | /appointments/{id}/cancel |
-| Rendez-vous | POST | /appointments/{id}/complete |
-| Disponibilités | GET | /availability |
-| Disponibilités | POST | /availability |
-| Disponibilités | PATCH | /availability/{id} |
-| Disponibilités | DELETE | /availability/{id} |
-| Devis | GET | /quotes |
-| Devis | POST | /quotes |
-| Devis | GET | /quotes/{id} |
-| Devis | PATCH | /quotes/{id} |
-| Devis | POST | /quotes/{id}/send |
-| Devis | POST | /quotes/{id}/accept |
-| Devis | POST | /quotes/{id}/reject |
-| Devis | POST | /quotes/{id}/convert-to-invoice |
-| Factures | GET | /invoices |
-| Factures | POST | /invoices |
-| Factures | GET | /invoices/{id} |
-| Factures | PATCH | /invoices/{id} |
-| Factures | POST | /invoices/{id}/issue |
-| Factures | POST | /invoices/{id}/send |
-| Factures | POST | /invoices/{id}/cancel |
-| Factures | GET | /invoices/{id}/pdf |
-| Paiements | GET | /payments |
-| Paiements | POST | /payments |
-| Paiements | GET | /payments/{id} |
-| Paiements | POST | /payments/{id}/refund |
-| Dashboard | GET | /dashboard/overview |
-| Dashboard | GET | /dashboard/recent-activity |
-| Dashboard | GET | /dashboard/financial-statistics |
-| Dashboard | GET | /dashboard/appointment-statistics |
-| Notifications | GET | /notifications |
-| Notifications | GET | /notifications/unread-count |
-| Notifications | PATCH | /notifications/{id}/read |
-| Notifications | POST | /notifications/read-all |
-| Notifications | DELETE | /notifications/{id} |
-| Paramètres | GET | /settings/organization |
-| Paramètres | PATCH | /settings/organization |
-| Paramètres | GET | /settings/profile |
-| Paramètres | PATCH | /settings/profile |
-| Fichiers | POST | /files |
-| Fichiers | GET | /files/{id}/download |
-| Fichiers | DELETE | /files/{id} |
-| Audit | GET | /audit-logs |
-| Audit | GET | /audit-logs/{id} |
-| Synchronisation | GET | /sync/pull |
-| Synchronisation | POST | /sync/push |
+| Module          | Méthode | Endpoint                          |
+| --------------- | ------- | --------------------------------- |
+| Auth            | POST    | /auth/register                    |
+| Auth            | POST    | /auth/login                       |
+| Auth            | GET     | /auth/me                          |
+| Auth            | POST    | /auth/logout                      |
+| Auth            | POST    | /auth/forgot-password             |
+| Auth            | POST    | /auth/reset-password              |
+| Organisations   | GET     | /organizations                    |
+| Organisations   | POST    | /organizations                    |
+| Organisations   | GET     | /organizations/{id}               |
+| Organisations   | PATCH   | /organizations/{id}               |
+| Organisations   | POST    | /organizations/{id}/switch        |
+| Utilisateurs    | GET     | /users                            |
+| Utilisateurs    | GET     | /users/{id}                       |
+| Utilisateurs    | POST    | /users/invitations                |
+| Utilisateurs    | PATCH   | /users/{id}/role                  |
+| Utilisateurs    | PATCH   | /users/{id}/status                |
+| Utilisateurs    | DELETE  | /users/{id}                       |
+| Clients         | GET     | /clients                          |
+| Clients         | POST    | /clients                          |
+| Clients         | GET     | /clients/{id}                     |
+| Clients         | PUT     | /clients/{id}                     |
+| Clients         | PATCH   | /clients/{id}                     |
+| Clients         | DELETE  | /clients/{id}                     |
+| Services        | GET     | /services                         |
+| Services        | POST    | /services                         |
+| Services        | GET     | /services/{id}                    |
+| Services        | PATCH   | /services/{id}                    |
+| Services        | DELETE  | /services/{id}                    |
+| Rendez-vous     | GET     | /appointments                     |
+| Rendez-vous     | POST    | /appointments                     |
+| Rendez-vous     | GET     | /appointments/{id}                |
+| Rendez-vous     | PATCH   | /appointments/{id}                |
+| Rendez-vous     | POST    | /appointments/{id}/confirm        |
+| Rendez-vous     | POST    | /appointments/{id}/cancel         |
+| Rendez-vous     | POST    | /appointments/{id}/complete       |
+| Disponibilités  | GET     | /availability                     |
+| Disponibilités  | POST    | /availability                     |
+| Disponibilités  | PATCH   | /availability/{id}                |
+| Disponibilités  | DELETE  | /availability/{id}                |
+| Devis           | GET     | /quotes                           |
+| Devis           | POST    | /quotes                           |
+| Devis           | GET     | /quotes/{id}                      |
+| Devis           | PATCH   | /quotes/{id}                      |
+| Devis           | POST    | /quotes/{id}/send                 |
+| Devis           | POST    | /quotes/{id}/accept               |
+| Devis           | POST    | /quotes/{id}/reject               |
+| Devis           | POST    | /quotes/{id}/convert-to-invoice   |
+| Factures        | GET     | /invoices                         |
+| Factures        | POST    | /invoices                         |
+| Factures        | GET     | /invoices/{id}                    |
+| Factures        | PATCH   | /invoices/{id}                    |
+| Factures        | POST    | /invoices/{id}/issue              |
+| Factures        | POST    | /invoices/{id}/send               |
+| Factures        | POST    | /invoices/{id}/cancel             |
+| Factures        | GET     | /invoices/{id}/pdf                |
+| Paiements       | GET     | /payments                         |
+| Paiements       | POST    | /payments                         |
+| Paiements       | GET     | /payments/{id}                    |
+| Paiements       | POST    | /payments/{id}/refund             |
+| Dashboard       | GET     | /dashboard/overview               |
+| Dashboard       | GET     | /dashboard/recent-activity        |
+| Dashboard       | GET     | /dashboard/financial-statistics   |
+| Dashboard       | GET     | /dashboard/appointment-statistics |
+| Notifications   | GET     | /notifications                    |
+| Notifications   | GET     | /notifications/unread-count       |
+| Notifications   | PATCH   | /notifications/{id}/read          |
+| Notifications   | POST    | /notifications/read-all           |
+| Notifications   | DELETE  | /notifications/{id}               |
+| Paramètres      | GET     | /settings/organization            |
+| Paramètres      | PATCH   | /settings/organization            |
+| Paramètres      | GET     | /settings/profile                 |
+| Paramètres      | PATCH   | /settings/profile                 |
+| Fichiers        | POST    | /files                            |
+| Fichiers        | GET     | /files/{id}/download              |
+| Fichiers        | DELETE  | /files/{id}                       |
+| Audit           | GET     | /audit-logs                       |
+| Audit           | GET     | /audit-logs/{id}                  |
+| Synchronisation | GET     | /sync/pull                        |
+| Synchronisation | POST    | /sync/push                        |
 
 # 30. RÈGLES DE VALIDATION FINALE
 
@@ -5322,8 +5321,8 @@ Ce document définira précisément le comportement interne de ServiceFlow :
 
 **C'est une étape essentielle : connaître les routes API ne suffit pas, il faut également définir exactement ce que chaque action doit faire.**
 
-
 # DOCUMENT 11 — BUSINESS_LOGIC_AND_WORKFLOWS
+
 ## ServiceFlow — Spécifications fonctionnelles et règles métier
 
 **Version :** 1.0  
@@ -5340,6 +5339,7 @@ Ce document définira précisément le comportement interne de ServiceFlow :
 Ce document définit le fonctionnement interne de ServiceFlow.
 
 Les documents précédents décrivent notamment :
+
 - L'architecture technique.
 - La structure de la base de données.
 - Les rôles et permissions.
@@ -5350,6 +5350,7 @@ Le présent document complète ces spécifications en définissant ce qui doit r
 Exemple :
 
 Lorsqu'un utilisateur confirme un rendez-vous, ServiceFlow doit :
+
 1. Vérifier ses permissions.
 2. Vérifier que le rendez-vous existe dans son entreprise.
 3. Vérifier que le rendez-vous peut être confirmé.
@@ -5380,22 +5381,22 @@ Toutes les règles métier doivent respecter les principes suivants :
 
 ServiceFlow est organisé autour des modules suivants :
 
-| Module | Responsabilité |
-|---|---|
-| Gestion des entreprises | Gestion des espaces professionnels |
-| Utilisateurs | Gestion des comptes |
-| Équipe | Gestion des employés |
-| Clients | Gestion des clients |
-| Services | Catalogue des prestations |
-| Rendez-vous | Planification et suivi |
-| Devis | Création et validation des propositions commerciales |
-| Factures | Gestion de la facturation |
-| Paiements | Encaissements et remboursements |
-| Dépenses | Suivi des dépenses professionnelles |
-| Notifications | Communication avec les utilisateurs |
-| Rapports | Indicateurs et statistiques |
-| Abonnements | Gestion commerciale du SaaS |
-| Paramètres | Configuration de chaque entreprise |
+| Module                  | Responsabilité                                       |
+| ----------------------- | ---------------------------------------------------- |
+| Gestion des entreprises | Gestion des espaces professionnels                   |
+| Utilisateurs            | Gestion des comptes                                  |
+| Équipe                  | Gestion des employés                                 |
+| Clients                 | Gestion des clients                                  |
+| Services                | Catalogue des prestations                            |
+| Rendez-vous             | Planification et suivi                               |
+| Devis                   | Création et validation des propositions commerciales |
+| Factures                | Gestion de la facturation                            |
+| Paiements               | Encaissements et remboursements                      |
+| Dépenses                | Suivi des dépenses professionnelles                  |
+| Notifications           | Communication avec les utilisateurs                  |
+| Rapports                | Indicateurs et statistiques                          |
+| Abonnements             | Gestion commerciale du SaaS                          |
+| Paramètres              | Configuration de chaque entreprise                   |
 
 ## 2.1 Architecture des traitements métier
 
@@ -5443,6 +5444,7 @@ L'entreprise doit disposer de son propre espace de données.
 Seuls les utilisateurs disposant des permissions appropriées peuvent modifier les informations de l'entreprise.
 
 Les modifications peuvent concerner :
+
 - Nom commercial.
 - Logo.
 - Adresse.
@@ -5460,6 +5462,7 @@ Chaque modification sensible doit être historisée.
 La désactivation d'une entreprise ne doit pas entraîner la suppression immédiate de ses données.
 
 Le système doit :
+
 - Désactiver l'accès des utilisateurs concernés.
 - Suspendre les automatisations non essentielles.
 - Empêcher la création de nouveaux rendez-vous.
@@ -5488,6 +5491,7 @@ Processus :
 7. Attendre son acceptation.
 
 Une invitation doit :
+
 - Être liée à une seule entreprise.
 - Posséder un jeton sécurisé.
 - Avoir une date d'expiration.
@@ -5510,6 +5514,7 @@ Lorsque le destinataire accepte :
 ## 4.3 Modification d'un membre
 
 Les administrateurs autorisés peuvent :
+
 - Modifier le rôle.
 - Modifier les permissions.
 - Modifier le statut.
@@ -5538,6 +5543,7 @@ Les rendez-vous futurs qui lui sont attribués doivent être identifiés pour r�
 Un client appartient obligatoirement à une entreprise.
 
 Informations possibles :
+
 - Nom.
 - Prénom.
 - Téléphone.
@@ -5549,6 +5555,7 @@ Informations possibles :
 Le système doit vérifier les doublons potentiels au sein de la même entreprise.
 
 La vérification peut utiliser :
+
 - L'adresse électronique.
 - Le numéro de téléphone.
 
@@ -5559,6 +5566,7 @@ Un doublon potentiel doit être signalé avant la création, sans fusion automat
 Les utilisateurs autorisés peuvent modifier les informations du client.
 
 La modification ne doit pas altérer :
+
 - Les factures historiques.
 - Les paiements déjà enregistrés.
 - Les rendez-vous terminés.
@@ -5571,6 +5579,7 @@ Les documents historiques doivent conserver un instantané des informations néc
 La suppression physique est interdite lorsqu'un client possède des documents comptables ou des opérations historiques qui doivent être conservés.
 
 Dans ce cas, le système doit privilégier :
+
 - L'archivage.
 - L'anonymisation lorsque légalement possible.
 - La conservation des documents obligatoires.
@@ -5599,6 +5608,7 @@ Toutes ces données doivent respecter les permissions et l'isolation multi-tenan
 Un service représente une prestation proposée par une entreprise.
 
 Chaque service peut contenir :
+
 - Nom.
 - Description.
 - Prix.
@@ -5617,6 +5627,7 @@ Lors de la création d'un rendez-vous ou d'un document commercial, les informati
 ## 6.3 Désactivation d'un service
 
 Un service désactivé :
+
 - N'apparaît plus dans les nouvelles réservations.
 - Ne peut plus être sélectionné pour un nouveau devis.
 - Reste visible dans les opérations historiques.
@@ -5635,15 +5646,15 @@ Il doit permettre de gérer les réservations, les disponibilités, les confirma
 
 Les statuts officiels sont :
 
-| Statut | Signification |
-|---|---|
-| `pending` | Rendez-vous en attente de confirmation |
-| `confirmed` | Rendez-vous confirmé |
-| `in_progress` | Prestation en cours |
-| `completed` | Prestation terminée |
-| `cancelled` | Rendez-vous annulé |
-| `no_show` | Client absent |
-| `rescheduled` | Rendez-vous déplacé |
+| Statut        | Signification                          |
+| ------------- | -------------------------------------- |
+| `pending`     | Rendez-vous en attente de confirmation |
+| `confirmed`   | Rendez-vous confirmé                   |
+| `in_progress` | Prestation en cours                    |
+| `completed`   | Prestation terminée                    |
+| `cancelled`   | Rendez-vous annulé                     |
+| `no_show`     | Client absent                          |
+| `rescheduled` | Rendez-vous déplacé                    |
 
 Le statut `rescheduled` doit être utilisé uniquement si l'application conserve le rendez-vous initial comme élément historique. Le nouveau créneau doit être représenté par un nouveau rendez-vous lié au précédent.
 
@@ -5691,6 +5702,7 @@ Après création :
 ## 7.3 Confirmation d'un rendez-vous
 
 Conditions :
+
 - Le rendez-vous existe.
 - Il appartient à l'entreprise.
 - Il possède un statut compatible avec la confirmation.
@@ -5712,6 +5724,7 @@ Une confirmation répétée ne doit pas créer de nouvelles notifications identi
 Le passage à `in_progress` signifie que la prestation commence.
 
 Le système doit :
+
 - Vérifier que le rendez-vous est confirmé.
 - Vérifier que le rendez-vous n'est pas annulé.
 - Vérifier les permissions.
@@ -5743,6 +5756,7 @@ Toute correction doit être autorisée, historisée et justifiée.
 L'annulation doit respecter les règles configurées par l'entreprise.
 
 Informations à conserver :
+
 - Motif.
 - Auteur de l'annulation.
 - Date.
@@ -5766,6 +5780,7 @@ Si un acompte a déjà été encaissé, le système ne doit pas rembourser autom
 Le statut `no_show` est utilisé lorsqu'un client ne se présente pas.
 
 Le système doit :
+
 - Enregistrer l'utilisateur ayant constaté l'absence.
 - Enregistrer la date de constatation.
 - Conserver le rendez-vous dans l'historique.
@@ -5793,20 +5808,20 @@ L'historique initial doit rester accessible.
 
 ## 7.9 Tableau des transitions autorisées
 
-| Statut initial | Statut final | Autorisé |
-|---|---|---|
-| pending | confirmed | Oui |
-| pending | cancelled | Oui |
-| confirmed | in_progress | Oui |
-| confirmed | cancelled | Oui |
-| confirmed | no_show | Oui |
-| confirmed | rescheduled | Oui |
-| in_progress | completed | Oui |
-| in_progress | cancelled | Selon permission exceptionnelle |
-| completed | cancelled | Non |
-| cancelled | confirmed | Non |
-| no_show | confirmed | Non |
-| rescheduled | confirmed | Non |
+| Statut initial | Statut final | Autorisé                        |
+| -------------- | ------------ | ------------------------------- |
+| pending        | confirmed    | Oui                             |
+| pending        | cancelled    | Oui                             |
+| confirmed      | in_progress  | Oui                             |
+| confirmed      | cancelled    | Oui                             |
+| confirmed      | no_show      | Oui                             |
+| confirmed      | rescheduled  | Oui                             |
+| in_progress    | completed    | Oui                             |
+| in_progress    | cancelled    | Selon permission exceptionnelle |
+| completed      | cancelled    | Non                             |
+| cancelled      | confirmed    | Non                             |
+| no_show        | confirmed    | Non                             |
+| rescheduled    | confirmed    | Non                             |
 
 Toute transition non prévue doit être refusée par la logique métier.
 
@@ -5817,6 +5832,7 @@ Toute transition non prévue doit être refusée par la logique métier.
 ## 8.1 Horaires professionnels
 
 Chaque entreprise peut définir :
+
 - Jours travaillés.
 - Heure d'ouverture.
 - Heure de fermeture.
@@ -5853,6 +5869,7 @@ En cas de deux demandes simultanées, une seule réservation incompatible doit �
 Toutes les dates doivent être manipulées de manière cohérente.
 
 Recommandation :
+
 - Stockage des instants en UTC.
 - Conservation du fuseau horaire de l'entreprise.
 - Conversion pour l'affichage.
@@ -5864,15 +5881,15 @@ Recommandation :
 
 ## 9.1 Statuts officiels
 
-| Statut | Signification |
-|---|---|
-| `draft` | Brouillon |
-| `sent` | Envoyé au client |
-| `viewed` | Consulté par le client |
-| `accepted` | Accepté |
-| `rejected` | Refusé |
-| `expired` | Expiré |
-| `cancelled` | Annulé |
+| Statut      | Signification          |
+| ----------- | ---------------------- |
+| `draft`     | Brouillon              |
+| `sent`      | Envoyé au client       |
+| `viewed`    | Consulté par le client |
+| `accepted`  | Accepté                |
+| `rejected`  | Refusé                 |
+| `expired`   | Expiré                 |
+| `cancelled` | Annulé                 |
 
 ## 9.2 Création d'un devis
 
@@ -5966,10 +5983,12 @@ Lorsqu'un client refuse un devis :
 Une tâche planifiée doit identifier les devis dont la date d'expiration est dépassée.
 
 Conditions :
+
 - Statut `sent` ou `viewed`.
 - Date d'expiration dépassée.
 
 Actions :
+
 - Modifier le statut en `expired`.
 - Enregistrer l'événement.
 - Notifier l'entreprise si configuré.
@@ -5983,6 +6002,7 @@ Un devis en brouillon peut être modifié.
 Un devis déjà envoyé ne doit pas être modifié silencieusement.
 
 Si une correction est nécessaire :
+
 - Créer une nouvelle version.
 - Conserver l'ancienne.
 - Invalider l'ancienne proposition si nécessaire.
@@ -5995,14 +6015,14 @@ Si une correction est nécessaire :
 
 ## 10.1 Statuts officiels
 
-| Statut | Signification |
-|---|---|
-| `draft` | Brouillon |
-| `issued` | Émise |
-| `partially_paid` | Partiellement payée |
-| `paid` | Entièrement payée |
-| `overdue` | En retard |
-| `cancelled` | Annulée selon procédure autorisée |
+| Statut           | Signification                     |
+| ---------------- | --------------------------------- |
+| `draft`          | Brouillon                         |
+| `issued`         | Émise                             |
+| `partially_paid` | Partiellement payée               |
+| `paid`           | Entièrement payée                 |
+| `overdue`        | En retard                         |
+| `cancelled`      | Annulée selon procédure autorisée |
 
 Une facture émise doit être traitée comme un document historique.
 
@@ -6046,6 +6066,7 @@ Une facture émise ne doit pas pouvoir être supprimée comme un simple brouillo
 ## 10.4 Échéances
 
 Une facture peut posséder :
+
 - Une date d'émission.
 - Une date d'échéance.
 - Des conditions de paiement.
@@ -6086,6 +6107,7 @@ Le statut doit être déterminé à partir des paiements valides et comptabilis�
 Une facture émise ne doit jamais être supprimée physiquement pour corriger une erreur.
 
 Selon les règles applicables, utiliser :
+
 - Une facture rectificative.
 - Un avoir.
 - Une procédure d'annulation autorisée.
@@ -6126,14 +6148,14 @@ Un paiement doit contenir :
 
 ## 11.3 Statuts des paiements
 
-| Statut | Signification |
-|---|---|
-| `pending` | En attente |
-| `processing` | En cours de traitement |
-| `completed` | Paiement confirmé |
-| `failed` | Échec |
-| `cancelled` | Annulé |
-| `refunded` | Remboursé intégralement |
+| Statut               | Signification           |
+| -------------------- | ----------------------- |
+| `pending`            | En attente              |
+| `processing`         | En cours de traitement  |
+| `completed`          | Paiement confirmé       |
+| `failed`             | Échec                   |
+| `cancelled`          | Annulé                  |
+| `refunded`           | Remboursé intégralement |
 | `partially_refunded` | Partiellement remboursé |
 
 ## 11.4 Confirmation d'un paiement
@@ -6168,6 +6190,7 @@ Les webhooks doivent pouvoir être reçus plusieurs fois sans provoquer plusieur
 Le remboursement doit être une opération distincte du paiement initial.
 
 Conditions :
+
 - Le paiement existe.
 - Le paiement a été confirmé.
 - Le montant remboursé ne dépasse pas le montant restant remboursable.
@@ -6201,6 +6224,7 @@ Si le prestataire refuse un remboursement :
 ## 11.8 Rapprochement financier
 
 Le système doit pouvoir identifier les écarts entre :
+
 - Paiements enregistrés.
 - Transactions du prestataire.
 - Remboursements.
@@ -6230,6 +6254,7 @@ Une dépense doit contenir :
 ## 12.2 Validation
 
 Une dépense peut être :
+
 - En brouillon.
 - En attente de validation.
 - Validée.
@@ -6260,6 +6285,7 @@ Ils doivent échanger des événements et maintenir une cohérence globale.
 ## 13.1 Rendez-vous → Clients
 
 Lorsqu'un rendez-vous est créé :
+
 - Associer le client.
 - Ajouter l'événement à son historique.
 - Mettre à jour les statistiques de fréquentation.
@@ -6267,6 +6293,7 @@ Lorsqu'un rendez-vous est créé :
 ## 13.2 Rendez-vous → Services
 
 Le rendez-vous conserve un instantané :
+
 - Nom du service.
 - Durée.
 - Prix.
@@ -6287,6 +6314,7 @@ Une même prestation ne doit pas être facturée deux fois par erreur.
 Un devis accepté peut être transformé en facture.
 
 Le système doit :
+
 - Reprendre les lignes.
 - Reprendre les montants.
 - Reprendre les informations client.
@@ -6298,6 +6326,7 @@ Plusieurs factures peuvent néanmoins être autorisées lorsque le processus mé
 ## 13.5 Factures → Paiements
 
 Lorsqu'un paiement est confirmé :
+
 - Mettre à jour le montant payé.
 - Recalculer le solde.
 - Actualiser le statut de la facture.
@@ -6316,6 +6345,7 @@ Les remboursements doivent être présentés séparément.
 L'abonnement détermine les limites d'utilisation.
 
 Il peut contrôler :
+
 - Nombre de membres.
 - Nombre de rendez-vous.
 - Nombre de clients.
@@ -6333,77 +6363,77 @@ ServiceFlow doit utiliser un système d'événements pour séparer les opératio
 
 ## 14.1 Événements des entreprises
 
-| Événement | Déclencheur |
-|---|---|
-| `company.created` | Création |
-| `company.updated` | Modification |
-| `company.suspended` | Suspension |
+| Événement           | Déclencheur  |
+| ------------------- | ------------ |
+| `company.created`   | Création     |
+| `company.updated`   | Modification |
+| `company.suspended` | Suspension   |
 | `company.activated` | Réactivation |
 
 ## 14.2 Événements des utilisateurs
 
-| Événement | Déclencheur |
-|---|---|
-| `user.invited` | Invitation |
-| `user.joined` | Acceptation |
-| `user.updated` | Modification |
-| `user.deactivated` | Désactivation |
+| Événement           | Déclencheur          |
+| ------------------- | -------------------- |
+| `user.invited`      | Invitation           |
+| `user.joined`       | Acceptation          |
+| `user.updated`      | Modification         |
+| `user.deactivated`  | Désactivation        |
 | `user.role_changed` | Modification du rôle |
 
 ## 14.3 Événements des clients
 
-| Événement | Déclencheur |
-|---|---|
-| `client.created` | Création |
-| `client.updated` | Modification |
-| `client.archived` | Archivage |
+| Événement         | Déclencheur  |
+| ----------------- | ------------ |
+| `client.created`  | Création     |
+| `client.updated`  | Modification |
+| `client.archived` | Archivage    |
 
 ## 14.4 Événements des rendez-vous
 
-| Événement | Déclencheur |
-|---|---|
-| `appointment.created` | Création |
-| `appointment.confirmed` | Confirmation |
-| `appointment.started` | Début |
-| `appointment.completed` | Fin |
-| `appointment.cancelled` | Annulation |
-| `appointment.rescheduled` | Déplacement |
-| `appointment.no_show` | Absence |
+| Événement                 | Déclencheur  |
+| ------------------------- | ------------ |
+| `appointment.created`     | Création     |
+| `appointment.confirmed`   | Confirmation |
+| `appointment.started`     | Début        |
+| `appointment.completed`   | Fin          |
+| `appointment.cancelled`   | Annulation   |
+| `appointment.rescheduled` | Déplacement  |
+| `appointment.no_show`     | Absence      |
 
 ## 14.5 Événements des devis
 
-| Événement | Déclencheur |
-|---|---|
-| `quote.created` | Création |
-| `quote.sent` | Envoi |
-| `quote.viewed` | Consultation |
-| `quote.accepted` | Acceptation |
-| `quote.rejected` | Refus |
-| `quote.expired` | Expiration |
-| `quote.cancelled` | Annulation |
+| Événement         | Déclencheur  |
+| ----------------- | ------------ |
+| `quote.created`   | Création     |
+| `quote.sent`      | Envoi        |
+| `quote.viewed`    | Consultation |
+| `quote.accepted`  | Acceptation  |
+| `quote.rejected`  | Refus        |
+| `quote.expired`   | Expiration   |
+| `quote.cancelled` | Annulation   |
 
 ## 14.6 Événements des factures
 
-| Événement | Déclencheur |
-|---|---|
-| `invoice.created` | Création |
-| `invoice.issued` | Émission |
-| `invoice.partially_paid` | Paiement partiel |
-| `invoice.paid` | Paiement intégral |
-| `invoice.overdue` | Retard |
-| `invoice.cancelled` | Annulation autorisée |
+| Événement                | Déclencheur          |
+| ------------------------ | -------------------- |
+| `invoice.created`        | Création             |
+| `invoice.issued`         | Émission             |
+| `invoice.partially_paid` | Paiement partiel     |
+| `invoice.paid`           | Paiement intégral    |
+| `invoice.overdue`        | Retard               |
+| `invoice.cancelled`      | Annulation autorisée |
 
 ## 14.7 Événements des paiements
 
-| Événement | Déclencheur |
-|---|---|
-| `payment.created` | Création |
-| `payment.processing` | Traitement |
-| `payment.completed` | Confirmation |
-| `payment.failed` | Échec |
-| `payment.refund_requested` | Demande de remboursement |
-| `payment.refunded` | Remboursement |
-| `payment.partially_refunded` | Remboursement partiel |
+| Événement                    | Déclencheur              |
+| ---------------------------- | ------------------------ |
+| `payment.created`            | Création                 |
+| `payment.processing`         | Traitement               |
+| `payment.completed`          | Confirmation             |
+| `payment.failed`             | Échec                    |
+| `payment.refund_requested`   | Demande de remboursement |
+| `payment.refunded`           | Remboursement            |
+| `payment.partially_refunded` | Remboursement partiel    |
 
 ---
 
@@ -6414,6 +6444,7 @@ ServiceFlow doit utiliser un système d'événements pour séparer les opératio
 Les notifications doivent informer les utilisateurs des événements importants.
 
 Elles peuvent être envoyées par :
+
 - Notification interne.
 - Email.
 - Notification push PWA.
@@ -6423,51 +6454,52 @@ La disponibilité de chaque canal doit être configurable.
 
 ## 15.2 Notifications liées aux rendez-vous
 
-| Événement | Destinataire | Notification |
-|---|---|---|
-| Rendez-vous créé | Employé | Nouveau rendez-vous |
-| Rendez-vous créé | Client | Confirmation de réception |
-| Rendez-vous confirmé | Client | Confirmation |
-| Rendez-vous déplacé | Client | Nouveau créneau |
-| Rendez-vous annulé | Client et employé | Annulation |
-| Rappel programmé | Client | Rappel |
-| Rendez-vous terminé | Client | Demande d'avis éventuelle |
+| Événement            | Destinataire      | Notification              |
+| -------------------- | ----------------- | ------------------------- |
+| Rendez-vous créé     | Employé           | Nouveau rendez-vous       |
+| Rendez-vous créé     | Client            | Confirmation de réception |
+| Rendez-vous confirmé | Client            | Confirmation              |
+| Rendez-vous déplacé  | Client            | Nouveau créneau           |
+| Rendez-vous annulé   | Client et employé | Annulation                |
+| Rappel programmé     | Client            | Rappel                    |
+| Rendez-vous terminé  | Client            | Demande d'avis éventuelle |
 
 ## 15.3 Notifications liées aux devis
 
-| Événement | Destinataire |
-|---|---|
-| Devis créé | Employé responsable |
-| Devis envoyé | Client |
-| Devis consulté | Entreprise |
-| Devis accepté | Entreprise |
-| Devis refusé | Entreprise |
-| Devis expiré | Entreprise |
+| Événement      | Destinataire        |
+| -------------- | ------------------- |
+| Devis créé     | Employé responsable |
+| Devis envoyé   | Client              |
+| Devis consulté | Entreprise          |
+| Devis accepté  | Entreprise          |
+| Devis refusé   | Entreprise          |
+| Devis expiré   | Entreprise          |
 
 ## 15.4 Notifications liées aux factures
 
-| Événement | Destinataire |
-|---|---|
-| Facture émise | Client |
-| Paiement reçu | Entreprise et client |
-| Facture bientôt échue | Entreprise |
-| Facture en retard | Entreprise |
-| Facture payée | Entreprise et client |
+| Événement             | Destinataire         |
+| --------------------- | -------------------- |
+| Facture émise         | Client               |
+| Paiement reçu         | Entreprise et client |
+| Facture bientôt échue | Entreprise           |
+| Facture en retard     | Entreprise           |
+| Facture payée         | Entreprise et client |
 
 ## 15.5 Notifications liées aux abonnements
 
-| Événement | Destinataire |
-|---|---|
-| Abonnement activé | Propriétaire |
+| Événement                      | Destinataire |
+| ------------------------------ | ------------ |
+| Abonnement activé              | Propriétaire |
 | Paiement d'abonnement confirmé | Propriétaire |
-| Paiement échoué | Propriétaire |
-| Renouvellement prochain | Propriétaire |
-| Abonnement suspendu | Propriétaire |
-| Abonnement expiré | Propriétaire |
+| Paiement échoué                | Propriétaire |
+| Renouvellement prochain        | Propriétaire |
+| Abonnement suspendu            | Propriétaire |
+| Abonnement expiré              | Propriétaire |
 
 ## 15.6 Gestion des échecs
 
 Si une notification échoue :
+
 - Enregistrer l'échec.
 - Conserver le message.
 - Identifier le canal concerné.
@@ -6490,11 +6522,11 @@ L'entreprise doit pouvoir configurer les rappels.
 
 Exemple de configuration :
 
-| Moment | Action |
-|---|---|
-| 24 heures avant | Premier rappel |
-| 2 heures avant | Deuxième rappel |
-| À la création | Notification de réservation |
+| Moment          | Action                      |
+| --------------- | --------------------------- |
+| 24 heures avant | Premier rappel              |
+| 2 heures avant  | Deuxième rappel             |
+| À la création   | Notification de réservation |
 
 Règles :
 
@@ -6511,6 +6543,7 @@ Une tâche planifiée doit rechercher les devis arrivés à expiration.
 Fréquence recommandée : toutes les heures.
 
 Actions :
+
 1. Identifier les devis concernés.
 2. Vérifier leur statut.
 3. Vérifier leur date d'expiration.
@@ -6527,6 +6560,7 @@ Une tâche quotidienne doit rechercher les factures dont :
 - Le statut n'est pas annulé.
 
 Le système doit :
+
 - Actualiser le statut.
 - Enregistrer le changement.
 - Déclencher les notifications.
@@ -6539,6 +6573,7 @@ Une facture partiellement payée peut devenir en retard si son solde restant n'e
 Le système doit surveiller les dates de renouvellement.
 
 Avant chaque renouvellement :
+
 1. Vérifier l'existence de l'abonnement.
 2. Vérifier son statut.
 3. Vérifier les informations de paiement.
@@ -6551,6 +6586,7 @@ Avant chaque renouvellement :
 ## 16.5 Nettoyage technique
 
 Des tâches périodiques peuvent gérer :
+
 - Invitations expirées.
 - Jetons expirés.
 - Notifications obsolètes.
@@ -6565,6 +6601,7 @@ Attention : le nettoyage technique ne doit jamais supprimer des documents compta
 Une tâche périodique doit identifier les transactions qui restent dans un état intermédiaire.
 
 Exemples :
+
 - Paiement `pending` depuis trop longtemps.
 - Paiement `processing` sans confirmation.
 - Remboursement en attente.
@@ -6583,6 +6620,7 @@ Ce module contrôle l'accès commercial aux fonctionnalités de ServiceFlow.
 Chaque entreprise possède un abonnement indépendant.
 
 L'abonnement détermine :
+
 - Les fonctionnalités accessibles.
 - Les limites d'utilisation.
 - La période de facturation.
@@ -6593,14 +6631,14 @@ Le propriétaire de l'entreprise est responsable de la gestion de l'abonnement.
 
 ## 17.2 Statuts des abonnements
 
-| Statut | Description |
-|---|---|
-| `trialing` | Période d'essai |
-| `active` | Abonnement actif |
-| `past_due` | Paiement en retard |
-| `suspended` | Accès suspendu |
-| `cancelled` | Abonnement annulé |
-| `expired` | Abonnement expiré |
+| Statut      | Description        |
+| ----------- | ------------------ |
+| `trialing`  | Période d'essai    |
+| `active`    | Abonnement actif   |
+| `past_due`  | Paiement en retard |
+| `suspended` | Accès suspendu     |
+| `cancelled` | Abonnement annulé  |
+| `expired`   | Abonnement expiré  |
 
 ## 17.3 Souscription
 
@@ -6623,6 +6661,7 @@ Une période d'essai peut être activée sans paiement initial si les règles du
 ## 17.4 Période d'essai
 
 La période d'essai doit posséder :
+
 - Une date de début.
 - Une date de fin.
 - Un plan associé.
@@ -6665,6 +6704,7 @@ En cas d'échec :
 Une période de grâce peut être configurée par plan.
 
 Pendant cette période :
+
 - L'entreprise conserve temporairement les droits prévus par la politique commerciale.
 - Des notifications sont envoyées.
 - Les nouvelles tentatives de paiement peuvent être effectuées.
@@ -6688,6 +6728,7 @@ La suspension ne doit pas supprimer les factures, rendez-vous ou clients.
 ## 17.9 Changement de formule
 
 Le système doit permettre :
+
 - La montée en gamme.
 - La descente en gamme.
 - Le changement de périodicité.
@@ -6697,6 +6738,7 @@ Pour une montée en gamme, l'application peut activer immédiatement les nouvell
 Pour une descente en gamme, les nouvelles limites doivent être appliquées selon une règle définie, idéalement à la prochaine période de facturation.
 
 Si une entreprise dépasse la limite de son nouveau plan :
+
 - Conserver les données existantes.
 - Bloquer les nouvelles créations dépassant la limite.
 - Informer le propriétaire.
@@ -6722,18 +6764,18 @@ Chaque plan doit définir des limites configurables.
 
 Exemple :
 
-| Fonctionnalité | Starter | Pro | Business |
-|---|---:|---:|---:|
-| Membres | 2 | 10 | Illimité* |
-| Clients | 200 | 2 000 | Illimité* |
-| Rendez-vous mensuels | 100 | 1 000 | Illimité* |
-| Devis | Limité | Étendu | Illimité* |
-| Factures | Limité | Étendu | Illimité* |
-| Rapports avancés | Non | Oui | Oui |
-| Notifications avancées | Non | Oui | Oui |
-| Gestion d'équipe | Basique | Avancée | Avancée |
+| Fonctionnalité         | Starter |     Pro |  Business |
+| ---------------------- | ------: | ------: | --------: |
+| Membres                |       2 |      10 | Illimité* |
+| Clients                |     200 |   2 000 | Illimité* |
+| Rendez-vous mensuels   |     100 |   1 000 | Illimité* |
+| Devis                  |  Limité |  Étendu | Illimité* |
+| Factures               |  Limité |  Étendu | Illimité* |
+| Rapports avancés       |     Non |     Oui |       Oui |
+| Notifications avancées |     Non |     Oui |       Oui |
+| Gestion d'équipe       | Basique | Avancée |   Avancée |
 
-*Illimité signifie qu'aucune limite commerciale fixe n'est appliquée, sous réserve des limites techniques et de la politique d'utilisation équitable.*
+_Illimité signifie qu'aucune limite commerciale fixe n'est appliquée, sous réserve des limites techniques et de la politique d'utilisation équitable._
 
 ## 18.1 Vérification des limites
 
@@ -6794,6 +6836,7 @@ Cet indicateur est un indicateur de gestion et ne doit pas être présenté comm
 ## 19.4 Indicateurs des rendez-vous
 
 Le système doit pouvoir calculer :
+
 - Nombre de rendez-vous créés.
 - Nombre de rendez-vous confirmés.
 - Nombre de rendez-vous terminés.
@@ -6815,6 +6858,7 @@ Le système doit pouvoir calculer :
 ## 19.6 Cohérence des rapports
 
 Les rapports doivent respecter :
+
 - Le tenant.
 - La période sélectionnée.
 - Le fuseau horaire.
@@ -6829,28 +6873,28 @@ Les opérations échouées, annulées ou non confirmées ne doivent pas être co
 
 Cette section définit les comportements attendus dans les situations inhabituelles.
 
-| Situation | Comportement attendu |
-|---|---|
-| Client inexistant | Refuser la création du rendez-vous |
-| Service désactivé | Refuser la nouvelle réservation |
-| Employé indisponible | Refuser le créneau |
-| Double réservation simultanée | Accepter une seule réservation incompatible |
-| Rendez-vous annulé déjà annulé | Retourner un résultat idempotent ou une erreur métier explicite |
-| Rendez-vous terminé | Refuser une annulation normale |
-| Devis expiré | Refuser son acceptation |
-| Devis déjà accepté | Empêcher une seconde acceptation |
-| Facture déjà payée | Empêcher un encaissement supplémentaire non justifié |
-| Paiement échoué | Ne pas actualiser le montant encaissé |
-| Webhook reçu plusieurs fois | Ne comptabiliser qu'une seule transaction |
-| Remboursement supérieur au montant disponible | Refuser l'opération |
-| Abonnement expiré | Appliquer les restrictions prévues |
-| Membre désactivé | Refuser ses accès |
-| Entreprise suspendue | Refuser les opérations non autorisées |
-| Notification échouée | Conserver l'opération métier |
-| Fournisseur de paiement indisponible | Conserver l'état intermédiaire et gérer la reprise |
-| Modification d'un service historique | Ne pas modifier les documents existants |
-| Suppression d'un client avec factures | Empêcher la suppression physique |
-| Dépassement du plan | Bloquer uniquement les opérations concernées |
+| Situation                                     | Comportement attendu                                            |
+| --------------------------------------------- | --------------------------------------------------------------- |
+| Client inexistant                             | Refuser la création du rendez-vous                              |
+| Service désactivé                             | Refuser la nouvelle réservation                                 |
+| Employé indisponible                          | Refuser le créneau                                              |
+| Double réservation simultanée                 | Accepter une seule réservation incompatible                     |
+| Rendez-vous annulé déjà annulé                | Retourner un résultat idempotent ou une erreur métier explicite |
+| Rendez-vous terminé                           | Refuser une annulation normale                                  |
+| Devis expiré                                  | Refuser son acceptation                                         |
+| Devis déjà accepté                            | Empêcher une seconde acceptation                                |
+| Facture déjà payée                            | Empêcher un encaissement supplémentaire non justifié            |
+| Paiement échoué                               | Ne pas actualiser le montant encaissé                           |
+| Webhook reçu plusieurs fois                   | Ne comptabiliser qu'une seule transaction                       |
+| Remboursement supérieur au montant disponible | Refuser l'opération                                             |
+| Abonnement expiré                             | Appliquer les restrictions prévues                              |
+| Membre désactivé                              | Refuser ses accès                                               |
+| Entreprise suspendue                          | Refuser les opérations non autorisées                           |
+| Notification échouée                          | Conserver l'opération métier                                    |
+| Fournisseur de paiement indisponible          | Conserver l'état intermédiaire et gérer la reprise              |
+| Modification d'un service historique          | Ne pas modifier les documents existants                         |
+| Suppression d'un client avec factures         | Empêcher la suppression physique                                |
+| Dépassement du plan                           | Bloquer uniquement les opérations concernées                    |
 
 ## 20.1 Erreurs métier
 
@@ -6858,21 +6902,21 @@ Les erreurs doivent être explicites.
 
 Exemples de codes internes :
 
-| Code | Signification |
-|---|---|
-| `APPOINTMENT_NOT_AVAILABLE` | Créneau indisponible |
-| `APPOINTMENT_INVALID_STATUS` | Transition interdite |
-| `CLIENT_NOT_FOUND` | Client introuvable |
-| `SERVICE_INACTIVE` | Service désactivé |
-| `QUOTE_EXPIRED` | Devis expiré |
-| `QUOTE_ALREADY_PROCESSED` | Devis déjà traité |
-| `INVOICE_ALREADY_PAID` | Facture déjà payée |
-| `PAYMENT_FAILED` | Paiement échoué |
-| `REFUND_AMOUNT_EXCEEDED` | Montant de remboursement dépassé |
-| `SUBSCRIPTION_INACTIVE` | Abonnement inactif |
-| `PLAN_LIMIT_REACHED` | Limite du plan atteinte |
-| `TENANT_ACCESS_DENIED` | Accès à une autre entreprise interdit |
-| `PERMISSION_DENIED` | Permission insuffisante |
+| Code                         | Signification                         |
+| ---------------------------- | ------------------------------------- |
+| `APPOINTMENT_NOT_AVAILABLE`  | Créneau indisponible                  |
+| `APPOINTMENT_INVALID_STATUS` | Transition interdite                  |
+| `CLIENT_NOT_FOUND`           | Client introuvable                    |
+| `SERVICE_INACTIVE`           | Service désactivé                     |
+| `QUOTE_EXPIRED`              | Devis expiré                          |
+| `QUOTE_ALREADY_PROCESSED`    | Devis déjà traité                     |
+| `INVOICE_ALREADY_PAID`       | Facture déjà payée                    |
+| `PAYMENT_FAILED`             | Paiement échoué                       |
+| `REFUND_AMOUNT_EXCEEDED`     | Montant de remboursement dépassé      |
+| `SUBSCRIPTION_INACTIVE`      | Abonnement inactif                    |
+| `PLAN_LIMIT_REACHED`         | Limite du plan atteinte               |
+| `TENANT_ACCESS_DENIED`       | Accès à une autre entreprise interdit |
+| `PERMISSION_DENIED`          | Permission insuffisante               |
 
 Les messages retournés au client ne doivent pas exposer d'informations techniques sensibles.
 
@@ -6910,6 +6954,7 @@ Exemples :
 - Deux administrateurs modifient le même membre.
 
 Les protections peuvent utiliser :
+
 - Transactions SQL.
 - Verrous pessimistes (`lockForUpdate`).
 - Contraintes d'unicité.
@@ -6933,6 +6978,7 @@ Les traitements suivants doivent être exécutés en arrière-plan lorsque cela 
 - Nettoyage technique.
 
 Les jobs doivent prévoir :
+
 - Un nombre maximal de tentatives.
 - Un délai entre les tentatives.
 - Une gestion des erreurs.
@@ -6978,6 +7024,7 @@ Les mots de passe, jetons secrets et données de paiement sensibles ne doivent j
 La logique métier ne doit pas être entièrement placée dans les contrôleurs API.
 
 Les contrôleurs doivent principalement :
+
 - Recevoir les requêtes.
 - Appeler les traitements appropriés.
 - Retourner les réponses.
@@ -7031,20 +7078,20 @@ app/
 
 ## 22.1 Responsabilités des composants
 
-| Composant | Responsabilité |
-|---|---|
-| Controllers | Gestion des requêtes HTTP |
-| Form Requests | Validation des données entrantes |
-| Services | Coordination de la logique métier |
-| Actions | Exécution d'une opération précise |
-| Models | Représentation des données |
-| Policies | Autorisation des opérations |
-| Events | Représentation des événements métier |
-| Listeners | Réaction aux événements |
-| Jobs | Traitements asynchrones |
-| Notifications | Communication avec les utilisateurs |
-| Enums | Gestion des statuts |
-| Exceptions | Gestion des erreurs métier |
+| Composant     | Responsabilité                       |
+| ------------- | ------------------------------------ |
+| Controllers   | Gestion des requêtes HTTP            |
+| Form Requests | Validation des données entrantes     |
+| Services      | Coordination de la logique métier    |
+| Actions       | Exécution d'une opération précise    |
+| Models        | Représentation des données           |
+| Policies      | Autorisation des opérations          |
+| Events        | Représentation des événements métier |
+| Listeners     | Réaction aux événements              |
+| Jobs          | Traitements asynchrones              |
+| Notifications | Communication avec les utilisateurs  |
+| Enums         | Gestion des statuts                  |
+| Exceptions    | Gestion des erreurs métier           |
 
 ## 22.2 Règle importante
 
@@ -7053,6 +7100,7 @@ Un contrôleur ne doit jamais être le seul endroit où une règle métier criti
 Par exemple, l'interdiction de doubler un paiement doit également être protégée dans le service métier et par les contraintes appropriées en base de données.
 
 Cela permet de garantir la même règle que l'opération soit déclenchée depuis :
+
 - L'API.
 - Une tâche planifiée.
 - Un job.
@@ -7065,18 +7113,18 @@ Cela permet de garantir la même règle que l'opération soit déclenchée depui
 
 Les tâches suivantes doivent être intégrées au système de planification Laravel.
 
-| Tâche | Fréquence recommandée |
-|---|---|
-| Rappels des rendez-vous | Toutes les 5 minutes |
-| Expiration des devis | Toutes les heures |
-| Détection des factures en retard | Une fois par jour |
-| Vérification des abonnements | Toutes les heures |
-| Vérification des paiements en attente | Toutes les 15 minutes |
-| Vérification des remboursements | Toutes les 30 minutes |
-| Expiration des invitations | Toutes les heures |
-| Nettoyage des fichiers temporaires | Une fois par jour |
+| Tâche                                 | Fréquence recommandée           |
+| ------------------------------------- | ------------------------------- |
+| Rappels des rendez-vous               | Toutes les 5 minutes            |
+| Expiration des devis                  | Toutes les heures               |
+| Détection des factures en retard      | Une fois par jour               |
+| Vérification des abonnements          | Toutes les heures               |
+| Vérification des paiements en attente | Toutes les 15 minutes           |
+| Vérification des remboursements       | Toutes les 30 minutes           |
+| Expiration des invitations            | Toutes les heures               |
+| Nettoyage des fichiers temporaires    | Une fois par jour               |
 | Nettoyage des notifications anciennes | Selon politique de conservation |
-| Vérification des événements Outbox | Toutes les minutes |
+| Vérification des événements Outbox    | Toutes les minutes              |
 
 Ces fréquences sont des valeurs initiales recommandées. Elles pourront être ajustées selon la charge réelle.
 
@@ -7126,6 +7174,7 @@ Vérifier notamment :
 ## 24.4 Tests de concurrence
 
 Tester :
+
 - Deux réservations simultanées.
 - Deux paiements avec la même référence.
 - Deux tentatives d'acceptation d'un devis.
@@ -7134,6 +7183,7 @@ Tester :
 ## 24.5 Tests des automatisations
 
 Vérifier :
+
 - Envoi des rappels.
 - Expiration des devis.
 - Retards de paiement.
@@ -7147,26 +7197,26 @@ Vérifier :
 
 Le développement du système métier sera considéré comme conforme lorsque les conditions suivantes seront satisfaites.
 
-| ID | Critère | Priorité |
-|---|---|---|
-| BL-001 | Les entreprises disposent de données isolées | Critique |
-| BL-002 | Les permissions sont vérifiées pour chaque opération | Critique |
-| BL-003 | Les rendez-vous respectent les transitions autorisées | Critique |
-| BL-004 | Les doubles réservations incompatibles sont empêchées | Critique |
-| BL-005 | Les devis respectent leur cycle de vie | Haute |
-| BL-006 | Les devis acceptés peuvent être transformés en factures | Haute |
-| BL-007 | Les factures conservent leur historique | Critique |
+| ID     | Critère                                                   | Priorité |
+| ------ | --------------------------------------------------------- | -------- |
+| BL-001 | Les entreprises disposent de données isolées              | Critique |
+| BL-002 | Les permissions sont vérifiées pour chaque opération      | Critique |
+| BL-003 | Les rendez-vous respectent les transitions autorisées     | Critique |
+| BL-004 | Les doubles réservations incompatibles sont empêchées     | Critique |
+| BL-005 | Les devis respectent leur cycle de vie                    | Haute    |
+| BL-006 | Les devis acceptés peuvent être transformés en factures   | Haute    |
+| BL-007 | Les factures conservent leur historique                   | Critique |
 | BL-008 | Les paiements ne peuvent pas être comptabilisés deux fois | Critique |
-| BL-009 | Les remboursements respectent les montants disponibles | Critique |
-| BL-010 | Les abonnements contrôlent les fonctionnalités | Critique |
-| BL-011 | Les limites des plans sont contrôlées côté serveur | Haute |
-| BL-012 | Les événements métier sont historisés | Haute |
-| BL-013 | Les notifications sont déclenchées selon les événements | Haute |
-| BL-014 | Les automatisations fonctionnent sans doublons | Haute |
-| BL-015 | Les rapports utilisent des données cohérentes | Haute |
-| BL-016 | Les opérations critiques sont transactionnelles | Critique |
-| BL-017 | Les échecs de traitements sont journalisés | Haute |
-| BL-018 | Les tests métier automatisés sont disponibles | Critique |
+| BL-009 | Les remboursements respectent les montants disponibles    | Critique |
+| BL-010 | Les abonnements contrôlent les fonctionnalités            | Critique |
+| BL-011 | Les limites des plans sont contrôlées côté serveur        | Haute    |
+| BL-012 | Les événements métier sont historisés                     | Haute    |
+| BL-013 | Les notifications sont déclenchées selon les événements   | Haute    |
+| BL-014 | Les automatisations fonctionnent sans doublons            | Haute    |
+| BL-015 | Les rapports utilisent des données cohérentes             | Haute    |
+| BL-016 | Les opérations critiques sont transactionnelles           | Critique |
+| BL-017 | Les échecs de traitements sont journalisés                | Haute    |
+| BL-018 | Les tests métier automatisés sont disponibles             | Critique |
 
 ---
 
@@ -7174,24 +7224,24 @@ Le développement du système métier sera considéré comme conforme lorsque le
 
 Pour éviter de développer les modules dans un ordre incohérent, voici la séquence recommandée.
 
-| Phase | Modules | Objectif |
-|---|---|---|
-| 1 | Entreprises et utilisateurs | Fondations multi-tenant |
-| 2 | Rôles et permissions | Sécurité |
-| 3 | Clients | Gestion de la clientèle |
-| 4 | Services | Catalogue des prestations |
-| 5 | Disponibilités | Gestion des calendriers |
-| 6 | Rendez-vous | Réservation et suivi |
-| 7 | Devis | Propositions commerciales |
-| 8 | Factures | Facturation |
-| 9 | Paiements | Encaissements |
-| 10 | Remboursements | Gestion des retours financiers |
-| 11 | Dépenses | Gestion des sorties financières |
-| 12 | Notifications | Communication |
-| 13 | Abonnements | Monétisation SaaS |
-| 14 | Rapports | Analyse de l'activité |
-| 15 | Automatisations | Traitements périodiques |
-| 16 | Tests globaux | Validation et stabilisation |
+| Phase | Modules                     | Objectif                        |
+| ----- | --------------------------- | ------------------------------- |
+| 1     | Entreprises et utilisateurs | Fondations multi-tenant         |
+| 2     | Rôles et permissions        | Sécurité                        |
+| 3     | Clients                     | Gestion de la clientèle         |
+| 4     | Services                    | Catalogue des prestations       |
+| 5     | Disponibilités              | Gestion des calendriers         |
+| 6     | Rendez-vous                 | Réservation et suivi            |
+| 7     | Devis                       | Propositions commerciales       |
+| 8     | Factures                    | Facturation                     |
+| 9     | Paiements                   | Encaissements                   |
+| 10    | Remboursements              | Gestion des retours financiers  |
+| 11    | Dépenses                    | Gestion des sorties financières |
+| 12    | Notifications               | Communication                   |
+| 13    | Abonnements                 | Monétisation SaaS               |
+| 14    | Rapports                    | Analyse de l'activité           |
+| 15    | Automatisations             | Traitements périodiques         |
+| 16    | Tests globaux               | Validation et stabilisation     |
 
 Les fondations de sécurité et de multi-tenant doivent être développées avant les fonctionnalités métier.
 
@@ -7201,23 +7251,23 @@ Les fondations de sécurité et de multi-tenant doivent être développées avan
 
 Certaines décisions nécessitent une validation définitive avant leur implémentation.
 
-| ID | Décision | Proposition initiale |
-|---|---|---|
-| DEC-001 | Fuseau horaire | Fuseau configurable par entreprise |
-| DEC-002 | Devise | Devise configurable par entreprise |
-| DEC-003 | Réservation | Confirmation manuelle ou automatique selon configuration |
-| DEC-004 | Rappels | 24 h et 2 h avant |
-| DEC-005 | Annulation | Règles configurables par entreprise |
-| DEC-006 | Acomptes | Facultatifs |
-| DEC-007 | Devis | Acceptation via lien sécurisé |
-| DEC-008 | Factures | Numérotation contrôlée et non ambiguë |
-| DEC-009 | Paiements | Confirmation par prestataire ou enregistrement manuel autorisé |
-| DEC-010 | Remboursements | Validation par utilisateur autorisé |
-| DEC-011 | Abonnements | Mensuels et annuels |
-| DEC-012 | Période de grâce | Configurable |
-| DEC-013 | Notifications | Canaux configurables |
-| DEC-014 | Archivage | Conservation selon les obligations applicables |
-| DEC-015 | Changement de plan | Application selon les conditions commerciales |
+| ID      | Décision           | Proposition initiale                                           |
+| ------- | ------------------ | -------------------------------------------------------------- |
+| DEC-001 | Fuseau horaire     | Fuseau configurable par entreprise                             |
+| DEC-002 | Devise             | Devise configurable par entreprise                             |
+| DEC-003 | Réservation        | Confirmation manuelle ou automatique selon configuration       |
+| DEC-004 | Rappels            | 24 h et 2 h avant                                              |
+| DEC-005 | Annulation         | Règles configurables par entreprise                            |
+| DEC-006 | Acomptes           | Facultatifs                                                    |
+| DEC-007 | Devis              | Acceptation via lien sécurisé                                  |
+| DEC-008 | Factures           | Numérotation contrôlée et non ambiguë                          |
+| DEC-009 | Paiements          | Confirmation par prestataire ou enregistrement manuel autorisé |
+| DEC-010 | Remboursements     | Validation par utilisateur autorisé                            |
+| DEC-011 | Abonnements        | Mensuels et annuels                                            |
+| DEC-012 | Période de grâce   | Configurable                                                   |
+| DEC-013 | Notifications      | Canaux configurables                                           |
+| DEC-014 | Archivage          | Conservation selon les obligations applicables                 |
+| DEC-015 | Changement de plan | Application selon les conditions commerciales                  |
 
 Ces décisions doivent être confrontées aux documents 08, 09 et 10 avant leur validation définitive.
 
@@ -7253,13 +7303,13 @@ Il définit les règles applicables aux différents modules, les transitions de 
 
 Il doit être utilisé conjointement avec :
 
-| Document | Nom | Responsabilité |
-|---|---|---|
-| 07 | TECHNICAL_ARCHITECTURE | Architecture technique |
-| 08 | DATABASE_SCHEMA | Structure de la base de données |
-| 09 | SECURITY_AND_PERMISSIONS | Sécurité et autorisations |
-| 10 | API_SPECIFICATIONS | Contrats API |
-| 11 | BUSINESS_LOGIC_AND_WORKFLOWS | Comportement métier |
+| Document | Nom                          | Responsabilité                  |
+| -------- | ---------------------------- | ------------------------------- |
+| 07       | TECHNICAL_ARCHITECTURE       | Architecture technique          |
+| 08       | DATABASE_SCHEMA              | Structure de la base de données |
+| 09       | SECURITY_AND_PERMISSIONS     | Sécurité et autorisations       |
+| 10       | API_SPECIFICATIONS           | Contrats API                    |
+| 11       | BUSINESS_LOGIC_AND_WORKFLOWS | Comportement métier             |
 
 **Règle de référence :** si une implémentation technique contredit une règle métier validée dans ce document, l'implémentation doit être corrigée ou faire l'objet d'une modification formelle des spécifications.
 
@@ -7293,7 +7343,6 @@ Il couvrira :
 
 **Objectif :** obtenir une documentation suffisamment précise pour développer ServiceFlow sans improviser les écrans, les comportements ou la navigation en cours de programmation.
 
-
 Nous passons maintenant au **document 12 — UI_UX_SPECIFICATIONS** de ServiceFlow.
 
 Ce document sera la référence officielle pour concevoir et développer toutes les interfaces de notre application PWA.
@@ -7305,6 +7354,7 @@ L'objectif est de définir les écrans, les composants, les interactions et les 
 # DOCUMENT 12 — UI_UX_SPECIFICATIONS
 
 # SERVICEFLOW
+
 # 12 — UI_UX_SPECIFICATIONS
 
 **Nom du projet :** ServiceFlow  
@@ -7434,6 +7484,7 @@ La barre latérale constitue le principal moyen de navigation sur ordinateur.
 Elle contient :
 
 **Zone supérieure :**
+
 - Logo ServiceFlow.
 - Nom de l'entreprise active.
 - Sélecteur d'entreprise si l'utilisateur possède plusieurs espaces autorisés.
@@ -7453,6 +7504,7 @@ Elle contient :
 11. Rapports.
 
 **Navigation secondaire :**
+
 - Notifications.
 - Paramètres.
 - Aide et assistance.
@@ -7531,21 +7583,21 @@ Les informations doivent rester prioritaires sur les effets décoratifs.
 
 Palette initiale recommandée :
 
-| Élément | Couleur | Code |
-|---|---|---|
-| Couleur primaire | Bleu professionnel | #2563EB |
-| Primaire foncé | Bleu profond | #1D4ED8 |
-| Couleur secondaire | Ardoise | #475569 |
-| Succès | Vert | #16A34A |
-| Avertissement | Orange | #D97706 |
-| Erreur | Rouge | #DC2626 |
-| Information | Bleu clair | #0284C7 |
-| Fond principal | Gris très clair | #F8FAFC |
-| Fond secondaire | Gris clair | #F1F5F9 |
-| Texte principal | Gris foncé | #0F172A |
-| Texte secondaire | Gris | #64748B |
-| Bordures | Gris clair | #E2E8F0 |
-| Surface | Blanc | #FFFFFF |
+| Élément            | Couleur            | Code    |
+| ------------------ | ------------------ | ------- |
+| Couleur primaire   | Bleu professionnel | #2563EB |
+| Primaire foncé     | Bleu profond       | #1D4ED8 |
+| Couleur secondaire | Ardoise            | #475569 |
+| Succès             | Vert               | #16A34A |
+| Avertissement      | Orange             | #D97706 |
+| Erreur             | Rouge              | #DC2626 |
+| Information        | Bleu clair         | #0284C7 |
+| Fond principal     | Gris très clair    | #F8FAFC |
+| Fond secondaire    | Gris clair         | #F1F5F9 |
+| Texte principal    | Gris foncé         | #0F172A |
+| Texte secondaire   | Gris               | #64748B |
+| Bordures           | Gris clair         | #E2E8F0 |
+| Surface            | Blanc              | #FFFFFF |
 
 Les couleurs de statut doivent toujours être accompagnées d'un libellé textuel ou d'un autre indicateur compréhensible.
 
@@ -7557,15 +7609,15 @@ Police recommandée :
 
 Hiérarchie :
 
-| Élément | Taille |
-|---|---:|
+| Élément            |     Taille |
+| ------------------ | ---------: |
 | Titre principal H1 | 28 à 32 px |
-| Titre H2 | 22 à 24 px |
-| Titre H3 | 18 à 20 px |
-| Texte normal | 14 à 16 px |
-| Texte secondaire | 13 à 14 px |
-| Légende | 12 px |
-| Boutons | 14 à 15 px |
+| Titre H2           | 22 à 24 px |
+| Titre H3           | 18 à 20 px |
+| Texte normal       | 14 à 16 px |
+| Texte secondaire   | 13 à 14 px |
+| Légende            |      12 px |
+| Boutons            | 14 à 15 px |
 
 Les titres doivent respecter une hiérarchie cohérente.
 
@@ -7573,29 +7625,29 @@ Les titres doivent respecter une hiérarchie cohérente.
 
 Utiliser une échelle basée sur 4 px.
 
-| Token | Valeur |
-|---|---:|
-| space-1 | 4 px |
-| space-2 | 8 px |
-| space-3 | 12 px |
-| space-4 | 16 px |
-| space-5 | 20 px |
-| space-6 | 24 px |
-| space-8 | 32 px |
-| space-10 | 40 px |
-| space-12 | 48 px |
-| space-16 | 64 px |
+| Token    | Valeur |
+| -------- | -----: |
+| space-1  |   4 px |
+| space-2  |   8 px |
+| space-3  |  12 px |
+| space-4  |  16 px |
+| space-5  |  20 px |
+| space-6  |  24 px |
+| space-8  |  32 px |
+| space-10 |  40 px |
+| space-12 |  48 px |
+| space-16 |  64 px |
 
 ## 4.5. Bordures et arrondis
 
-| Élément | Rayon |
-|---|---:|
-| Petits éléments | 4 px |
-| Champs | 6 px |
-| Boutons | 8 px |
-| Cartes | 12 px |
-| Fenêtres modales | 12 px |
-| Badges | 999 px |
+| Élément          |  Rayon |
+| ---------------- | -----: |
+| Petits éléments  |   4 px |
+| Champs           |   6 px |
+| Boutons          |   8 px |
+| Cartes           |  12 px |
+| Fenêtres modales |  12 px |
+| Badges           | 999 px |
 
 ## 4.6. Boutons
 
@@ -7773,10 +7825,12 @@ Ces raccourcis doivent respecter les permissions.
 ### Validation
 
 E-mail :
+
 - Obligatoire.
 - Format valide.
 
 Mot de passe :
+
 - Obligatoire.
 
 ### États
@@ -7829,15 +7883,15 @@ Actions :
 
 Colonnes :
 
-| Colonne | Description |
-|---|---|
-| Client | Nom complet |
-| Téléphone | Numéro principal |
-| E-mail | Adresse e-mail |
-| Rendez-vous | Nombre de rendez-vous |
+| Colonne           | Description                     |
+| ----------------- | ------------------------------- |
+| Client            | Nom complet                     |
+| Téléphone         | Numéro principal                |
+| E-mail            | Adresse e-mail                  |
+| Rendez-vous       | Nombre de rendez-vous           |
 | Dernière activité | Dernière interaction pertinente |
-| Statut | État du client |
-| Actions | Voir, modifier, autres actions |
+| Statut            | État du client                  |
+| Actions           | Voir, modifier, autres actions  |
 
 ### Filtres
 
@@ -7861,18 +7915,21 @@ Prévoir :
 Champs :
 
 **Informations générales :**
+
 - Prénom.
 - Nom.
 - Téléphone.
 - E-mail.
 
 **Informations complémentaires :**
+
 - Adresse.
 - Ville.
 - Pays.
 - Notes internes.
 
 **Informations professionnelles :**
+
 - Entreprise, si applicable.
 - Identifiant fiscal, si nécessaire au contexte métier.
 
@@ -8420,16 +8477,16 @@ Les permissions sont organisées par module.
 
 Exemples :
 
-| Module | Permissions possibles |
-|---|---|
-| Clients | Voir, créer, modifier, supprimer |
-| Rendez-vous | Voir, créer, modifier, annuler |
-| Devis | Voir, créer, modifier, envoyer |
-| Factures | Voir, créer, envoyer |
-| Paiements | Voir, enregistrer |
-| Dépenses | Voir, créer, modifier |
-| Rapports | Consulter, exporter |
-| Équipe | Voir, gérer |
+| Module      | Permissions possibles            |
+| ----------- | -------------------------------- |
+| Clients     | Voir, créer, modifier, supprimer |
+| Rendez-vous | Voir, créer, modifier, annuler   |
+| Devis       | Voir, créer, modifier, envoyer   |
+| Factures    | Voir, créer, envoyer             |
+| Paiements   | Voir, enregistrer                |
+| Dépenses    | Voir, créer, modifier            |
+| Rapports    | Consulter, exporter              |
+| Équipe      | Voir, gérer                      |
 
 Les permissions sensibles ne doivent être modifiables que par les utilisateurs autorisés.
 
@@ -8736,12 +8793,12 @@ Les erreurs API doivent être converties en messages compréhensibles.
 Exemple :
 
 {
-  "message": "Les données fournies sont invalides.",
-  "errors": {
-    "email": [
-      "Cette adresse e-mail est invalide."
-    ]
-  }
+"message": "Les données fournies sont invalides.",
+"errors": {
+"email": [
+"Cette adresse e-mail est invalide."
+]
+}
 }
 
 Le frontend doit associer chaque erreur au champ correspondant.
@@ -8770,6 +8827,7 @@ Les filtres doivent être combinables.
 Exemple :
 
 Afficher les rendez-vous :
+
 - Entre deux dates.
 - Pour un collaborateur.
 - Avec un statut précis.
@@ -8803,6 +8861,7 @@ Titre : Confirmer la suppression ?
 Message : Cette action peut être irréversible. Vérifiez les conséquences avant de continuer.
 
 Boutons :
+
 - Annuler.
 - Confirmer.
 
@@ -8874,13 +8933,13 @@ Afficher une page 404 avec un retour vers le tableau de bord lorsque l'utilisate
 
 Valeurs de référence :
 
-| Appareil | Largeur |
-|---|---|
-| Petit mobile | 320 à 374 px |
-| Mobile | 375 à 767 px |
-| Tablette | 768 à 1023 px |
-| Ordinateur | 1024 à 1439 px |
-| Grand écran | 1440 px et plus |
+| Appareil     | Largeur         |
+| ------------ | --------------- |
+| Petit mobile | 320 à 374 px    |
+| Mobile       | 375 à 767 px    |
+| Tablette     | 768 à 1023 px   |
+| Ordinateur   | 1024 à 1439 px  |
+| Grand écran  | 1440 px et plus |
 
 ## 24.2. Mobile
 
@@ -9178,11 +9237,11 @@ Les indicateurs Core Web Vitals doivent être suivis.
 
 Objectifs recommandés :
 
-| Indicateur | Objectif |
-|---|---|
-| LCP | ≤ 2,5 secondes |
-| INP | ≤ 200 ms |
-| CLS | ≤ 0,1 |
+| Indicateur | Objectif       |
+| ---------- | -------------- |
+| LCP        | ≤ 2,5 secondes |
+| INP        | ≤ 200 ms       |
+| CLS        | ≤ 0,1          |
 
 Ces objectifs sont mesurés dans des conditions représentatives d'utilisation.
 
@@ -9196,7 +9255,7 @@ Structure indicative :
 
 resources/
 
-  js/
+js/
 
     app/
 
@@ -9407,27 +9466,32 @@ Avant de commencer l'intégration complète, les livrables suivants doivent êtr
 La première version exploitable de ServiceFlow doit impérativement proposer :
 
 ### Authentification
+
 - Connexion.
 - Déconnexion.
 - Récupération du mot de passe.
 
 ### Tableau de bord
+
 - Indicateurs essentiels.
 - Activité récente.
 - Rendez-vous à venir.
 
 ### Clients
+
 - Liste.
 - Création.
 - Modification.
 - Consultation.
 
 ### Services
+
 - Liste.
 - Création.
 - Modification.
 
 ### Rendez-vous
+
 - Liste.
 - Création.
 - Modification.
@@ -9435,6 +9499,7 @@ La première version exploitable de ServiceFlow doit impérativement proposer :
 - Calendrier.
 
 ### Devis
+
 - Création.
 - Consultation.
 - Modification autorisée.
@@ -9442,22 +9507,26 @@ La première version exploitable de ServiceFlow doit impérativement proposer :
 - Export PDF.
 
 ### Factures
+
 - Création.
 - Consultation.
 - Prévisualisation.
 - Export PDF.
 
 ### Paiements
+
 - Enregistrement.
 - Consultation.
 - Historique.
 
 ### Équipe
+
 - Consultation.
 - Invitation.
 - Gestion des accès autorisée.
 
 ### Paramètres
+
 - Profil.
 - Entreprise.
 - Préférences essentielles.
@@ -9472,14 +9541,14 @@ Le présent document définit les règles de conception et d'expérience utilisa
 
 Il doit être utilisé conjointement avec les documents précédents :
 
-| Document | Référence |
-|---|---|
-| 07 | TECHNICAL_ARCHITECTURE |
-| 08 | DATABASE_SCHEMA |
-| 09 | SECURITY_AND_PERMISSIONS |
-| 10 | API_SPECIFICATIONS |
-| 11 | BUSINESS_LOGIC_AND_WORKFLOWS |
-| 12 | UI_UX_SPECIFICATIONS |
+| Document | Référence                    |
+| -------- | ---------------------------- |
+| 07       | TECHNICAL_ARCHITECTURE       |
+| 08       | DATABASE_SCHEMA              |
+| 09       | SECURITY_AND_PERMISSIONS     |
+| 10       | API_SPECIFICATIONS           |
+| 11       | BUSINESS_LOGIC_AND_WORKFLOWS |
+| 12       | UI_UX_SPECIFICATIONS         |
 
 Aucune interface ne doit introduire une fonctionnalité incompatible avec les règles métier, les permissions ou les contraintes techniques définies dans ces documents.
 
@@ -9523,8 +9592,8 @@ Il définira :
 
 **Mon conseil :** ne commençons pas encore à programmer les modules. Terminons d'abord les spécifications fonctionnelles, techniques et les stratégies de test. Nous aurons ainsi une base documentaire beaucoup plus solide pour développer ServiceFlow sans multiplier les corrections coûteuses.
 
-
 # 13 — TESTING_AND_QUALITY_ASSURANCE
+
 ## ServiceFlow — Stratégie complète de tests et d'assurance qualité
 
 **Version :** 1.0  
@@ -9570,11 +9639,11 @@ Tous les tests doivent respecter les principes suivants :
 
 ServiceFlow utilisera trois niveaux principaux.
 
-| Niveau | Type | Objectif |
-|---|---|---|
-| 1 | Tests unitaires | Vérifier les fonctions individuelles |
-| 2 | Tests d'intégration | Vérifier les interactions entre composants |
-| 3 | Tests End-to-End | Vérifier les parcours complets utilisateurs |
+| Niveau | Type                | Objectif                                    |
+| ------ | ------------------- | ------------------------------------------- |
+| 1      | Tests unitaires     | Vérifier les fonctions individuelles        |
+| 2      | Tests d'intégration | Vérifier les interactions entre composants  |
+| 3      | Tests End-to-End    | Vérifier les parcours complets utilisateurs |
 
 Les tests unitaires seront les plus nombreux.
 
@@ -9634,15 +9703,15 @@ Aucune donnée réelle ne devra être supprimée ou modifiée dans le cadre d'un
 
 ## 3.1 Technologies recommandées
 
-| Technologie | Utilisation |
-|---|---|
-| PHPUnit | Tests unitaires et fonctionnels |
-| Laravel Testing | Tests du framework |
-| Laravel Factories | Génération de données |
-| Laravel Seeders | Préparation des données |
-| Mockery | Simulation des dépendances |
-| Laravel Pint | Vérification du formatage |
-| PHPStan ou Larastan | Analyse statique PHP |
+| Technologie         | Utilisation                     |
+| ------------------- | ------------------------------- |
+| PHPUnit             | Tests unitaires et fonctionnels |
+| Laravel Testing     | Tests du framework              |
+| Laravel Factories   | Génération de données           |
+| Laravel Seeders     | Préparation des données         |
+| Mockery             | Simulation des dépendances      |
+| Laravel Pint        | Vérification du formatage       |
+| PHPStan ou Larastan | Analyse statique PHP            |
 
 ## 3.2 Tests unitaires
 
@@ -9756,19 +9825,19 @@ Pour chaque route, vérifier :
 
 ## 4.2 Tests des codes HTTP
 
-| Code HTTP | Situation |
-|---|---|
-| 200 | Requête réussie |
-| 201 | Ressource créée |
-| 204 | Suppression ou opération sans contenu |
-| 400 | Requête incorrecte |
-| 401 | Non authentifié |
-| 403 | Accès interdit |
-| 404 | Ressource inexistante ou inaccessible |
-| 409 | Conflit métier |
-| 422 | Erreur de validation |
-| 429 | Limite de requêtes dépassée |
-| 500 | Erreur serveur |
+| Code HTTP | Situation                             |
+| --------- | ------------------------------------- |
+| 200       | Requête réussie                       |
+| 201       | Ressource créée                       |
+| 204       | Suppression ou opération sans contenu |
+| 400       | Requête incorrecte                    |
+| 401       | Non authentifié                       |
+| 403       | Accès interdit                        |
+| 404       | Ressource inexistante ou inaccessible |
+| 409       | Conflit métier                        |
+| 422       | Erreur de validation                  |
+| 429       | Limite de requêtes dépassée           |
+| 500       | Erreur serveur                        |
 
 Les réponses devront respecter une structure cohérente.
 
@@ -9813,19 +9882,19 @@ Les tests d'intégration vérifieront les interactions entre plusieurs composant
 
 ## 5.1 Modules concernés
 
-| Module | Intégrations à tester |
-|---|---|
-| Authentification | Utilisateurs, sessions, permissions |
-| Entreprises | Utilisateurs, abonnements, paramètres |
-| Clients | Rendez-vous, devis, factures |
-| Services | Rendez-vous, devis |
-| Rendez-vous | Clients, employés, notifications |
-| Devis | Clients, services, factures |
-| Factures | Paiements, remboursements |
-| Paiements | Factures, transactions |
-| Notifications | Rendez-vous, factures |
-| Abonnements | Entreprises, paiements |
-| Rapports | Factures, paiements, rendez-vous |
+| Module           | Intégrations à tester                 |
+| ---------------- | ------------------------------------- |
+| Authentification | Utilisateurs, sessions, permissions   |
+| Entreprises      | Utilisateurs, abonnements, paramètres |
+| Clients          | Rendez-vous, devis, factures          |
+| Services         | Rendez-vous, devis                    |
+| Rendez-vous      | Clients, employés, notifications      |
+| Devis            | Clients, services, factures           |
+| Factures         | Paiements, remboursements             |
+| Paiements        | Factures, transactions                |
+| Notifications    | Rendez-vous, factures                 |
+| Abonnements      | Entreprises, paiements                |
+| Rapports         | Factures, paiements, rendez-vous      |
 
 ## 5.2 Scénario d'intégration principal
 
@@ -9867,14 +9936,14 @@ Créer des utilisateurs et des ressources propres à chacune.
 
 Vérifier les situations suivantes :
 
-| Test | Résultat attendu |
-|---|---|
-| A consulte ses clients | Autorisé |
-| A consulte les clients de B | Refusé |
-| A modifie un rendez-vous de B | Refusé |
-| A supprime une facture de B | Refusé |
-| A consulte les paiements de B | Refusé |
-| A exporte les données de B | Refusé |
+| Test                                  | Résultat attendu          |
+| ------------------------------------- | ------------------------- |
+| A consulte ses clients                | Autorisé                  |
+| A consulte les clients de B           | Refusé                    |
+| A modifie un rendez-vous de B         | Refusé                    |
+| A supprime une facture de B           | Refusé                    |
+| A consulte les paiements de B         | Refusé                    |
+| A exporte les données de B            | Refusé                    |
 | A recherche un client appartenant à B | Aucun résultat accessible |
 
 Ces contrôles devront être effectués au niveau backend, indépendamment de l'interface frontend.
@@ -9985,12 +10054,12 @@ Une facture de 100 000 FCFA reçoit :
 
 Résultat attendu :
 
-| Élément | Montant |
-|---|---:|
-| Total facture | 100 000 FCFA |
-| Total payé | 70 000 FCFA |
-| Solde restant | 30 000 FCFA |
-| Statut | Partiellement payée |
+| Élément       |             Montant |
+| ------------- | ------------------: |
+| Total facture |        100 000 FCFA |
+| Total payé    |         70 000 FCFA |
+| Solde restant |         30 000 FCFA |
+| Statut        | Partiellement payée |
 
 Après un troisième paiement de 30 000 FCFA :
 
@@ -10021,18 +10090,18 @@ Vérifier :
 
 Les tests devront couvrir les risques suivants :
 
-| Vulnérabilité | Vérification |
-|---|---|
-| SQL Injection | Protection des requêtes |
-| XSS | Échappement des contenus |
-| CSRF | Protection des formulaires concernés |
-| IDOR | Contrôle des accès aux ressources |
-| Broken Access Control | Respect des permissions |
-| Mass Assignment | Protection des champs sensibles |
-| Session Hijacking | Sécurité des sessions |
-| Brute Force | Limitation des tentatives |
-| SSRF | Contrôle des requêtes externes |
-| File Upload | Validation des fichiers |
+| Vulnérabilité         | Vérification                         |
+| --------------------- | ------------------------------------ |
+| SQL Injection         | Protection des requêtes              |
+| XSS                   | Échappement des contenus             |
+| CSRF                  | Protection des formulaires concernés |
+| IDOR                  | Contrôle des accès aux ressources    |
+| Broken Access Control | Respect des permissions              |
+| Mass Assignment       | Protection des champs sensibles      |
+| Session Hijacking     | Sécurité des sessions                |
+| Brute Force           | Limitation des tentatives            |
+| SSRF                  | Contrôle des requêtes externes       |
+| File Upload           | Validation des fichiers              |
 
 ## 8.3 Tests des fichiers
 
@@ -10079,13 +10148,13 @@ Avant la production :
 
 Pour le frontend, les outils suivants sont recommandés :
 
-| Technologie | Utilisation |
-|---|---|
-| Vitest | Tests unitaires JavaScript/TypeScript |
-| Testing Library | Tests des composants |
-| Playwright | Tests End-to-End |
-| ESLint | Analyse du code |
-| TypeScript | Contrôle des types |
+| Technologie     | Utilisation                           |
+| --------------- | ------------------------------------- |
+| Vitest          | Tests unitaires JavaScript/TypeScript |
+| Testing Library | Tests des composants                  |
+| Playwright      | Tests End-to-End                      |
+| ESLint          | Analyse du code                       |
+| TypeScript      | Contrôle des types                    |
 
 Le choix définitif des outils devra rester cohérent avec le framework frontend retenu dans le document 07.
 
@@ -10234,15 +10303,15 @@ ServiceFlow doit fonctionner sur plusieurs formats d'écran.
 
 ## 11.1 Résolutions à tester
 
-| Appareil | Résolution indicative |
-|---|---|
-| Petit smartphone | 320 × 568 |
-| Smartphone | 375 × 812 |
-| Smartphone large | 430 × 932 |
-| Petite tablette | 768 × 1024 |
-| Tablette | 1024 × 1366 |
-| Ordinateur portable | 1366 × 768 |
-| Écran desktop | 1920 × 1080 |
+| Appareil            | Résolution indicative |
+| ------------------- | --------------------- |
+| Petit smartphone    | 320 × 568             |
+| Smartphone          | 375 × 812             |
+| Smartphone large    | 430 × 932             |
+| Petite tablette     | 768 × 1024            |
+| Tablette            | 1024 × 1366           |
+| Ordinateur portable | 1366 × 768            |
+| Écran desktop       | 1920 × 1080           |
 
 ## 11.2 Vérifications
 
@@ -10291,14 +10360,14 @@ Vérifier :
 
 Ces valeurs constituent des objectifs de conception à confirmer par les tests sur l'infrastructure retenue.
 
-| Indicateur | Objectif |
-|---|---:|
-| API standard, P95 | ≤ 500 ms |
-| API complexe, P95 | ≤ 1 500 ms |
+| Indicateur                          |     Objectif |
+| ----------------------------------- | -----------: |
+| API standard, P95                   |     ≤ 500 ms |
+| API complexe, P95                   |   ≤ 1 500 ms |
 | Chargement initial, réseau standard | ≤ 3 secondes |
-| Interaction principale | ≤ 200 ms |
-| Erreurs serveur inattendues | < 0,1 % |
-| Disponibilité mensuelle cible | 99,9 % |
+| Interaction principale              |     ≤ 200 ms |
+| Erreurs serveur inattendues         |      < 0,1 % |
+| Disponibilité mensuelle cible       |       99,9 % |
 
 Les temps de réponse devront être mesurés sur des jeux de données représentatifs.
 
@@ -10442,18 +10511,18 @@ Les tests suivants devront être systématiquement conservés :
 
 Une fonctionnalité ne pourra être considérée comme terminée que si elle respecte les conditions suivantes.
 
-| Critère | Exigence |
-|---|---|
+| Critère        | Exigence                                 |
+| -------------- | ---------------------------------------- |
 | Fonctionnement | Comportement conforme aux spécifications |
-| Backend | Tests réussis |
-| API | Réponses conformes |
-| Frontend | Interface fonctionnelle |
-| Permissions | Contrôles validés |
-| Multi-tenant | Isolation vérifiée |
-| Sécurité | Aucune vulnérabilité critique connue |
-| Performance | Objectifs respectés |
-| Responsive | Affichage correct |
-| Documentation | Documentation actualisée |
+| Backend        | Tests réussis                            |
+| API            | Réponses conformes                       |
+| Frontend       | Interface fonctionnelle                  |
+| Permissions    | Contrôles validés                        |
+| Multi-tenant   | Isolation vérifiée                       |
+| Sécurité       | Aucune vulnérabilité critique connue     |
+| Performance    | Objectifs respectés                      |
+| Responsive     | Affichage correct                        |
+| Documentation  | Documentation actualisée                 |
 
 ## 16.1 Conditions de validation
 
@@ -10488,26 +10557,31 @@ ServiceFlow utilisera un pipeline automatisé pour contrôler la qualité du cod
 À chaque Pull Request :
 
 **Étape 1 — Vérification du code**
+
 - Vérification du formatage.
 - Analyse statique.
 - Vérification des dépendances.
 
 **Étape 2 — Tests backend**
+
 - Tests unitaires.
 - Tests API.
 - Tests d'intégration.
 
 **Étape 3 — Tests frontend**
+
 - Tests unitaires.
 - Tests des composants.
 - Vérification des types.
 
 **Étape 4 — Tests de sécurité**
+
 - Analyse des dépendances.
 - Vérification des configurations.
 - Tests de permissions critiques.
 
 **Étape 5 — Tests End-to-End**
+
 - Authentification.
 - Navigation.
 - Rendez-vous.
@@ -10539,12 +10613,12 @@ Une procédure de retour à la version précédente devra être disponible.
 
 ## 18.1 Classification
 
-| Priorité | Description | Exemple |
-|---|---|---|
-| P0 — Critique | Sécurité ou corruption majeure | Fuite de données entre entreprises |
-| P1 — Haute | Fonctionnalité essentielle inutilisable | Paiements incorrects |
-| P2 — Moyenne | Fonctionnalité partiellement défaillante | Filtre incorrect |
-| P3 — Faible | Problème visuel mineur | Espacement incorrect |
+| Priorité      | Description                              | Exemple                            |
+| ------------- | ---------------------------------------- | ---------------------------------- |
+| P0 — Critique | Sécurité ou corruption majeure           | Fuite de données entre entreprises |
+| P1 — Haute    | Fonctionnalité essentielle inutilisable  | Paiements incorrects               |
+| P2 — Moyenne  | Fonctionnalité partiellement défaillante | Filtre incorrect                   |
+| P3 — Faible   | Problème visuel mineur                   | Espacement incorrect               |
 
 ## 18.2 Cycle de traitement
 
@@ -10621,6 +10695,7 @@ La mise en production de ServiceFlow nécessitera une validation globale.
 La production est autorisée uniquement si :
 
 **GO :**
+
 - Aucun bug P0 ou P1 non résolu.
 - Tests critiques réussis.
 - Sécurité validée.
@@ -10630,6 +10705,7 @@ La production est autorisée uniquement si :
 - Staging validé.
 
 **NO-GO :**
+
 - Présence d'une vulnérabilité critique.
 - Fuite de données entre entreprises.
 - Erreur dans les calculs financiers.
@@ -10643,16 +10719,16 @@ La production est autorisée uniquement si :
 
 ServiceFlow suivra plusieurs indicateurs techniques.
 
-| Indicateur | Objectif initial |
-|---|---:|
-| Couverture des tests backend | ≥ 80 % |
-| Couverture des services métier critiques | ≥ 95 % |
-| Tests critiques réussis | 100 % |
-| Vulnérabilités critiques ouvertes | 0 |
-| Bugs P0 ouverts | 0 |
-| Bugs P1 ouverts avant production | 0 |
-| Régressions critiques | 0 |
-| Disponibilité cible | 99,9 % |
+| Indicateur                               | Objectif initial |
+| ---------------------------------------- | ---------------: |
+| Couverture des tests backend             |           ≥ 80 % |
+| Couverture des services métier critiques |           ≥ 95 % |
+| Tests critiques réussis                  |            100 % |
+| Vulnérabilités critiques ouvertes        |                0 |
+| Bugs P0 ouverts                          |                0 |
+| Bugs P1 ouverts avant production         |                0 |
+| Régressions critiques                    |                0 |
+| Disponibilité cible                      |           99,9 % |
 
 La couverture des tests ne garantit pas à elle seule la qualité. Elle doit être accompagnée de tests pertinents et de scénarios métier réalistes.
 
@@ -10662,24 +10738,24 @@ La couverture des tests ne garantit pas à elle seule la qualité. Elle doit êt
 
 Voici la matrice de référence qui devra guider la validation de chaque module.
 
-| Module | Unitaires | API | Intégration | E2E | Sécurité |
-|---|---|---|---|---|---|
-| Authentification | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Entreprises | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Utilisateurs | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Rôles et permissions | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Clients | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Services | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Employés | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Rendez-vous | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Devis | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Factures | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Paiements | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Remboursements | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Notifications | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Abonnements | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Rapports | ✓ | ✓ | ✓ | ✓ | ✓ |
-| PWA | ✓ | — | ✓ | ✓ | ✓ |
+| Module               | Unitaires | API | Intégration | E2E | Sécurité |
+| -------------------- | --------- | --- | ----------- | --- | -------- |
+| Authentification     | ✓         | ✓   | ✓           | ✓   | ✓        |
+| Entreprises          | ✓         | ✓   | ✓           | ✓   | ✓        |
+| Utilisateurs         | ✓         | ✓   | ✓           | ✓   | ✓        |
+| Rôles et permissions | ✓         | ✓   | ✓           | ✓   | ✓        |
+| Clients              | ✓         | ✓   | ✓           | ✓   | ✓        |
+| Services             | ✓         | ✓   | ✓           | ✓   | ✓        |
+| Employés             | ✓         | ✓   | ✓           | ✓   | ✓        |
+| Rendez-vous          | ✓         | ✓   | ✓           | ✓   | ✓        |
+| Devis                | ✓         | ✓   | ✓           | ✓   | ✓        |
+| Factures             | ✓         | ✓   | ✓           | ✓   | ✓        |
+| Paiements            | ✓         | ✓   | ✓           | ✓   | ✓        |
+| Remboursements       | ✓         | ✓   | ✓           | ✓   | ✓        |
+| Notifications        | ✓         | ✓   | ✓           | ✓   | ✓        |
+| Abonnements          | ✓         | ✓   | ✓           | ✓   | ✓        |
+| Rapports             | ✓         | ✓   | ✓           | ✓   | ✓        |
+| PWA                  | ✓         | —   | ✓           | ✓   | ✓        |
 
 ---
 
@@ -10796,7 +10872,6 @@ Ce document définira précisément :
 
 **Mon conseil :** terminons également les spécifications d'infrastructure et d'exploitation avant de commencer le développement. Cela permettra d'avoir une vision complète de la construction, du déploiement et de la maintenance de ServiceFlow.
 
-
 # DOCUMENT 14 — DEPLOYMENT_AND_DEVOPS_SPECIFICATIONS
 
 **Projet :** ServiceFlow  
@@ -10807,7 +10882,7 @@ Ce document définira précisément :
 **Base de données :** PostgreSQL  
 **Serveur web :** Nginx  
 **Environnement d'exécution :** Linux + PHP  
-**Architecture applicative :** SaaS multi-tenant  
+**Architecture applicative :** SaaS multi-tenant
 
 ---
 
@@ -10895,21 +10970,21 @@ Architecture logique :
 
 ## 2.2 Composants principaux
 
-| Composant | Technologie | Fonction |
-|---|---|---|
-| Frontend | PWA | Interface utilisateur |
-| Backend | Laravel | Logique métier et API |
-| Runtime | PHP-FPM | Exécution PHP |
-| Serveur web | Nginx | Reverse proxy et fichiers statiques |
-| Base de données | PostgreSQL | Stockage des données |
-| Cache | Redis | Cache applicatif |
-| Queues | Laravel Queue + Redis | Traitements asynchrones |
-| Scheduler | Laravel Scheduler | Tâches programmées |
-| Stockage | S3 compatible | Fichiers et documents |
-| CDN | CDN compatible | Distribution des ressources |
-| SSL | Let's Encrypt | Certificats HTTPS |
-| CI/CD | GitHub Actions | Automatisation des déploiements |
-| Monitoring | Sentry + Prometheus/Grafana | Surveillance |
+| Composant       | Technologie                 | Fonction                            |
+| --------------- | --------------------------- | ----------------------------------- |
+| Frontend        | PWA                         | Interface utilisateur               |
+| Backend         | Laravel                     | Logique métier et API               |
+| Runtime         | PHP-FPM                     | Exécution PHP                       |
+| Serveur web     | Nginx                       | Reverse proxy et fichiers statiques |
+| Base de données | PostgreSQL                  | Stockage des données                |
+| Cache           | Redis                       | Cache applicatif                    |
+| Queues          | Laravel Queue + Redis       | Traitements asynchrones             |
+| Scheduler       | Laravel Scheduler           | Tâches programmées                  |
+| Stockage        | S3 compatible               | Fichiers et documents               |
+| CDN             | CDN compatible              | Distribution des ressources         |
+| SSL             | Let's Encrypt               | Certificats HTTPS                   |
+| CI/CD           | GitHub Actions              | Automatisation des déploiements     |
+| Monitoring      | Sentry + Prometheus/Grafana | Surveillance                        |
 
 Les composants pourront être répartis sur plusieurs serveurs à mesure que ServiceFlow grandira.
 
@@ -10923,13 +10998,13 @@ Pour la première version commerciale, ServiceFlow utilisera une architecture mo
 
 Configuration recommandée :
 
-| Serveur | Configuration initiale | Fonction |
-|---|---|---|
-| Application | 4 vCPU / 8 Go RAM | Laravel, PHP-FPM, Nginx |
-| Base de données | 2 à 4 vCPU / 8 Go RAM | PostgreSQL |
-| Redis | 1 à 2 vCPU / 2 Go RAM | Cache et queues |
-| Stockage | S3 compatible | Documents et fichiers |
-| CDN | Service externe | Distribution PWA |
+| Serveur         | Configuration initiale | Fonction                |
+| --------------- | ---------------------- | ----------------------- |
+| Application     | 4 vCPU / 8 Go RAM      | Laravel, PHP-FPM, Nginx |
+| Base de données | 2 à 4 vCPU / 8 Go RAM  | PostgreSQL              |
+| Redis           | 1 à 2 vCPU / 2 Go RAM  | Cache et queues         |
+| Stockage        | S3 compatible          | Documents et fichiers   |
+| CDN             | Service externe        | Distribution PWA        |
 
 Cette architecture est une cible de départ et non une obligation de dimensionnement définitive. Les ressources devront être ajustées selon les tests de charge.
 
@@ -11377,12 +11452,12 @@ serviceflow.com
 
 Sous-domaines :
 
-| Domaine | Fonction |
-|---|---|
-| serviceflow.com | Site vitrine |
-| app.serviceflow.com | Application PWA |
-| api.serviceflow.com | API Laravel |
-| docs.serviceflow.com | Documentation |
+| Domaine                | Fonction            |
+| ---------------------- | ------------------- |
+| serviceflow.com        | Site vitrine        |
+| app.serviceflow.com    | Application PWA     |
+| api.serviceflow.com    | API Laravel         |
+| docs.serviceflow.com   | Documentation       |
 | status.serviceflow.com | Statut des services |
 
 ## 9.2 Multi-tenant
@@ -11555,25 +11630,25 @@ Mettre en place un système permettant de restaurer ServiceFlow après :
 
 ## 12.2 Éléments à sauvegarder
 
-| Élément | Sauvegarde |
-|---|---|
-| PostgreSQL | Obligatoire |
-| Fichiers S3 | Obligatoire |
-| Configuration | Obligatoire |
-| Variables sensibles | Sauvegarde sécurisée |
-| Scripts de déploiement | Git |
-| Logs importants | Selon politique |
-| Certificats et configuration TLS | Selon politique |
+| Élément                          | Sauvegarde           |
+| -------------------------------- | -------------------- |
+| PostgreSQL                       | Obligatoire          |
+| Fichiers S3                      | Obligatoire          |
+| Configuration                    | Obligatoire          |
+| Variables sensibles              | Sauvegarde sécurisée |
+| Scripts de déploiement           | Git                  |
+| Logs importants                  | Selon politique      |
+| Certificats et configuration TLS | Selon politique      |
 
 ## 12.3 Fréquence recommandée
 
-| Élément | Fréquence |
-|---|---|
-| Sauvegarde PostgreSQL | Quotidienne |
-| Journaux WAL | Continu ou fréquent |
-| Sauvegarde fichiers | Quotidienne ou selon changements |
-| Configuration | À chaque modification |
-| Snapshot serveur | Hebdomadaire |
+| Élément               | Fréquence                        |
+| --------------------- | -------------------------------- |
+| Sauvegarde PostgreSQL | Quotidienne                      |
+| Journaux WAL          | Continu ou fréquent              |
+| Sauvegarde fichiers   | Quotidienne ou selon changements |
+| Configuration         | À chaque modification            |
+| Snapshot serveur      | Hebdomadaire                     |
 
 La sauvegarde PostgreSQL devra permettre une restauration à un instant donné (PITR).
 
@@ -11608,10 +11683,10 @@ Une sauvegarde non testée ne devra pas être considérée comme une garantie de
 
 Objectifs initiaux proposés :
 
-| Indicateur | Objectif |
-|---|---|
-| RPO | 15 minutes |
-| RTO | 4 heures |
+| Indicateur | Objectif   |
+| ---------- | ---------- |
+| RPO        | 15 minutes |
+| RTO        | 4 heures   |
 
 **RPO :** quantité maximale de données que l'on accepte de perdre.
 
@@ -11645,15 +11720,15 @@ GenerateReportJob
 
 ## 13.3 Organisation des queues
 
-| Queue | Priorité | Fonction |
-|---|---|---|
-| critical | Très haute | Traitements critiques |
-| payments | Très haute | Traitements de paiement |
-| notifications | Haute | Notifications |
-| emails | Normale | Emails |
-| documents | Normale | Génération PDF |
-| reports | Basse | Rapports |
-| imports | Basse | Importations |
+| Queue         | Priorité   | Fonction                |
+| ------------- | ---------- | ----------------------- |
+| critical      | Très haute | Traitements critiques   |
+| payments      | Très haute | Traitements de paiement |
+| notifications | Haute      | Notifications           |
+| emails        | Normale    | Emails                  |
+| documents     | Normale    | Génération PDF          |
+| reports       | Basse      | Rapports                |
+| imports       | Basse      | Importations            |
 
 Les priorités devront être adaptées aux besoins métier.
 
@@ -11698,18 +11773,18 @@ Une seule entrée cron sera nécessaire sur chaque environnement concerné :
 
 ## 14.2 Tâches prévues
 
-| Tâche | Fréquence |
-|---|---|
-| Vérification des rendez-vous | Chaque minute ou selon besoin |
-| Rappels de rendez-vous | Toutes les minutes |
-| Vérification des factures échues | Quotidienne |
-| Notifications automatiques | Selon événements |
-| Nettoyage des fichiers temporaires | Quotidienne |
-| Nettoyage des sessions expirées | Selon configuration |
-| Vérification des abonnements | Quotidienne |
-| Génération des rapports | Selon programmation |
-| Nettoyage des anciens logs | Selon politique |
-| Vérification des jobs échoués | Régulière |
+| Tâche                              | Fréquence                     |
+| ---------------------------------- | ----------------------------- |
+| Vérification des rendez-vous       | Chaque minute ou selon besoin |
+| Rappels de rendez-vous             | Toutes les minutes            |
+| Vérification des factures échues   | Quotidienne                   |
+| Notifications automatiques         | Selon événements              |
+| Nettoyage des fichiers temporaires | Quotidienne                   |
+| Nettoyage des sessions expirées    | Selon configuration           |
+| Vérification des abonnements       | Quotidienne                   |
+| Génération des rapports            | Selon programmation           |
+| Nettoyage des anciens logs         | Selon politique               |
+| Vérification des jobs échoués      | Régulière                     |
 
 ## 14.3 Protection contre les doublons
 
@@ -11943,14 +12018,14 @@ Détecter rapidement :
 
 Solutions recommandées :
 
-| Outil | Fonction |
-|---|---|
-| Sentry | Erreurs applicatives |
-| Prometheus | Collecte de métriques |
-| Grafana | Visualisation |
-| Uptime Kuma | Surveillance disponibilité |
-| Loki | Centralisation des logs |
-| Alertmanager | Gestion des alertes |
+| Outil        | Fonction                   |
+| ------------ | -------------------------- |
+| Sentry       | Erreurs applicatives       |
+| Prometheus   | Collecte de métriques      |
+| Grafana      | Visualisation              |
+| Uptime Kuma  | Surveillance disponibilité |
+| Loki         | Centralisation des logs    |
+| Alertmanager | Gestion des alertes        |
 
 ## 17.3 Métriques à surveiller
 
@@ -12016,12 +12091,12 @@ Les alertes critiques devront être envoyées aux personnes responsables de l'ex
 
 ## 18.1 Classification
 
-| Niveau | Gravité | Exemple |
-|---|---|---|
-| P1 | Critique | Application totalement indisponible |
-| P2 | Élevée | Fonction métier essentielle indisponible |
-| P3 | Moyenne | Fonction secondaire dégradée |
-| P4 | Faible | Problème visuel ou mineur |
+| Niveau | Gravité  | Exemple                                  |
+| ------ | -------- | ---------------------------------------- |
+| P1     | Critique | Application totalement indisponible      |
+| P2     | Élevée   | Fonction métier essentielle indisponible |
+| P3     | Moyenne  | Fonction secondaire dégradée             |
+| P4     | Faible   | Problème visuel ou mineur                |
 
 ## 18.2 Procédure
 
@@ -12309,16 +12384,16 @@ Opérations régulières :
 
 ## 22.3 Fréquence
 
-| Opération | Fréquence |
-|---|---|
-| Vérification des sauvegardes | Quotidienne |
-| Surveillance infrastructure | Continue |
-| Vérification des erreurs | Quotidienne |
-| Analyse des performances | Hebdomadaire |
-| Mises à jour de sécurité | Dès disponibilité et validation |
-| Maintenance technique | Mensuelle |
-| Test de restauration | Trimestriel |
-| Audit infrastructure | Semestriel |
+| Opération                    | Fréquence                       |
+| ---------------------------- | ------------------------------- |
+| Vérification des sauvegardes | Quotidienne                     |
+| Surveillance infrastructure  | Continue                        |
+| Vérification des erreurs     | Quotidienne                     |
+| Analyse des performances     | Hebdomadaire                    |
+| Mises à jour de sécurité     | Dès disponibilité et validation |
+| Maintenance technique        | Mensuelle                       |
+| Test de restauration         | Trimestriel                     |
+| Audit infrastructure         | Semestriel                      |
 
 ---
 
@@ -12341,14 +12416,14 @@ Seuls les ports nécessaires seront ouverts.
 
 Exemple :
 
-| Port | Service | Accès |
-|---|---|---|
-| 22 | SSH | IP autorisées |
-| 80 | HTTP | Public |
-| 443 | HTTPS | Public |
-| 5432 | PostgreSQL | Réseau privé |
-| 6379 | Redis | Réseau privé |
-| 9000 | PHP-FPM | Local uniquement |
+| Port | Service    | Accès            |
+| ---- | ---------- | ---------------- |
+| 22   | SSH        | IP autorisées    |
+| 80   | HTTP       | Public           |
+| 443  | HTTPS      | Public           |
+| 5432 | PostgreSQL | Réseau privé     |
+| 6379 | Redis      | Réseau privé     |
+| 9000 | PHP-FPM    | Local uniquement |
 
 Les ports internes ne devront jamais être exposés inutilement à Internet.
 
@@ -12388,13 +12463,13 @@ ServiceFlow devra être capable d'évoluer progressivement.
 
 Les objectifs suivants sont des scénarios de planification, et non des capacités garanties.
 
-| Phase | Entreprises clientes | Architecture |
-|---|---:|---|
-| Phase 1 | 1 à 100 | Infrastructure initiale |
-| Phase 2 | 100 à 500 | Optimisation et séparation des services |
-| Phase 3 | 500 à 2 000 | Plusieurs instances applicatives |
-| Phase 4 | 2 000 à 10 000 | Architecture distribuée |
-| Phase 5 | 10 000+ | Infrastructure avancée |
+| Phase   | Entreprises clientes | Architecture                            |
+| ------- | -------------------: | --------------------------------------- |
+| Phase 1 |              1 à 100 | Infrastructure initiale                 |
+| Phase 2 |            100 à 500 | Optimisation et séparation des services |
+| Phase 3 |          500 à 2 000 | Plusieurs instances applicatives        |
+| Phase 4 |       2 000 à 10 000 | Architecture distribuée                 |
+| Phase 5 |              10 000+ | Infrastructure avancée                  |
 
 Le nombre d'entreprises ne suffit pas à déterminer la capacité réelle.
 
@@ -12420,15 +12495,15 @@ Assurer la continuité de ServiceFlow après une panne majeure.
 
 ## 25.2 Scénarios
 
-| Incident | Mesure prévue |
-|---|---|
-| Panne applicative | Redémarrage ou nouvelle release |
-| Panne Redis | Redémarrage et reconstruction du cache |
-| Panne PostgreSQL | Restauration ou bascule vers une réplica |
-| Perte de fichiers | Restauration depuis sauvegarde |
-| Panne serveur | Reconstruction sur une nouvelle instance |
-| Erreur de déploiement | Rollback |
-| Incident de sécurité | Isolement, investigation et restauration contrôlée |
+| Incident              | Mesure prévue                                      |
+| --------------------- | -------------------------------------------------- |
+| Panne applicative     | Redémarrage ou nouvelle release                    |
+| Panne Redis           | Redémarrage et reconstruction du cache             |
+| Panne PostgreSQL      | Restauration ou bascule vers une réplica           |
+| Perte de fichiers     | Restauration depuis sauvegarde                     |
+| Panne serveur         | Reconstruction sur une nouvelle instance           |
+| Erreur de déploiement | Rollback                                           |
+| Incident de sécurité  | Isolement, investigation et restauration contrôlée |
 
 ## 25.3 Documentation
 
@@ -12522,30 +12597,30 @@ Avant toute ouverture commerciale, les points suivants devront être validés.
 
 Les décisions suivantes constituent la base de référence pour le développement et l'exploitation de ServiceFlow.
 
-| Élément | Décision |
-|---|---|
-| Architecture | SaaS multi-tenant |
-| Backend | Laravel |
-| API | REST API |
-| Frontend | PWA |
-| Base de données | PostgreSQL |
-| Cache | Redis |
-| Queue | Laravel Queue + Redis |
-| Scheduler | Laravel Scheduler |
-| Serveur web | Nginx |
-| Runtime PHP | PHP-FPM |
-| Système serveur | Ubuntu Server LTS |
-| Stockage fichiers | S3 compatible |
-| SSL | Let's Encrypt |
-| CI/CD | GitHub Actions |
-| Gestion du code | Git |
-| Monitoring erreurs | Sentry |
-| Monitoring infrastructure | Prometheus + Grafana |
-| Logs | Centralisation des logs |
-| Environnements | Development, Staging, Production |
-| Déploiement | Releases versionnées |
-| Rollback | Retour à une release précédente |
-| Sauvegardes | Automatiques et externalisées |
+| Élément                   | Décision                         |
+| ------------------------- | -------------------------------- |
+| Architecture              | SaaS multi-tenant                |
+| Backend                   | Laravel                          |
+| API                       | REST API                         |
+| Frontend                  | PWA                              |
+| Base de données           | PostgreSQL                       |
+| Cache                     | Redis                            |
+| Queue                     | Laravel Queue + Redis            |
+| Scheduler                 | Laravel Scheduler                |
+| Serveur web               | Nginx                            |
+| Runtime PHP               | PHP-FPM                          |
+| Système serveur           | Ubuntu Server LTS                |
+| Stockage fichiers         | S3 compatible                    |
+| SSL                       | Let's Encrypt                    |
+| CI/CD                     | GitHub Actions                   |
+| Gestion du code           | Git                              |
+| Monitoring erreurs        | Sentry                           |
+| Monitoring infrastructure | Prometheus + Grafana             |
+| Logs                      | Centralisation des logs          |
+| Environnements            | Development, Staging, Production |
+| Déploiement               | Releases versionnées             |
+| Rollback                  | Retour à une release précédente  |
+| Sauvegardes               | Automatiques et externalisées    |
 
 ---
 
@@ -12622,7 +12697,6 @@ Il couvrira notamment :
 15. La sécurisation des échanges externes.
 
 **Mon conseil :** terminons ce document avant le développement afin que chaque fonctionnalité dépendant d'un service externe dispose d'une architecture, d'une méthode d'intégration et d'une stratégie de secours clairement définies.
-
 
 # DOCUMENT 15 — INTEGRATIONS_AND_EXTERNAL_SERVICES_SPECIFICATIONS
 
@@ -12726,7 +12800,7 @@ Architecture :
    Cloud Storage
 ```
 
-*Les possibilités d'intégration Apple Calendar seront évaluées selon les interfaces disponibles et les besoins de synchronisation.*
+_Les possibilités d'intégration Apple Calendar seront évaluées selon les interfaces disponibles et les besoins de synchronisation._
 
 ## 2.2. Organisation Laravel
 
@@ -12951,17 +13025,17 @@ NOTIFICATION
 
 Les statuts internes seront :
 
-| Statut | Description |
-|---|---|
-| pending | Paiement initié |
-| processing | Traitement en cours |
-| succeeded | Paiement confirmé |
-| failed | Paiement échoué |
-| cancelled | Paiement annulé |
-| expired | Paiement expiré |
-| partially_refunded | Remboursement partiel |
-| refunded | Paiement intégralement remboursé |
-| disputed | Paiement contesté |
+| Statut             | Description                      |
+| ------------------ | -------------------------------- |
+| pending            | Paiement initié                  |
+| processing         | Traitement en cours              |
+| succeeded          | Paiement confirmé                |
+| failed             | Paiement échoué                  |
+| cancelled          | Paiement annulé                  |
+| expired            | Paiement expiré                  |
+| partially_refunded | Remboursement partiel            |
+| refunded           | Paiement intégralement remboursé |
+| disputed           | Paiement contesté                |
 
 Le statut `succeeded` ne devra jamais être attribué uniquement parce que le client est redirigé vers une page de succès.
 
@@ -13934,11 +14008,11 @@ ServiceFlow devra prévoir :
 
 Trois environnements seront prévus :
 
-| Environnement | Utilisation |
-|---|---|
-| Local | Développement |
-| Staging | Tests et validation |
-| Production | Utilisation réelle |
+| Environnement | Utilisation         |
+| ------------- | ------------------- |
+| Local         | Développement       |
+| Staging       | Tests et validation |
+| Production    | Utilisation réelle  |
 
 Les clés de test ne devront jamais être utilisées en production.
 
@@ -13952,17 +14026,17 @@ ServiceFlow devra contrôler les consommations des services externes afin de pr�
 
 ## 15.2. Types de limites
 
-| Service | Limitation possible |
-|---|---|
-| Paiement | Nombre de transactions |
-| Email | Nombre d'emails |
-| SMS | Nombre de SMS |
-| WhatsApp | Limites du compte et de la plateforme |
-| Google Calendar | Quotas API |
-| Maps | Nombre de requêtes |
-| Stockage | Volume utilisé |
-| PDF | Ressources serveur |
-| API tierces | Limites par fournisseur |
+| Service         | Limitation possible                   |
+| --------------- | ------------------------------------- |
+| Paiement        | Nombre de transactions                |
+| Email           | Nombre d'emails                       |
+| SMS             | Nombre de SMS                         |
+| WhatsApp        | Limites du compte et de la plateforme |
+| Google Calendar | Quotas API                            |
+| Maps            | Nombre de requêtes                    |
+| Stockage        | Volume utilisé                        |
+| PDF             | Ressources serveur                    |
+| API tierces     | Limites par fournisseur               |
 
 ## 15.3. Contrôle par entreprise
 
@@ -14013,18 +14087,18 @@ ServiceFlow devra continuer à fonctionner même lorsque certains fournisseurs e
 
 ## 16.2. Catégories d'erreurs
 
-| Erreur | Traitement |
-|---|---|
-| Timeout | Nouvelle tentative |
-| Erreur réseau | Nouvelle tentative |
-| HTTP 429 | Respect de Retry-After |
-| HTTP 500 | Nouvelle tentative |
-| HTTP 502 | Nouvelle tentative |
-| HTTP 503 | Nouvelle tentative |
-| HTTP 401 | Vérification des identifiants |
-| HTTP 403 | Vérification des autorisations |
-| HTTP 400 | Correction de la requête |
-| Ressource inexistante | Vérification métier |
+| Erreur                | Traitement                     |
+| --------------------- | ------------------------------ |
+| Timeout               | Nouvelle tentative             |
+| Erreur réseau         | Nouvelle tentative             |
+| HTTP 429              | Respect de Retry-After         |
+| HTTP 500              | Nouvelle tentative             |
+| HTTP 502              | Nouvelle tentative             |
+| HTTP 503              | Nouvelle tentative             |
+| HTTP 401              | Vérification des identifiants  |
+| HTTP 403              | Vérification des autorisations |
+| HTTP 400              | Correction de la requête       |
+| Ressource inexistante | Vérification métier            |
 
 Les erreurs permanentes ne devront pas faire l'objet de tentatives infinies.
 
@@ -14034,13 +14108,13 @@ Les nouvelles tentatives utiliseront un mécanisme d'Exponential Backoff.
 
 Exemple de politique initiale :
 
-| Tentative | Délai |
-|---|---|
-| 1 | Immédiat |
-| 2 | 30 secondes |
-| 3 | 2 minutes |
-| 4 | 10 minutes |
-| 5 | 30 minutes |
+| Tentative | Délai       |
+| --------- | ----------- |
+| 1         | Immédiat    |
+| 2         | 30 secondes |
+| 3         | 2 minutes   |
+| 4         | 10 minutes  |
+| 5         | 30 minutes  |
 
 Ces valeurs pourront être adaptées au type d'intégration.
 
@@ -14064,10 +14138,10 @@ Un mécanisme Circuit Breaker sera prévu.
 
 Trois états :
 
-| État | Fonctionnement |
-|---|---|
-| Closed | Requêtes normales |
-| Open | Appels temporairement bloqués |
+| État      | Fonctionnement                    |
+| --------- | --------------------------------- |
+| Closed    | Requêtes normales                 |
+| Open      | Appels temporairement bloqués     |
 | Half-open | Reprise avec requêtes de contrôle |
 
 Ce mécanisme évitera de surcharger un fournisseur déjà indisponible.
@@ -14142,15 +14216,15 @@ RetryIntegrationJob
 
 ## 17.5. Priorités
 
-| Priorité | Traitements |
-|---|---|
-| Très haute | Webhooks de paiement |
-| Haute | Confirmation des paiements |
-| Haute | Notifications critiques |
-| Normale | Emails |
-| Normale | SMS |
-| Normale | Génération PDF |
-| Basse | Synchronisations périodiques |
+| Priorité   | Traitements                  |
+| ---------- | ---------------------------- |
+| Très haute | Webhooks de paiement         |
+| Haute      | Confirmation des paiements   |
+| Haute      | Notifications critiques      |
+| Normale    | Emails                       |
+| Normale    | SMS                          |
+| Normale    | Génération PDF               |
+| Basse      | Synchronisations périodiques |
 
 Les files devront être configurées pour empêcher qu'une tâche volumineuse bloque les traitements prioritaires.
 
@@ -14530,18 +14604,18 @@ ServiceFlow ne devra pas intégrer tous les fournisseurs simultanément.
 
 Les prestataires seront évalués selon :
 
-| Critère | Importance |
-|---|---|
-| Disponibilité géographique | Critique |
-| Sécurité | Critique |
-| Fiabilité | Critique |
-| Documentation API | Élevée |
-| Tarification | Élevée |
-| Support technique | Élevée |
-| Webhooks | Élevée |
-| Environnement Sandbox | Élevée |
-| Facilité d'intégration | Moyenne |
-| Évolutivité | Élevée |
+| Critère                    | Importance |
+| -------------------------- | ---------- |
+| Disponibilité géographique | Critique   |
+| Sécurité                   | Critique   |
+| Fiabilité                  | Critique   |
+| Documentation API          | Élevée     |
+| Tarification               | Élevée     |
+| Support technique          | Élevée     |
+| Webhooks                   | Élevée     |
+| Environnement Sandbox      | Élevée     |
+| Facilité d'intégration     | Moyenne    |
+| Évolutivité                | Élevée     |
 
 ## 23.1. Priorité géographique
 
@@ -14553,21 +14627,21 @@ Les moyens de paiement locaux devront être privilégiés lorsqu'ils sont dispon
 
 ## 23.2. Fournisseurs prioritaires à étudier
 
-| Catégorie | Candidats |
-|---|---|
-| Paiement | FedaPay |
-| Paiement | KKiaPay |
-| Paiement | CinetPay |
-| Paiement international | Flutterwave |
-| Email | Resend |
-| Email secondaire | SMTP / Amazon SES |
-| WhatsApp | Meta Cloud API |
-| Calendrier | Google Calendar |
-| Calendrier | Microsoft Graph |
-| Cartographie | Google Maps |
-| Cartographie alternative | OpenStreetMap |
-| Stockage | S3 Compatible |
-| PDF | Dompdf / Browsershot |
+| Catégorie                | Candidats            |
+| ------------------------ | -------------------- |
+| Paiement                 | FedaPay              |
+| Paiement                 | KKiaPay              |
+| Paiement                 | CinetPay             |
+| Paiement international   | Flutterwave          |
+| Email                    | Resend               |
+| Email secondaire         | SMTP / Amazon SES    |
+| WhatsApp                 | Meta Cloud API       |
+| Calendrier               | Google Calendar      |
+| Calendrier               | Microsoft Graph      |
+| Cartographie             | Google Maps          |
+| Cartographie alternative | OpenStreetMap        |
+| Stockage                 | S3 Compatible        |
+| PDF                      | Dompdf / Browsershot |
 
 Cette liste représente des candidats techniques et non des intégrations déjà contractées ou activées.
 
@@ -14706,31 +14780,31 @@ Vérifier :
 
 Le document sera considéré comme techniquement implémentable lorsque les exigences suivantes seront respectées.
 
-| ID | Exigence | Priorité |
-|---|---|---|
-| INT-001 | Architecture centralisée des intégrations | Critique |
-| INT-002 | Système d'adaptateurs | Critique |
-| INT-003 | Gestion sécurisée des clés API | Critique |
-| INT-004 | Séparation multi-tenant | Critique |
-| INT-005 | Gestion des paiements | Critique |
-| INT-006 | Vérification serveur des paiements | Critique |
-| INT-007 | Gestion des webhooks | Critique |
+| ID      | Exigence                                   | Priorité |
+| ------- | ------------------------------------------ | -------- |
+| INT-001 | Architecture centralisée des intégrations  | Critique |
+| INT-002 | Système d'adaptateurs                      | Critique |
+| INT-003 | Gestion sécurisée des clés API             | Critique |
+| INT-004 | Séparation multi-tenant                    | Critique |
+| INT-005 | Gestion des paiements                      | Critique |
+| INT-006 | Vérification serveur des paiements         | Critique |
+| INT-007 | Gestion des webhooks                       | Critique |
 | INT-008 | Protection contre les événements dupliqués | Critique |
-| INT-009 | Envoi des emails | Haute |
-| INT-010 | Génération PDF | Haute |
-| INT-011 | Stockage sécurisé | Haute |
-| INT-012 | Gestion des SMS | Haute |
-| INT-013 | Intégration WhatsApp | Moyenne |
-| INT-014 | Google Calendar | Haute |
-| INT-015 | iCalendar | Moyenne |
-| INT-016 | Microsoft Outlook | Basse |
-| INT-017 | Cartographie | Moyenne |
-| INT-018 | Gestion des quotas | Haute |
-| INT-019 | Retry Strategy | Critique |
-| INT-020 | Circuit Breaker | Haute |
-| INT-021 | Monitoring | Haute |
-| INT-022 | Journalisation | Haute |
-| INT-023 | Tests de résilience | Critique |
+| INT-009 | Envoi des emails                           | Haute    |
+| INT-010 | Génération PDF                             | Haute    |
+| INT-011 | Stockage sécurisé                          | Haute    |
+| INT-012 | Gestion des SMS                            | Haute    |
+| INT-013 | Intégration WhatsApp                       | Moyenne  |
+| INT-014 | Google Calendar                            | Haute    |
+| INT-015 | iCalendar                                  | Moyenne  |
+| INT-016 | Microsoft Outlook                          | Basse    |
+| INT-017 | Cartographie                               | Moyenne  |
+| INT-018 | Gestion des quotas                         | Haute    |
+| INT-019 | Retry Strategy                             | Critique |
+| INT-020 | Circuit Breaker                            | Haute    |
+| INT-021 | Monitoring                                 | Haute    |
+| INT-022 | Journalisation                             | Haute    |
+| INT-023 | Tests de résilience                        | Critique |
 
 ---
 
@@ -14738,31 +14812,31 @@ Le document sera considéré comme techniquement implémentable lorsque les exig
 
 Les décisions suivantes constituent la référence pour le développement.
 
-| Élément | Décision |
-|---|---|
-| Backend | Laravel |
-| Frontend | PWA |
-| Architecture | Multi-tenant |
-| Couche d'intégration | Centralisée |
-| Pattern | Adapter Pattern |
-| Paiements | Plusieurs fournisseurs possibles |
-| Email | Service externe interchangeable |
-| SMS | Service externe interchangeable |
-| WhatsApp | Meta Cloud API |
-| PDF | Génération côté serveur |
-| Stockage | Filesystem Laravel / S3 Compatible |
-| Calendrier principal | Google Calendar |
-| Calendrier secondaire | iCalendar |
-| Cartographie | Fournisseur interchangeable |
-| Webhooks | Gestionnaire centralisé |
-| Authentification externe | API Key / OAuth 2.0 |
-| Protection des secrets | Chiffrement |
-| Files d'attente | Laravel Queue |
-| Gestion des tâches | Redis |
-| Reprise après erreur | Exponential Backoff |
-| Résilience | Circuit Breaker |
-| Monitoring | Centralisé |
-| Journalisation | Centralisée et sécurisée |
+| Élément                  | Décision                           |
+| ------------------------ | ---------------------------------- |
+| Backend                  | Laravel                            |
+| Frontend                 | PWA                                |
+| Architecture             | Multi-tenant                       |
+| Couche d'intégration     | Centralisée                        |
+| Pattern                  | Adapter Pattern                    |
+| Paiements                | Plusieurs fournisseurs possibles   |
+| Email                    | Service externe interchangeable    |
+| SMS                      | Service externe interchangeable    |
+| WhatsApp                 | Meta Cloud API                     |
+| PDF                      | Génération côté serveur            |
+| Stockage                 | Filesystem Laravel / S3 Compatible |
+| Calendrier principal     | Google Calendar                    |
+| Calendrier secondaire    | iCalendar                          |
+| Cartographie             | Fournisseur interchangeable        |
+| Webhooks                 | Gestionnaire centralisé            |
+| Authentification externe | API Key / OAuth 2.0                |
+| Protection des secrets   | Chiffrement                        |
+| Files d'attente          | Laravel Queue                      |
+| Gestion des tâches       | Redis                              |
+| Reprise après erreur     | Exponential Backoff                |
+| Résilience               | Circuit Breaker                    |
+| Monitoring               | Centralisé                         |
+| Journalisation           | Centralisée et sécurisée           |
 
 ---
 
@@ -14881,7 +14955,6 @@ Il devra préciser :
 **Point architectural important :** les paiements des clients des entreprises et les paiements des abonnements ServiceFlow devront rester deux systèmes financiers distincts.
 
 C'est indispensable pour construire un véritable SaaS commercialisable et évolutif.
-
 
 Nous allons maintenant préparer le **document 16 — SUBSCRIPTION_AND_SAAS_BILLING_SPECIFICATIONS**.
 
@@ -15009,26 +15082,26 @@ ServiceFlow utilisera initialement quatre formules commerciales.
 
 Les tarifs ci-dessous constituent une proposition de lancement. Ils devront être configurables depuis le Super Admin.
 
-| Fonctionnalités | Starter | Pro | Business | Enterprise |
-|---|---:|---:|---:|---:|
-| Prix mensuel | 5 000 FCFA | 10 000 FCFA | 20 000 FCFA | Sur devis |
-| Prix annuel | 50 000 FCFA | 100 000 FCFA | 200 000 FCFA | Sur devis |
-| Utilisateurs | 2 | 5 | 15 | Personnalisé |
-| Rendez-vous | 200/mois | Illimités | Illimités | Illimités |
-| Clients | 300 | Illimités | Illimités | Illimités |
-| Services | 10 | Illimités | Illimités | Illimités |
-| Personnel | 2 | 5 | 15 | Personnalisé |
-| Gestion des rendez-vous | Oui | Oui | Oui | Oui |
-| Gestion des clients | Oui | Oui | Oui | Oui |
-| Devis | Oui | Oui | Oui | Oui |
-| Factures | Oui | Oui | Oui | Oui |
-| Dépenses | Non | Oui | Oui | Oui |
-| Rapports avancés | Non | Oui | Oui | Oui |
-| Notifications SMS | Non | En option | Incluses selon quota | Personnalisées |
-| Notifications WhatsApp | Non | En option | En option | Personnalisées |
-| API | Non | Non | Limitée | Complète |
-| Multi-sites | Non | Non | Oui | Oui |
-| Support | Standard | Prioritaire | Prioritaire | Dédié |
+| Fonctionnalités         |     Starter |          Pro |             Business |     Enterprise |
+| ----------------------- | ----------: | -----------: | -------------------: | -------------: |
+| Prix mensuel            |  5 000 FCFA |  10 000 FCFA |          20 000 FCFA |      Sur devis |
+| Prix annuel             | 50 000 FCFA | 100 000 FCFA |         200 000 FCFA |      Sur devis |
+| Utilisateurs            |           2 |            5 |                   15 |   Personnalisé |
+| Rendez-vous             |    200/mois |    Illimités |            Illimités |      Illimités |
+| Clients                 |         300 |    Illimités |            Illimités |      Illimités |
+| Services                |          10 |    Illimités |            Illimités |      Illimités |
+| Personnel               |           2 |            5 |                   15 |   Personnalisé |
+| Gestion des rendez-vous |         Oui |          Oui |                  Oui |            Oui |
+| Gestion des clients     |         Oui |          Oui |                  Oui |            Oui |
+| Devis                   |         Oui |          Oui |                  Oui |            Oui |
+| Factures                |         Oui |          Oui |                  Oui |            Oui |
+| Dépenses                |         Non |          Oui |                  Oui |            Oui |
+| Rapports avancés        |         Non |          Oui |                  Oui |            Oui |
+| Notifications SMS       |         Non |    En option | Incluses selon quota | Personnalisées |
+| Notifications WhatsApp  |         Non |    En option |            En option | Personnalisées |
+| API                     |         Non |          Non |              Limitée |       Complète |
+| Multi-sites             |         Non |          Non |                  Oui |            Oui |
+| Support                 |    Standard |  Prioritaire |          Prioritaire |          Dédié |
 
 ### 3.1 Règles importantes
 
@@ -15069,22 +15142,22 @@ Exemple :
 
 ```json
 {
-  "plan": "starter",
-  "features": {
-    "appointments": true,
-    "customers": true,
-    "invoices": true,
-    "expenses": false,
-    "advanced_reports": false,
-    "api_access": false
-  },
-  "limits": {
-    "users": 2,
-    "appointments_per_month": 200,
-    "customers": 300,
-    "services": 10,
-    "staff": 2
-  }
+    "plan": "starter",
+    "features": {
+        "appointments": true,
+        "customers": true,
+        "invoices": true,
+        "expenses": false,
+        "advanced_reports": false,
+        "api_access": false
+    },
+    "limits": {
+        "users": 2,
+        "appointments_per_month": 200,
+        "customers": 300,
+        "services": 10,
+        "staff": 2
+    }
 }
 ```
 
@@ -15150,16 +15223,16 @@ Le système crée :
 
 Les statuts suivants sont recommandés :
 
-| Statut | Signification |
-|---|---|
-| trialing | Période d'essai |
-| active | Abonnement actif |
-| past_due | Paiement en retard |
-| suspended | Accès suspendu |
-| canceled | Abonnement résilié |
-| expired | Abonnement expiré |
-| incomplete | Paiement initial non terminé |
-| unpaid | Paiement définitivement échoué |
+| Statut     | Signification                  |
+| ---------- | ------------------------------ |
+| trialing   | Période d'essai                |
+| active     | Abonnement actif               |
+| past_due   | Paiement en retard             |
+| suspended  | Accès suspendu                 |
+| canceled   | Abonnement résilié             |
+| expired    | Abonnement expiré              |
+| incomplete | Paiement initial non terminé   |
+| unpaid     | Paiement définitivement échoué |
 
 Les transitions doivent être contrôlées par le Subscription Engine.
 
@@ -15227,13 +15300,13 @@ Le Super Admin pourra modifier cette durée.
 
 Notifications recommandées :
 
-| Moment | Notification |
-|---|---|
-| Début | Confirmation de l'essai |
-| J-7 | Rappel |
-| J-3 | Rappel |
-| J-1 | Dernier rappel |
-| Expiration | Fin de l'essai |
+| Moment     | Notification            |
+| ---------- | ----------------------- |
+| Début      | Confirmation de l'essai |
+| J-7        | Rappel                  |
+| J-3        | Rappel                  |
+| J-1        | Dernier rappel          |
+| Expiration | Fin de l'essai          |
 
 Le système doit empêcher les abus évidents, notamment la création répétée de comptes pour bénéficier indéfiniment des essais gratuits.
 
@@ -15323,14 +15396,14 @@ Une facture doit contenir :
 
 ## 8.2 Statuts
 
-| Statut | Description |
-|---|---|
-| draft | Brouillon |
-| open | En attente de paiement |
-| paid | Payée |
-| overdue | En retard |
-| void | Annulée |
-| refunded | Remboursée |
+| Statut   | Description            |
+| -------- | ---------------------- |
+| draft    | Brouillon              |
+| open     | En attente de paiement |
+| paid     | Payée                  |
+| overdue  | En retard              |
+| void     | Annulée                |
+| refunded | Remboursée             |
 
 ## 8.3 Numérotation
 
@@ -15446,13 +15519,13 @@ Un paiement peut échouer pour plusieurs raisons :
 
 Configuration initiale proposée :
 
-| Tentative | Moment |
-|---|---|
-| Première | Jour de l'échéance |
-| Deuxième | J+1 |
-| Troisième | J+3 |
-| Quatrième | J+5 |
-| Dernière | J+7 |
+| Tentative | Moment             |
+| --------- | ------------------ |
+| Première  | Jour de l'échéance |
+| Deuxième  | J+1                |
+| Troisième | J+3                |
+| Quatrième | J+5                |
+| Dernière  | J+7                |
 
 Cette politique doit être configurable.
 
@@ -15671,15 +15744,15 @@ ServiceFlow doit pouvoir vendre des fonctionnalités additionnelles.
 
 Exemples :
 
-| Option | Modèle de facturation |
-|---|---|
-| SMS supplémentaires | Par volume |
-| Notifications WhatsApp | Par volume ou forfait |
-| Utilisateur supplémentaire | Mensuel |
-| Site supplémentaire | Mensuel |
-| Stockage supplémentaire | Mensuel |
-| API avancée | Mensuel |
-| Rapports avancés | Mensuel |
+| Option                     | Modèle de facturation |
+| -------------------------- | --------------------- |
+| SMS supplémentaires        | Par volume            |
+| Notifications WhatsApp     | Par volume ou forfait |
+| Utilisateur supplémentaire | Mensuel               |
+| Site supplémentaire        | Mensuel               |
+| Stockage supplémentaire    | Mensuel               |
+| API avancée                | Mensuel               |
+| Rapports avancés           | Mensuel               |
 
 Ces options doivent être gérées par un système d'Add-ons.
 
@@ -15916,19 +15989,19 @@ Canaux :
 
 Événements déclencheurs :
 
-| Événement | Notification |
-|---|---|
+| Événement           | Notification |
+| ------------------- | ------------ |
 | Création abonnement | Confirmation |
-| Début essai | Bienvenue |
-| Fin essai proche | Rappel |
-| Paiement réussi | Reçu |
-| Paiement échoué | Alerte |
-| Échéance proche | Rappel |
-| Suspension | Alerte |
-| Réactivation | Confirmation |
-| Changement formule | Confirmation |
-| Résiliation | Confirmation |
-| Remboursement | Confirmation |
+| Début essai         | Bienvenue    |
+| Fin essai proche    | Rappel       |
+| Paiement réussi     | Reçu         |
+| Paiement échoué     | Alerte       |
+| Échéance proche     | Rappel       |
+| Suspension          | Alerte       |
+| Réactivation        | Confirmation |
+| Changement formule  | Confirmation |
+| Résiliation         | Confirmation |
+| Remboursement       | Confirmation |
 
 Les notifications commerciales doivent pouvoir être configurées indépendamment des notifications financières essentielles.
 
@@ -15940,92 +16013,92 @@ Les tables suivantes doivent être créées dans la base centrale de ServiceFlow
 
 ## 23.1 Table `subscription_plans`
 
-| Colonne | Type |
-|---|---|
-| id | BIGINT |
-| name | VARCHAR |
-| slug | VARCHAR |
-| description | TEXT |
-| is_active | BOOLEAN |
-| is_public | BOOLEAN |
-| sort_order | INTEGER |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| Colonne     | Type      |
+| ----------- | --------- |
+| id          | BIGINT    |
+| name        | VARCHAR   |
+| slug        | VARCHAR   |
+| description | TEXT      |
+| is_active   | BOOLEAN   |
+| is_public   | BOOLEAN   |
+| sort_order  | INTEGER   |
+| created_at  | TIMESTAMP |
+| updated_at  | TIMESTAMP |
 
 ## 23.2 Table `subscription_plan_versions`
 
-| Colonne | Type |
-|---|---|
-| id | BIGINT |
-| plan_id | BIGINT |
-| version | INTEGER |
-| monthly_price | DECIMAL |
-| yearly_price | DECIMAL |
-| currency | VARCHAR(3) |
-| features | JSON |
-| limits | JSON |
-| effective_from | TIMESTAMP |
+| Colonne         | Type           |
+| --------------- | -------------- |
+| id              | BIGINT         |
+| plan_id         | BIGINT         |
+| version         | INTEGER        |
+| monthly_price   | DECIMAL        |
+| yearly_price    | DECIMAL        |
+| currency        | VARCHAR(3)     |
+| features        | JSON           |
+| limits          | JSON           |
+| effective_from  | TIMESTAMP      |
 | effective_until | TIMESTAMP NULL |
-| created_at | TIMESTAMP |
+| created_at      | TIMESTAMP      |
 
 Cette table conserve l'historique des conditions commerciales.
 
 ## 23.3 Table `subscriptions`
 
-| Colonne | Type |
-|---|---|
-| id | BIGINT |
-| company_id | BIGINT |
-| plan_id | BIGINT |
-| plan_version_id | BIGINT |
-| status | VARCHAR |
-| billing_interval | VARCHAR |
-| currency | VARCHAR(3) |
-| amount | DECIMAL |
-| trial_starts_at | TIMESTAMP NULL |
-| trial_ends_at | TIMESTAMP NULL |
-| current_period_start | TIMESTAMP |
-| current_period_end | TIMESTAMP |
-| next_billing_at | TIMESTAMP NULL |
-| cancel_at_period_end | BOOLEAN |
-| canceled_at | TIMESTAMP NULL |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| Colonne              | Type           |
+| -------------------- | -------------- |
+| id                   | BIGINT         |
+| company_id           | BIGINT         |
+| plan_id              | BIGINT         |
+| plan_version_id      | BIGINT         |
+| status               | VARCHAR        |
+| billing_interval     | VARCHAR        |
+| currency             | VARCHAR(3)     |
+| amount               | DECIMAL        |
+| trial_starts_at      | TIMESTAMP NULL |
+| trial_ends_at        | TIMESTAMP NULL |
+| current_period_start | TIMESTAMP      |
+| current_period_end   | TIMESTAMP      |
+| next_billing_at      | TIMESTAMP NULL |
+| cancel_at_period_end | BOOLEAN        |
+| canceled_at          | TIMESTAMP NULL |
+| created_at           | TIMESTAMP      |
+| updated_at           | TIMESTAMP      |
 
 ## 23.4 Table `subscription_invoices`
 
-| Colonne | Type |
-|---|---|
-| id | BIGINT |
-| company_id | BIGINT |
-| subscription_id | BIGINT |
-| invoice_number | VARCHAR |
-| subtotal | DECIMAL |
-| discount_amount | DECIMAL |
-| tax_amount | DECIMAL |
-| total | DECIMAL |
-| currency | VARCHAR(3) |
-| status | VARCHAR |
-| issued_at | TIMESTAMP |
-| due_at | TIMESTAMP |
-| paid_at | TIMESTAMP NULL |
-| created_at | TIMESTAMP |
+| Colonne         | Type           |
+| --------------- | -------------- |
+| id              | BIGINT         |
+| company_id      | BIGINT         |
+| subscription_id | BIGINT         |
+| invoice_number  | VARCHAR        |
+| subtotal        | DECIMAL        |
+| discount_amount | DECIMAL        |
+| tax_amount      | DECIMAL        |
+| total           | DECIMAL        |
+| currency        | VARCHAR(3)     |
+| status          | VARCHAR        |
+| issued_at       | TIMESTAMP      |
+| due_at          | TIMESTAMP      |
+| paid_at         | TIMESTAMP NULL |
+| created_at      | TIMESTAMP      |
 
 ## 23.5 Table `subscription_payments`
 
-| Colonne | Type |
-|---|---|
-| id | BIGINT |
-| company_id | BIGINT |
-| invoice_id | BIGINT |
-| subscription_id | BIGINT |
-| gateway | VARCHAR |
-| gateway_reference | VARCHAR |
-| amount | DECIMAL |
-| currency | VARCHAR(3) |
-| status | VARCHAR |
-| paid_at | TIMESTAMP NULL |
-| created_at | TIMESTAMP |
+| Colonne           | Type           |
+| ----------------- | -------------- |
+| id                | BIGINT         |
+| company_id        | BIGINT         |
+| invoice_id        | BIGINT         |
+| subscription_id   | BIGINT         |
+| gateway           | VARCHAR        |
+| gateway_reference | VARCHAR        |
+| amount            | DECIMAL        |
+| currency          | VARCHAR(3)     |
+| status            | VARCHAR        |
+| paid_at           | TIMESTAMP NULL |
+| created_at        | TIMESTAMP      |
 
 ## 23.6 Table `subscription_payment_attempts`
 
@@ -16301,14 +16374,14 @@ Les webhooks doivent être isolés des routes API destinées aux utilisateurs.
 
 Les rôles suivants doivent être pris en charge :
 
-| Rôle | Autorisations |
-|---|---|
-| Super Admin | Contrôle global |
-| Billing Admin | Gestion financière SaaS |
-| Support Admin | Consultation et assistance |
-| Company Owner | Gestion de son abonnement |
-| Company Admin | Consultation selon permissions |
-| Company User | Aucun contrôle financier global |
+| Rôle          | Autorisations                   |
+| ------------- | ------------------------------- |
+| Super Admin   | Contrôle global                 |
+| Billing Admin | Gestion financière SaaS         |
+| Support Admin | Consultation et assistance      |
+| Company Owner | Gestion de son abonnement       |
+| Company Admin | Consultation selon permissions  |
+| Company User  | Aucun contrôle financier global |
 
 ## Règles obligatoires
 
@@ -16350,18 +16423,18 @@ Ce journal permettra de suivre les encaissements, remboursements, avoirs et ajus
 
 Les traitements suivants doivent être exécutés en arrière-plan.
 
-| Job | Fonction |
-|---|---|
-| ProcessSubscriptionRenewals | Renouvellements |
-| GenerateSubscriptionInvoices | Factures récurrentes |
-| ProcessFailedPayments | Nouvelles tentatives |
-| ExpireTrials | Expiration des essais |
-| SuspendOverdueSubscriptions | Suspensions |
-| ReactivatePaidSubscriptions | Réactivations |
-| CalculateSubscriptionUsage | Quotas |
-| SendBillingNotifications | Notifications |
-| ReconcileGatewayPayments | Rapprochement |
-| CalculateSaaSMetrics | Statistiques |
+| Job                          | Fonction              |
+| ---------------------------- | --------------------- |
+| ProcessSubscriptionRenewals  | Renouvellements       |
+| GenerateSubscriptionInvoices | Factures récurrentes  |
+| ProcessFailedPayments        | Nouvelles tentatives  |
+| ExpireTrials                 | Expiration des essais |
+| SuspendOverdueSubscriptions  | Suspensions           |
+| ReactivatePaidSubscriptions  | Réactivations         |
+| CalculateSubscriptionUsage   | Quotas                |
+| SendBillingNotifications     | Notifications         |
+| ReconcileGatewayPayments     | Rapprochement         |
+| CalculateSaaSMetrics         | Statistiques          |
 
 Les jobs doivent utiliser les files d'attente Laravel.
 
@@ -16528,26 +16601,26 @@ Le module sera considéré comme fonctionnel lorsque :
 
 Les décisions suivantes constituent les règles de référence pour le développement.
 
-| Élément | Décision |
-|---|---|
-| Modèle économique | SaaS par abonnement |
-| Formules | Starter, Pro, Business, Enterprise |
-| Périodicité | Mensuelle et annuelle |
-| Essai gratuit | 14 jours configurables |
-| Gestion abonnements | Laravel central |
-| Contrôle des fonctionnalités | Entitlements Engine |
-| Paiements | Adaptateurs indépendants |
-| Factures | Génération Laravel |
-| Renouvellements | Automatiques si le fournisseur le permet |
-| Relances | Automatisées |
-| Suspension | Automatique selon règles |
-| Réactivation | Automatique après vérification |
-| Coupons | Pris en charge |
-| Add-ons | Pris en charge |
-| Statistiques | MRR, ARR, Churn, ARPU, LTV |
-| Interface | PWA |
-| Administration | Super Admin |
-| Isolation financière | Obligatoire |
+| Élément                      | Décision                                 |
+| ---------------------------- | ---------------------------------------- |
+| Modèle économique            | SaaS par abonnement                      |
+| Formules                     | Starter, Pro, Business, Enterprise       |
+| Périodicité                  | Mensuelle et annuelle                    |
+| Essai gratuit                | 14 jours configurables                   |
+| Gestion abonnements          | Laravel central                          |
+| Contrôle des fonctionnalités | Entitlements Engine                      |
+| Paiements                    | Adaptateurs indépendants                 |
+| Factures                     | Génération Laravel                       |
+| Renouvellements              | Automatiques si le fournisseur le permet |
+| Relances                     | Automatisées                             |
+| Suspension                   | Automatique selon règles                 |
+| Réactivation                 | Automatique après vérification           |
+| Coupons                      | Pris en charge                           |
+| Add-ons                      | Pris en charge                           |
+| Statistiques                 | MRR, ARR, Churn, ARPU, LTV               |
+| Interface                    | PWA                                      |
+| Administration               | Super Admin                              |
+| Isolation financière         | Obligatoire                              |
 
 ---
 
@@ -16649,7 +16722,6 @@ Ce document définira précisément le fonctionnement de l'administration centra
 
 Ce sera le document qui définira **le centre de contrôle complet de ServiceFlow**.
 
-
 Nous allons maintenant définir le **document 17 — SUPER_ADMIN_AND_PLATFORM_MANAGEMENT_SPECIFICATIONS** de ServiceFlow.
 
 Ce document est particulièrement stratégique : il définit l'administration centrale qui permettra à l'équipe propriétaire de ServiceFlow de contrôler, superviser, configurer et gérer l'ensemble de la plateforme SaaS.
@@ -16671,7 +16743,7 @@ Je vais le structurer comme un document de référence technique et fonctionnel 
 **Backend :** Laravel API  
 **Frontend :** PWA  
 **Base de données :** MySQL  
-**Langue principale :** Français  
+**Langue principale :** Français
 
 ---
 
@@ -16714,11 +16786,11 @@ Les données administratives globales doivent être protégées par des permissi
 
 Le système sera organisé autour de trois espaces distincts.
 
-| Espace | Utilisateur | Accès |
-|---|---|---|
-| Administration centrale | Super Admin | Toute la plateforme |
-| Administration entreprise | Company Admin | Son entreprise |
-| Espace utilisateur | Employés et clients | Permissions attribuées |
+| Espace                    | Utilisateur         | Accès                  |
+| ------------------------- | ------------------- | ---------------------- |
+| Administration centrale   | Super Admin         | Toute la plateforme    |
+| Administration entreprise | Company Admin       | Son entreprise         |
+| Espace utilisateur        | Employés et clients | Permissions attribuées |
 
 ## 2.1 Architecture technique
 
@@ -16740,6 +16812,7 @@ Les données centrales seront séparées des données propres aux entreprises.
 Exemples :
 
 **Données globales :**
+
 - Plans d'abonnement.
 - Transactions SaaS.
 - Coupons.
@@ -16748,6 +16821,7 @@ Exemples :
 - Journaux administratifs.
 
 **Données des entreprises :**
+
 - Rendez-vous.
 - Clients.
 - Employés.
@@ -16767,21 +16841,21 @@ Le tableau de bord constitue la page d'accueil de l'administration centrale.
 
 Le tableau de bord devra afficher :
 
-| Indicateur | Description |
-|---|---|
-| Total entreprises | Nombre d'entreprises inscrites |
-| Entreprises actives | Entreprises actuellement opérationnelles |
-| Entreprises suspendues | Entreprises bloquées |
-| Nouveaux inscrits | Entreprises récemment créées |
-| Total utilisateurs | Nombre total de comptes utilisateurs |
-| Abonnements actifs | Abonnements actuellement actifs |
-| Abonnements expirés | Abonnements arrivés à expiration |
-| Revenus SaaS | Revenus issus des abonnements |
-| Revenus mensuels | Revenus encaissés sur le mois |
-| Revenus annuels | Revenus encaissés sur l'année |
-| Paiements échoués | Transactions non abouties |
-| Taux de renouvellement | Proportion des abonnements renouvelés |
-| Tickets ouverts | Nombre de demandes de support non résolues |
+| Indicateur             | Description                                |
+| ---------------------- | ------------------------------------------ |
+| Total entreprises      | Nombre d'entreprises inscrites             |
+| Entreprises actives    | Entreprises actuellement opérationnelles   |
+| Entreprises suspendues | Entreprises bloquées                       |
+| Nouveaux inscrits      | Entreprises récemment créées               |
+| Total utilisateurs     | Nombre total de comptes utilisateurs       |
+| Abonnements actifs     | Abonnements actuellement actifs            |
+| Abonnements expirés    | Abonnements arrivés à expiration           |
+| Revenus SaaS           | Revenus issus des abonnements              |
+| Revenus mensuels       | Revenus encaissés sur le mois              |
+| Revenus annuels        | Revenus encaissés sur l'année              |
+| Paiements échoués      | Transactions non abouties                  |
+| Taux de renouvellement | Proportion des abonnements renouvelés      |
+| Tickets ouverts        | Nombre de demandes de support non résolues |
 
 ## 3.2 Graphiques
 
@@ -16840,17 +16914,17 @@ Cette section permet de gérer toutes les entreprises inscrites sur ServiceFlow.
 
 La liste affichera :
 
-| Champ | Description |
-|---|---|
-| ID | Identifiant entreprise |
-| Nom | Nom commercial |
-| Email | Adresse email principale |
-| Téléphone | Téléphone principal |
-| Pays | Pays d'activité |
-| Secteur | Catégorie d'activité |
-| Abonnement | Formule actuelle |
-| Statut | État du compte |
-| Inscription | Date de création |
+| Champ             | Description                    |
+| ----------------- | ------------------------------ |
+| ID                | Identifiant entreprise         |
+| Nom               | Nom commercial                 |
+| Email             | Adresse email principale       |
+| Téléphone         | Téléphone principal            |
+| Pays              | Pays d'activité                |
+| Secteur           | Catégorie d'activité           |
+| Abonnement        | Formule actuelle               |
+| Statut            | État du compte                 |
+| Inscription       | Date de création               |
 | Dernière activité | Dernière connexion ou activité |
 
 ## 4.2 Recherche
@@ -16881,6 +16955,7 @@ Chaque entreprise disposera d'une fiche administrative.
 Elle contiendra :
 
 **Informations générales**
+
 - Identifiant.
 - Nom commercial.
 - Nom légal.
@@ -16892,6 +16967,7 @@ Elle contiendra :
 - Date de création.
 
 **Informations commerciales**
+
 - Formule actuelle.
 - Date de début d'abonnement.
 - Date d'expiration.
@@ -16900,6 +16976,7 @@ Elle contiendra :
 - Historique des changements de formule.
 
 **Informations d'utilisation**
+
 - Nombre d'utilisateurs.
 - Nombre de clients enregistrés.
 - Nombre de rendez-vous.
@@ -16985,17 +17062,17 @@ Cette section permettra de superviser tous les abonnements SaaS.
 
 ## 6.1 Liste des abonnements
 
-| Champ | Description |
-|---|---|
-| ID | Identifiant |
-| Entreprise | Entreprise concernée |
-| Formule | Plan souscrit |
-| Prix | Montant |
-| Cycle | Mensuel ou annuel |
-| Début | Date de début |
-| Fin | Date de fin |
-| Renouvellement | Date prévue |
-| Statut | État actuel |
+| Champ          | Description          |
+| -------------- | -------------------- |
+| ID             | Identifiant          |
+| Entreprise     | Entreprise concernée |
+| Formule        | Plan souscrit        |
+| Prix           | Montant              |
+| Cycle          | Mensuel ou annuel    |
+| Début          | Date de début        |
+| Fin            | Date de fin          |
+| Renouvellement | Date prévue          |
+| Statut         | État actuel          |
 
 ## 6.2 Statuts possibles
 
@@ -17036,13 +17113,13 @@ Le Super Admin pourra créer et administrer les différentes offres ServiceFlow.
 
 Les noms et tarifs ci-dessous sont indicatifs.
 
-| Formule | Positionnement |
-|---|---|
-| Free | Découverte |
-| Starter | Petite entreprise |
+| Formule      | Positionnement           |
+| ------------ | ------------------------ |
+| Free         | Découverte               |
+| Starter      | Petite entreprise        |
 | Professional | Entreprise en croissance |
-| Business | Entreprise structurée |
-| Enterprise | Grande organisation |
+| Business     | Entreprise structurée    |
+| Enterprise   | Grande organisation      |
 
 ## 7.2 Informations d'une formule
 
@@ -17094,17 +17171,17 @@ Attention : il faut distinguer les paiements SaaS effectués par les entreprises
 
 ## 8.1 Liste des transactions
 
-| Champ | Description |
-|---|---|
-| ID | Identifiant transaction |
-| Entreprise | Entreprise cliente |
-| Abonnement | Abonnement associé |
-| Montant | Montant payé |
-| Devise | Devise |
+| Champ      | Description             |
+| ---------- | ----------------------- |
+| ID         | Identifiant transaction |
+| Entreprise | Entreprise cliente      |
+| Abonnement | Abonnement associé      |
+| Montant    | Montant payé            |
+| Devise     | Devise                  |
 | Passerelle | Fournisseur de paiement |
-| Référence | Référence externe |
-| Date | Date de transaction |
-| Statut | Résultat |
+| Référence  | Référence externe       |
+| Date       | Date de transaction     |
+| Statut     | Résultat                |
 
 ## 8.2 Statuts
 
@@ -17225,18 +17302,18 @@ Le Super Admin pourra activer ou désactiver certaines fonctionnalités.
 
 Exemples :
 
-| Fonctionnalité | Clé technique |
-|---|---|
-| Gestion des rendez-vous | `appointments` |
-| Gestion des clients | `customers` |
-| Gestion des factures | `invoicing` |
-| Gestion des devis | `quotations` |
-| Gestion des stocks | `inventory` |
-| Gestion des employés | `employees` |
-| Notifications SMS | `sms_notifications` |
-| Notifications WhatsApp | `whatsapp_notifications` |
-| Rapports avancés | `advanced_reports` |
-| Multi-établissements | `multiple_branches` |
+| Fonctionnalité          | Clé technique            |
+| ----------------------- | ------------------------ |
+| Gestion des rendez-vous | `appointments`           |
+| Gestion des clients     | `customers`              |
+| Gestion des factures    | `invoicing`              |
+| Gestion des devis       | `quotations`             |
+| Gestion des stocks      | `inventory`              |
+| Gestion des employés    | `employees`              |
+| Notifications SMS       | `sms_notifications`      |
+| Notifications WhatsApp  | `whatsapp_notifications` |
+| Rapports avancés        | `advanced_reports`       |
+| Multi-établissements    | `multiple_branches`      |
 
 ## 11.2 Niveaux d'activation
 
@@ -17505,15 +17582,15 @@ Il ne faut pas attribuer automatiquement les mêmes permissions à tous.
 
 ## 17.1 Rôles proposés
 
-| Rôle | Responsabilité |
-|---|---|
-| Super Owner | Contrôle principal de la plateforme |
-| Super Admin | Administration globale |
-| Finance Admin | Paiements et remboursements |
-| Support Admin | Support client |
-| Technical Admin | Surveillance technique |
-| Marketing Admin | Coupons et communications |
-| Read Only Admin | Consultation uniquement |
+| Rôle            | Responsabilité                      |
+| --------------- | ----------------------------------- |
+| Super Owner     | Contrôle principal de la plateforme |
+| Super Admin     | Administration globale              |
+| Finance Admin   | Paiements et remboursements         |
+| Support Admin   | Support client                      |
+| Technical Admin | Surveillance technique              |
+| Marketing Admin | Coupons et communications           |
+| Read Only Admin | Consultation uniquement             |
 
 ## 17.2 Gestion
 
@@ -17837,27 +17914,27 @@ Les tables suivantes sont proposées pour le module administratif central.
 
 Elles devront être rapprochées du document 08 — DATABASE_SCHEMA avant les migrations définitives.
 
-| Table | Fonction |
-|---|---|
-| `platform_admins` | Administrateurs internes |
-| `platform_roles` | Rôles internes |
-| `platform_permissions` | Permissions internes |
-| `platform_admin_roles` | Association administrateurs-rôles |
-| `platform_role_permissions` | Association rôles-permissions |
-| `platform_settings` | Paramètres globaux |
-| `platform_audit_logs` | Journaux administratifs |
-| `platform_notifications` | Notifications globales |
-| `platform_notification_logs` | Historique d'envoi |
-| `platform_feature_flags` | Fonctionnalités globales |
-| `platform_feature_overrides` | Exceptions par entreprise |
-| `business_categories` | Catégories d'activités |
-| `support_tickets` | Tickets de support |
-| `support_ticket_messages` | Messages des tickets |
-| `support_ticket_attachments` | Pièces jointes |
-| `platform_announcements` | Annonces générales |
-| `platform_maintenance_logs` | Historique des maintenances |
-| `platform_system_alerts` | Alertes techniques |
-| `platform_backup_logs` | Historique des sauvegardes |
+| Table                        | Fonction                          |
+| ---------------------------- | --------------------------------- |
+| `platform_admins`            | Administrateurs internes          |
+| `platform_roles`             | Rôles internes                    |
+| `platform_permissions`       | Permissions internes              |
+| `platform_admin_roles`       | Association administrateurs-rôles |
+| `platform_role_permissions`  | Association rôles-permissions     |
+| `platform_settings`          | Paramètres globaux                |
+| `platform_audit_logs`        | Journaux administratifs           |
+| `platform_notifications`     | Notifications globales            |
+| `platform_notification_logs` | Historique d'envoi                |
+| `platform_feature_flags`     | Fonctionnalités globales          |
+| `platform_feature_overrides` | Exceptions par entreprise         |
+| `business_categories`        | Catégories d'activités            |
+| `support_tickets`            | Tickets de support                |
+| `support_ticket_messages`    | Messages des tickets              |
+| `support_ticket_attachments` | Pièces jointes                    |
+| `platform_announcements`     | Annonces générales                |
+| `platform_maintenance_logs`  | Historique des maintenances       |
+| `platform_system_alerts`     | Alertes techniques                |
+| `platform_backup_logs`       | Historique des sauvegardes        |
 
 ### 23.1 Règles de conception
 
@@ -18127,24 +18204,24 @@ Les règles suivantes sont obligatoires.
 
 Le module devra faire l'objet de tests spécifiques.
 
-| Test | Résultat attendu |
-|---|---|
-| Connexion Super Admin | Accès autorisé si authentifié |
-| Connexion Company Admin au Super Admin | Accès refusé |
-| Consultation des entreprises | Liste globale autorisée selon permission |
-| Suspension entreprise | Statut modifié et action journalisée |
-| Réactivation entreprise | Statut modifié correctement |
-| Modification d'un abonnement | Historique conservé |
-| Création d'une formule | Formule enregistrée |
-| Paiement échoué | Aucun revenu encaissé comptabilisé |
-| Remboursement supérieur au montant autorisé | Opération refusée |
-| Coupon expiré | Coupon refusé |
-| Feature flag désactivé globalement | Fonctionnalité inaccessible |
-| Ticket créé | Ticket visible dans le support |
-| Administrateur sans permission | Action refusée |
-| Dernier Super Owner supprimé | Opération refusée |
-| Accès exceptionnel | Motif et durée enregistrés |
-| Consultation des journaux | Accès contrôlé |
+| Test                                        | Résultat attendu                         |
+| ------------------------------------------- | ---------------------------------------- |
+| Connexion Super Admin                       | Accès autorisé si authentifié            |
+| Connexion Company Admin au Super Admin      | Accès refusé                             |
+| Consultation des entreprises                | Liste globale autorisée selon permission |
+| Suspension entreprise                       | Statut modifié et action journalisée     |
+| Réactivation entreprise                     | Statut modifié correctement              |
+| Modification d'un abonnement                | Historique conservé                      |
+| Création d'une formule                      | Formule enregistrée                      |
+| Paiement échoué                             | Aucun revenu encaissé comptabilisé       |
+| Remboursement supérieur au montant autorisé | Opération refusée                        |
+| Coupon expiré                               | Coupon refusé                            |
+| Feature flag désactivé globalement          | Fonctionnalité inaccessible              |
+| Ticket créé                                 | Ticket visible dans le support           |
+| Administrateur sans permission              | Action refusée                           |
+| Dernier Super Owner supprimé                | Opération refusée                        |
+| Accès exceptionnel                          | Motif et durée enregistrés               |
+| Consultation des journaux                   | Accès contrôlé                           |
 
 ## 27.1 Tests techniques obligatoires
 
@@ -18235,28 +18312,28 @@ SERVICEFLOW ADMIN
 
 Pour éviter les dépendances mal gérées, le développement devra suivre cet ordre :
 
-| Phase | Module | Priorité |
-|---|---|---|
-| 1 | Authentification Super Admin | Critique |
-| 2 | Rôles et permissions | Critique |
-| 3 | Dashboard | Haute |
-| 4 | Gestion des entreprises | Haute |
-| 5 | Gestion des utilisateurs | Haute |
-| 6 | Gestion des formules | Haute |
-| 7 | Gestion des abonnements | Haute |
-| 8 | Paiements SaaS | Haute |
-| 9 | Remboursements | Haute |
-| 10 | Coupons | Moyenne |
-| 11 | Feature Flags | Haute |
-| 12 | Catégories d'activités | Moyenne |
-| 13 | Paramètres globaux | Haute |
-| 14 | Notifications | Moyenne |
-| 15 | Support client | Haute |
-| 16 | Journaux d'activité | Critique |
-| 17 | Gestion des administrateurs | Haute |
-| 18 | Statistiques globales | Moyenne |
-| 19 | Surveillance | Haute |
-| 20 | Maintenance | Haute |
+| Phase | Module                       | Priorité |
+| ----- | ---------------------------- | -------- |
+| 1     | Authentification Super Admin | Critique |
+| 2     | Rôles et permissions         | Critique |
+| 3     | Dashboard                    | Haute    |
+| 4     | Gestion des entreprises      | Haute    |
+| 5     | Gestion des utilisateurs     | Haute    |
+| 6     | Gestion des formules         | Haute    |
+| 7     | Gestion des abonnements      | Haute    |
+| 8     | Paiements SaaS               | Haute    |
+| 9     | Remboursements               | Haute    |
+| 10    | Coupons                      | Moyenne  |
+| 11    | Feature Flags                | Haute    |
+| 12    | Catégories d'activités       | Moyenne  |
+| 13    | Paramètres globaux           | Haute    |
+| 14    | Notifications                | Moyenne  |
+| 15    | Support client               | Haute    |
+| 16    | Journaux d'activité          | Critique |
+| 17    | Gestion des administrateurs  | Haute    |
+| 18    | Statistiques globales        | Moyenne  |
+| 19    | Surveillance                 | Haute    |
+| 20    | Maintenance                  | Haute    |
 
 ---
 
@@ -18343,7 +18420,6 @@ Il couvrira notamment :
 20. Les API Laravel nécessaires.
 
 **Ce document sera essentiel : il définira comment une entreprise découvre ServiceFlow, s'inscrit et arrive jusqu'à son premier tableau de bord opérationnel.**
-
 
 Nous allons maintenant définir le **document 18 de référence de ServiceFlow**.
 
@@ -19325,20 +19401,20 @@ ServiceFlow doit disposer d'un système centralisé de notifications email.
 
 ## 22.1 Emails obligatoires
 
-| Événement | Email |
-|---|---|
-| Création du compte | Bienvenue sur ServiceFlow |
-| Vérification email | Confirmez votre adresse |
-| Rappel de vérification | Vérifiez votre adresse email |
-| Vérification réussie | Adresse email confirmée |
-| Entreprise créée | Votre entreprise est créée |
-| Abonnement activé | Confirmation d'abonnement |
-| Paiement réussi | Confirmation de paiement |
-| Paiement échoué | Échec du paiement |
-| Début de période d'essai | Votre essai a commencé |
-| Fin prochaine d'essai | Votre essai arrive à expiration |
-| Invitation employé | Invitation à rejoindre une entreprise |
-| Onboarding terminé | Votre espace ServiceFlow est prêt |
+| Événement                | Email                                 |
+| ------------------------ | ------------------------------------- |
+| Création du compte       | Bienvenue sur ServiceFlow             |
+| Vérification email       | Confirmez votre adresse               |
+| Rappel de vérification   | Vérifiez votre adresse email          |
+| Vérification réussie     | Adresse email confirmée               |
+| Entreprise créée         | Votre entreprise est créée            |
+| Abonnement activé        | Confirmation d'abonnement             |
+| Paiement réussi          | Confirmation de paiement              |
+| Paiement échoué          | Échec du paiement                     |
+| Début de période d'essai | Votre essai a commencé                |
+| Fin prochaine d'essai    | Votre essai arrive à expiration       |
+| Invitation employé       | Invitation à rejoindre une entreprise |
+| Onboarding terminé       | Votre espace ServiceFlow est prêt     |
 
 ## 22.2 Caractéristiques
 
@@ -19679,27 +19755,27 @@ app/
 
 ├── Modules/
 
-│   ├── Authentication/
+│ ├── Authentication/
 
-│   ├── Users/
+│ ├── Users/
 
-│   ├── Companies/
+│ ├── Companies/
 
-│   ├── Industries/
+│ ├── Industries/
 
-│   ├── Onboarding/
+│ ├── Onboarding/
 
-│   ├── Subscriptions/
+│ ├── Subscriptions/
 
-│   ├── Payments/
+│ ├── Payments/
 
-│   ├── Locations/
+│ ├── Locations/
 
-│   ├── Employees/
+│ ├── Employees/
 
-│   ├── Services/
+│ ├── Services/
 
-│   └── Notifications/
+│ └── Notifications/
 
 Chaque module doit séparer :
 
@@ -19984,28 +20060,28 @@ Le système doit être couvert par des tests automatisés.
 
 Le module sera considéré comme terminé lorsque les conditions suivantes seront satisfaites.
 
-| ID | Critère | Priorité |
-|---|---|---|
-| ONB-001 | Création d'un compte utilisateur | Critique |
-| ONB-002 | Vérification email | Critique |
-| ONB-003 | Vérification téléphonique configurable | Haute |
-| ONB-004 | Création d'une entreprise | Critique |
-| ONB-005 | Sélection du secteur | Haute |
-| ONB-006 | Configuration générale | Haute |
-| ONB-007 | Sélection d'une formule | Critique |
-| ONB-008 | Activation d'un essai | Haute |
-| ONB-009 | Paiement initial | Critique |
-| ONB-010 | Création du premier établissement | Critique |
-| ONB-011 | Ajout des employés | Haute |
-| ONB-012 | Configuration des services | Haute |
-| ONB-013 | Personnalisation | Moyenne |
-| ONB-014 | Sauvegarde automatique | Critique |
-| ONB-015 | Reprise d'inscription | Critique |
-| ONB-016 | Finalisation | Critique |
-| ONB-017 | Protection multi-tenant | Critique |
-| ONB-018 | Gestion des inscriptions incomplètes | Haute |
-| ONB-019 | Emails automatiques | Haute |
-| ONB-020 | Administration Super Admin | Haute |
+| ID      | Critère                                | Priorité |
+| ------- | -------------------------------------- | -------- |
+| ONB-001 | Création d'un compte utilisateur       | Critique |
+| ONB-002 | Vérification email                     | Critique |
+| ONB-003 | Vérification téléphonique configurable | Haute    |
+| ONB-004 | Création d'une entreprise              | Critique |
+| ONB-005 | Sélection du secteur                   | Haute    |
+| ONB-006 | Configuration générale                 | Haute    |
+| ONB-007 | Sélection d'une formule                | Critique |
+| ONB-008 | Activation d'un essai                  | Haute    |
+| ONB-009 | Paiement initial                       | Critique |
+| ONB-010 | Création du premier établissement      | Critique |
+| ONB-011 | Ajout des employés                     | Haute    |
+| ONB-012 | Configuration des services             | Haute    |
+| ONB-013 | Personnalisation                       | Moyenne  |
+| ONB-014 | Sauvegarde automatique                 | Critique |
+| ONB-015 | Reprise d'inscription                  | Critique |
+| ONB-016 | Finalisation                           | Critique |
+| ONB-017 | Protection multi-tenant                | Critique |
+| ONB-018 | Gestion des inscriptions incomplètes   | Haute    |
+| ONB-019 | Emails automatiques                    | Haute    |
+| ONB-020 | Administration Super Admin             | Haute    |
 
 ---
 
@@ -20082,20 +20158,20 @@ Le développement doit suivre une progression logique.
 
 Ce document doit rester cohérent avec les autres spécifications ServiceFlow.
 
-| Document | Dépendance |
-|---|---|
-| 01 — Project Overview | Vision générale |
-| 02 — Functional Specifications | Fonctionnalités |
-| 03 — Modules Specifications | Modules métier |
-| 08 — Database Schema | Structure des données |
-| 09 — Security and Permissions | Sécurité et rôles |
-| 10 — API Specifications | Routes API |
-| 11 — Business Logic and Workflows | Règles métier |
-| 12 — UI/UX Specifications | Interfaces |
-| 13 — Testing and Quality Assurance | Tests |
-| 14 — Deployment and DevOps | Déploiement |
-| 15 — Integrations and External Services | Email, SMS, paiement |
-| 16 — Subscription and SaaS Billing | Abonnements |
+| Document                                 | Dépendance              |
+| ---------------------------------------- | ----------------------- |
+| 01 — Project Overview                    | Vision générale         |
+| 02 — Functional Specifications           | Fonctionnalités         |
+| 03 — Modules Specifications              | Modules métier          |
+| 08 — Database Schema                     | Structure des données   |
+| 09 — Security and Permissions            | Sécurité et rôles       |
+| 10 — API Specifications                  | Routes API              |
+| 11 — Business Logic and Workflows        | Règles métier           |
+| 12 — UI/UX Specifications                | Interfaces              |
+| 13 — Testing and Quality Assurance       | Tests                   |
+| 14 — Deployment and DevOps               | Déploiement             |
+| 15 — Integrations and External Services  | Email, SMS, paiement    |
+| 16 — Subscription and SaaS Billing       | Abonnements             |
 | 17 — Super Admin and Platform Management | Administration centrale |
 
 Les autres documents fonctionnels doivent également être respectés.
@@ -20184,6 +20260,7 @@ Voici le document complet.
 # 19 — NOTIFICATION_AND_COMMUNICATION_SYSTEM_SPECIFICATIONS
 
 ## SERVICEFLOW
+
 ### Spécifications fonctionnelles et techniques du système de notifications et de communication
 
 **Identifiant :** SF-DOC-019  
@@ -20857,12 +20934,12 @@ L'utilisateur pourra configurer les notifications autorisées selon :
 
 Exemple :
 
-| Type | Interne | Email | SMS | Push |
-|---|---|---|---|---|
-| Réservation | Oui | Oui | Oui | Oui |
-| Paiement | Oui | Oui | Non | Oui |
-| Facturation | Oui | Oui | Non | Oui |
-| Actualités | Oui | Non | Non | Non |
+| Type        | Interne | Email | SMS | Push |
+| ----------- | ------- | ----- | --- | ---- |
+| Réservation | Oui     | Oui   | Oui | Oui  |
+| Paiement    | Oui     | Oui   | Non | Oui  |
+| Facturation | Oui     | Oui   | Non | Oui  |
+| Actualités  | Oui     | Non   | Non | Non  |
 
 Les valeurs du tableau sont illustratives et non des paramètres imposés.
 
@@ -21008,17 +21085,17 @@ Si une facture est payée, les rappels de paiement correspondants devront être 
 
 Le module Réservations devra pouvoir déclencher les communications suivantes :
 
-| Événement | Destinataire | Communication |
-|---|---|---|
-| Nouvelle réservation | Administrateur | Notification interne |
-| Nouvelle réservation | Employé | Notification interne |
-| Réservation créée | Client | Confirmation |
-| Réservation confirmée | Client | Confirmation |
-| Réservation modifiée | Client | Mise à jour |
-| Réservation annulée | Client | Annulation |
-| Réservation annulée | Employé | Notification interne |
-| Rappel de réservation | Client | Rappel automatique |
-| Nouvelle affectation | Employé | Notification interne |
+| Événement             | Destinataire   | Communication        |
+| --------------------- | -------------- | -------------------- |
+| Nouvelle réservation  | Administrateur | Notification interne |
+| Nouvelle réservation  | Employé        | Notification interne |
+| Réservation créée     | Client         | Confirmation         |
+| Réservation confirmée | Client         | Confirmation         |
+| Réservation modifiée  | Client         | Mise à jour          |
+| Réservation annulée   | Client         | Annulation           |
+| Réservation annulée   | Employé        | Notification interne |
+| Rappel de réservation | Client         | Rappel automatique   |
+| Nouvelle affectation  | Employé        | Notification interne |
 
 Les canaux seront déterminés selon les paramètres de communication et les préférences applicables.
 
@@ -21136,15 +21213,15 @@ L'architecture devra permettre :
 
 Files recommandées :
 
-| File | Responsabilité |
-|---|---|
-| notifications-internal | Notifications internes |
-| notifications-email | Emails |
-| notifications-sms | SMS |
-| notifications-whatsapp | WhatsApp |
-| notifications-push | Push PWA |
-| notifications-reminders | Rappels |
-| notifications-realtime | Événements temps réel |
+| File                    | Responsabilité         |
+| ----------------------- | ---------------------- |
+| notifications-internal  | Notifications internes |
+| notifications-email     | Emails                 |
+| notifications-sms       | SMS                    |
+| notifications-whatsapp  | WhatsApp               |
+| notifications-push      | Push PWA               |
+| notifications-reminders | Rappels                |
+| notifications-realtime  | Événements temps réel  |
 
 L'organisation exacte pourra être adaptée aux capacités de l'infrastructure.
 
@@ -21325,49 +21402,49 @@ Les noms ci-dessous représentent les endpoints fonctionnels recommandés. Leur 
 
 ## 22.2 API du centre de notifications
 
-| Méthode | Endpoint | Fonction |
-|---|---|---|
-| GET | /api/v1/notifications | Liste des notifications |
-| GET | /api/v1/notifications/unread-count | Nombre de notifications non lues |
-| GET | /api/v1/notifications/{id} | Détails |
-| PATCH | /api/v1/notifications/{id}/read | Marquer comme lue |
-| PATCH | /api/v1/notifications/read-all | Tout marquer comme lu |
-| DELETE | /api/v1/notifications/{id} | Supprimer de la liste |
+| Méthode | Endpoint                           | Fonction                         |
+| ------- | ---------------------------------- | -------------------------------- |
+| GET     | /api/v1/notifications              | Liste des notifications          |
+| GET     | /api/v1/notifications/unread-count | Nombre de notifications non lues |
+| GET     | /api/v1/notifications/{id}         | Détails                          |
+| PATCH   | /api/v1/notifications/{id}/read    | Marquer comme lue                |
+| PATCH   | /api/v1/notifications/read-all     | Tout marquer comme lu            |
+| DELETE  | /api/v1/notifications/{id}         | Supprimer de la liste            |
 
 ## 22.3 API des préférences
 
-| Méthode | Endpoint | Fonction |
-|---|---|---|
-| GET | /api/v1/notification-preferences | Consulter les préférences |
-| PUT | /api/v1/notification-preferences | Modifier les préférences |
-| GET | /api/v1/notification-preferences/channels | Canaux disponibles |
+| Méthode | Endpoint                                  | Fonction                  |
+| ------- | ----------------------------------------- | ------------------------- |
+| GET     | /api/v1/notification-preferences          | Consulter les préférences |
+| PUT     | /api/v1/notification-preferences          | Modifier les préférences  |
+| GET     | /api/v1/notification-preferences/channels | Canaux disponibles        |
 
 ## 22.4 API des souscriptions Push
 
-| Méthode | Endpoint | Fonction |
-|---|---|---|
-| POST | /api/v1/push-subscriptions | Enregistrer une souscription |
-| GET | /api/v1/push-subscriptions | Lister les appareils |
-| DELETE | /api/v1/push-subscriptions/{id} | Désactiver une souscription |
+| Méthode | Endpoint                        | Fonction                     |
+| ------- | ------------------------------- | ---------------------------- |
+| POST    | /api/v1/push-subscriptions      | Enregistrer une souscription |
+| GET     | /api/v1/push-subscriptions      | Lister les appareils         |
+| DELETE  | /api/v1/push-subscriptions/{id} | Désactiver une souscription  |
 
 ## 22.5 API de communication entreprise
 
-| Méthode | Endpoint | Fonction |
-|---|---|---|
-| GET | /api/v1/company/communication-settings | Consulter la configuration |
-| PUT | /api/v1/company/communication-settings | Modifier la configuration |
-| GET | /api/v1/company/communication-history | Consulter l'historique |
-| GET | /api/v1/company/message-templates | Lister les modèles |
-| POST | /api/v1/company/message-templates | Créer un modèle |
-| PUT | /api/v1/company/message-templates/{id} | Modifier un modèle |
-| DELETE | /api/v1/company/message-templates/{id} | Désactiver ou supprimer un modèle |
+| Méthode | Endpoint                               | Fonction                          |
+| ------- | -------------------------------------- | --------------------------------- |
+| GET     | /api/v1/company/communication-settings | Consulter la configuration        |
+| PUT     | /api/v1/company/communication-settings | Modifier la configuration         |
+| GET     | /api/v1/company/communication-history  | Consulter l'historique            |
+| GET     | /api/v1/company/message-templates      | Lister les modèles                |
+| POST    | /api/v1/company/message-templates      | Créer un modèle                   |
+| PUT     | /api/v1/company/message-templates/{id} | Modifier un modèle                |
+| DELETE  | /api/v1/company/message-templates/{id} | Désactiver ou supprimer un modèle |
 
 ## 22.6 API des rappels
 
-| Méthode | Endpoint | Fonction |
-|---|---|---|
-| GET | /api/v1/company/reminder-settings | Paramètres des rappels |
-| PUT | /api/v1/company/reminder-settings | Modifier les paramètres |
+| Méthode | Endpoint                          | Fonction                |
+| ------- | --------------------------------- | ----------------------- |
+| GET     | /api/v1/company/reminder-settings | Paramètres des rappels  |
+| PUT     | /api/v1/company/reminder-settings | Modifier les paramètres |
 
 ## 22.7 Webhooks
 
@@ -21571,41 +21648,41 @@ app/
 
 ├── Notifications/
 
-│   ├── Managers/
+│ ├── Managers/
 
-│   │   └── NotificationManager.php
+│ │ └── NotificationManager.php
 
-│   ├── Dispatchers/
+│ ├── Dispatchers/
 
-│   │   └── NotificationDispatcher.php
+│ │ └── NotificationDispatcher.php
 
-│   ├── Channels/
+│ ├── Channels/
 
-│   │   ├── InternalChannel.php
+│ │ ├── InternalChannel.php
 
-│   │   ├── EmailChannel.php
+│ │ ├── EmailChannel.php
 
-│   │   ├── SmsChannel.php
+│ │ ├── SmsChannel.php
 
-│   │   ├── WhatsAppChannel.php
+│ │ ├── WhatsAppChannel.php
 
-│   │   └── PushChannel.php
+│ │ └── PushChannel.php
 
-│   ├── Providers/
+│ ├── Providers/
 
-│   ├── Templates/
+│ ├── Templates/
 
-│   ├── Preferences/
+│ ├── Preferences/
 
-│   ├── Reminders/
+│ ├── Reminders/
 
-│   ├── Events/
+│ ├── Events/
 
-│   ├── Jobs/
+│ ├── Jobs/
 
-│   ├── Models/
+│ ├── Models/
 
-│   └── Services/
+│ └── Services/
 
 Les adaptateurs des fournisseurs externes devront être isolés des règles métier.
 
@@ -22035,26 +22112,26 @@ Développer :
 
 Les décisions suivantes sont retenues pour ServiceFlow :
 
-| Élément | Décision |
-|---|---|
-| Backend | Laravel |
-| Frontend | PWA |
-| Architecture | Multi-Tenant |
-| Notifications internes | Laravel Notifications |
-| Notifications email | Laravel Mail |
-| Notifications SMS | Adaptateurs fournisseurs |
-| WhatsApp | WhatsApp Business Platform |
-| Push | Web Push API |
-| Temps réel | Laravel Reverb |
-| Diffusion frontend | Laravel Echo |
-| Files d'attente | Laravel Queues |
-| Gestion Redis | Redis |
-| Monitoring des queues | Laravel Horizon |
-| Planification | Laravel Scheduler |
-| Modèles | Moteur centralisé |
-| Historique | Base de données |
-| Sécurité | Authentification et permissions |
-| Isolation | Par entreprise |
+| Élément                | Décision                        |
+| ---------------------- | ------------------------------- |
+| Backend                | Laravel                         |
+| Frontend               | PWA                             |
+| Architecture           | Multi-Tenant                    |
+| Notifications internes | Laravel Notifications           |
+| Notifications email    | Laravel Mail                    |
+| Notifications SMS      | Adaptateurs fournisseurs        |
+| WhatsApp               | WhatsApp Business Platform      |
+| Push                   | Web Push API                    |
+| Temps réel             | Laravel Reverb                  |
+| Diffusion frontend     | Laravel Echo                    |
+| Files d'attente        | Laravel Queues                  |
+| Gestion Redis          | Redis                           |
+| Monitoring des queues  | Laravel Horizon                 |
+| Planification          | Laravel Scheduler               |
+| Modèles                | Moteur centralisé               |
+| Historique             | Base de données                 |
+| Sécurité               | Authentification et permissions |
+| Isolation              | Par entreprise                  |
 
 Les versions exactes des dépendances devront être sélectionnées et validées au moment de l'implémentation.
 
@@ -22090,18 +22167,18 @@ Ce document constitue la référence fonctionnelle et technique pour le dévelop
 
 Le document 19 est maintenant rédigé.
 
-| N° | Document | Statut |
-|---|---|---|
-| 07 | TECHNICAL_ARCHITECTURE | Défini |
-| 11 | BUSINESS_LOGIC_AND_WORKFLOWS | Défini |
-| 12 | UI_UX_SPECIFICATIONS | Défini |
-| 13 | TESTING_AND_QUALITY_ASSURANCE | Défini |
-| 14 | DEPLOYMENT_AND_DEVOPS_SPECIFICATIONS | Défini |
-| 15 | INTEGRATIONS_AND_EXTERNAL_SERVICES_SPECIFICATIONS | Défini |
-| 16 | SUBSCRIPTION_AND_SAAS_BILLING_SPECIFICATIONS | Défini |
-| 17 | SUPER_ADMIN_AND_PLATFORM_MANAGEMENT_SPECIFICATIONS | Défini |
-| 18 | ONBOARDING_AND_COMPANY_REGISTRATION_SPECIFICATIONS | En cours |
-| 19 | NOTIFICATION_AND_COMMUNICATION_SYSTEM_SPECIFICATIONS | Rédigé |
+| N°  | Document                                             | Statut   |
+| --- | ---------------------------------------------------- | -------- |
+| 07  | TECHNICAL_ARCHITECTURE                               | Défini   |
+| 11  | BUSINESS_LOGIC_AND_WORKFLOWS                         | Défini   |
+| 12  | UI_UX_SPECIFICATIONS                                 | Défini   |
+| 13  | TESTING_AND_QUALITY_ASSURANCE                        | Défini   |
+| 14  | DEPLOYMENT_AND_DEVOPS_SPECIFICATIONS                 | Défini   |
+| 15  | INTEGRATIONS_AND_EXTERNAL_SERVICES_SPECIFICATIONS    | Défini   |
+| 16  | SUBSCRIPTION_AND_SAAS_BILLING_SPECIFICATIONS         | Défini   |
+| 17  | SUPER_ADMIN_AND_PLATFORM_MANAGEMENT_SPECIFICATIONS   | Défini   |
+| 18  | ONBOARDING_AND_COMPANY_REGISTRATION_SPECIFICATIONS   | En cours |
+| 19  | NOTIFICATION_AND_COMMUNICATION_SYSTEM_SPECIFICATIONS | Rédigé   |
 
 # PROCHAINE ÉTAPE RECOMMANDÉE
 
@@ -22137,7 +22214,6 @@ Il définira notamment :
 **Mon conseil :** ne commençons pas encore le développement. Il est préférable de terminer les documents structurants pour que les développeurs disposent d'une véritable documentation de référence avant de coder.
 
 Nous avançons ainsi vers une architecture SaaS professionnelle et cohérente.
-
 
 Parfait. Nous passons maintenant au **document 20 de référence de ServiceFlow**.
 
@@ -23409,16 +23485,16 @@ Chaque module de ServiceFlow doit respecter les règles de permissions.
 
 Exemples :
 
-| Module | Permission | Contrôle |
-|---|---|---|
-| Clients | customers.view | Consulter les clients autorisés |
-| Clients | customers.create | Créer un client |
-| Factures | invoices.create | Créer une facture |
-| Factures | invoices.validate | Valider une facture |
-| Employés | employees.manage | Gérer les employés |
-| Stock | inventory.update | Modifier le stock |
-| Rapports | reports.export | Exporter les rapports |
-| Paramètres | settings.update | Modifier les paramètres |
+| Module     | Permission        | Contrôle                        |
+| ---------- | ----------------- | ------------------------------- |
+| Clients    | customers.view    | Consulter les clients autorisés |
+| Clients    | customers.create  | Créer un client                 |
+| Factures   | invoices.create   | Créer une facture               |
+| Factures   | invoices.validate | Valider une facture             |
+| Employés   | employees.manage  | Gérer les employés              |
+| Stock      | inventory.update  | Modifier le stock               |
+| Rapports   | reports.export    | Exporter les rapports           |
+| Paramètres | settings.update   | Modifier les paramètres         |
 
 La visibilité d'un menu ne constitue jamais une autorisation de sécurité.
 
@@ -23430,22 +23506,22 @@ Laravel devra utiliser les composants adaptés à la sécurité.
 
 Technologies et mécanismes recommandés :
 
-| Fonction | Solution |
-|---|---|
-| Authentification | Laravel Fortify ou mécanisme équivalent |
-| API Authentication | Laravel Sanctum |
-| Hashage | Argon2id |
-| Autorisations | Policies et Gates |
-| RBAC | Spatie Laravel Permission ou solution équivalente |
-| Validation | Laravel Form Requests |
-| Protection CSRF | Middleware Laravel |
-| Sessions | Laravel Session |
-| Limitation des requêtes | Laravel Rate Limiting |
-| Chiffrement | Laravel Encryption |
-| Journalisation | Laravel Logging |
-| Audit | Système d'audit dédié |
-| File uploads | Validation Laravel |
-| Gestion des secrets | Variables d'environnement et gestionnaire de secrets |
+| Fonction                | Solution                                             |
+| ----------------------- | ---------------------------------------------------- |
+| Authentification        | Laravel Fortify ou mécanisme équivalent              |
+| API Authentication      | Laravel Sanctum                                      |
+| Hashage                 | Argon2id                                             |
+| Autorisations           | Policies et Gates                                    |
+| RBAC                    | Spatie Laravel Permission ou solution équivalente    |
+| Validation              | Laravel Form Requests                                |
+| Protection CSRF         | Middleware Laravel                                   |
+| Sessions                | Laravel Session                                      |
+| Limitation des requêtes | Laravel Rate Limiting                                |
+| Chiffrement             | Laravel Encryption                                   |
+| Journalisation          | Laravel Logging                                      |
+| Audit                   | Système d'audit dédié                                |
+| File uploads            | Validation Laravel                                   |
+| Gestion des secrets     | Variables d'environnement et gestionnaire de secrets |
 
 Le choix des packages devra tenir compte de leur maintenance, de leur compatibilité et de leur sécurité.
 
@@ -23456,32 +23532,32 @@ Le backend devra intégrer des composants dédiés.
 Structure indicative :
 
 app/
-  Security/
-    Authentication/
-    Authorization/
-    Tenant/
-    Audit/
-    Monitoring/
-    IncidentManagement/
-    Encryption/
+Security/
+Authentication/
+Authorization/
+Tenant/
+Audit/
+Monitoring/
+IncidentManagement/
+Encryption/
 
 app/
-  Http/
-    Middleware/
-      Authenticate.php
-      EnsureTenant.php
-      CheckPermission.php
-      SecurityHeaders.php
+Http/
+Middleware/
+Authenticate.php
+EnsureTenant.php
+CheckPermission.php
+SecurityHeaders.php
 
 app/
-  Policies/
+Policies/
 
 app/
-  Services/
-    SecurityService.php
-    SessionSecurityService.php
-    AuditService.php
-    TenantSecurityService.php
+Services/
+SecurityService.php
+SessionSecurityService.php
+AuditService.php
+TenantSecurityService.php
 
 Cette organisation est indicative et pourra être adaptée à l'architecture Laravel retenue.
 
@@ -23555,18 +23631,18 @@ Les informations secrètes et les données d'authentification devront être prot
 
 # 32. MATRICE DES RESPONSABILITÉS
 
-| Fonction | Utilisateur | Admin entreprise | Super Admin |
-|---|---|---|---|
-| Modifier son profil | Oui | Oui | Oui |
-| Changer son mot de passe | Oui | Oui | Oui |
-| Consulter ses sessions | Oui | Oui | Oui |
-| Gérer les utilisateurs de son entreprise | Non | Oui | Selon autorisation |
-| Gérer les rôles de son entreprise | Non | Oui | Selon autorisation |
-| Consulter les données de son entreprise | Selon permissions | Selon permissions | Selon autorisation |
-| Gérer les abonnements | Non | Selon permissions | Oui |
-| Gérer les entreprises | Non | Non | Oui |
-| Gérer les paramètres globaux | Non | Non | Oui |
-| Consulter les audits globaux | Non | Non | Oui, selon autorisation |
+| Fonction                                 | Utilisateur       | Admin entreprise  | Super Admin             |
+| ---------------------------------------- | ----------------- | ----------------- | ----------------------- |
+| Modifier son profil                      | Oui               | Oui               | Oui                     |
+| Changer son mot de passe                 | Oui               | Oui               | Oui                     |
+| Consulter ses sessions                   | Oui               | Oui               | Oui                     |
+| Gérer les utilisateurs de son entreprise | Non               | Oui               | Selon autorisation      |
+| Gérer les rôles de son entreprise        | Non               | Oui               | Selon autorisation      |
+| Consulter les données de son entreprise  | Selon permissions | Selon permissions | Selon autorisation      |
+| Gérer les abonnements                    | Non               | Selon permissions | Oui                     |
+| Gérer les entreprises                    | Non               | Non               | Oui                     |
+| Gérer les paramètres globaux             | Non               | Non               | Oui                     |
+| Consulter les audits globaux             | Non               | Non               | Oui, selon autorisation |
 
 Cette matrice constitue une base. Les permissions granulaires restent prioritaires.
 
@@ -23634,12 +23710,12 @@ Chaque vulnérabilité identifiée doit être enregistrée et classée.
 
 Classification recommandée :
 
-| Niveau | Priorité de traitement |
-|---|---|
-| Critique | Immédiate |
-| Élevée | Très urgente |
-| Moyenne | Planifiée rapidement |
-| Faible | Selon le calendrier de maintenance |
+| Niveau   | Priorité de traitement             |
+| -------- | ---------------------------------- |
+| Critique | Immédiate                          |
+| Élevée   | Très urgente                       |
+| Moyenne  | Planifiée rapidement               |
+| Faible   | Selon le calendrier de maintenance |
 
 Les délais exacts devront être définis dans les procédures opérationnelles.
 
@@ -23768,7 +23844,6 @@ Il définira précisément :
 
 Nous devons éviter de commencer le développement avec une base de données improvisée.
 
-
 Nous passons maintenant au **document 21 de référence de ServiceFlow**.
 
 Ce document est particulièrement stratégique : il constituera le pont entre les spécifications fonctionnelles et le développement réel de l'application avec Laravel.
@@ -23833,11 +23908,11 @@ Toutes les données appartenant à une entreprise doivent être associées à ce
 
 Exemple :
 
-| ID | company_id | name |
-|---|---|---|
-| UUID-001 | COMPANY-A | Entreprise Alpha |
-| UUID-002 | COMPANY-A | Entreprise Beta |
-| UUID-003 | COMPANY-B | Entreprise Gamma |
+| ID       | company_id | name             |
+| -------- | ---------- | ---------------- |
+| UUID-001 | COMPANY-A  | Entreprise Alpha |
+| UUID-002 | COMPANY-A  | Entreprise Beta  |
+| UUID-003 | COMPANY-B  | Entreprise Gamma |
 
 Une entreprise ne doit jamais pouvoir consulter les données d'une autre entreprise.
 
@@ -23937,15 +24012,15 @@ Les identifiants ne constituent cependant pas un mécanisme de sécurité : les 
 
 Les tables principales devront utiliser les colonnes suivantes lorsqu'elles sont pertinentes :
 
-| Colonne | Type | Description |
-|---|---|---|
-| id | UUID | Identifiant principal |
-| company_id | UUID | Entreprise propriétaire |
-| created_at | TIMESTAMP | Date de création |
-| updated_at | TIMESTAMP | Dernière modification |
-| deleted_at | TIMESTAMP NULL | Suppression logique |
-| created_by | UUID NULL | Utilisateur créateur |
-| updated_by | UUID NULL | Dernier utilisateur ayant modifié |
+| Colonne    | Type           | Description                       |
+| ---------- | -------------- | --------------------------------- |
+| id         | UUID           | Identifiant principal             |
+| company_id | UUID           | Entreprise propriétaire           |
+| created_at | TIMESTAMP      | Date de création                  |
+| updated_at | TIMESTAMP      | Dernière modification             |
+| deleted_at | TIMESTAMP NULL | Suppression logique               |
+| created_by | UUID NULL      | Utilisateur créateur              |
+| updated_by | UUID NULL      | Dernier utilisateur ayant modifié |
 
 Les tables techniques et les tables de liaison ne devront pas recevoir automatiquement toutes ces colonnes.
 
@@ -24025,15 +24100,15 @@ Elles sont généralement globales et ne doivent pas être filtrées par `compan
 
 Configuration globale de la plateforme.
 
-| Colonne | Type | Description |
-|---|---|---|
-| id | UUID | Identifiant |
-| key | VARCHAR(150) | Clé de configuration |
-| value | JSONB | Valeur |
-| description | TEXT NULL | Description |
-| is_public | BOOLEAN | Accessible publiquement |
-| created_at | TIMESTAMP | Création |
-| updated_at | TIMESTAMP | Modification |
+| Colonne     | Type         | Description             |
+| ----------- | ------------ | ----------------------- |
+| id          | UUID         | Identifiant             |
+| key         | VARCHAR(150) | Clé de configuration    |
+| value       | JSONB        | Valeur                  |
+| description | TEXT NULL    | Description             |
+| is_public   | BOOLEAN      | Accessible publiquement |
+| created_at  | TIMESTAMP    | Création                |
+| updated_at  | TIMESTAMP    | Modification            |
 
 Contrainte : `key` unique.
 
@@ -24041,31 +24116,31 @@ Contrainte : `key` unique.
 
 Annonces globales de la plateforme.
 
-| Colonne | Type | Description |
-|---|---|---|
-| id | UUID | Identifiant |
-| title | VARCHAR(255) | Titre |
-| content | TEXT | Contenu |
-| type | VARCHAR(50) | Type d'annonce |
-| status | VARCHAR(30) | Statut |
-| starts_at | TIMESTAMP NULL | Début |
-| ends_at | TIMESTAMP NULL | Fin |
-| created_by | UUID | Super Admin créateur |
-| created_at | TIMESTAMP | Création |
-| updated_at | TIMESTAMP | Modification |
+| Colonne    | Type           | Description          |
+| ---------- | -------------- | -------------------- |
+| id         | UUID           | Identifiant          |
+| title      | VARCHAR(255)   | Titre                |
+| content    | TEXT           | Contenu              |
+| type       | VARCHAR(50)    | Type d'annonce       |
+| status     | VARCHAR(30)    | Statut               |
+| starts_at  | TIMESTAMP NULL | Début                |
+| ends_at    | TIMESTAMP NULL | Fin                  |
+| created_by | UUID           | Super Admin créateur |
+| created_at | TIMESTAMP      | Création             |
+| updated_at | TIMESTAMP      | Modification         |
 
 ## 5.3. Table `platform_admins`
 
 Comptes administrateurs de la plateforme.
 
-| Colonne | Type | Description |
-|---|---|---|
-| id | UUID | Identifiant |
-| user_id | UUID | Utilisateur associé |
+| Colonne     | Type        | Description             |
+| ----------- | ----------- | ----------------------- |
+| id          | UUID        | Identifiant             |
+| user_id     | UUID        | Utilisateur associé     |
 | admin_level | VARCHAR(50) | Niveau d'administration |
-| status | VARCHAR(30) | Statut |
-| created_at | TIMESTAMP | Création |
-| updated_at | TIMESTAMP | Modification |
+| status      | VARCHAR(30) | Statut                  |
+| created_at  | TIMESTAMP   | Création                |
+| updated_at  | TIMESTAMP   | Modification            |
 
 Contrainte : `user_id` unique.
 
@@ -24073,18 +24148,18 @@ Contrainte : `user_id` unique.
 
 Journal des opérations administratives centrales.
 
-| Colonne | Type | Description |
-|---|---|---|
-| id | UUID | Identifiant |
-| admin_id | UUID NULL | Administrateur |
-| action | VARCHAR(150) | Action |
-| entity_type | VARCHAR(150) | Type d'entité |
-| entity_id | UUID NULL | Identifiant concerné |
-| old_values | JSONB NULL | Anciennes valeurs |
-| new_values | JSONB NULL | Nouvelles valeurs |
-| ip_address | INET NULL | Adresse IP |
-| user_agent | TEXT NULL | Navigateur |
-| created_at | TIMESTAMP | Date |
+| Colonne     | Type         | Description          |
+| ----------- | ------------ | -------------------- |
+| id          | UUID         | Identifiant          |
+| admin_id    | UUID NULL    | Administrateur       |
+| action      | VARCHAR(150) | Action               |
+| entity_type | VARCHAR(150) | Type d'entité        |
+| entity_id   | UUID NULL    | Identifiant concerné |
+| old_values  | JSONB NULL   | Anciennes valeurs    |
+| new_values  | JSONB NULL   | Nouvelles valeurs    |
+| ip_address  | INET NULL    | Adresse IP           |
+| user_agent  | TEXT NULL    | Navigateur           |
+| created_at  | TIMESTAMP    | Date                 |
 
 # 6. STRUCTURE DES TABLES — AUTHENTICATION & USERS
 
@@ -24092,24 +24167,24 @@ Journal des opérations administratives centrales.
 
 Table centrale des utilisateurs.
 
-| Colonne | Type | Description |
-|---|---|---|
-| id | UUID | Identifiant |
-| first_name | VARCHAR(100) | Prénom |
-| last_name | VARCHAR(100) | Nom |
-| email | VARCHAR(255) | Adresse email |
-| phone | VARCHAR(30) NULL | Téléphone |
-| password | VARCHAR(255) | Mot de passe hashé |
-| avatar | VARCHAR(500) NULL | Image de profil |
-| email_verified_at | TIMESTAMP NULL | Vérification email |
-| phone_verified_at | TIMESTAMP NULL | Vérification téléphone |
-| status | VARCHAR(30) | Statut |
-| locale | VARCHAR(10) | Langue |
-| timezone | VARCHAR(100) | Fuseau horaire |
-| last_login_at | TIMESTAMP NULL | Dernière connexion |
-| created_at | TIMESTAMP | Création |
-| updated_at | TIMESTAMP | Modification |
-| deleted_at | TIMESTAMP NULL | Suppression logique |
+| Colonne           | Type              | Description            |
+| ----------------- | ----------------- | ---------------------- |
+| id                | UUID              | Identifiant            |
+| first_name        | VARCHAR(100)      | Prénom                 |
+| last_name         | VARCHAR(100)      | Nom                    |
+| email             | VARCHAR(255)      | Adresse email          |
+| phone             | VARCHAR(30) NULL  | Téléphone              |
+| password          | VARCHAR(255)      | Mot de passe hashé     |
+| avatar            | VARCHAR(500) NULL | Image de profil        |
+| email_verified_at | TIMESTAMP NULL    | Vérification email     |
+| phone_verified_at | TIMESTAMP NULL    | Vérification téléphone |
+| status            | VARCHAR(30)       | Statut                 |
+| locale            | VARCHAR(10)       | Langue                 |
+| timezone          | VARCHAR(100)      | Fuseau horaire         |
+| last_login_at     | TIMESTAMP NULL    | Dernière connexion     |
+| created_at        | TIMESTAMP         | Création               |
+| updated_at        | TIMESTAMP         | Modification           |
+| deleted_at        | TIMESTAMP NULL    | Suppression logique    |
 
 Contraintes :
 
@@ -24123,17 +24198,17 @@ Association entre utilisateurs et entreprises.
 
 Cette table permet notamment à un utilisateur d'appartenir à plusieurs espaces de travail.
 
-| Colonne | Type | Description |
-|---|---|---|
-| id | UUID | Identifiant |
-| company_id | UUID | Entreprise |
-| user_id | UUID | Utilisateur |
-| status | VARCHAR(30) | Statut de participation |
-| is_owner | BOOLEAN | Propriétaire principal |
-| joined_at | TIMESTAMP NULL | Date d'adhésion |
-| invited_by | UUID NULL | Utilisateur invitant |
-| created_at | TIMESTAMP | Création |
-| updated_at | TIMESTAMP | Modification |
+| Colonne    | Type           | Description             |
+| ---------- | -------------- | ----------------------- |
+| id         | UUID           | Identifiant             |
+| company_id | UUID           | Entreprise              |
+| user_id    | UUID           | Utilisateur             |
+| status     | VARCHAR(30)    | Statut de participation |
+| is_owner   | BOOLEAN        | Propriétaire principal  |
+| joined_at  | TIMESTAMP NULL | Date d'adhésion         |
+| invited_by | UUID NULL      | Utilisateur invitant    |
+| created_at | TIMESTAMP      | Création                |
+| updated_at | TIMESTAMP      | Modification            |
 
 Contrainte : couple `company_id + user_id` unique.
 
@@ -24141,17 +24216,17 @@ Contrainte : couple `company_id + user_id` unique.
 
 Gestion des sessions utilisateur lorsque cette table est utilisée par le système d'authentification.
 
-| Colonne | Type | Description |
-|---|---|---|
-| id | UUID | Identifiant |
-| user_id | UUID | Utilisateur |
-| company_id | UUID NULL | Contexte entreprise |
-| session_token_hash | VARCHAR(255) | Empreinte du jeton |
-| ip_address | INET NULL | Adresse IP |
-| user_agent | TEXT NULL | Navigateur |
-| last_activity_at | TIMESTAMP | Dernière activité |
-| expires_at | TIMESTAMP | Expiration |
-| created_at | TIMESTAMP | Création |
+| Colonne            | Type         | Description         |
+| ------------------ | ------------ | ------------------- |
+| id                 | UUID         | Identifiant         |
+| user_id            | UUID         | Utilisateur         |
+| company_id         | UUID NULL    | Contexte entreprise |
+| session_token_hash | VARCHAR(255) | Empreinte du jeton  |
+| ip_address         | INET NULL    | Adresse IP          |
+| user_agent         | TEXT NULL    | Navigateur          |
+| last_activity_at   | TIMESTAMP    | Dernière activité   |
+| expires_at         | TIMESTAMP    | Expiration          |
+| created_at         | TIMESTAMP    | Création            |
 
 Les jetons de session doivent être stockés sous une forme sécurisée.
 
@@ -24159,11 +24234,11 @@ Les jetons de session doivent être stockés sous une forme sécurisée.
 
 Gestion des demandes de réinitialisation.
 
-| Colonne | Type | Description |
-|---|---|---|
-| email | VARCHAR(255) | Email utilisateur |
-| token | VARCHAR(255) | Jeton sécurisé |
-| created_at | TIMESTAMP | Création |
+| Colonne    | Type         | Description       |
+| ---------- | ------------ | ----------------- |
+| email      | VARCHAR(255) | Email utilisateur |
+| token      | VARCHAR(255) | Jeton sécurisé    |
+| created_at | TIMESTAMP    | Création          |
 
 Cette table peut suivre le format du système de réinitialisation natif de Laravel.
 
@@ -24188,16 +24263,16 @@ Colonnes principales :
 
 Gestion des appareils connectés.
 
-| Colonne | Type | Description |
-|---|---|---|
-| id | UUID | Identifiant |
-| user_id | UUID | Utilisateur |
-| device_name | VARCHAR(150) | Nom appareil |
-| device_type | VARCHAR(50) | Type |
-| browser | VARCHAR(100) NULL | Navigateur |
-| platform | VARCHAR(100) NULL | Système |
-| last_seen_at | TIMESTAMP NULL | Dernière activité |
-| created_at | TIMESTAMP | Création |
+| Colonne      | Type              | Description       |
+| ------------ | ----------------- | ----------------- |
+| id           | UUID              | Identifiant       |
+| user_id      | UUID              | Utilisateur       |
+| device_name  | VARCHAR(150)      | Nom appareil      |
+| device_type  | VARCHAR(50)       | Type              |
+| browser      | VARCHAR(100) NULL | Navigateur        |
+| platform     | VARCHAR(100) NULL | Système           |
+| last_seen_at | TIMESTAMP NULL    | Dernière activité |
+| created_at   | TIMESTAMP         | Création          |
 
 # 7. STRUCTURE DES TABLES — COMPANIES
 
@@ -24205,41 +24280,41 @@ Gestion des appareils connectés.
 
 Table centrale des entreprises clientes.
 
-| Colonne | Type | Description |
-|---|---|---|
-| id | UUID | Identifiant |
-| name | VARCHAR(255) | Nom entreprise |
-| legal_name | VARCHAR(255) NULL | Raison sociale |
-| slug | VARCHAR(150) | Identifiant URL |
-| email | VARCHAR(255) | Email |
-| phone | VARCHAR(30) NULL | Téléphone |
-| website | VARCHAR(255) NULL | Site web |
-| logo | VARCHAR(500) NULL | Logo |
-| industry | VARCHAR(150) NULL | Secteur |
-| country | VARCHAR(100) | Pays |
-| city | VARCHAR(100) NULL | Ville |
-| address | TEXT NULL | Adresse |
-| tax_number | VARCHAR(100) NULL | Identifiant fiscal |
-| registration_number | VARCHAR(100) NULL | Registre légal |
-| currency | CHAR(3) | Devise |
-| timezone | VARCHAR(100) | Fuseau horaire |
-| status | VARCHAR(30) | Statut |
-| created_at | TIMESTAMP | Création |
-| updated_at | TIMESTAMP | Modification |
-| deleted_at | TIMESTAMP NULL | Suppression |
+| Colonne             | Type              | Description        |
+| ------------------- | ----------------- | ------------------ |
+| id                  | UUID              | Identifiant        |
+| name                | VARCHAR(255)      | Nom entreprise     |
+| legal_name          | VARCHAR(255) NULL | Raison sociale     |
+| slug                | VARCHAR(150)      | Identifiant URL    |
+| email               | VARCHAR(255)      | Email              |
+| phone               | VARCHAR(30) NULL  | Téléphone          |
+| website             | VARCHAR(255) NULL | Site web           |
+| logo                | VARCHAR(500) NULL | Logo               |
+| industry            | VARCHAR(150) NULL | Secteur            |
+| country             | VARCHAR(100)      | Pays               |
+| city                | VARCHAR(100) NULL | Ville              |
+| address             | TEXT NULL         | Adresse            |
+| tax_number          | VARCHAR(100) NULL | Identifiant fiscal |
+| registration_number | VARCHAR(100) NULL | Registre légal     |
+| currency            | CHAR(3)           | Devise             |
+| timezone            | VARCHAR(100)      | Fuseau horaire     |
+| status              | VARCHAR(30)       | Statut             |
+| created_at          | TIMESTAMP         | Création           |
+| updated_at          | TIMESTAMP         | Modification       |
+| deleted_at          | TIMESTAMP NULL    | Suppression        |
 
 ## 7.2. Table `company_settings`
 
 Paramètres propres à chaque entreprise.
 
-| Colonne | Type | Description |
-|---|---|---|
-| id | UUID | Identifiant |
-| company_id | UUID | Entreprise |
-| setting_key | VARCHAR(150) | Clé |
-| setting_value | JSONB | Valeur |
-| created_at | TIMESTAMP | Création |
-| updated_at | TIMESTAMP | Modification |
+| Colonne       | Type         | Description  |
+| ------------- | ------------ | ------------ |
+| id            | UUID         | Identifiant  |
+| company_id    | UUID         | Entreprise   |
+| setting_key   | VARCHAR(150) | Clé          |
+| setting_value | JSONB        | Valeur       |
+| created_at    | TIMESTAMP    | Création     |
+| updated_at    | TIMESTAMP    | Modification |
 
 Contrainte : `company_id + setting_key` unique.
 
@@ -24247,20 +24322,20 @@ Contrainte : `company_id + setting_key` unique.
 
 Gestion des établissements et succursales.
 
-| Colonne | Type | Description |
-|---|---|---|
-| id | UUID | Identifiant |
-| company_id | UUID | Entreprise |
-| name | VARCHAR(255) | Nom |
-| code | VARCHAR(50) | Code établissement |
-| address | TEXT NULL | Adresse |
-| city | VARCHAR(100) NULL | Ville |
-| country | VARCHAR(100) | Pays |
-| phone | VARCHAR(30) NULL | Téléphone |
-| manager_id | UUID NULL | Responsable |
-| status | VARCHAR(30) | Statut |
-| created_at | TIMESTAMP | Création |
-| updated_at | TIMESTAMP | Modification |
+| Colonne    | Type              | Description        |
+| ---------- | ----------------- | ------------------ |
+| id         | UUID              | Identifiant        |
+| company_id | UUID              | Entreprise         |
+| name       | VARCHAR(255)      | Nom                |
+| code       | VARCHAR(50)       | Code établissement |
+| address    | TEXT NULL         | Adresse            |
+| city       | VARCHAR(100) NULL | Ville              |
+| country    | VARCHAR(100)      | Pays               |
+| phone      | VARCHAR(30) NULL  | Téléphone          |
+| manager_id | UUID NULL         | Responsable        |
+| status     | VARCHAR(30)       | Statut             |
+| created_at | TIMESTAMP         | Création           |
+| updated_at | TIMESTAMP         | Modification       |
 
 # 8. STRUCTURE DES TABLES — ROLES & PERMISSIONS
 
@@ -24268,52 +24343,52 @@ ServiceFlow utilisera une gestion centralisée des rôles et permissions.
 
 ## 8.1. Table `roles`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID NULL |
-| name | VARCHAR(100) |
-| slug | VARCHAR(100) |
-| description | TEXT NULL |
-| is_system | BOOLEAN |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| Colonne     | Type         |
+| ----------- | ------------ |
+| id          | UUID         |
+| company_id  | UUID NULL    |
+| name        | VARCHAR(100) |
+| slug        | VARCHAR(100) |
+| description | TEXT NULL    |
+| is_system   | BOOLEAN      |
+| created_at  | TIMESTAMP    |
+| updated_at  | TIMESTAMP    |
 
 Les rôles système peuvent être communs à plusieurs entreprises. Les rôles personnalisés sont associés à une entreprise.
 
 ## 8.2. Table `permissions`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| name | VARCHAR(150) |
-| slug | VARCHAR(150) |
-| module | VARCHAR(100) |
-| description | TEXT NULL |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| Colonne     | Type         |
+| ----------- | ------------ |
+| id          | UUID         |
+| name        | VARCHAR(150) |
+| slug        | VARCHAR(150) |
+| module      | VARCHAR(100) |
+| description | TEXT NULL    |
+| created_at  | TIMESTAMP    |
+| updated_at  | TIMESTAMP    |
 
 ## 8.3. Table `role_permissions`
 
-| Colonne | Type |
-|---|---|
-| role_id | UUID |
-| permission_id | UUID |
-| created_at | TIMESTAMP |
+| Colonne       | Type      |
+| ------------- | --------- |
+| role_id       | UUID      |
+| permission_id | UUID      |
+| created_at    | TIMESTAMP |
 
 Contrainte : couple `role_id + permission_id` unique.
 
 ## 8.4. Table `user_roles`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| user_id | UUID |
-| role_id | UUID |
-| branch_id | UUID NULL |
+| Colonne     | Type      |
+| ----------- | --------- |
+| id          | UUID      |
+| company_id  | UUID      |
+| user_id     | UUID      |
+| role_id     | UUID      |
+| branch_id   | UUID NULL |
 | assigned_by | UUID NULL |
-| created_at | TIMESTAMP |
+| created_at  | TIMESTAMP |
 
 Cette structure permet d'attribuer des rôles différents au même utilisateur selon l'entreprise ou l'établissement.
 
@@ -24325,26 +24400,26 @@ Cette structure permet d'attribuer des rôles différents au même utilisateur s
 
 ## 9.1. Table `customers`
 
-| Colonne | Type | Description |
-|---|---|---|
-| id | UUID | Identifiant |
-| company_id | UUID | Entreprise |
-| customer_code | VARCHAR(50) | Code client |
-| customer_type | VARCHAR(30) | Individu ou entreprise |
-| name | VARCHAR(255) | Nom |
-| email | VARCHAR(255) NULL | Email |
-| phone | VARCHAR(30) NULL | Téléphone |
-| tax_number | VARCHAR(100) NULL | Identifiant fiscal |
-| address | TEXT NULL | Adresse |
-| city | VARCHAR(100) NULL | Ville |
-| country | VARCHAR(100) NULL | Pays |
-| credit_limit | DECIMAL(18,2) | Plafond de crédit |
-| payment_terms | INTEGER NULL | Délai de paiement |
-| notes | TEXT NULL | Notes |
-| status | VARCHAR(30) | Statut |
-| created_at | TIMESTAMP | Création |
-| updated_at | TIMESTAMP | Modification |
-| deleted_at | TIMESTAMP NULL | Suppression |
+| Colonne       | Type              | Description            |
+| ------------- | ----------------- | ---------------------- |
+| id            | UUID              | Identifiant            |
+| company_id    | UUID              | Entreprise             |
+| customer_code | VARCHAR(50)       | Code client            |
+| customer_type | VARCHAR(30)       | Individu ou entreprise |
+| name          | VARCHAR(255)      | Nom                    |
+| email         | VARCHAR(255) NULL | Email                  |
+| phone         | VARCHAR(30) NULL  | Téléphone              |
+| tax_number    | VARCHAR(100) NULL | Identifiant fiscal     |
+| address       | TEXT NULL         | Adresse                |
+| city          | VARCHAR(100) NULL | Ville                  |
+| country       | VARCHAR(100) NULL | Pays                   |
+| credit_limit  | DECIMAL(18,2)     | Plafond de crédit      |
+| payment_terms | INTEGER NULL      | Délai de paiement      |
+| notes         | TEXT NULL         | Notes                  |
+| status        | VARCHAR(30)       | Statut                 |
+| created_at    | TIMESTAMP         | Création               |
+| updated_at    | TIMESTAMP         | Modification           |
+| deleted_at    | TIMESTAMP NULL    | Suppression            |
 
 Contrainte : `company_id + customer_code` unique.
 
@@ -24352,74 +24427,74 @@ Contrainte : `company_id + customer_code` unique.
 
 Gestion des contacts associés aux clients professionnels.
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| customer_id | UUID |
-| name | VARCHAR(255) |
-| position | VARCHAR(150) NULL |
-| email | VARCHAR(255) NULL |
-| phone | VARCHAR(30) NULL |
-| is_primary | BOOLEAN |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| Colonne     | Type              |
+| ----------- | ----------------- |
+| id          | UUID              |
+| company_id  | UUID              |
+| customer_id | UUID              |
+| name        | VARCHAR(255)      |
+| position    | VARCHAR(150) NULL |
+| email       | VARCHAR(255) NULL |
+| phone       | VARCHAR(30) NULL  |
+| is_primary  | BOOLEAN           |
+| created_at  | TIMESTAMP         |
+| updated_at  | TIMESTAMP         |
 
 ## 9.3. Table `customer_addresses`
 
 Gestion de plusieurs adresses par client.
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| customer_id | UUID |
-| label | VARCHAR(100) |
-| address | TEXT |
-| city | VARCHAR(100) |
-| country | VARCHAR(100) |
+| Colonne     | Type             |
+| ----------- | ---------------- |
+| id          | UUID             |
+| company_id  | UUID             |
+| customer_id | UUID             |
+| label       | VARCHAR(100)     |
+| address     | TEXT             |
+| city        | VARCHAR(100)     |
+| country     | VARCHAR(100)     |
 | postal_code | VARCHAR(30) NULL |
-| is_default | BOOLEAN |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| is_default  | BOOLEAN          |
+| created_at  | TIMESTAMP        |
+| updated_at  | TIMESTAMP        |
 
 # 10. STRUCTURE DES TABLES — SUPPLIERS
 
 ## 10.1. Table `suppliers`
 
-| Colonne | Type | Description |
-|---|---|---|
-| id | UUID | Identifiant |
-| company_id | UUID | Entreprise |
-| supplier_code | VARCHAR(50) | Code fournisseur |
-| name | VARCHAR(255) | Nom |
-| email | VARCHAR(255) NULL | Email |
-| phone | VARCHAR(30) NULL | Téléphone |
-| tax_number | VARCHAR(100) NULL | Identifiant fiscal |
-| address | TEXT NULL | Adresse |
-| country | VARCHAR(100) NULL | Pays |
-| payment_terms | INTEGER NULL | Conditions paiement |
-| notes | TEXT NULL | Notes |
-| status | VARCHAR(30) | Statut |
-| created_at | TIMESTAMP | Création |
-| updated_at | TIMESTAMP | Modification |
-| deleted_at | TIMESTAMP NULL | Suppression |
+| Colonne       | Type              | Description         |
+| ------------- | ----------------- | ------------------- |
+| id            | UUID              | Identifiant         |
+| company_id    | UUID              | Entreprise          |
+| supplier_code | VARCHAR(50)       | Code fournisseur    |
+| name          | VARCHAR(255)      | Nom                 |
+| email         | VARCHAR(255) NULL | Email               |
+| phone         | VARCHAR(30) NULL  | Téléphone           |
+| tax_number    | VARCHAR(100) NULL | Identifiant fiscal  |
+| address       | TEXT NULL         | Adresse             |
+| country       | VARCHAR(100) NULL | Pays                |
+| payment_terms | INTEGER NULL      | Conditions paiement |
+| notes         | TEXT NULL         | Notes               |
+| status        | VARCHAR(30)       | Statut              |
+| created_at    | TIMESTAMP         | Création            |
+| updated_at    | TIMESTAMP         | Modification        |
+| deleted_at    | TIMESTAMP NULL    | Suppression         |
 
 Contrainte : `company_id + supplier_code` unique.
 
 ## 10.2. Table `supplier_contacts`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| supplier_id | UUID |
-| name | VARCHAR(255) |
-| email | VARCHAR(255) NULL |
-| phone | VARCHAR(30) NULL |
-| position | VARCHAR(150) NULL |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| Colonne     | Type              |
+| ----------- | ----------------- |
+| id          | UUID              |
+| company_id  | UUID              |
+| supplier_id | UUID              |
+| name        | VARCHAR(255)      |
+| email       | VARCHAR(255) NULL |
+| phone       | VARCHAR(30) NULL  |
+| position    | VARCHAR(150) NULL |
+| created_at  | TIMESTAMP         |
+| updated_at  | TIMESTAMP         |
 
 ---
 
@@ -24427,40 +24502,40 @@ Contrainte : `company_id + supplier_code` unique.
 
 ## 11.1. Table `product_categories`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| parent_id | UUID NULL |
-| name | VARCHAR(150) |
-| description | TEXT NULL |
-| status | VARCHAR(30) |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| Colonne     | Type         |
+| ----------- | ------------ |
+| id          | UUID         |
+| company_id  | UUID         |
+| parent_id   | UUID NULL    |
+| name        | VARCHAR(150) |
+| description | TEXT NULL    |
+| status      | VARCHAR(30)  |
+| created_at  | TIMESTAMP    |
+| updated_at  | TIMESTAMP    |
 
 Permet de créer des catégories hiérarchiques.
 
 ## 11.2. Table `products`
 
-| Colonne | Type | Description |
-|---|---|---|
-| id | UUID | Identifiant |
-| company_id | UUID | Entreprise |
-| category_id | UUID NULL | Catégorie |
-| sku | VARCHAR(100) | Référence |
-| barcode | VARCHAR(100) NULL | Code-barres |
-| name | VARCHAR(255) | Nom |
-| description | TEXT NULL | Description |
-| product_type | VARCHAR(30) | Produit ou service |
-| purchase_price | DECIMAL(18,2) | Prix achat |
-| selling_price | DECIMAL(18,2) | Prix vente |
-| tax_rate | DECIMAL(7,4) | Taux de taxe |
-| unit | VARCHAR(50) | Unité |
-| track_inventory | BOOLEAN | Suivi du stock |
-| status | VARCHAR(30) | Statut |
-| created_at | TIMESTAMP | Création |
-| updated_at | TIMESTAMP | Modification |
-| deleted_at | TIMESTAMP NULL | Suppression |
+| Colonne         | Type              | Description        |
+| --------------- | ----------------- | ------------------ |
+| id              | UUID              | Identifiant        |
+| company_id      | UUID              | Entreprise         |
+| category_id     | UUID NULL         | Catégorie          |
+| sku             | VARCHAR(100)      | Référence          |
+| barcode         | VARCHAR(100) NULL | Code-barres        |
+| name            | VARCHAR(255)      | Nom                |
+| description     | TEXT NULL         | Description        |
+| product_type    | VARCHAR(30)       | Produit ou service |
+| purchase_price  | DECIMAL(18,2)     | Prix achat         |
+| selling_price   | DECIMAL(18,2)     | Prix vente         |
+| tax_rate        | DECIMAL(7,4)      | Taux de taxe       |
+| unit            | VARCHAR(50)       | Unité              |
+| track_inventory | BOOLEAN           | Suivi du stock     |
+| status          | VARCHAR(30)       | Statut             |
+| created_at      | TIMESTAMP         | Création           |
+| updated_at      | TIMESTAMP         | Modification       |
+| deleted_at      | TIMESTAMP NULL    | Suppression        |
 
 Contrainte : `company_id + sku` unique.
 
@@ -24468,30 +24543,30 @@ Contrainte : `company_id + sku` unique.
 
 Gestion des variantes.
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| product_id | UUID |
-| sku | VARCHAR(100) |
-| name | VARCHAR(255) |
-| attributes | JSONB |
+| Colonne          | Type          |
+| ---------------- | ------------- |
+| id               | UUID          |
+| company_id       | UUID          |
+| product_id       | UUID          |
+| sku              | VARCHAR(100)  |
+| name             | VARCHAR(255)  |
+| attributes       | JSONB         |
 | price_adjustment | DECIMAL(18,2) |
-| status | VARCHAR(30) |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| status           | VARCHAR(30)   |
+| created_at       | TIMESTAMP     |
+| updated_at       | TIMESTAMP     |
 
 ## 11.4. Table `product_images`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| product_id | UUID |
-| file_path | VARCHAR(500) |
-| is_primary | BOOLEAN |
-| sort_order | INTEGER |
-| created_at | TIMESTAMP |
+| Colonne    | Type         |
+| ---------- | ------------ |
+| id         | UUID         |
+| company_id | UUID         |
+| product_id | UUID         |
+| file_path  | VARCHAR(500) |
+| is_primary | BOOLEAN      |
+| sort_order | INTEGER      |
+| created_at | TIMESTAMP    |
 
 ---
 
@@ -24501,33 +24576,33 @@ Le système de stock doit prendre en charge plusieurs établissements, les entr�
 
 ## 12.1. Table `warehouses`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| branch_id | UUID NULL |
-| name | VARCHAR(150) |
-| code | VARCHAR(50) |
-| address | TEXT NULL |
-| status | VARCHAR(30) |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| Colonne    | Type         |
+| ---------- | ------------ |
+| id         | UUID         |
+| company_id | UUID         |
+| branch_id  | UUID NULL    |
+| name       | VARCHAR(150) |
+| code       | VARCHAR(50)  |
+| address    | TEXT NULL    |
+| status     | VARCHAR(30)  |
+| created_at | TIMESTAMP    |
+| updated_at | TIMESTAMP    |
 
 ## 12.2. Table `inventory_stocks`
 
 État courant du stock par produit et entrepôt.
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| warehouse_id | UUID |
-| product_id | UUID |
-| variant_id | UUID NULL |
-| quantity_on_hand | DECIMAL(18,4) |
+| Colonne           | Type          |
+| ----------------- | ------------- |
+| id                | UUID          |
+| company_id        | UUID          |
+| warehouse_id      | UUID          |
+| product_id        | UUID          |
+| variant_id        | UUID NULL     |
+| quantity_on_hand  | DECIMAL(18,4) |
 | quantity_reserved | DECIMAL(18,4) |
-| reorder_level | DECIMAL(18,4) |
-| updated_at | TIMESTAMP |
+| reorder_level     | DECIMAL(18,4) |
+| updated_at        | TIMESTAMP     |
 
 Contrainte : unicité de `company_id + warehouse_id + product_id + variant_id`.
 
@@ -24535,21 +24610,21 @@ Contrainte : unicité de `company_id + warehouse_id + product_id + variant_id`.
 
 Historique des mouvements.
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| warehouse_id | UUID |
-| product_id | UUID |
-| variant_id | UUID NULL |
-| movement_type | VARCHAR(50) |
-| quantity | DECIMAL(18,4) |
-| reference_type | VARCHAR(100) NULL |
-| reference_id | UUID NULL |
-| unit_cost | DECIMAL(18,2) NULL |
-| notes | TEXT NULL |
-| performed_by | UUID |
-| created_at | TIMESTAMP |
+| Colonne        | Type               |
+| -------------- | ------------------ |
+| id             | UUID               |
+| company_id     | UUID               |
+| warehouse_id   | UUID               |
+| product_id     | UUID               |
+| variant_id     | UUID NULL          |
+| movement_type  | VARCHAR(50)        |
+| quantity       | DECIMAL(18,4)      |
+| reference_type | VARCHAR(100) NULL  |
+| reference_id   | UUID NULL          |
+| unit_cost      | DECIMAL(18,2) NULL |
+| notes          | TEXT NULL          |
+| performed_by   | UUID               |
+| created_at     | TIMESTAMP          |
 
 Les mouvements validés ne doivent pas être supprimés arbitrairement.
 
@@ -24557,62 +24632,62 @@ Une correction doit produire un mouvement inverse ou une écriture corrective tr
 
 ## 12.4. Table `stock_transfers`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| transfer_number | VARCHAR(50) |
-| source_warehouse_id | UUID |
-| destination_warehouse_id | UUID |
-| status | VARCHAR(30) |
-| requested_by | UUID |
-| approved_by | UUID NULL |
-| transferred_at | TIMESTAMP NULL |
-| received_at | TIMESTAMP NULL |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| Colonne                  | Type           |
+| ------------------------ | -------------- |
+| id                       | UUID           |
+| company_id               | UUID           |
+| transfer_number          | VARCHAR(50)    |
+| source_warehouse_id      | UUID           |
+| destination_warehouse_id | UUID           |
+| status                   | VARCHAR(30)    |
+| requested_by             | UUID           |
+| approved_by              | UUID NULL      |
+| transferred_at           | TIMESTAMP NULL |
+| received_at              | TIMESTAMP NULL |
+| created_at               | TIMESTAMP      |
+| updated_at               | TIMESTAMP      |
 
 ## 12.5. Table `stock_transfer_items`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| transfer_id | UUID |
-| product_id | UUID |
-| variant_id | UUID NULL |
-| quantity | DECIMAL(18,4) |
+| Colonne           | Type          |
+| ----------------- | ------------- |
+| id                | UUID          |
+| company_id        | UUID          |
+| transfer_id       | UUID          |
+| product_id        | UUID          |
+| variant_id        | UUID NULL     |
+| quantity          | DECIMAL(18,4) |
 | received_quantity | DECIMAL(18,4) |
-| created_at | TIMESTAMP |
+| created_at        | TIMESTAMP     |
 
 ## 12.6. Table `stock_adjustments`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| warehouse_id | UUID |
+| Colonne           | Type        |
+| ----------------- | ----------- |
+| id                | UUID        |
+| company_id        | UUID        |
+| warehouse_id      | UUID        |
 | adjustment_number | VARCHAR(50) |
-| reason | TEXT |
-| status | VARCHAR(30) |
-| created_by | UUID |
-| approved_by | UUID NULL |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| reason            | TEXT        |
+| status            | VARCHAR(30) |
+| created_by        | UUID        |
+| approved_by       | UUID NULL   |
+| created_at        | TIMESTAMP   |
+| updated_at        | TIMESTAMP   |
 
 ## 12.7. Table `stock_adjustment_items`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| adjustment_id | UUID |
-| product_id | UUID |
-| variant_id | UUID NULL |
-| system_quantity | DECIMAL(18,4) |
+| Colonne          | Type          |
+| ---------------- | ------------- |
+| id               | UUID          |
+| company_id       | UUID          |
+| adjustment_id    | UUID          |
+| product_id       | UUID          |
+| variant_id       | UUID NULL     |
+| system_quantity  | DECIMAL(18,4) |
 | counted_quantity | DECIMAL(18,4) |
-| difference | DECIMAL(18,4) |
-| created_at | TIMESTAMP |
+| difference       | DECIMAL(18,4) |
+| created_at       | TIMESTAMP     |
 
 ---
 
@@ -24622,76 +24697,76 @@ Une correction doit produire un mouvement inverse ou une écriture corrective tr
 
 Devis commerciaux.
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| customer_id | UUID |
-| quote_number | VARCHAR(50) |
-| issue_date | DATE |
-| expiry_date | DATE NULL |
-| subtotal | DECIMAL(18,2) |
+| Colonne        | Type          |
+| -------------- | ------------- |
+| id             | UUID          |
+| company_id     | UUID          |
+| customer_id    | UUID          |
+| quote_number   | VARCHAR(50)   |
+| issue_date     | DATE          |
+| expiry_date    | DATE NULL     |
+| subtotal       | DECIMAL(18,2) |
 | discount_total | DECIMAL(18,2) |
-| tax_total | DECIMAL(18,2) |
-| total | DECIMAL(18,2) |
-| currency | CHAR(3) |
-| status | VARCHAR(30) |
-| notes | TEXT NULL |
-| created_by | UUID |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| tax_total      | DECIMAL(18,2) |
+| total          | DECIMAL(18,2) |
+| currency       | CHAR(3)       |
+| status         | VARCHAR(30)   |
+| notes          | TEXT NULL     |
+| created_by     | UUID          |
+| created_at     | TIMESTAMP     |
+| updated_at     | TIMESTAMP     |
 
 ## 13.2. Table `quote_items`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| quote_id | UUID |
-| product_id | UUID NULL |
-| description | TEXT |
-| quantity | DECIMAL(18,4) |
-| unit_price | DECIMAL(18,2) |
+| Colonne         | Type          |
+| --------------- | ------------- |
+| id              | UUID          |
+| company_id      | UUID          |
+| quote_id        | UUID          |
+| product_id      | UUID NULL     |
+| description     | TEXT          |
+| quantity        | DECIMAL(18,4) |
+| unit_price      | DECIMAL(18,2) |
 | discount_amount | DECIMAL(18,2) |
-| tax_rate | DECIMAL(7,4) |
-| line_total | DECIMAL(18,2) |
-| created_at | TIMESTAMP |
+| tax_rate        | DECIMAL(7,4)  |
+| line_total      | DECIMAL(18,2) |
+| created_at      | TIMESTAMP     |
 
 ## 13.3. Table `sales_orders`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| customer_id | UUID |
-| order_number | VARCHAR(50) |
-| quote_id | UUID NULL |
-| order_date | DATE |
-| delivery_date | DATE NULL |
-| subtotal | DECIMAL(18,2) |
-| tax_total | DECIMAL(18,2) |
+| Colonne        | Type          |
+| -------------- | ------------- |
+| id             | UUID          |
+| company_id     | UUID          |
+| customer_id    | UUID          |
+| order_number   | VARCHAR(50)   |
+| quote_id       | UUID NULL     |
+| order_date     | DATE          |
+| delivery_date  | DATE NULL     |
+| subtotal       | DECIMAL(18,2) |
+| tax_total      | DECIMAL(18,2) |
 | discount_total | DECIMAL(18,2) |
-| total | DECIMAL(18,2) |
-| currency | CHAR(3) |
-| status | VARCHAR(30) |
-| created_by | UUID |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| total          | DECIMAL(18,2) |
+| currency       | CHAR(3)       |
+| status         | VARCHAR(30)   |
+| created_by     | UUID          |
+| created_at     | TIMESTAMP     |
+| updated_at     | TIMESTAMP     |
 
 ## 13.4. Table `sales_order_items`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| sales_order_id | UUID |
-| product_id | UUID NULL |
-| description | TEXT |
-| quantity | DECIMAL(18,4) |
-| unit_price | DECIMAL(18,2) |
-| tax_rate | DECIMAL(7,4) |
-| line_total | DECIMAL(18,2) |
-| created_at | TIMESTAMP |
+| Colonne        | Type          |
+| -------------- | ------------- |
+| id             | UUID          |
+| company_id     | UUID          |
+| sales_order_id | UUID          |
+| product_id     | UUID NULL     |
+| description    | TEXT          |
+| quantity       | DECIMAL(18,4) |
+| unit_price     | DECIMAL(18,2) |
+| tax_rate       | DECIMAL(7,4)  |
+| line_total     | DECIMAL(18,2) |
+| created_at     | TIMESTAMP     |
 
 ---
 
@@ -24701,29 +24776,29 @@ La facturation doit être conçue pour conserver une trace fiable de chaque docu
 
 ## 14.1. Table `invoices`
 
-| Colonne | Type | Description |
-|---|---|---|
-| id | UUID | Identifiant |
-| company_id | UUID | Entreprise |
-| customer_id | UUID | Client |
-| sales_order_id | UUID NULL | Commande |
-| invoice_number | VARCHAR(50) | Numéro |
-| invoice_type | VARCHAR(30) | Type |
-| issue_date | DATE | Date émission |
-| due_date | DATE NULL | Échéance |
-| subtotal | DECIMAL(18,2) | Sous-total |
-| discount_total | DECIMAL(18,2) | Remises |
-| tax_total | DECIMAL(18,2) | Taxes |
-| total | DECIMAL(18,2) | Total |
-| amount_paid | DECIMAL(18,2) | Montant payé |
-| amount_due | DECIMAL(18,2) | Solde |
-| currency | CHAR(3) | Devise |
-| status | VARCHAR(30) | Statut |
-| notes | TEXT NULL | Notes |
-| created_by | UUID | Créateur |
-| issued_at | TIMESTAMP NULL | Émission |
-| created_at | TIMESTAMP | Création |
-| updated_at | TIMESTAMP | Modification |
+| Colonne        | Type           | Description   |
+| -------------- | -------------- | ------------- |
+| id             | UUID           | Identifiant   |
+| company_id     | UUID           | Entreprise    |
+| customer_id    | UUID           | Client        |
+| sales_order_id | UUID NULL      | Commande      |
+| invoice_number | VARCHAR(50)    | Numéro        |
+| invoice_type   | VARCHAR(30)    | Type          |
+| issue_date     | DATE           | Date émission |
+| due_date       | DATE NULL      | Échéance      |
+| subtotal       | DECIMAL(18,2)  | Sous-total    |
+| discount_total | DECIMAL(18,2)  | Remises       |
+| tax_total      | DECIMAL(18,2)  | Taxes         |
+| total          | DECIMAL(18,2)  | Total         |
+| amount_paid    | DECIMAL(18,2)  | Montant payé  |
+| amount_due     | DECIMAL(18,2)  | Solde         |
+| currency       | CHAR(3)        | Devise        |
+| status         | VARCHAR(30)    | Statut        |
+| notes          | TEXT NULL      | Notes         |
+| created_by     | UUID           | Créateur      |
+| issued_at      | TIMESTAMP NULL | Émission      |
+| created_at     | TIMESTAMP      | Création      |
+| updated_at     | TIMESTAMP      | Modification  |
 
 Les informations d'identité du vendeur et du client doivent également être conservées sous forme d'instantanés documentaires lors de l'émission.
 
@@ -24731,36 +24806,36 @@ Cela évite qu'une modification ultérieure des coordonnées du client altère l
 
 ## 14.2. Table `invoice_items`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| invoice_id | UUID |
-| product_id | UUID NULL |
-| description | TEXT |
-| quantity | DECIMAL(18,4) |
-| unit_price | DECIMAL(18,2) |
+| Colonne         | Type          |
+| --------------- | ------------- |
+| id              | UUID          |
+| company_id      | UUID          |
+| invoice_id      | UUID          |
+| product_id      | UUID NULL     |
+| description     | TEXT          |
+| quantity        | DECIMAL(18,4) |
+| unit_price      | DECIMAL(18,2) |
 | discount_amount | DECIMAL(18,2) |
-| tax_rate | DECIMAL(7,4) |
-| tax_amount | DECIMAL(18,2) |
-| line_total | DECIMAL(18,2) |
-| created_at | TIMESTAMP |
+| tax_rate        | DECIMAL(7,4)  |
+| tax_amount      | DECIMAL(18,2) |
+| line_total      | DECIMAL(18,2) |
+| created_at      | TIMESTAMP     |
 
 ## 14.3. Table `invoice_sequences`
 
 Gestion des numérotations.
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| document_type | VARCHAR(50) |
-| fiscal_year | INTEGER |
-| prefix | VARCHAR(30) |
-| next_number | BIGINT |
+| Colonne       | Type         |
+| ------------- | ------------ |
+| id            | UUID         |
+| company_id    | UUID         |
+| document_type | VARCHAR(50)  |
+| fiscal_year   | INTEGER      |
+| prefix        | VARCHAR(30)  |
+| next_number   | BIGINT       |
 | number_format | VARCHAR(100) |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| created_at    | TIMESTAMP    |
+| updated_at    | TIMESTAMP    |
 
 Contrainte : unicité de `company_id + document_type + fiscal_year`.
 
@@ -24770,37 +24845,37 @@ La génération des numéros doit être transactionnelle pour éviter les doublo
 
 Gestion des avoirs.
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| invoice_id | UUID |
-| customer_id | UUID |
-| credit_note_number | VARCHAR(50) |
-| issue_date | DATE |
-| reason | TEXT |
-| subtotal | DECIMAL(18,2) |
-| tax_total | DECIMAL(18,2) |
-| total | DECIMAL(18,2) |
-| status | VARCHAR(30) |
-| created_by | UUID |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| Colonne            | Type          |
+| ------------------ | ------------- |
+| id                 | UUID          |
+| company_id         | UUID          |
+| invoice_id         | UUID          |
+| customer_id        | UUID          |
+| credit_note_number | VARCHAR(50)   |
+| issue_date         | DATE          |
+| reason             | TEXT          |
+| subtotal           | DECIMAL(18,2) |
+| tax_total          | DECIMAL(18,2) |
+| total              | DECIMAL(18,2) |
+| status             | VARCHAR(30)   |
+| created_by         | UUID          |
+| created_at         | TIMESTAMP     |
+| updated_at         | TIMESTAMP     |
 
 ## 14.5. Table `credit_note_items`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| credit_note_id | UUID |
-| invoice_item_id | UUID NULL |
-| description | TEXT |
-| quantity | DECIMAL(18,4) |
-| unit_price | DECIMAL(18,2) |
-| tax_rate | DECIMAL(7,4) |
-| line_total | DECIMAL(18,2) |
-| created_at | TIMESTAMP |
+| Colonne         | Type          |
+| --------------- | ------------- |
+| id              | UUID          |
+| company_id      | UUID          |
+| credit_note_id  | UUID          |
+| invoice_item_id | UUID NULL     |
+| description     | TEXT          |
+| quantity        | DECIMAL(18,4) |
+| unit_price      | DECIMAL(18,2) |
+| tax_rate        | DECIMAL(7,4)  |
+| line_total      | DECIMAL(18,2) |
+| created_at      | TIMESTAMP     |
 
 ---
 
@@ -24808,38 +24883,38 @@ Gestion des avoirs.
 
 ## 15.1. Table `payments`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| customer_id | UUID NULL |
-| supplier_id | UUID NULL |
-| payment_number | VARCHAR(50) |
-| payment_type | VARCHAR(30) |
-| payment_method | VARCHAR(50) |
-| amount | DECIMAL(18,2) |
-| currency | CHAR(3) |
+| Colonne               | Type              |
+| --------------------- | ----------------- |
+| id                    | UUID              |
+| company_id            | UUID              |
+| customer_id           | UUID NULL         |
+| supplier_id           | UUID NULL         |
+| payment_number        | VARCHAR(50)       |
+| payment_type          | VARCHAR(30)       |
+| payment_method        | VARCHAR(50)       |
+| amount                | DECIMAL(18,2)     |
+| currency              | CHAR(3)           |
 | transaction_reference | VARCHAR(255) NULL |
-| payment_date | TIMESTAMP |
-| status | VARCHAR(30) |
-| notes | TEXT NULL |
-| created_by | UUID |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| payment_date          | TIMESTAMP         |
+| status                | VARCHAR(30)       |
+| notes                 | TEXT NULL         |
+| created_by            | UUID              |
+| created_at            | TIMESTAMP         |
+| updated_at            | TIMESTAMP         |
 
 ## 15.2. Table `payment_allocations`
 
 Association entre les paiements et les documents financiers.
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| payment_id | UUID |
-| invoice_id | UUID NULL |
-| supplier_bill_id | UUID NULL |
+| Colonne          | Type          |
+| ---------------- | ------------- |
+| id               | UUID          |
+| company_id       | UUID          |
+| payment_id       | UUID          |
+| invoice_id       | UUID NULL     |
+| supplier_bill_id | UUID NULL     |
 | allocated_amount | DECIMAL(18,2) |
-| created_at | TIMESTAMP |
+| created_at       | TIMESTAMP     |
 
 Une allocation ne doit pas dépasser le montant disponible du paiement ni le solde du document.
 
@@ -24847,34 +24922,34 @@ Une allocation ne doit pas dépasser le montant disponible du paiement ni le sol
 
 Historique des transactions avec les prestataires de paiement.
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| payment_id | UUID |
-| provider | VARCHAR(100) |
-| provider_reference | VARCHAR(255) NULL |
+| Colonne                 | Type              |
+| ----------------------- | ----------------- |
+| id                      | UUID              |
+| company_id              | UUID              |
+| payment_id              | UUID              |
+| provider                | VARCHAR(100)      |
+| provider_reference      | VARCHAR(255) NULL |
 | provider_transaction_id | VARCHAR(255) NULL |
-| status | VARCHAR(50) |
-| request_data | JSONB NULL |
-| response_data | JSONB NULL |
-| processed_at | TIMESTAMP NULL |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| status                  | VARCHAR(50)       |
+| request_data            | JSONB NULL        |
+| response_data           | JSONB NULL        |
+| processed_at            | TIMESTAMP NULL    |
+| created_at              | TIMESTAMP         |
+| updated_at              | TIMESTAMP         |
 
 Les données sensibles de paiement ne doivent jamais être enregistrées sans protection appropriée.
 
 ## 15.4. Table `payment_methods`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| name | VARCHAR(100) |
-| code | VARCHAR(50) |
-| is_active | BOOLEAN |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| Colonne    | Type         |
+| ---------- | ------------ |
+| id         | UUID         |
+| company_id | UUID         |
+| name       | VARCHAR(100) |
+| code       | VARCHAR(50)  |
+| is_active  | BOOLEAN      |
+| created_at | TIMESTAMP    |
+| updated_at | TIMESTAMP    |
 
 ---
 
@@ -24882,88 +24957,88 @@ Les données sensibles de paiement ne doivent jamais être enregistrées sans pr
 
 ## 16.1. Table `expense_categories`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| name | VARCHAR(150) |
-| description | TEXT NULL |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| Colonne     | Type         |
+| ----------- | ------------ |
+| id          | UUID         |
+| company_id  | UUID         |
+| name        | VARCHAR(150) |
+| description | TEXT NULL    |
+| created_at  | TIMESTAMP    |
+| updated_at  | TIMESTAMP    |
 
 ## 16.2. Table `expenses`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| category_id | UUID |
-| supplier_id | UUID NULL |
-| expense_number | VARCHAR(50) |
-| description | TEXT |
-| amount | DECIMAL(18,2) |
-| tax_amount | DECIMAL(18,2) |
-| currency | CHAR(3) |
-| expense_date | DATE |
-| payment_status | VARCHAR(30) |
-| status | VARCHAR(30) |
-| created_by | UUID |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| Colonne        | Type          |
+| -------------- | ------------- |
+| id             | UUID          |
+| company_id     | UUID          |
+| category_id    | UUID          |
+| supplier_id    | UUID NULL     |
+| expense_number | VARCHAR(50)   |
+| description    | TEXT          |
+| amount         | DECIMAL(18,2) |
+| tax_amount     | DECIMAL(18,2) |
+| currency       | CHAR(3)       |
+| expense_date   | DATE          |
+| payment_status | VARCHAR(30)   |
+| status         | VARCHAR(30)   |
+| created_by     | UUID          |
+| created_at     | TIMESTAMP     |
+| updated_at     | TIMESTAMP     |
 
 ## 16.3. Table `purchase_orders`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| supplier_id | UUID |
-| purchase_order_number | VARCHAR(50) |
-| order_date | DATE |
-| expected_delivery_date | DATE NULL |
-| subtotal | DECIMAL(18,2) |
-| tax_total | DECIMAL(18,2) |
-| total | DECIMAL(18,2) |
-| status | VARCHAR(30) |
-| created_by | UUID |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| Colonne                | Type          |
+| ---------------------- | ------------- |
+| id                     | UUID          |
+| company_id             | UUID          |
+| supplier_id            | UUID          |
+| purchase_order_number  | VARCHAR(50)   |
+| order_date             | DATE          |
+| expected_delivery_date | DATE NULL     |
+| subtotal               | DECIMAL(18,2) |
+| tax_total              | DECIMAL(18,2) |
+| total                  | DECIMAL(18,2) |
+| status                 | VARCHAR(30)   |
+| created_by             | UUID          |
+| created_at             | TIMESTAMP     |
+| updated_at             | TIMESTAMP     |
 
 ## 16.4. Table `purchase_order_items`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| purchase_order_id | UUID |
-| product_id | UUID |
-| quantity | DECIMAL(18,4) |
-| unit_cost | DECIMAL(18,2) |
-| tax_rate | DECIMAL(7,4) |
-| line_total | DECIMAL(18,2) |
-| created_at | TIMESTAMP |
+| Colonne           | Type          |
+| ----------------- | ------------- |
+| id                | UUID          |
+| company_id        | UUID          |
+| purchase_order_id | UUID          |
+| product_id        | UUID          |
+| quantity          | DECIMAL(18,4) |
+| unit_cost         | DECIMAL(18,2) |
+| tax_rate          | DECIMAL(7,4)  |
+| line_total        | DECIMAL(18,2) |
+| created_at        | TIMESTAMP     |
 
 ## 16.5. Table `supplier_bills`
 
 Factures reçues des fournisseurs.
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| supplier_id | UUID |
-| purchase_order_id | UUID NULL |
-| bill_number | VARCHAR(50) |
+| Colonne                 | Type              |
+| ----------------------- | ----------------- |
+| id                      | UUID              |
+| company_id              | UUID              |
+| supplier_id             | UUID              |
+| purchase_order_id       | UUID NULL         |
+| bill_number             | VARCHAR(50)       |
 | supplier_invoice_number | VARCHAR(100) NULL |
-| issue_date | DATE |
-| due_date | DATE NULL |
-| subtotal | DECIMAL(18,2) |
-| tax_total | DECIMAL(18,2) |
-| total | DECIMAL(18,2) |
-| currency | CHAR(3) |
-| status | VARCHAR(30) |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| issue_date              | DATE              |
+| due_date                | DATE NULL         |
+| subtotal                | DECIMAL(18,2)     |
+| tax_total               | DECIMAL(18,2)     |
+| total                   | DECIMAL(18,2)     |
+| currency                | CHAR(3)           |
+| status                  | VARCHAR(30)       |
+| created_at              | TIMESTAMP         |
+| updated_at              | TIMESTAMP         |
 
 ---
 
@@ -24971,99 +25046,99 @@ Factures reçues des fournisseurs.
 
 ## 17.1. Table `projects`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| project_code | VARCHAR(50) |
-| name | VARCHAR(255) |
-| description | TEXT NULL |
-| customer_id | UUID NULL |
-| manager_id | UUID NULL |
-| start_date | DATE NULL |
-| end_date | DATE NULL |
-| budget | DECIMAL(18,2) NULL |
-| currency | CHAR(3) |
-| priority | VARCHAR(30) |
-| status | VARCHAR(30) |
-| progress | DECIMAL(5,2) |
-| created_by | UUID |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
-| deleted_at | TIMESTAMP NULL |
+| Colonne      | Type               |
+| ------------ | ------------------ |
+| id           | UUID               |
+| company_id   | UUID               |
+| project_code | VARCHAR(50)        |
+| name         | VARCHAR(255)       |
+| description  | TEXT NULL          |
+| customer_id  | UUID NULL          |
+| manager_id   | UUID NULL          |
+| start_date   | DATE NULL          |
+| end_date     | DATE NULL          |
+| budget       | DECIMAL(18,2) NULL |
+| currency     | CHAR(3)            |
+| priority     | VARCHAR(30)        |
+| status       | VARCHAR(30)        |
+| progress     | DECIMAL(5,2)       |
+| created_by   | UUID               |
+| created_at   | TIMESTAMP          |
+| updated_at   | TIMESTAMP          |
+| deleted_at   | TIMESTAMP NULL     |
 
 ## 17.2. Table `project_members`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| project_id | UUID |
-| user_id | UUID |
+| Colonne      | Type         |
+| ------------ | ------------ |
+| id           | UUID         |
+| company_id   | UUID         |
+| project_id   | UUID         |
+| user_id      | UUID         |
 | project_role | VARCHAR(100) |
-| joined_at | TIMESTAMP |
-| created_at | TIMESTAMP |
+| joined_at    | TIMESTAMP    |
+| created_at   | TIMESTAMP    |
 
 Contrainte : `project_id + user_id` unique.
 
 ## 17.3. Table `tasks`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| project_id | UUID NULL |
-| parent_task_id | UUID NULL |
-| title | VARCHAR(255) |
-| description | TEXT NULL |
-| assigned_to | UUID NULL |
-| created_by | UUID |
-| priority | VARCHAR(30) |
-| status | VARCHAR(30) |
-| start_date | TIMESTAMP NULL |
-| due_date | TIMESTAMP NULL |
-| completed_at | TIMESTAMP NULL |
+| Colonne         | Type              |
+| --------------- | ----------------- |
+| id              | UUID              |
+| company_id      | UUID              |
+| project_id      | UUID NULL         |
+| parent_task_id  | UUID NULL         |
+| title           | VARCHAR(255)      |
+| description     | TEXT NULL         |
+| assigned_to     | UUID NULL         |
+| created_by      | UUID              |
+| priority        | VARCHAR(30)       |
+| status          | VARCHAR(30)       |
+| start_date      | TIMESTAMP NULL    |
+| due_date        | TIMESTAMP NULL    |
+| completed_at    | TIMESTAMP NULL    |
 | estimated_hours | DECIMAL(8,2) NULL |
-| actual_hours | DECIMAL(8,2) NULL |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
-| deleted_at | TIMESTAMP NULL |
+| actual_hours    | DECIMAL(8,2) NULL |
+| created_at      | TIMESTAMP         |
+| updated_at      | TIMESTAMP         |
+| deleted_at      | TIMESTAMP NULL    |
 
 ## 17.4. Table `task_comments`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| task_id | UUID |
-| user_id | UUID |
-| content | TEXT |
+| Colonne    | Type      |
+| ---------- | --------- |
+| id         | UUID      |
+| company_id | UUID      |
+| task_id    | UUID      |
+| user_id    | UUID      |
+| content    | TEXT      |
 | created_at | TIMESTAMP |
 | updated_at | TIMESTAMP |
 
 ## 17.5. Table `task_attachments`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| task_id | UUID |
-| file_id | UUID |
-| uploaded_by | UUID |
-| created_at | TIMESTAMP |
+| Colonne     | Type      |
+| ----------- | --------- |
+| id          | UUID      |
+| company_id  | UUID      |
+| task_id     | UUID      |
+| file_id     | UUID      |
+| uploaded_by | UUID      |
+| created_at  | TIMESTAMP |
 
 ## 17.6. Table `project_activities`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| project_id | UUID |
-| user_id | UUID |
+| Colonne       | Type         |
+| ------------- | ------------ |
+| id            | UUID         |
+| company_id    | UUID         |
+| project_id    | UUID         |
+| user_id       | UUID         |
 | activity_type | VARCHAR(100) |
-| description | TEXT |
-| metadata | JSONB NULL |
-| created_at | TIMESTAMP |
+| description   | TEXT         |
+| metadata      | JSONB NULL   |
+| created_at    | TIMESTAMP    |
 
 ---
 
@@ -25073,63 +25148,63 @@ Ce domaine permettra la gestion des collaborateurs.
 
 ## 18.1. Table `employees`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| user_id | UUID NULL |
-| employee_number | VARCHAR(50) |
-| branch_id | UUID NULL |
-| department_id | UUID NULL |
-| job_title | VARCHAR(150) NULL |
-| hire_date | DATE NULL |
-| employment_status | VARCHAR(30) |
-| manager_id | UUID NULL |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| Colonne           | Type              |
+| ----------------- | ----------------- |
+| id                | UUID              |
+| company_id        | UUID              |
+| user_id           | UUID NULL         |
+| employee_number   | VARCHAR(50)       |
+| branch_id         | UUID NULL         |
+| department_id     | UUID NULL         |
+| job_title         | VARCHAR(150) NULL |
+| hire_date         | DATE NULL         |
+| employment_status | VARCHAR(30)       |
+| manager_id        | UUID NULL         |
+| created_at        | TIMESTAMP         |
+| updated_at        | TIMESTAMP         |
 
 ## 18.2. Table `departments`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| name | VARCHAR(150) |
-| description | TEXT NULL |
-| manager_id | UUID NULL |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| Colonne     | Type         |
+| ----------- | ------------ |
+| id          | UUID         |
+| company_id  | UUID         |
+| name        | VARCHAR(150) |
+| description | TEXT NULL    |
+| manager_id  | UUID NULL    |
+| created_at  | TIMESTAMP    |
+| updated_at  | TIMESTAMP    |
 
 ## 18.3. Table `leave_requests`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| employee_id | UUID |
-| leave_type | VARCHAR(50) |
-| start_date | DATE |
-| end_date | DATE |
-| reason | TEXT NULL |
-| status | VARCHAR(30) |
-| approved_by | UUID NULL |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| Colonne     | Type        |
+| ----------- | ----------- |
+| id          | UUID        |
+| company_id  | UUID        |
+| employee_id | UUID        |
+| leave_type  | VARCHAR(50) |
+| start_date  | DATE        |
+| end_date    | DATE        |
+| reason      | TEXT NULL   |
+| status      | VARCHAR(30) |
+| approved_by | UUID NULL   |
+| created_at  | TIMESTAMP   |
+| updated_at  | TIMESTAMP   |
 
 ## 18.4. Table `attendance_records`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| employee_id | UUID |
-| check_in_at | TIMESTAMP NULL |
-| check_out_at | TIMESTAMP NULL |
-| attendance_date | DATE |
-| status | VARCHAR(30) |
-| notes | TEXT NULL |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| Colonne         | Type           |
+| --------------- | -------------- |
+| id              | UUID           |
+| company_id      | UUID           |
+| employee_id     | UUID           |
+| check_in_at     | TIMESTAMP NULL |
+| check_out_at    | TIMESTAMP NULL |
+| attendance_date | DATE           |
+| status          | VARCHAR(30)    |
+| notes           | TEXT NULL      |
+| created_at      | TIMESTAMP      |
+| updated_at      | TIMESTAMP      |
 
 ---
 
@@ -25139,67 +25214,67 @@ Ce domaine permettra la gestion des collaborateurs.
 
 Centre de notifications.
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID NULL |
-| user_id | UUID |
-| type | VARCHAR(100) |
-| title | VARCHAR(255) |
-| message | TEXT |
-| data | JSONB NULL |
-| channel | VARCHAR(50) |
-| read_at | TIMESTAMP NULL |
-| created_at | TIMESTAMP |
+| Colonne    | Type           |
+| ---------- | -------------- |
+| id         | UUID           |
+| company_id | UUID NULL      |
+| user_id    | UUID           |
+| type       | VARCHAR(100)   |
+| title      | VARCHAR(255)   |
+| message    | TEXT           |
+| data       | JSONB NULL     |
+| channel    | VARCHAR(50)    |
+| read_at    | TIMESTAMP NULL |
+| created_at | TIMESTAMP      |
 
 ## 19.2. Table `notification_preferences`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| user_id | UUID |
-| company_id | UUID NULL |
+| Colonne           | Type         |
+| ----------------- | ------------ |
+| id                | UUID         |
+| user_id           | UUID         |
+| company_id        | UUID NULL    |
 | notification_type | VARCHAR(100) |
-| channel | VARCHAR(50) |
-| is_enabled | BOOLEAN |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| channel           | VARCHAR(50)  |
+| is_enabled        | BOOLEAN      |
+| created_at        | TIMESTAMP    |
+| updated_at        | TIMESTAMP    |
 
 ## 19.3. Table `notification_templates`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID NULL |
-| template_key | VARCHAR(150) |
-| channel | VARCHAR(50) |
-| subject | VARCHAR(255) NULL |
-| content | TEXT |
-| language | VARCHAR(10) |
-| variables | JSONB NULL |
-| is_active | BOOLEAN |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| Colonne      | Type              |
+| ------------ | ----------------- |
+| id           | UUID              |
+| company_id   | UUID NULL         |
+| template_key | VARCHAR(150)      |
+| channel      | VARCHAR(50)       |
+| subject      | VARCHAR(255) NULL |
+| content      | TEXT              |
+| language     | VARCHAR(10)       |
+| variables    | JSONB NULL        |
+| is_active    | BOOLEAN           |
+| created_at   | TIMESTAMP         |
+| updated_at   | TIMESTAMP         |
 
 ## 19.4. Table `notification_deliveries`
 
 Historique des envois.
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID NULL |
-| notification_id | UUID NULL |
-| user_id | UUID NULL |
-| channel | VARCHAR(50) |
-| recipient | VARCHAR(255) |
-| provider | VARCHAR(100) NULL |
+| Colonne            | Type              |
+| ------------------ | ----------------- |
+| id                 | UUID              |
+| company_id         | UUID NULL         |
+| notification_id    | UUID NULL         |
+| user_id            | UUID NULL         |
+| channel            | VARCHAR(50)       |
+| recipient          | VARCHAR(255)      |
+| provider           | VARCHAR(100) NULL |
 | provider_reference | VARCHAR(255) NULL |
-| status | VARCHAR(30) |
-| error_message | TEXT NULL |
-| sent_at | TIMESTAMP NULL |
-| delivered_at | TIMESTAMP NULL |
-| created_at | TIMESTAMP |
+| status             | VARCHAR(30)       |
+| error_message      | TEXT NULL         |
+| sent_at            | TIMESTAMP NULL    |
+| delivered_at       | TIMESTAMP NULL    |
+| created_at         | TIMESTAMP         |
 
 ---
 
@@ -25211,98 +25286,98 @@ Elles doivent être distinctes de la facturation commerciale des entreprises cli
 
 ## 20.1. Table `subscription_plans`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| name | VARCHAR(150) |
-| slug | VARCHAR(100) |
-| description | TEXT NULL |
+| Colonne       | Type          |
+| ------------- | ------------- |
+| id            | UUID          |
+| name          | VARCHAR(150)  |
+| slug          | VARCHAR(100)  |
+| description   | TEXT NULL     |
 | price_monthly | DECIMAL(18,2) |
-| price_yearly | DECIMAL(18,2) |
-| currency | CHAR(3) |
-| trial_days | INTEGER |
-| is_active | BOOLEAN |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| price_yearly  | DECIMAL(18,2) |
+| currency      | CHAR(3)       |
+| trial_days    | INTEGER       |
+| is_active     | BOOLEAN       |
+| created_at    | TIMESTAMP     |
+| updated_at    | TIMESTAMP     |
 
 ## 20.2. Table `plan_features`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| plan_id | UUID |
-| feature_key | VARCHAR(150) |
-| feature_name | VARCHAR(150) |
-| limit_value | BIGINT NULL |
-| is_enabled | BOOLEAN |
-| configuration | JSONB NULL |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| Colonne       | Type         |
+| ------------- | ------------ |
+| id            | UUID         |
+| plan_id       | UUID         |
+| feature_key   | VARCHAR(150) |
+| feature_name  | VARCHAR(150) |
+| limit_value   | BIGINT NULL  |
+| is_enabled    | BOOLEAN      |
+| configuration | JSONB NULL   |
+| created_at    | TIMESTAMP    |
+| updated_at    | TIMESTAMP    |
 
 ## 20.3. Table `subscriptions`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| plan_id | UUID |
-| billing_cycle | VARCHAR(30) |
-| status | VARCHAR(30) |
-| starts_at | TIMESTAMP |
-| trial_ends_at | TIMESTAMP NULL |
-| current_period_start | TIMESTAMP |
-| current_period_end | TIMESTAMP |
-| canceled_at | TIMESTAMP NULL |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| Colonne              | Type           |
+| -------------------- | -------------- |
+| id                   | UUID           |
+| company_id           | UUID           |
+| plan_id              | UUID           |
+| billing_cycle        | VARCHAR(30)    |
+| status               | VARCHAR(30)    |
+| starts_at            | TIMESTAMP      |
+| trial_ends_at        | TIMESTAMP NULL |
+| current_period_start | TIMESTAMP      |
+| current_period_end   | TIMESTAMP      |
+| canceled_at          | TIMESTAMP NULL |
+| created_at           | TIMESTAMP      |
+| updated_at           | TIMESTAMP      |
 
 ## 20.4. Table `subscription_invoices`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| subscription_id | UUID |
-| invoice_number | VARCHAR(50) |
-| subtotal | DECIMAL(18,2) |
-| tax_total | DECIMAL(18,2) |
-| total | DECIMAL(18,2) |
-| currency | CHAR(3) |
-| status | VARCHAR(30) |
-| issued_at | TIMESTAMP |
-| due_at | TIMESTAMP NULL |
-| paid_at | TIMESTAMP NULL |
-| created_at | TIMESTAMP |
+| Colonne         | Type           |
+| --------------- | -------------- |
+| id              | UUID           |
+| company_id      | UUID           |
+| subscription_id | UUID           |
+| invoice_number  | VARCHAR(50)    |
+| subtotal        | DECIMAL(18,2)  |
+| tax_total       | DECIMAL(18,2)  |
+| total           | DECIMAL(18,2)  |
+| currency        | CHAR(3)        |
+| status          | VARCHAR(30)    |
+| issued_at       | TIMESTAMP      |
+| due_at          | TIMESTAMP NULL |
+| paid_at         | TIMESTAMP NULL |
+| created_at      | TIMESTAMP      |
 
 ## 20.5. Table `subscription_payments`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| subscription_invoice_id | UUID |
-| provider | VARCHAR(100) |
-| transaction_reference | VARCHAR(255) NULL |
-| amount | DECIMAL(18,2) |
-| currency | CHAR(3) |
-| status | VARCHAR(30) |
-| paid_at | TIMESTAMP NULL |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| Colonne                 | Type              |
+| ----------------------- | ----------------- |
+| id                      | UUID              |
+| company_id              | UUID              |
+| subscription_invoice_id | UUID              |
+| provider                | VARCHAR(100)      |
+| transaction_reference   | VARCHAR(255) NULL |
+| amount                  | DECIMAL(18,2)     |
+| currency                | CHAR(3)           |
+| status                  | VARCHAR(30)       |
+| paid_at                 | TIMESTAMP NULL    |
+| created_at              | TIMESTAMP         |
+| updated_at              | TIMESTAMP         |
 
 ## 20.6. Table `subscription_usage`
 
 Suivi des consommations.
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| feature_key | VARCHAR(150) |
-| usage_value | BIGINT |
-| period_start | DATE |
-| period_end | DATE |
-| calculated_at | TIMESTAMP |
+| Colonne       | Type         |
+| ------------- | ------------ |
+| id            | UUID         |
+| company_id    | UUID         |
+| feature_key   | VARCHAR(150) |
+| usage_value   | BIGINT       |
+| period_start  | DATE         |
+| period_end    | DATE         |
+| calculated_at | TIMESTAMP    |
 
 Contrainte : unicité selon `company_id + feature_key + period_start + period_end`.
 
@@ -25310,16 +25385,16 @@ Contrainte : unicité selon `company_id + feature_key + period_start + period_en
 
 Historique des changements d'abonnement.
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| subscription_id | UUID |
-| event_type | VARCHAR(100) |
-| previous_values | JSONB NULL |
-| new_values | JSONB NULL |
-| created_by | UUID NULL |
-| created_at | TIMESTAMP |
+| Colonne         | Type         |
+| --------------- | ------------ |
+| id              | UUID         |
+| company_id      | UUID         |
+| subscription_id | UUID         |
+| event_type      | VARCHAR(100) |
+| previous_values | JSONB NULL   |
+| new_values      | JSONB NULL   |
+| created_by      | UUID NULL    |
+| created_at      | TIMESTAMP    |
 
 ---
 
@@ -25329,49 +25404,49 @@ Historique des changements d'abonnement.
 
 Référentiel des fichiers.
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID NULL |
-| uploaded_by | UUID |
-| original_name | VARCHAR(255) |
-| stored_name | VARCHAR(255) |
-| disk | VARCHAR(100) |
-| path | VARCHAR(1000) |
-| mime_type | VARCHAR(150) |
-| extension | VARCHAR(20) |
-| size | BIGINT |
-| checksum | VARCHAR(128) NULL |
-| visibility | VARCHAR(30) |
-| created_at | TIMESTAMP |
-| deleted_at | TIMESTAMP NULL |
+| Colonne       | Type              |
+| ------------- | ----------------- |
+| id            | UUID              |
+| company_id    | UUID NULL         |
+| uploaded_by   | UUID              |
+| original_name | VARCHAR(255)      |
+| stored_name   | VARCHAR(255)      |
+| disk          | VARCHAR(100)      |
+| path          | VARCHAR(1000)     |
+| mime_type     | VARCHAR(150)      |
+| extension     | VARCHAR(20)       |
+| size          | BIGINT            |
+| checksum      | VARCHAR(128) NULL |
+| visibility    | VARCHAR(30)       |
+| created_at    | TIMESTAMP         |
+| deleted_at    | TIMESTAMP NULL    |
 
 ## 21.2. Table `document_attachments`
 
 Association des fichiers aux documents métier.
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| file_id | UUID |
+| Colonne       | Type         |
+| ------------- | ------------ |
+| id            | UUID         |
+| company_id    | UUID         |
+| file_id       | UUID         |
 | document_type | VARCHAR(100) |
-| document_id | UUID |
-| created_at | TIMESTAMP |
+| document_id   | UUID         |
+| created_at    | TIMESTAMP    |
 
 L'association polymorphique doit être encadrée par une validation stricte de l'appartenance au tenant.
 
 ## 21.3. Table `document_versions`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| file_id | UUID |
-| version_number | INTEGER |
-| uploaded_by | UUID |
+| Colonne            | Type      |
+| ------------------ | --------- |
+| id                 | UUID      |
+| company_id         | UUID      |
+| file_id            | UUID      |
+| version_number     | INTEGER   |
+| uploaded_by        | UUID      |
 | change_description | TEXT NULL |
-| created_at | TIMESTAMP |
+| created_at         | TIMESTAMP |
 
 ---
 
@@ -25381,20 +25456,20 @@ L'association polymorphique doit être encadrée par une validation stricte de l
 
 Historique des actions sensibles.
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID NULL |
-| user_id | UUID NULL |
-| action | VARCHAR(150) |
+| Colonne     | Type         |
+| ----------- | ------------ |
+| id          | UUID         |
+| company_id  | UUID NULL    |
+| user_id     | UUID NULL    |
+| action      | VARCHAR(150) |
 | entity_type | VARCHAR(150) |
-| entity_id | UUID NULL |
-| old_values | JSONB NULL |
-| new_values | JSONB NULL |
-| ip_address | INET NULL |
-| user_agent | TEXT NULL |
-| request_id | UUID NULL |
-| created_at | TIMESTAMP |
+| entity_id   | UUID NULL    |
+| old_values  | JSONB NULL   |
+| new_values  | JSONB NULL   |
+| ip_address  | INET NULL    |
+| user_agent  | TEXT NULL    |
+| request_id  | UUID NULL    |
+| created_at  | TIMESTAMP    |
 
 Les journaux d'audit doivent être protégés contre les modifications et suppressions non autorisées.
 
@@ -25402,17 +25477,17 @@ Les journaux d'audit doivent être protégés contre les modifications et suppre
 
 Historique des activités métier.
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| user_id | UUID NULL |
-| activity_type | VARCHAR(100) |
-| description | TEXT |
-| subject_type | VARCHAR(150) NULL |
-| subject_id | UUID NULL |
-| properties | JSONB NULL |
-| created_at | TIMESTAMP |
+| Colonne       | Type              |
+| ------------- | ----------------- |
+| id            | UUID              |
+| company_id    | UUID              |
+| user_id       | UUID NULL         |
+| activity_type | VARCHAR(100)      |
+| description   | TEXT              |
+| subject_type  | VARCHAR(150) NULL |
+| subject_id    | UUID NULL         |
+| properties    | JSONB NULL        |
+| created_at    | TIMESTAMP         |
 
 ## 22.3. Table `failed_jobs`
 
@@ -25448,18 +25523,18 @@ Structure compatible avec le système de queues Laravel :
 
 ## 23.1. Table `integrations`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID NULL |
-| provider | VARCHAR(100) |
-| integration_type | VARCHAR(100) |
-| configuration | JSONB |
+| Colonne               | Type              |
+| --------------------- | ----------------- |
+| id                    | UUID              |
+| company_id            | UUID NULL         |
+| provider              | VARCHAR(100)      |
+| integration_type      | VARCHAR(100)      |
+| configuration         | JSONB             |
 | credentials_reference | VARCHAR(255) NULL |
-| status | VARCHAR(30) |
-| connected_at | TIMESTAMP NULL |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| status                | VARCHAR(30)       |
+| connected_at          | TIMESTAMP NULL    |
+| created_at            | TIMESTAMP         |
+| updated_at            | TIMESTAMP         |
 
 Les secrets ne doivent pas être conservés en clair dans la colonne JSONB.
 
@@ -25467,47 +25542,47 @@ Ils doivent être stockés dans un gestionnaire de secrets ou un système de chi
 
 ## 23.2. Table `webhook_endpoints`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| url | VARCHAR(1000) |
-| secret_hash | VARCHAR(255) |
-| events | JSONB |
-| status | VARCHAR(30) |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| Colonne     | Type          |
+| ----------- | ------------- |
+| id          | UUID          |
+| company_id  | UUID          |
+| url         | VARCHAR(1000) |
+| secret_hash | VARCHAR(255)  |
+| events      | JSONB         |
+| status      | VARCHAR(30)   |
+| created_at  | TIMESTAMP     |
+| updated_at  | TIMESTAMP     |
 
 ## 23.3. Table `webhook_deliveries`
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
-| webhook_endpoint_id | UUID |
-| event_name | VARCHAR(150) |
-| payload | JSONB |
-| response_code | INTEGER NULL |
-| status | VARCHAR(30) |
-| attempts | INTEGER |
-| next_retry_at | TIMESTAMP NULL |
-| delivered_at | TIMESTAMP NULL |
-| created_at | TIMESTAMP |
+| Colonne             | Type           |
+| ------------------- | -------------- |
+| id                  | UUID           |
+| company_id          | UUID           |
+| webhook_endpoint_id | UUID           |
+| event_name          | VARCHAR(150)   |
+| payload             | JSONB          |
+| response_code       | INTEGER NULL   |
+| status              | VARCHAR(30)    |
+| attempts            | INTEGER        |
+| next_retry_at       | TIMESTAMP NULL |
+| delivered_at        | TIMESTAMP NULL |
+| created_at          | TIMESTAMP      |
 
 ## 23.4. Table `idempotency_keys`
 
 Gestion des requêtes devant être exécutées une seule fois.
 
-| Colonne | Type |
-|---|---|
-| id | UUID |
-| company_id | UUID |
+| Colonne         | Type         |
+| --------------- | ------------ |
+| id              | UUID         |
+| company_id      | UUID         |
 | idempotency_key | VARCHAR(255) |
-| request_hash | VARCHAR(128) |
-| response_code | INTEGER NULL |
-| response_body | JSONB NULL |
-| expires_at | TIMESTAMP |
-| created_at | TIMESTAMP |
+| request_hash    | VARCHAR(128) |
+| response_code   | INTEGER NULL |
+| response_body   | JSONB NULL   |
+| expires_at      | TIMESTAMP    |
+| created_at      | TIMESTAMP    |
 
 Contrainte : unicité de `company_id + idempotency_key`.
 
@@ -25517,34 +25592,34 @@ Contrainte : unicité de `company_id + idempotency_key`.
 
 Les relations suivantes doivent être implémentées dans Laravel Eloquent.
 
-| Entité principale | Relation | Entité associée |
-|---|---|---|
-| Company | HasMany | CompanyUsers |
-| User | BelongsToMany | Companies |
-| Company | HasMany | Customers |
-| Company | HasMany | Suppliers |
-| Company | HasMany | Products |
-| Company | HasMany | Invoices |
-| Company | HasMany | Projects |
-| Company | HasMany | Employees |
-| Customer | HasMany | CustomerContacts |
-| Customer | HasMany | CustomerAddresses |
-| Supplier | HasMany | SupplierContacts |
-| Product | BelongsTo | ProductCategory |
-| Product | HasMany | ProductVariants |
-| Product | HasMany | StockMovements |
-| Warehouse | HasMany | InventoryStocks |
-| Invoice | HasMany | InvoiceItems |
-| Invoice | BelongsTo | Customer |
-| Invoice | HasMany | PaymentAllocations |
-| Payment | HasMany | PaymentAllocations |
-| Project | HasMany | Tasks |
-| Project | BelongsToMany | Users |
-| Task | HasMany | TaskComments |
-| User | BelongsToMany | Roles |
-| Role | BelongsToMany | Permissions |
-| Company | HasMany | Subscriptions |
-| Subscription | BelongsTo | SubscriptionPlan |
+| Entité principale | Relation      | Entité associée    |
+| ----------------- | ------------- | ------------------ |
+| Company           | HasMany       | CompanyUsers       |
+| User              | BelongsToMany | Companies          |
+| Company           | HasMany       | Customers          |
+| Company           | HasMany       | Suppliers          |
+| Company           | HasMany       | Products           |
+| Company           | HasMany       | Invoices           |
+| Company           | HasMany       | Projects           |
+| Company           | HasMany       | Employees          |
+| Customer          | HasMany       | CustomerContacts   |
+| Customer          | HasMany       | CustomerAddresses  |
+| Supplier          | HasMany       | SupplierContacts   |
+| Product           | BelongsTo     | ProductCategory    |
+| Product           | HasMany       | ProductVariants    |
+| Product           | HasMany       | StockMovements     |
+| Warehouse         | HasMany       | InventoryStocks    |
+| Invoice           | HasMany       | InvoiceItems       |
+| Invoice           | BelongsTo     | Customer           |
+| Invoice           | HasMany       | PaymentAllocations |
+| Payment           | HasMany       | PaymentAllocations |
+| Project           | HasMany       | Tasks              |
+| Project           | BelongsToMany | Users              |
+| Task              | HasMany       | TaskComments       |
+| User              | BelongsToMany | Roles              |
+| Role              | BelongsToMany | Permissions        |
+| Company           | HasMany       | Subscriptions      |
+| Subscription      | BelongsTo     | SubscriptionPlan   |
 
 Toutes ces relations doivent également respecter l'appartenance à l'entreprise concernée.
 
@@ -25594,18 +25669,18 @@ Cette règle doit être appliquée aux relations métier sensibles.
 
 Politique recommandée :
 
-| Type de données | Politique |
-|---|---|
-| Utilisateurs | Soft Delete selon le contexte |
-| Clients | Soft Delete |
-| Fournisseurs | Soft Delete |
-| Produits | Soft Delete |
-| Factures émises | Conservation |
-| Paiements confirmés | Conservation |
-| Mouvements de stock | Conservation |
-| Journaux d'audit | Conservation protégée |
-| Notifications | Suppression selon rétention |
-| Sessions expirées | Nettoyage automatique |
+| Type de données     | Politique                     |
+| ------------------- | ----------------------------- |
+| Utilisateurs        | Soft Delete selon le contexte |
+| Clients             | Soft Delete                   |
+| Fournisseurs        | Soft Delete                   |
+| Produits            | Soft Delete                   |
+| Factures émises     | Conservation                  |
+| Paiements confirmés | Conservation                  |
+| Mouvements de stock | Conservation                  |
+| Journaux d'audit    | Conservation protégée         |
+| Notifications       | Suppression selon rétention   |
+| Sessions expirées   | Nettoyage automatique         |
 
 Les documents financiers ne doivent pas être supprimés simplement parce qu'un client ou un utilisateur est supprimé.
 
@@ -25686,21 +25761,21 @@ Il faudra éviter de multiplier inutilement les index, car ils augmentent le co�
 
 Les types suivants sont recommandés.
 
-| Donnée | Type PostgreSQL |
-|---|---|
-| Identifiant | UUID |
-| Nom | VARCHAR |
-| Description | TEXT |
-| Montant financier | NUMERIC(18,2) |
-| Quantité | NUMERIC(18,4) |
-| Pourcentage | NUMERIC(7,4) |
-| Date | DATE |
-| Date et heure | TIMESTAMPTZ |
-| Vrai/Faux | BOOLEAN |
-| Configuration structurée | JSONB |
-| Adresse IP | INET |
-| Compteur | BIGINT |
-| Code devise | CHAR(3) |
+| Donnée                   | Type PostgreSQL |
+| ------------------------ | --------------- |
+| Identifiant              | UUID            |
+| Nom                      | VARCHAR         |
+| Description              | TEXT            |
+| Montant financier        | NUMERIC(18,2)   |
+| Quantité                 | NUMERIC(18,4)   |
+| Pourcentage              | NUMERIC(7,4)    |
+| Date                     | DATE            |
+| Date et heure            | TIMESTAMPTZ     |
+| Vrai/Faux                | BOOLEAN         |
+| Configuration structurée | JSONB           |
+| Adresse IP               | INET            |
+| Compteur                 | BIGINT          |
+| Code devise              | CHAR(3)         |
 
 **Important :** les calculs financiers ne doivent jamais utiliser les types `FLOAT` ou `REAL`.
 
@@ -25854,10 +25929,10 @@ La procédure doit permettre :
 
 Objectifs initiaux recommandés :
 
-| Indicateur | Objectif |
-|---|---|
-| RPO | 15 minutes maximum |
-| RTO | 4 heures maximum |
+| Indicateur | Objectif           |
+| ---------- | ------------------ |
+| RPO        | 15 minutes maximum |
+| RTO        | 4 heures maximum   |
 
 Ces objectifs devront être validés selon le coût de l'infrastructure et les capacités réelles du système de sauvegarde.
 
@@ -25941,18 +26016,18 @@ Seul le backend Laravel doit communiquer avec elle.
 
 Avant la mise en production, les éléments suivants doivent être testés.
 
-| Test | Objectif |
-|---|---|
-| Création des tables | Vérifier les migrations |
-| Clés étrangères | Vérifier les relations |
-| Contraintes uniques | Éviter les doublons |
-| Isolation multi-tenant | Empêcher les fuites |
-| Transactions | Garantir la cohérence |
-| Suppression logique | Vérifier Soft Delete |
-| Index | Mesurer les performances |
-| Sauvegardes | Vérifier la récupération |
-| Concurrence | Éviter les conflits |
-| Permissions | Vérifier les accès |
+| Test                   | Objectif                 |
+| ---------------------- | ------------------------ |
+| Création des tables    | Vérifier les migrations  |
+| Clés étrangères        | Vérifier les relations   |
+| Contraintes uniques    | Éviter les doublons      |
+| Isolation multi-tenant | Empêcher les fuites      |
+| Transactions           | Garantir la cohérence    |
+| Suppression logique    | Vérifier Soft Delete     |
+| Index                  | Mesurer les performances |
+| Sauvegardes            | Vérifier la récupération |
+| Concurrence            | Éviter les conflits      |
+| Permissions            | Vérifier les accès       |
 
 Un test particulièrement important consiste à vérifier qu'un utilisateur de l'entreprise A ne peut pas récupérer une facture appartenant à l'entreprise B, même en connaissant son UUID.
 
@@ -25962,29 +26037,29 @@ Un test particulièrement important consiste à vérifier qu'un utilisateur de l
 
 Voici le récapitulatif de l'organisation prévue.
 
-| N° | Domaine | Tables principales |
-|---|---|---|
-| 01 | Platform Management | platform_settings, platform_admins, system_announcements, platform_activity_logs |
-| 02 | Authentication | users, user_sessions, user_devices, password_reset_tokens, personal_access_tokens |
-| 03 | Companies | companies, company_users, company_settings, company_branches |
-| 04 | Permissions | roles, permissions, role_permissions, user_roles |
-| 05 | Customers | customers, customer_contacts, customer_addresses |
-| 06 | Suppliers | suppliers, supplier_contacts |
-| 07 | Products | products, product_categories, product_variants, product_images |
-| 08 | Inventory | warehouses, inventory_stocks, stock_movements, stock_transfers, stock_adjustments |
-| 09 | Sales | quotes, quote_items, sales_orders, sales_order_items |
-| 10 | Invoicing | invoices, invoice_items, invoice_sequences, credit_notes |
-| 11 | Payments | payments, payment_allocations, payment_transactions, payment_methods |
-| 12 | Purchases | purchase_orders, purchase_order_items, supplier_bills |
-| 13 | Expenses | expenses, expense_categories |
-| 14 | Projects | projects, project_members, tasks, task_comments, project_activities |
-| 15 | HR | employees, departments, leave_requests, attendance_records |
-| 16 | Notifications | notifications, notification_preferences, notification_templates, notification_deliveries |
-| 17 | SaaS Billing | subscription_plans, plan_features, subscriptions, subscription_invoices, subscription_payments, subscription_usage |
-| 18 | Documents | files, document_attachments, document_versions |
-| 19 | Audit | audit_logs, activity_logs |
-| 20 | Integrations | integrations, webhook_endpoints, webhook_deliveries, idempotency_keys |
-| 21 | Laravel Infrastructure | jobs, failed_jobs |
+| N°  | Domaine                | Tables principales                                                                                                 |
+| --- | ---------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| 01  | Platform Management    | platform_settings, platform_admins, system_announcements, platform_activity_logs                                   |
+| 02  | Authentication         | users, user_sessions, user_devices, password_reset_tokens, personal_access_tokens                                  |
+| 03  | Companies              | companies, company_users, company_settings, company_branches                                                       |
+| 04  | Permissions            | roles, permissions, role_permissions, user_roles                                                                   |
+| 05  | Customers              | customers, customer_contacts, customer_addresses                                                                   |
+| 06  | Suppliers              | suppliers, supplier_contacts                                                                                       |
+| 07  | Products               | products, product_categories, product_variants, product_images                                                     |
+| 08  | Inventory              | warehouses, inventory_stocks, stock_movements, stock_transfers, stock_adjustments                                  |
+| 09  | Sales                  | quotes, quote_items, sales_orders, sales_order_items                                                               |
+| 10  | Invoicing              | invoices, invoice_items, invoice_sequences, credit_notes                                                           |
+| 11  | Payments               | payments, payment_allocations, payment_transactions, payment_methods                                               |
+| 12  | Purchases              | purchase_orders, purchase_order_items, supplier_bills                                                              |
+| 13  | Expenses               | expenses, expense_categories                                                                                       |
+| 14  | Projects               | projects, project_members, tasks, task_comments, project_activities                                                |
+| 15  | HR                     | employees, departments, leave_requests, attendance_records                                                         |
+| 16  | Notifications          | notifications, notification_preferences, notification_templates, notification_deliveries                           |
+| 17  | SaaS Billing           | subscription_plans, plan_features, subscriptions, subscription_invoices, subscription_payments, subscription_usage |
+| 18  | Documents              | files, document_attachments, document_versions                                                                     |
+| 19  | Audit                  | audit_logs, activity_logs                                                                                          |
+| 20  | Integrations           | integrations, webhook_endpoints, webhook_deliveries, idempotency_keys                                              |
+| 21  | Laravel Infrastructure | jobs, failed_jobs                                                                                                  |
 
 Cette structure constitue le socle initial. Les tables supplémentaires nécessaires aux autres fonctionnalités des documents précédents devront être intégrées avant la validation définitive du schéma.
 
@@ -26044,23 +26119,23 @@ Ces fonctionnalités devront pouvoir être ajoutées par de nouvelles migrations
 
 Les décisions suivantes constituent les orientations de référence pour les développeurs.
 
-| Élément | Décision |
-|---|---|
-| SGBD | PostgreSQL 16+ |
-| Architecture | Base partagée, schéma partagé |
-| Multi-tenant | Isolation logique par company_id |
-| Identifiants | UUID |
-| ORM | Laravel Eloquent |
-| Migrations | Laravel Migrations |
-| Données structurées | JSONB |
-| Montants | NUMERIC(18,2) |
-| Quantités | NUMERIC(18,4) |
-| Dates | TIMESTAMPTZ pour les instants |
-| Suppression | Soft Delete lorsque pertinent |
-| Cache | Redis |
-| Files d'attente | Laravel Queues |
-| Sécurité supplémentaire | PostgreSQL RLS |
-| Sauvegardes | Automatiques et chiffrées |
+| Élément                 | Décision                         |
+| ----------------------- | -------------------------------- |
+| SGBD                    | PostgreSQL 16+                   |
+| Architecture            | Base partagée, schéma partagé    |
+| Multi-tenant            | Isolation logique par company_id |
+| Identifiants            | UUID                             |
+| ORM                     | Laravel Eloquent                 |
+| Migrations              | Laravel Migrations               |
+| Données structurées     | JSONB                            |
+| Montants                | NUMERIC(18,2)                    |
+| Quantités               | NUMERIC(18,4)                    |
+| Dates                   | TIMESTAMPTZ pour les instants    |
+| Suppression             | Soft Delete lorsque pertinent    |
+| Cache                   | Redis                            |
+| Files d'attente         | Laravel Queues                   |
+| Sécurité supplémentaire | PostgreSQL RLS                   |
+| Sauvegardes             | Automatiques et chiffrées        |
 
 **Point important :** PostgreSQL est ici le choix architectural recommandé. Il faudra confirmer sa compatibilité avec l'environnement d'hébergement et les autres décisions techniques du document 07 avant de figer les migrations.
 
@@ -26144,7 +26219,6 @@ Il couvrira notamment :
 
 C'est une étape essentielle avant de commencer le développement réel de ServiceFlow.
 
-
 Nous passons maintenant au **document 22 de ServiceFlow**.
 
 Ce document est particulièrement important : le document 21 définit où et comment les données sont stockées dans la base de données, tandis que le document 22 définit comment le frontend PWA et les autres services peuvent accéder à ces données à travers le backend Laravel.
@@ -26154,6 +26228,7 @@ Je vais le structurer comme un véritable cahier des spécifications techniques 
 # 22 — API_ARCHITECTURE_AND_ENDPOINTS_SPECIFICATIONS
 
 # SERVICEFLOW
+
 # 22 — API ARCHITECTURE AND ENDPOINTS SPECIFICATIONS
 
 **Nom du projet :** ServiceFlow  
@@ -26419,19 +26494,19 @@ Chaque token devra être associé à des capacités spécifiques lorsque cela es
 
 ## 6.3 Endpoints d'authentification
 
-| Méthode | Endpoint | Fonction |
-|---|---|---|
-| POST | /auth/register | Inscription |
-| POST | /auth/login | Connexion |
-| POST | /auth/logout | Déconnexion |
-| POST | /auth/forgot-password | Demande de réinitialisation |
-| POST | /auth/reset-password | Réinitialisation |
-| POST | /auth/verify-email | Vérification email |
-| POST | /auth/resend-verification | Renvoi de vérification |
-| GET | /auth/me | Utilisateur connecté |
-| POST | /auth/refresh | Renouvellement selon le mécanisme retenu |
-| GET | /auth/sessions | Sessions actives |
-| DELETE | /auth/sessions/{id} | Révocation d'une session |
+| Méthode | Endpoint                  | Fonction                                 |
+| ------- | ------------------------- | ---------------------------------------- |
+| POST    | /auth/register            | Inscription                              |
+| POST    | /auth/login               | Connexion                                |
+| POST    | /auth/logout              | Déconnexion                              |
+| POST    | /auth/forgot-password     | Demande de réinitialisation              |
+| POST    | /auth/reset-password      | Réinitialisation                         |
+| POST    | /auth/verify-email        | Vérification email                       |
+| POST    | /auth/resend-verification | Renvoi de vérification                   |
+| GET     | /auth/me                  | Utilisateur connecté                     |
+| POST    | /auth/refresh             | Renouvellement selon le mécanisme retenu |
+| GET     | /auth/sessions            | Sessions actives                         |
+| DELETE  | /auth/sessions/{id}       | Révocation d'une session                 |
 
 L'endpoint refresh ne devra pas être utilisé comme mécanisme générique si l'authentification repose sur les sessions Sanctum.
 
@@ -26457,18 +26532,18 @@ Base :
 
 ## 7.1 Gestion des utilisateurs
 
-| Méthode | Endpoint | Description |
-|---|---|---|
-| GET | /users | Liste des utilisateurs |
-| POST | /users | Créer un utilisateur |
-| GET | /users/{id} | Consulter un utilisateur |
-| PUT | /users/{id} | Modifier un utilisateur |
-| PATCH | /users/{id} | Modification partielle |
-| DELETE | /users/{id} | Désactiver ou supprimer selon les règles |
-| GET | /users/{id}/roles | Consulter les rôles |
-| PUT | /users/{id}/roles | Attribuer les rôles |
-| GET | /users/{id}/permissions | Consulter les permissions |
-| PATCH | /users/{id}/status | Modifier le statut |
+| Méthode | Endpoint                | Description                              |
+| ------- | ----------------------- | ---------------------------------------- |
+| GET     | /users                  | Liste des utilisateurs                   |
+| POST    | /users                  | Créer un utilisateur                     |
+| GET     | /users/{id}             | Consulter un utilisateur                 |
+| PUT     | /users/{id}             | Modifier un utilisateur                  |
+| PATCH   | /users/{id}             | Modification partielle                   |
+| DELETE  | /users/{id}             | Désactiver ou supprimer selon les règles |
+| GET     | /users/{id}/roles       | Consulter les rôles                      |
+| PUT     | /users/{id}/roles       | Attribuer les rôles                      |
+| GET     | /users/{id}/permissions | Consulter les permissions                |
+| PATCH   | /users/{id}/status      | Modifier le statut                       |
 
 ## 7.2 Informations utilisateur
 
@@ -26494,19 +26569,19 @@ Base :
 
 /api/v1/companies
 
-| Méthode | Endpoint | Description |
-|---|---|---|
-| GET | /companies/current | Entreprise actuelle |
-| GET | /companies | Liste autorisée |
-| POST | /companies | Création |
-| GET | /companies/{id} | Consultation |
-| PUT | /companies/{id} | Modification |
-| PATCH | /companies/{id}/status | Modification du statut |
-| GET | /companies/{id}/branches | Agences |
-| POST | /companies/{id}/branches | Création d'une agence |
-| GET | /companies/{id}/settings | Paramètres |
-| PUT | /companies/{id}/settings | Modification des paramètres |
-| GET | /companies/{id}/users | Utilisateurs de l'entreprise |
+| Méthode | Endpoint                 | Description                  |
+| ------- | ------------------------ | ---------------------------- |
+| GET     | /companies/current       | Entreprise actuelle          |
+| GET     | /companies               | Liste autorisée              |
+| POST    | /companies               | Création                     |
+| GET     | /companies/{id}          | Consultation                 |
+| PUT     | /companies/{id}          | Modification                 |
+| PATCH   | /companies/{id}/status   | Modification du statut       |
+| GET     | /companies/{id}/branches | Agences                      |
+| POST    | /companies/{id}/branches | Création d'une agence        |
+| GET     | /companies/{id}/settings | Paramètres                   |
+| PUT     | /companies/{id}/settings | Modification des paramètres  |
+| GET     | /companies/{id}/users    | Utilisateurs de l'entreprise |
 
 Un utilisateur appartenant à une entreprise ne devra pas pouvoir consulter ou modifier les données d'une autre entreprise sans autorisation explicite.
 
@@ -26535,18 +26610,18 @@ Base :
 
 /api/v1/customers
 
-| Méthode | Endpoint | Description |
-|---|---|---|
-| GET | /customers | Liste des clients |
-| POST | /customers | Créer un client |
-| GET | /customers/{id} | Consulter |
-| PUT | /customers/{id} | Modifier |
-| DELETE | /customers/{id} | Supprimer selon les règles |
-| GET | /customers/{id}/invoices | Factures |
-| GET | /customers/{id}/payments | Paiements |
-| GET | /customers/{id}/transactions | Historique |
-| GET | /customers/{id}/balance | Solde |
-| GET | /customers/{id}/activities | Activités |
+| Méthode | Endpoint                     | Description                |
+| ------- | ---------------------------- | -------------------------- |
+| GET     | /customers                   | Liste des clients          |
+| POST    | /customers                   | Créer un client            |
+| GET     | /customers/{id}              | Consulter                  |
+| PUT     | /customers/{id}              | Modifier                   |
+| DELETE  | /customers/{id}              | Supprimer selon les règles |
+| GET     | /customers/{id}/invoices     | Factures                   |
+| GET     | /customers/{id}/payments     | Paiements                  |
+| GET     | /customers/{id}/transactions | Historique                 |
+| GET     | /customers/{id}/balance      | Solde                      |
+| GET     | /customers/{id}/activities   | Activités                  |
 
 ## 9.2 Fournisseurs
 
@@ -26554,16 +26629,16 @@ Base :
 
 /api/v1/suppliers
 
-| Méthode | Endpoint | Description |
-|---|---|---|
-| GET | /suppliers | Liste |
-| POST | /suppliers | Création |
-| GET | /suppliers/{id} | Consultation |
-| PUT | /suppliers/{id} | Modification |
-| DELETE | /suppliers/{id} | Suppression |
-| GET | /suppliers/{id}/purchases | Achats |
-| GET | /suppliers/{id}/payments | Paiements |
-| GET | /suppliers/{id}/transactions | Historique |
+| Méthode | Endpoint                     | Description  |
+| ------- | ---------------------------- | ------------ |
+| GET     | /suppliers                   | Liste        |
+| POST    | /suppliers                   | Création     |
+| GET     | /suppliers/{id}              | Consultation |
+| PUT     | /suppliers/{id}              | Modification |
+| DELETE  | /suppliers/{id}              | Suppression  |
+| GET     | /suppliers/{id}/purchases    | Achats       |
+| GET     | /suppliers/{id}/payments     | Paiements    |
+| GET     | /suppliers/{id}/transactions | Historique   |
 
 # 10. ENDPOINTS PRODUITS ET STOCKS
 
@@ -26573,16 +26648,16 @@ Base :
 
 /api/v1/products
 
-| Méthode | Endpoint | Description |
-|---|---|---|
-| GET | /products | Liste |
-| POST | /products | Création |
-| GET | /products/{id} | Consultation |
-| PUT | /products/{id} | Modification |
-| DELETE | /products/{id} | Suppression logique |
-| GET | /products/{id}/stock | Quantités disponibles |
-| GET | /products/{id}/movements | Historique des mouvements |
-| GET | /products/{id}/categories | Catégories |
+| Méthode | Endpoint                  | Description               |
+| ------- | ------------------------- | ------------------------- |
+| GET     | /products                 | Liste                     |
+| POST    | /products                 | Création                  |
+| GET     | /products/{id}            | Consultation              |
+| PUT     | /products/{id}            | Modification              |
+| DELETE  | /products/{id}            | Suppression logique       |
+| GET     | /products/{id}/stock      | Quantités disponibles     |
+| GET     | /products/{id}/movements  | Historique des mouvements |
+| GET     | /products/{id}/categories | Catégories                |
 
 ## 10.2 Catégories
 
@@ -26604,16 +26679,16 @@ Base :
 
 /api/v1/stock
 
-| Méthode | Endpoint | Description |
-|---|---|---|
-| GET | /stock | État global |
-| GET | /stock/products | Stock par produit |
-| GET | /stock/movements | Mouvements |
-| POST | /stock/adjustments | Ajustement |
-| POST | /stock/transfers | Transfert |
-| GET | /stock/low-stock | Stocks faibles |
-| GET | /stock/out-of-stock | Ruptures |
-| GET | /stock/valuation | Valorisation |
+| Méthode | Endpoint            | Description       |
+| ------- | ------------------- | ----------------- |
+| GET     | /stock              | État global       |
+| GET     | /stock/products     | Stock par produit |
+| GET     | /stock/movements    | Mouvements        |
+| POST    | /stock/adjustments  | Ajustement        |
+| POST    | /stock/transfers    | Transfert         |
+| GET     | /stock/low-stock    | Stocks faibles    |
+| GET     | /stock/out-of-stock | Ruptures          |
+| GET     | /stock/valuation    | Valorisation      |
 
 ## 10.4 Entrepôts
 
@@ -26635,15 +26710,15 @@ Base :
 
 /api/v1/inventory
 
-| Méthode | Endpoint | Description |
-|---|---|---|
-| GET | /inventory | Liste des inventaires |
-| POST | /inventory | Créer un inventaire |
-| GET | /inventory/{id} | Consulter |
-| PUT | /inventory/{id} | Modifier |
-| POST | /inventory/{id}/items | Ajouter des articles |
-| POST | /inventory/{id}/validate | Valider |
-| POST | /inventory/{id}/cancel | Annuler |
+| Méthode | Endpoint                 | Description           |
+| ------- | ------------------------ | --------------------- |
+| GET     | /inventory               | Liste des inventaires |
+| POST    | /inventory               | Créer un inventaire   |
+| GET     | /inventory/{id}          | Consulter             |
+| PUT     | /inventory/{id}          | Modifier              |
+| POST    | /inventory/{id}/items    | Ajouter des articles  |
+| POST    | /inventory/{id}/validate | Valider               |
+| POST    | /inventory/{id}/cancel   | Annuler               |
 
 Les opérations de stock devront être transactionnelles.
 
@@ -26657,17 +26732,17 @@ Base :
 
 /api/v1/quotes
 
-| Méthode | Endpoint | Description |
-|---|---|---|
-| GET | /quotes | Liste |
-| POST | /quotes | Création |
-| GET | /quotes/{id} | Consultation |
-| PUT | /quotes/{id} | Modification |
-| POST | /quotes/{id}/send | Envoi |
-| POST | /quotes/{id}/accept | Acceptation |
-| POST | /quotes/{id}/reject | Refus |
-| POST | /quotes/{id}/convert | Conversion en facture |
-| GET | /quotes/{id}/pdf | Génération PDF |
+| Méthode | Endpoint             | Description           |
+| ------- | -------------------- | --------------------- |
+| GET     | /quotes              | Liste                 |
+| POST    | /quotes              | Création              |
+| GET     | /quotes/{id}         | Consultation          |
+| PUT     | /quotes/{id}         | Modification          |
+| POST    | /quotes/{id}/send    | Envoi                 |
+| POST    | /quotes/{id}/accept  | Acceptation           |
+| POST    | /quotes/{id}/reject  | Refus                 |
+| POST    | /quotes/{id}/convert | Conversion en facture |
+| GET     | /quotes/{id}/pdf     | Génération PDF        |
 
 ## 11.2 Factures
 
@@ -26675,18 +26750,18 @@ Base :
 
 /api/v1/invoices
 
-| Méthode | Endpoint | Description |
-|---|---|---|
-| GET | /invoices | Liste |
-| POST | /invoices | Création |
-| GET | /invoices/{id} | Consultation |
-| PUT | /invoices/{id} | Modification autorisée |
-| POST | /invoices/{id}/send | Envoi |
-| POST | /invoices/{id}/validate | Validation |
-| POST | /invoices/{id}/cancel | Annulation |
-| GET | /invoices/{id}/pdf | Génération PDF |
-| GET | /invoices/{id}/payments | Paiements |
-| GET | /invoices/{id}/history | Historique |
+| Méthode | Endpoint                | Description            |
+| ------- | ----------------------- | ---------------------- |
+| GET     | /invoices               | Liste                  |
+| POST    | /invoices               | Création               |
+| GET     | /invoices/{id}          | Consultation           |
+| PUT     | /invoices/{id}          | Modification autorisée |
+| POST    | /invoices/{id}/send     | Envoi                  |
+| POST    | /invoices/{id}/validate | Validation             |
+| POST    | /invoices/{id}/cancel   | Annulation             |
+| GET     | /invoices/{id}/pdf      | Génération PDF         |
+| GET     | /invoices/{id}/payments | Paiements              |
+| GET     | /invoices/{id}/history  | Historique             |
 
 Une facture finalisée ne devra pas être modifiée librement.
 
@@ -26698,14 +26773,14 @@ Base :
 
 /api/v1/payments
 
-| Méthode | Endpoint | Description |
-|---|---|---|
-| GET | /payments | Liste |
-| POST | /payments | Enregistrer un paiement |
-| GET | /payments/{id} | Consultation |
-| POST | /payments/{id}/refund | Remboursement autorisé |
-| GET | /payments/{id}/receipt | Reçu |
-| GET | /payments/methods | Moyens disponibles |
+| Méthode | Endpoint               | Description             |
+| ------- | ---------------------- | ----------------------- |
+| GET     | /payments              | Liste                   |
+| POST    | /payments              | Enregistrer un paiement |
+| GET     | /payments/{id}         | Consultation            |
+| POST    | /payments/{id}/refund  | Remboursement autorisé  |
+| GET     | /payments/{id}/receipt | Reçu                    |
+| GET     | /payments/methods      | Moyens disponibles      |
 
 Les moyens de paiement pourront inclure :
 
@@ -26758,18 +26833,18 @@ Base :
 
 /api/v1/projects
 
-| Méthode | Endpoint | Description |
-|---|---|---|
-| GET | /projects | Liste |
-| POST | /projects | Création |
-| GET | /projects/{id} | Consultation |
-| PUT | /projects/{id} | Modification |
-| DELETE | /projects/{id} | Suppression autorisée |
-| GET | /projects/{id}/tasks | Tâches |
-| GET | /projects/{id}/members | Membres |
-| POST | /projects/{id}/members | Ajouter un membre |
-| DELETE | /projects/{id}/members/{userId} | Retirer un membre |
-| GET | /projects/{id}/activities | Activités |
+| Méthode | Endpoint                        | Description           |
+| ------- | ------------------------------- | --------------------- |
+| GET     | /projects                       | Liste                 |
+| POST    | /projects                       | Création              |
+| GET     | /projects/{id}                  | Consultation          |
+| PUT     | /projects/{id}                  | Modification          |
+| DELETE  | /projects/{id}                  | Suppression autorisée |
+| GET     | /projects/{id}/tasks            | Tâches                |
+| GET     | /projects/{id}/members          | Membres               |
+| POST    | /projects/{id}/members          | Ajouter un membre     |
+| DELETE  | /projects/{id}/members/{userId} | Retirer un membre     |
+| GET     | /projects/{id}/activities       | Activités             |
 
 ## 12.2 Tâches
 
@@ -26832,16 +26907,16 @@ Base :
 
 /api/v1/notifications
 
-| Méthode | Endpoint | Description |
-|---|---|---|
-| GET | /notifications | Liste |
-| GET | /notifications/unread | Non lues |
-| GET | /notifications/{id} | Consultation |
-| PATCH | /notifications/{id}/read | Marquer comme lue |
-| POST | /notifications/read-all | Tout marquer comme lu |
-| DELETE | /notifications/{id} | Supprimer |
-| GET | /notifications/preferences | Préférences |
-| PUT | /notifications/preferences | Modifier les préférences |
+| Méthode | Endpoint                   | Description              |
+| ------- | -------------------------- | ------------------------ |
+| GET     | /notifications             | Liste                    |
+| GET     | /notifications/unread      | Non lues                 |
+| GET     | /notifications/{id}        | Consultation             |
+| PATCH   | /notifications/{id}/read   | Marquer comme lue        |
+| POST    | /notifications/read-all    | Tout marquer comme lu    |
+| DELETE  | /notifications/{id}        | Supprimer                |
+| GET     | /notifications/preferences | Préférences              |
+| PUT     | /notifications/preferences | Modifier les préférences |
 
 ## 14.2 Messages
 
@@ -26878,15 +26953,15 @@ Base :
 
 /api/v1/subscriptions
 
-| Méthode | Endpoint | Description |
-|---|---|---|
-| GET | /subscriptions/current | Abonnement actuel |
-| GET | /subscriptions/history | Historique |
-| POST | /subscriptions | Souscription |
-| POST | /subscriptions/change-plan | Changement de formule |
-| POST | /subscriptions/cancel | Annulation |
-| POST | /subscriptions/reactivate | Réactivation |
-| GET | /subscriptions/invoices | Factures SaaS |
+| Méthode | Endpoint                   | Description           |
+| ------- | -------------------------- | --------------------- |
+| GET     | /subscriptions/current     | Abonnement actuel     |
+| GET     | /subscriptions/history     | Historique            |
+| POST    | /subscriptions             | Souscription          |
+| POST    | /subscriptions/change-plan | Changement de formule |
+| POST    | /subscriptions/cancel      | Annulation            |
+| POST    | /subscriptions/reactivate  | Réactivation          |
+| GET     | /subscriptions/invoices    | Factures SaaS         |
 
 ## 15.2 Formules commerciales
 
@@ -27003,46 +27078,46 @@ Toutes les API devront retourner des structures JSON cohérentes.
 Exemple :
 
 {
-  "success": true,
-  "message": "Opération effectuée avec succès.",
-  "data": {
-    "id": 125,
-    "name": "Entreprise Exemple",
-    "status": "active"
-  },
-  "meta": null
+"success": true,
+"message": "Opération effectuée avec succès.",
+"data": {
+"id": 125,
+"name": "Entreprise Exemple",
+"status": "active"
+},
+"meta": null
 }
 
 ## 18.2 Réponse avec collection
 
 {
-  "success": true,
-  "message": "Données récupérées avec succès.",
-  "data": [
-    {
-      "id": 1,
-      "name": "Client A"
-    },
-    {
-      "id": 2,
-      "name": "Client B"
-    }
-  ],
-  "meta": {
-    "current_page": 1,
-    "per_page": 20,
-    "total": 2,
-    "last_page": 1
-  }
+"success": true,
+"message": "Données récupérées avec succès.",
+"data": [
+{
+"id": 1,
+"name": "Client A"
+},
+{
+"id": 2,
+"name": "Client B"
+}
+],
+"meta": {
+"current_page": 1,
+"per_page": 20,
+"total": 2,
+"last_page": 1
+}
 }
 
 ## 18.3 Réponse sans données
 
 {
-  "success": true,
-  "message": "Opération effectuée avec succès.",
-  "data": null,
-  "meta": null
+"success": true,
+"message": "Opération effectuée avec succès.",
+"data": null,
+"meta": null
 }
 
 Les réponses de téléchargement de fichiers et les réponses HTTP 204 pourront utiliser des formats adaptés.
@@ -27051,37 +27126,37 @@ Les réponses de téléchargement de fichiers et les réponses HTTP 204 pourront
 
 Les codes HTTP suivants devront être utilisés correctement.
 
-| Code | Signification | Utilisation |
-|---|---|---|
-| 200 | OK | Opération réussie |
-| 201 | Created | Ressource créée |
-| 202 | Accepted | Traitement accepté |
-| 204 | No Content | Opération sans contenu |
-| 400 | Bad Request | Requête incorrecte |
-| 401 | Unauthorized | Non authentifié |
-| 403 | Forbidden | Permission insuffisante |
-| 404 | Not Found | Ressource introuvable |
-| 409 | Conflict | Conflit métier |
-| 413 | Payload Too Large | Fichier trop volumineux |
-| 415 | Unsupported Media Type | Format non supporté |
-| 422 | Unprocessable Entity | Erreur de validation |
-| 429 | Too Many Requests | Limite dépassée |
-| 500 | Internal Server Error | Erreur serveur |
-| 503 | Service Unavailable | Service indisponible |
+| Code | Signification          | Utilisation             |
+| ---- | ---------------------- | ----------------------- |
+| 200  | OK                     | Opération réussie       |
+| 201  | Created                | Ressource créée         |
+| 202  | Accepted               | Traitement accepté      |
+| 204  | No Content             | Opération sans contenu  |
+| 400  | Bad Request            | Requête incorrecte      |
+| 401  | Unauthorized           | Non authentifié         |
+| 403  | Forbidden              | Permission insuffisante |
+| 404  | Not Found              | Ressource introuvable   |
+| 409  | Conflict               | Conflit métier          |
+| 413  | Payload Too Large      | Fichier trop volumineux |
+| 415  | Unsupported Media Type | Format non supporté     |
+| 422  | Unprocessable Entity   | Erreur de validation    |
+| 429  | Too Many Requests      | Limite dépassée         |
+| 500  | Internal Server Error  | Erreur serveur          |
+| 503  | Service Unavailable    | Service indisponible    |
 
 ## 19.1 Format des erreurs
 
 Exemple :
 
 {
-  "success": false,
-  "message": "Les données envoyées sont invalides.",
-  "errors": {
-    "email": [
-      "Cette adresse email est déjà utilisée."
-    ]
-  },
-  "error_code": "VALIDATION_ERROR"
+"success": false,
+"message": "Les données envoyées sont invalides.",
+"errors": {
+"email": [
+"Cette adresse email est déjà utilisée."
+]
+},
+"error_code": "VALIDATION_ERROR"
 }
 
 Les messages retournés ne devront jamais exposer :
@@ -27482,12 +27557,12 @@ POST /api/v1/reports/exports
 Réponse :
 
 {
-  "success": true,
-  "message": "Export accepté.",
-  "data": {
-    "export_id": "EXP-2026-001",
-    "status": "processing"
-  }
+"success": true,
+"message": "Export accepté.",
+"data": {
+"export_id": "EXP-2026-001",
+"status": "processing"
+}
 }
 
 Consultation :
@@ -27565,29 +27640,29 @@ Structure recommandée :
 app/
 │
 ├── Http/
-│   ├── Controllers/
-│   │   └── Api/
-│   │       └── V1/
-│   │           ├── Auth/
-│   │           ├── Users/
-│   │           ├── Companies/
-│   │           ├── Customers/
-│   │           ├── Suppliers/
-│   │           ├── Products/
-│   │           ├── Stock/
-│   │           ├── Invoices/
-│   │           ├── Payments/
-│   │           ├── Projects/
-│   │           ├── Tasks/
-│   │           └── SuperAdmin/
-│   │
-│   ├── Requests/
-│   │   └── Api/
-│   │
-│   ├── Resources/
-│   │   └── Api/
-│   │
-│   └── Middleware/
+│ ├── Controllers/
+│ │ └── Api/
+│ │ └── V1/
+│ │ ├── Auth/
+│ │ ├── Users/
+│ │ ├── Companies/
+│ │ ├── Customers/
+│ │ ├── Suppliers/
+│ │ ├── Products/
+│ │ ├── Stock/
+│ │ ├── Invoices/
+│ │ ├── Payments/
+│ │ ├── Projects/
+│ │ ├── Tasks/
+│ │ └── SuperAdmin/
+│ │
+│ ├── Requests/
+│ │ └── Api/
+│ │
+│ ├── Resources/
+│ │ └── Api/
+│ │
+│ └── Middleware/
 │
 ├── Models/
 │
@@ -27819,29 +27894,29 @@ Le document sera considéré comme correctement implémenté lorsque :
 
 Les décisions suivantes constituent les références de développement de ServiceFlow.
 
-| Élément | Décision |
-|---|---|
-| Architecture | REST API |
-| Backend | Laravel |
-| Frontend | PWA |
-| Format | JSON |
-| Protocole | HTTPS |
-| Version initiale | v1 |
-| Préfixe | /api/v1/ |
-| Authentification web | Laravel Sanctum avec sessions |
-| Authentification par token | Laravel Sanctum |
-| Autorisations | RBAC |
-| Contrôle des ressources | Laravel Policies |
-| Validation | Form Requests |
-| Réponses | API Resources |
-| Traitements asynchrones | Laravel Queues |
-| Temps réel | Laravel Broadcasting |
-| Documentation | OpenAPI / Swagger |
-| Tests | PHPUnit ou Pest |
-| Base de données | Conforme au document 21 |
-| Isolation | Multi-tenant |
-| Pagination | Obligatoire pour les collections |
-| Sécurité | HTTPS, CSRF, CORS, Rate Limiting |
+| Élément                    | Décision                         |
+| -------------------------- | -------------------------------- |
+| Architecture               | REST API                         |
+| Backend                    | Laravel                          |
+| Frontend                   | PWA                              |
+| Format                     | JSON                             |
+| Protocole                  | HTTPS                            |
+| Version initiale           | v1                               |
+| Préfixe                    | /api/v1/                         |
+| Authentification web       | Laravel Sanctum avec sessions    |
+| Authentification par token | Laravel Sanctum                  |
+| Autorisations              | RBAC                             |
+| Contrôle des ressources    | Laravel Policies                 |
+| Validation                 | Form Requests                    |
+| Réponses                   | API Resources                    |
+| Traitements asynchrones    | Laravel Queues                   |
+| Temps réel                 | Laravel Broadcasting             |
+| Documentation              | OpenAPI / Swagger                |
+| Tests                      | PHPUnit ou Pest                  |
+| Base de données            | Conforme au document 21          |
+| Isolation                  | Multi-tenant                     |
+| Pagination                 | Obligatoire pour les collections |
+| Sécurité                   | HTTPS, CSRF, CORS, Rate Limiting |
 
 # 40. RELATION AVEC LES AUTRES DOCUMENTS DE SERVICEFLOW
 
@@ -27942,7 +28017,6 @@ Il couvrira notamment :
 
 L'objectif est de disposer d'une documentation suffisamment précise pour que les développeurs puissent construire ServiceFlow sans devoir improviser l'architecture au fur et à mesure.
 
-
 Nous passons donc au **document 23 de référence de ServiceFlow**.
 
 Ce document est particulièrement important : il définira la manière dont les utilisateurs interagiront quotidiennement avec ServiceFlow, sur ordinateur, tablette et smartphone.
@@ -27965,7 +28039,7 @@ L'objectif est de garantir une interface moderne, professionnelle, cohérente, �
 **Backend :** Laravel REST API  
 **Frontend :** Application web moderne  
 **Type de plateforme :** SaaS multi-tenant  
-**Support :** Mobile, tablette et ordinateur  
+**Support :** Mobile, tablette et ordinateur
 
 ---
 
@@ -28042,22 +28116,22 @@ Le frontend communiquera avec Laravel exclusivement à travers les API autorisé
 
 Stack technique recommandée :
 
-| Technologie | Utilisation |
-|---|---|
-| Vue.js 3 | Framework frontend |
-| TypeScript | Typage et fiabilité |
-| Vite | Build et développement |
-| Vue Router | Navigation |
-| Pinia | Gestion des états globaux |
+| Technologie             | Utilisation                                  |
+| ----------------------- | -------------------------------------------- |
+| Vue.js 3                | Framework frontend                           |
+| TypeScript              | Typage et fiabilité                          |
+| Vite                    | Build et développement                       |
+| Vue Router              | Navigation                                   |
+| Pinia                   | Gestion des états globaux                    |
 | TanStack Query pour Vue | Cache et synchronisation des données serveur |
-| Tailwind CSS | Styles |
-| PrimeVue | Composants d'interface |
-| Axios | Communication HTTP |
-| VeeValidate | Gestion des formulaires |
-| Zod | Validation des données |
-| Chart.js | Graphiques et statistiques |
-| Lucide Icons | Icônes |
-| Workbox | Gestion du Service Worker |
+| Tailwind CSS            | Styles                                       |
+| PrimeVue                | Composants d'interface                       |
+| Axios                   | Communication HTTP                           |
+| VeeValidate             | Gestion des formulaires                      |
+| Zod                     | Validation des données                       |
+| Chart.js                | Graphiques et statistiques                   |
+| Lucide Icons            | Icônes                                       |
+| Workbox                 | Gestion du Service Worker                    |
 
 Les versions exactes des dépendances devront être fixées dans le fichier de verrouillage du projet.
 
@@ -28301,6 +28375,7 @@ Les menus pourront contenir des sous-menus.
 Exemple :
 
 Gestion commerciale
+
 - Clients.
 - Services.
 - Devis.
@@ -28308,12 +28383,14 @@ Gestion commerciale
 - Paiements.
 
 Gestion opérationnelle
+
 - Rendez-vous.
 - Tâches.
 - Projets.
 - Employés.
 
 Administration
+
 - Utilisateurs.
 - Rôles.
 - Permissions.
@@ -28485,19 +28562,19 @@ ServiceFlow devra adopter une identité :
 
 Palette initiale recommandée :
 
-| Élément | Couleur |
-|---|---|
-| Couleur primaire | #2563EB |
+| Élément            | Couleur |
+| ------------------ | ------- |
+| Couleur primaire   | #2563EB |
 | Couleur secondaire | #0F172A |
-| Succès | #16A34A |
-| Avertissement | #F59E0B |
-| Erreur | #DC2626 |
-| Information | #0891B2 |
-| Fond principal | #F8FAFC |
-| Fond secondaire | #F1F5F9 |
-| Texte principal | #0F172A |
-| Texte secondaire | #64748B |
-| Bordures | #E2E8F0 |
+| Succès             | #16A34A |
+| Avertissement      | #F59E0B |
+| Erreur             | #DC2626 |
+| Information        | #0891B2 |
+| Fond principal     | #F8FAFC |
+| Fond secondaire    | #F1F5F9 |
+| Texte principal    | #0F172A |
+| Texte secondaire   | #64748B |
+| Bordures           | #E2E8F0 |
 
 Les couleurs devront être centralisées dans les variables du système graphique.
 
@@ -28627,14 +28704,14 @@ Les colonnes devront être adaptées au module concerné.
 
 Exemple pour les clients :
 
-| Colonne | Description |
-|---|---|
-| Client | Nom du client |
-| Contact | Email ou téléphone |
-| Entreprise | Organisation éventuelle |
-| Date de création | Date d'inscription |
-| Statut | État du client |
-| Actions | Voir, modifier, supprimer |
+| Colonne          | Description               |
+| ---------------- | ------------------------- |
+| Client           | Nom du client             |
+| Contact          | Email ou téléphone        |
+| Entreprise       | Organisation éventuelle   |
+| Date de création | Date d'inscription        |
+| Statut           | État du client            |
+| Actions          | Voir, modifier, supprimer |
 
 ## 12.2 Recherche
 
@@ -28677,13 +28754,13 @@ Le frontend devra utiliser une approche Mobile First.
 
 ## 14.1 Breakpoints
 
-| Appareil | Largeur indicative |
-|---|---|
-| Mobile compact | < 480 px |
-| Mobile large | 480–767 px |
-| Tablette | 768–1023 px |
-| Ordinateur | 1024–1439 px |
-| Grand écran | ≥ 1440 px |
+| Appareil       | Largeur indicative |
+| -------------- | ------------------ |
+| Mobile compact | < 480 px           |
+| Mobile large   | 480–767 px         |
+| Tablette       | 768–1023 px        |
+| Ordinateur     | 1024–1439 px       |
+| Grand écran    | ≥ 1440 px          |
 
 Ces valeurs seront centralisées dans la configuration CSS.
 
@@ -28763,16 +28840,16 @@ Types d'erreurs :
 
 ## 16.1 Comportement
 
-| Code HTTP | Comportement |
-|---|---|
-| 400 | Afficher une erreur de requête |
-| 401 | Gérer l'authentification ou la session expirée |
-| 403 | Afficher un accès interdit |
-| 404 | Afficher une ressource introuvable |
-| 422 | Afficher les erreurs de validation |
-| 429 | Informer de la limitation des requêtes |
-| 500 | Afficher une erreur serveur générique |
-| 503 | Informer de l'indisponibilité temporaire |
+| Code HTTP | Comportement                                   |
+| --------- | ---------------------------------------------- |
+| 400       | Afficher une erreur de requête                 |
+| 401       | Gérer l'authentification ou la session expirée |
+| 403       | Afficher un accès interdit                     |
+| 404       | Afficher une ressource introuvable             |
+| 422       | Afficher les erreurs de validation             |
+| 429       | Informer de la limitation des requêtes         |
+| 500       | Afficher une erreur serveur générique          |
+| 503       | Informer de l'indisponibilité temporaire       |
 
 Les détails techniques sensibles ne devront jamais être exposés aux utilisateurs.
 
@@ -28825,10 +28902,10 @@ Exemple conceptuel :
 
 ```json
 {
-  "success": true,
-  "message": "Operation successful",
-  "data": {},
-  "meta": {}
+    "success": true,
+    "message": "Operation successful",
+    "data": {},
+    "meta": {}
 }
 ```
 
@@ -29094,13 +29171,13 @@ La performance devra être prise en compte dès le développement.
 
 Objectifs indicatifs sur les pages principales :
 
-| Indicateur | Objectif |
-|---|---|
-| LCP | ≤ 2,5 secondes |
-| INP | ≤ 200 ms |
-| CLS | ≤ 0,1 |
+| Indicateur         | Objectif                 |
+| ------------------ | ------------------------ |
+| LCP                | ≤ 2,5 secondes           |
+| INP                | ≤ 200 ms                 |
+| CLS                | ≤ 0,1                    |
 | Chargement initial | Optimisé selon le réseau |
-| Navigation interne | Rapide et fluide |
+| Navigation interne | Rapide et fluide         |
 
 Les Core Web Vitals devront être mesurés sur des appareils et connexions représentatifs.
 
@@ -29397,17 +29474,17 @@ Une fonctionnalité frontend sera considérée comme terminée lorsque :
 
 Ce document dépend directement des spécifications précédentes.
 
-| Document | Relation avec le document 23 |
-|---|---|
-| 07 — Technical Architecture | Architecture technique générale |
-| 15 — Integrations | Services externes |
+| Document                    | Relation avec le document 23     |
+| --------------------------- | -------------------------------- |
+| 07 — Technical Architecture | Architecture technique générale  |
+| 15 — Integrations           | Services externes                |
 | 16 — Subscription & Billing | Fonctionnalités selon abonnement |
-| 17 — Super Admin | Interfaces d'administration |
-| 18 — Onboarding | Parcours d'inscription |
-| 19 — Notifications | Notifications frontend |
-| 20 — Security | Sécurité et permissions |
-| 21 — Database & Data Model | Structure des données |
-| 22 — API Architecture | Communication frontend/backend |
+| 17 — Super Admin            | Interfaces d'administration      |
+| 18 — Onboarding             | Parcours d'inscription           |
+| 19 — Notifications          | Notifications frontend           |
+| 20 — Security               | Sécurité et permissions          |
+| 21 — Database & Data Model  | Structure des données            |
+| 22 — API Architecture       | Communication frontend/backend   |
 
 ## 35.1 Dépendance avec le document 21
 
@@ -29497,22 +29574,22 @@ Nous avons maintenant défini les grandes orientations de l'architecture fronten
 
 Quelques décisions techniques importantes sont fixées :
 
-| Élément | Choix retenu |
-|---|---|
-| Architecture | PWA |
-| Framework | Vue.js 3 |
-| Langage | TypeScript |
-| Build | Vite |
-| CSS | Tailwind CSS |
-| Composants UI | PrimeVue |
-| Navigation | Vue Router |
-| États globaux | Pinia |
-| Cache API | TanStack Query |
-| Requêtes HTTP | Axios |
-| Backend | Laravel |
-| Communication | API REST |
-| Fonctionnement hors ligne | Service Worker |
-| Tests | Vitest et Playwright |
+| Élément                   | Choix retenu         |
+| ------------------------- | -------------------- |
+| Architecture              | PWA                  |
+| Framework                 | Vue.js 3             |
+| Langage                   | TypeScript           |
+| Build                     | Vite                 |
+| CSS                       | Tailwind CSS         |
+| Composants UI             | PrimeVue             |
+| Navigation                | Vue Router           |
+| États globaux             | Pinia                |
+| Cache API                 | TanStack Query       |
+| Requêtes HTTP             | Axios                |
+| Backend                   | Laravel              |
+| Communication             | API REST             |
+| Fonctionnement hors ligne | Service Worker       |
+| Tests                     | Vitest et Playwright |
 
 **Une précision technique :** ces choix constituent la stack frontend proposée. Ils devront être confrontés au document 07 pour éviter toute contradiction avec les décisions architecturales déjà prises.
 
@@ -29551,7 +29628,6 @@ Il couvrira notamment :
 
 Ce document permettra de définir comment chaque entreprise pourra configurer ServiceFlow selon ses propres besoins, sans compromettre l'architecture commune du SaaS.
 
-
 Nous passons donc au **document 24 de ServiceFlow**.
 
 Ce document est particulièrement important : il définira comment chaque entreprise pourra adapter ServiceFlow à son fonctionnement, ses règles internes et ses préférences, tout en conservant une architecture SaaS centralisée, sécurisée et évolutive.
@@ -29561,6 +29637,7 @@ Je vais le structurer comme une véritable spécification fonctionnelle et techn
 # 24 — ADMINISTRATION_SETTINGS_AND_CONFIGURATION_SPECIFICATIONS
 
 # SERVICEFLOW
+
 # 24 — ADMINISTRATION_SETTINGS_AND_CONFIGURATION_SPECIFICATIONS
 
 **Nom du document :** Administration, Settings and Configuration Specifications  
@@ -29896,20 +29973,20 @@ Les permissions doivent être organisées par module.
 
 Exemples :
 
-| Module | Permissions |
-|---|---|
-| Dashboard | View |
-| Users | View, Create, Edit, Delete |
-| Roles | View, Create, Edit, Delete |
-| Clients | View, Create, Edit, Delete |
-| Projects | View, Create, Edit, Delete |
-| Tasks | View, Create, Edit, Delete |
-| Invoices | View, Create, Edit, Delete |
-| Reports | View, Export |
-| Settings | View, Edit |
-| Notifications | View, Manage |
-| Integrations | View, Configure |
-| Audit Logs | View, Export |
+| Module        | Permissions                |
+| ------------- | -------------------------- |
+| Dashboard     | View                       |
+| Users         | View, Create, Edit, Delete |
+| Roles         | View, Create, Edit, Delete |
+| Clients       | View, Create, Edit, Delete |
+| Projects      | View, Create, Edit, Delete |
+| Tasks         | View, Create, Edit, Delete |
+| Invoices      | View, Create, Edit, Delete |
+| Reports       | View, Export               |
+| Settings      | View, Edit                 |
+| Notifications | View, Manage               |
+| Integrations  | View, Configure            |
+| Audit Logs    | View, Export               |
 
 Les permissions peuvent être affinées avec des restrictions supplémentaires :
 
@@ -30659,18 +30736,18 @@ Le backend doit être organisé de manière modulaire.
 Structure indicative :
 
 app/
-  Modules/
-    Settings/
-      Controllers/
-      Services/
-      Models/
-      Requests/
-      Resources/
-      Policies/
-      Actions/
-      Enums/
-      Events/
-      Listeners/
+Modules/
+Settings/
+Controllers/
+Services/
+Models/
+Requests/
+Resources/
+Policies/
+Actions/
+Enums/
+Events/
+Listeners/
 
 Les composants doivent respecter les responsabilités suivantes.
 
@@ -31319,7 +31396,6 @@ Il couvrira notamment :
 Ce sera un document essentiel pour rendre ServiceFlow rapide, intuitif et agréable à utiliser, particulièrement lorsque les entreprises auront des milliers de clients, de tâches, de projets et de documents.
 
 **Objectif : construire un véritable système de recherche centralisé, professionnel et évolutif.**
-
 
 Nous passons donc au **document 25 de ServiceFlow**.
 
@@ -32184,12 +32260,14 @@ Chaque module disposera de ses propres statuts.
 Exemples :
 
 Clients :
+
 - Prospect.
 - Actif.
 - Inactif.
 - Archivé.
 
 Projets :
+
 - En préparation.
 - En cours.
 - En pause.
@@ -32197,6 +32275,7 @@ Projets :
 - Annulé.
 
 Tâches :
+
 - À faire.
 - En cours.
 - En révision.
@@ -32204,6 +32283,7 @@ Tâches :
 - Annulée.
 
 Factures :
+
 - Brouillon.
 - Envoyée.
 - Payée.
@@ -32354,25 +32434,25 @@ Exemple :
 
 ```json
 {
-  "module": "invoices",
-  "filters": [
-    {
-      "field": "status",
-      "operator": "equals",
-      "value": "unpaid"
+    "module": "invoices",
+    "filters": [
+        {
+            "field": "status",
+            "operator": "equals",
+            "value": "unpaid"
+        },
+        {
+            "field": "total",
+            "operator": "greater_than",
+            "value": 100000
+        }
+    ],
+    "sort": {
+        "field": "created_at",
+        "direction": "desc"
     },
-    {
-      "field": "total",
-      "operator": "greater_than",
-      "value": 100000
-    }
-  ],
-  "sort": {
-    "field": "created_at",
-    "direction": "desc"
-  },
-  "page": 1,
-  "per_page": 20
+    "page": 1,
+    "per_page": 20
 }
 ```
 
@@ -32404,32 +32484,32 @@ Exemple :
 
 ```json
 {
-  "success": true,
-  "data": {
-    "query": "dupont",
-    "total": 2,
-    "results": [
-      {
-        "type": "client",
-        "id": 125,
-        "title": "Jean Dupont",
-        "subtitle": "jean@example.com",
-        "url": "/clients/125"
-      },
-      {
-        "type": "project",
-        "id": 48,
-        "title": "Projet Dupont",
-        "subtitle": "En cours",
-        "url": "/projects/48"
-      }
-    ]
-  },
-  "meta": {
-    "execution_time_ms": 42,
-    "page": 1,
-    "per_page": 20
-  }
+    "success": true,
+    "data": {
+        "query": "dupont",
+        "total": 2,
+        "results": [
+            {
+                "type": "client",
+                "id": 125,
+                "title": "Jean Dupont",
+                "subtitle": "jean@example.com",
+                "url": "/clients/125"
+            },
+            {
+                "type": "project",
+                "id": 48,
+                "title": "Projet Dupont",
+                "subtitle": "En cours",
+                "url": "/projects/48"
+            }
+        ]
+    },
+    "meta": {
+        "execution_time_ms": 42,
+        "page": 1,
+        "per_page": 20
+    }
 }
 ```
 
@@ -32445,55 +32525,55 @@ Les tables suivantes seront nécessaires, sous réserve de leur absence dans le 
 
 ## 19.1 search_histories
 
-| Colonne | Type | Description |
-|---|---|---|
-| id | BIGINT | Identifiant |
-| company_id | BIGINT | Entreprise |
-| user_id | BIGINT | Utilisateur |
-| query | TEXT | Recherche |
-| module | VARCHAR | Module |
-| filters | JSON | Filtres |
-| searched_at | TIMESTAMP | Date |
+| Colonne     | Type      | Description |
+| ----------- | --------- | ----------- |
+| id          | BIGINT    | Identifiant |
+| company_id  | BIGINT    | Entreprise  |
+| user_id     | BIGINT    | Utilisateur |
+| query       | TEXT      | Recherche   |
+| module      | VARCHAR   | Module      |
+| filters     | JSON      | Filtres     |
+| searched_at | TIMESTAMP | Date        |
 
 ## 19.2 saved_searches
 
-| Colonne | Type | Description |
-|---|---|---|
-| id | BIGINT | Identifiant |
-| company_id | BIGINT | Entreprise |
-| user_id | BIGINT | Propriétaire |
-| name | VARCHAR | Nom |
-| description | TEXT | Description |
-| module | VARCHAR | Module |
-| query | TEXT | Recherche |
-| filters | JSON | Configuration |
-| sort_config | JSON | Tri |
-| visibility | VARCHAR | Visibilité |
-| created_at | TIMESTAMP | Création |
-| updated_at | TIMESTAMP | Modification |
+| Colonne     | Type      | Description   |
+| ----------- | --------- | ------------- |
+| id          | BIGINT    | Identifiant   |
+| company_id  | BIGINT    | Entreprise    |
+| user_id     | BIGINT    | Propriétaire  |
+| name        | VARCHAR   | Nom           |
+| description | TEXT      | Description   |
+| module      | VARCHAR   | Module        |
+| query       | TEXT      | Recherche     |
+| filters     | JSON      | Configuration |
+| sort_config | JSON      | Tri           |
+| visibility  | VARCHAR   | Visibilité    |
+| created_at  | TIMESTAMP | Création      |
+| updated_at  | TIMESTAMP | Modification  |
 
 ## 19.3 saved_search_shares
 
-| Colonne | Type | Description |
-|---|---|---|
-| id | BIGINT | Identifiant |
-| saved_search_id | BIGINT | Recherche |
-| user_id | BIGINT | Utilisateur |
-| team_id | BIGINT | Équipe |
-| created_at | TIMESTAMP | Partage |
+| Colonne         | Type      | Description |
+| --------------- | --------- | ----------- |
+| id              | BIGINT    | Identifiant |
+| saved_search_id | BIGINT    | Recherche   |
+| user_id         | BIGINT    | Utilisateur |
+| team_id         | BIGINT    | Équipe      |
+| created_at      | TIMESTAMP | Partage     |
 
 ## 19.4 search_preferences
 
-| Colonne | Type | Description |
-|---|---|---|
-| id | BIGINT | Identifiant |
-| company_id | BIGINT | Entreprise |
-| user_id | BIGINT | Utilisateur |
-| history_enabled | BOOLEAN | Historique activé |
-| default_module | VARCHAR | Module préféré |
-| results_per_page | INTEGER | Résultats par page |
-| created_at | TIMESTAMP | Création |
-| updated_at | TIMESTAMP | Modification |
+| Colonne          | Type      | Description        |
+| ---------------- | --------- | ------------------ |
+| id               | BIGINT    | Identifiant        |
+| company_id       | BIGINT    | Entreprise         |
+| user_id          | BIGINT    | Utilisateur        |
+| history_enabled  | BOOLEAN   | Historique activé  |
+| default_module   | VARCHAR   | Module préféré     |
+| results_per_page | INTEGER   | Résultats par page |
+| created_at       | TIMESTAMP | Création           |
+| updated_at       | TIMESTAMP | Modification       |
 
 ## 19.5 Indexation
 
@@ -32572,11 +32652,11 @@ Le moteur de recherche sera un système secondaire destiné à accélérer la r�
 
 Objectifs initiaux :
 
-| Opération | Objectif |
-|---|---|
-| Suggestions | P95 inférieur à 300 ms |
-| Recherche simple | P95 inférieur à 500 ms |
-| Recherche globale | P95 inférieur à 800 ms |
+| Opération         | Objectif                 |
+| ----------------- | ------------------------ |
+| Suggestions       | P95 inférieur à 300 ms   |
+| Recherche simple  | P95 inférieur à 500 ms   |
+| Recherche globale | P95 inférieur à 800 ms   |
 | Recherche avancée | P95 inférieur à 1 200 ms |
 
 Ces objectifs concernent le temps de réponse du backend dans des conditions de charge définies, hors latence réseau et rendu frontend.
@@ -32975,8 +33055,6 @@ Il couvrira notamment :
 20. API et interface frontend PWA.
 
 **Ce document sera particulièrement important pour assurer la transparence, la responsabilité et la traçabilité de toutes les opérations effectuées dans ServiceFlow.**
-
-
 
 Nous passons au **document 26 de référence de ServiceFlow**.
 
@@ -34091,57 +34169,57 @@ app/
 
 ├── Events/
 
-│   ├── Activity/
+│ ├── Activity/
 
-│   ├── Audit/
+│ ├── Audit/
 
-│   ├── Security/
+│ ├── Security/
 
-│   └── System/
+│ └── System/
 
 ├── Listeners/
 
-│   ├── Activity/
+│ ├── Activity/
 
-│   ├── Audit/
+│ ├── Audit/
 
-│   └── Security/
+│ └── Security/
 
 ├── Services/
 
-│   ├── ActivityLogService.php
-│   ├── AuditTrailService.php
-│   ├── EntityHistoryService.php
-│   ├── AuthenticationHistoryService.php
-│   ├── PermissionAuditService.php
-│   ├── SystemEventService.php
-│   ├── SuspiciousActivityService.php
-│   ├── LogRetentionService.php
-│   ├── LogExportService.php
-│   └── LogIntegrityService.php
+│ ├── ActivityLogService.php
+│ ├── AuditTrailService.php
+│ ├── EntityHistoryService.php
+│ ├── AuthenticationHistoryService.php
+│ ├── PermissionAuditService.php
+│ ├── SystemEventService.php
+│ ├── SuspiciousActivityService.php
+│ ├── LogRetentionService.php
+│ ├── LogExportService.php
+│ └── LogIntegrityService.php
 
 ├── Models/
 
-│   ├── ActivityLog.php
-│   ├── AuditLog.php
-│   ├── AuthenticationLog.php
-│   ├── SystemLog.php
-│   ├── SecurityAlert.php
-│   └── LogIntegrityCheckpoint.php
+│ ├── ActivityLog.php
+│ ├── AuditLog.php
+│ ├── AuthenticationLog.php
+│ ├── SystemLog.php
+│ ├── SecurityAlert.php
+│ └── LogIntegrityCheckpoint.php
 
 ├── Jobs/
 
-│   ├── ProcessAuditEvent.php
-│   ├── DetectSuspiciousActivity.php
-│   ├── ArchiveOldLogs.php
-│   ├── VerifyLogIntegrity.php
-│   └── GenerateLogExport.php
+│ ├── ProcessAuditEvent.php
+│ ├── DetectSuspiciousActivity.php
+│ ├── ArchiveOldLogs.php
+│ ├── VerifyLogIntegrity.php
+│ └── GenerateLogExport.php
 
 ├── Policies/
 
-│   ├── ActivityLogPolicy.php
-│   ├── AuditLogPolicy.php
-│   └── SecurityAlertPolicy.php
+│ ├── ActivityLogPolicy.php
+│ ├── AuditLogPolicy.php
+│ └── SecurityAlertPolicy.php
 
 └── Http/
 
@@ -34986,7 +35064,6 @@ Il couvrira notamment :
 
 Ce sera un document particulièrement important, car presque tous les modules de ServiceFlow auront besoin de gérer des fichiers : clients, projets, tâches, factures, contrats et communications.
 
-
 # 27 — FILE_STORAGE_DOCUMENT_MANAGEMENT_AND_MEDIA_LIBRARY_SPECIFICATIONS
 
 **Projet :** ServiceFlow  
@@ -35076,28 +35153,28 @@ Le système devra respecter les principes suivants :
 
 Le système documentaire comprendra les sous-systèmes suivants :
 
-| Code | Sous-système | Description |
-|---|---|---|
-| FMS-001 | File Management | Gestion générale des fichiers |
-| FMS-002 | File Upload | Téléversement des fichiers |
-| FMS-003 | File Download | Téléchargement des fichiers |
-| FMS-004 | Document Library | Bibliothèque documentaire |
-| FMS-005 | Folder Management | Organisation des dossiers |
-| FMS-006 | File Attachments | Pièces jointes |
-| FMS-007 | Media Management | Images, vidéos et médias |
-| FMS-008 | File Versioning | Gestion des versions |
-| FMS-009 | File Preview | Prévisualisation |
-| FMS-010 | Access Control | Gestion des permissions |
-| FMS-011 | Cloud Storage | Stockage cloud |
-| FMS-012 | Storage Quotas | Gestion des quotas |
-| FMS-013 | File Optimization | Compression et optimisation |
-| FMS-014 | File Security | Sécurité documentaire |
-| FMS-015 | Antivirus Scanning | Analyse antivirus |
-| FMS-016 | File Archiving | Archivage |
-| FMS-017 | File Search | Recherche documentaire |
-| FMS-018 | File API | API de gestion documentaire |
-| FMS-019 | File Interface | Interface PWA |
-| FMS-020 | Multi-Tenant Storage | Isolation des stockages |
+| Code    | Sous-système         | Description                   |
+| ------- | -------------------- | ----------------------------- |
+| FMS-001 | File Management      | Gestion générale des fichiers |
+| FMS-002 | File Upload          | Téléversement des fichiers    |
+| FMS-003 | File Download        | Téléchargement des fichiers   |
+| FMS-004 | Document Library     | Bibliothèque documentaire     |
+| FMS-005 | Folder Management    | Organisation des dossiers     |
+| FMS-006 | File Attachments     | Pièces jointes                |
+| FMS-007 | Media Management     | Images, vidéos et médias      |
+| FMS-008 | File Versioning      | Gestion des versions          |
+| FMS-009 | File Preview         | Prévisualisation              |
+| FMS-010 | Access Control       | Gestion des permissions       |
+| FMS-011 | Cloud Storage        | Stockage cloud                |
+| FMS-012 | Storage Quotas       | Gestion des quotas            |
+| FMS-013 | File Optimization    | Compression et optimisation   |
+| FMS-014 | File Security        | Sécurité documentaire         |
+| FMS-015 | Antivirus Scanning   | Analyse antivirus             |
+| FMS-016 | File Archiving       | Archivage                     |
+| FMS-017 | File Search          | Recherche documentaire        |
+| FMS-018 | File API             | API de gestion documentaire   |
+| FMS-019 | File Interface       | Interface PWA                 |
+| FMS-020 | Multi-Tenant Storage | Isolation des stockages       |
 
 ## 2.2. Fonctionnalités hors périmètre direct
 
@@ -35225,27 +35302,27 @@ Chaque fichier enregistré dans ServiceFlow devra posséder une fiche documentai
 
 Chaque fichier devra disposer des informations suivantes :
 
-| Champ | Description |
-|---|---|
-| ID | Identifiant unique |
-| Tenant ID | Entreprise propriétaire |
-| Uploaded By | Utilisateur ayant envoyé le fichier |
-| Original Name | Nom original |
-| Stored Name | Nom interne généré |
-| MIME Type | Type MIME |
-| Extension | Extension du fichier |
-| File Size | Taille en octets |
-| Storage Disk | Fournisseur de stockage |
-| Storage Path | Emplacement physique |
-| Folder ID | Dossier associé |
-| File Category | Catégorie documentaire |
-| Visibility | Niveau de visibilité |
-| Status | État du fichier |
-| Checksum | Empreinte d'intégrité |
-| Version Number | Numéro de version |
-| Created At | Date de création |
-| Updated At | Dernière modification |
-| Deleted At | Date de suppression logique |
+| Champ          | Description                         |
+| -------------- | ----------------------------------- |
+| ID             | Identifiant unique                  |
+| Tenant ID      | Entreprise propriétaire             |
+| Uploaded By    | Utilisateur ayant envoyé le fichier |
+| Original Name  | Nom original                        |
+| Stored Name    | Nom interne généré                  |
+| MIME Type      | Type MIME                           |
+| Extension      | Extension du fichier                |
+| File Size      | Taille en octets                    |
+| Storage Disk   | Fournisseur de stockage             |
+| Storage Path   | Emplacement physique                |
+| Folder ID      | Dossier associé                     |
+| File Category  | Catégorie documentaire              |
+| Visibility     | Niveau de visibilité                |
+| Status         | État du fichier                     |
+| Checksum       | Empreinte d'intégrité               |
+| Version Number | Numéro de version                   |
+| Created At     | Date de création                    |
+| Updated At     | Dernière modification               |
+| Deleted At     | Date de suppression logique         |
 
 Les informations techniques internes ne devront pas être directement exposées aux utilisateurs non autorisés.
 
@@ -35273,19 +35350,19 @@ Les catégories pourront être complétées par des catégories personnalisées 
 
 Chaque fichier devra posséder un statut.
 
-| Statut | Signification |
-|---|---|
-| uploading | Téléversement en cours |
-| uploaded | Téléversement terminé |
+| Statut       | Signification                  |
+| ------------ | ------------------------------ |
+| uploading    | Téléversement en cours         |
+| uploaded     | Téléversement terminé          |
 | pending_scan | En attente d'analyse antivirus |
-| scanning | Analyse en cours |
-| processing | Traitement en cours |
-| available | Disponible |
-| rejected | Fichier refusé |
-| quarantined | Fichier mis en quarantaine |
-| archived | Fichier archivé |
-| deleted | Fichier supprimé |
-| failed | Échec du traitement |
+| scanning     | Analyse en cours               |
+| processing   | Traitement en cours            |
+| available    | Disponible                     |
+| rejected     | Fichier refusé                 |
+| quarantined  | Fichier mis en quarantaine     |
+| archived     | Fichier archivé                |
+| deleted      | Fichier supprimé               |
+| failed       | Échec du traitement            |
 
 Un fichier ne devra pas être accessible au téléchargement normal tant que les contrôles de sécurité obligatoires ne sont pas terminés.
 
@@ -35673,17 +35750,17 @@ Permettre à tous les modules métier de joindre des fichiers à leurs enregistr
 
 ## 9.2. Modules concernés
 
-| Module | Exemples de pièces jointes |
-|---|---|
-| Clients | Logos, documents, justificatifs |
-| Projets | Cahiers des charges, livrables |
-| Tâches | Images, documents de travail |
-| Factures | Documents justificatifs |
-| Contrats | Contrats et annexes |
-| Communications | Images et documents |
-| Employés | Documents professionnels |
-| Dépenses | Reçus et justificatifs |
-| Paiements | Justificatifs de paiement |
+| Module         | Exemples de pièces jointes      |
+| -------------- | ------------------------------- |
+| Clients        | Logos, documents, justificatifs |
+| Projets        | Cahiers des charges, livrables  |
+| Tâches         | Images, documents de travail    |
+| Factures       | Documents justificatifs         |
+| Contrats       | Contrats et annexes             |
+| Communications | Images et documents             |
+| Employés       | Documents professionnels        |
+| Dépenses       | Reçus et justificatifs          |
+| Paiements      | Justificatifs de paiement       |
 
 ## 9.3. Association des fichiers
 
@@ -35735,16 +35812,16 @@ Le système devra permettre :
 
 Le système devra prévoir la prise en charge des formats suivants, sous réserve de configuration et de validation de sécurité.
 
-| Catégorie | Formats |
-|---|---|
-| Images | JPG, JPEG, PNG, WebP, GIF |
-| Documents | PDF, DOCX, DOC, TXT |
-| Tableurs | XLSX, XLS, CSV |
-| Présentations | PPTX, PPT |
-| Vidéos | MP4, MOV, WebM |
-| Audio | MP3, WAV, M4A |
-| Archives | ZIP, 7Z |
-| Autres | Formats configurés par l'administrateur |
+| Catégorie     | Formats                                 |
+| ------------- | --------------------------------------- |
+| Images        | JPG, JPEG, PNG, WebP, GIF               |
+| Documents     | PDF, DOCX, DOC, TXT                     |
+| Tableurs      | XLSX, XLS, CSV                          |
+| Présentations | PPTX, PPT                               |
+| Vidéos        | MP4, MOV, WebM                          |
+| Audio         | MP3, WAV, M4A                           |
+| Archives      | ZIP, 7Z                                 |
+| Autres        | Formats configurés par l'administrateur |
 
 Les formats actifs dépendront des capacités techniques et des règles de sécurité de ServiceFlow.
 
@@ -35871,19 +35948,19 @@ Permettre de consulter un fichier sans devoir systématiquement le télécharger
 
 ## 12.2. Formats prévisualisables
 
-| Format | Prévisualisation |
-|---|---|
-| PDF | Lecteur PDF |
-| JPG | Visionneuse image |
-| PNG | Visionneuse image |
-| WebP | Visionneuse image |
-| GIF | Visionneuse image |
-| MP4 | Lecteur vidéo compatible |
-| MP3 | Lecteur audio |
-| DOCX | Aperçu converti si disponible |
-| XLSX | Aperçu tabulaire si disponible |
-| PPTX | Aperçu converti si disponible |
-| TXT | Lecteur texte |
+| Format | Prévisualisation               |
+| ------ | ------------------------------ |
+| PDF    | Lecteur PDF                    |
+| JPG    | Visionneuse image              |
+| PNG    | Visionneuse image              |
+| WebP   | Visionneuse image              |
+| GIF    | Visionneuse image              |
+| MP4    | Lecteur vidéo compatible       |
+| MP3    | Lecteur audio                  |
+| DOCX   | Aperçu converti si disponible  |
+| XLSX   | Aperçu tabulaire si disponible |
+| PPTX   | Aperçu converti si disponible  |
+| TXT    | Lecteur texte                  |
 
 Les fichiers non compatibles afficheront une information indiquant que la prévisualisation n'est pas disponible.
 
@@ -35920,23 +35997,23 @@ Garantir que seuls les utilisateurs autorisés puissent consulter, modifier, té
 
 ## 13.2. Permissions principales
 
-| Permission | Description |
-|---|---|
-| files.view | Consulter les fichiers |
-| files.upload | Ajouter des fichiers |
-| files.download | Télécharger |
-| files.update | Modifier les informations |
-| files.rename | Renommer |
-| files.move | Déplacer |
-| files.copy | Copier |
-| files.delete | Supprimer |
-| files.restore | Restaurer |
-| files.archive | Archiver |
-| files.share | Partager |
-| files.manage_versions | Gérer les versions |
-| files.manage_permissions | Gérer les accès |
-| files.manage_folders | Gérer les dossiers |
-| files.manage_storage | Gérer le stockage |
+| Permission               | Description               |
+| ------------------------ | ------------------------- |
+| files.view               | Consulter les fichiers    |
+| files.upload             | Ajouter des fichiers      |
+| files.download           | Télécharger               |
+| files.update             | Modifier les informations |
+| files.rename             | Renommer                  |
+| files.move               | Déplacer                  |
+| files.copy               | Copier                    |
+| files.delete             | Supprimer                 |
+| files.restore            | Restaurer                 |
+| files.archive            | Archiver                  |
+| files.share              | Partager                  |
+| files.manage_versions    | Gérer les versions        |
+| files.manage_permissions | Gérer les accès           |
+| files.manage_folders     | Gérer les dossiers        |
+| files.manage_storage     | Gérer le stockage         |
 
 ## 13.3. Niveaux de visibilité
 
@@ -36099,13 +36176,13 @@ Les limites de stockage pourront dépendre du plan d'abonnement.
 
 Exemple de configuration indicative :
 
-| Plan | Stockage |
-|---|---:|
-| Free | 1 Go |
-| Starter | 10 Go |
-| Professional | 50 Go |
-| Business | 200 Go |
-| Enterprise | Personnalisable |
+| Plan         |        Stockage |
+| ------------ | --------------: |
+| Free         |            1 Go |
+| Starter      |           10 Go |
+| Professional |           50 Go |
+| Business     |          200 Go |
+| Enterprise   | Personnalisable |
 
 Ces valeurs sont des propositions initiales et ne constituent pas encore la grille commerciale définitive de ServiceFlow.
 
@@ -36353,13 +36430,13 @@ AVAILABLE          QUARANTINE
 
 ## 18.4. Résultats possibles
 
-| Résultat | Action |
-|---|---|
-| Clean | Autoriser le traitement |
-| Infected | Mise en quarantaine |
-| Suspicious | Bloquer et examiner |
-| Error | Maintenir le blocage |
-| Timeout | Relancer selon la politique |
+| Résultat   | Action                      |
+| ---------- | --------------------------- |
+| Clean      | Autoriser le traitement     |
+| Infected   | Mise en quarantaine         |
+| Suspicious | Bloquer et examiner         |
+| Error      | Maintenir le blocage        |
+| Timeout    | Relancer selon la politique |
 
 Un fichier dont l'analyse a échoué ne devra pas être considéré comme sain.
 
@@ -36527,27 +36604,27 @@ La conception détaillée des colonnes, types SQL, index, contraintes et migrati
 
 ## 21.2. Tables principales
 
-| Table | Responsabilité |
-|---|---|
-| files | Métadonnées principales |
-| file_versions | Versions |
-| folders | Dossiers |
-| file_attachments | Associations métier |
-| file_permissions | Permissions spécifiques |
-| file_shares | Partages |
-| file_download_logs | Historique des téléchargements |
-| file_activity_logs | Historique des opérations |
-| file_favorites | Favoris |
-| file_tags | Étiquettes |
-| file_tag_assignments | Associations des étiquettes |
-| storage_disks | Configuration des stockages |
-| storage_usage | Consommation par entreprise |
-| file_upload_sessions | Sessions de téléversement |
-| file_upload_chunks | Fragments de téléversement |
-| file_scans | Résultats antivirus |
-| file_previews | Prévisualisations générées |
-| file_processing_jobs | Suivi des traitements |
-| file_retention_policies | Règles de conservation |
+| Table                   | Responsabilité                 |
+| ----------------------- | ------------------------------ |
+| files                   | Métadonnées principales        |
+| file_versions           | Versions                       |
+| folders                 | Dossiers                       |
+| file_attachments        | Associations métier            |
+| file_permissions        | Permissions spécifiques        |
+| file_shares             | Partages                       |
+| file_download_logs      | Historique des téléchargements |
+| file_activity_logs      | Historique des opérations      |
+| file_favorites          | Favoris                        |
+| file_tags               | Étiquettes                     |
+| file_tag_assignments    | Associations des étiquettes    |
+| storage_disks           | Configuration des stockages    |
+| storage_usage           | Consommation par entreprise    |
+| file_upload_sessions    | Sessions de téléversement      |
+| file_upload_chunks      | Fragments de téléversement     |
+| file_scans              | Résultats antivirus            |
+| file_previews           | Prévisualisations générées     |
+| file_processing_jobs    | Suivi des traitements          |
+| file_retention_policies | Règles de conservation         |
 
 ## 21.3. Table files
 
@@ -36715,43 +36792,43 @@ Préfixe proposé :
 
 ## 22.2. API des fichiers
 
-| Méthode | Endpoint | Fonction |
-|---|---|---|
-| GET | /api/v1/files | Liste des fichiers |
-| POST | /api/v1/files | Création d'un fichier |
-| GET | /api/v1/files/{id} | Détails d'un fichier |
-| PATCH | /api/v1/files/{id} | Modification |
-| DELETE | /api/v1/files/{id} | Suppression |
-| POST | /api/v1/files/{id}/restore | Restauration |
-| POST | /api/v1/files/{id}/archive | Archivage |
-| POST | /api/v1/files/{id}/download | Téléchargement autorisé |
-| GET | /api/v1/files/{id}/preview | Prévisualisation |
-| GET | /api/v1/files/{id}/versions | Historique des versions |
-| POST | /api/v1/files/{id}/versions | Nouvelle version |
-| POST | /api/v1/files/{id}/share | Partage |
-| GET | /api/v1/files/{id}/activity | Historique |
+| Méthode | Endpoint                    | Fonction                |
+| ------- | --------------------------- | ----------------------- |
+| GET     | /api/v1/files               | Liste des fichiers      |
+| POST    | /api/v1/files               | Création d'un fichier   |
+| GET     | /api/v1/files/{id}          | Détails d'un fichier    |
+| PATCH   | /api/v1/files/{id}          | Modification            |
+| DELETE  | /api/v1/files/{id}          | Suppression             |
+| POST    | /api/v1/files/{id}/restore  | Restauration            |
+| POST    | /api/v1/files/{id}/archive  | Archivage               |
+| POST    | /api/v1/files/{id}/download | Téléchargement autorisé |
+| GET     | /api/v1/files/{id}/preview  | Prévisualisation        |
+| GET     | /api/v1/files/{id}/versions | Historique des versions |
+| POST    | /api/v1/files/{id}/versions | Nouvelle version        |
+| POST    | /api/v1/files/{id}/share    | Partage                 |
+| GET     | /api/v1/files/{id}/activity | Historique              |
 
 ## 22.3. API de téléversement
 
-| Méthode | Endpoint | Fonction |
-|---|---|---|
-| POST | /api/v1/uploads | Initialiser un upload |
-| POST | /api/v1/uploads/{id}/chunks | Envoyer un fragment |
-| GET | /api/v1/uploads/{id} | État du transfert |
-| POST | /api/v1/uploads/{id}/complete | Finaliser |
-| DELETE | /api/v1/uploads/{id} | Annuler |
+| Méthode | Endpoint                      | Fonction              |
+| ------- | ----------------------------- | --------------------- |
+| POST    | /api/v1/uploads               | Initialiser un upload |
+| POST    | /api/v1/uploads/{id}/chunks   | Envoyer un fragment   |
+| GET     | /api/v1/uploads/{id}          | État du transfert     |
+| POST    | /api/v1/uploads/{id}/complete | Finaliser             |
+| DELETE  | /api/v1/uploads/{id}          | Annuler               |
 
 ## 22.4. API des dossiers
 
-| Méthode | Endpoint | Fonction |
-|---|---|---|
-| GET | /api/v1/folders | Liste des dossiers |
-| POST | /api/v1/folders | Créer un dossier |
-| GET | /api/v1/folders/{id} | Détails |
-| PATCH | /api/v1/folders/{id} | Modifier |
-| DELETE | /api/v1/folders/{id} | Supprimer |
-| POST | /api/v1/folders/{id}/move | Déplacer |
-| GET | /api/v1/folders/{id}/contents | Contenu |
+| Méthode | Endpoint                      | Fonction           |
+| ------- | ----------------------------- | ------------------ |
+| GET     | /api/v1/folders               | Liste des dossiers |
+| POST    | /api/v1/folders               | Créer un dossier   |
+| GET     | /api/v1/folders/{id}          | Détails            |
+| PATCH   | /api/v1/folders/{id}          | Modifier           |
+| DELETE  | /api/v1/folders/{id}          | Supprimer          |
+| POST    | /api/v1/folders/{id}/move     | Déplacer           |
+| GET     | /api/v1/folders/{id}/contents | Contenu            |
 
 ## 22.5. API de recherche
 
@@ -36800,16 +36877,16 @@ Exemple :
 
 ```json
 {
-  "success": true,
-  "message": "File uploaded successfully.",
-  "data": {
-    "id": "file_uuid",
-    "name": "contract.pdf",
-    "mime_type": "application/pdf",
-    "size": 245760,
-    "status": "pending_scan"
-  },
-  "meta": null
+    "success": true,
+    "message": "File uploaded successfully.",
+    "data": {
+        "id": "file_uuid",
+        "name": "contract.pdf",
+        "mime_type": "application/pdf",
+        "size": 245760,
+        "status": "pending_scan"
+    },
+    "meta": null
 }
 ```
 
@@ -36832,18 +36909,18 @@ Créer une interface documentaire moderne, simple et cohérente avec le design s
 
 ## 23.2. Pages principales
 
-| Page | Fonction |
-|---|---|
-| /files | Bibliothèque documentaire |
-| /files/recent | Documents récents |
-| /files/shared | Documents partagés |
-| /files/favorites | Favoris |
-| /files/trash | Corbeille |
-| /files/archived | Archives |
-| /files/folders/{id} | Contenu d'un dossier |
-| /files/{id} | Détails d'un fichier |
-| /files/{id}/versions | Versions |
-| /settings/storage | Paramètres de stockage |
+| Page                 | Fonction                  |
+| -------------------- | ------------------------- |
+| /files               | Bibliothèque documentaire |
+| /files/recent        | Documents récents         |
+| /files/shared        | Documents partagés        |
+| /files/favorites     | Favoris                   |
+| /files/trash         | Corbeille                 |
+| /files/archived      | Archives                  |
+| /files/folders/{id}  | Contenu d'un dossier      |
+| /files/{id}          | Détails d'un fichier      |
+| /files/{id}/versions | Versions                  |
+| /settings/storage    | Paramètres de stockage    |
 
 Les routes définitives devront respecter l'organisation frontend du document 23.
 
@@ -36852,18 +36929,21 @@ Les routes définitives devront respecter l'organisation frontend du document 23
 La page principale affichera :
 
 **En-tête :**
+
 - Titre Documents.
 - Barre de recherche.
 - Bouton Nouveau dossier.
 - Bouton Importer.
 
 **Statistiques :**
+
 - Nombre de fichiers.
 - Stockage utilisé.
 - Stockage disponible.
 - Documents récents.
 
 **Navigation :**
+
 - Tous les fichiers.
 - Mes fichiers.
 - Partagés.
@@ -36872,6 +36952,7 @@ La page principale affichera :
 - Corbeille.
 
 **Zone principale :**
+
 - Dossiers.
 - Documents.
 - Filtres.
@@ -36995,26 +37076,26 @@ Un document dont les droits ont été révoqués ne devra plus être considéré
 
 Le système documentaire devra être utilisable par l'ensemble des modules.
 
-| Module | Intégration |
-|---|---|
-| Dashboard | Documents récents et statistiques |
-| CRM | Documents clients |
-| Clients | Pièces jointes |
-| Contacts | Documents associés |
-| Projets | Dossiers et livrables |
-| Tâches | Fichiers de travail |
-| Équipes | Documents partagés |
-| Employés | Documents professionnels |
-| Facturation | Factures et justificatifs |
-| Paiements | Justificatifs |
-| Dépenses | Reçus |
-| Contrats | Documents contractuels |
-| Communications | Pièces jointes |
-| Notifications | Liens sécurisés vers les documents |
-| Recherche globale | Résultats documentaires |
-| Audit Trail | Historique documentaire |
-| Administration | Gestion des quotas |
-| Abonnements | Limites de stockage |
+| Module            | Intégration                        |
+| ----------------- | ---------------------------------- |
+| Dashboard         | Documents récents et statistiques  |
+| CRM               | Documents clients                  |
+| Clients           | Pièces jointes                     |
+| Contacts          | Documents associés                 |
+| Projets           | Dossiers et livrables              |
+| Tâches            | Fichiers de travail                |
+| Équipes           | Documents partagés                 |
+| Employés          | Documents professionnels           |
+| Facturation       | Factures et justificatifs          |
+| Paiements         | Justificatifs                      |
+| Dépenses          | Reçus                              |
+| Contrats          | Documents contractuels             |
+| Communications    | Pièces jointes                     |
+| Notifications     | Liens sécurisés vers les documents |
+| Recherche globale | Résultats documentaires            |
+| Audit Trail       | Historique documentaire            |
+| Administration    | Gestion des quotas                 |
+| Abonnements       | Limites de stockage                |
 
 ## 25.1. Règle d'intégration
 
@@ -37174,13 +37255,13 @@ Le stockage devra permettre :
 
 Les objectifs initiaux seront :
 
-| Opération | Objectif |
-|---|---|
-| Affichage de la bibliothèque | Moins de 2 secondes |
-| Consultation des métadonnées | Moins de 1 seconde |
-| Recherche simple | Moins de 2 secondes |
-| Création d'un dossier | Moins de 1 seconde |
-| Génération d'une URL temporaire | Moins de 1 seconde |
+| Opération                       | Objectif            |
+| ------------------------------- | ------------------- |
+| Affichage de la bibliothèque    | Moins de 2 secondes |
+| Consultation des métadonnées    | Moins de 1 seconde  |
+| Recherche simple                | Moins de 2 secondes |
+| Création d'un dossier           | Moins de 1 seconde  |
+| Génération d'une URL temporaire | Moins de 1 seconde  |
 
 Ces objectifs concernent les opérations applicatives dans des conditions normales. Les transferts de fichiers dépendront notamment de la taille et de la connexion Internet.
 
@@ -37225,17 +37306,17 @@ Les procédures de reprise devront être documentées dans le futur document Bac
 
 Le système devra pouvoir déclencher des notifications lorsqu'un événement documentaire important survient.
 
-| Événement | Notification |
-|---|---|
-| Nouveau fichier partagé | Notification utilisateur |
-| Nouveau document dans un projet | Notification équipe concernée |
-| Nouvelle version | Notification abonnés au document |
-| Partage externe | Notification propriétaire |
-| Quota proche de la limite | Notification administrateur |
-| Quota atteint | Notification administrateur |
-| Fichier refusé | Notification utilisateur |
-| Analyse antivirus échouée | Notification administrateur |
-| Document restauré | Notification utilisateur concerné |
+| Événement                       | Notification                      |
+| ------------------------------- | --------------------------------- |
+| Nouveau fichier partagé         | Notification utilisateur          |
+| Nouveau document dans un projet | Notification équipe concernée     |
+| Nouvelle version                | Notification abonnés au document  |
+| Partage externe                 | Notification propriétaire         |
+| Quota proche de la limite       | Notification administrateur       |
+| Quota atteint                   | Notification administrateur       |
+| Fichier refusé                  | Notification utilisateur          |
+| Analyse antivirus échouée       | Notification administrateur       |
+| Document restauré               | Notification utilisateur concerné |
 
 Les notifications devront utiliser le système centralisé défini dans le document 19.
 
@@ -37290,22 +37371,22 @@ Les responsabilités devront être séparées entre :
 
 Le système devra prévoir une gestion uniforme des erreurs.
 
-| Code | Situation |
-|---|---|
-| FILE_NOT_FOUND | Fichier introuvable |
-| FILE_ACCESS_DENIED | Accès refusé |
-| FILE_TOO_LARGE | Fichier trop volumineux |
-| FILE_TYPE_NOT_ALLOWED | Format interdit |
-| STORAGE_QUOTA_EXCEEDED | Quota dépassé |
-| UPLOAD_FAILED | Téléversement échoué |
-| UPLOAD_EXPIRED | Session expirée |
-| FILE_SCAN_FAILED | Analyse antivirus échouée |
-| FILE_QUARANTINED | Fichier en quarantaine |
-| STORAGE_UNAVAILABLE | Stockage indisponible |
-| FILE_VERSION_NOT_FOUND | Version introuvable |
-| FOLDER_NOT_FOUND | Dossier introuvable |
-| INVALID_FILE_OPERATION | Opération invalide |
-| FILE_PROCESSING_FAILED | Traitement échoué |
+| Code                   | Situation                 |
+| ---------------------- | ------------------------- |
+| FILE_NOT_FOUND         | Fichier introuvable       |
+| FILE_ACCESS_DENIED     | Accès refusé              |
+| FILE_TOO_LARGE         | Fichier trop volumineux   |
+| FILE_TYPE_NOT_ALLOWED  | Format interdit           |
+| STORAGE_QUOTA_EXCEEDED | Quota dépassé             |
+| UPLOAD_FAILED          | Téléversement échoué      |
+| UPLOAD_EXPIRED         | Session expirée           |
+| FILE_SCAN_FAILED       | Analyse antivirus échouée |
+| FILE_QUARANTINED       | Fichier en quarantaine    |
+| STORAGE_UNAVAILABLE    | Stockage indisponible     |
+| FILE_VERSION_NOT_FOUND | Version introuvable       |
+| FOLDER_NOT_FOUND       | Dossier introuvable       |
+| INVALID_FILE_OPERATION | Opération invalide        |
+| FILE_PROCESSING_FAILED | Traitement échoué         |
 
 Les messages affichés aux utilisateurs devront être compréhensibles.
 
@@ -37386,33 +37467,33 @@ Ils devront vérifier :
 
 Le système documentaire sera considéré comme fonctionnellement acceptable lorsque les conditions suivantes seront satisfaites.
 
-| N° | Critère | Résultat attendu |
-|---|---|---|
-| 1 | Upload | Ajouter des fichiers |
-| 2 | Multi-upload | Ajouter plusieurs fichiers |
-| 3 | Download | Télécharger les fichiers autorisés |
-| 4 | Bibliothèque | Consulter les documents |
-| 5 | Dossiers | Créer et organiser des dossiers |
-| 6 | Pièces jointes | Associer des fichiers aux modules |
-| 7 | Versions | Conserver plusieurs versions |
-| 8 | Preview | Prévisualiser les formats compatibles |
-| 9 | Permissions | Contrôler les accès |
-| 10 | Cloud | Utiliser plusieurs fournisseurs compatibles |
-| 11 | Quotas | Contrôler la consommation |
-| 12 | Optimisation | Optimiser les médias |
-| 13 | Antivirus | Analyser les fichiers |
-| 14 | Corbeille | Supprimer et restaurer |
-| 15 | Archivage | Archiver les documents |
-| 16 | Recherche | Retrouver les fichiers |
-| 17 | API | Exposer les opérations nécessaires |
-| 18 | PWA | Fournir une interface responsive |
-| 19 | Multi-tenant | Isoler les entreprises |
-| 20 | Audit | Tracer les opérations |
-| 21 | Notifications | Informer les utilisateurs |
-| 22 | Administration | Configurer le système |
-| 23 | Performance | Respecter les objectifs définis |
-| 24 | Sauvegardes | Récupérer les documents |
-| 25 | Tests | Valider le fonctionnement global |
+| N°  | Critère        | Résultat attendu                            |
+| --- | -------------- | ------------------------------------------- |
+| 1   | Upload         | Ajouter des fichiers                        |
+| 2   | Multi-upload   | Ajouter plusieurs fichiers                  |
+| 3   | Download       | Télécharger les fichiers autorisés          |
+| 4   | Bibliothèque   | Consulter les documents                     |
+| 5   | Dossiers       | Créer et organiser des dossiers             |
+| 6   | Pièces jointes | Associer des fichiers aux modules           |
+| 7   | Versions       | Conserver plusieurs versions                |
+| 8   | Preview        | Prévisualiser les formats compatibles       |
+| 9   | Permissions    | Contrôler les accès                         |
+| 10  | Cloud          | Utiliser plusieurs fournisseurs compatibles |
+| 11  | Quotas         | Contrôler la consommation                   |
+| 12  | Optimisation   | Optimiser les médias                        |
+| 13  | Antivirus      | Analyser les fichiers                       |
+| 14  | Corbeille      | Supprimer et restaurer                      |
+| 15  | Archivage      | Archiver les documents                      |
+| 16  | Recherche      | Retrouver les fichiers                      |
+| 17  | API            | Exposer les opérations nécessaires          |
+| 18  | PWA            | Fournir une interface responsive            |
+| 19  | Multi-tenant   | Isoler les entreprises                      |
+| 20  | Audit          | Tracer les opérations                       |
+| 21  | Notifications  | Informer les utilisateurs                   |
+| 22  | Administration | Configurer le système                       |
+| 23  | Performance    | Respecter les objectifs définis             |
+| 24  | Sauvegardes    | Récupérer les documents                     |
+| 25  | Tests          | Valider le fonctionnement global            |
 
 ---
 
@@ -37420,22 +37501,22 @@ Le système documentaire sera considéré comme fonctionnellement acceptable lor
 
 Voici les composants techniques que nous recommandons pour l'implémentation de ce système.
 
-| Composant | Technologie envisagée |
-|---|---|
-| Backend | Laravel |
-| Frontend | PWA |
-| Base de données | PostgreSQL ou MySQL |
-| Stockage | Amazon S3 / Cloudflare R2 |
-| Abstraction stockage | Laravel Filesystem |
-| Traitements asynchrones | Laravel Queues |
-| Gestion des queues | Redis |
-| Antivirus | ClamAV |
-| Cache | Redis |
-| Génération PDF | Outils de conversion isolés |
-| Optimisation images | Intervention Image |
-| Recherche | Laravel Scout et moteur compatible |
-| Authentification | Architecture définie dans le document 20 |
-| API | REST API |
+| Composant               | Technologie envisagée                    |
+| ----------------------- | ---------------------------------------- |
+| Backend                 | Laravel                                  |
+| Frontend                | PWA                                      |
+| Base de données         | PostgreSQL ou MySQL                      |
+| Stockage                | Amazon S3 / Cloudflare R2                |
+| Abstraction stockage    | Laravel Filesystem                       |
+| Traitements asynchrones | Laravel Queues                           |
+| Gestion des queues      | Redis                                    |
+| Antivirus               | ClamAV                                   |
+| Cache                   | Redis                                    |
+| Génération PDF          | Outils de conversion isolés              |
+| Optimisation images     | Intervention Image                       |
+| Recherche               | Laravel Scout et moteur compatible       |
+| Authentification        | Architecture définie dans le document 20 |
+| API                     | REST API                                 |
 
 Ces technologies constituent des recommandations d'implémentation. Leur choix définitif devra être validé avec les documents d'architecture technique, de sécurité et de base de données.
 
@@ -37445,28 +37526,28 @@ Ces technologies constituent des recommandations d'implémentation. Leur choix d
 
 Pour faciliter le développement futur, le système devra être construit progressivement.
 
-| Phase | Module | Priorité |
-|---|---|---|
-| 1 | Architecture documentaire | Critique |
-| 2 | Base de données | Critique |
-| 3 | Stockage et abstraction | Critique |
-| 4 | Upload et download | Critique |
-| 5 | Gestion des dossiers | Haute |
-| 6 | Bibliothèque documentaire | Haute |
-| 7 | Permissions | Critique |
-| 8 | Multi-tenant | Critique |
-| 9 | Pièces jointes | Haute |
-| 10 | Gestion des versions | Haute |
-| 11 | Prévisualisation | Haute |
-| 12 | Quotas | Haute |
-| 13 | Antivirus | Critique |
-| 14 | Optimisation | Moyenne |
-| 15 | Recherche | Haute |
-| 16 | Corbeille et archivage | Haute |
-| 17 | Audit | Haute |
-| 18 | Notifications | Moyenne |
-| 19 | Administration | Haute |
-| 20 | Tests et validation | Critique |
+| Phase | Module                    | Priorité |
+| ----- | ------------------------- | -------- |
+| 1     | Architecture documentaire | Critique |
+| 2     | Base de données           | Critique |
+| 3     | Stockage et abstraction   | Critique |
+| 4     | Upload et download        | Critique |
+| 5     | Gestion des dossiers      | Haute    |
+| 6     | Bibliothèque documentaire | Haute    |
+| 7     | Permissions               | Critique |
+| 8     | Multi-tenant              | Critique |
+| 9     | Pièces jointes            | Haute    |
+| 10    | Gestion des versions      | Haute    |
+| 11    | Prévisualisation          | Haute    |
+| 12    | Quotas                    | Haute    |
+| 13    | Antivirus                 | Critique |
+| 14    | Optimisation              | Moyenne  |
+| 15    | Recherche                 | Haute    |
+| 16    | Corbeille et archivage    | Haute    |
+| 17    | Audit                     | Haute    |
+| 18    | Notifications             | Moyenne  |
+| 19    | Administration            | Haute    |
+| 20    | Tests et validation       | Critique |
 
 L'ordre exact pourra être ajusté selon les dépendances techniques découvertes pendant la préparation du développement.
 
@@ -37524,20 +37605,20 @@ Le système devra également garantir la sécurité, la traçabilité et l'inté
 
 Ce document devra rester cohérent avec les références suivantes :
 
-| Document | Dépendance |
-|---|---|
-| 07 — Technical Architecture | Architecture générale |
-| 18 — Onboarding & Company Registration | Création des entreprises |
-| 19 — Notification System | Notifications documentaires |
-| 20 — Security & Access Control | Permissions et sécurité |
-| 21 — Database & Data Model | Structures relationnelles |
-| 22 — API Architecture | Endpoints documentaires |
-| 23 — Frontend Architecture | Interface documentaire |
-| 24 — Administration & Configuration | Paramètres |
-| 25 — Search & Filtering | Recherche globale |
-| 26 — Activity Log & Audit Trail | Traçabilité |
-| 28 — Import & Export | Échanges de fichiers |
-| 33 — Backup & Disaster Recovery | Sauvegardes et récupération |
+| Document                               | Dépendance                  |
+| -------------------------------------- | --------------------------- |
+| 07 — Technical Architecture            | Architecture générale       |
+| 18 — Onboarding & Company Registration | Création des entreprises    |
+| 19 — Notification System               | Notifications documentaires |
+| 20 — Security & Access Control         | Permissions et sécurité     |
+| 21 — Database & Data Model             | Structures relationnelles   |
+| 22 — API Architecture                  | Endpoints documentaires     |
+| 23 — Frontend Architecture             | Interface documentaire      |
+| 24 — Administration & Configuration    | Paramètres                  |
+| 25 — Search & Filtering                | Recherche globale           |
+| 26 — Activity Log & Audit Trail        | Traçabilité                 |
+| 28 — Import & Export                   | Échanges de fichiers        |
+| 33 — Backup & Disaster Recovery        | Sauvegardes et récupération |
 
 Les références 28 et 33 correspondent à la suite prévisionnelle de notre documentation.
 
@@ -37652,8 +37733,6 @@ Il couvrira notamment :
 
 **Nous continuerons avec le même niveau d'exigence : aucune fonctionnalité métier importante ne devra être oubliée, et chaque document devra être cohérent avec les précédents.**
 
-
-
 Nous passons donc au **document 28 de référence de ServiceFlow**.
 
 L'objectif est de définir un système complet, sécurisé, évolutif et cohérent d'importation, d'exportation et de transfert des données, parfaitement intégré à l'architecture **PWA + Laravel + base de données multi-tenant**.
@@ -37722,6 +37801,7 @@ Chaque opération doit être enregistrée dans l'historique.
 ### 2.4 Transparence
 
 L'utilisateur doit connaître :
+
 - Les données à importer.
 - Les données qui seront exportées.
 - Les erreurs détectées.
@@ -37746,22 +37826,22 @@ L'architecture doit permettre d'ajouter de nouveaux formats, modules et connecte
 
 Le système sera organisé autour de plusieurs composants.
 
-| Composant | Responsabilité |
-|---|---|
-| Import Manager | Gestion des importations |
-| Export Manager | Gestion des exportations |
-| File Parser | Lecture des fichiers |
-| Data Validator | Validation des données |
-| Field Mapper | Correspondance des colonnes |
-| Duplicate Detector | Détection des doublons |
-| Conflict Resolver | Résolution des conflits |
-| Import Processor | Traitement des importations |
-| Export Processor | Génération des exportations |
-| Transfer Manager | Gestion des transferts |
-| Job Manager | Gestion des traitements asynchrones |
-| History Manager | Historique des opérations |
-| Security Manager | Contrôle des accès |
-| Notification Manager | Notifications des résultats |
+| Composant            | Responsabilité                      |
+| -------------------- | ----------------------------------- |
+| Import Manager       | Gestion des importations            |
+| Export Manager       | Gestion des exportations            |
+| File Parser          | Lecture des fichiers                |
+| Data Validator       | Validation des données              |
+| Field Mapper         | Correspondance des colonnes         |
+| Duplicate Detector   | Détection des doublons              |
+| Conflict Resolver    | Résolution des conflits             |
+| Import Processor     | Traitement des importations         |
+| Export Processor     | Génération des exportations         |
+| Transfer Manager     | Gestion des transferts              |
+| Job Manager          | Gestion des traitements asynchrones |
+| History Manager      | Historique des opérations           |
+| Security Manager     | Contrôle des accès                  |
+| Notification Manager | Notifications des résultats         |
 
 ### 3.1 Architecture technique
 
@@ -37992,6 +38072,7 @@ Le système pourra importer :
 - Autres formats explicitement pris en charge.
 
 Les fichiers pourront être associés à :
+
 - Un client.
 - Un contact.
 - Un projet.
@@ -38088,12 +38169,12 @@ Le système analyse automatiquement le fichier.
 
 L'interface affiche :
 
-| Colonne du fichier | Champ ServiceFlow | Correspondance |
-|---|---|---|
-| company_name | Nom du client | Automatique |
-| email | Adresse électronique | Automatique |
-| phone_number | Téléphone | Automatique |
-| location | Adresse | Manuelle |
+| Colonne du fichier | Champ ServiceFlow    | Correspondance |
+| ------------------ | -------------------- | -------------- |
+| company_name       | Nom du client        | Automatique    |
+| email              | Adresse électronique | Automatique    |
+| phone_number       | Téléphone            | Automatique    |
+| location           | Adresse              | Manuelle       |
 
 L'utilisateur peut modifier les correspondances.
 
@@ -38167,6 +38248,7 @@ La validation devra être réalisée à plusieurs niveaux.
 ## 8.1 Validation structurelle
 
 Vérification :
+
 - Du format.
 - Des colonnes.
 - Des types.
@@ -38548,23 +38630,23 @@ Un rapport devra indiquer :
 
 Le système devra distinguer plusieurs catégories d'erreurs.
 
-| Code | Description |
-|---|---|
-| INVALID_FILE | Fichier invalide |
-| UNSUPPORTED_FORMAT | Format non pris en charge |
-| INVALID_ENCODING | Encodage incorrect |
-| INVALID_STRUCTURE | Structure incorrecte |
+| Code                   | Description                |
+| ---------------------- | -------------------------- |
+| INVALID_FILE           | Fichier invalide           |
+| UNSUPPORTED_FORMAT     | Format non pris en charge  |
+| INVALID_ENCODING       | Encodage incorrect         |
+| INVALID_STRUCTURE      | Structure incorrecte       |
 | MISSING_REQUIRED_FIELD | Champ obligatoire manquant |
-| INVALID_DATA_TYPE | Type de données invalide |
-| INVALID_RELATION | Relation incorrecte |
-| DUPLICATE_RECORD | Doublon détecté |
-| DATA_CONFLICT | Conflit détecté |
-| PERMISSION_DENIED | Permission insuffisante |
-| TENANT_MISMATCH | Organisation incorrecte |
-| FILE_TOO_LARGE | Fichier trop volumineux |
-| PROCESSING_FAILED | Échec du traitement |
-| EXPORT_FAILED | Échec de l'exportation |
-| TIMEOUT | Délai dépassé |
+| INVALID_DATA_TYPE      | Type de données invalide   |
+| INVALID_RELATION       | Relation incorrecte        |
+| DUPLICATE_RECORD       | Doublon détecté            |
+| DATA_CONFLICT          | Conflit détecté            |
+| PERMISSION_DENIED      | Permission insuffisante    |
+| TENANT_MISMATCH        | Organisation incorrecte    |
+| FILE_TOO_LARGE         | Fichier trop volumineux    |
+| PROCESSING_FAILED      | Échec du traitement        |
+| EXPORT_FAILED          | Échec de l'exportation     |
+| TIMEOUT                | Délai dépassé              |
 
 Chaque erreur devra contenir :
 
@@ -38812,53 +38894,53 @@ Préfixe proposé :
 
 ### 22.1 Importations
 
-| Méthode | Endpoint | Fonction |
-|---|---|---|
-| POST | /imports | Créer une importation |
-| POST | /imports/upload | Téléverser un fichier |
-| GET | /imports | Liste des importations |
-| GET | /imports/{id} | Détails |
-| POST | /imports/{id}/analyze | Analyser |
-| POST | /imports/{id}/mapping | Configurer les champs |
-| POST | /imports/{id}/validate | Valider |
-| GET | /imports/{id}/preview | Prévisualiser |
-| POST | /imports/{id}/execute | Exécuter |
-| POST | /imports/{id}/cancel | Annuler |
-| POST | /imports/{id}/retry | Relancer si autorisé |
-| GET | /imports/{id}/report | Rapport |
+| Méthode | Endpoint               | Fonction               |
+| ------- | ---------------------- | ---------------------- |
+| POST    | /imports               | Créer une importation  |
+| POST    | /imports/upload        | Téléverser un fichier  |
+| GET     | /imports               | Liste des importations |
+| GET     | /imports/{id}          | Détails                |
+| POST    | /imports/{id}/analyze  | Analyser               |
+| POST    | /imports/{id}/mapping  | Configurer les champs  |
+| POST    | /imports/{id}/validate | Valider                |
+| GET     | /imports/{id}/preview  | Prévisualiser          |
+| POST    | /imports/{id}/execute  | Exécuter               |
+| POST    | /imports/{id}/cancel   | Annuler                |
+| POST    | /imports/{id}/retry    | Relancer si autorisé   |
+| GET     | /imports/{id}/report   | Rapport                |
 
 ### 22.2 Exportations
 
-| Méthode | Endpoint | Fonction |
-|---|---|---|
-| POST | /exports | Créer une exportation |
-| GET | /exports | Liste |
-| GET | /exports/{id} | Détails |
-| POST | /exports/{id}/execute | Exécuter |
-| GET | /exports/{id}/status | Statut |
-| GET | /exports/{id}/download | Télécharger |
-| POST | /exports/{id}/cancel | Annuler |
+| Méthode | Endpoint               | Fonction              |
+| ------- | ---------------------- | --------------------- |
+| POST    | /exports               | Créer une exportation |
+| GET     | /exports               | Liste                 |
+| GET     | /exports/{id}          | Détails               |
+| POST    | /exports/{id}/execute  | Exécuter              |
+| GET     | /exports/{id}/status   | Statut                |
+| GET     | /exports/{id}/download | Télécharger           |
+| POST    | /exports/{id}/cancel   | Annuler               |
 
 ### 22.3 Modèles
 
-| Méthode | Endpoint | Fonction |
-|---|---|---|
-| GET | /templates | Liste |
-| POST | /templates | Créer |
-| GET | /templates/{id} | Détails |
-| PUT | /templates/{id} | Modifier |
-| DELETE | /templates/{id} | Supprimer |
+| Méthode | Endpoint        | Fonction  |
+| ------- | --------------- | --------- |
+| GET     | /templates      | Liste     |
+| POST    | /templates      | Créer     |
+| GET     | /templates/{id} | Détails   |
+| PUT     | /templates/{id} | Modifier  |
+| DELETE  | /templates/{id} | Supprimer |
 
 ### 22.4 Transferts
 
-| Méthode | Endpoint | Fonction |
-|---|---|---|
-| POST | /transfers | Créer un transfert |
-| GET | /transfers | Historique |
-| GET | /transfers/{id} | Détails |
-| POST | /transfers/{id}/validate | Valider |
-| POST | /transfers/{id}/execute | Exécuter |
-| POST | /transfers/{id}/cancel | Annuler |
+| Méthode | Endpoint                 | Fonction           |
+| ------- | ------------------------ | ------------------ |
+| POST    | /transfers               | Créer un transfert |
+| GET     | /transfers               | Historique         |
+| GET     | /transfers/{id}          | Détails            |
+| POST    | /transfers/{id}/validate | Valider            |
+| POST    | /transfers/{id}/execute  | Exécuter           |
+| POST    | /transfers/{id}/cancel   | Annuler            |
 
 Tous les endpoints devront être protégés par authentification, autorisation, validation des entrées et contrôle du tenant.
 
@@ -38870,23 +38952,23 @@ Les permissions devront être intégrées au système RBAC du document 20.
 
 Permissions proposées :
 
-| Permission | Fonction |
-|---|---|
-| import.view | Consulter les importations |
-| import.create | Créer une importation |
-| import.execute | Exécuter une importation |
-| import.cancel | Annuler une importation |
-| import.retry | Relancer une importation |
-| import.manage | Administrer les importations |
-| export.view | Consulter les exportations |
-| export.create | Créer une exportation |
-| export.download | Télécharger |
-| export.manage | Administrer les exportations |
-| transfer.view | Consulter les transferts |
-| transfer.create | Créer un transfert |
-| transfer.approve | Approuver un transfert |
-| transfer.execute | Exécuter un transfert |
-| transfer.manage | Administrer les transferts |
+| Permission            | Fonction                                                                  |
+| --------------------- | ------------------------------------------------------------------------- |
+| import.view           | Consulter les importations                                                |
+| import.create         | Créer une importation                                                     |
+| import.execute        | Exécuter une importation                                                  |
+| import.cancel         | Annuler une importation                                                   |
+| import.retry          | Relancer une importation                                                  |
+| import.manage         | Administrer les importations                                              |
+| export.view           | Consulter les exportations                                                |
+| export.create         | Créer une exportation                                                     |
+| export.download       | Télécharger                                                               |
+| export.manage         | Administrer les exportations                                              |
+| transfer.view         | Consulter les transferts                                                  |
+| transfer.create       | Créer un transfert                                                        |
+| transfer.approve      | Approuver un transfert                                                    |
+| transfer.execute      | Exécuter un transfert                                                     |
+| transfer.manage       | Administrer les transferts                                                |
 | transfer.cross_tenant | Autoriser un transfert inter-organisationnel selon les règles de sécurité |
 
 Les permissions devront également tenir compte de l'accès aux modules et aux champs sensibles.
@@ -39043,30 +39125,30 @@ Le présent document propose les tables supplémentaires suivantes.
 
 ## 29.1 import_jobs
 
-| Colonne | Type indicatif |
-|---|---|
-| id | BIGINT |
-| uuid | UUID |
-| tenant_id | BIGINT |
-| user_id | BIGINT |
-| module | VARCHAR |
-| file_id | BIGINT |
-| original_filename | VARCHAR |
-| file_format | VARCHAR |
-| status | VARCHAR |
-| total_rows | BIGINT |
-| valid_rows | BIGINT |
-| invalid_rows | BIGINT |
-| duplicate_rows | BIGINT |
-| processed_rows | BIGINT |
-| created_count | BIGINT |
-| updated_count | BIGINT |
-| skipped_count | BIGINT |
-| error_count | BIGINT |
-| started_at | TIMESTAMP |
-| completed_at | TIMESTAMP |
-| created_at | TIMESTAMP |
-| updated_at | TIMESTAMP |
+| Colonne           | Type indicatif |
+| ----------------- | -------------- |
+| id                | BIGINT         |
+| uuid              | UUID           |
+| tenant_id         | BIGINT         |
+| user_id           | BIGINT         |
+| module            | VARCHAR        |
+| file_id           | BIGINT         |
+| original_filename | VARCHAR        |
+| file_format       | VARCHAR        |
+| status            | VARCHAR        |
+| total_rows        | BIGINT         |
+| valid_rows        | BIGINT         |
+| invalid_rows      | BIGINT         |
+| duplicate_rows    | BIGINT         |
+| processed_rows    | BIGINT         |
+| created_count     | BIGINT         |
+| updated_count     | BIGINT         |
+| skipped_count     | BIGINT         |
+| error_count       | BIGINT         |
+| started_at        | TIMESTAMP      |
+| completed_at      | TIMESTAMP      |
+| created_at        | TIMESTAMP      |
+| updated_at        | TIMESTAMP      |
 
 ## 29.2 import_mappings
 
@@ -39265,13 +39347,13 @@ Le système devra intégrer un moteur de transformation des valeurs importées.
 
 Exemples :
 
-| Donnée source | Transformation | Résultat |
-|---|---|---|
-| france | Normalisation du pays | France |
-| TRUE | Conversion booléenne | true |
-| 1500,50 | Conversion numérique | 1500.50 |
-| 11/12/2026 | Conversion de date | Date normalisée selon le format choisi |
-| completed | Correspondance de statut | Statut ServiceFlow correspondant |
+| Donnée source | Transformation           | Résultat                               |
+| ------------- | ------------------------ | -------------------------------------- |
+| france        | Normalisation du pays    | France                                 |
+| TRUE          | Conversion booléenne     | true                                   |
+| 1500,50       | Conversion numérique     | 1500.50                                |
+| 11/12/2026    | Conversion de date       | Date normalisée selon le format choisi |
+| completed     | Correspondance de statut | Statut ServiceFlow correspondant       |
 
 Transformations autorisées :
 
@@ -39325,6 +39407,7 @@ L'utilisateur pourra importer plusieurs modules dans une même opération de mig
 Exemple :
 
 Un dossier contenant :
+
 - clients.csv ;
 - contacts.csv ;
 - projets.csv ;
@@ -39463,15 +39546,15 @@ Le système devra être conçu pour gérer des volumes importants.
 
 Les objectifs suivants constituent des cibles initiales à valider pendant les tests :
 
-| Opération | Objectif |
-|---|---|
-| Création d'une opération | Moins de 2 secondes |
-| Analyse d'un petit CSV | Moins de 10 secondes |
-| Prévisualisation | Moins de 3 secondes |
-| Affichage de l'historique | Moins de 3 secondes |
-| Mise à jour de progression | Moins de 5 secondes |
-| Téléchargement | Selon taille et connexion |
-| Importation massive | Traitement asynchrone |
+| Opération                  | Objectif                  |
+| -------------------------- | ------------------------- |
+| Création d'une opération   | Moins de 2 secondes       |
+| Analyse d'un petit CSV     | Moins de 10 secondes      |
+| Prévisualisation           | Moins de 3 secondes       |
+| Affichage de l'historique  | Moins de 3 secondes       |
+| Mise à jour de progression | Moins de 5 secondes       |
+| Téléchargement             | Selon taille et connexion |
+| Importation massive        | Traitement asynchrone     |
 
 Ces objectifs devront être mesurés sur une infrastructure représentative de la production.
 
@@ -39572,43 +39655,43 @@ Les règles suivantes devront être respectées dans toute l'application.
 
 Le système sera considéré comme fonctionnel lorsque les conditions suivantes seront satisfaites.
 
-| ID | Critère |
-|---|---|
-| AC-01 | Importation des clients fonctionnelle |
-| AC-02 | Importation des contacts fonctionnelle |
-| AC-03 | Importation des utilisateurs sécurisée |
-| AC-04 | Importation des projets fonctionnelle |
-| AC-05 | Importation des tâches fonctionnelle |
+| ID    | Critère                                            |
+| ----- | -------------------------------------------------- |
+| AC-01 | Importation des clients fonctionnelle              |
+| AC-02 | Importation des contacts fonctionnelle             |
+| AC-03 | Importation des utilisateurs sécurisée             |
+| AC-04 | Importation des projets fonctionnelle              |
+| AC-05 | Importation des tâches fonctionnelle               |
 | AC-06 | Importation des produits et services fonctionnelle |
-| AC-07 | Importation des factures sécurisée |
-| AC-08 | Importation des dépenses fonctionnelle |
-| AC-09 | Importation des fichiers intégrée au document 27 |
-| AC-10 | CSV pris en charge |
-| AC-11 | Excel pris en charge |
-| AC-12 | JSON pris en charge |
-| AC-13 | Correspondance des champs opérationnelle |
-| AC-14 | Prévisualisation fonctionnelle |
-| AC-15 | Validation des données opérationnelle |
-| AC-16 | Détection des doublons opérationnelle |
-| AC-17 | Gestion des conflits opérationnelle |
-| AC-18 | Importation massive opérationnelle |
-| AC-19 | Exportation CSV opérationnelle |
-| AC-20 | Exportation Excel opérationnelle |
-| AC-21 | Exportation PDF opérationnelle |
-| AC-22 | Exportation JSON opérationnelle |
-| AC-23 | Exportation personnalisée disponible |
-| AC-24 | Historique des importations disponible |
-| AC-25 | Historique des exportations disponible |
-| AC-26 | Gestion des erreurs disponible |
-| AC-27 | Traitements asynchrones fonctionnels |
-| AC-28 | Notifications opérationnelles |
-| AC-29 | Permissions intégrées au RBAC |
-| AC-30 | Isolation multi-tenant vérifiée |
-| AC-31 | Téléchargements sécurisés |
-| AC-32 | Gestion des quotas disponible |
-| AC-33 | Sauvegarde et récupération contrôlées |
-| AC-34 | Migration complète documentée |
-| AC-35 | Journalisation intégrée au système d'audit |
+| AC-07 | Importation des factures sécurisée                 |
+| AC-08 | Importation des dépenses fonctionnelle             |
+| AC-09 | Importation des fichiers intégrée au document 27   |
+| AC-10 | CSV pris en charge                                 |
+| AC-11 | Excel pris en charge                               |
+| AC-12 | JSON pris en charge                                |
+| AC-13 | Correspondance des champs opérationnelle           |
+| AC-14 | Prévisualisation fonctionnelle                     |
+| AC-15 | Validation des données opérationnelle              |
+| AC-16 | Détection des doublons opérationnelle              |
+| AC-17 | Gestion des conflits opérationnelle                |
+| AC-18 | Importation massive opérationnelle                 |
+| AC-19 | Exportation CSV opérationnelle                     |
+| AC-20 | Exportation Excel opérationnelle                   |
+| AC-21 | Exportation PDF opérationnelle                     |
+| AC-22 | Exportation JSON opérationnelle                    |
+| AC-23 | Exportation personnalisée disponible               |
+| AC-24 | Historique des importations disponible             |
+| AC-25 | Historique des exportations disponible             |
+| AC-26 | Gestion des erreurs disponible                     |
+| AC-27 | Traitements asynchrones fonctionnels               |
+| AC-28 | Notifications opérationnelles                      |
+| AC-29 | Permissions intégrées au RBAC                      |
+| AC-30 | Isolation multi-tenant vérifiée                    |
+| AC-31 | Téléchargements sécurisés                          |
+| AC-32 | Gestion des quotas disponible                      |
+| AC-33 | Sauvegarde et récupération contrôlées              |
+| AC-34 | Migration complète documentée                      |
+| AC-35 | Journalisation intégrée au système d'audit         |
 
 # 39. DÉPENDANCES AVEC LES AUTRES DOCUMENTS SERVICEFLOW
 
@@ -39616,23 +39699,23 @@ Le document 28 ne fonctionne pas indépendamment.
 
 Il doit respecter les spécifications des autres modules.
 
-| Document | Dépendance |
-|---|---|
-| 01 — Product Vision | Vision générale |
-| 02 — Business Requirements | Exigences métier |
-| 03 — Functional Specifications | Fonctionnalités générales |
-| 04 — User Roles | Rôles |
-| 05 — Permissions | Autorisations |
-| 07 — Technical Architecture | Architecture technique |
+| Document                                 | Dépendance                 |
+| ---------------------------------------- | -------------------------- |
+| 01 — Product Vision                      | Vision générale            |
+| 02 — Business Requirements               | Exigences métier           |
+| 03 — Functional Specifications           | Fonctionnalités générales  |
+| 04 — User Roles                          | Rôles                      |
+| 05 — Permissions                         | Autorisations              |
+| 07 — Technical Architecture              | Architecture technique     |
 | 18 — Onboarding and Company Registration | Création des organisations |
-| 20 — Security and Access Control | Sécurité et RBAC |
-| 21 — Database and Data Model | Structure des données |
-| 22 — API Architecture | Endpoints |
-| 23 — Frontend Architecture | Interface PWA |
-| 24 — Administration Settings | Configuration |
-| 25 — Global Search | Recherche et filtres |
-| 26 — Activity Log and Audit Trail | Traçabilité |
-| 27 — File Storage and Media Library | Gestion des fichiers |
+| 20 — Security and Access Control         | Sécurité et RBAC           |
+| 21 — Database and Data Model             | Structure des données      |
+| 22 — API Architecture                    | Endpoints                  |
+| 23 — Frontend Architecture               | Interface PWA              |
+| 24 — Administration Settings             | Configuration              |
+| 25 — Global Search                       | Recherche et filtres       |
+| 26 — Activity Log and Audit Trail        | Traçabilité                |
+| 27 — File Storage and Media Library      | Gestion des fichiers       |
 
 En cas de conflit entre les spécifications, les règles de sécurité, d'intégrité des données et les règles métier propres aux modules devront prévaloir.
 
@@ -39677,32 +39760,32 @@ L'intelligence artificielle ne devra jamais modifier automatiquement des donnée
 
 Les décisions suivantes constituent la base de référence pour le développement.
 
-| Élément | Décision |
-|---|---|
-| Backend | Laravel |
-| Frontend | PWA |
-| Architecture | Modulaire |
-| Base de données | MySQL ou PostgreSQL |
-| Multi-tenant | Obligatoire |
-| Traitements asynchrones | Laravel Queues |
-| Cache et files | Redis lorsque nécessaire |
-| Import CSV | Obligatoire |
-| Import Excel | Obligatoire |
-| Import JSON | Obligatoire |
-| Export CSV | Obligatoire |
-| Export Excel | Obligatoire |
-| Export PDF | Obligatoire |
-| Export JSON | Obligatoire |
-| Validation | Multi-niveaux |
-| Détection doublons | Obligatoire |
-| Gestion conflits | Obligatoire |
-| Historique | Obligatoire |
-| Audit | Obligatoire |
-| Permissions | RBAC |
-| Stockage fichiers | Intégration document 27 |
-| Notifications | Intégration système central |
-| Migration complète | Prévue |
-| Connecteurs externes | Évolutivité prévue |
+| Élément                 | Décision                    |
+| ----------------------- | --------------------------- |
+| Backend                 | Laravel                     |
+| Frontend                | PWA                         |
+| Architecture            | Modulaire                   |
+| Base de données         | MySQL ou PostgreSQL         |
+| Multi-tenant            | Obligatoire                 |
+| Traitements asynchrones | Laravel Queues              |
+| Cache et files          | Redis lorsque nécessaire    |
+| Import CSV              | Obligatoire                 |
+| Import Excel            | Obligatoire                 |
+| Import JSON             | Obligatoire                 |
+| Export CSV              | Obligatoire                 |
+| Export Excel            | Obligatoire                 |
+| Export PDF              | Obligatoire                 |
+| Export JSON             | Obligatoire                 |
+| Validation              | Multi-niveaux               |
+| Détection doublons      | Obligatoire                 |
+| Gestion conflits        | Obligatoire                 |
+| Historique              | Obligatoire                 |
+| Audit                   | Obligatoire                 |
+| Permissions             | RBAC                        |
+| Stockage fichiers       | Intégration document 27     |
+| Notifications           | Intégration système central |
+| Migration complète      | Prévue                      |
+| Connecteurs externes    | Évolutivité prévue          |
 
 ---
 
@@ -39778,7 +39861,6 @@ Il couvrira notamment :
 32. Architecture multi-tenant.
 
 **Nous poursuivrons avec le même niveau d'exigence afin de construire une documentation de référence cohérente pour l'ensemble de ServiceFlow.**
-
 
 Nous passons officiellement au **document 29 de la documentation technique et fonctionnelle de ServiceFlow**.
 
@@ -40480,15 +40562,15 @@ L'utilisateur pourra choisir les notifications qu'il souhaite recevoir pour :
 
 Exemple :
 
-| Catégorie | Interne | Push | E-mail | SMS |
-|---|---|---|---|---|
-| Clients | Oui | Oui | Oui | Non |
-| Projets | Oui | Oui | Non | Non |
-| Tâches | Oui | Oui | Oui | Non |
-| Factures | Oui | Oui | Oui | Oui |
-| Paiements | Oui | Oui | Oui | Selon règle |
-| Dépenses | Oui | Non | Oui | Non |
-| Administration | Oui | Oui | Oui | Selon règle |
+| Catégorie      | Interne | Push | E-mail | SMS         |
+| -------------- | ------- | ---- | ------ | ----------- |
+| Clients        | Oui     | Oui  | Oui    | Non         |
+| Projets        | Oui     | Oui  | Non    | Non         |
+| Tâches         | Oui     | Oui  | Oui    | Non         |
+| Factures       | Oui     | Oui  | Oui    | Oui         |
+| Paiements      | Oui     | Oui  | Oui    | Selon règle |
+| Dépenses       | Oui     | Non  | Oui    | Non         |
+| Administration | Oui     | Oui  | Oui    | Selon règle |
 
 Cette configuration constitue un exemple initial. Chaque utilisateur pourra adapter les préférences autorisées.
 
@@ -40626,16 +40708,16 @@ Chaque événement devra être associé à une configuration de déclenchement.
 
 Exemple :
 
-| Événement | Destinataire | Canal |
-|---|---|---|
-| Nouvelle tâche | Responsable | Interne, Push |
-| Tâche en retard | Responsable | Interne, E-mail |
-| Nouveau projet | Membres | Interne, Push |
-| Facture envoyée | Destinataire autorisé | E-mail |
-| Paiement reçu | Administrateur financier | Interne, E-mail |
-| Dépense à valider | Validateur | Interne, Push |
-| Invitation utilisateur | Utilisateur invité | E-mail |
-| Incident système | Administrateurs concernés | Interne, E-mail |
+| Événement              | Destinataire              | Canal           |
+| ---------------------- | ------------------------- | --------------- |
+| Nouvelle tâche         | Responsable               | Interne, Push   |
+| Tâche en retard        | Responsable               | Interne, E-mail |
+| Nouveau projet         | Membres                   | Interne, Push   |
+| Facture envoyée        | Destinataire autorisé     | E-mail          |
+| Paiement reçu          | Administrateur financier  | Interne, E-mail |
+| Dépense à valider      | Validateur                | Interne, Push   |
+| Invitation utilisateur | Utilisateur invité        | E-mail          |
+| Incident système       | Administrateurs concernés | Interne, E-mail |
 
 Les règles seront configurables sans nécessiter de modification du code pour les scénarios standards.
 
@@ -41416,26 +41498,26 @@ Ces fonctionnalités ne seront pas obligatoirement incluses dans la première ve
 
 Les décisions suivantes sont retenues pour ServiceFlow :
 
-| Élément | Décision |
-|---|---|
-| Backend | Laravel |
-| Frontend | PWA |
-| Communication | API REST |
-| Notifications internes | Laravel Notifications + stockage métier |
-| Temps réel | Laravel Broadcasting |
-| WebSockets | Laravel Reverb |
-| Frontend temps réel | Laravel Echo |
-| Push | Web Push API |
-| E-mail | Laravel Mail |
-| SMS | Fournisseurs externes |
-| Traitement asynchrone | Laravel Queues |
-| Cache et files | Redis |
-| Planification | Laravel Scheduler |
-| Templates | Moteur centralisé |
-| Préférences | Configurables par utilisateur |
-| Historique | Base de données |
-| Isolation | Multi-tenant |
-| Sécurité | Authentification, permissions et contrôle tenant |
+| Élément                | Décision                                         |
+| ---------------------- | ------------------------------------------------ |
+| Backend                | Laravel                                          |
+| Frontend               | PWA                                              |
+| Communication          | API REST                                         |
+| Notifications internes | Laravel Notifications + stockage métier          |
+| Temps réel             | Laravel Broadcasting                             |
+| WebSockets             | Laravel Reverb                                   |
+| Frontend temps réel    | Laravel Echo                                     |
+| Push                   | Web Push API                                     |
+| E-mail                 | Laravel Mail                                     |
+| SMS                    | Fournisseurs externes                            |
+| Traitement asynchrone  | Laravel Queues                                   |
+| Cache et files         | Redis                                            |
+| Planification          | Laravel Scheduler                                |
+| Templates              | Moteur centralisé                                |
+| Préférences            | Configurables par utilisateur                    |
+| Historique             | Base de données                                  |
+| Isolation              | Multi-tenant                                     |
+| Sécurité               | Authentification, permissions et contrôle tenant |
 
 # 47. CONCLUSION
 
@@ -41487,7 +41569,6 @@ Il couvrira notamment :
 22. Architecture multi-tenant.
 
 **Ce document sera particulièrement stratégique : il permettra à ServiceFlow d'automatiser une grande partie des opérations quotidiennes des entreprises.**
-
 
 Nous passons donc au **document 30 de ServiceFlow**.
 
@@ -41656,14 +41737,14 @@ Chaque workflow devra posséder :
 
 Les statuts disponibles seront :
 
-| Statut | Description |
-|---|---|
-| Draft | Workflow en préparation |
-| Active | Workflow opérationnel |
-| Paused | Workflow temporairement suspendu |
-| Disabled | Workflow désactivé |
-| Archived | Workflow archivé |
-| Error | Workflow présentant une erreur de configuration |
+| Statut   | Description                                     |
+| -------- | ----------------------------------------------- |
+| Draft    | Workflow en préparation                         |
+| Active   | Workflow opérationnel                           |
+| Paused   | Workflow temporairement suspendu                |
+| Disabled | Workflow désactivé                              |
+| Archived | Workflow archivé                                |
+| Error    | Workflow présentant une erreur de configuration |
 
 Un workflow archivé ne doit plus recevoir de nouveaux déclenchements.
 
@@ -41802,27 +41883,27 @@ Il doit prendre en charge les conditions simples et complexes.
 
 ## 5.2. Opérateurs disponibles
 
-| Opérateur | Signification |
-|---|---|
-| Equals | Égal à |
-| Not Equals | Différent de |
-| Greater Than | Supérieur à |
-| Less Than | Inférieur à |
+| Opérateur        | Signification     |
+| ---------------- | ----------------- |
+| Equals           | Égal à            |
+| Not Equals       | Différent de      |
+| Greater Than     | Supérieur à       |
+| Less Than        | Inférieur à       |
 | Greater or Equal | Supérieur ou égal |
-| Less or Equal | Inférieur ou égal |
-| Contains | Contient |
-| Does Not Contain | Ne contient pas |
-| Starts With | Commence par |
-| Ends With | Se termine par |
-| Is Empty | Est vide |
-| Is Not Empty | N'est pas vide |
-| Is True | Est vrai |
-| Is False | Est faux |
-| Before | Avant |
-| After | Après |
-| Between | Entre |
-| In | Appartient à |
-| Not In | N'appartient pas |
+| Less or Equal    | Inférieur ou égal |
+| Contains         | Contient          |
+| Does Not Contain | Ne contient pas   |
+| Starts With      | Commence par      |
+| Ends With        | Se termine par    |
+| Is Empty         | Est vide          |
+| Is Not Empty     | N'est pas vide    |
+| Is True          | Est vrai          |
+| Is False         | Est faux          |
+| Before           | Avant             |
+| After            | Après             |
+| Between          | Entre             |
+| In               | Appartient à      |
+| Not In           | N'appartient pas  |
 
 ## 5.3. Conditions multiples
 
@@ -42044,13 +42125,13 @@ Lorsqu'une facture devient échue :
 
 Exemple de configuration :
 
-| Moment | Action |
-|---|---|
-| 3 jours avant échéance | Premier rappel |
-| Jour d'échéance | Rappel d'échéance |
-| 3 jours après | Deuxième rappel |
-| 7 jours après | Notification au responsable |
-| 14 jours après | Escalade financière |
+| Moment                 | Action                      |
+| ---------------------- | --------------------------- |
+| 3 jours avant échéance | Premier rappel              |
+| Jour d'échéance        | Rappel d'échéance           |
+| 3 jours après          | Deuxième rappel             |
+| 7 jours après          | Notification au responsable |
+| 14 jours après         | Escalade financière         |
 
 Ces délais devront être entièrement configurables.
 
@@ -42347,16 +42428,16 @@ Le système devra enregistrer :
 
 ## 17.2. Statuts d'exécution
 
-| Statut | Description |
-|---|---|
-| Pending | En attente |
-| Queued | Placé dans une file |
-| Running | En cours |
-| Waiting | En attente d'un événement ou délai |
-| Completed | Terminé |
-| Failed | Échec |
-| Cancelled | Annulé |
-| Retrying | Nouvelle tentative |
+| Statut    | Description                        |
+| --------- | ---------------------------------- |
+| Pending   | En attente                         |
+| Queued    | Placé dans une file                |
+| Running   | En cours                           |
+| Waiting   | En attente d'un événement ou délai |
+| Completed | Terminé                            |
+| Failed    | Échec                              |
+| Cancelled | Annulé                             |
+| Retrying  | Nouvelle tentative                 |
 
 ## 17.3. Exécution asynchrone
 
@@ -42840,26 +42921,26 @@ Le système devra surveiller :
 
 Le moteur devra communiquer avec les modules déjà définis.
 
-| Document | Module | Intégration |
-|---|---|---|
-| 08 | Architecture technique | Infrastructure Laravel |
-| 09 | Authentification | Identité des utilisateurs |
-| 10 | Gestion des utilisateurs | Affectations |
-| 11 | Gestion des rôles | Permissions |
-| 12 | Gestion des clients | Triggers et actions |
-| 13 | Gestion des projets | Triggers et actions |
-| 14 | Gestion des tâches | Automatisations |
-| 15 | Gestion financière | Dépenses et budgets |
-| 16 | Facturation | Rappels et statuts |
-| 17 | Paiements | Confirmation et rapprochement |
-| 20 | Sécurité | Contrôle des accès |
-| 23 | Frontend et UI/UX | Workflow Builder |
-| 24 | Administration | Configuration |
-| 25 | Recherche | Recherche des workflows |
-| 26 | Audit Trail | Traçabilité |
-| 27 | Fichiers | Documents générés |
-| 28 | Import/Export | Importation des modèles |
-| 29 | Notifications | Communications automatiques |
+| Document | Module                   | Intégration                   |
+| -------- | ------------------------ | ----------------------------- |
+| 08       | Architecture technique   | Infrastructure Laravel        |
+| 09       | Authentification         | Identité des utilisateurs     |
+| 10       | Gestion des utilisateurs | Affectations                  |
+| 11       | Gestion des rôles        | Permissions                   |
+| 12       | Gestion des clients      | Triggers et actions           |
+| 13       | Gestion des projets      | Triggers et actions           |
+| 14       | Gestion des tâches       | Automatisations               |
+| 15       | Gestion financière       | Dépenses et budgets           |
+| 16       | Facturation              | Rappels et statuts            |
+| 17       | Paiements                | Confirmation et rapprochement |
+| 20       | Sécurité                 | Contrôle des accès            |
+| 23       | Frontend et UI/UX        | Workflow Builder              |
+| 24       | Administration           | Configuration                 |
+| 25       | Recherche                | Recherche des workflows       |
+| 26       | Audit Trail              | Traçabilité                   |
+| 27       | Fichiers                 | Documents générés             |
+| 28       | Import/Export            | Importation des modèles       |
+| 29       | Notifications            | Communications automatiques   |
 
 Le moteur devra utiliser les services métier existants plutôt que reproduire directement la logique des autres modules.
 
@@ -42994,8 +43075,8 @@ Les règles suivantes seront obligatoires.
 Organisation indicative :
 
 app/
- 
-  Modules/
+
+Modules/
 
     Automation/
 
@@ -43146,33 +43227,33 @@ Les modèles devront être validés avant leur publication.
 
 Le module sera considéré comme fonctionnel lorsque les conditions suivantes seront remplies.
 
-| ID | Critère | Priorité |
-|---|---|---|
-| AUT-001 | Création d'un workflow | Critique |
-| AUT-002 | Modification d'un workflow | Critique |
-| AUT-003 | Activation et désactivation | Critique |
-| AUT-004 | Déclencheurs événementiels | Critique |
-| AUT-005 | Conditions simples | Critique |
-| AUT-006 | Conditions multiples | Haute |
-| AUT-007 | Actions automatiques | Critique |
-| AUT-008 | Actions conditionnelles | Haute |
-| AUT-009 | Planification | Haute |
-| AUT-010 | Notifications automatiques | Haute |
-| AUT-011 | Exécution asynchrone | Critique |
-| AUT-012 | Gestion des erreurs | Critique |
-| AUT-013 | Historique des exécutions | Critique |
+| ID      | Critère                        | Priorité |
+| ------- | ------------------------------ | -------- |
+| AUT-001 | Création d'un workflow         | Critique |
+| AUT-002 | Modification d'un workflow     | Critique |
+| AUT-003 | Activation et désactivation    | Critique |
+| AUT-004 | Déclencheurs événementiels     | Critique |
+| AUT-005 | Conditions simples             | Critique |
+| AUT-006 | Conditions multiples           | Haute    |
+| AUT-007 | Actions automatiques           | Critique |
+| AUT-008 | Actions conditionnelles        | Haute    |
+| AUT-009 | Planification                  | Haute    |
+| AUT-010 | Notifications automatiques     | Haute    |
+| AUT-011 | Exécution asynchrone           | Critique |
+| AUT-012 | Gestion des erreurs            | Critique |
+| AUT-013 | Historique des exécutions      | Critique |
 | AUT-014 | Protection contre les doublons | Critique |
-| AUT-015 | Isolation multi-tenant | Critique |
-| AUT-016 | Gestion des permissions | Critique |
-| AUT-017 | Workflow Builder visuel | Haute |
-| AUT-018 | Simulation | Haute |
-| AUT-019 | Bibliothèque de modèles | Moyenne |
-| AUT-020 | Monitoring | Haute |
-| AUT-021 | Versionnement | Haute |
-| AUT-022 | Gestion des branches | Haute |
-| AUT-023 | Gestion des délais | Haute |
-| AUT-024 | Gestion des quotas | Haute |
-| AUT-025 | API de gestion | Haute |
+| AUT-015 | Isolation multi-tenant         | Critique |
+| AUT-016 | Gestion des permissions        | Critique |
+| AUT-017 | Workflow Builder visuel        | Haute    |
+| AUT-018 | Simulation                     | Haute    |
+| AUT-019 | Bibliothèque de modèles        | Moyenne  |
+| AUT-020 | Monitoring                     | Haute    |
+| AUT-021 | Versionnement                  | Haute    |
+| AUT-022 | Gestion des branches           | Haute    |
+| AUT-023 | Gestion des délais             | Haute    |
+| AUT-024 | Gestion des quotas             | Haute    |
+| AUT-025 | API de gestion                 | Haute    |
 
 ---
 
@@ -43247,7 +43328,6 @@ Il couvrira notamment :
 20. Architecture multi-tenant.
 
 **Ce document sera essentiel pour rendre ServiceFlow extensible et capable de s'intégrer à l'écosystème logiciel des entreprises.**
-
 
 Nous passons maintenant au **document 32 de ServiceFlow**.
 
@@ -43470,16 +43550,16 @@ Informations nécessaires :
 
 Le système doit prendre en charge :
 
-| Statut | Description |
-|---|---|
-| Incomplete | Abonnement créé mais non finalisé |
-| Trialing | Période d'essai active |
-| Active | Abonnement actif |
-| Past Due | Paiement en retard |
-| Unpaid | Paiement non régularisé |
-| Paused | Abonnement suspendu temporairement |
-| Canceled | Abonnement annulé |
-| Expired | Abonnement expiré |
+| Statut     | Description                        |
+| ---------- | ---------------------------------- |
+| Incomplete | Abonnement créé mais non finalisé  |
+| Trialing   | Période d'essai active             |
+| Active     | Abonnement actif                   |
+| Past Due   | Paiement en retard                 |
+| Unpaid     | Paiement non régularisé            |
+| Paused     | Abonnement suspendu temporairement |
+| Canceled   | Abonnement annulé                  |
+| Expired    | Abonnement expiré                  |
 
 ### 4.3. Cycle de vie
 
@@ -43765,16 +43845,16 @@ Chaque fonctionnalité doit posséder :
 
 ### 11.2. Exemples de fonctionnalités contrôlées
 
-| Fonctionnalité | Free | Starter | Professional | Business |
-|---|---|---|---|---|
-| Gestion des clients | Oui | Oui | Oui | Oui |
-| Gestion des projets | Limitée | Oui | Oui | Oui |
-| Gestion des tâches | Oui | Oui | Oui | Oui |
-| Automatisations | Non | Limitée | Oui | Avancée |
-| Rapports avancés | Non | Non | Oui | Oui |
-| API Access | Non | Limité | Oui | Oui |
-| Intégrations | Non | Limitées | Oui | Avancées |
-| Permissions avancées | Non | Non | Oui | Oui |
+| Fonctionnalité       | Free    | Starter  | Professional | Business |
+| -------------------- | ------- | -------- | ------------ | -------- |
+| Gestion des clients  | Oui     | Oui      | Oui          | Oui      |
+| Gestion des projets  | Limitée | Oui      | Oui          | Oui      |
+| Gestion des tâches   | Oui     | Oui      | Oui          | Oui      |
+| Automatisations      | Non     | Limitée  | Oui          | Avancée  |
+| Rapports avancés     | Non     | Non      | Oui          | Oui      |
+| API Access           | Non     | Limité   | Oui          | Oui      |
+| Intégrations         | Non     | Limitées | Oui          | Avancées |
+| Permissions avancées | Non     | Non      | Oui          | Oui      |
 
 Cette matrice doit être entièrement configurable.
 
@@ -44521,17 +44601,17 @@ Utiliser Laravel Scheduler et Laravel Queues.
 
 Automatisations recommandées :
 
-| Tâche | Fréquence |
-|---|---|
-| Vérification des renouvellements | Quotidienne |
-| Vérification des essais | Quotidienne |
-| Vérification des paiements échoués | Selon politique |
-| Vérification des périodes de grâce | Quotidienne |
-| Contrôle des limites | Selon événement et périodiquement |
-| Calcul du MRR | Quotidienne |
-| Calcul de l'ARR | Quotidienne |
-| Génération des rapports | Quotidienne ou mensuelle |
-| Notifications de renouvellement | Selon échéance |
+| Tâche                              | Fréquence                         |
+| ---------------------------------- | --------------------------------- |
+| Vérification des renouvellements   | Quotidienne                       |
+| Vérification des essais            | Quotidienne                       |
+| Vérification des paiements échoués | Selon politique                   |
+| Vérification des périodes de grâce | Quotidienne                       |
+| Contrôle des limites               | Selon événement et périodiquement |
+| Calcul du MRR                      | Quotidienne                       |
+| Calcul de l'ARR                    | Quotidienne                       |
+| Génération des rapports            | Quotidienne ou mensuelle          |
+| Notifications de renouvellement    | Selon échéance                    |
 
 Les traitements financiers doivent être idempotents et résistants aux interruptions.
 
@@ -44812,13 +44892,13 @@ Ce document constitue la référence fonctionnelle et technique du système de m
 
 Je recommande de retenir cinq décisions pour éviter des problèmes architecturaux lors du développement :
 
-| Élément | Décision recommandée |
-|---|---|
-| Architecture de paiement | Multi-provider |
-| Gestion des abonnements | Centralisée dans Laravel |
-| Contrôle des fonctionnalités | Feature Entitlements Engine |
-| Gestion des quotas | Resource Usage Engine |
-| Gestion financière | Facturation et transactions séparées |
+| Élément                      | Décision recommandée                 |
+| ---------------------------- | ------------------------------------ |
+| Architecture de paiement     | Multi-provider                       |
+| Gestion des abonnements      | Centralisée dans Laravel             |
+| Contrôle des fonctionnalités | Feature Entitlements Engine          |
+| Gestion des quotas           | Resource Usage Engine                |
+| Gestion financière           | Facturation et transactions séparées |
 
 **Une précision importante :** il faudra distinguer les revenus récurrents (MRR/ARR), les paiements réellement encaissés et les factures émises. Ce sont trois informations financières différentes.
 
@@ -44854,5 +44934,3 @@ Il couvrira notamment :
 18. Tableau de bord administrateur.
 
 Ce sera le système qui permettra aux entreprises utilisatrices de ServiceFlow de bénéficier d'une assistance directement depuis la plateforme.
-
-

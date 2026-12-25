@@ -19,7 +19,9 @@ export default function ScrollReveal({
             return;
         }
 
-        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const prefersReducedMotion = window.matchMedia(
+            '(prefers-reduced-motion: reduce)',
+        ).matches;
 
         if (prefersReducedMotion) {
             setIsVisible(true);
@@ -44,10 +46,16 @@ export default function ScrollReveal({
     return (
         <div
             ref={ref}
-            style={isVisible && delayMs ? { transitionDelay: `${delayMs}ms` } : undefined}
+            style={
+                isVisible && delayMs
+                    ? { transitionDelay: `${delayMs}ms` }
+                    : undefined
+            }
             className={cn(
                 'transition-all duration-700 ease-out',
-                isVisible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0',
+                isVisible
+                    ? 'translate-y-0 opacity-100'
+                    : 'translate-y-6 opacity-0',
                 className,
             )}
         >

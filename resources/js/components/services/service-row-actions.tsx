@@ -13,7 +13,11 @@ import {
     DialogTitle,
 } from '@/components/ui/dialog';
 import { Spinner } from '@/components/ui/spinner';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import {
+    Tooltip,
+    TooltipContent,
+    TooltipTrigger,
+} from '@/components/ui/tooltip';
 import { edit } from '@/routes/services';
 import type { Service } from '@/types';
 
@@ -21,12 +25,16 @@ export function ServiceRowActions({ service }: { service: Service }) {
     const [confirmToggle, setConfirmToggle] = useState(false);
     const [togglingStatus, setTogglingStatus] = useState(false);
 
-    const canToggleStatus = service.is_active ? service.can.deactivate : service.can.reactivate;
+    const canToggleStatus = service.is_active
+        ? service.can.deactivate
+        : service.can.reactivate;
 
     function confirmStatusToggle() {
         setTogglingStatus(true);
 
-        const action = service.is_active ? ServiceController.deactivate : ServiceController.reactivate;
+        const action = service.is_active
+            ? ServiceController.deactivate
+            : ServiceController.reactivate;
 
         router.post(
             action.url(service.id),
@@ -70,16 +78,23 @@ export function ServiceRowActions({ service }: { service: Service }) {
                             >
                                 {service.is_active ? <Ban /> : <CheckCircle2 />}
                                 <span className="sr-only">
-                                    {service.is_active ? 'Deactivate' : 'Reactivate'}
+                                    {service.is_active
+                                        ? 'Deactivate'
+                                        : 'Reactivate'}
                                 </span>
                             </Button>
                         </TooltipTrigger>
                         <TooltipContent>
-                            {service.is_active ? 'Deactivate this service' : 'Reactivate this service'}
+                            {service.is_active
+                                ? 'Deactivate this service'
+                                : 'Reactivate this service'}
                         </TooltipContent>
                     </Tooltip>
 
-                    <Dialog open={confirmToggle} onOpenChange={setConfirmToggle}>
+                    <Dialog
+                        open={confirmToggle}
+                        onOpenChange={setConfirmToggle}
+                    >
                         <DialogContent>
                             <DialogHeader>
                                 <DialogTitle>
@@ -100,13 +115,19 @@ export function ServiceRowActions({ service }: { service: Service }) {
                                     </Button>
                                 </DialogClose>
                                 <Button
-                                    variant={service.is_active ? 'destructive' : 'default'}
+                                    variant={
+                                        service.is_active
+                                            ? 'destructive'
+                                            : 'default'
+                                    }
                                     disabled={togglingStatus}
                                     onClick={confirmStatusToggle}
                                     data-test={`confirm-toggle-status-${service.id}`}
                                 >
                                     {togglingStatus && <Spinner />}
-                                    {service.is_active ? 'Deactivate' : 'Reactivate'}
+                                    {service.is_active
+                                        ? 'Deactivate'
+                                        : 'Reactivate'}
                                 </Button>
                             </DialogFooter>
                         </DialogContent>

@@ -12,12 +12,16 @@ export default function LandingProduct() {
             <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
                 <div className="mx-auto max-w-2xl text-center">
                     <div className="flex justify-center">
-                        <SectionEyebrow icon={MonitorSmartphone}>{strings.product.eyebrow}</SectionEyebrow>
+                        <SectionEyebrow icon={MonitorSmartphone}>
+                            {strings.product.eyebrow}
+                        </SectionEyebrow>
                     </div>
                     <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
                         {strings.product.title}
                     </h2>
-                    <p className="mt-4 text-lg text-muted-foreground">{strings.product.description}</p>
+                    <p className="mt-4 text-lg text-muted-foreground">
+                        {strings.product.description}
+                    </p>
                 </div>
 
                 <div className="relative mx-auto mt-16 max-w-4xl overflow-hidden pb-10 lg:overflow-visible lg:pb-24">

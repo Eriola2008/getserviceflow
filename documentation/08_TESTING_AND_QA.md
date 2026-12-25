@@ -6,7 +6,8 @@
 
 ---
 
-*(Contenu source — ancien identifiant de document : 13 — TESTING_AND_QUALITY_ASSURANCE)*
+_(Contenu source — ancien identifiant de document : 13 — TESTING_AND_QUALITY_ASSURANCE)_
+
 ## ServiceFlow — Stratégie complète de tests et d'assurance qualité
 
 **Version :** 1.0  
@@ -52,11 +53,11 @@ Tous les tests doivent respecter les principes suivants :
 
 ServiceFlow utilisera trois niveaux principaux.
 
-| Niveau | Type | Objectif |
-|---|---|---|
-| 1 | Tests unitaires | Vérifier les fonctions individuelles |
-| 2 | Tests d'intégration | Vérifier les interactions entre composants |
-| 3 | Tests End-to-End | Vérifier les parcours complets utilisateurs |
+| Niveau | Type                | Objectif                                    |
+| ------ | ------------------- | ------------------------------------------- |
+| 1      | Tests unitaires     | Vérifier les fonctions individuelles        |
+| 2      | Tests d'intégration | Vérifier les interactions entre composants  |
+| 3      | Tests End-to-End    | Vérifier les parcours complets utilisateurs |
 
 Les tests unitaires seront les plus nombreux.
 
@@ -116,15 +117,15 @@ Aucune donnée réelle ne devra être supprimée ou modifiée dans le cadre d'un
 
 ## 3.1 Technologies recommandées
 
-| Technologie | Utilisation |
-|---|---|
-| PHPUnit | Tests unitaires et fonctionnels |
-| Laravel Testing | Tests du framework |
-| Laravel Factories | Génération de données |
-| Laravel Seeders | Préparation des données |
-| Mockery | Simulation des dépendances |
-| Laravel Pint | Vérification du formatage |
-| PHPStan ou Larastan | Analyse statique PHP |
+| Technologie         | Utilisation                     |
+| ------------------- | ------------------------------- |
+| PHPUnit             | Tests unitaires et fonctionnels |
+| Laravel Testing     | Tests du framework              |
+| Laravel Factories   | Génération de données           |
+| Laravel Seeders     | Préparation des données         |
+| Mockery             | Simulation des dépendances      |
+| Laravel Pint        | Vérification du formatage       |
+| PHPStan ou Larastan | Analyse statique PHP            |
 
 ## 3.2 Tests unitaires
 
@@ -238,19 +239,19 @@ Pour chaque route, vérifier :
 
 ## 4.2 Tests des codes HTTP
 
-| Code HTTP | Situation |
-|---|---|
-| 200 | Requête réussie |
-| 201 | Ressource créée |
-| 204 | Suppression ou opération sans contenu |
-| 400 | Requête incorrecte |
-| 401 | Non authentifié |
-| 403 | Accès interdit |
-| 404 | Ressource inexistante ou inaccessible |
-| 409 | Conflit métier |
-| 422 | Erreur de validation |
-| 429 | Limite de requêtes dépassée |
-| 500 | Erreur serveur |
+| Code HTTP | Situation                             |
+| --------- | ------------------------------------- |
+| 200       | Requête réussie                       |
+| 201       | Ressource créée                       |
+| 204       | Suppression ou opération sans contenu |
+| 400       | Requête incorrecte                    |
+| 401       | Non authentifié                       |
+| 403       | Accès interdit                        |
+| 404       | Ressource inexistante ou inaccessible |
+| 409       | Conflit métier                        |
+| 422       | Erreur de validation                  |
+| 429       | Limite de requêtes dépassée           |
+| 500       | Erreur serveur                        |
 
 Les réponses devront respecter une structure cohérente.
 
@@ -315,20 +316,20 @@ Les tests d'intégration vérifieront les interactions entre plusieurs composant
 
 ## 5.1 Modules concernés
 
-| Module | Intégrations à tester |
-|---|---|
-| Authentification | Utilisateurs, sessions, permissions |
-| Entreprises | Utilisateurs, abonnements, paramètres |
-| Clients | Contrats, rendez-vous (Phase 7), factures |
-| Services | Contrats |
-| Contrats | Clients, services, planning (génération différée en Phase 7) |
-| Rendez-vous | Clients, employés, notifications |
-| Devis `[V2]` | Clients, services, factures |
-| Factures | Paiements, remboursements |
-| Paiements | Factures, transactions |
-| Notifications | Rendez-vous, factures |
-| Abonnements | Entreprises, paiements |
-| Rapports | Factures, paiements, rendez-vous |
+| Module           | Intégrations à tester                                        |
+| ---------------- | ------------------------------------------------------------ |
+| Authentification | Utilisateurs, sessions, permissions                          |
+| Entreprises      | Utilisateurs, abonnements, paramètres                        |
+| Clients          | Contrats, rendez-vous (Phase 7), factures                    |
+| Services         | Contrats                                                     |
+| Contrats         | Clients, services, planning (génération différée en Phase 7) |
+| Rendez-vous      | Clients, employés, notifications                             |
+| Devis `[V2]`     | Clients, services, factures                                  |
+| Factures         | Paiements, remboursements                                    |
+| Paiements        | Factures, transactions                                       |
+| Notifications    | Rendez-vous, factures                                        |
+| Abonnements      | Entreprises, paiements                                       |
+| Rapports         | Factures, paiements, rendez-vous                             |
 
 ## 5.2 Scénario d'intégration principal (périmètre V1 — correction Phase 6, point C)
 
@@ -380,14 +381,14 @@ Créer des utilisateurs et des ressources propres à chacune.
 
 Vérifier les situations suivantes :
 
-| Test | Résultat attendu |
-|---|---|
-| A consulte ses clients | Autorisé |
-| A consulte les clients de B | Refusé |
-| A modifie un rendez-vous de B | Refusé |
-| A supprime une facture de B | Refusé |
-| A consulte les paiements de B | Refusé |
-| A exporte les données de B | Refusé |
+| Test                                  | Résultat attendu          |
+| ------------------------------------- | ------------------------- |
+| A consulte ses clients                | Autorisé                  |
+| A consulte les clients de B           | Refusé                    |
+| A modifie un rendez-vous de B         | Refusé                    |
+| A supprime une facture de B           | Refusé                    |
+| A consulte les paiements de B         | Refusé                    |
+| A exporte les données de B            | Refusé                    |
 | A recherche un client appartenant à B | Aucun résultat accessible |
 
 Ces contrôles devront être effectués au niveau backend, indépendamment de l'interface frontend.
@@ -498,12 +499,12 @@ Une facture de 100 000 FCFA reçoit :
 
 Résultat attendu :
 
-| Élément | Montant |
-|---|---:|
-| Total facture | 100 000 FCFA |
-| Total payé | 70 000 FCFA |
-| Solde restant | 30 000 FCFA |
-| Statut | Partiellement payée |
+| Élément       |             Montant |
+| ------------- | ------------------: |
+| Total facture |        100 000 FCFA |
+| Total payé    |         70 000 FCFA |
+| Solde restant |         30 000 FCFA |
+| Statut        | Partiellement payée |
 
 Après un troisième paiement de 30 000 FCFA :
 
@@ -534,18 +535,18 @@ Vérifier :
 
 Les tests devront couvrir les risques suivants :
 
-| Vulnérabilité | Vérification |
-|---|---|
-| SQL Injection | Protection des requêtes |
-| XSS | Échappement des contenus |
-| CSRF | Protection des formulaires concernés |
-| IDOR | Contrôle des accès aux ressources |
-| Broken Access Control | Respect des permissions |
-| Mass Assignment | Protection des champs sensibles |
-| Session Hijacking | Sécurité des sessions |
-| Brute Force | Limitation des tentatives |
-| SSRF | Contrôle des requêtes externes |
-| File Upload | Validation des fichiers |
+| Vulnérabilité         | Vérification                         |
+| --------------------- | ------------------------------------ |
+| SQL Injection         | Protection des requêtes              |
+| XSS                   | Échappement des contenus             |
+| CSRF                  | Protection des formulaires concernés |
+| IDOR                  | Contrôle des accès aux ressources    |
+| Broken Access Control | Respect des permissions              |
+| Mass Assignment       | Protection des champs sensibles      |
+| Session Hijacking     | Sécurité des sessions                |
+| Brute Force           | Limitation des tentatives            |
+| SSRF                  | Contrôle des requêtes externes       |
+| File Upload           | Validation des fichiers              |
 
 ## 8.3 Tests des fichiers
 
@@ -592,13 +593,13 @@ Avant la production :
 
 Pour le frontend, les outils suivants sont recommandés :
 
-| Technologie | Utilisation |
-|---|---|
-| Vitest | Tests unitaires JavaScript/TypeScript |
-| Testing Library | Tests des composants |
-| Playwright | Tests End-to-End |
-| ESLint | Analyse du code |
-| TypeScript | Contrôle des types |
+| Technologie     | Utilisation                           |
+| --------------- | ------------------------------------- |
+| Vitest          | Tests unitaires JavaScript/TypeScript |
+| Testing Library | Tests des composants                  |
+| Playwright      | Tests End-to-End                      |
+| ESLint          | Analyse du code                       |
+| TypeScript      | Contrôle des types                    |
 
 Le choix définitif des outils devra rester cohérent avec le framework frontend retenu dans le document 07.
 
@@ -747,15 +748,15 @@ ServiceFlow doit fonctionner sur plusieurs formats d'écran.
 
 ## 11.1 Résolutions à tester
 
-| Appareil | Résolution indicative |
-|---|---|
-| Petit smartphone | 320 × 568 |
-| Smartphone | 375 × 812 |
-| Smartphone large | 430 × 932 |
-| Petite tablette | 768 × 1024 |
-| Tablette | 1024 × 1366 |
-| Ordinateur portable | 1366 × 768 |
-| Écran desktop | 1920 × 1080 |
+| Appareil            | Résolution indicative |
+| ------------------- | --------------------- |
+| Petit smartphone    | 320 × 568             |
+| Smartphone          | 375 × 812             |
+| Smartphone large    | 430 × 932             |
+| Petite tablette     | 768 × 1024            |
+| Tablette            | 1024 × 1366           |
+| Ordinateur portable | 1366 × 768            |
+| Écran desktop       | 1920 × 1080           |
 
 ## 11.2 Vérifications
 
@@ -804,14 +805,14 @@ Vérifier :
 
 Ces valeurs constituent des objectifs de conception à confirmer par les tests sur l'infrastructure retenue.
 
-| Indicateur | Objectif |
-|---|---:|
-| API standard, P95 | ≤ 500 ms |
-| API complexe, P95 | ≤ 1 500 ms |
+| Indicateur                          |     Objectif |
+| ----------------------------------- | -----------: |
+| API standard, P95                   |     ≤ 500 ms |
+| API complexe, P95                   |   ≤ 1 500 ms |
 | Chargement initial, réseau standard | ≤ 3 secondes |
-| Interaction principale | ≤ 200 ms |
-| Erreurs serveur inattendues | < 0,1 % |
-| Disponibilité mensuelle cible | 99,9 % |
+| Interaction principale              |     ≤ 200 ms |
+| Erreurs serveur inattendues         |      < 0,1 % |
+| Disponibilité mensuelle cible       |       99,9 % |
 
 Les temps de réponse devront être mesurés sur des jeux de données représentatifs.
 
@@ -955,18 +956,18 @@ Les tests suivants devront être systématiquement conservés :
 
 Une fonctionnalité ne pourra être considérée comme terminée que si elle respecte les conditions suivantes.
 
-| Critère | Exigence |
-|---|---|
+| Critère        | Exigence                                 |
+| -------------- | ---------------------------------------- |
 | Fonctionnement | Comportement conforme aux spécifications |
-| Backend | Tests réussis |
-| API | Réponses conformes |
-| Frontend | Interface fonctionnelle |
-| Permissions | Contrôles validés |
-| Multi-tenant | Isolation vérifiée |
-| Sécurité | Aucune vulnérabilité critique connue |
-| Performance | Objectifs respectés |
-| Responsive | Affichage correct |
-| Documentation | Documentation actualisée |
+| Backend        | Tests réussis                            |
+| API            | Réponses conformes                       |
+| Frontend       | Interface fonctionnelle                  |
+| Permissions    | Contrôles validés                        |
+| Multi-tenant   | Isolation vérifiée                       |
+| Sécurité       | Aucune vulnérabilité critique connue     |
+| Performance    | Objectifs respectés                      |
+| Responsive     | Affichage correct                        |
+| Documentation  | Documentation actualisée                 |
 
 ## 16.1 Conditions de validation
 
@@ -1001,26 +1002,31 @@ ServiceFlow utilisera un pipeline automatisé pour contrôler la qualité du cod
 À chaque Pull Request :
 
 **Étape 1 — Vérification du code**
+
 - Vérification du formatage.
 - Analyse statique.
 - Vérification des dépendances.
 
 **Étape 2 — Tests backend**
+
 - Tests unitaires.
 - Tests API.
 - Tests d'intégration.
 
 **Étape 3 — Tests frontend**
+
 - Tests unitaires.
 - Tests des composants.
 - Vérification des types.
 
 **Étape 4 — Tests de sécurité**
+
 - Analyse des dépendances.
 - Vérification des configurations.
 - Tests de permissions critiques.
 
 **Étape 5 — Tests End-to-End**
+
 - Authentification.
 - Navigation.
 - Rendez-vous.
@@ -1052,12 +1058,12 @@ Une procédure de retour à la version précédente devra être disponible.
 
 ## 18.1 Classification
 
-| Priorité | Description | Exemple |
-|---|---|---|
-| P0 — Critique | Sécurité ou corruption majeure | Fuite de données entre entreprises |
-| P1 — Haute | Fonctionnalité essentielle inutilisable | Paiements incorrects |
-| P2 — Moyenne | Fonctionnalité partiellement défaillante | Filtre incorrect |
-| P3 — Faible | Problème visuel mineur | Espacement incorrect |
+| Priorité      | Description                              | Exemple                            |
+| ------------- | ---------------------------------------- | ---------------------------------- |
+| P0 — Critique | Sécurité ou corruption majeure           | Fuite de données entre entreprises |
+| P1 — Haute    | Fonctionnalité essentielle inutilisable  | Paiements incorrects               |
+| P2 — Moyenne  | Fonctionnalité partiellement défaillante | Filtre incorrect                   |
+| P3 — Faible   | Problème visuel mineur                   | Espacement incorrect               |
 
 ## 18.2 Cycle de traitement
 
@@ -1134,6 +1140,7 @@ La mise en production de ServiceFlow nécessitera une validation globale.
 La production est autorisée uniquement si :
 
 **GO :**
+
 - Aucun bug P0 ou P1 non résolu.
 - Tests critiques réussis.
 - Sécurité validée.
@@ -1143,6 +1150,7 @@ La production est autorisée uniquement si :
 - Staging validé.
 
 **NO-GO :**
+
 - Présence d'une vulnérabilité critique.
 - Fuite de données entre entreprises.
 - Erreur dans les calculs financiers.
@@ -1156,16 +1164,16 @@ La production est autorisée uniquement si :
 
 ServiceFlow suivra plusieurs indicateurs techniques.
 
-| Indicateur | Objectif initial |
-|---|---:|
-| Couverture des tests backend | ≥ 80 % |
-| Couverture des services métier critiques | ≥ 95 % |
-| Tests critiques réussis | 100 % |
-| Vulnérabilités critiques ouvertes | 0 |
-| Bugs P0 ouverts | 0 |
-| Bugs P1 ouverts avant production | 0 |
-| Régressions critiques | 0 |
-| Disponibilité cible | 99,9 % |
+| Indicateur                               | Objectif initial |
+| ---------------------------------------- | ---------------: |
+| Couverture des tests backend             |           ≥ 80 % |
+| Couverture des services métier critiques |           ≥ 95 % |
+| Tests critiques réussis                  |            100 % |
+| Vulnérabilités critiques ouvertes        |                0 |
+| Bugs P0 ouverts                          |                0 |
+| Bugs P1 ouverts avant production         |                0 |
+| Régressions critiques                    |                0 |
+| Disponibilité cible                      |           99,9 % |
 
 La couverture des tests ne garantit pas à elle seule la qualité. Elle doit être accompagnée de tests pertinents et de scénarios métier réalistes.
 
@@ -1175,24 +1183,24 @@ La couverture des tests ne garantit pas à elle seule la qualité. Elle doit êt
 
 Voici la matrice de référence qui devra guider la validation de chaque module.
 
-| Module | Unitaires | API | Intégration | E2E | Sécurité |
-|---|---|---|---|---|---|
-| Authentification | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Entreprises | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Utilisateurs | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Rôles et permissions | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Clients | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Services | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Employés | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Rendez-vous | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Devis | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Factures | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Paiements | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Remboursements | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Notifications | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Abonnements | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Rapports | ✓ | ✓ | ✓ | ✓ | ✓ |
-| PWA | ✓ | — | ✓ | ✓ | ✓ |
+| Module               | Unitaires | API | Intégration | E2E | Sécurité |
+| -------------------- | --------- | --- | ----------- | --- | -------- |
+| Authentification     | ✓         | ✓   | ✓           | ✓   | ✓        |
+| Entreprises          | ✓         | ✓   | ✓           | ✓   | ✓        |
+| Utilisateurs         | ✓         | ✓   | ✓           | ✓   | ✓        |
+| Rôles et permissions | ✓         | ✓   | ✓           | ✓   | ✓        |
+| Clients              | ✓         | ✓   | ✓           | ✓   | ✓        |
+| Services             | ✓         | ✓   | ✓           | ✓   | ✓        |
+| Employés             | ✓         | ✓   | ✓           | ✓   | ✓        |
+| Rendez-vous          | ✓         | ✓   | ✓           | ✓   | ✓        |
+| Devis                | ✓         | ✓   | ✓           | ✓   | ✓        |
+| Factures             | ✓         | ✓   | ✓           | ✓   | ✓        |
+| Paiements            | ✓         | ✓   | ✓           | ✓   | ✓        |
+| Remboursements       | ✓         | ✓   | ✓           | ✓   | ✓        |
+| Notifications        | ✓         | ✓   | ✓           | ✓   | ✓        |
+| Abonnements          | ✓         | ✓   | ✓           | ✓   | ✓        |
+| Rapports             | ✓         | ✓   | ✓           | ✓   | ✓        |
+| PWA                  | ✓         | —   | ✓           | ✓   | ✓        |
 
 ---
 
@@ -1308,5 +1316,3 @@ Ce document définira précisément :
 20. La maintenance et les mises à jour.
 
 **Mon conseil :** terminons également les spécifications d'infrastructure et d'exploitation avant de commencer le développement. Cela permettra d'avoir une vision complète de la construction, du déploiement et de la maintenance de ServiceFlow.
-
-

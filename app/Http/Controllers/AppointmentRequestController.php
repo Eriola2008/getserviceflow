@@ -2,22 +2,30 @@
 
 namespace App\Http\Controllers;
 
-use App\Actions\Appointments\CreateAppointment;
 use App\Enums\AppointmentRequestStatus;
 use App\Models\Appointment;
 use App\Models\AppointmentRequest;
-use App\Notifications\JobRequestApprovedNotification;
+use App\Models\OrganizationMember;
 use App\Notifications\JobRequestDeclinedNotification;
+use App\Notifications\JobRequestPriceOfferedNotification;
+use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 /**
  * Demandes de mission soumises par un client depuis le portail (owner request, 2026-12-24) —
- * jamais une mission créée directement par le client : l'owner/manager garde le dernier mot
- * (approuve, ce qui crée la véritable `Appointment` via `CreateAppointment`, ou refuse).
+ * jamais une mission créée directement par le client. Lot 2 (rework, 2026-12-25, autorisation
+ * explicite) : owner/manager ne crée plus la mission directement en "approuvant" — ils envoient
+ * une offre ferme (prix, date/heure, employé pressenti), et seule l'acceptation EXPLICITE du
+ * client (`ClientAppointmentRequestController::acceptOffer()`) crée la véritable `Appointment`
+ * (toujours via `CreateAppointment`, inchangée). Un refus net sans offre reste possible depuis
+ * `pending` directement (`decline()`, inchangé).
  */
 class AppointmentRequestController extends Controller
 {
@@ -26,17 +34,63 @@ class AppointmentRequestController extends Controller
         Gate::authorize('create', Appointment::class);
 
         $requests = AppointmentRequest::query()
-            ->with(['customer:id,name', 'service:id,name'])
-            ->orderByRaw("CASE WHEN status = 'pending' THEN 0 ELSE 1 END")
+            ->with(['customer:id,name', 'service:id,name', 'photos', 'offeredMember.user:id,name'])
+            ->orderByRaw("CASE WHEN status = 'pending' THEN 0 WHEN status = 'awaiting_price_acceptance' THEN 1 ELSE 2 END")
             ->orderByDesc('created_at')
-            ->get();
+            ->get()
+            ->map(fn (AppointmentRequest $appointmentRequest) => [
+                ...$appointmentRequest->toArray(),
+                'currency' => $appointmentRequest->organization->currency,
+                'photo_urls' => $appointmentRequest->photos->map(fn ($photo) => route('appointment-requests.photos.show', [$appointmentRequest->id, $photo->id])),
+                // Lot 5 (2026-12-25) : note vocale facultative déposée par le client à la demande.
+                'voice_url' => $appointmentRequest->hasVoiceNote()
+                    ? route('appointment-requests.voice.show', $appointmentRequest->id)
+                    : null,
+            ]);
 
         return Inertia::render('appointment-requests/index', [
             'requests' => $requests,
+            'members' => OrganizationMember::query()
+                ->where('organization_id', $request->user()->activeOrganization()?->id)
+                ->where('status', 'active')
+                ->with('user:id,name')
+                ->get(['id', 'user_id']),
         ]);
     }
 
-    public function approve(Request $request, int $appointmentRequest, CreateAppointment $action): RedirectResponse
+    public function showPhoto(int $appointmentRequest, int $photo): StreamedResponse
+    {
+        $appointmentRequest = AppointmentRequest::findOrFail($appointmentRequest);
+
+        Gate::authorize('create', Appointment::class);
+
+        $photo = $appointmentRequest->photos()->findOrFail($photo);
+
+        return Storage::disk($photo->disk)->response($photo->path, $photo->original_filename, [
+            'Content-Type' => $photo->mime_type,
+            'Content-Disposition' => 'inline; filename="'.addslashes($photo->original_filename).'"',
+        ]);
+    }
+
+    public function showVoice(int $appointmentRequest): StreamedResponse
+    {
+        $appointmentRequest = AppointmentRequest::findOrFail($appointmentRequest);
+
+        Gate::authorize('create', Appointment::class);
+
+        abort_unless($appointmentRequest->hasVoiceNote(), 404);
+
+        return Storage::disk($appointmentRequest->voice_disk)->response($appointmentRequest->voice_path, null, [
+            'Content-Type' => $appointmentRequest->voice_mime_type,
+        ]);
+    }
+
+    /**
+     * Owner/manager envoie une offre ferme : prix (accepté tel que proposé par le client, ou
+     * ajusté), date/heure, employé pressenti. Rien n'est encore créé — voir
+     * `ClientAppointmentRequestController::acceptOffer()`.
+     */
+    public function offerPrice(Request $request, int $appointmentRequest): RedirectResponse
     {
         Gate::authorize('create', Appointment::class);
 
@@ -44,37 +98,54 @@ class AppointmentRequestController extends Controller
 
         abort_unless($appointmentRequest->isPending(), 409);
 
-        $appointment = $action->handle($request->user(), [
-            'customer_id' => $appointmentRequest->customer_id,
-            'service_id' => $appointmentRequest->service_id,
-            'title' => $appointmentRequest->service?->name ?? 'Job',
-            'description' => $appointmentRequest->notes,
-            'scheduled_start_at' => $appointmentRequest->requested_start_at->toDateTimeString(),
+        $validated = $request->validate([
+            'final_price' => ['required', 'numeric', 'min:0', 'max:999999.99'],
+            'offered_start_at' => ['required', 'date'],
+            'offered_member_id' => [
+                'required',
+                'integer',
+                Rule::exists('organization_members', 'id')->where(
+                    fn ($query) => $query->where('organization_id', $request->user()->activeOrganization()?->id)->where('status', 'active'),
+                ),
+            ],
         ]);
+
+        // Même garde horaire que `CreateAppointment` : la valeur arrive comme une heure murale
+        // sans fuseau (`<input type="datetime-local">`), interprétée dans le fuseau de
+        // l'organisation puis convertie en UTC pour le stockage.
+        $organizationTimezone = $request->user()->activeOrganization()->timezone;
 
         $appointmentRequest->update([
-            'status' => AppointmentRequestStatus::Approved,
-            'appointment_id' => $appointment->id,
-            'reviewed_at' => now(),
+            'final_price' => $validated['final_price'],
+            'offered_start_at' => Carbon::parse($validated['offered_start_at'], $organizationTimezone)->utc(),
+            'offered_member_id' => $validated['offered_member_id'],
+            'price_set_by' => $request->user()->id,
+            'price_set_at' => now(),
+            'status' => AppointmentRequestStatus::AwaitingPriceAcceptance,
         ]);
 
-        $appointmentRequest->customer->notify(new JobRequestApprovedNotification($appointmentRequest));
+        $appointmentRequest->customer->notify(new JobRequestPriceOfferedNotification($appointmentRequest));
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Request approved and job created.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Price offer sent to the customer.']);
 
         return to_route('appointment-requests.index');
     }
 
-    public function decline(int $appointmentRequest): RedirectResponse
+    public function decline(Request $request, int $appointmentRequest): RedirectResponse
     {
         Gate::authorize('create', Appointment::class);
 
         $appointmentRequest = AppointmentRequest::findOrFail($appointmentRequest);
 
-        abort_unless($appointmentRequest->isPending(), 409);
+        abort_if(in_array($appointmentRequest->status, [AppointmentRequestStatus::Approved, AppointmentRequestStatus::Declined], true), 409);
+
+        $validated = $request->validate([
+            'reason' => ['nullable', 'string', 'max:1000'],
+        ]);
 
         $appointmentRequest->update([
             'status' => AppointmentRequestStatus::Declined,
+            'decline_reason' => $validated['reason'] ?? null,
             'reviewed_at' => now(),
         ]);
 

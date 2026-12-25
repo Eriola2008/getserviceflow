@@ -1,4 +1,4 @@
-import { usePage } from '@inertiajs/react';
+import { usePage, usePoll } from '@inertiajs/react';
 import { AppContent } from '@/components/app-content';
 import { AppShell } from '@/components/app-shell';
 import { AppSidebar } from '@/components/app-sidebar';
@@ -14,6 +14,12 @@ export default function AppSidebarLayout({
 }: AppLayoutProps) {
     const { url } = usePage();
 
+    // Correctif de précision (2026-12-25) : badges de sidebar ("du nouveau") rafraîchis sans
+    // rechargement manuel — un seul poll global ici (jamais un par page) pour éviter les requêtes
+    // dupliquées ; chaque page concernée (Jobs, Checklists, Payments, Factures) peut en plus
+    // rafraîchir son propre contenu via son propre `usePoll` ciblé.
+    usePoll(20000, { only: ['navCounts', 'unreadNotificationsCount'] });
+
     return (
         <AppShell variant="sidebar">
             <AppSidebar />
@@ -24,13 +30,15 @@ export default function AppSidebarLayout({
                     transition de page fluide sans toucher au contenu lui-même. */}
                 <div
                     key={url}
-                    className="animate-page-in mx-auto w-full max-w-6xl flex-1 px-4 pt-6 pb-24 md:px-8 md:py-8"
+                    className="mx-auto w-full max-w-6xl flex-1 animate-page-in px-4 pt-6 pb-24 md:px-8 md:py-8"
                 >
                     {children}
                 </div>
             </AppContent>
             <MobileBottomNav />
-            <EnableNotificationsPrompt subscribeUrl={storePushSubscription().url} />
+            <EnableNotificationsPrompt
+                subscribeUrl={storePushSubscription().url}
+            />
         </AppShell>
     );
 }

@@ -116,7 +116,8 @@ export default function AppointmentsCreate({
         form.setData((data) => ({
             ...data,
             customer_id: customerId,
-            address: data.address === '' ? (customer?.address ?? '') : data.address,
+            address:
+                data.address === '' ? (customer?.address ?? '') : data.address,
         }));
     }
 
@@ -347,9 +348,9 @@ export default function AppointmentsCreate({
                                         </SelectContent>
                                     </Select>
                                     <p className="text-sm text-muted-foreground">
-                                        One team member per job for
-                                        now — availability conflicts are
-                                        checked by the server when saving.
+                                        One team member per job for now —
+                                        availability conflicts are checked by
+                                        the server when saving.
                                     </p>
                                 </div>
                             )}
@@ -365,7 +366,10 @@ export default function AppointmentsCreate({
                                     id="address"
                                     value={form.data.address}
                                     onChange={(event) =>
-                                        form.setData('address', event.target.value)
+                                        form.setData(
+                                            'address',
+                                            event.target.value,
+                                        )
                                     }
                                     placeholder="Where the job takes place"
                                 />

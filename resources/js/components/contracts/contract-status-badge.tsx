@@ -18,6 +18,12 @@ const STATUS_VARIANTS: Record<
     cancelled: 'destructive',
 };
 
-export function ContractStatusBadge({ status }: { status: ContractStatusValue }) {
-    return <Badge variant={STATUS_VARIANTS[status]}>{STATUS_LABELS[status]}</Badge>;
+export function ContractStatusBadge({
+    status,
+}: {
+    status: ContractStatusValue;
+}) {
+    return (
+        <Badge variant={STATUS_VARIANTS[status]}>{STATUS_LABELS[status]}</Badge>
+    );
 }

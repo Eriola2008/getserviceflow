@@ -1,4 +1,5 @@
 import { Link } from '@inertiajs/react';
+import { Badge } from '@/components/ui/badge';
 import {
     SidebarGroup,
     SidebarGroupLabel,
@@ -42,6 +43,14 @@ export function NavMain({
                             >
                                 {item.icon && <item.icon />}
                                 <span>{item.title}</span>
+                                {!!item.badge && (
+                                    <Badge
+                                        variant="destructive"
+                                        className="ml-auto h-5 min-w-5 justify-center rounded-full px-1 text-[10px]"
+                                    >
+                                        {item.badge > 9 ? '9+' : item.badge}
+                                    </Badge>
+                                )}
                             </Link>
                         </SidebarMenuButton>
                     </SidebarMenuItem>

@@ -6,7 +6,7 @@
 
 ---
 
-*(Contenu source — ancien identifiant de document : 29 — NOTIFICATION_AND_COMMUNICATION_SYSTEM_SPECIFICATIONS)*
+_(Contenu source — ancien identifiant de document : 29 — NOTIFICATION_AND_COMMUNICATION_SYSTEM_SPECIFICATIONS)_
 
 Ce document définira entièrement le système de notifications et de communication de ServiceFlow.
 
@@ -47,7 +47,6 @@ Il couvrira notamment :
 
 **Nous poursuivrons avec le même niveau d'exigence afin de construire une documentation de référence cohérente pour l'ensemble de ServiceFlow.**
 
-
 Nous passons officiellement au **document 29 de la documentation technique et fonctionnelle de ServiceFlow**.
 
 Ce document est particulièrement important : les notifications permettront à ServiceFlow de communiquer automatiquement avec les utilisateurs, de signaler les événements importants et de faciliter le suivi des activités de chaque entreprise.
@@ -64,7 +63,6 @@ Nous conserverons les choix architecturaux déjà établis :
 - **Notifications :** internes, push, e-mail et SMS.
 
 Voici le document de référence complet.
-
 
 **Projet :** ServiceFlow  
 **Document :** 29  
@@ -747,15 +745,15 @@ L'utilisateur pourra choisir les notifications qu'il souhaite recevoir pour :
 
 Exemple :
 
-| Catégorie | Interne | Push | E-mail | SMS |
-|---|---|---|---|---|
-| Clients | Oui | Oui | Oui | Non |
-| Projets | Oui | Oui | Non | Non |
-| Tâches | Oui | Oui | Oui | Non |
-| Factures | Oui | Oui | Oui | Oui |
-| Paiements | Oui | Oui | Oui | Selon règle |
-| Dépenses | Oui | Non | Oui | Non |
-| Administration | Oui | Oui | Oui | Selon règle |
+| Catégorie      | Interne | Push | E-mail | SMS         |
+| -------------- | ------- | ---- | ------ | ----------- |
+| Clients        | Oui     | Oui  | Oui    | Non         |
+| Projets        | Oui     | Oui  | Non    | Non         |
+| Tâches         | Oui     | Oui  | Oui    | Non         |
+| Factures       | Oui     | Oui  | Oui    | Oui         |
+| Paiements      | Oui     | Oui  | Oui    | Selon règle |
+| Dépenses       | Oui     | Non  | Oui    | Non         |
+| Administration | Oui     | Oui  | Oui    | Selon règle |
 
 Cette configuration constitue un exemple initial. Chaque utilisateur pourra adapter les préférences autorisées.
 
@@ -893,16 +891,16 @@ Chaque événement devra être associé à une configuration de déclenchement.
 
 Exemple :
 
-| Événement | Destinataire | Canal |
-|---|---|---|
-| Nouvelle tâche | Responsable | Interne, Push |
-| Tâche en retard | Responsable | Interne, E-mail |
-| Nouveau projet | Membres | Interne, Push |
-| Facture envoyée | Destinataire autorisé | E-mail |
-| Paiement reçu | Administrateur financier | Interne, E-mail |
-| Dépense à valider | Validateur | Interne, Push |
-| Invitation utilisateur | Utilisateur invité | E-mail |
-| Incident système | Administrateurs concernés | Interne, E-mail |
+| Événement              | Destinataire              | Canal           |
+| ---------------------- | ------------------------- | --------------- |
+| Nouvelle tâche         | Responsable               | Interne, Push   |
+| Tâche en retard        | Responsable               | Interne, E-mail |
+| Nouveau projet         | Membres                   | Interne, Push   |
+| Facture envoyée        | Destinataire autorisé     | E-mail          |
+| Paiement reçu          | Administrateur financier  | Interne, E-mail |
+| Dépense à valider      | Validateur                | Interne, Push   |
+| Invitation utilisateur | Utilisateur invité        | E-mail          |
+| Incident système       | Administrateurs concernés | Interne, E-mail |
 
 Les règles seront configurables sans nécessiter de modification du code pour les scénarios standards.
 
@@ -1683,26 +1681,26 @@ Ces fonctionnalités ne seront pas obligatoirement incluses dans la première ve
 
 Les décisions suivantes sont retenues pour ServiceFlow :
 
-| Élément | Décision |
-|---|---|
-| Backend | Laravel |
-| Frontend | PWA |
-| Communication | API REST |
-| Notifications internes | Laravel Notifications + stockage métier |
-| Temps réel | Laravel Broadcasting |
-| WebSockets | Laravel Reverb |
-| Frontend temps réel | Laravel Echo |
-| Push | Web Push API |
-| E-mail | Laravel Mail |
-| SMS | Fournisseurs externes |
-| Traitement asynchrone | Laravel Queues |
-| Cache et files | Redis |
-| Planification | Laravel Scheduler |
-| Templates | Moteur centralisé |
-| Préférences | Configurables par utilisateur |
-| Historique | Base de données |
-| Isolation | Multi-tenant |
-| Sécurité | Authentification, permissions et contrôle tenant |
+| Élément                | Décision                                         |
+| ---------------------- | ------------------------------------------------ |
+| Backend                | Laravel                                          |
+| Frontend               | PWA                                              |
+| Communication          | API REST                                         |
+| Notifications internes | Laravel Notifications + stockage métier          |
+| Temps réel             | Laravel Broadcasting                             |
+| WebSockets             | Laravel Reverb                                   |
+| Frontend temps réel    | Laravel Echo                                     |
+| Push                   | Web Push API                                     |
+| E-mail                 | Laravel Mail                                     |
+| SMS                    | Fournisseurs externes                            |
+| Traitement asynchrone  | Laravel Queues                                   |
+| Cache et files         | Redis                                            |
+| Planification          | Laravel Scheduler                                |
+| Templates              | Moteur centralisé                                |
+| Préférences            | Configurables par utilisateur                    |
+| Historique             | Base de données                                  |
+| Isolation              | Multi-tenant                                     |
+| Sécurité               | Authentification, permissions et contrôle tenant |
 
 # 47. CONCLUSION
 
@@ -1718,9 +1716,8 @@ La fiabilité des envois, la sécurité, l'isolation multi-tenant, la personnali
 
 ---
 
-*(Fin du contenu source — ancien marqueur : FIN DU CONTENU SOURCE)*
+_(Fin du contenu source — ancien marqueur : FIN DU CONTENU SOURCE)_
 
 Nous disposons maintenant de **29 grands documents de référence pour ServiceFlow**.
 
 Le prochain document recommandé sera :
-

@@ -22,10 +22,21 @@ it('never regresses the other scheduled branches (cancelled/no-show)', function 
         ->and(AppointmentStatus::Scheduled->canTransitionTo(AppointmentStatus::NoShow))->toBeTrue();
 });
 
-it('keeps in_progress and terminal statuses exactly as before', function () {
-    expect(AppointmentStatus::InProgress->canTransitionTo(AppointmentStatus::Completed))->toBeTrue()
-        ->and(AppointmentStatus::InProgress->allowedTransitions())->toBe([AppointmentStatus::Completed])
-        ->and(AppointmentStatus::Completed->isTerminal())->toBeTrue()
+it('keeps terminal statuses exactly as before', function () {
+    expect(AppointmentStatus::Completed->isTerminal())->toBeTrue()
         ->and(AppointmentStatus::Cancelled->isTerminal())->toBeTrue()
         ->and(AppointmentStatus::NoShow->isTerminal())->toBeTrue();
+});
+
+/**
+ * Lot 1 (validation finale isolée, 2026-12-25) : un employé qui termine une mission ne la rend
+ * plus directement `completed` — elle passe par `awaiting_validation` jusqu'à ce qu'un
+ * owner/manager la valide explicitement (ou la renvoie en correction vers `in_progress`).
+ */
+it('routes in_progress through awaiting_validation, never directly to completed', function () {
+    expect(AppointmentStatus::InProgress->canTransitionTo(AppointmentStatus::Completed))->toBeFalse()
+        ->and(AppointmentStatus::InProgress->allowedTransitions())->toBe([AppointmentStatus::AwaitingValidation])
+        ->and(AppointmentStatus::AwaitingValidation->canTransitionTo(AppointmentStatus::Completed))->toBeTrue()
+        ->and(AppointmentStatus::AwaitingValidation->canTransitionTo(AppointmentStatus::InProgress))->toBeTrue()
+        ->and(AppointmentStatus::AwaitingValidation->isTerminal())->toBeFalse();
 });

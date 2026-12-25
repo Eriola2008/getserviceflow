@@ -6,15 +6,20 @@ use App\Actions\Invoices\Concerns\TransitionsInvoiceStatus;
 use App\Enums\InvoiceStatus;
 use App\Models\Invoice;
 use App\Models\User;
-use App\Notifications\InvoiceSentNotification;
 
+/**
+ * Le client est déjà notifié à l'émission (Lot 8a, 2026-12-25 — voir `IssueInvoice`, le moment
+ * où la facture devient réellement visible dans son portail). `SendInvoice` ne renvoie plus de
+ * notification ici : ce serait un second avis pour la même facture, jamais voulu — ce statut ne
+ * fait plus qu'enregistrer qu'elle a été transmise par un canal externe (papier, e-mail manuel).
+ */
 class SendInvoice
 {
     use TransitionsInvoiceStatus;
 
     public function handle(Invoice $invoice, User $actor): Invoice
     {
-        $sent = $this->applyTransition(
+        return $this->applyTransition(
             $invoice,
             InvoiceStatus::Sent,
             $actor,
@@ -22,14 +27,5 @@ class SendInvoice
             'sent',
             ['sent_at' => now()],
         );
-
-        // Envoyé APRÈS le commit de la transaction, jamais depuis l'intérieur de
-        // `applyTransition()` — même principe que `ConfirmAppointment`/`ProcessPaddleWebhookEvent`.
-        // Notifie le vrai modèle `Customer` (jamais une route anonyme) pour que
-        // `database`/`webpush` fonctionnent même sans e-mail — `via()` exclut `mail` lui-même
-        // dans ce cas.
-        $sent->customer?->notify(new InvoiceSentNotification($sent->load('items')));
-
-        return $sent;
     }
 }

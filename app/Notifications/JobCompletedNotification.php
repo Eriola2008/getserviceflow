@@ -10,8 +10,10 @@ use NotificationChannels\WebPush\WebPushChannel;
 use NotificationChannels\WebPush\WebPushMessage;
 
 /**
- * Envoyée au CLIENT quand l'OWNER marque son job comme terminé (`CompleteAppointment::handle()`).
- * `mail` seulement si le client a un e-mail renseigné, `via()` l'exclut lui-même dans ce cas.
+ * Envoyée au CLIENT quand un owner/manager VALIDE la mission (`ValidateAppointment::handle()`,
+ * Lot 1, 2026-12-25) — jamais quand l'employé la marque simplement terminée
+ * (`CompleteAppointment`, qui ne fait que passer la mission en `awaiting_validation`). `mail`
+ * seulement si le client a un e-mail renseigné, `via()` l'exclut lui-même dans ce cas.
  */
 class JobCompletedNotification extends Notification
 {

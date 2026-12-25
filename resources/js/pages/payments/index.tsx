@@ -85,9 +85,7 @@ export default function PaymentsIndex({ payments, customers, filters }: Props) {
                             <SelectValue placeholder="Customer" />
                         </SelectTrigger>
                         <SelectContent>
-                            <SelectItem value="all">
-                                All customers
-                            </SelectItem>
+                            <SelectItem value="all">All customers</SelectItem>
                             {customers.map((customer) => (
                                 <SelectItem
                                     key={customer.id}
@@ -169,8 +167,7 @@ export default function PaymentsIndex({ payments, customers, filters }: Props) {
                                                 {payment.invoice ? (
                                                     <Link
                                                         href={editInvoice(
-                                                            payment.invoice
-                                                                .id,
+                                                            payment.invoice.id,
                                                         )}
                                                         className="underline underline-offset-2"
                                                     >
@@ -243,8 +240,7 @@ export default function PaymentsIndex({ payments, customers, filters }: Props) {
                                                 {payment.invoice ? (
                                                     <Link
                                                         href={editInvoice(
-                                                            payment.invoice
-                                                                .id,
+                                                            payment.invoice.id,
                                                         )}
                                                         className="underline underline-offset-2"
                                                     >

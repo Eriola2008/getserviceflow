@@ -1,4 +1,4 @@
-import { Head, Link, useForm } from '@inertiajs/react';
+import { Head, Link, useForm, usePage, usePoll } from '@inertiajs/react';
 import AppointmentController from '@/actions/App/Http/Controllers/AppointmentController';
 import { AppointmentAssignments } from '@/components/appointments/appointment-assignments';
 import { AppointmentPhotos } from '@/components/appointments/appointment-photos';
@@ -7,6 +7,10 @@ import {
     APPOINTMENT_STATUS_LABELS,
 } from '@/components/appointments/appointment-status-badge';
 import { AppointmentTransitionActions } from '@/components/appointments/appointment-transition-actions';
+import { ClientMessagesCard } from '@/components/appointments/client-messages-card';
+import { InternalMessagesCard } from '@/components/appointments/internal-messages-card';
+import { LiveChronometer } from '@/components/appointments/live-chronometer';
+import { PriceAdjustmentCard } from '@/components/appointments/price-adjustment-card';
 import Heading from '@/components/heading';
 import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
@@ -20,6 +24,7 @@ import { formatOrgDateTime } from '@/lib/datetime';
 import { formatMoney } from '@/lib/currency';
 import { index } from '@/routes/appointments';
 import { create as createReport } from '@/routes/appointments/reports';
+import { create as createInvoice } from '@/routes/invoices';
 import type { Appointment, AppointmentMemberOption } from '@/types';
 
 type Props = {
@@ -27,10 +32,19 @@ type Props = {
     members: AppointmentMemberOption[];
 };
 
-
 export default function AppointmentsEdit({ appointment, members }: Props) {
     const timezone = useOrganizationTimezone();
-    const form = useForm<{ title: string; description: string; address: string }>({
+    const { organization } = usePage().props;
+
+    // Correctif de précision (2026-12-25) : un nouveau message client, une note interne ou un
+    // ajustement de prix doivent apparaître ici sans rechargement manuel.
+    usePoll(15000, { only: ['appointment'] });
+
+    const form = useForm<{
+        title: string;
+        description: string;
+        address: string;
+    }>({
         title: appointment.title,
         description: appointment.description ?? '',
         address: appointment.address ?? '',
@@ -55,7 +69,21 @@ export default function AppointmentsEdit({ appointment, members }: Props) {
                     <AppointmentStatusBadge status={appointment.status} />
                 </div>
 
-                <AppointmentTransitionActions appointment={appointment} />
+                <div className="flex flex-wrap items-center gap-2">
+                    <AppointmentTransitionActions appointment={appointment} />
+                    {appointment.status === 'completed' &&
+                        organization?.canManageInvoices && (
+                            <Button size="sm" variant="outline" asChild>
+                                <Link
+                                    href={createInvoice({
+                                        query: { appointment: appointment.id },
+                                    })}
+                                >
+                                    Create invoice
+                                </Link>
+                            </Button>
+                        )}
+                </div>
 
                 {appointment.status === 'cancelled' &&
                     appointment.cancellation_reason && (
@@ -135,9 +163,7 @@ export default function AppointmentsEdit({ appointment, members }: Props) {
                         >
                             <Card>
                                 <CardHeader>
-                                    <CardTitle>
-                                        General information
-                                    </CardTitle>
+                                    <CardTitle>General information</CardTitle>
                                 </CardHeader>
                                 <CardContent className="space-y-4">
                                     <div className="grid gap-2">
@@ -257,13 +283,26 @@ export default function AppointmentsEdit({ appointment, members }: Props) {
                                         </div>
                                         <div>
                                             <dt className="text-muted-foreground">
-                                                Actual duration
+                                                {appointment.status ===
+                                                'in_progress'
+                                                    ? 'Elapsed time'
+                                                    : 'Actual duration'}
                                             </dt>
                                             <dd>
-                                                {appointment.actual_duration_minutes !==
-                                                null
-                                                    ? `${appointment.actual_duration_minutes} min`
-                                                    : '—'}
+                                                {appointment.status ===
+                                                    'in_progress' &&
+                                                appointment.started_at ? (
+                                                    <LiveChronometer
+                                                        startedAt={
+                                                            appointment.started_at
+                                                        }
+                                                    />
+                                                ) : appointment.actual_duration_minutes !==
+                                                  null ? (
+                                                    `${appointment.actual_duration_minutes} min`
+                                                ) : (
+                                                    '—'
+                                                )}
                                             </dd>
                                         </div>
                                         <div>
@@ -321,6 +360,8 @@ export default function AppointmentsEdit({ appointment, members }: Props) {
                             </CardContent>
                         </Card>
 
+                        <PriceAdjustmentCard appointment={appointment} />
+
                         <Card>
                             <CardHeader>
                                 <CardTitle>Photos</CardTitle>
@@ -336,9 +377,7 @@ export default function AppointmentsEdit({ appointment, members }: Props) {
 
                         <Card>
                             <CardHeader className="flex flex-row items-center justify-between gap-3">
-                                <CardTitle>
-                                    Job reports
-                                </CardTitle>
+                                <CardTitle>Job reports</CardTitle>
                                 {appointment.can.submitReport && (
                                     <Button size="sm" asChild>
                                         <Link
@@ -472,6 +511,10 @@ export default function AppointmentsEdit({ appointment, members }: Props) {
                                 ))}
                             </CardContent>
                         </Card>
+
+                        <ClientMessagesCard appointment={appointment} />
+
+                        <InternalMessagesCard appointment={appointment} />
                     </div>
 
                     <Card>

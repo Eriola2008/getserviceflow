@@ -9,6 +9,7 @@ use App\Http\Controllers\Client\ClientInvitationController;
 use App\Http\Controllers\Client\ClientInvoiceController;
 use App\Http\Controllers\Client\ClientMessagesController;
 use App\Http\Controllers\Client\ClientNotificationController;
+use App\Http\Controllers\Client\ClientPaymentProofController;
 use App\Http\Controllers\Client\ClientProfileController;
 use App\Http\Controllers\Client\ClientPushSubscriptionController;
 use Illuminate\Support\Facades\Route;
@@ -47,11 +48,15 @@ Route::middleware(['auth:customer', 'tenant.client'])->prefix('client')->name('c
 
     Route::get('appointment-requests/create', [ClientAppointmentRequestController::class, 'create'])->name('appointment-requests.create');
     Route::post('appointment-requests', [ClientAppointmentRequestController::class, 'store'])->name('appointment-requests.store');
+    Route::post('appointment-requests/{appointmentRequest}/accept-offer', [ClientAppointmentRequestController::class, 'acceptOffer'])->name('appointment-requests.accept-offer');
+    Route::post('appointment-requests/{appointmentRequest}/decline-offer', [ClientAppointmentRequestController::class, 'declineOffer'])->name('appointment-requests.decline-offer');
 
     Route::get('contracts', [ClientContractController::class, 'index'])->name('contracts.index');
     Route::post('contracts/{contract}/sign', [ClientContractController::class, 'sign'])->name('contracts.sign');
 
     Route::get('invoices', [ClientInvoiceController::class, 'index'])->name('invoices.index');
+    Route::get('invoices/{invoice}/pdf', [ClientInvoiceController::class, 'downloadPdf'])->name('invoices.pdf');
+    Route::post('invoices/{invoice}/payment-proofs', [ClientPaymentProofController::class, 'store'])->name('invoices.payment-proofs.store');
 
     Route::get('messages', [ClientMessagesController::class, 'index'])->name('messages.index');
 

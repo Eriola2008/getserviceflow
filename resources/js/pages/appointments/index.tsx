@@ -1,4 +1,4 @@
-import { Head, Link, router, usePage } from '@inertiajs/react';
+import { Head, Link, router, usePage, usePoll } from '@inertiajs/react';
 import { CalendarDays, Plus } from 'lucide-react';
 import { AppointmentRowActions } from '@/components/appointments/appointment-row-actions';
 import { AppointmentStatusBadge } from '@/components/appointments/appointment-status-badge';
@@ -51,6 +51,7 @@ type Props = {
         create: boolean;
     };
     pendingRequestsCount: number;
+    awaitingValidationCount: number;
 };
 
 const STATUS_TABS: { value: string; label: string }[] = [
@@ -58,6 +59,7 @@ const STATUS_TABS: { value: string; label: string }[] = [
     { value: 'scheduled', label: 'Scheduled' },
     { value: 'confirmed', label: 'Confirmed' },
     { value: 'in_progress', label: 'In progress' },
+    { value: 'awaiting_validation', label: 'Awaiting validation' },
     { value: 'completed', label: 'Completed' },
     { value: 'cancelled', label: 'Cancelled' },
     { value: 'no_show', label: 'No-shows' },
@@ -70,6 +72,7 @@ const EMPLOYEE_STATUS_TABS: { value: string; label: string }[] = [
     { value: 'all', label: 'All' },
     { value: 'scheduled', label: 'Scheduled' },
     { value: 'in_progress', label: 'In progress' },
+    { value: 'awaiting_validation', label: 'Awaiting validation' },
     { value: 'completed', label: 'Completed' },
     { value: 'cancelled', label: 'Cancelled' },
 ];
@@ -90,11 +93,22 @@ export default function AppointmentsIndex({
     filters,
     can,
     pendingRequestsCount,
+    awaitingValidationCount,
 }: Props) {
     const timezone = useOrganizationTimezone();
     const { organization } = usePage().props;
     const isEmployee = organization?.role === 'employee';
     const statusTabs = isEmployee ? EMPLOYEE_STATUS_TABS : STATUS_TABS;
+
+    // Correctif de précision (2026-12-25) : une mission nouvellement assignée apparaît ici sans
+    // rechargement manuel — remplace la liste à chaque poll, jamais un doublon.
+    usePoll(15000, {
+        only: [
+            'appointments',
+            'pendingRequestsCount',
+            'awaitingValidationCount',
+        ],
+    });
 
     function updateFilters(next: Partial<Props['filters']>) {
         router.get(
@@ -142,7 +156,26 @@ export default function AppointmentsIndex({
                         className="flex items-center justify-between rounded-lg border border-warning/40 bg-warning/10 px-4 py-3 text-sm font-medium hover:bg-warning/15"
                     >
                         <span>
-                            {pendingRequestsCount} pending job request{pendingRequestsCount === 1 ? '' : 's'} from customers
+                            {pendingRequestsCount} pending job request
+                            {pendingRequestsCount === 1 ? '' : 's'} from
+                            customers
+                        </span>
+                        <span className="text-warning">Review →</span>
+                    </Link>
+                )}
+
+                {awaitingValidationCount > 0 && (
+                    <Link
+                        href={index({
+                            query: { status: 'awaiting_validation' },
+                        })}
+                        className="flex items-center justify-between rounded-lg border border-warning/40 bg-warning/10 px-4 py-3 text-sm font-medium hover:bg-warning/15"
+                        data-test="awaiting-validation-banner"
+                    >
+                        <span>
+                            {awaitingValidationCount} job
+                            {awaitingValidationCount === 1 ? '' : 's'} awaiting
+                            your validation
                         </span>
                         <span className="text-warning">Review →</span>
                     </Link>
@@ -184,9 +217,7 @@ export default function AppointmentsIndex({
                             <SelectValue placeholder="Customer" />
                         </SelectTrigger>
                         <SelectContent>
-                            <SelectItem value="all">
-                                All customers
-                            </SelectItem>
+                            <SelectItem value="all">All customers</SelectItem>
                             {customers.map((customer) => (
                                 <SelectItem
                                     key={customer.id}
@@ -214,9 +245,7 @@ export default function AppointmentsIndex({
                             <SelectValue placeholder="Service" />
                         </SelectTrigger>
                         <SelectContent>
-                            <SelectItem value="all">
-                                All services
-                            </SelectItem>
+                            <SelectItem value="all">All services</SelectItem>
                             {services.map((service) => (
                                 <SelectItem
                                     key={service.id}

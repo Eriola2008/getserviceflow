@@ -8,28 +8,30 @@
 
 Le dépôt est initialisé (Git, 1962552 et commits suivants), avec React 19 + Inertia 3 + Tailwind 4 + shadcn/ui installés et PostgreSQL configuré. Phase -1 (arbitrage documentaire) est **terminée**. Phases 1, 2, 4, 6, 7, 8 et 9 sont **terminées**. Phase 3 et Phase 5 sont **partiellement avancées** (voir détail de chaque phase ci-dessous) — aucune des deux n'est entièrement close ; leur incomplétude ne bloque pas les phases suivantes (le profil collaborateur détaillé/disponibilités, seul point réellement manquant de la Phase 5, n'a aucune table correspondante dans `03_DATABASE_SCHEMA.md` et reste hors périmètre par construction). Un scaffolding de facturation SaaS Paddle a été ajouté hors séquence, par autorisation explicite (« Mission Paddle », voir détail après la Phase 9) — il n'avance aucune des phases 10/11 et ne doit pas être lu comme tel. Phase 10 est **terminée** dans son périmètre applicatif (PWA basique, audit de la couverture de tests de sécurité/isolation) ; Phase 11 est **préparée mais non terminée** par construction — ses critères (déploiement pilote réel, entreprises réelles, décision commerciale) dépendent d'actions humaines/externes qu'aucun agent ne peut exécuter depuis cet environnement (voir détail de la phase). Un audit transversal de finalisation (internationalisation, invitation d'employé, cohérence linguistique anglais, isolation nommée, qualité d'interface) a par ailleurs été mené et est détaillé dans sa propre section après la Phase 11.
 
-| Phase | Nom | Statut | Dépend de |
-|---|---|---|---|
-| -1 | Arbitrage et consolidation documentaire | ✅ Terminée | — |
-| 0 | Validation du besoin (entretiens entreprises pilotes) | ⬜ Non commencée | -1 |
-| 1 | Préparation du projet (Git, starter kit React+Inertia, PostgreSQL) | ✅ Terminée | 0 (recommandé, non bloquant techniquement) |
-| 2 | Architecture et sécurité (multi-tenant, RBAC, policies) | ✅ Terminée | 1 |
-| 3 | Authentification et organisations | 🟡 Avancée | 2 |
-| 4 | Gestion des clients (customers) | ✅ Terminée | 3 |
-| 5 | Employés et rôles | 🟡 Avancée | 3 |
-| 6 | Contrats/services et récurrence | ✅ Terminée | 4 |
-| 7 | Planning et interventions | ✅ Terminée | 4, 5, 6 |
-| 8 | Checklists et rapports | ✅ Terminée | 7 |
-| 9 | Factures et tableau de bord | ✅ Terminée | 4, 7 |
-| 10 | PWA, tests et stabilisation | ✅ Terminée | 2-9 |
-| 11 | Pilote et lancement | 🟡 Préparée (bloquée sur action externe) | 10 |
+| Phase | Nom                                                                | Statut                                   | Dépend de                                  |
+| ----- | ------------------------------------------------------------------ | ---------------------------------------- | ------------------------------------------ |
+| -1    | Arbitrage et consolidation documentaire                            | ✅ Terminée                              | —                                          |
+| 0     | Validation du besoin (entretiens entreprises pilotes)              | ⬜ Non commencée                         | -1                                         |
+| 1     | Préparation du projet (Git, starter kit React+Inertia, PostgreSQL) | ✅ Terminée                              | 0 (recommandé, non bloquant techniquement) |
+| 2     | Architecture et sécurité (multi-tenant, RBAC, policies)            | ✅ Terminée                              | 1                                          |
+| 3     | Authentification et organisations                                  | 🟡 Avancée                               | 2                                          |
+| 4     | Gestion des clients (customers)                                    | ✅ Terminée                              | 3                                          |
+| 5     | Employés et rôles                                                  | 🟡 Avancée                               | 3                                          |
+| 6     | Contrats/services et récurrence                                    | ✅ Terminée                              | 4                                          |
+| 7     | Planning et interventions                                          | ✅ Terminée                              | 4, 5, 6                                    |
+| 8     | Checklists et rapports                                             | ✅ Terminée                              | 7                                          |
+| 9     | Factures et tableau de bord                                        | ✅ Terminée                              | 4, 7                                       |
+| 10    | PWA, tests et stabilisation                                        | ✅ Terminée                              | 2-9                                        |
+| 11    | Pilote et lancement                                                | 🟡 Préparée (bloquée sur action externe) | 10                                         |
 
 ## Détail des phases V1
 
 ### Phase 0 — Validation du besoin
+
 Entretiens avec ≥8 entreprises de nettoyage, confirmation de ≥3 problèmes récurrents, ≥2 entreprises intéressées par un pilote. Critères détaillés : `documentation/01_MVP_SPECIFICATIONS.md` §5. **Bloquant avant tout investissement de développement significatif.**
 
 ### Phase 1 — Préparation du projet
+
 - Initialiser Git (actuellement absent).
 - Installer le starter kit Laravel officiel React + Inertia + TypeScript + Tailwind.
 - Configurer PostgreSQL (remplacer SQLite par défaut dans `.env`).
@@ -37,6 +39,7 @@ Entretiens avec ≥8 entreprises de nettoyage, confirmation de ≥3 problèmes r
 - Vérifier que l'application démarre localement, que les tests Pest s'exécutent.
 
 ### Phase 2 — Architecture et sécurité (bloquante)
+
 - Migrations : `organizations`, `organization_members`, `organization_settings`, `platform_admins`, `activity_logs`.
 - Middleware de résolution du contexte organisation + vérification de statut.
 - Global Scope Eloquent `BelongsToOrganization`.
@@ -44,6 +47,7 @@ Entretiens avec ≥8 entreprises de nettoyage, confirmation de ≥3 problèmes r
 - Tests d'isolation multi-tenant. **Aucun module métier ne doit être considéré comme prêt sans isolation vérifiée.**
 
 ### Phase 3 — Authentification et organisations
+
 Inscription, connexion, réinitialisation mot de passe, création d'organisation, invitation de membres, attribution de rôle (`owner`/`manager`/`employee`).
 
 **Fait :** inscription/connexion/réinitialisation (Fortify), création d'organisation en self-service (`OrganizationCreationController`, `CreateOrganization`) avec attribution automatique du rôle `owner` au créateur — jamais d'adhésion à une organisation existante par simple identifiant —, invitation de membres (architecture dédiée `organization_invitations`, voir `03_DATABASE_SCHEMA.md` §3), page de gestion de l'organisation.
@@ -51,6 +55,7 @@ Inscription, connexion, réinitialisation mot de passe, création d'organisation
 **Non fait / écart documentaire constaté :** `13_ONBOARDING_AND_COMPANY_REGISTRATION.md` décrit un parcours bien plus riche (secteur d'activité, informations fiscales, abonnement/essai, multi-établissement, statut initial `ONBOARDING`) qui ne correspond ni au schéma réel (`organizations.status` n'admet que `active|suspended|archived` — aucun état `ONBOARDING`, `03_DATABASE_SCHEMA.md` fait foi par `PROJECT_MASTER_CONTEXT.md` §4) ni au périmètre V1 (abonnement/essai = V3+, multi-établissement = V2+). La création d'organisation implémentée ici se limite donc volontairement aux champs réels du schéma (nom, e-mail, téléphone, adresse) ; le reste de ce document doit être révisé/corrigé avant toute implémentation ultérieure plutôt que d'être pris tel quel.
 
 ### Phase 4 — Clients (customers)
+
 CRUD complet, recherche, archivage. Table `customers` (+ `customer_addresses`/`customer_contacts` si besoin confirmé).
 
 **Fait :** CRUD complet (`CustomerController`, actions `CreateCustomer`/`UpdateCustomer`/`ArchiveCustomer`/`RestoreCustomer`), recherche (nom/e-mail), filtre Actifs/Archivés, numérotation séquentielle par organisation (`CL-0001`, ...) verrouillée via lock sur la ligne `organizations` (même stratégie que `UpdateOrganizationMemberRole` en Phase 5 — un `COUNT(*) ... FOR UPDATE` est silencieusement ignoré par SQLite et rejeté par PostgreSQL, donc verrouillage sur une ligne unique au lieu d'un agrégat), détection de doublon non bloquante par e-mail/téléphone (`DuplicateCustomerDetectedException`, confirmation explicite requise pour créer/enregistrer malgré le doublon, jamais de fusion automatique — `06_BUSINESS_LOGIC.md` §5.1), `CustomerPolicy` dédiée (même pattern de permission exposée à la sidebar via `canManageCustomers` que `canManageCollaborators`), suppression douce (`SoftDeletes`) plutôt que suppression définitive, journalisation (`activity_logs`) de chaque création. Table `customers` uniquement — `customer_addresses`/`customer_contacts` non créées, aucun besoin confirmé ne les justifie encore. Tests : CRUD/policy (`tests/Feature/Customers/`), isolation multi-tenant (`tests/Feature/MultiTenant/CustomerIsolationTest.php`), concurrence de la numérotation (`tests/Concurrency/CustomerNumberConcurrencyTest.php`), vérification manuelle du parcours (recherche, doublon, archivage, édition, mobile 390px) en navigateur réel.
@@ -58,6 +63,7 @@ CRUD complet, recherche, archivage. Table `customers` (+ `customer_addresses`/`c
 **Non fait :** adresses/contacts multiples par client (V2+ si confirmé), historique détaillé par client (facturation/interventions — dépend des phases 6-9).
 
 ### Phase 5 — Employés et rôles
+
 Liste des membres, invitation, attribution/changement de rôle, vérification des permissions dans routes/contrôleurs/policies.
 
 **Fait :** liste des membres avec rôle/statut, invitation, changement de rôle (`UpdateOrganizationMemberRole`), désactivation/réactivation (`DeactivateOrganizationMember`/`ReactivateOrganizationMember`) — toutes trois transactionnelles avec verrouillage de ligne (`lockForUpdate`) pour rester correctes sous accès concurrents, protection du dernier `owner` actif vérifiée à la fois en Policy et en Action (défense en profondeur), journalisation (`activity_logs`) de chaque changement.
@@ -67,6 +73,7 @@ Liste des membres, invitation, attribution/changement de rôle, vérification de
 **Non fait :** profil collaborateur détaillé (disponibilités, activité autorisée — `07_UI_UX_SPECIFICATIONS.md` §14.3), vue dédiée de gestion des permissions par module (§14.4 — non applicable telle quelle au RBAC à 3 rôles fixes sans permissions personnalisées, cf. `02_TECHNICAL_ARCHITECTURE.md` §6.3).
 
 ### Phase 6 — Contrats et prestations
+
 Tables `services`, `contracts`, `contract_schedules`. Catalogue de services, gestion des contrats (tarification contractuelle indépendante du catalogue, statuts et transitions), définition des règles de récurrence (`06_BUSINESS_LOGIC.md` §6). **La génération des interventions depuis ces règles n'a pas lieu en Phase 6** — voir Phase 7 (décision Phase 6, point 7).
 
 **Fait :** migrations `services`/`contracts`/`contract_schedules` avec FK composites `(organization_id, X)` vers `customers`/`services`/`contracts` (`RESTRICT` sur client/service, `CASCADE` sur la règle de récurrence envers son contrat) et index unique partiel garantissant une seule règle active par contrat ; modèles `Service`/`Contract`/`ContractSchedule` (`BelongsToOrganization`, enums `ContractStatus`/`ContractFrequency`) ; `ServicePolicy` (owner FULL / manager MANAGE / employee READ non scopé) et `ContractPolicy` (owner FULL / manager FULL / employee NONE, `updateStatus` partageant la permission `update` plutôt qu'une permission dédiée — choix explicite, cf. autorisation du 2026-12-13) ; CRUD complet Services (activation/désactivation, jamais de suppression physique) et Contrats (création conjointe avec sa règle de récurrence, modification éditant la règle active en place, transitions `pause`/`resume`/`end`/`cancel` verrouillées par ligne contre la concurrence) ; validation stricte de `recurrence_rule` par fréquence (`App\Rules\ValidRecurrenceRule`, clés inconnues rejetées, bornes ISO-8601/1-31, débordement mensuel différé à la Phase 7) ; interfaces React complètes (listes, filtres, formulaires, badges de statut, actions de transition avec confirmation) intégrées à la navigation existante (`canManageServices`/`canManageContracts`) ; journalisation `activity_logs` de chaque opération. Tests : policies, CRUD, validation croisée des références inter-organisation (422, jamais d'erreur SQL brute côté application — la FK composite reste une protection supplémentaire vérifiée séparément), isolation multi-tenant (`tests/Feature/MultiTenant/ServiceIsolationTest.php`, `ContractIsolationTest.php`), récurrence (unitaires + intégration, bornes et débordement), concurrence réelle des transitions sur PostgreSQL (`tests/Concurrency/ContractTransitionConcurrencyTest.php`).
@@ -74,6 +81,7 @@ Tables `services`, `contracts`, `contract_schedules`. Catalogue de services, ges
 **Non fait / reporté :** catégories de services et habilitation par collaborateur (V2, décision Phase 6 point 3) ; prix contractuel hors devise du service sans ressaisie manuelle (aucune conversion automatique, par décision) ; génération des interventions (Phase 7, hors périmètre par construction).
 
 ### Phase 7 — Planning et interventions (cœur fonctionnel)
+
 Tables `appointments`, `appointment_assignments`, `appointment_status_history`. Génération d'interventions depuis les règles de récurrence définies en Phase 6 (sans doublon), vue jour/semaine, filtres, affectation d'employés, machine d'état des statuts (`03_DATABASE_SCHEMA.md` §6).
 
 **Fait :** migrations `appointments`/`appointment_assignments`/`appointment_status_history` avec FK composites `(organization_id, X)` vers `customers`/`services`/`contracts`/`organization_members` (`RESTRICT`, sauf `CASCADE` appointment→assignments/historique) et contrainte unique additive `appointments_contract_occurrence_unique` garantissant l'idempotence de la génération (migration séparée, non destructive) ; modèles `Appointment`/`AppointmentAssignment`/`AppointmentStatusHistory` (`BelongsToOrganization`, enum `AppointmentStatus` à 6 valeurs conforme à `03_DATABASE_SCHEMA.md` §6, pas aux 7 valeurs concurrentes de `06_BUSINESS_LOGIC.md` — précédence déjà établie) ; `AppointmentPolicy`/`AppointmentAssignmentPolicy` (owner FULL / manager FULL / employee lecture et transition de statut bornée à `in_progress`/`completed` sur ses seules interventions assignées, `04_SECURITY_AND_PERMISSIONS.md` §3.1) ; génération d'interventions depuis la récurrence des contrats actifs (`ResolveContractScheduleOccurrences`, fonction pure, itération jour par jour ; `GenerateAppointmentsFromContract`, verrou de ligne contrat + vérification d'existence + SAVEPOINT par insertion, idempotente et jamais rétroactive sur les interventions déjà générées même si le contrat ou sa récurrence changent ensuite), exposée en commande planifiée quotidienne (`appointments:generate`, fenêtre glissante de 60 jours) et en action manuelle par contrat (`contracts.generate-appointments`) ; CRUD complet des interventions ad hoc et liées à un contrat (prix/TVA/devise figés à la création, jamais recalculés), machine d'états (`scheduled→confirmed→in_progress→completed`, embranchements `cancelled`/`no_show` depuis `scheduled`/`confirmed` uniquement) avec historique (`appointment_status_history`) et verrouillage de ligne contre la concurrence ; reprogrammation contrôlée (nouvelle intervention, ancienne marquée `cancelled` et liée via `rescheduled_to_appointment_id`, affectations recopiées) ; affectation/désaffectation de collaborateurs avec détection de chevauchement (verrou sur la ligne `organization_members` avant vérification, même stratégie que la numérotation séquentielle des clients en Phase 4) ; interfaces React complètes (liste avec filtres/pagination, formulaire de création, fiche/édition avec actions de transition et gestion des affectations, calendrier jour/semaine/mois avec navigation temporelle — `07_UI_UX_SPECIFICATIONS.md` §9) intégrées à la navigation existante (`canManageAppointments`) ; journalisation `activity_logs` de chaque opération (création, transition, reprogrammation, affectation). Correction apportée au passage : absence de `'timezone' => 'UTC'` sur la connexion `pgsql` (`config/database.php`) faisait dériver silencieusement de l'heure réelle du serveur PostgreSQL les colonnes `timestamptz` de `appointments` (seules colonnes `timestampTz` du projet) — corrigée, sans effet sur les données des phases précédentes (aucune autre table n'utilise ce type de colonne). Tests : CRUD/policies/transitions/reprogrammation/affectation (`tests/Feature/Appointments/AppointmentControllerTest.php`, `AppointmentPolicyTest.php`), résolution de récurrence toutes fréquences et cas limites (`ResolveContractScheduleOccurrencesTest.php`, y compris fuseau horaire organisation ≠ fuseau serveur), génération idempotente et non rétroactive (`GenerateAppointmentsFromContractTest.php`), isolation multi-tenant (`tests/Feature/MultiTenant/AppointmentIsolationTest.php`), concurrence réelle de la génération et des affectations sur PostgreSQL (`tests/Concurrency/AppointmentGenerationConcurrencyTest.php`, `AppointmentAssignmentConcurrencyTest.php`). Suite complète : 302 tests, SQLite (294 passés / 8 ignorés — les tests de concurrence exigent PostgreSQL par construction) et PostgreSQL réel sur `serviceflow_test` (302 passés / 0 ignoré) ; `npx tsc --noEmit` et `npm run build` sans erreur.
@@ -91,7 +99,9 @@ Un audit du parcours employé a établi que trois manques empêchaient une inter
 **Non fait / reporté :** vérification visuelle/responsive en navigateur réel toujours impossible (aucun outil d'automatisation navigateur disponible dans cet environnement d'exécution — les classes Tailwind responsives ont été ajoutées et raisonnées, mais jamais vues rendues) ; limite de taille globale de requête HTTP (`post_max_size`/`upload_max_filesize` PHP) non ajustée pour un dépôt de 10 photos à 8 Mo chacune — configuration serveur, hors du périmètre applicatif de cette phase, à vérifier avant mise en production.
 
 ### Phase 8 — Checklists et rapports
+
 Tables `checklists`, `checklist_items`, `appointment_reports` (pas de `report_photos` — voir décision ci-dessous). Périmètre et décisions métier finalisés le 2026-12-15 (voir `03_DATABASE_SCHEMA.md` §7, `04_SECURITY_AND_PERMISSIONS.md` §3.1, `06_BUSINESS_LOGIC.md` §7.10, `07_UI_UX_SPECIFICATIONS.md` §9.5, `08_TESTING_AND_QA.md` §5.3) :
+
 - Réponses de checklist strictement booléennes (conforme/non conforme), validées par une Rule dédiée garantissant exhaustivité et appartenance stricte.
 - Rapports append-only : aucune modification ni suppression possible une fois soumis ; une correction crée un nouveau rapport relié à l'ancien (`corrects_report_id`), jamais une édition en place.
 - Historique figé par snapshot (`checklist_snapshot`) : une checklist modifiée ou désactivée après coup ne rend jamais un rapport existant illisible.
@@ -102,6 +112,7 @@ Tables `checklists`, `checklist_items`, `appointment_reports` (pas de `report_ph
 **Non fait / reporté :** vérification visuelle/responsive en navigateur réel (même limite d'environnement que les phases précédentes — aucun outil d'automatisation navigateur disponible) ; sélecteur de photos à l'intérieur même du formulaire de rapport (le rattachement reste automatique à la soumission, sans écran de sélection manuelle — cohérent avec la décision D, non demandé explicitement).
 
 ### Phase 9 — Factures et tableau de bord
+
 Tables `invoices`, `invoice_items`, `payments` (suivi manuel), `document_sequences`. Indicateurs du dashboard calculés à partir de données réelles filtrées par organisation.
 
 **Fait :** migrations `document_sequences`/`invoices`/`invoice_items`/`payments` avec FK composites `(organization_id, X)` (`RESTRICT` client/rendez-vous/contrat/service, `CASCADE` facture→lignes) et `UNIQUE(organization_id, invoice_number)` (NULL multiples autorisés — un brouillon n'a pas encore de numéro) ; modèles `Invoice`/`InvoiceItem`/`Payment`/`DocumentSequence` (`BelongsToOrganization`), enum `InvoiceStatus` à 5 valeurs stockées (`draft→issued→sent→paid`, `cancelled` accessible avant `paid`) — `overdue`/`partially_paid` **jamais stockés**, toujours calculés (`Invoice::isOverdue()`/`isPartiallyPaid()`/`amountPaid()`/`balanceDue()`, ce dernier couple normalisé à 2 décimales via `bcadd`/`bcsub` pour rester identique entre pilotes SQLite/PostgreSQL malgré leur représentation différente de `sum()`) ; `InvoicePolicy` (FULL owner/FULL manager/NONE employee, `update`/`delete` bornés au statut `draft`, `recordPayment` borné à `issued`/`sent`) et `PaymentPolicy` (FULL owner/FULL manager/NONE employee, aucune méthode `update`/`delete` — paiement immuable) ; CRUD complet des factures brouillon (`CreateInvoice`/`UpdateInvoice`/`DeleteInvoice`, remplacement intégral des lignes à chaque modification comme `UpdateChecklist` en Phase 8, montants toujours recalculés serveur depuis les lignes via `CalculatesInvoiceTotals`, jamais acceptés du client) ; émission (`IssueInvoice`, préexistante — numérotation par organisation et par année civile sous verrou `organizations` puis `document_sequences`, identique à la stratégie de `CreateCustomer` en Phase 4) ; transitions `send`/`cancel` (`TransitionsInvoiceStatus`, même patron que `TransitionsContractStatus` en Phase 6) ; enregistrement de paiements (`RecordPayment` : verrouillage de la ligne facture, revérification sous verrou à la fois du statut — `issued`/`sent` — et du solde réel (`PaymentExceedsBalanceException` si le solde a changé depuis la validation de la requête, ex. paiement concurrent intercalé), transition automatique vers `paid` dès que le cumul couvre `total_amount`, jamais un bouton « marquer payée » manuel ; devise/`customer_id` toujours dérivés de la facture verrouillée, jamais acceptés du client) ; interfaces React complètes (liste avec filtres statut/client/numéro et colonnes payé/reste dû, formulaire de création à lignes multiples avec totaux calculés en direct, fiche facture doublant comme page de détail — lignes figées hors `draft`, actions de transition, historique des paiements, formulaire d'enregistrement de paiement pré-rempli au solde restant ; page « Paiements » en lecture seule tous clients/factures confondus, justifiant `PaymentPolicy::viewAny`/`view` sinon inutilisées) intégrées à la navigation existante (`canManageInvoices`) ; tableau de bord étendu de deux indicateurs réels (factures impayées, encaissé du mois en cours), calculés et exposés uniquement pour owner/manager (`InvoicePolicy::viewAny`, jamais dupliqué en dur côté frontend) — aucun graphique (`07_UI_UX_SPECIFICATIONS.md` §5.2), aucun besoin confirmé et aucune bibliothèque déjà installée ; journalisation `activity_logs` de chaque opération (y compris la transition automatique `invoice.paid`, distincte de `payment.recorded`). Tests : CRUD/policies/transitions/paiements (`tests/Feature/Invoices/`), isolation multi-tenant factures et paiements y compris la FK composite `customer_id` (`tests/Feature/MultiTenant/InvoiceIsolationTest.php`, `PaymentIsolationTest.php`), concurrence réelle de la numérotation à l'émission et de l'enregistrement de paiements sur PostgreSQL (`tests/Concurrency/InvoiceNumberConcurrencyTest.php`, `RecordPaymentConcurrencyTest.php` — ce dernier a mis en évidence puis fait corriger une lacune réelle : la revérification du solde sous verrou était absente avant ces tests). Suite complète : 409 tests, SQLite (398 passés / 11 ignorés) et PostgreSQL réel sur `serviceflow_test` (**409 passés / 0 ignoré**) ; `npx tsc --noEmit` et `npm run build` sans erreur ; style `Pint`/`vp check` conforme sur tous les fichiers de cette phase.
@@ -119,6 +130,7 @@ Hors du périmètre documenté comme `[V3+]` (`03_DATABASE_SCHEMA.md` §12, déc
 **Non fait / reporté :** table `plans` (`03_DATABASE_SCHEMA.md` §12) non créée — un seul plan implicite via `config('paddle.price_id')`/`reference_price_usd` (49 USD/mois, mission), pas de catalogue multi-plans ; essai gratuit, proration, relances d'impayés (dunning) — Paddle les gère nativement côté Checkout/Billing, aucune logique dupliquée ici ; tableau de bord des événements webhook reçus/échoués ; vérification visuelle/responsive en navigateur réel (même limite d'environnement que les phases précédentes). Reste un scaffolding : aucun compte Paddle réel n'a été créé ni testé en conditions réelles depuis cet environnement — le lien « Manage subscription » n'a donc jamais été exercé contre un vrai portail Paddle, uniquement contre une réponse HTTP simulée en test ; à valider avec des identifiants sandbox/production réels avant tout lancement.
 
 ### Phase 10 — PWA, tests et stabilisation
+
 Manifest, Service Worker, page hors-ligne, tests fonctionnels des parcours complets, tests de sécurité (isolation, rôles, fichiers), tests sur mobile réel.
 
 **Fait :** périmètre PWA V1 strictement celui de `02_TECHNICAL_ARCHITECTURE.md` §9 (autorité sur les descriptions plus riches — synchronisation hors-ligne de données métier, file d'opérations en attente, résolution de conflit — de `07_UI_UX_SPECIFICATIONS.md` §27/`08_TESTING_AND_QA.md` §10, qui relèvent du V2+ et ne sont donc pas implémentées) : `public/manifest.webmanifest` (nom, icônes `192`/`512` générées depuis `public/images/brand/icon-master.png`, couleur de thème extraite de `--primary` de `resources/css/app.css`, `display: standalone`) ; Service Worker (`public/sw.js`) avec Cache First pour les ressources statiques (`/build/*`, icônes, manifest — peuplé à la demande plutôt que pré-caché par nom de fichier haché, pour rester valide à chaque build sans entretien manuel), Network First sans jamais écrire en cache pour les navigations (aucune donnée métier/financière mise en cache, conformément à la règle de sécurité hors-ligne) avec repli explicite vers `public/offline.html`, et Network Only (aucune interception) pour les routes d'authentification/compte (connexion, déconnexion, inscription, paramètres, 2FA, passkeys) ; versionnement du cache avec purge des anciennes versions à l'activation. Tests : `tests/Feature/PwaTest.php` (manifeste valide, fichiers présents, liens/enregistrement dans `app.blade.php`, jamais d'interception des routes sensibles). Audit de la couverture des tests de sécurité/isolation/rôles existants (voir Phase 2 et chaque phase métier) : ~96 cas répartis sur 13 fichiers sous `tests/Feature/MultiTenant/`, jugée déjà complète — complétée section « Mission de finalisation » ci-dessous par un scénario nommé supplémentaire plutôt que dupliquée.
@@ -126,6 +138,7 @@ Manifest, Service Worker, page hors-ligne, tests fonctionnels des parcours compl
 **Non fait / reporté :** synchronisation hors-ligne de données métier, file d'opérations en attente, résolution de conflit, notifications push, tests sur appareil mobile physique réel — tous V2+ ou hors de portée de cet environnement d'exécution (aucun navigateur/appareil réel disponible ici, seule la présence/le contenu des fichiers et leur intégration ont pu être vérifiés).
 
 ### Phase 11 — Pilote et lancement
+
 Déploiement chez 2-3 entreprises pilotes, collecte de retours, corrections priorisées (sécurité > bugs bloquants > erreurs de données > UX mobile), décision commerciale.
 
 **Nature de cette phase, signalée explicitement plutôt que contournée (`DEVELOPMENT_RULES.md` règle 22) :** ses critères de succès (`01_MVP_SPECIFICATIONS.md` §7 — 2 à 3 entreprises pilotes réellement actives, ≥10 interventions réelles, ≥5 rapports réels, décision commerciale) décrivent par construction une action humaine/commerciale externe (déploiement réel, entreprises réelles, décision de l'entreprise) qu'aucun agent ne peut exécuter depuis cet environnement de développement — aucun paiement réel, aucun déploiement en production, aucune donnée de pilote réelle n'a été simulée ici pour ne pas donner une fausse impression d'achèvement.
@@ -176,25 +189,26 @@ Chacun de ces modules dispose déjà d'une spécification dans `documentation/10
 
 > Réintégré en Phase 4 (contenu original, `archive/00_idee_saas_ORIGINAL_BACKUP.md` §21).
 
-| Risque | Mesure préventive |
-|---|---|
-| Mauvaise validation du marché | Entretiens et pilote avant commercialisation (Phase 0) |
-| Complexité multi-tenant | Tests d'isolation dès le départ (Phase 2, bloquante) |
-| Trop de fonctionnalités | Respect strict du périmètre V1 (`01_MVP_SPECIFICATIONS.md` §3) |
-| Coûts d'hébergement | Infrastructure simple et suivi des dépenses |
-| Photos trop volumineuses | Limites et compression adaptée (module fichiers) |
-| Mauvaise expérience mobile | Tests sur téléphone dès les premières interfaces |
-| Perte de données | Sauvegardes et tests de restauration |
-| Dépendance à une technologie | Dépendances maintenues, architecture monolithe modulaire simple |
-| Difficulté d'adoption | Interface simple et accompagnement des entreprises pilotes |
-| Manque de temps | Développement par petites étapes validées (une phase à la fois) |
-| *(risque documentaire, identifié en Phase 1-3)* | Spécifications normalisées et auditées avant développement (ce document et `documentation/`) |
+| Risque                                          | Mesure préventive                                                                            |
+| ----------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Mauvaise validation du marché                   | Entretiens et pilote avant commercialisation (Phase 0)                                       |
+| Complexité multi-tenant                         | Tests d'isolation dès le départ (Phase 2, bloquante)                                         |
+| Trop de fonctionnalités                         | Respect strict du périmètre V1 (`01_MVP_SPECIFICATIONS.md` §3)                               |
+| Coûts d'hébergement                             | Infrastructure simple et suivi des dépenses                                                  |
+| Photos trop volumineuses                        | Limites et compression adaptée (module fichiers)                                             |
+| Mauvaise expérience mobile                      | Tests sur téléphone dès les premières interfaces                                             |
+| Perte de données                                | Sauvegardes et tests de restauration                                                         |
+| Dépendance à une technologie                    | Dépendances maintenues, architecture monolithe modulaire simple                              |
+| Difficulté d'adoption                           | Interface simple et accompagnement des entreprises pilotes                                   |
+| Manque de temps                                 | Développement par petites étapes validées (une phase à la fois)                              |
+| _(risque documentaire, identifié en Phase 1-3)_ | Spécifications normalisées et auditées avant développement (ce document et `documentation/`) |
 
 ## Indicateurs de suivi du projet
 
 > Réintégré en Phase 4 (contenu original, `archive/00_idee_saas_ORIGINAL_BACKUP.md` §22). Aucun indicateur ne doit être interprété sans tenir compte de son contexte et de la taille de l'échantillon (particulièrement pendant la phase pilote, où les volumes sont faibles).
 
 **Indicateurs produit**
+
 - Nombre d'organisations actives.
 - Nombre d'utilisateurs actifs.
 - Nombre d'interventions créées.
@@ -204,6 +218,7 @@ Chacun de ces modules dispose déjà d'une spécification dans `documentation/10
 - Nombre de factures suivies.
 
 **Indicateurs qualité**
+
 - Nombre de bugs bloquants.
 - Nombre de problèmes critiques de sécurité (en particulier isolation multi-tenant).
 - Taux de réussite des tests (Pest).
@@ -211,6 +226,7 @@ Chacun de ces modules dispose déjà d'une spécification dans `documentation/10
 - Échecs de soumission de rapport.
 
 **Indicateurs commerciaux**
+
 - Organisations intéressées.
 - Organisations pilotes.
 - Organisations qui continuent à utiliser le produit après le pilote.

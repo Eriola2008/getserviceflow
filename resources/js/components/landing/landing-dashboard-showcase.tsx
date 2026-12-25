@@ -16,7 +16,9 @@ export default function LandingDashboardShowcase() {
             <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
                 <div className="mx-auto max-w-2xl text-center">
                     <div className="flex justify-center">
-                        <SectionEyebrow icon={LayoutDashboard}>{strings.dashboardShowcase.eyebrow}</SectionEyebrow>
+                        <SectionEyebrow icon={LayoutDashboard}>
+                            {strings.dashboardShowcase.eyebrow}
+                        </SectionEyebrow>
                     </div>
                     <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
                         {strings.dashboardShowcase.title}

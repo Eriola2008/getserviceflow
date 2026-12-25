@@ -2,19 +2,25 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\Appointments\ApprovePriceAdjustment;
 use App\Actions\Appointments\AssignMemberToAppointment;
 use App\Actions\Appointments\CancelAppointment;
 use App\Actions\Appointments\CompleteAppointment;
 use App\Actions\Appointments\ConfirmAppointment;
 use App\Actions\Appointments\CreateAppointment;
+use App\Actions\Appointments\DeclinePriceAdjustment;
 use App\Actions\Appointments\MarkAppointmentNoShow;
+use App\Actions\Appointments\ProposePriceAdjustment;
+use App\Actions\Appointments\RequestAppointmentCorrection;
 use App\Actions\Appointments\RescheduleAppointment;
 use App\Actions\Appointments\StartAppointment;
 use App\Actions\Appointments\UnassignMemberFromAppointment;
 use App\Actions\Appointments\UpdateAppointment;
+use App\Actions\Appointments\ValidateAppointment;
 use App\Enums\AppointmentStatus;
 use App\Exceptions\Appointments\AppointmentConflictException;
 use App\Exceptions\Appointments\InvalidAppointmentTransitionException;
+use App\Exceptions\Appointments\PendingPriceAdjustmentException;
 use App\Exceptions\Appointments\RequiredAppointmentPhotoMissingException;
 use App\Exceptions\Subscriptions\AppointmentLimitExceededException;
 use App\Http\Requests\Appointments\AssignAppointmentRequest;
@@ -23,6 +29,8 @@ use App\Http\Requests\Appointments\StoreAppointmentRequest;
 use App\Http\Requests\Appointments\UpdateAppointmentRequest;
 use App\Models\Appointment;
 use App\Models\AppointmentAssignment;
+use App\Models\AppointmentInternalMessage;
+use App\Models\AppointmentMessage;
 use App\Models\AppointmentPhoto;
 use App\Models\AppointmentReport;
 use App\Models\AppointmentRequest;
@@ -30,6 +38,7 @@ use App\Models\Contract;
 use App\Models\Customer;
 use App\Models\OrganizationMember;
 use App\Models\Service;
+use App\Notifications\JobMessageRepliedNotification;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -79,10 +88,10 @@ class AppointmentController extends Controller
             ->when($dateFrom !== '', fn ($query) => $query->where('scheduled_start_at', '>=', Carbon::parse($dateFrom, $organizationTimezone)->startOfDay()->utc()))
             ->when($dateTo !== '', fn ($query) => $query->where('scheduled_start_at', '<=', Carbon::parse($dateTo, $organizationTimezone)->endOfDay()->utc()))
             // Dashboard propriétaire (mission de finalisation, carte KPI « Missions à valider ») :
-            // aucun statut "en révision" n'existe (décision déjà documentée, Phase 7 — complétion
-            // terminale) — ce filtre repère plutôt les missions réellement terminées mais pour
-            // lesquelles aucun rapport n'a encore été soumis, un signal honnête plutôt qu'une
-            // fausse étape de validation inventée.
+            // ce filtre repère les missions réellement terminées (`completed`, donc déjà validées
+            // — distinct du statut `awaiting_validation` introduit au Lot 1, qui a son propre
+            // filtre `status=awaiting_validation`) pour lesquelles aucun rapport n'a encore été
+            // soumis.
             ->when($withoutReport, fn ($query) => $query->where('status', AppointmentStatus::Completed)->doesntHave('reports'))
             ->orderBy('scheduled_start_at')
             ->paginate(20)
@@ -96,7 +105,9 @@ class AppointmentController extends Controller
                     'assign' => $request->user()->can('assign', $appointment),
                     'confirm' => $request->user()->can('updateStatus', [$appointment, AppointmentStatus::Confirmed]),
                     'start' => $request->user()->can('updateStatus', [$appointment, AppointmentStatus::InProgress]),
-                    'complete' => $request->user()->can('updateStatus', [$appointment, AppointmentStatus::Completed]),
+                    'complete' => $request->user()->can('updateStatus', [$appointment, AppointmentStatus::AwaitingValidation]),
+                    'validate' => $request->user()->can('validateCompletion', $appointment),
+                    'requestCorrection' => $request->user()->can('requestCorrection', $appointment),
                     'noShow' => $request->user()->can('updateStatus', [$appointment, AppointmentStatus::NoShow]),
                 ],
             ]);
@@ -123,6 +134,11 @@ class AppointmentController extends Controller
             ],
             'pendingRequestsCount' => $request->user()->can('create', Appointment::class)
                 ? AppointmentRequest::where('status', 'pending')->count()
+                : 0,
+            // Lot 1 (validation finale isolée) : visible seulement à qui peut réellement valider
+            // (même garde que `pendingRequestsCount` ci-dessus — owner/manager uniquement).
+            'awaitingValidationCount' => $request->user()->can('create', Appointment::class)
+                ? Appointment::where('status', AppointmentStatus::AwaitingValidation)->count()
                 : 0,
         ]);
     }
@@ -191,7 +207,9 @@ class AppointmentController extends Controller
                     'assign' => $request->user()->can('assign', $appointment),
                     'confirm' => $request->user()->can('updateStatus', [$appointment, AppointmentStatus::Confirmed]),
                     'start' => $request->user()->can('updateStatus', [$appointment, AppointmentStatus::InProgress]),
-                    'complete' => $request->user()->can('updateStatus', [$appointment, AppointmentStatus::Completed]),
+                    'complete' => $request->user()->can('updateStatus', [$appointment, AppointmentStatus::AwaitingValidation]),
+                    'validate' => $request->user()->can('validateCompletion', $appointment),
+                    'requestCorrection' => $request->user()->can('requestCorrection', $appointment),
                     'noShow' => $request->user()->can('updateStatus', [$appointment, AppointmentStatus::NoShow]),
                 ],
             ]);
@@ -267,11 +285,21 @@ class AppointmentController extends Controller
             'reports.checklist:id,name',
             'reports.submittedBy:id,name',
             'reports.photos',
+            'priceAdjustedBy.user:id,name',
+            'internalMessages.author:id,name',
         ])->findOrFail($appointment);
 
         Gate::authorize('view', $appointment);
 
         $user = request()->user();
+        $canManageClientMessages = $user->can('manageClientMessages', $appointment);
+
+        // Correctif de précision (2026-12-25) : le fil de messages CLIENT n'est jamais chargé du
+        // tout pour un employé — jamais seulement masqué côté React, l'employé ne doit même pas
+        // recevoir ces données dans le payload Inertia.
+        if ($canManageClientMessages) {
+            $appointment->load('messages');
+        }
 
         return Inertia::render('appointments/edit', [
             'appointment' => [
@@ -280,6 +308,9 @@ class AppointmentController extends Controller
                 // recalculée à la demande depuis `started_at`/`completed_at` (audit mission de
                 // finalisation, Phase C : les horodatages existaient déjà, seul l'affichage manquait).
                 'actual_duration_minutes' => $appointment->actualDurationMinutes(),
+                'price_adjusted_by' => $appointment->priceAdjustedBy?->user
+                    ? ['id' => $appointment->priceAdjustedBy->user->id, 'name' => $appointment->priceAdjustedBy->user->name]
+                    : null,
                 'photos' => $appointment->photos->map(fn (AppointmentPhoto $photo) => [
                     'id' => $photo->id,
                     'original_filename' => $photo->original_filename,
@@ -290,6 +321,27 @@ class AppointmentController extends Controller
                         ? ['id' => $photo->uploadedBy->id, 'name' => $photo->uploadedBy->name]
                         : null,
                     'can' => ['delete' => $user->can('delete', $photo)],
+                ]),
+                'messages' => $canManageClientMessages
+                    ? $appointment->messages->map(fn (AppointmentMessage $message) => [
+                        'id' => $message->id,
+                        'author_type' => $message->author_type,
+                        'author_name' => $message->author_name,
+                        'body' => $message->body,
+                        'created_at' => $message->created_at,
+                    ])
+                    : [],
+                'internal_messages' => $appointment->internalMessages->map(fn (AppointmentInternalMessage $message) => [
+                    'id' => $message->id,
+                    'author_name' => $message->author_name,
+                    'is_mine' => $message->author_user_id === $user->id,
+                    'body' => $message->body,
+                    'has_voice_note' => $message->hasVoiceNote(),
+                    'voice_duration_seconds' => $message->voice_duration_seconds,
+                    'voice_url' => $message->hasVoiceNote()
+                        ? route('appointments.internal-messages.voice', [$appointment->id, $message->id])
+                        : null,
+                    'created_at' => $message->created_at,
                 ]),
                 'reports' => $appointment->reports->map(fn (AppointmentReport $report) => [
                     'id' => $report->id,
@@ -312,10 +364,16 @@ class AppointmentController extends Controller
                     'assign' => $user->can('assign', $appointment),
                     'confirm' => $user->can('updateStatus', [$appointment, AppointmentStatus::Confirmed]),
                     'start' => $user->can('updateStatus', [$appointment, AppointmentStatus::InProgress]),
-                    'complete' => $user->can('updateStatus', [$appointment, AppointmentStatus::Completed]),
+                    'complete' => $user->can('updateStatus', [$appointment, AppointmentStatus::AwaitingValidation]),
+                    'validate' => $user->can('validateCompletion', $appointment),
+                    'requestCorrection' => $user->can('requestCorrection', $appointment),
                     'noShow' => $user->can('updateStatus', [$appointment, AppointmentStatus::NoShow]),
                     'managePhotos' => $user->can('create', [AppointmentPhoto::class, $appointment]),
                     'submitReport' => $user->can('create', [AppointmentReport::class, $appointment]),
+                    'proposePriceAdjustment' => $user->can('proposePriceAdjustment', $appointment),
+                    'reviewPriceAdjustment' => $user->can('reviewPriceAdjustment', $appointment),
+                    'postInternalMessage' => $user->can('create', [AppointmentInternalMessage::class, $appointment]),
+                    'manageClientMessages' => $canManageClientMessages,
                 ],
             ],
             'members' => OrganizationMember::query()
@@ -429,7 +487,7 @@ class AppointmentController extends Controller
 
         try {
             $action->handle($appointment, $request->user());
-        } catch (InvalidAppointmentTransitionException|RequiredAppointmentPhotoMissingException $exception) {
+        } catch (InvalidAppointmentTransitionException|RequiredAppointmentPhotoMissingException|PendingPriceAdjustmentException $exception) {
             Inertia::flash('toast', ['type' => 'error', 'message' => $exception->getMessage()]);
 
             return back();
@@ -450,11 +508,16 @@ class AppointmentController extends Controller
         return $this->transition($request, $appointment, AppointmentStatus::InProgress, $action, 'Job started.');
     }
 
+    /**
+     * Marque le travail de l'employé comme terminé — passe à `awaiting_validation`, JAMAIS
+     * directement `completed` (Lot 1, 2026-12-25) : un owner/manager doit explicitement valider
+     * (`validateCompletion()`) avant que le client ne soit notifié.
+     */
     public function complete(Request $request, int $appointment, CompleteAppointment $action): RedirectResponse
     {
         $appointmentModel = Appointment::findOrFail($appointment);
 
-        Gate::authorize('updateStatus', [$appointmentModel, AppointmentStatus::Completed]);
+        Gate::authorize('updateStatus', [$appointmentModel, AppointmentStatus::AwaitingValidation]);
 
         $notes = $request->string('notes')->toString() ?: null;
 
@@ -466,7 +529,57 @@ class AppointmentController extends Controller
             return back();
         }
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Job completed.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Job marked as done — awaiting validation.']);
+
+        return back();
+    }
+
+    /**
+     * Owner/manager seulement (Policy `updateStatus` générique, cf. `AppointmentPolicy`) :
+     * `awaiting_validation` -> `completed`. Déclenche la notification client — jamais avant.
+     */
+    public function validateCompletion(Request $request, int $appointment, ValidateAppointment $action): RedirectResponse
+    {
+        $appointmentModel = Appointment::findOrFail($appointment);
+
+        Gate::authorize('validateCompletion', $appointmentModel);
+
+        try {
+            $action->handle($appointmentModel, $request->user());
+        } catch (InvalidAppointmentTransitionException $exception) {
+            Inertia::flash('toast', ['type' => 'error', 'message' => $exception->getMessage()]);
+
+            return back();
+        }
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Job validated and completed.']);
+
+        return back();
+    }
+
+    /**
+     * Owner/manager seulement : renvoie une mission `awaiting_validation` vers `in_progress`,
+     * motif obligatoire — l'employé doit la reprendre avant une nouvelle soumission.
+     */
+    public function requestCorrection(Request $request, int $appointment, RequestAppointmentCorrection $action): RedirectResponse
+    {
+        $appointmentModel = Appointment::findOrFail($appointment);
+
+        Gate::authorize('requestCorrection', $appointmentModel);
+
+        $validated = $request->validate([
+            'reason' => ['required', 'string', 'max:1000'],
+        ]);
+
+        try {
+            $action->handle($appointmentModel, $request->user(), $validated['reason']);
+        } catch (InvalidAppointmentTransitionException $exception) {
+            Inertia::flash('toast', ['type' => 'error', 'message' => $exception->getMessage()]);
+
+            return back();
+        }
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Sent back to the team for correction.']);
 
         return back();
     }
@@ -474,5 +587,88 @@ class AppointmentController extends Controller
     public function noShow(Request $request, int $appointment, MarkAppointmentNoShow $action): RedirectResponse
     {
         return $this->transition($request, $appointment, AppointmentStatus::NoShow, $action, 'No-show recorded.');
+    }
+
+    /**
+     * AJOUT 2 C (2026-12-25) : l'employé assigné propose un nouveau prix sur place.
+     */
+    public function proposePriceAdjustment(Request $request, int $appointment, ProposePriceAdjustment $action): RedirectResponse
+    {
+        $appointmentModel = Appointment::findOrFail($appointment);
+
+        Gate::authorize('proposePriceAdjustment', $appointmentModel);
+
+        $validated = $request->validate([
+            'adjusted_price' => ['required', 'numeric', 'min:0', 'max:999999.99'],
+            'reason' => ['required', 'string', 'max:1000'],
+        ]);
+
+        $action->handle($appointmentModel, $request->user(), $validated['adjusted_price'], $validated['reason']);
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'New price sent for review.']);
+
+        return back();
+    }
+
+    public function approvePriceAdjustment(Request $request, int $appointment, ApprovePriceAdjustment $action): RedirectResponse
+    {
+        $appointmentModel = Appointment::findOrFail($appointment);
+
+        Gate::authorize('reviewPriceAdjustment', $appointmentModel);
+
+        $validated = $request->validate([
+            'corrected_price' => ['nullable', 'numeric', 'min:0', 'max:999999.99'],
+        ]);
+
+        $action->handle($appointmentModel, $request->user(), $validated['corrected_price'] ?? null);
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Price adjustment approved.']);
+
+        return back();
+    }
+
+    public function declinePriceAdjustment(Request $request, int $appointment, DeclinePriceAdjustment $action): RedirectResponse
+    {
+        $appointmentModel = Appointment::findOrFail($appointment);
+
+        Gate::authorize('reviewPriceAdjustment', $appointmentModel);
+
+        $validated = $request->validate([
+            'reason' => ['required', 'string', 'max:1000'],
+        ]);
+
+        $action->handle($appointmentModel, $request->user(), $validated['reason']);
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Price adjustment declined.']);
+
+        return back();
+    }
+
+    /**
+     * Correctif de précision (2026-12-25) : owner/manager répond dans le MÊME fil que le client
+     * (`AppointmentMessage`, `author_type = 'owner'`) — jamais l'employé, même assigné (voir
+     * `AppointmentPolicy::manageClientMessages()`).
+     */
+    public function sendMessage(Request $request, int $appointment): RedirectResponse
+    {
+        $appointmentModel = Appointment::findOrFail($appointment);
+
+        Gate::authorize('manageClientMessages', $appointmentModel);
+
+        $validated = $request->validate([
+            'body' => ['required', 'string', 'max:2000'],
+        ]);
+
+        $message = AppointmentMessage::create([
+            'organization_id' => $appointmentModel->organization_id,
+            'appointment_id' => $appointmentModel->id,
+            'author_type' => 'owner',
+            'author_name' => $request->user()->name,
+            'body' => $validated['body'],
+        ]);
+
+        $appointmentModel->customer?->notify(new JobMessageRepliedNotification($message));
+
+        return back();
     }
 }

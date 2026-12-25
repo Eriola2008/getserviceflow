@@ -15,11 +15,15 @@ export default function LandingMobile() {
 
             <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8">
                 <div className="order-2 lg:order-1 lg:col-span-6">
-                    <SectionEyebrow icon={Smartphone}>{strings.mobile.eyebrow}</SectionEyebrow>
+                    <SectionEyebrow icon={Smartphone}>
+                        {strings.mobile.eyebrow}
+                    </SectionEyebrow>
                     <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
                         {strings.mobile.title}
                     </h2>
-                    <p className="mt-4 text-lg text-muted-foreground">{strings.mobile.description}</p>
+                    <p className="mt-4 text-lg text-muted-foreground">
+                        {strings.mobile.description}
+                    </p>
 
                     <ul className="mt-6 flex flex-col gap-3">
                         {strings.mobile.bullets.map((bullet) => (
@@ -27,7 +31,9 @@ export default function LandingMobile() {
                                 <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-success/10 text-success">
                                     <Check className="size-3.5" />
                                 </span>
-                                <span className="text-sm text-foreground">{bullet}</span>
+                                <span className="text-sm text-foreground">
+                                    {bullet}
+                                </span>
                             </li>
                         ))}
                     </ul>

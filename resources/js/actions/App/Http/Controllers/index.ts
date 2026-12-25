@@ -1,6 +1,7 @@
 import DashboardController from './DashboardController'
 import OrganizationCreationController from './OrganizationCreationController'
 import NotificationController from './NotificationController'
+import CashCollectionController from './CashCollectionController'
 import PushSubscriptionController from './PushSubscriptionController'
 import SubscriptionPlanSelectionController from './SubscriptionPlanSelectionController'
 import InvitationAcceptanceController from './InvitationAcceptanceController'
@@ -12,10 +13,12 @@ import ServiceController from './ServiceController'
 import ChecklistController from './ChecklistController'
 import ContractController from './ContractController'
 import AppointmentController from './AppointmentController'
+import AppointmentInternalMessageController from './AppointmentInternalMessageController'
 import AppointmentPhotoController from './AppointmentPhotoController'
 import AppointmentReportController from './AppointmentReportController'
 import AppointmentRequestController from './AppointmentRequestController'
 import InvoiceController from './InvoiceController'
+import PaymentProofController from './PaymentProofController'
 import PaymentController from './PaymentController'
 import BillingController from './BillingController'
 import PaddleWebhookController from './PaddleWebhookController'
@@ -26,6 +29,7 @@ const Controllers = {
     DashboardController: Object.assign(DashboardController, DashboardController),
     OrganizationCreationController: Object.assign(OrganizationCreationController, OrganizationCreationController),
     NotificationController: Object.assign(NotificationController, NotificationController),
+    CashCollectionController: Object.assign(CashCollectionController, CashCollectionController),
     PushSubscriptionController: Object.assign(PushSubscriptionController, PushSubscriptionController),
     SubscriptionPlanSelectionController: Object.assign(SubscriptionPlanSelectionController, SubscriptionPlanSelectionController),
     InvitationAcceptanceController: Object.assign(InvitationAcceptanceController, InvitationAcceptanceController),
@@ -37,10 +41,12 @@ const Controllers = {
     ChecklistController: Object.assign(ChecklistController, ChecklistController),
     ContractController: Object.assign(ContractController, ContractController),
     AppointmentController: Object.assign(AppointmentController, AppointmentController),
+    AppointmentInternalMessageController: Object.assign(AppointmentInternalMessageController, AppointmentInternalMessageController),
     AppointmentPhotoController: Object.assign(AppointmentPhotoController, AppointmentPhotoController),
     AppointmentReportController: Object.assign(AppointmentReportController, AppointmentReportController),
     AppointmentRequestController: Object.assign(AppointmentRequestController, AppointmentRequestController),
     InvoiceController: Object.assign(InvoiceController, InvoiceController),
+    PaymentProofController: Object.assign(PaymentProofController, PaymentProofController),
     PaymentController: Object.assign(PaymentController, PaymentController),
     BillingController: Object.assign(BillingController, BillingController),
     PaddleWebhookController: Object.assign(PaddleWebhookController, PaddleWebhookController),

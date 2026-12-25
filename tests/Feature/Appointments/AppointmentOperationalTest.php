@@ -192,5 +192,7 @@ it('keeps the full status history available alongside the real start/complete ti
 
     expect($appointment->statusHistory()->count())->toBe(4) // création + confirm + start + complete
         ->and($appointment->statusHistory()->where('new_status', 'in_progress')->exists())->toBeTrue()
-        ->and($appointment->statusHistory()->where('new_status', 'completed')->exists())->toBeTrue();
+        // Lot 1 : "complete" fait désormais passer par `awaiting_validation`, jamais directement
+        // `completed` (voir `ValidateAppointment` pour l'étape de validation finale).
+        ->and($appointment->statusHistory()->where('new_status', 'awaiting_validation')->exists())->toBeTrue();
 });
