@@ -66,6 +66,15 @@ jobs:
           DB_DATABASE: serviceflow
           DB_USERNAME: serviceflow
           DB_PASSWORD: password
+          # `composer setup` includes `npm run build`, which regenerates every Wayfinder
+          # route/action file in resources/js/{actions,routes,wayfinder} from routes/*.php — that
+          # regeneration doesn't go through Prettier, so it silently overwrites the committed,
+          # already-formatted versions with raw output right before `npm run check` (next step)
+          # inspects them, which then correctly reports them as "unformatted". Same env var, same
+          # reasoning, as the production Dockerfile: these files are committed and trusted as
+          # current, never regenerated during a build — confirmed as the real root cause after a
+          # real CI run here failed on exactly this (142 files, all generated, nothing hand-written).
+          WAYFINDER_SKIP: true
 
       - name: Run CI Checks
         run: composer ci:check

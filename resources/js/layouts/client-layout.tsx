@@ -13,6 +13,7 @@ import { useState } from 'react';
 import AppLogoIcon from '@/components/app-logo-icon';
 import { ClientNotificationBell } from '@/components/client/client-notification-bell';
 import EnableNotificationsPrompt from '@/components/enable-notifications-prompt';
+import { InstallAppPrompt } from '@/components/install-app-prompt';
 import {
     Sheet,
     SheetClose,
@@ -227,6 +228,7 @@ export default function ClientLayout({
                 </Sheet>
             </nav>
 
+            <InstallAppPrompt />
             <EnableNotificationsPrompt
                 subscribeUrl={storeClientPushSubscription().url}
             />
