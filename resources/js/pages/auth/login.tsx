@@ -13,7 +13,7 @@ import { register } from '@/routes';
 import { store as storeOrgLogin } from '@/routes/login';
 import { store as storeClientLogin } from '@/routes/client/login';
 import { request } from '@/routes/password';
-import type { Errors } from '@inertiajs/core';
+import type { Errors, HttpExceptionResponse } from '@inertiajs/core';
 
 type Props = {
     status?: string;
@@ -25,6 +25,8 @@ type Props = {
 // deux côtés par construction, jamais une coïncidence (voir les deux contrôleurs). C'est ce qui
 // rend ce "réessai silencieux" possible sans jamais afficher une erreur intermédiaire trompeuse.
 const CREDENTIALS_MISMATCH_MESSAGE = 'These credentials do not match our records.';
+
+const TOO_MANY_ATTEMPTS_MESSAGE = 'Too many login attempts. Please wait a minute and try again.';
 
 /**
  * Lien de connexion unique (retour terrain, 2026-12-26) : un seul "/login" pour owner/manager/
@@ -42,10 +44,35 @@ export default function Login({ status, canResetPassword }: Props) {
     const [processing, setProcessing] = useState(false);
     const [errors, setErrors] = useState<Errors>({});
 
+    // Retour terrain (2026-12-26) : un 429 brut (limiteur `throttle`, avant même que la requête
+    // n'atteigne `HandleInertiaRequests`) n'a pas l'en-tête `x-inertia` — Inertia n'appelle alors
+    // JAMAIS `onError`/`onSuccess` pour cette réponse (voir `handleNonInertiaResponse()` dans
+    // `@inertiajs/core`), seulement `onHttpException`. Sans ce handler, le bouton tournait
+    // indéfiniment sans aucun message (exactement le bug remonté). `onHttpException` affiche
+    // désormais un message clair et, en renvoyant `false`, supprime la boîte de dialogue HTML
+    // brute par défaut d'Inertia.
+    const handleHttpException = (response: HttpExceptionResponse): boolean => {
+        setErrors(
+            response.status === 429
+                ? { email: TOO_MANY_ATTEMPTS_MESSAGE }
+                : { email: 'Something went wrong. Please try again.' },
+        );
+
+        return false;
+    };
+
     const submit: FormEventHandler = (event) => {
         event.preventDefault();
         setProcessing(true);
         setErrors({});
+
+        // `chained` distingue le cas où l'essai `web` échoue avec le message "identifiants
+        // invalides" et déclenche un second essai sur le guard `customer` : dans ce cas, c'est la
+        // fin de CE second essai (pas du premier) qui doit relâcher le bouton. `onFinish` du
+        // premier essai s'exécute toujours (succès, erreur Inertia normale, OU réponse HTTP brute
+        // sans en-tête Inertia comme un 429) — c'est le seul hook fiable dans tous les cas, voir
+        // la note au-dessus de `handleHttpException`.
+        let chained = false;
 
         router.post(
             storeOrgLogin().url,
@@ -55,25 +82,29 @@ export default function Login({ status, canResetPassword }: Props) {
                 onError: (orgErrors) => {
                     if (orgErrors.email !== CREDENTIALS_MISMATCH_MESSAGE) {
                         setErrors(orgErrors);
-                        setProcessing(false);
 
                         return;
                     }
+
+                    chained = true;
 
                     router.post(
                         storeClientLogin().url,
                         { email, password, remember },
                         {
                             preserveScroll: true,
-                            onError: (clientErrors) => {
-                                setErrors(clientErrors);
-                                setProcessing(false);
-                            },
-                            onSuccess: () => setProcessing(false),
+                            onError: (clientErrors) => setErrors(clientErrors),
+                            onHttpException: handleHttpException,
+                            onFinish: () => setProcessing(false),
                         },
                     );
                 },
-                onSuccess: () => setProcessing(false),
+                onHttpException: handleHttpException,
+                onFinish: () => {
+                    if (!chained) {
+                        setProcessing(false);
+                    }
+                },
             },
         );
     };

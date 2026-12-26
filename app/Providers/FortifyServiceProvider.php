@@ -87,6 +87,24 @@ class FortifyServiceProvider extends ServiceProvider
             return Limit::perMinute(5)->by($throttleKey);
         });
 
+        /**
+         * Bug réel trouvé et corrigé (retour terrain, 2026-12-26) : `/login` (page unique) essaie
+         * TOUJOURS d'abord le guard `web` avant de retenter sur `client.login.store` — pour un
+         * client, ce premier essai échoue systématiquement (son e-mail ne correspond jamais à un
+         * `User`), consommant à chaque fois une unité du compteur `login` ci-dessus. Réutiliser ce
+         * même compteur nommé pour `client.login.store` (comme c'était le cas juste après avoir
+         * unifié la connexion) double alors la consommation par tentative — un client légitime
+         * pouvait épuiser la limite en 2-3 essais au lieu de 5, et un 429 brut (middleware
+         * `throttle`, jamais la belle exception de Fortify) laisse le bouton tourner indéfiniment
+         * côté React (voir `resources/js/pages/auth/login.tsx`). Compteur strictement séparé ici,
+         * jamais partagé avec `login`.
+         */
+        RateLimiter::for('client-login', function (Request $request) {
+            $throttleKey = Str::transliterate(Str::lower($request->input('email')).'|'.$request->ip());
+
+            return Limit::perMinute(5)->by($throttleKey);
+        });
+
         RateLimiter::for('passkeys', function (Request $request) {
             return Limit::perMinute(10)->by(
                 ($request->input('credential.id') ?: $request->session()->getId()).'|'.$request->ip(),
