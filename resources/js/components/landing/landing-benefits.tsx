@@ -35,18 +35,6 @@ export default function LandingBenefits() {
                             {strings.benefits.allInOneNote}
                         </p>
                     </div>
-
-                    <div className="mt-8 overflow-hidden rounded-2xl">
-                        <img
-                            src="/images/landing/cleaning-team-at-work.jpg"
-                            alt={strings.benefits.photoAlt}
-                            width={1200}
-                            height={800}
-                            loading="lazy"
-                            decoding="async"
-                            className="aspect-[4/3] w-full object-cover"
-                        />
-                    </div>
                 </div>
 
                 <div className="lg:col-span-7">

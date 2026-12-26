@@ -31,7 +31,7 @@ export default function LandingDashboardShowcase() {
                 <div className="mx-auto mt-14 max-w-5xl">
                     <ProductScreenshotFrame
                         src="/images/landing/dashboard-screenshot.png"
-                        alt={strings.hero.screenshotAlt}
+                        alt={strings.dashboardShowcase.alt}
                         width={1440}
                         height={860}
                     />

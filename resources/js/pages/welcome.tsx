@@ -14,6 +14,7 @@ import LandingPricing from '@/components/landing/landing-pricing';
 import LandingProblems from '@/components/landing/landing-problems';
 import LandingProduct from '@/components/landing/landing-product';
 import LandingScheduling from '@/components/landing/landing-scheduling';
+import LandingServices from '@/components/landing/landing-services';
 import LandingTeamManagement from '@/components/landing/landing-team-management';
 import LandingTrust from '@/components/landing/landing-trust';
 import LandingWorkflow from '@/components/landing/landing-workflow';
@@ -52,6 +53,8 @@ function WelcomeContent() {
 
                 <main className="flex-1">
                     <LandingHero />
+
+                    <LandingServices />
 
                     <LandingTrust />
 

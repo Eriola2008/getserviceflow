@@ -37,6 +37,23 @@ export type LandingBenefitItem = {
     description: string;
 };
 
+export type LandingServiceCardKey =
+    | 'sofa'
+    | 'carpet'
+    | 'mattress'
+    | 'rug'
+    | 'windows'
+    | 'house'
+    | 'office'
+    | 'car';
+
+export type LandingServiceItem = {
+    key: LandingServiceCardKey;
+    title: string;
+    description: string;
+    alt: string;
+};
+
 export type LandingProductImageKey =
     | 'dashboard'
     | 'collaborators'
@@ -99,10 +116,19 @@ export type LandingStrings = {
         primaryCta: string;
         secondaryCta: string;
         trust: LandingTrustItem[];
-        screenshotAlt: string;
+        heroPhotoAlt: string;
     };
     trust: {
+        eyebrow: string;
+        title: string;
+        description: string;
         items: LandingBenefitItem[];
+    };
+    services: {
+        eyebrow: string;
+        title: string;
+        description: string;
+        items: LandingServiceItem[];
     };
     problems: {
         eyebrow: string;
@@ -124,7 +150,6 @@ export type LandingStrings = {
         description: string;
         items: LandingBenefitItem[];
         allInOneNote: string;
-        photoAlt: string;
     };
     product: {
         eyebrow: string;
@@ -136,13 +161,13 @@ export type LandingStrings = {
         eyebrow: string;
         title: string;
         description: string;
+        alt: string;
     };
     workflow: {
         eyebrow: string;
         title: string;
         description: string;
         steps: LandingWorkflowStep[];
-        photoAlt: string;
     };
     pricing: {
         eyebrow: string;
@@ -184,7 +209,6 @@ export type LandingStrings = {
         title: string;
         description: string;
         cta: string;
-        photoAlt: string;
     };
     footer: {
         mission: string;
@@ -226,37 +250,105 @@ export const landingTranslations: Record<LandingLanguage, LandingStrings> = {
             titleAfter: 'in one place.',
             description:
                 'Manage your clients, your team, your schedules and your jobs from one single platform. Less mess, less forgotten tasks, more time to grow your business.',
-            primaryCta: 'Discover ServiceFlow',
-            secondaryCta: 'Log in',
+            primaryCta: "I'm a cleaning business",
+            secondaryCta: 'Client portal',
             trust: [
                 { label: 'Team roles & permissions' },
                 { label: 'One workspace per organization' },
                 { label: 'Secure, isolated company data' },
             ],
-            screenshotAlt:
-                'ServiceFlow dashboard showing active team members, pending invitations, unpaid invoices and monthly revenue',
+            heroPhotoAlt:
+                'A professional cleaner in uniform using an upholstery cleaning machine on a sofa in a bright, clean living room',
         },
         trust: {
+            eyebrow: 'Why clients trust the job',
+            title: 'Proof of work your clients can actually see',
+            description:
+                'Every job booked through ServiceFlow comes with the same four things a client looks for before trusting a cleaning company.',
             items: [
                 {
-                    title: 'Role-based access',
+                    title: 'Before/after photos',
                     description:
-                        'Owners, managers and employees each get exactly the access their role allows.',
+                        'Every employee documents the job with camera-only before and after photos, visible to you and the client.',
                 },
                 {
-                    title: 'Isolated company workspace',
+                    title: 'Clear invoicing',
                     description:
-                        'Your organization’s data lives in its own secure space, never shared with other companies.',
+                        'A clean, itemized invoice for every job, with payment tracked from issued to paid.',
                 },
                 {
-                    title: 'Invitations that expire automatically',
+                    title: 'Direct chat',
                     description:
-                        'Unused invitations expire on their own, so access never lingers longer than it should.',
+                        'Clients and your team message each other right on the job, no phone tag required.',
                 },
                 {
-                    title: 'Two-factor authentication & passkeys',
+                    title: 'Live job tracking',
                     description:
-                        'Sign in safely with an authenticator app or a passkey, in addition to your password.',
+                        'Clients see their job move from scheduled to in progress to completed, in real time.',
+                },
+            ],
+        },
+        services: {
+            eyebrow: 'Every service you offer',
+            title: 'Built for the jobs you actually do',
+            description:
+                'From a single sofa to a full office, ServiceFlow keeps every service you offer — and its proof of work — organized in one place.',
+            items: [
+                {
+                    key: 'sofa',
+                    title: 'Sofa & upholstery',
+                    description:
+                        'Deep cleaning for sofas, armchairs and upholstered furniture.',
+                    alt: 'A vacuum tool cleaning the cushion of an upholstered sofa',
+                },
+                {
+                    key: 'rug',
+                    title: 'Rug cleaning',
+                    description:
+                        'Careful cleaning for area rugs of every size and fabric.',
+                    alt: 'A vacuum cleaner on a patterned area rug',
+                },
+                {
+                    key: 'windows',
+                    title: 'Window cleaning',
+                    description:
+                        'Streak-free interior and exterior window cleaning.',
+                    alt: 'A professional cleaning a large glass door with a squeegee pole',
+                },
+                {
+                    key: 'house',
+                    title: 'House & apartment cleaning',
+                    description:
+                        'Full-home cleaning, from a quick refresh to a deep clean.',
+                    alt: 'Two professionals cleaning the inside of a bright modern home',
+                },
+                {
+                    key: 'car',
+                    title: 'Car interior cleaning',
+                    description:
+                        'Vacuuming, wiping and detailing for a spotless interior.',
+                    alt: 'A professional cleaning tool deep-cleaning a car seat',
+                },
+                {
+                    key: 'carpet',
+                    title: 'Carpet cleaning',
+                    description:
+                        'Steam and deep-clean carpets to lift stains and odors.',
+                    alt: 'A professional steam cleaning a carpet',
+                },
+                {
+                    key: 'mattress',
+                    title: 'Mattress cleaning',
+                    description:
+                        'Sanitize and deep-clean mattresses for a healthier home.',
+                    alt: 'A professional cleaning a mattress',
+                },
+                {
+                    key: 'office',
+                    title: 'Office cleaning',
+                    description:
+                        'Keep commercial spaces spotless on a schedule that fits your business.',
+                    alt: 'A professional cleaning an office space',
                 },
             ],
         },
@@ -414,8 +506,6 @@ export const landingTranslations: Record<LandingLanguage, LandingStrings> = {
             ],
             allInOneNote:
                 'Clients, scheduling, contracts, checklists, photo proof, reports, invoices and payments are already built in — your whole business runs from the same place today.',
-            photoAlt:
-                'Professional cleaning team working together in a modern home',
         },
         product: {
             eyebrow: 'See it for yourself',
@@ -480,14 +570,13 @@ export const landingTranslations: Record<LandingLanguage, LandingStrings> = {
                         'A completion report is collected automatically, then you invoice the client and record the payment once it’s settled.',
                 },
             ],
-            photoAlt:
-                'Organized cleaning team walking together with their equipment',
         },
         dashboardShowcase: {
             eyebrow: 'Your daily starting point',
             title: 'Everything important, on one screen',
             description:
                 'The dashboard is the first thing you see when you sign in: who’s active on your team, which invoices are still unpaid, and how much revenue came in this month.',
+            alt: 'ServiceFlow dashboard showing active team members, pending invitations, unpaid invoices and monthly revenue',
         },
         pricing: {
             eyebrow: 'Simple, transparent pricing',
@@ -625,8 +714,6 @@ export const landingTranslations: Record<LandingLanguage, LandingStrings> = {
             description:
                 'Create your organization and invite your team in a few minutes.',
             cta: 'Discover ServiceFlow',
-            photoAlt:
-                'Confident cleaning business professional in front of a service vehicle',
         },
         footer: {
             mission:

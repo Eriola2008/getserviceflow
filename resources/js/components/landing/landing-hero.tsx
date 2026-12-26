@@ -1,11 +1,11 @@
 import { Link } from '@inertiajs/react';
 import { Building2, ShieldCheck, Users } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
-import ProductScreenshotFrame from '@/components/landing/product-screenshot-frame';
 import SectionEyebrow from '@/components/landing/section-eyebrow';
 import { Button } from '@/components/ui/button';
 import { useLandingLanguage } from '@/lib/landing-i18n';
-import { login, register } from '@/routes';
+import client from '@/routes/client';
+import { register } from '@/routes';
 
 const TRUST_ICONS: LucideIcon[] = [Users, Building2, ShieldCheck];
 
@@ -55,7 +55,7 @@ export default function LandingHero() {
                             </Link>
                         </Button>
                         <Button size="lg" variant="outline" asChild>
-                            <Link href={login()}>
+                            <Link href={client.dashboard()}>
                                 {strings.hero.secondaryCta}
                             </Link>
                         </Button>
@@ -81,11 +81,17 @@ export default function LandingHero() {
                 </div>
 
                 <div className="motion-safe:animate-in motion-safe:delay-150 motion-safe:duration-700 motion-safe:fade-in motion-safe:slide-in-from-bottom-8 lg:col-span-6">
-                    <ProductScreenshotFrame
-                        src="/images/landing/dashboard-screenshot.png"
-                        alt={strings.hero.screenshotAlt}
-                        eager
-                    />
+                    <div className="overflow-hidden rounded-3xl shadow-[0_8px_24px_-8px_rgba(15,23,42,0.12),0_24px_48px_-16px_rgba(15,23,42,0.18)]">
+                        <img
+                            src="/images/landing/hero-cleaner-sofa.jpg"
+                            alt={strings.hero.heroPhotoAlt}
+                            width={1600}
+                            height={1200}
+                            loading="eager"
+                            decoding="async"
+                            className="aspect-[4/3] w-full object-cover"
+                        />
+                    </div>
                 </div>
             </div>
         </section>
