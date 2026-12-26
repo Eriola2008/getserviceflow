@@ -22,8 +22,13 @@ class ClientInvoiceController extends Controller
             // Un brouillon n'a jamais été communiqué au client : jamais visible dans le portail,
             // seuls les statuts déjà émis/envoyés/payés/annulés le sont.
             ->where('status', '!=', InvoiceStatus::Draft->value)
+            // Retour terrain (2026-12-26) : "cash to employee" ne doit jamais afficher les
+            // coordonnées de paiement de l'entreprise ni le bouton "submit proof" — ces deux-là
+            // n'ont de sens que pour "pay directly" (voir la page). `payment_collection_method`
+            // vit sur l'`Appointment`, pas sur `Invoice` elle-même.
+            ->with('appointment.assignedMembers.user:id,name')
             ->orderByDesc('issue_date')
-            ->get(['id', 'invoice_number', 'status', 'issue_date', 'due_date', 'total_amount', 'currency'])
+            ->get(['id', 'invoice_number', 'status', 'issue_date', 'due_date', 'total_amount', 'currency', 'appointment_id'])
             ->map(fn ($invoice) => [
                 'id' => $invoice->id,
                 'invoice_number' => $invoice->invoice_number,
@@ -33,6 +38,8 @@ class ClientInvoiceController extends Controller
                 'due_date' => $invoice->due_date,
                 'total_amount' => $invoice->total_amount,
                 'currency' => $invoice->currency,
+                'payment_collection_method' => $invoice->appointment?->payment_collection_method?->value,
+                'employee_name' => $invoice->appointment?->assignedMembers->first()?->user->name,
             ]);
 
         return Inertia::render('client/invoices/index', [

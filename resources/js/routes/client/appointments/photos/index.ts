@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Client\ClientAppointmentController::show
-* @see app/Http/Controllers/Client/ClientAppointmentController.php:188
+* @see app/Http/Controllers/Client/ClientAppointmentController.php:210
 * @route '/client/appointments/{appointment}/photos/{photo}'
 */
 export const show = (args: { appointment: string | number, photo: string | number } | [appointment: string | number, photo: string | number ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ show.definition = {
 
 /**
 * @see \App\Http\Controllers\Client\ClientAppointmentController::show
-* @see app/Http/Controllers/Client/ClientAppointmentController.php:188
+* @see app/Http/Controllers/Client/ClientAppointmentController.php:210
 * @route '/client/appointments/{appointment}/photos/{photo}'
 */
 show.url = (args: { appointment: string | number, photo: string | number } | [appointment: string | number, photo: string | number ], options?: RouteQueryOptions) => {
@@ -42,7 +42,7 @@ show.url = (args: { appointment: string | number, photo: string | number } | [ap
 
 /**
 * @see \App\Http\Controllers\Client\ClientAppointmentController::show
-* @see app/Http/Controllers/Client/ClientAppointmentController.php:188
+* @see app/Http/Controllers/Client/ClientAppointmentController.php:210
 * @route '/client/appointments/{appointment}/photos/{photo}'
 */
 show.get = (args: { appointment: string | number, photo: string | number } | [appointment: string | number, photo: string | number ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -52,7 +52,7 @@ show.get = (args: { appointment: string | number, photo: string | number } | [ap
 
 /**
 * @see \App\Http\Controllers\Client\ClientAppointmentController::show
-* @see app/Http/Controllers/Client/ClientAppointmentController.php:188
+* @see app/Http/Controllers/Client/ClientAppointmentController.php:210
 * @route '/client/appointments/{appointment}/photos/{photo}'
 */
 show.head = (args: { appointment: string | number, photo: string | number } | [appointment: string | number, photo: string | number ], options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -62,7 +62,7 @@ show.head = (args: { appointment: string | number, photo: string | number } | [a
 
 /**
 * @see \App\Http\Controllers\Client\ClientAppointmentController::show
-* @see app/Http/Controllers/Client/ClientAppointmentController.php:188
+* @see app/Http/Controllers/Client/ClientAppointmentController.php:210
 * @route '/client/appointments/{appointment}/photos/{photo}'
 */
 const showForm = (args: { appointment: string | number, photo: string | number } | [appointment: string | number, photo: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -72,7 +72,7 @@ const showForm = (args: { appointment: string | number, photo: string | number }
 
 /**
 * @see \App\Http\Controllers\Client\ClientAppointmentController::show
-* @see app/Http/Controllers/Client/ClientAppointmentController.php:188
+* @see app/Http/Controllers/Client/ClientAppointmentController.php:210
 * @route '/client/appointments/{appointment}/photos/{photo}'
 */
 showForm.get = (args: { appointment: string | number, photo: string | number } | [appointment: string | number, photo: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -82,7 +82,7 @@ showForm.get = (args: { appointment: string | number, photo: string | number } |
 
 /**
 * @see \App\Http\Controllers\Client\ClientAppointmentController::show
-* @see app/Http/Controllers/Client/ClientAppointmentController.php:188
+* @see app/Http/Controllers/Client/ClientAppointmentController.php:210
 * @route '/client/appointments/{appointment}/photos/{photo}'
 */
 showForm.head = (args: { appointment: string | number, photo: string | number } | [appointment: string | number, photo: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({

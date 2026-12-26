@@ -1,7 +1,11 @@
 import { Head, useForm, usePoll } from '@inertiajs/react';
-import { Download, Receipt, Upload } from 'lucide-react';
+import { Banknote, Download, Receipt, Upload } from 'lucide-react';
 import { useState } from 'react';
 import { InvoiceStatusBadge } from '@/components/invoices/invoice-status-badge';
+import {
+    PaymentDetailsNote,
+    type PaymentDetails,
+} from '@/components/payment-details-note';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import {
@@ -39,12 +43,8 @@ type ClientInvoice = {
     due_date: string | null;
     total_amount: string;
     currency: string;
-};
-
-type PaymentDetails = {
-    mobile_money_number: string | null;
-    beneficiary_name: string | null;
-    instructions: string | null;
+    payment_collection_method: 'cash_to_employee' | 'pay_directly' | null;
+    employee_name: string | null;
 };
 
 type Props = {
@@ -72,11 +72,6 @@ export default function ClientInvoicesIndex({
     invoices,
     paymentDetails,
 }: Props) {
-    const hasPaymentDetails = Boolean(
-        paymentDetails.mobile_money_number ||
-        paymentDetails.beneficiary_name ||
-        paymentDetails.instructions,
-    );
     const [submittingFor, setSubmittingFor] = useState<ClientInvoice | null>(
         null,
     );
@@ -201,61 +196,47 @@ export default function ClientInvoicesIndex({
                                                 it's confirmed.
                                             </div>
                                         )}
-                                        {unpaid && (
-                                            <div className="rounded-lg bg-secondary/60 p-3 text-sm">
-                                                {hasPaymentDetails ? (
-                                                    <>
-                                                        <p className="font-medium text-foreground">
-                                                            How to pay
-                                                        </p>
-                                                        {paymentDetails.mobile_money_number && (
-                                                            <p className="text-muted-foreground">
-                                                                Mobile Money:{' '}
-                                                                <span className="font-medium text-foreground">
-                                                                    {
-                                                                        paymentDetails.mobile_money_number
-                                                                    }
-                                                                </span>
-                                                            </p>
-                                                        )}
-                                                        {paymentDetails.beneficiary_name && (
-                                                            <p className="text-muted-foreground">
-                                                                Beneficiary:{' '}
-                                                                <span className="font-medium text-foreground">
-                                                                    {
-                                                                        paymentDetails.beneficiary_name
-                                                                    }
-                                                                </span>
-                                                            </p>
-                                                        )}
-                                                        {paymentDetails.instructions && (
-                                                            <p className="mt-1 text-muted-foreground">
-                                                                {
-                                                                    paymentDetails.instructions
-                                                                }
-                                                            </p>
-                                                        )}
-                                                    </>
-                                                ) : (
-                                                    <p className="text-muted-foreground">
-                                                        Please contact us to
-                                                        arrange payment.
+                                        {unpaid &&
+                                            invoice.payment_collection_method ===
+                                                'cash_to_employee' && (
+                                                <div className="rounded-lg bg-secondary/60 p-3 text-sm">
+                                                    <p className="flex items-center gap-1.5 font-medium text-foreground">
+                                                        <Banknote className="size-4" />
+                                                        Pay on site
                                                     </p>
-                                                )}
-                                                <Button
-                                                    size="sm"
-                                                    className="mt-2"
-                                                    onClick={() =>
-                                                        openSubmitDialog(
-                                                            invoice,
-                                                        )
-                                                    }
-                                                >
-                                                    <Upload />
-                                                    I've paid — submit proof
-                                                </Button>
-                                            </div>
-                                        )}
+                                                    <p className="mt-1 text-muted-foreground">
+                                                        {invoice.employee_name
+                                                            ? `Pay ${invoice.employee_name} directly, in cash, once the job is done.`
+                                                            : 'Pay the team member directly, in cash, once the job is done.'}{' '}
+                                                        No action needed here —
+                                                        they'll confirm they
+                                                        received it.
+                                                    </p>
+                                                </div>
+                                            )}
+                                        {unpaid &&
+                                            invoice.payment_collection_method !==
+                                                'cash_to_employee' && (
+                                                <div className="space-y-2">
+                                                    <PaymentDetailsNote
+                                                        details={
+                                                            paymentDetails
+                                                        }
+                                                    />
+                                                    <Button
+                                                        size="sm"
+                                                        onClick={() =>
+                                                            openSubmitDialog(
+                                                                invoice,
+                                                            )
+                                                        }
+                                                    >
+                                                        <Upload />
+                                                        I've paid — submit
+                                                        proof
+                                                    </Button>
+                                                </div>
+                                            )}
                                     </CardContent>
                                 </Card>
                             );

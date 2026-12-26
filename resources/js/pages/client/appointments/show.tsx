@@ -9,6 +9,10 @@ import {
 import { useState } from 'react';
 import { AppointmentStatusBadge } from '@/components/appointments/appointment-status-badge';
 import { LiveChronometer } from '@/components/appointments/live-chronometer';
+import {
+    PaymentDetailsNote,
+    type PaymentDetails,
+} from '@/components/payment-details-note';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
@@ -69,12 +73,14 @@ type Props = {
         messages: Message[];
         started_at: string | null;
         actual_duration_minutes: number | null;
+        payment_collection_method: 'cash_to_employee' | 'pay_directly' | null;
         can: {
             confirm: boolean;
             requestReschedule: boolean;
             requestCancellation: boolean;
         };
     };
+    paymentDetails: PaymentDetails;
 };
 
 const TIMELINE_STEPS: { status: string; label: string }[] = [
@@ -97,7 +103,10 @@ function clientDisplayStatus(
     return status === 'awaiting_validation' ? 'in_progress' : status;
 }
 
-export default function ClientAppointmentShow({ appointment }: Props) {
+export default function ClientAppointmentShow({
+    appointment,
+    paymentDetails,
+}: Props) {
     const timezone = useOrganizationTimezone();
     const [rescheduling, setRescheduling] = useState(false);
     const [cancelling, setCancelling] = useState(false);
@@ -332,6 +341,12 @@ export default function ClientAppointmentShow({ appointment }: Props) {
                         )}
                     </CardContent>
                 </Card>
+
+                {!isCancelledOrNoShow &&
+                    appointment.payment_collection_method ===
+                        'pay_directly' && (
+                        <PaymentDetailsNote details={paymentDetails} />
+                    )}
 
                 {appointment.photos.length > 0 && (
                     <Card className="rounded-2xl border-border shadow-sm">

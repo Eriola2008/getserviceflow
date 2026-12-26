@@ -83,7 +83,7 @@ index.form = indexForm
 
 /**
 * @see \App\Http\Controllers\Client\ClientInvoiceController::pdf
-* @see app/Http/Controllers/Client/ClientInvoiceController.php:54
+* @see app/Http/Controllers/Client/ClientInvoiceController.php:61
 * @route '/client/invoices/{invoice}/pdf'
 */
 export const pdf = (args: { invoice: string | number } | [invoice: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -98,7 +98,7 @@ pdf.definition = {
 
 /**
 * @see \App\Http\Controllers\Client\ClientInvoiceController::pdf
-* @see app/Http/Controllers/Client/ClientInvoiceController.php:54
+* @see app/Http/Controllers/Client/ClientInvoiceController.php:61
 * @route '/client/invoices/{invoice}/pdf'
 */
 pdf.url = (args: { invoice: string | number } | [invoice: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -125,7 +125,7 @@ pdf.url = (args: { invoice: string | number } | [invoice: string | number ] | st
 
 /**
 * @see \App\Http\Controllers\Client\ClientInvoiceController::pdf
-* @see app/Http/Controllers/Client/ClientInvoiceController.php:54
+* @see app/Http/Controllers/Client/ClientInvoiceController.php:61
 * @route '/client/invoices/{invoice}/pdf'
 */
 pdf.get = (args: { invoice: string | number } | [invoice: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -135,7 +135,7 @@ pdf.get = (args: { invoice: string | number } | [invoice: string | number ] | st
 
 /**
 * @see \App\Http\Controllers\Client\ClientInvoiceController::pdf
-* @see app/Http/Controllers/Client/ClientInvoiceController.php:54
+* @see app/Http/Controllers/Client/ClientInvoiceController.php:61
 * @route '/client/invoices/{invoice}/pdf'
 */
 pdf.head = (args: { invoice: string | number } | [invoice: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -145,7 +145,7 @@ pdf.head = (args: { invoice: string | number } | [invoice: string | number ] | s
 
 /**
 * @see \App\Http\Controllers\Client\ClientInvoiceController::pdf
-* @see app/Http/Controllers/Client/ClientInvoiceController.php:54
+* @see app/Http/Controllers/Client/ClientInvoiceController.php:61
 * @route '/client/invoices/{invoice}/pdf'
 */
 const pdfForm = (args: { invoice: string | number } | [invoice: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -155,7 +155,7 @@ const pdfForm = (args: { invoice: string | number } | [invoice: string | number 
 
 /**
 * @see \App\Http\Controllers\Client\ClientInvoiceController::pdf
-* @see app/Http/Controllers/Client/ClientInvoiceController.php:54
+* @see app/Http/Controllers/Client/ClientInvoiceController.php:61
 * @route '/client/invoices/{invoice}/pdf'
 */
 pdfForm.get = (args: { invoice: string | number } | [invoice: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -165,7 +165,7 @@ pdfForm.get = (args: { invoice: string | number } | [invoice: string | number ] 
 
 /**
 * @see \App\Http\Controllers\Client\ClientInvoiceController::pdf
-* @see app/Http/Controllers/Client/ClientInvoiceController.php:54
+* @see app/Http/Controllers/Client/ClientInvoiceController.php:61
 * @route '/client/invoices/{invoice}/pdf'
 */
 pdfForm.head = (args: { invoice: string | number } | [invoice: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({

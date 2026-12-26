@@ -237,6 +237,114 @@ it('lets the owner decline a request directly from pending without creating a jo
     Notification::assertSentTo($customer, JobRequestDeclinedNotification::class);
 });
 
+it('lets the owner revise an already-sent price offer before the customer accepts it', function () {
+    Notification::fake();
+    [$organization, $owner, $customer, $service, $ownerMembership] = makeOrgOwnerCustomerAndService();
+
+    app(TenantContext::class)->setOrganization($organization->id);
+    $appointmentRequest = AppointmentRequest::create([
+        'organization_id' => $organization->id,
+        'customer_id' => $customer->id,
+        'service_id' => $service->id,
+        'title' => 'Routine service',
+        'payment_collection_method' => 'pay_directly',
+        'final_price' => 55,
+        'offered_start_at' => now()->addDays(2),
+        'offered_member_id' => $ownerMembership->id,
+        'price_set_by' => $owner->id,
+        'price_set_at' => now(),
+        'status' => 'awaiting_price_acceptance',
+    ]);
+    app(TenantContext::class)->markUnresolved();
+
+    $newOfferedStart = now()->addDays(3)->format('Y-m-d\TH:i');
+
+    // Le prix n'est jamais bloqué tant que le client n'a pas accepté : un second appel sur la
+    // MÊME demande, toujours `awaiting_price_acceptance`, doit réussir (pas un 409).
+    $this->actingAs($owner)->post(route('appointment-requests.offer-price', $appointmentRequest), [
+        'final_price' => 45,
+        'offered_start_at' => $newOfferedStart,
+        'offered_member_id' => $ownerMembership->id,
+    ])->assertRedirect(route('appointment-requests.index'));
+
+    $appointmentRequest->refresh();
+
+    expect($appointmentRequest->status->value)->toBe('awaiting_price_acceptance')
+        ->and((float) $appointmentRequest->final_price)->toBe(45.0)
+        ->and($appointmentRequest->appointment_id)->toBeNull();
+
+    Notification::assertSentToTimes($customer, JobRequestPriceOfferedNotification::class, 1);
+
+    // Le client accepte le prix REVISE, jamais celui d'origine.
+    $this->actingAs($customer, 'customer')
+        ->post(route('client.appointment-requests.accept-offer', $appointmentRequest))
+        ->assertRedirect();
+
+    $appointment = Appointment::where('customer_id', $customer->id)->sole();
+    expect((float) $appointment->unit_price)->toBe(45.0);
+});
+
+it('never lets the owner revise the price once the customer has already accepted or declined', function () {
+    [$organization, $owner, $customer, $service, $ownerMembership] = makeOrgOwnerCustomerAndService();
+
+    app(TenantContext::class)->setOrganization($organization->id);
+    $approvedRequest = AppointmentRequest::create([
+        'organization_id' => $organization->id,
+        'customer_id' => $customer->id,
+        'service_id' => $service->id,
+        'title' => 'Already approved',
+        'payment_collection_method' => 'pay_directly',
+        'final_price' => 55,
+        'offered_start_at' => now()->addDays(2),
+        'offered_member_id' => $ownerMembership->id,
+        'price_set_by' => $owner->id,
+        'price_set_at' => now(),
+        'status' => 'approved',
+        'reviewed_at' => now(),
+    ]);
+    app(TenantContext::class)->markUnresolved();
+
+    $this->actingAs($owner)->post(route('appointment-requests.offer-price', $approvedRequest), [
+        'final_price' => 99,
+        'offered_start_at' => now()->addDays(3)->format('Y-m-d\TH:i'),
+        'offered_member_id' => $ownerMembership->id,
+    ])->assertStatus(409);
+
+    expect($approvedRequest->refresh()->final_price)->not->toEqual('99.00');
+});
+
+it('shows the company\'s payment details to the customer once a "pay directly" price offer is sent', function () {
+    [$organization, $owner, $customer, $service, $ownerMembership] = makeOrgOwnerCustomerAndService();
+    $organization->update([
+        'payment_mobile_money_number' => '+123456789',
+        'payment_beneficiary_name' => 'Acme Cleaning Co',
+    ]);
+
+    app(TenantContext::class)->setOrganization($organization->id);
+    $appointmentRequest = AppointmentRequest::create([
+        'organization_id' => $organization->id,
+        'customer_id' => $customer->id,
+        'service_id' => $service->id,
+        'title' => 'Routine service',
+        'payment_collection_method' => 'pay_directly',
+        'final_price' => 55,
+        'offered_start_at' => now()->addDays(2),
+        'offered_member_id' => $ownerMembership->id,
+        'price_set_by' => $owner->id,
+        'price_set_at' => now(),
+        'status' => 'awaiting_price_acceptance',
+    ]);
+    app(TenantContext::class)->markUnresolved();
+
+    $this->actingAs($customer, 'customer')
+        ->get(route('client.appointments.index'))
+        ->assertInertia(fn ($page) => $page
+            ->component('client/appointments/index')
+            ->where('requests.0.payment_collection_method', 'pay_directly')
+            ->where('paymentDetails.mobile_money_number', '+123456789')
+            ->where('paymentDetails.beneficiary_name', 'Acme Cleaning Co'));
+});
+
 it('never lets an owner from another organization offer a price or decline a request', function () {
     [$organization, , $customer, $service, $ownerMembership] = makeOrgOwnerCustomerAndService();
     [, $otherOwner] = makeOrgOwnerCustomerAndService();

@@ -75,14 +75,28 @@ export default function AppointmentRequestsIndex({ requests, members }: Props) {
     // rechargement manuel.
     usePoll(15000, { only: ['requests'] });
 
+    // Retour terrain (2026-12-26) : le prix reste modifiable tant que le client n'a pas accepté —
+    // en édition (offre déjà envoyée), on pré-remplit depuis l'offre EN COURS (final_price/
+    // offered_start_at/offered_member), jamais depuis la suggestion initiale du client, sinon la
+    // seconde offre écraserait silencieusement ce qui a déjà été envoyé avec les valeurs d'origine.
     function openOfferDialog(request: AppointmentRequestRecord) {
-        setFinalPrice(request.proposed_price ?? '');
+        const alreadyOffered = request.status === 'awaiting_price_acceptance';
+
+        setFinalPrice(
+            alreadyOffered
+                ? (request.final_price ?? '')
+                : (request.proposed_price ?? ''),
+        );
         setOfferedStartAt(
-            request.requested_start_at
-                ? request.requested_start_at.slice(0, 16)
+            alreadyOffered
+                ? (request.offered_start_at?.slice(0, 16) ?? '')
+                : (request.requested_start_at?.slice(0, 16) ?? '')
+        );
+        setMemberId(
+            alreadyOffered && request.offered_member
+                ? String(request.offered_member.id)
                 : '',
         );
-        setMemberId('');
         setOffering(request);
     }
 
@@ -284,13 +298,31 @@ export default function AppointmentRequestsIndex({ requests, members }: Props) {
                                                 </p>
                                             )}
                                         </div>
-                                        <Badge
-                                            variant={
-                                                STATUS_VARIANT[request.status]
-                                            }
-                                        >
-                                            {STATUS_LABEL[request.status]}
-                                        </Badge>
+                                        <div className="flex items-center gap-2">
+                                            <Badge
+                                                variant={
+                                                    STATUS_VARIANT[
+                                                        request.status
+                                                    ]
+                                                }
+                                            >
+                                                {STATUS_LABEL[request.status]}
+                                            </Badge>
+                                            {request.status ===
+                                                'awaiting_price_acceptance' && (
+                                                <Button
+                                                    size="sm"
+                                                    variant="outline"
+                                                    onClick={() =>
+                                                        openOfferDialog(
+                                                            request,
+                                                        )
+                                                    }
+                                                >
+                                                    Edit price
+                                                </Button>
+                                            )}
+                                        </div>
                                     </li>
                                 ))}
                             </ul>
@@ -305,11 +337,15 @@ export default function AppointmentRequestsIndex({ requests, members }: Props) {
             >
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>Send a price offer</DialogTitle>
+                        <DialogTitle>
+                            {offering?.status === 'awaiting_price_acceptance'
+                                ? 'Edit the price offer'
+                                : 'Send a price offer'}
+                        </DialogTitle>
                         <DialogDescription>
-                            The customer must accept this before any team member
-                            is sent — no negotiation back and forth, a single
-                            firm offer.
+                            {offering?.status === 'awaiting_price_acceptance'
+                                ? "This replaces the offer currently waiting on the customer's answer — they'll be notified of the new price. The price is never locked in until they accept it."
+                                : 'The customer must accept this before any team member is sent. You can still change the price later, as long as they haven\'t accepted yet.'}
                         </DialogDescription>
                     </DialogHeader>
                     <div className="space-y-4">
@@ -379,7 +415,9 @@ export default function AppointmentRequestsIndex({ requests, members }: Props) {
                             onClick={submitOffer}
                         >
                             {processing && <Spinner />}
-                            Send offer
+                            {offering?.status === 'awaiting_price_acceptance'
+                                ? 'Send updated offer'
+                                : 'Send offer'}
                         </Button>
                     </DialogFooter>
                 </DialogContent>

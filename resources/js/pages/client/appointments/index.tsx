@@ -10,6 +10,10 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import { AppointmentStatusBadge } from '@/components/appointments/appointment-status-badge';
+import {
+    PaymentDetailsNote,
+    type PaymentDetails,
+} from '@/components/payment-details-note';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -23,7 +27,7 @@ import {
     declineOffer,
 } from '@/routes/client/appointment-requests';
 import { show } from '@/routes/client/appointments';
-import type { AppointmentStatusValue } from '@/types';
+import type { AppointmentStatusValue, PaymentCollectionMethodValue } from '@/types';
 
 type ClientAppointment = {
     id: number;
@@ -44,12 +48,14 @@ type ClientAppointmentRequest = {
     final_price: string | null;
     offered_start_at: string | null;
     offered_member: string | null;
+    payment_collection_method: PaymentCollectionMethodValue;
     currency: string;
 };
 
 type Props = {
     appointments: ClientAppointment[];
     requests: ClientAppointmentRequest[];
+    paymentDetails: PaymentDetails;
 };
 
 const PAST_STATUSES: AppointmentStatusValue[] = [
@@ -61,6 +67,7 @@ const PAST_STATUSES: AppointmentStatusValue[] = [
 export default function ClientAppointmentsIndex({
     appointments,
     requests,
+    paymentDetails,
 }: Props) {
     const timezone = useOrganizationTimezone();
     const [tab, setTab] = useState<'upcoming' | 'past'>('upcoming');
@@ -168,6 +175,15 @@ export default function ClientAppointmentsIndex({
                                                     </p>
                                                 )}
                                             </div>
+
+                                            {request.payment_collection_method ===
+                                                'pay_directly' && (
+                                                <PaymentDetailsNote
+                                                    details={paymentDetails}
+                                                    title="Your request is accepted — here's how to pay once the job is done"
+                                                />
+                                            )}
+
                                             <div className="flex gap-2">
                                                 <Button
                                                     size="sm"

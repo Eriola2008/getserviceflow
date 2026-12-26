@@ -10,6 +10,7 @@ use App\Models\Appointment;
 use App\Models\AppointmentMessage;
 use App\Models\AppointmentPhoto;
 use App\Models\AppointmentRequest;
+use App\Models\Organization;
 use App\Notifications\JobCancellationRequestedNotification;
 use App\Notifications\JobMessageReceivedNotification;
 use App\Notifications\JobRescheduleRequestedNotification;
@@ -56,13 +57,30 @@ class ClientAppointmentController extends Controller
                 'final_price' => $appointmentRequest->final_price,
                 'offered_start_at' => $appointmentRequest->offered_start_at,
                 'offered_member' => $appointmentRequest->offeredMember?->user?->name,
+                'payment_collection_method' => $appointmentRequest->payment_collection_method->value,
                 'currency' => $appointmentRequest->organization->currency,
             ]);
 
         return Inertia::render('client/appointments/index', [
             'appointments' => $appointments,
             'requests' => $requests,
+            // Retour terrain (2026-12-26) : le client doit voir comment payer dès que le prix lui
+            // est offert (pas seulement plus tard sur la facture) s'il a choisi de payer
+            // directement l'entreprise — jamais affiché pour "cash to employee", voir la page.
+            'paymentDetails' => $this->paymentDetails($customer->organization),
         ]);
+    }
+
+    /**
+     * @return array{mobile_money_number: string|null, beneficiary_name: string|null, instructions: string|null}
+     */
+    private function paymentDetails(?Organization $organization): array
+    {
+        return [
+            'mobile_money_number' => $organization?->payment_mobile_money_number,
+            'beneficiary_name' => $organization?->payment_beneficiary_name,
+            'instructions' => $organization?->payment_instructions,
+        ];
     }
 
     public function show(Request $request, int $appointment): Response
@@ -81,6 +99,7 @@ class ClientAppointmentController extends Controller
         return Inertia::render('client/appointments/show', [
             'appointment' => [
                 ...$this->summarize($appointment),
+                'payment_collection_method' => $appointment->payment_collection_method?->value,
                 'description' => $appointment->description,
                 'address' => $appointment->address ?? $request->user('customer')->address,
                 'cancellation_reason' => $appointment->cancellation_reason,
@@ -109,6 +128,9 @@ class ClientAppointmentController extends Controller
                     'requestCancellation' => in_array($appointment->status->value, ['scheduled', 'confirmed'], true),
                 ],
             ],
+            // Même raison que `index()` ci-dessus : reste visible tant que le job est en cours,
+            // jusqu'à ce que le client ait effectivement payé.
+            'paymentDetails' => $this->paymentDetails($appointment->organization),
         ]);
     }
 

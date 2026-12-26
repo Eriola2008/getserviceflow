@@ -89,6 +89,11 @@ class AppointmentRequestController extends Controller
      * Owner/manager envoie une offre ferme : prix (accepté tel que proposé par le client, ou
      * ajusté), date/heure, employé pressenti. Rien n'est encore créé — voir
      * `ClientAppointmentRequestController::acceptOffer()`.
+     *
+     * Retour terrain (2026-12-26) : le prix reste modifiable tant que le client n'a pas accepté —
+     * appelable à nouveau depuis `awaiting_price_acceptance` (pas seulement `pending`), jamais
+     * une fois `approved` (la vraie mission existe déjà à ce stade, voir `acceptOffer()`) ni
+     * `declined`. Chaque appel écrase simplement l'offre précédente et renotifie le client.
      */
     public function offerPrice(Request $request, int $appointmentRequest): RedirectResponse
     {
@@ -96,7 +101,12 @@ class AppointmentRequestController extends Controller
 
         $appointmentRequest = AppointmentRequest::findOrFail($appointmentRequest);
 
-        abort_unless($appointmentRequest->isPending(), 409);
+        $isRevision = $appointmentRequest->status === AppointmentRequestStatus::AwaitingPriceAcceptance;
+
+        abort_unless(
+            in_array($appointmentRequest->status, [AppointmentRequestStatus::Pending, AppointmentRequestStatus::AwaitingPriceAcceptance], true),
+            409,
+        );
 
         $validated = $request->validate([
             'final_price' => ['required', 'numeric', 'min:0', 'max:999999.99'],
@@ -124,9 +134,9 @@ class AppointmentRequestController extends Controller
             'status' => AppointmentRequestStatus::AwaitingPriceAcceptance,
         ]);
 
-        $appointmentRequest->customer->notify(new JobRequestPriceOfferedNotification($appointmentRequest));
+        $appointmentRequest->customer->notify(new JobRequestPriceOfferedNotification($appointmentRequest, $isRevision));
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Price offer sent to the customer.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => $isRevision ? 'Updated price offer sent to the customer.' : 'Price offer sent to the customer.']);
 
         return to_route('appointment-requests.index');
     }

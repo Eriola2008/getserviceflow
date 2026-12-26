@@ -82,7 +82,7 @@ index.form = indexForm
 
 /**
 * @see \App\Http\Controllers\Client\ClientInvoiceController::downloadPdf
-* @see app/Http/Controllers/Client/ClientInvoiceController.php:54
+* @see app/Http/Controllers/Client/ClientInvoiceController.php:61
 * @route '/client/invoices/{invoice}/pdf'
 */
 export const downloadPdf = (args: { invoice: string | number } | [invoice: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -97,7 +97,7 @@ downloadPdf.definition = {
 
 /**
 * @see \App\Http\Controllers\Client\ClientInvoiceController::downloadPdf
-* @see app/Http/Controllers/Client/ClientInvoiceController.php:54
+* @see app/Http/Controllers/Client/ClientInvoiceController.php:61
 * @route '/client/invoices/{invoice}/pdf'
 */
 downloadPdf.url = (args: { invoice: string | number } | [invoice: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -124,7 +124,7 @@ downloadPdf.url = (args: { invoice: string | number } | [invoice: string | numbe
 
 /**
 * @see \App\Http\Controllers\Client\ClientInvoiceController::downloadPdf
-* @see app/Http/Controllers/Client/ClientInvoiceController.php:54
+* @see app/Http/Controllers/Client/ClientInvoiceController.php:61
 * @route '/client/invoices/{invoice}/pdf'
 */
 downloadPdf.get = (args: { invoice: string | number } | [invoice: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -134,7 +134,7 @@ downloadPdf.get = (args: { invoice: string | number } | [invoice: string | numbe
 
 /**
 * @see \App\Http\Controllers\Client\ClientInvoiceController::downloadPdf
-* @see app/Http/Controllers/Client/ClientInvoiceController.php:54
+* @see app/Http/Controllers/Client/ClientInvoiceController.php:61
 * @route '/client/invoices/{invoice}/pdf'
 */
 downloadPdf.head = (args: { invoice: string | number } | [invoice: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -144,7 +144,7 @@ downloadPdf.head = (args: { invoice: string | number } | [invoice: string | numb
 
 /**
 * @see \App\Http\Controllers\Client\ClientInvoiceController::downloadPdf
-* @see app/Http/Controllers/Client/ClientInvoiceController.php:54
+* @see app/Http/Controllers/Client/ClientInvoiceController.php:61
 * @route '/client/invoices/{invoice}/pdf'
 */
 const downloadPdfForm = (args: { invoice: string | number } | [invoice: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -154,7 +154,7 @@ const downloadPdfForm = (args: { invoice: string | number } | [invoice: string |
 
 /**
 * @see \App\Http\Controllers\Client\ClientInvoiceController::downloadPdf
-* @see app/Http/Controllers/Client/ClientInvoiceController.php:54
+* @see app/Http/Controllers/Client/ClientInvoiceController.php:61
 * @route '/client/invoices/{invoice}/pdf'
 */
 downloadPdfForm.get = (args: { invoice: string | number } | [invoice: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -164,7 +164,7 @@ downloadPdfForm.get = (args: { invoice: string | number } | [invoice: string | n
 
 /**
 * @see \App\Http\Controllers\Client\ClientInvoiceController::downloadPdf
-* @see app/Http/Controllers/Client/ClientInvoiceController.php:54
+* @see app/Http/Controllers/Client/ClientInvoiceController.php:61
 * @route '/client/invoices/{invoice}/pdf'
 */
 downloadPdfForm.head = (args: { invoice: string | number } | [invoice: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
