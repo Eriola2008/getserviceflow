@@ -57,17 +57,16 @@ class AppServiceProvider extends ServiceProvider
     }
 
     /**
-     * Sans ceci, `Authenticate::redirectTo()` renvoie `null` et le handler d'exceptions par
-     * défaut de Laravel retombe sur `route('login')` EN DUR (la page de connexion propriétaire)
-     * pour n'importe quel guard non authentifié — y compris `customer`. Un client déconnecté
-     * atterrirait alors sur le formulaire de connexion propriétaire au lieu du sien
-     * (`/client/login`), ce qui est à la fois trompeur et jamais ce qui a été demandé.
+     * Lien de connexion unique (2026-12-26) : toujours `route('login')`, quel que soit le chemin
+     * — `/client/login` n'est plus une page distincte (elle redirige elle-même vers `/login`,
+     * voir `ClientAuthController::create()`), donc y renvoyer ici ajouterait un redirect de plus
+     * pour rien. Sans cette méthode du tout, `Authenticate::redirectTo()` renvoie `null` et le
+     * handler d'exceptions par défaut de Laravel retombe sur `route('login')` EN DUR de toute
+     * façon — gardée explicite ici pour que ce choix reste documenté, pas un oubli.
      */
     protected function configureAuthRedirects(): void
     {
-        Authenticate::redirectUsing(fn (Request $request) => $request->is('client', 'client/*')
-            ? route('client.login')
-            : route('login'));
+        Authenticate::redirectUsing(fn (Request $request) => route('login'));
     }
 
     /**

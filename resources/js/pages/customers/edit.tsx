@@ -200,7 +200,7 @@ export default function CustomersEdit({ customer, duplicateWarning }: Props) {
 
                                 <p className="text-sm text-muted-foreground">
                                     {customer.portal_status === 'active' &&
-                                        'This customer can sign in at /client/login with their email to track their own jobs, contracts and invoices.'}
+                                        'This customer can sign in at /login with their email to track their own jobs, contracts and invoices.'}
                                     {customer.portal_status === 'invited' &&
                                         'An invitation email was sent. The customer can use it to set their own password and sign in.'}
                                     {(customer.portal_status === undefined ||

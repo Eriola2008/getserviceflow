@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition } from './../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Client\ClientAuthController::store
-* @see app/Http/Controllers/Client/ClientAuthController.php:27
+* @see app/Http/Controllers/Client/ClientAuthController.php:32
 * @route '/client/login'
 */
 export const store = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ store.definition = {
 
 /**
 * @see \App\Http\Controllers\Client\ClientAuthController::store
-* @see app/Http/Controllers/Client/ClientAuthController.php:27
+* @see app/Http/Controllers/Client/ClientAuthController.php:32
 * @route '/client/login'
 */
 store.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ store.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Client\ClientAuthController::store
-* @see app/Http/Controllers/Client/ClientAuthController.php:27
+* @see app/Http/Controllers/Client/ClientAuthController.php:32
 * @route '/client/login'
 */
 store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -35,7 +35,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Client\ClientAuthController::store
-* @see app/Http/Controllers/Client/ClientAuthController.php:27
+* @see app/Http/Controllers/Client/ClientAuthController.php:32
 * @route '/client/login'
 */
 const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -45,7 +45,7 @@ const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => 
 
 /**
 * @see \App\Http\Controllers\Client\ClientAuthController::store
-* @see app/Http/Controllers/Client/ClientAuthController.php:27
+* @see app/Http/Controllers/Client/ClientAuthController.php:32
 * @route '/client/login'
 */
 storeForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

@@ -21,8 +21,14 @@ use Illuminate\Support\Facades\Route;
  * l'espace propriétaire/équipe.
  */
 Route::middleware('guest:customer')->prefix('client')->name('client.')->group(function () {
+    // Lien de connexion unique (2026-12-26) : `create()` redirige désormais vers `/login` — cette
+    // route POST reste en place car c'est exactement ce que `/login` appelle en coulisses pour le
+    // guard `customer` (voir `ClientAuthController`). `throttle:login` ajouté pour la même
+    // protection que `/login` (même limiteur nommé, voir `FortifyServiceProvider`) — absent
+    // jusqu'ici, un vrai manque puisque cette route est maintenant systématiquement essayée en
+    // second (jamais en premier) depuis la page de connexion unique.
     Route::get('login', [ClientAuthController::class, 'create'])->name('login');
-    Route::post('login', [ClientAuthController::class, 'store'])->name('login.store');
+    Route::post('login', [ClientAuthController::class, 'store'])->middleware('throttle:login')->name('login.store');
 });
 
 // Invitation client par e-mail (2026-12-24) : public par nature (la personne qui clique n'a pas

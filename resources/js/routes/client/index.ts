@@ -12,7 +12,7 @@ import notifications from './notifications'
 import pushSubscriptions from './push-subscriptions'
 /**
 * @see \App\Http\Controllers\Client\ClientAuthController::login
-* @see app/Http/Controllers/Client/ClientAuthController.php:22
+* @see app/Http/Controllers/Client/ClientAuthController.php:27
 * @route '/client/login'
 */
 export const login = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -27,7 +27,7 @@ login.definition = {
 
 /**
 * @see \App\Http\Controllers\Client\ClientAuthController::login
-* @see app/Http/Controllers/Client/ClientAuthController.php:22
+* @see app/Http/Controllers/Client/ClientAuthController.php:27
 * @route '/client/login'
 */
 login.url = (options?: RouteQueryOptions) => {
@@ -36,7 +36,7 @@ login.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Client\ClientAuthController::login
-* @see app/Http/Controllers/Client/ClientAuthController.php:22
+* @see app/Http/Controllers/Client/ClientAuthController.php:27
 * @route '/client/login'
 */
 login.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -46,7 +46,7 @@ login.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\Client\ClientAuthController::login
-* @see app/Http/Controllers/Client/ClientAuthController.php:22
+* @see app/Http/Controllers/Client/ClientAuthController.php:27
 * @route '/client/login'
 */
 login.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -56,7 +56,7 @@ login.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Client\ClientAuthController::login
-* @see app/Http/Controllers/Client/ClientAuthController.php:22
+* @see app/Http/Controllers/Client/ClientAuthController.php:27
 * @route '/client/login'
 */
 const loginForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -66,7 +66,7 @@ const loginForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => (
 
 /**
 * @see \App\Http\Controllers\Client\ClientAuthController::login
-* @see app/Http/Controllers/Client/ClientAuthController.php:22
+* @see app/Http/Controllers/Client/ClientAuthController.php:27
 * @route '/client/login'
 */
 loginForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -76,7 +76,7 @@ loginForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\Client\ClientAuthController::login
-* @see app/Http/Controllers/Client/ClientAuthController.php:22
+* @see app/Http/Controllers/Client/ClientAuthController.php:27
 * @route '/client/login'
 */
 loginForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -93,7 +93,7 @@ login.form = loginForm
 
 /**
 * @see \App\Http\Controllers\Client\ClientAuthController::logout
-* @see app/Http/Controllers/Client/ClientAuthController.php:45
+* @see app/Http/Controllers/Client/ClientAuthController.php:50
 * @route '/client/logout'
 */
 export const logout = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -108,7 +108,7 @@ logout.definition = {
 
 /**
 * @see \App\Http\Controllers\Client\ClientAuthController::logout
-* @see app/Http/Controllers/Client/ClientAuthController.php:45
+* @see app/Http/Controllers/Client/ClientAuthController.php:50
 * @route '/client/logout'
 */
 logout.url = (options?: RouteQueryOptions) => {
@@ -117,7 +117,7 @@ logout.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Client\ClientAuthController::logout
-* @see app/Http/Controllers/Client/ClientAuthController.php:45
+* @see app/Http/Controllers/Client/ClientAuthController.php:50
 * @route '/client/logout'
 */
 logout.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -127,7 +127,7 @@ logout.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Client\ClientAuthController::logout
-* @see app/Http/Controllers/Client/ClientAuthController.php:45
+* @see app/Http/Controllers/Client/ClientAuthController.php:50
 * @route '/client/logout'
 */
 const logoutForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -137,7 +137,7 @@ const logoutForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> =>
 
 /**
 * @see \App\Http\Controllers\Client\ClientAuthController::logout
-* @see app/Http/Controllers/Client/ClientAuthController.php:45
+* @see app/Http/Controllers/Client/ClientAuthController.php:50
 * @route '/client/logout'
 */
 logoutForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

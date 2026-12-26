@@ -52,14 +52,24 @@ it('logs a customer out and invalidates their portal session', function () {
 
     $response = $this->post(route('client.logout'));
 
-    $response->assertRedirect(route('client.login'));
+    // Lien de connexion unique (2026-12-26) : toujours `route('login')`, jamais `client.login` —
+    // voir `ClientAuthController::destroy()`.
+    $response->assertRedirect(route('login'));
     $this->assertGuest('customer');
 });
 
-it('redirects an unauthenticated visitor of the client portal to the client login page, never the owner login page', function () {
+it('redirects an unauthenticated visitor of the client portal to the single unified login page', function () {
     $response = $this->get(route('client.dashboard'));
 
-    $response->assertRedirect(route('client.login'));
+    $response->assertRedirect(route('login'));
+});
+
+it('redirects a direct visit to the old /client/login link to the single unified login page, never breaking it', function () {
+    // Retour terrain (2026-12-26) : les e-mails d'invitation déjà envoyés contiennent ce lien —
+    // il ne doit jamais devenir une page 404/cassée, seulement rediriger.
+    $response = $this->get(route('client.login'));
+
+    $response->assertRedirect(route('login'));
 });
 
 it('never grants a logged-in customer access to owner/team routes', function () {

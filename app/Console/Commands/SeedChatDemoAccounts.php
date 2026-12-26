@@ -81,6 +81,11 @@ class SeedChatDemoAccounts extends Command
                 ['role' => OrganizationRole::Employee, 'status' => 'active', 'joined_at' => now()],
             );
 
+            // Bug réel trouvé et corrigé (retour terrain, 2026-12-26) : `password` est
+            // délibérément absent de `Customer::$fillable` (voir le modèle) — `updateOrCreate()`
+            // l'ignorait donc silencieusement, laissant ce compte de démo sans accès portail
+            // possible. `forceFill()` explicite ensuite, même mécanisme que
+            // `ActivateCustomerPortalAccess` (le vrai chemin de production).
             $customer = Customer::updateOrCreate(
                 ['organization_id' => $organization->id, 'email' => self::CUSTOMER_EMAIL],
                 [
@@ -89,9 +94,9 @@ class SeedChatDemoAccounts extends Command
                     'phone' => '+10000000001',
                     'address' => '2 Demo Avenue',
                     'status' => 'active',
-                    'password' => $password,
                 ],
             );
+            $customer->forceFill(['password' => $password])->save();
 
             $service = Service::firstOrCreate(
                 ['organization_id' => $organization->id, 'name' => 'House cleaning'],
@@ -128,7 +133,7 @@ class SeedChatDemoAccounts extends Command
         $this->line('  Customer: '.self::CUSTOMER_EMAIL);
         $this->line("  Password (same for all 3): {$password}");
         $this->line('');
-        $this->line('Owner/Employee sign in at /login — Customer signs in at /client/login.');
+        $this->line('All 3 sign in at the same /login — the app detects the right account type automatically.');
         $this->line('Run `php artisan demo:chat-accounts --cleanup` to remove all of this afterward.');
 
         return self::SUCCESS;
