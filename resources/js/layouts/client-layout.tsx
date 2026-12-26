@@ -10,6 +10,7 @@ import {
     Wrench,
 } from 'lucide-react';
 import { useState } from 'react';
+import { AppearanceToggleDropdown } from '@/components/appearance-toggle-dropdown';
 import AppLogoIcon from '@/components/app-logo-icon';
 import { ClientNotificationBell } from '@/components/client/client-notification-bell';
 import EnableNotificationsPrompt from '@/components/enable-notifications-prompt';
@@ -149,12 +150,16 @@ export default function ClientLayout({
                         <AppLogoIcon className="size-7 rounded-md" />
                         <span>ServiceFlow</span>
                     </Link>
-                    <ClientNotificationBell />
+                    <div className="flex items-center gap-1">
+                        <AppearanceToggleDropdown />
+                        <ClientNotificationBell />
+                    </div>
                 </div>
             </header>
 
             {/* Desktop top bar (just the bell, nav lives in the sidebar) */}
-            <div className="sticky top-0 z-10 hidden justify-end border-b border-border bg-background/80 px-8 py-3 backdrop-blur-sm lg:flex lg:pl-72">
+            <div className="sticky top-0 z-10 hidden items-center justify-end gap-1 border-b border-border bg-background/80 px-8 py-3 backdrop-blur-sm lg:flex lg:pl-72">
+                <AppearanceToggleDropdown />
                 <ClientNotificationBell />
             </div>
 

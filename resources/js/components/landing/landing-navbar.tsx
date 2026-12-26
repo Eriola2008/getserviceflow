@@ -1,6 +1,7 @@
 import { Link, usePage } from '@inertiajs/react';
 import { Menu } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { AppearanceToggleDropdown } from '@/components/appearance-toggle-dropdown';
 import AppLogoFull from '@/components/app-logo-full';
 import { Button } from '@/components/ui/button';
 import {
@@ -87,6 +88,7 @@ export default function LandingNavbar() {
                 </nav>
 
                 <div className="hidden items-center gap-3 lg:flex">
+                    <AppearanceToggleDropdown />
                     {isAuthenticated ? (
                         <Button size="sm" asChild>
                             <Link href={dashboard()}>
@@ -113,6 +115,7 @@ export default function LandingNavbar() {
                 </div>
 
                 <div className="flex items-center gap-2 lg:hidden">
+                    <AppearanceToggleDropdown />
                     <Sheet open={isMobileOpen} onOpenChange={setIsMobileOpen}>
                         <SheetTrigger asChild>
                             <Button

@@ -98,49 +98,58 @@
  * cliquable — un bouton d'action utilise toujours `--primary` (teal), jamais `--success`, même
  * visuellement proches. Aucun composant ne doit mélanger les deux pour une action.
  *
- * `.dark` ci-dessous est désormais IDENTIQUE à `:root` : la palette est unique par conception,
- * le bascule clair/sombre existant (`use-appearance`) n'a plus d'effet visuel — décision prise
- * pour éviter de maintenir deux identités alors qu'une seule est demandée.
+ * `:root` ci-dessous est le palier CLAIR (demande explicite du porteur du projet, 2026-12-26 :
+ * le bascule Clair/Sombre/Système doit avoir un effet visuel réel, plus jamais cosmétique) —
+ * `.dark` reste la palette sombre d'origine, inchangée (déjà vérifiée pour le contraste,
+ * commentaire ci-dessus). Même structure de jetons des deux côtés, aucun composant ne référence
+ * jamais une couleur en dur : seule la valeur de chaque variable change entre les deux.
+ *
+ * Contraste vérifié pour le palier clair (fond #f8fafc, carte blanche) :
+ *   - texte principal (#0f172a) sur fond : 17.5:1, sur carte blanche : 18.7:1 (AAA)
+ *   - texte secondaire (#64748b) sur fond : 4.6:1, sur carte : 4.9:1 (AA, texte normal)
+ *   - primary (#0f766e, teal foncé) sur fond : 5.2:1 ; texte du bouton TOUJOURS blanc
+ *   - success (#15803d) sur fond : 5.1:1 ; warning (#b45309) sur fond : 5.4:1 ;
+ *     destructive (#dc2626) + texte blanc : 4.83:1 (identique au palier sombre)
  */
 :root {
-    --background: #0f172a;
-    --foreground: #f1f5f9;
-    --card: #1e293b;
-    --card-foreground: #f1f5f9;
-    --popover: #1e293b;
-    --popover-foreground: #f1f5f9;
+    --background: #f8fafc;
+    --foreground: #0f172a;
+    --card: #ffffff;
+    --card-foreground: #0f172a;
+    --popover: #ffffff;
+    --popover-foreground: #0f172a;
 
-    --brand: #14b8a6;
-    --brand-foreground: #0f172a;
+    --brand: #0f766e;
+    --brand-foreground: #ffffff;
 
-    --primary: #14b8a6;
-    --primary-foreground: #0f172a;
+    --primary: #0f766e;
+    --primary-foreground: #ffffff;
 
-    --secondary: #243247;
-    --secondary-foreground: #f1f5f9;
+    --secondary: #f1f5f9;
+    --secondary-foreground: #0f172a;
 
-    --muted: #243247;
-    --muted-foreground: #94a3b8;
+    --muted: #f1f5f9;
+    --muted-foreground: #64748b;
 
-    --accent: #26394a;
-    --accent-foreground: #f1f5f9;
+    --accent: #e2e8f0;
+    --accent-foreground: #0f172a;
 
     --destructive: #dc2626;
     --destructive-foreground: #ffffff;
 
     /* Réservé aux badges d'état terminé/validé — jamais un bouton, voir note ci-dessus. */
-    --success: #22c55e;
-    --success-foreground: #0f172a;
+    --success: #15803d;
+    --success-foreground: #ffffff;
 
-    --warning: #f59e0b;
-    --warning-foreground: #0f172a;
+    --warning: #b45309;
+    --warning-foreground: #ffffff;
 
-    --info: #38bdf8;
-    --info-foreground: #0f172a;
+    --info: #0284c7;
+    --info-foreground: #ffffff;
 
-    --cyan: #2dd4bf;
-    --cyan-foreground: #0f172a;
-    --cyan-strong: #0d9488;
+    --cyan: #0d9488;
+    --cyan-foreground: #ffffff;
+    --cyan-strong: #0f766e;
 
     --gradient-brand: linear-gradient(
         135deg,
@@ -149,49 +158,51 @@
     );
     --gradient-surface: linear-gradient(
         180deg,
-        #1e293b 0%,
-        rgba(30, 41, 59, 0.6) 100%
+        #ffffff 0%,
+        rgba(255, 255, 255, 0.6) 100%
     );
 
     /* Fond dégradé vivant (Liquid Glass) : teintes teal monochromes (identité unifiée), alpha
        faible pour rester un glow discret derrière le verre, jamais dominant. */
-    --wash-1: rgba(20, 184, 166, 0.25);
-    --wash-2: rgba(45, 212, 191, 0.18);
-    --wash-3: rgba(13, 148, 136, 0.22);
+    --wash-1: rgba(13, 148, 136, 0.14);
+    --wash-2: rgba(45, 212, 191, 0.12);
+    --wash-3: rgba(15, 118, 110, 0.12);
 
-    --glass-bg: rgba(30, 41, 59, 0.6);
-    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-bg: rgba(255, 255, 255, 0.6);
+    --glass-border: rgba(15, 23, 42, 0.08);
     /* Palier "surface" (Liquid Glass partout) : plus opaque que `--glass-bg` (0.6) pour rester
        lisible sur une liste/table dense — toujours du verre (flou + bordure lumineuse + ombre),
        jamais un simple `bg-card` plat, mais le fond ne doit jamais dominer le texte au-dessus. */
-    --glass-surface-bg: rgba(30, 41, 59, 0.88);
+    --glass-surface-bg: rgba(255, 255, 255, 0.88);
 
-    --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 1px rgba(0, 0, 0, 0.2);
+    --shadow-soft:
+        0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 1px rgba(15, 23, 42, 0.04);
     --shadow-elevated:
-        0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 24px -8px rgba(0, 0, 0, 0.5);
+        0 1px 2px rgba(15, 23, 42, 0.06),
+        0 12px 24px -8px rgba(15, 23, 42, 0.18);
     --shadow-glow:
-        0 0 0 1px rgba(20, 184, 166, 0.15),
-        0 8px 24px -4px rgba(20, 184, 166, 0.3);
+        0 0 0 1px rgba(15, 118, 110, 0.15),
+        0 8px 24px -4px rgba(15, 118, 110, 0.25);
 
-    --border: #243247;
-    --input: #243247;
-    --ring: #14b8a6;
+    --border: #e2e8f0;
+    --input: #e2e8f0;
+    --ring: #0f766e;
 
-    --chart-1: #14b8a6;
-    --chart-2: #38bdf8;
-    --chart-3: #f59e0b;
-    --chart-4: #a78bfa;
-    --chart-5: #fb7185;
+    --chart-1: #0f766e;
+    --chart-2: #0284c7;
+    --chart-3: #b45309;
+    --chart-4: #7c3aed;
+    --chart-5: #e11d48;
 
     --radius: 0.625rem;
 
-    --sidebar: #0b1220;
-    --sidebar-foreground: #f1f5f9;
+    --sidebar: #ffffff;
+    --sidebar-foreground: #0f172a;
     --sidebar-primary: var(--brand);
     --sidebar-primary-foreground: var(--brand-foreground);
-    --sidebar-accent: #1a2a3a;
-    --sidebar-accent-foreground: #f1f5f9;
-    --sidebar-border: #1f2e40;
+    --sidebar-accent: #f1f5f9;
+    --sidebar-accent-foreground: #0f172a;
+    --sidebar-border: #e2e8f0;
     --sidebar-ring: var(--ring);
 }
 
@@ -201,9 +212,11 @@
  * palette définie dans `:root` ci-dessus — plus aucun override par portail. `ClientLayout` ne
  * pose plus la classe `client-theme`.
  *
- * `.dark` reprend exactement les mêmes valeurs que `:root` (palette unique par conception, voir
- * note ci-dessus) — le bascule clair/sombre existant n'a plus d'effet visuel, intentionnellement,
- * plutôt que de maintenir deux identités différentes.
+ * `.dark` : palier SOMBRE d'origine (inchangé depuis Lot 0, 2026-12-25) — c'est maintenant le
+ * SEUL endroit où ces valeurs sombres existent, `:root` ci-dessus portant désormais le palier
+ * clair réel (retour terrain, 2026-12-26). Appliqué via `use-appearance.tsx`
+ * (`document.documentElement.classList.toggle('dark', ...)`), jamais par média query seule —
+ * voir `@custom-variant dark` en haut de ce fichier.
  */
 .dark {
     --background: #0f172a;

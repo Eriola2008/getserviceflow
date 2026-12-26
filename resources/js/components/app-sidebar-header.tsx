@@ -1,4 +1,5 @@
 import { Link } from '@inertiajs/react';
+import { AppearanceToggleDropdown } from '@/components/appearance-toggle-dropdown';
 import AppLogoIcon from '@/components/app-logo-icon';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { NotificationBell } from '@/components/notification-bell';
@@ -31,7 +32,10 @@ export function AppSidebarHeader({
                 <Breadcrumbs breadcrumbs={breadcrumbs} />
             </div>
 
-            <NotificationBell />
+            <div className="flex items-center gap-1">
+                <AppearanceToggleDropdown />
+                <NotificationBell />
+            </div>
         </header>
     );
 }

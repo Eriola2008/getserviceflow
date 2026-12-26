@@ -66,11 +66,17 @@
             })();
         </script>
 
-        {{-- Inline style to set the HTML background color based on our theme in app.css — single
-             unified dark palette (Lot 0, 2026-12-25), so both selectors match `:root`/`.dark`
-             in app.css, which are now identical by design. --}}
+        {{-- Inline style to set the HTML background color immediately, before any CSS/JS has
+             loaded — must match `:root`/`.dark` `--background` in app.css exactly (retour
+             terrain, 2026-12-26 : ces deux paliers ont de vraies valeurs différentes désormais,
+             plus un simple doublon), or there'd be a flash of the wrong color between this
+             style and the stylesheet taking over. --}}
         <style>
-            html, html.dark {
+            html {
+                background-color: #f8fafc;
+            }
+
+            html.dark {
                 background-color: #0f172a;
             }
         </style>
