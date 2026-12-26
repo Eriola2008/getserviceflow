@@ -377,11 +377,19 @@ export default function ClientAppointmentShow({
                                         alt={photo.photo_type ?? 'Job photo'}
                                         className="size-full object-cover transition-transform group-hover:scale-105"
                                     />
-                                    {photo.photo_type && (
-                                        <span className="absolute bottom-1 left-1 rounded bg-black/60 px-1.5 py-0.5 text-[10px] text-white capitalize">
-                                            {photo.photo_type}
+                                    <span className="absolute right-1 bottom-1 left-1 flex items-center justify-between gap-1 rounded bg-black/60 px-1.5 py-0.5 text-[10px] text-white">
+                                        {photo.photo_type && (
+                                            <span className="capitalize">
+                                                {photo.photo_type}
+                                            </span>
+                                        )}
+                                        <span className="ml-auto">
+                                            {formatJobCardDateTime(
+                                                photo.created_at,
+                                                timezone,
+                                            )}
                                         </span>
-                                    )}
+                                    </span>
                                 </a>
                             ))}
                         </CardContent>

@@ -57,6 +57,16 @@ const PAYMENT_METHOD_LABEL = {
     pay_directly: 'Pay company directly',
 } as const;
 
+function requestSummary(request: AppointmentRequestRecord): string {
+    if (request.items.length > 0) {
+        return request.items
+            .map((item) => `${item.quantity}x ${item.label}`)
+            .join(', ');
+    }
+
+    return request.title ?? request.service?.name ?? '';
+}
+
 export default function AppointmentRequestsIndex({ requests, members }: Props) {
     const timezone = useOrganizationTimezone();
     const [offering, setOffering] = useState<AppointmentRequestRecord | null>(
@@ -169,8 +179,7 @@ export default function AppointmentRequestsIndex({ requests, members }: Props) {
                                             <div>
                                                 <p className="font-medium">
                                                     {request.customer?.name} —{' '}
-                                                    {request.title ??
-                                                        request.service?.name}
+                                                    {requestSummary(request)}
                                                 </p>
                                                 <p className="text-sm text-muted-foreground">
                                                     {request.requested_start_at
@@ -188,12 +197,12 @@ export default function AppointmentRequestsIndex({ requests, members }: Props) {
                                                 )}
                                                 <p className="text-sm text-muted-foreground">
                                                     Payment:{' '}
-                                                    {
-                                                        PAYMENT_METHOD_LABEL[
-                                                            request
-                                                                .payment_collection_method
-                                                        ]
-                                                    }
+                                                    {request.payment_collection_method
+                                                        ? PAYMENT_METHOD_LABEL[
+                                                              request
+                                                                  .payment_collection_method
+                                                          ]
+                                                        : 'Not specified'}
                                                 </p>
                                                 {request.notes && (
                                                     <p className="mt-1 text-sm text-muted-foreground">
@@ -272,8 +281,7 @@ export default function AppointmentRequestsIndex({ requests, members }: Props) {
                                         <div>
                                             <p className="font-medium">
                                                 {request.customer?.name} —{' '}
-                                                {request.title ??
-                                                    request.service?.name}
+                                                {requestSummary(request)}
                                             </p>
                                             <p className="text-sm text-muted-foreground">
                                                 {request.offered_start_at

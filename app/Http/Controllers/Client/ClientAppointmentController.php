@@ -57,7 +57,7 @@ class ClientAppointmentController extends Controller
                 'final_price' => $appointmentRequest->final_price,
                 'offered_start_at' => $appointmentRequest->offered_start_at,
                 'offered_member' => $appointmentRequest->offeredMember?->user?->name,
-                'payment_collection_method' => $appointmentRequest->payment_collection_method->value,
+                'payment_collection_method' => $appointmentRequest->payment_collection_method?->value,
                 'currency' => $appointmentRequest->organization->currency,
             ]);
 

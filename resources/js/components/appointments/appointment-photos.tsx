@@ -1,7 +1,15 @@
 import { router } from '@inertiajs/react';
-import { Camera, ShieldAlert, Trash2 } from 'lucide-react';
-import { useRef, useState } from 'react';
+import {
+    Camera,
+    CheckCircle2,
+    PlayCircle,
+    ShieldAlert,
+    Trash2,
+} from 'lucide-react';
+import { useState } from 'react';
+import AppointmentController from '@/actions/App/Http/Controllers/AppointmentController';
 import { destroy, show, store } from '@/routes/appointments/photos';
+import { CameraCaptureDialog } from '@/components/camera-capture-dialog';
 import { Button } from '@/components/ui/button';
 import {
     Dialog,
@@ -12,7 +20,9 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
+import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
+import { Textarea } from '@/components/ui/textarea';
 import { formatOrgDate, formatOrgTime } from '@/lib/datetime';
 import { useOrganizationTimezone } from '@/hooks/use-organization-timezone';
 import type { AppointmentPhoto, AppointmentPhotoType } from '@/types';
@@ -21,47 +31,92 @@ type Props = {
     appointmentId: number;
     photos: AppointmentPhoto[];
     canUpload: boolean;
+    canStart: boolean;
+    canComplete: boolean;
 };
 
-function formatSize(bytes: number): string {
-    if (bytes < 1024 * 1024) {
-        return `${Math.round(bytes / 1024)} KB`;
-    }
+function PhotoThumbnail({
+    appointmentId,
+    photo,
+    onRequestDelete,
+}: {
+    appointmentId: number;
+    photo: AppointmentPhoto;
+    onRequestDelete: (photo: AppointmentPhoto) => void;
+}) {
+    const timezone = useOrganizationTimezone();
 
-    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+    return (
+        <div className="group relative overflow-hidden rounded-md border">
+            <a
+                href={show({ appointment: appointmentId, photo: photo.id }).url}
+                target="_blank"
+                rel="noreferrer"
+            >
+                <img
+                    src={
+                        show({ appointment: appointmentId, photo: photo.id })
+                            .url
+                    }
+                    alt=""
+                    loading="lazy"
+                    className="aspect-square w-full object-cover"
+                />
+            </a>
+            <div className="bg-muted px-1.5 py-1 text-[11px] text-muted-foreground">
+                {formatOrgDate(photo.created_at, timezone)} ·{' '}
+                {formatOrgTime(photo.created_at, timezone)}
+            </div>
+            {photo.can.delete && (
+                <Button
+                    type="button"
+                    variant="destructive"
+                    size="icon"
+                    className="absolute top-1 right-1 size-7"
+                    onClick={() => onRequestDelete(photo)}
+                    data-test={`delete-photo-${photo.id}`}
+                >
+                    <Trash2 className="size-3.5" />
+                    <span className="sr-only">Delete</span>
+                </Button>
+            )}
+        </div>
+    );
 }
 
 /**
- * Deux emplacements dédiés "Before"/"After" (retour terrain d'Abiola, Partie 4) : une seule
- * photo de chaque, obligatoires pour démarrer/terminer une mission (vérifié côté serveur dans
- * `StartAppointment`/`CompleteAppointment`, jamais contournable depuis ce composant). Le reste
- * des photos (dépôt générique, `photo_type = null`) garde l'affichage en grille existant
- * (Phase 7.1/8) en dessous.
+ * Photos Avant/Après illimitées, caméra en direct uniquement (retour terrain, 2026-12-26 —
+ * remplace le slot "une seule photo" de Partie 4, puis le `<input type="file"
+ * capture="environment">` qui ne bloquait pas vraiment la galerie sur desktop, voir
+ * `CameraCaptureDialog`) : plus de plafond à un seul avant/après — une grille de toutes les
+ * photos déjà prises pour ce type, un bouton "Take a photo"/"Take another photo" toujours
+ * disponible qui ouvre la caméra en direct (jamais un sélecteur de fichiers), et une fois au
+ * moins une photo prise, l'action Démarrer/Terminer directement ici — l'employé n'a jamais besoin
+ * de remonter en haut de la page en plein milieu de la prise de vue. Le bouton Start/Complete
+ * tout en haut de la page (`AppointmentTransitionActions`) reste la voie de secours inchangée,
+ * jamais dupliquée ici au-delà de ce raccourci contextuel.
  */
-function BeforeAfterSlot({
+function BeforeAfterGroup({
     appointmentId,
     photoType,
-    photo,
+    photos,
     canUpload,
     label,
+    onRequestDelete,
+    doneAction,
 }: {
     appointmentId: number;
     photoType: Exclude<AppointmentPhotoType, null>;
-    photo: AppointmentPhoto | undefined;
+    photos: AppointmentPhoto[];
     canUpload: boolean;
     label: string;
+    onRequestDelete: (photo: AppointmentPhoto) => void;
+    doneAction: React.ReactNode | null;
 }) {
-    const inputRef = useRef<HTMLInputElement>(null);
+    const [cameraOpen, setCameraOpen] = useState(false);
     const [uploading, setUploading] = useState(false);
-    const timezone = useOrganizationTimezone();
 
-    function handleFileSelected(event: React.ChangeEvent<HTMLInputElement>) {
-        const file = event.target.files?.[0];
-
-        if (!file) {
-            return;
-        }
-
+    function handleCapture(file: File) {
         setUploading(true);
 
         router.post(
@@ -70,122 +125,91 @@ function BeforeAfterSlot({
             {
                 forceFormData: true,
                 preserveScroll: true,
-                onFinish: () => {
-                    setUploading(false);
-
-                    if (inputRef.current) {
-                        inputRef.current.value = '';
-                    }
-                },
+                onFinish: () => setUploading(false),
             },
         );
     }
 
     return (
-        <div className="space-y-2">
-            <p className="text-sm font-medium">{label}</p>
-            {photo ? (
-                <div className="overflow-hidden rounded-md border">
-                    <a
-                        href={
-                            show({
-                                appointment: appointmentId,
-                                photo: photo.id,
-                            }).url
-                        }
-                        target="_blank"
-                        rel="noreferrer"
-                    >
-                        <img
-                            src={
-                                show({
-                                    appointment: appointmentId,
-                                    photo: photo.id,
-                                }).url
-                            }
-                            alt={label}
-                            loading="lazy"
-                            className="aspect-square w-full object-cover"
+        <div className="space-y-3 rounded-lg border p-3">
+            <div className="flex items-center justify-between">
+                <p className="text-sm font-semibold">{label}</p>
+                <span className="text-xs text-muted-foreground">
+                    {photos.length} photo{photos.length === 1 ? '' : 's'}
+                </span>
+            </div>
+
+            {photos.length > 0 ? (
+                <div className="grid grid-cols-3 gap-2">
+                    {photos.map((photo) => (
+                        <PhotoThumbnail
+                            key={photo.id}
+                            appointmentId={appointmentId}
+                            photo={photo}
+                            onRequestDelete={onRequestDelete}
                         />
-                    </a>
-                    <div className="bg-muted px-2 py-1 text-xs text-muted-foreground">
-                        {formatOrgDate(photo.created_at, timezone)} ·{' '}
-                        {formatOrgTime(photo.created_at, timezone)}
-                    </div>
-                </div>
-            ) : canUpload ? (
-                <div>
-                    <input
-                        ref={inputRef}
-                        type="file"
-                        accept="image/*"
-                        capture="environment"
-                        className="hidden"
-                        onChange={handleFileSelected}
-                        disabled={uploading}
-                    />
-                    <Button
-                        type="button"
-                        variant="outline"
-                        className="aspect-square w-full flex-col gap-2"
-                        disabled={uploading}
-                        onClick={() => inputRef.current?.click()}
-                        data-test={`capture-${photoType}-photo-${appointmentId}`}
-                    >
-                        {uploading ? (
-                            <Spinner />
-                        ) : (
-                            <Camera className="size-6" />
-                        )}
-                        <span className="text-xs">Take photo</span>
-                    </Button>
+                    ))}
                 </div>
             ) : (
-                <div className="flex aspect-square w-full items-center justify-center rounded-md border border-dashed text-xs text-muted-foreground">
-                    Not taken yet
-                </div>
+                <p className="text-xs text-muted-foreground">No photo yet.</p>
             )}
+
+            {canUpload && (
+                <Button
+                    type="button"
+                    variant="outline"
+                    className="h-auto w-full flex-col gap-1.5 py-3 whitespace-normal"
+                    disabled={uploading}
+                    onClick={() => setCameraOpen(true)}
+                    data-test={`capture-${photoType}-photo-${appointmentId}`}
+                >
+                    {uploading ? <Spinner /> : <Camera />}
+                    <span>
+                        Take {photos.length > 0 ? 'another' : 'a'} photo
+                    </span>
+                </Button>
+            )}
+
+            <CameraCaptureDialog
+                open={cameraOpen}
+                onOpenChange={setCameraOpen}
+                title={`${label} photo`}
+                onCapture={handleCapture}
+                busy={uploading}
+            />
+
+            {photos.length > 0 && doneAction}
         </div>
     );
 }
 
-export function AppointmentPhotos({ appointmentId, photos, canUpload }: Props) {
-    const inputRef = useRef<HTMLInputElement>(null);
-    const [uploading, setUploading] = useState(false);
+export function AppointmentPhotos({
+    appointmentId,
+    photos,
+    canUpload,
+    canStart,
+    canComplete,
+}: Props) {
     const [pendingDelete, setPendingDelete] = useState<AppointmentPhoto | null>(
         null,
     );
     const [deleting, setDeleting] = useState(false);
+    const [starting, setStarting] = useState(false);
+    const [completing, setCompleting] = useState(false);
+    const [completeNotes, setCompleteNotes] = useState('');
+    const [processingComplete, setProcessingComplete] = useState(false);
 
-    const beforePhoto = photos.find((photo) => photo.photo_type === 'before');
-    const afterPhoto = photos.find((photo) => photo.photo_type === 'after');
-    const otherPhotos = photos.filter((photo) => photo.photo_type === null);
-
-    function handleFilesSelected(event: React.ChangeEvent<HTMLInputElement>) {
-        const files = event.target.files;
-
-        if (!files || files.length === 0) {
-            return;
-        }
-
-        setUploading(true);
-
-        router.post(
-            store(appointmentId),
-            { photos: Array.from(files) },
-            {
-                forceFormData: true,
-                preserveScroll: true,
-                onFinish: () => {
-                    setUploading(false);
-
-                    if (inputRef.current) {
-                        inputRef.current.value = '';
-                    }
-                },
-            },
-        );
-    }
+    const beforePhotos = photos.filter(
+        (photo) => photo.photo_type === 'before',
+    );
+    const afterPhotos = photos.filter((photo) => photo.photo_type === 'after');
+    // Retour terrain (2026-12-26) : plus de troisième catégorie "Other photos" à capturer — seuls
+    // Before/After illimités restent proposés. Un affichage en lecture seule (sans bouton, sans
+    // texte de remplissage quand vide) reste ici UNIQUEMENT pour ne jamais faire disparaître une
+    // photo générique (`photo_type` NULL) déjà déposée sur une mission réelle avant ce changement.
+    const legacyOtherPhotos = photos.filter(
+        (photo) => photo.photo_type === null,
+    );
 
     function confirmDelete() {
         if (!pendingDelete) {
@@ -206,9 +230,41 @@ export function AppointmentPhotos({ appointmentId, photos, canUpload }: Props) {
         );
     }
 
+    // Démarrer reste immédiat, sans confirmation (même convention que le bouton Start tout en
+    // haut de la page, voir `AppointmentTransitionActions`).
+    function startAppointment() {
+        setStarting(true);
+
+        router.post(
+            AppointmentController.start.url(appointmentId),
+            {},
+            {
+                preserveScroll: true,
+                onFinish: () => setStarting(false),
+            },
+        );
+    }
+
+    function submitComplete() {
+        setProcessingComplete(true);
+
+        router.post(
+            AppointmentController.complete.url(appointmentId),
+            { notes: completeNotes },
+            {
+                preserveScroll: true,
+                onFinish: () => {
+                    setProcessingComplete(false);
+                    setCompleting(false);
+                    setCompleteNotes('');
+                },
+            },
+        );
+    }
+
     return (
         <div className="space-y-6">
-            {canUpload && (!beforePhoto || !afterPhoto) && (
+            {canUpload && (
                 <p className="flex items-start gap-2 rounded-md border border-dashed p-3 text-sm text-muted-foreground">
                     <ShieldAlert className="mt-0.5 size-4 shrink-0" />
                     Photograph only the room you cleaned. Never photograph
@@ -216,107 +272,67 @@ export function AppointmentPhotos({ appointmentId, photos, canUpload }: Props) {
                 </p>
             )}
 
-            <div className="grid grid-cols-2 gap-4 sm:max-w-md">
-                <BeforeAfterSlot
+            <div className="grid gap-4 sm:grid-cols-2">
+                <BeforeAfterGroup
                     appointmentId={appointmentId}
                     photoType="before"
-                    photo={beforePhoto}
+                    photos={beforePhotos}
                     canUpload={canUpload}
                     label="Before"
+                    onRequestDelete={setPendingDelete}
+                    doneAction={
+                        canStart ? (
+                            <Button
+                                type="button"
+                                className="w-full"
+                                disabled={starting}
+                                onClick={startAppointment}
+                                data-test={`photos-done-start-${appointmentId}`}
+                            >
+                                {starting ? <Spinner /> : <PlayCircle />}
+                                Done — start the job
+                            </Button>
+                        ) : null
+                    }
                 />
-                <BeforeAfterSlot
+                <BeforeAfterGroup
                     appointmentId={appointmentId}
                     photoType="after"
-                    photo={afterPhoto}
+                    photos={afterPhotos}
                     canUpload={canUpload}
                     label="After"
+                    onRequestDelete={setPendingDelete}
+                    doneAction={
+                        canComplete ? (
+                            <Button
+                                type="button"
+                                className="w-full"
+                                onClick={() => setCompleting(true)}
+                                data-test={`photos-done-complete-${appointmentId}`}
+                            >
+                                <CheckCircle2 />
+                                Done — finish the job
+                            </Button>
+                        ) : null
+                    }
                 />
             </div>
 
-            <div className="space-y-3">
-                {canUpload && (
-                    <div>
-                        <input
-                            ref={inputRef}
-                            type="file"
-                            accept="image/*"
-                            capture="environment"
-                            multiple
-                            className="hidden"
-                            onChange={handleFilesSelected}
-                            disabled={uploading}
-                        />
-                        <Button
-                            type="button"
-                            variant="outline"
-                            disabled={uploading}
-                            onClick={() => inputRef.current?.click()}
-                        >
-                            {uploading ? <Spinner /> : <Camera />}
-                            Add other photos
-                        </Button>
-                    </div>
-                )}
-
-                {otherPhotos.length === 0 && (
-                    <p className="text-sm text-muted-foreground">
-                        No other photos.
-                    </p>
-                )}
-
-                {otherPhotos.length > 0 && (
-                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                        {otherPhotos.map((photo) => (
-                            <div
+            {legacyOtherPhotos.length > 0 && (
+                <div className="space-y-2">
+                    <p className="text-sm font-semibold">Other photos</p>
+                    <div className="grid grid-cols-3 gap-2">
+                        {legacyOtherPhotos.map((photo) => (
+                            <PhotoThumbnail
                                 key={photo.id}
-                                className="group relative overflow-hidden rounded-md border"
-                            >
-                                <a
-                                    href={
-                                        show({
-                                            appointment: appointmentId,
-                                            photo: photo.id,
-                                        }).url
-                                    }
-                                    target="_blank"
-                                    rel="noreferrer"
-                                >
-                                    <img
-                                        src={
-                                            show({
-                                                appointment: appointmentId,
-                                                photo: photo.id,
-                                            }).url
-                                        }
-                                        alt={photo.original_filename}
-                                        loading="lazy"
-                                        className="aspect-square w-full object-cover"
-                                    />
-                                </a>
-                                <div className="absolute inset-x-0 bottom-0 bg-black/60 px-2 py-1 text-xs text-white">
-                                    {formatSize(photo.size_bytes)}
-                                    {photo.uploaded_by
-                                        ? ` · ${photo.uploaded_by.name}`
-                                        : ''}
-                                </div>
-                                {photo.can.delete && (
-                                    <Button
-                                        type="button"
-                                        variant="destructive"
-                                        size="icon"
-                                        className="absolute top-1 right-1 size-7"
-                                        onClick={() => setPendingDelete(photo)}
-                                        data-test={`delete-photo-${photo.id}`}
-                                    >
-                                        <Trash2 className="size-3.5" />
-                                        <span className="sr-only">Delete</span>
-                                    </Button>
-                                )}
-                            </div>
+                                appointmentId={appointmentId}
+                                photo={photo}
+                                onRequestDelete={setPendingDelete}
+                            />
                         ))}
                     </div>
-                )}
-            </div>
+                </div>
+            )}
 
             <Dialog
                 open={pendingDelete !== null}
@@ -342,6 +358,48 @@ export function AppointmentPhotos({ appointmentId, photos, canUpload }: Props) {
                         >
                             {deleting && <Spinner />}
                             Delete
+                        </Button>
+                    </DialogFooter>
+                </DialogContent>
+            </Dialog>
+
+            <Dialog open={completing} onOpenChange={setCompleting}>
+                <DialogContent>
+                    <DialogHeader>
+                        <DialogTitle>Mark this job as done?</DialogTitle>
+                        <DialogDescription>
+                            An owner or manager will review and validate it
+                            before the customer is notified that the service is
+                            complete.
+                        </DialogDescription>
+                    </DialogHeader>
+                    <div className="grid gap-2">
+                        <Label htmlFor="photos_complete_notes">
+                            Notes{' '}
+                            <span className="text-muted-foreground">
+                                (optional)
+                            </span>
+                        </Label>
+                        <Textarea
+                            id="photos_complete_notes"
+                            value={completeNotes}
+                            onChange={(event) =>
+                                setCompleteNotes(event.target.value)
+                            }
+                        />
+                    </div>
+                    <DialogFooter className="gap-2">
+                        <DialogClose asChild>
+                            <Button variant="secondary" type="button">
+                                Back
+                            </Button>
+                        </DialogClose>
+                        <Button
+                            disabled={processingComplete}
+                            onClick={submitComplete}
+                        >
+                            {processingComplete && <Spinner />}
+                            Complete
                         </Button>
                     </DialogFooter>
                 </DialogContent>
