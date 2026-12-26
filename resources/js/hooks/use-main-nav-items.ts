@@ -163,12 +163,18 @@ export function useMainNavItems(): NavItem[] {
         });
     }
 
-    items.push({
-        title: 'Chat',
-        href: conversationsIndex(),
-        icon: MessageCircle,
-        badge: navCounts?.conversations,
-    });
+    // Audit pré-lancement (2026-12-26) : jamais avant qu'une organisation existe — `/conversations`
+    // exige un TenantContext résolu (voir `EnsureOrganizationIsActive`) et renvoie un 403 brut sans
+    // organisation, un lien mort pour quiconque vient de s'inscrire mais n'a pas encore créé la
+    // sienne (voir `EmptyOrganizationState` sur le tableau de bord).
+    if (organization) {
+        items.push({
+            title: 'Chat',
+            href: conversationsIndex(),
+            icon: MessageCircle,
+            badge: navCounts?.conversations,
+        });
+    }
 
     return items;
 }

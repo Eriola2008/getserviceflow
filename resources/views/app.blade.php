@@ -97,13 +97,26 @@
              comportement différent d'une page à l'autre selon ce qui avait déjà été mis en cache.
              `registration.update()` force une vérification immédiate au lieu d'attendre le
              contrôle (throttlé) du navigateur ; `controllerchange` + un rechargement UNIQUE (garde
-             `refreshing`, jamais de boucle) applique la nouvelle version dès qu'elle est prête. --}}
+             `refreshing`, jamais de boucle) applique la nouvelle version dès qu'elle est prête.
+
+             Bug réel trouvé en testant un client réel de bout en bout (audit pré-lancement,
+             2026-12-26) : `controllerchange` se déclenche aussi lors de la toute PREMIÈRE
+             installation du Service Worker (première visite jamais sur l'appareil, aucun
+             contrôleur préexistant) — pas seulement lors d'une vraie mise à jour. Un rechargement
+             à ce moment-là, en plein milieu de la chaîne de connexion unifiée (essai `web` puis
+             retentative silencieuse sur `client`, voir `resources/js/pages/auth/login.tsx`),
+             interrompait la navigation Inertia juste après le succès et renvoyait le client sur
+             `/login` tout frais — déconnecté en apparence alors que la connexion avait pourtant
+             réussi côté serveur. `hadController` ne déclenche le rechargement que si CET onglet
+             était déjà contrôlé par une version précédente — jamais lors d'une toute première
+             installation, qui n'a par définition rien de périmé à remplacer. --}}
         <script>
             if ('serviceWorker' in navigator) {
                 let refreshing = false;
+                const hadController = navigator.serviceWorker.controller !== null;
 
                 navigator.serviceWorker.addEventListener('controllerchange', function () {
-                    if (refreshing) {
+                    if (refreshing || !hadController) {
                         return;
                     }
 

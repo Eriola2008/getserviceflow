@@ -13,7 +13,6 @@ use App\Models\Service;
 use App\Models\User;
 use App\Support\TenantContext;
 use Illuminate\Console\Command;
-use Illuminate\Support\Str;
 
 /**
  * Commande ponctuelle (demande du porteur du projet, 2026-12-26) : crée un trio de comptes de
@@ -43,7 +42,13 @@ class SeedChatDemoAccounts extends Command
             return $this->cleanup($tenantContext);
         }
 
-        $password = Str::password(16);
+        // Retour terrain (audit pré-lancement, 2026-12-26) : un mot de passe aléatoire de 16
+        // caractères (symboles compris) est pénible à retaper à la main sur mobile pour tester —
+        // ces comptes ne passent jamais par un validateur de mot de passe (affectation directe,
+        // jamais `Password::defaults()`), donc rien n'impose une politique de complexité ici.
+        // Simple et mémorisable prime, cette organisation de démo restant de toute façon isolée
+        // et sans aucune donnée réelle.
+        $password = 'ServiceFlow2026!';
 
         $organization = Organization::firstOrCreate(
             ['email' => 'demo@getserviceflow.shop'],
