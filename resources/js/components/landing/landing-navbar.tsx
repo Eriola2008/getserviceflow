@@ -12,6 +12,7 @@ import {
 } from '@/components/ui/sheet';
 import { useLandingLanguage } from '@/lib/landing-i18n';
 import { dashboard, login, register } from '@/routes';
+import client from '@/routes/client';
 import { cn } from '@/lib/utils';
 
 type NavAnchor = {
@@ -95,6 +96,11 @@ export default function LandingNavbar() {
                     ) : (
                         <>
                             <Button variant="ghost" size="sm" asChild>
+                                <Link href={client.dashboard()}>
+                                    {strings.nav.clientPortal}
+                                </Link>
+                            </Button>
+                            <Button variant="ghost" size="sm" asChild>
                                 <Link href={login()}>{strings.nav.login}</Link>
                             </Button>
                             <Button size="sm" asChild>
@@ -157,6 +163,11 @@ export default function LandingNavbar() {
                                     </Button>
                                 ) : (
                                     <>
+                                        <Button variant="outline" asChild>
+                                            <Link href={client.dashboard()}>
+                                                {strings.nav.clientPortal}
+                                            </Link>
+                                        </Button>
                                         <Button variant="outline" asChild>
                                             <Link href={login()}>
                                                 {strings.nav.login}

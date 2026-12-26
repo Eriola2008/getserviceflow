@@ -1,5 +1,6 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition } from './../../wayfinder'
 import loginDf2c2a from './login'
+import register from './register'
 import invitations from './invitations'
 import appointments from './appointments'
 import appointmentRequests from './appointment-requests'
@@ -149,7 +150,7 @@ logout.form = logoutForm
 
 /**
 * @see \App\Http\Controllers\Client\ClientDashboardController::dashboard
-* @see app/Http/Controllers/Client/ClientDashboardController.php:20
+* @see app/Http/Controllers/Client/ClientDashboardController.php:31
 * @route '/client'
 */
 export const dashboard = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -164,7 +165,7 @@ dashboard.definition = {
 
 /**
 * @see \App\Http\Controllers\Client\ClientDashboardController::dashboard
-* @see app/Http/Controllers/Client/ClientDashboardController.php:20
+* @see app/Http/Controllers/Client/ClientDashboardController.php:31
 * @route '/client'
 */
 dashboard.url = (options?: RouteQueryOptions) => {
@@ -173,7 +174,7 @@ dashboard.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Client\ClientDashboardController::dashboard
-* @see app/Http/Controllers/Client/ClientDashboardController.php:20
+* @see app/Http/Controllers/Client/ClientDashboardController.php:31
 * @route '/client'
 */
 dashboard.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -183,7 +184,7 @@ dashboard.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\Client\ClientDashboardController::dashboard
-* @see app/Http/Controllers/Client/ClientDashboardController.php:20
+* @see app/Http/Controllers/Client/ClientDashboardController.php:31
 * @route '/client'
 */
 dashboard.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -193,7 +194,7 @@ dashboard.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Client\ClientDashboardController::dashboard
-* @see app/Http/Controllers/Client/ClientDashboardController.php:20
+* @see app/Http/Controllers/Client/ClientDashboardController.php:31
 * @route '/client'
 */
 const dashboardForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -203,7 +204,7 @@ const dashboardForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> 
 
 /**
 * @see \App\Http\Controllers\Client\ClientDashboardController::dashboard
-* @see app/Http/Controllers/Client/ClientDashboardController.php:20
+* @see app/Http/Controllers/Client/ClientDashboardController.php:31
 * @route '/client'
 */
 dashboardForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -213,7 +214,7 @@ dashboardForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> =>
 
 /**
 * @see \App\Http\Controllers\Client\ClientDashboardController::dashboard
-* @see app/Http/Controllers/Client/ClientDashboardController.php:20
+* @see app/Http/Controllers/Client/ClientDashboardController.php:31
 * @route '/client'
 */
 dashboardForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -230,6 +231,7 @@ dashboard.form = dashboardForm
 
 const client = {
     login: Object.assign(login, loginDf2c2a),
+    register: Object.assign(register, register),
     invitations: Object.assign(invitations, invitations),
     logout: Object.assign(logout, logout),
     dashboard: Object.assign(dashboard, dashboard),

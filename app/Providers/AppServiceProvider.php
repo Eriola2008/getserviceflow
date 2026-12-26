@@ -57,16 +57,17 @@ class AppServiceProvider extends ServiceProvider
     }
 
     /**
-     * Lien de connexion unique (2026-12-26) : toujours `route('login')`, quel que soit le chemin
-     * — `/client/login` n'est plus une page distincte (elle redirige elle-même vers `/login`,
-     * voir `ClientAuthController::create()`), donc y renvoyer ici ajouterait un redirect de plus
-     * pour rien. Sans cette méthode du tout, `Authenticate::redirectTo()` renvoie `null` et le
-     * handler d'exceptions par défaut de Laravel retombe sur `route('login')` EN DUR de toute
-     * façon — gardée explicite ici pour que ce choix reste documenté, pas un oubli.
+     * Un seul espace client (retour terrain, 2026-12-26) : un visiteur non connecté qui tombe sur
+     * une route cliente protégée (`/client/appointments`, lien périmé, etc.) doit atterrir sur
+     * `/client` lui-même — qui affiche alors l'assistant d'auto-inscription/connexion — jamais
+     * sur `/login` (page propriétaire/équipe). Tout le reste (owner, employé) garde
+     * `route('login')`, inchangé.
      */
     protected function configureAuthRedirects(): void
     {
-        Authenticate::redirectUsing(fn (Request $request) => route('login'));
+        Authenticate::redirectUsing(fn (Request $request) => $request->is('client', 'client/*')
+            ? route('client.dashboard')
+            : route('login'));
     }
 
     /**

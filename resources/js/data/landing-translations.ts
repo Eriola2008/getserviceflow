@@ -85,6 +85,7 @@ export type LandingStrings = {
         faq: string;
         login: string;
         signUp: string;
+        clientPortal: string;
         dashboard: string;
         openMenu: string;
         closeMenu: string;
@@ -213,6 +214,7 @@ export const landingTranslations: Record<LandingLanguage, LandingStrings> = {
             faq: 'FAQ',
             login: 'Log in',
             signUp: 'Sign up',
+            clientPortal: 'Client portal',
             dashboard: 'Dashboard',
             openMenu: 'Open menu',
             closeMenu: 'Close menu',

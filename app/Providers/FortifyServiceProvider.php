@@ -105,6 +105,14 @@ class FortifyServiceProvider extends ServiceProvider
             return Limit::perMinute(5)->by($throttleKey);
         });
 
+        // Auto-inscription client + choix d'entreprise (2026-12-26) : limiteur dédié, par IP
+        // seule (pas d'e-mail fiable à cette étape puisque le compte n'existe pas encore) —
+        // généreux (10/min) car une soumission normale peut échouer plusieurs fois de suite sur
+        // des erreurs de validation bénignes (mot de passe trop faible, etc.) avant de réussir.
+        RateLimiter::for('client-register', function (Request $request) {
+            return Limit::perMinute(10)->by($request->ip());
+        });
+
         RateLimiter::for('passkeys', function (Request $request) {
             return Limit::perMinute(10)->by(
                 ($request->input('credential.id') ?: $request->session()->getId()).'|'.$request->ip(),

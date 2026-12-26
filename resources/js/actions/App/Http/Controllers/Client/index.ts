@@ -1,4 +1,5 @@
 import ClientAuthController from './ClientAuthController'
+import ClientSelfRegistrationController from './ClientSelfRegistrationController'
 import ClientInvitationController from './ClientInvitationController'
 import ClientDashboardController from './ClientDashboardController'
 import ClientAppointmentController from './ClientAppointmentController'
@@ -14,6 +15,7 @@ import ClientPushSubscriptionController from './ClientPushSubscriptionController
 
 const Client = {
     ClientAuthController: Object.assign(ClientAuthController, ClientAuthController),
+    ClientSelfRegistrationController: Object.assign(ClientSelfRegistrationController, ClientSelfRegistrationController),
     ClientInvitationController: Object.assign(ClientInvitationController, ClientInvitationController),
     ClientDashboardController: Object.assign(ClientDashboardController, ClientDashboardController),
     ClientAppointmentController: Object.assign(ClientAppointmentController, ClientAppointmentController),

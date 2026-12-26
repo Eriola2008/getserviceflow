@@ -49,6 +49,17 @@ class Organization extends Model
         return $this->hasMany(OrganizationSetting::class);
     }
 
+    /**
+     * Auto-inscription client + choix d'entreprise (2026-12-26) : utilisée par l'annuaire public
+     * (`ClientSelfRegistrationController`), donc sans le Global Scope tenant de `Service`
+     * (`BelongsToOrganization`) — cette relation traverse volontairement plusieurs organisations
+     * à la fois, l'appelant doit toujours filtrer lui-même sur `is_active`/`visibility`.
+     */
+    public function services(): HasMany
+    {
+        return $this->hasMany(Service::class)->withoutGlobalScopes();
+    }
+
     public function subscription(): HasOne
     {
         return $this->hasOne(Subscription::class);

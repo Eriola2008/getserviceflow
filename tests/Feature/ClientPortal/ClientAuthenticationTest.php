@@ -58,10 +58,20 @@ it('logs a customer out and invalidates their portal session', function () {
     $this->assertGuest('customer');
 });
 
-it('redirects an unauthenticated visitor of the client portal to the single unified login page', function () {
+it('shows the guest client-registration landing page at /client, never a redirect, for an unauthenticated visitor', function () {
+    // Un seul espace client (2026-12-26) : `/client` est désormais le point d'entrée public
+    // unique (auto-inscription + choix d'entreprise) — jamais un 403/redirect pour un invité,
+    // voir `ClientDashboardController::index()`.
     $response = $this->get(route('client.dashboard'));
 
-    $response->assertRedirect(route('login'));
+    $response->assertOk();
+    $response->assertInertia(fn ($page) => $page->component('client/guest-landing'));
+});
+
+it('redirects an unauthenticated visitor of any OTHER client-portal route to /client itself, never to the owner /login', function () {
+    $response = $this->get(route('client.appointments.index'));
+
+    $response->assertRedirect(route('client.dashboard'));
 });
 
 it('redirects a direct visit to the old /client/login link to the single unified login page, never breaking it', function () {

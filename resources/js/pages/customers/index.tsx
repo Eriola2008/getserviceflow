@@ -18,8 +18,21 @@ import {
 } from '@/components/ui/table';
 import { useOrganizationTimezone } from '@/hooks/use-organization-timezone';
 import { formatOrgDate } from '@/lib/datetime';
-import { create, index } from '@/routes/customers';
+import {
+    acceptJoinRequest,
+    create,
+    declineJoinRequest,
+    index,
+} from '@/routes/customers';
 import type { Customer, Paginated } from '@/types';
+
+type PendingJoinRequest = {
+    id: number;
+    name: string;
+    email: string | null;
+    customer_number: string;
+    join_requested_at: string;
+};
 
 type Props = {
     customers: Paginated<Customer>;
@@ -27,6 +40,7 @@ type Props = {
         status: string;
         search: string;
     };
+    pendingJoinRequests: PendingJoinRequest[];
 };
 
 const STATUS_TABS: { value: string; label: string }[] = [
@@ -35,7 +49,11 @@ const STATUS_TABS: { value: string; label: string }[] = [
     { value: 'all', label: 'All' },
 ];
 
-export default function CustomersIndex({ customers, filters }: Props) {
+export default function CustomersIndex({
+    customers,
+    filters,
+    pendingJoinRequests,
+}: Props) {
     const timezone = useOrganizationTimezone();
     const [search, setSearch] = useState(filters.search);
     const isFirstRender = useRef(true);
@@ -84,6 +102,66 @@ export default function CustomersIndex({ customers, filters }: Props) {
                         </Link>
                     </Button>
                 </div>
+
+                {pendingJoinRequests.length > 0 && (
+                    <Card className="border-primary/30 bg-primary/5">
+                        <CardHeader>
+                            <CardTitle>
+                                {pendingJoinRequests.length} client request
+                                {pendingJoinRequests.length === 1 ? '' : 's'}{' '}
+                                waiting
+                            </CardTitle>
+                        </CardHeader>
+                        <CardContent className="flex flex-col gap-3">
+                            {pendingJoinRequests.map((request) => (
+                                <div
+                                    key={request.id}
+                                    className="flex flex-col gap-3 rounded-lg border bg-card p-4 sm:flex-row sm:items-center sm:justify-between"
+                                >
+                                    <div>
+                                        <p className="font-medium">
+                                            {request.name}
+                                        </p>
+                                        <p className="text-sm text-muted-foreground">
+                                            {request.email ?? '—'} ·{' '}
+                                            {formatOrgDate(
+                                                request.join_requested_at,
+                                                timezone,
+                                            )}
+                                        </p>
+                                    </div>
+                                    <div className="flex gap-2">
+                                        <Button
+                                            size="sm"
+                                            onClick={() =>
+                                                router.post(
+                                                    acceptJoinRequest(
+                                                        request.id,
+                                                    ),
+                                                )
+                                            }
+                                        >
+                                            Accept
+                                        </Button>
+                                        <Button
+                                            size="sm"
+                                            variant="outline"
+                                            onClick={() =>
+                                                router.post(
+                                                    declineJoinRequest(
+                                                        request.id,
+                                                    ),
+                                                )
+                                            }
+                                        >
+                                            Decline
+                                        </Button>
+                                    </div>
+                                </div>
+                            ))}
+                        </CardContent>
+                    </Card>
+                )}
 
                 <div className="flex flex-wrap items-center justify-between gap-4">
                     <div className="inline-flex gap-1 rounded-lg bg-muted p-1">

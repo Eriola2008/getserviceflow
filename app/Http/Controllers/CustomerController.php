@@ -7,11 +7,14 @@ use App\Actions\Customers\CreateCustomer;
 use App\Actions\Customers\RestoreCustomer;
 use App\Actions\Customers\SendCustomerInvitation;
 use App\Actions\Customers\UpdateCustomer;
+use App\Enums\CustomerJoinStatus;
 use App\Exceptions\Customers\CustomerEmailAlreadyActiveException;
 use App\Exceptions\Customers\DuplicateCustomerDetectedException;
 use App\Http\Requests\Customers\StoreCustomerRequest;
 use App\Http\Requests\Customers\UpdateCustomerRequest;
 use App\Models\Customer;
+use App\Notifications\ClientJoinRequestAcceptedNotification;
+use App\Notifications\ClientJoinRequestDeclinedNotification;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -59,6 +62,13 @@ class CustomerController extends Controller
                 'status' => $status,
                 'search' => $search,
             ],
+            // Auto-inscription client + choix d'entreprise (2026-12-26) : toujours présent, quel
+            // que soit l'onglet actif/statut filtré — un client qui vient de s'inscrire ne doit
+            // jamais se perdre dans la liste "Active" normale avant d'être accepté.
+            'pendingJoinRequests' => Customer::query()
+                ->where('join_status', CustomerJoinStatus::Pending)
+                ->orderBy('join_requested_at')
+                ->get(['id', 'name', 'email', 'customer_number', 'join_requested_at']),
         ]);
     }
 
@@ -187,6 +197,52 @@ class CustomerController extends Controller
         }
 
         Inertia::flash('toast', ['type' => 'success', 'message' => 'Invitation sent.']);
+
+        return back();
+    }
+
+    public function acceptJoinRequest(Request $request, int $customer): RedirectResponse
+    {
+        $customer = Customer::findOrFail($customer);
+
+        Gate::authorize('acceptJoinRequest', $customer);
+
+        abort_unless($customer->join_status === CustomerJoinStatus::Pending, 409);
+
+        // `forceFill()` : `join_status`/`join_responded_at`/`join_responded_by` ne sont jamais
+        // mass-assignables (même raisonnement que `password` sur ce modèle) — `update()` les
+        // ignorerait silencieusement, un bug réel déjà rencontré une fois sur ce même modèle
+        // (voir `SeedChatDemoAccounts`).
+        $customer->forceFill([
+            'join_status' => CustomerJoinStatus::Accepted,
+            'join_responded_at' => now(),
+            'join_responded_by' => $request->user()->id,
+        ])->save();
+
+        $customer->notify(new ClientJoinRequestAcceptedNotification($customer->organization));
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => "{$customer->name} can now request services."]);
+
+        return back();
+    }
+
+    public function declineJoinRequest(Request $request, int $customer): RedirectResponse
+    {
+        $customer = Customer::findOrFail($customer);
+
+        Gate::authorize('declineJoinRequest', $customer);
+
+        abort_unless($customer->join_status === CustomerJoinStatus::Pending, 409);
+
+        $customer->forceFill([
+            'join_status' => CustomerJoinStatus::Declined,
+            'join_responded_at' => now(),
+            'join_responded_by' => $request->user()->id,
+        ])->save();
+
+        $customer->notify(new ClientJoinRequestDeclinedNotification($customer->organization));
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Request declined.']);
 
         return back();
     }

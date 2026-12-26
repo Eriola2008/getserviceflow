@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\CustomerJoinStatus;
 use App\Enums\CustomerPortalStatus;
 use App\Enums\CustomerStatus;
 use App\Models\Concerns\BelongsToOrganization;
@@ -57,12 +58,31 @@ class Customer extends Model implements AuthenticatableContract
             'password' => 'hashed',
             'invitation_expires_at' => 'datetime',
             'invitation_sent_at' => 'datetime',
+            'join_status' => CustomerJoinStatus::class,
+            'join_requested_at' => 'datetime',
+            'join_responded_at' => 'datetime',
         ];
     }
 
     public function hasPortalAccess(): bool
     {
         return $this->password !== null;
+    }
+
+    /**
+     * Auto-inscription client (2026-12-26) : `join_status` reste `NULL` pour tout client créé
+     * par l'owner (flux inchangé, jamais bloqué) — seul un client qui s'est inscrit lui-même sur
+     * `/client` démarre à `pending`. Tant que ce n'est pas `accepted`, `EnsureCustomerJoinAccepted`
+     * bloque l'accès aux fonctionnalités réelles du portail.
+     */
+    public function hasAcceptedJoinRequest(): bool
+    {
+        return $this->join_status === null || $this->join_status === CustomerJoinStatus::Accepted;
+    }
+
+    public function joinRespondedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'join_responded_by');
     }
 
     /**

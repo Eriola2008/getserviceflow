@@ -51,6 +51,16 @@ class CustomerPolicy
         return $this->belongsToActiveOrganization($user, $customer) && $this->isOwnerOrManager($user);
     }
 
+    public function acceptJoinRequest(User $user, Customer $customer): bool
+    {
+        return $this->belongsToActiveOrganization($user, $customer) && $this->isOwnerOrManager($user);
+    }
+
+    public function declineJoinRequest(User $user, Customer $customer): bool
+    {
+        return $this->belongsToActiveOrganization($user, $customer) && $this->isOwnerOrManager($user);
+    }
+
     private function isOwnerOrManager(User $user): bool
     {
         return in_array($user->roleInActiveOrganization(), [OrganizationRole::Owner, OrganizationRole::Manager], true);

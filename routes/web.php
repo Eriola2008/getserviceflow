@@ -151,6 +151,12 @@ Route::middleware(['auth', 'tenant'])->prefix('customers')->name('customers.')->
     Route::post('{customer}/archive', [CustomerController::class, 'archive'])->name('archive');
     Route::post('{customer}/restore', [CustomerController::class, 'restore'])->name('restore');
     Route::post('{customer}/resend-invitation', [CustomerController::class, 'resendInvitation'])->name('resend-invitation');
+
+    // Auto-inscription client + choix d'entreprise (2026-12-26) : demandes envoyées par un
+    // client qui s'est inscrit lui-même et a choisi cette organisation — jamais pour un client
+    // créé directement par l'owner (`join_status` reste alors `NULL`, jamais `pending`).
+    Route::post('{customer}/accept-join-request', [CustomerController::class, 'acceptJoinRequest'])->name('accept-join-request');
+    Route::post('{customer}/decline-join-request', [CustomerController::class, 'declineJoinRequest'])->name('decline-join-request');
 });
 
 // Phase 6 — Catalogue de services. Groupe distinct de `customers/*` : un service est une

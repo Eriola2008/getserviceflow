@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\EnsureAccountIsActive;
+use App\Http\Middleware\EnsureCustomerJoinAccepted;
 use App\Http\Middleware\EnsureOrganizationIsActive;
 use App\Http\Middleware\EnsureSubscriptionAllowsWrites;
 use App\Http\Middleware\EnsureSubscriptionPlanChosen;
@@ -70,6 +71,8 @@ return Application::configure(basePath: dirname(__DIR__))
             // à partir du Customer connecté lui-même, jamais d'une session organisationnelle
             // propriétaire/équipe.
             'tenant.client' => ResolveClientTenantContext::class,
+            // Auto-inscription client + choix d'entreprise (2026-12-26) : voir la classe.
+            'customer.join-accepted' => EnsureCustomerJoinAccepted::class,
         ]);
 
         $middleware->appendToGroup('tenant', [
