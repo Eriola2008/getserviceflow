@@ -75,7 +75,7 @@ store.form = storeForm
 
 /**
 * @see \App\Http\Controllers\AppointmentInternalMessageController::showVoice
-* @see app/Http/Controllers/AppointmentInternalMessageController.php:47
+* @see app/Http/Controllers/AppointmentInternalMessageController.php:52
 * @route '/appointments/{appointment}/internal-messages/{message}/voice'
 */
 export const showVoice = (args: { appointment: string | number, message: string | number } | [appointment: string | number, message: string | number ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -90,7 +90,7 @@ showVoice.definition = {
 
 /**
 * @see \App\Http\Controllers\AppointmentInternalMessageController::showVoice
-* @see app/Http/Controllers/AppointmentInternalMessageController.php:47
+* @see app/Http/Controllers/AppointmentInternalMessageController.php:52
 * @route '/appointments/{appointment}/internal-messages/{message}/voice'
 */
 showVoice.url = (args: { appointment: string | number, message: string | number } | [appointment: string | number, message: string | number ], options?: RouteQueryOptions) => {
@@ -116,7 +116,7 @@ showVoice.url = (args: { appointment: string | number, message: string | number 
 
 /**
 * @see \App\Http\Controllers\AppointmentInternalMessageController::showVoice
-* @see app/Http/Controllers/AppointmentInternalMessageController.php:47
+* @see app/Http/Controllers/AppointmentInternalMessageController.php:52
 * @route '/appointments/{appointment}/internal-messages/{message}/voice'
 */
 showVoice.get = (args: { appointment: string | number, message: string | number } | [appointment: string | number, message: string | number ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -126,7 +126,7 @@ showVoice.get = (args: { appointment: string | number, message: string | number 
 
 /**
 * @see \App\Http\Controllers\AppointmentInternalMessageController::showVoice
-* @see app/Http/Controllers/AppointmentInternalMessageController.php:47
+* @see app/Http/Controllers/AppointmentInternalMessageController.php:52
 * @route '/appointments/{appointment}/internal-messages/{message}/voice'
 */
 showVoice.head = (args: { appointment: string | number, message: string | number } | [appointment: string | number, message: string | number ], options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -136,7 +136,7 @@ showVoice.head = (args: { appointment: string | number, message: string | number
 
 /**
 * @see \App\Http\Controllers\AppointmentInternalMessageController::showVoice
-* @see app/Http/Controllers/AppointmentInternalMessageController.php:47
+* @see app/Http/Controllers/AppointmentInternalMessageController.php:52
 * @route '/appointments/{appointment}/internal-messages/{message}/voice'
 */
 const showVoiceForm = (args: { appointment: string | number, message: string | number } | [appointment: string | number, message: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -146,7 +146,7 @@ const showVoiceForm = (args: { appointment: string | number, message: string | n
 
 /**
 * @see \App\Http\Controllers\AppointmentInternalMessageController::showVoice
-* @see app/Http/Controllers/AppointmentInternalMessageController.php:47
+* @see app/Http/Controllers/AppointmentInternalMessageController.php:52
 * @route '/appointments/{appointment}/internal-messages/{message}/voice'
 */
 showVoiceForm.get = (args: { appointment: string | number, message: string | number } | [appointment: string | number, message: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -156,7 +156,7 @@ showVoiceForm.get = (args: { appointment: string | number, message: string | num
 
 /**
 * @see \App\Http\Controllers\AppointmentInternalMessageController::showVoice
-* @see app/Http/Controllers/AppointmentInternalMessageController.php:47
+* @see app/Http/Controllers/AppointmentInternalMessageController.php:52
 * @route '/appointments/{appointment}/internal-messages/{message}/voice'
 */
 showVoiceForm.head = (args: { appointment: string | number, message: string | number } | [appointment: string | number, message: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({

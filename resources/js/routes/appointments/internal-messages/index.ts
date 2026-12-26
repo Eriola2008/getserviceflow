@@ -75,7 +75,7 @@ store.form = storeForm
 
 /**
 * @see \App\Http\Controllers\AppointmentInternalMessageController::voice
-* @see app/Http/Controllers/AppointmentInternalMessageController.php:47
+* @see app/Http/Controllers/AppointmentInternalMessageController.php:52
 * @route '/appointments/{appointment}/internal-messages/{message}/voice'
 */
 export const voice = (args: { appointment: string | number, message: string | number } | [appointment: string | number, message: string | number ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -90,7 +90,7 @@ voice.definition = {
 
 /**
 * @see \App\Http\Controllers\AppointmentInternalMessageController::voice
-* @see app/Http/Controllers/AppointmentInternalMessageController.php:47
+* @see app/Http/Controllers/AppointmentInternalMessageController.php:52
 * @route '/appointments/{appointment}/internal-messages/{message}/voice'
 */
 voice.url = (args: { appointment: string | number, message: string | number } | [appointment: string | number, message: string | number ], options?: RouteQueryOptions) => {
@@ -116,7 +116,7 @@ voice.url = (args: { appointment: string | number, message: string | number } | 
 
 /**
 * @see \App\Http\Controllers\AppointmentInternalMessageController::voice
-* @see app/Http/Controllers/AppointmentInternalMessageController.php:47
+* @see app/Http/Controllers/AppointmentInternalMessageController.php:52
 * @route '/appointments/{appointment}/internal-messages/{message}/voice'
 */
 voice.get = (args: { appointment: string | number, message: string | number } | [appointment: string | number, message: string | number ], options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -126,7 +126,7 @@ voice.get = (args: { appointment: string | number, message: string | number } | 
 
 /**
 * @see \App\Http\Controllers\AppointmentInternalMessageController::voice
-* @see app/Http/Controllers/AppointmentInternalMessageController.php:47
+* @see app/Http/Controllers/AppointmentInternalMessageController.php:52
 * @route '/appointments/{appointment}/internal-messages/{message}/voice'
 */
 voice.head = (args: { appointment: string | number, message: string | number } | [appointment: string | number, message: string | number ], options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -136,7 +136,7 @@ voice.head = (args: { appointment: string | number, message: string | number } |
 
 /**
 * @see \App\Http\Controllers\AppointmentInternalMessageController::voice
-* @see app/Http/Controllers/AppointmentInternalMessageController.php:47
+* @see app/Http/Controllers/AppointmentInternalMessageController.php:52
 * @route '/appointments/{appointment}/internal-messages/{message}/voice'
 */
 const voiceForm = (args: { appointment: string | number, message: string | number } | [appointment: string | number, message: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -146,7 +146,7 @@ const voiceForm = (args: { appointment: string | number, message: string | numbe
 
 /**
 * @see \App\Http\Controllers\AppointmentInternalMessageController::voice
-* @see app/Http/Controllers/AppointmentInternalMessageController.php:47
+* @see app/Http/Controllers/AppointmentInternalMessageController.php:52
 * @route '/appointments/{appointment}/internal-messages/{message}/voice'
 */
 voiceForm.get = (args: { appointment: string | number, message: string | number } | [appointment: string | number, message: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -156,7 +156,7 @@ voiceForm.get = (args: { appointment: string | number, message: string | number 
 
 /**
 * @see \App\Http\Controllers\AppointmentInternalMessageController::voice
-* @see app/Http/Controllers/AppointmentInternalMessageController.php:47
+* @see app/Http/Controllers/AppointmentInternalMessageController.php:52
 * @route '/appointments/{appointment}/internal-messages/{message}/voice'
 */
 voiceForm.head = (args: { appointment: string | number, message: string | number } | [appointment: string | number, message: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({

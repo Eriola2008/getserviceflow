@@ -218,7 +218,7 @@ registerForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> =>
 register.form = registerForm
 
 /**
-* @see routes/web.php:37
+* @see routes/web.php:38
 * @route '/sw.js'
 */
 export const serviceWorker = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -232,7 +232,7 @@ serviceWorker.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
-* @see routes/web.php:37
+* @see routes/web.php:38
 * @route '/sw.js'
 */
 serviceWorker.url = (options?: RouteQueryOptions) => {
@@ -240,7 +240,7 @@ serviceWorker.url = (options?: RouteQueryOptions) => {
 }
 
 /**
-* @see routes/web.php:37
+* @see routes/web.php:38
 * @route '/sw.js'
 */
 serviceWorker.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -249,7 +249,7 @@ serviceWorker.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 
 /**
-* @see routes/web.php:37
+* @see routes/web.php:38
 * @route '/sw.js'
 */
 serviceWorker.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -258,7 +258,7 @@ serviceWorker.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => (
 })
 
 /**
-* @see routes/web.php:37
+* @see routes/web.php:38
 * @route '/sw.js'
 */
 const serviceWorkerForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -267,7 +267,7 @@ const serviceWorkerForm = (options?: RouteQueryOptions): RouteFormDefinition<'ge
 })
 
 /**
-* @see routes/web.php:37
+* @see routes/web.php:38
 * @route '/sw.js'
 */
 serviceWorkerForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -276,7 +276,7 @@ serviceWorkerForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'
 })
 
 /**
-* @see routes/web.php:37
+* @see routes/web.php:38
 * @route '/sw.js'
 */
 serviceWorkerForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({

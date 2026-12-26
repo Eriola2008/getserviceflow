@@ -11,6 +11,7 @@ use App\Models\Appointment;
 use App\Models\AppointmentRequest;
 use App\Models\Checklist;
 use App\Models\Contract;
+use App\Models\Conversation;
 use App\Models\Customer;
 use App\Models\Invoice;
 use App\Models\OrganizationMember;
@@ -71,6 +72,9 @@ class HandleInertiaRequests extends Middleware
             // qu'à l'ouverture du dropdown (voir NotificationController::index()).
             'unreadNotificationsCount' => fn () => $request->user('web')?->unreadNotifications()->count() ?? 0,
             'unreadClientNotificationsCount' => fn () => $request->user('customer')?->unreadNotifications()->count() ?? 0,
+            // Messagerie directe (2026-12-26) : même principe léger que les compteurs ci-dessus —
+            // un COMPTE agrégé recalculé à la demande, jamais la liste elle-même.
+            'unreadConversationsCount' => fn () => $this->unreadConversationsCountProp($request),
             // Clé publique VAPID (jamais la privée) : nécessaire côté navigateur pour
             // `PushManager.subscribe()` — une valeur publique par conception, aucun risque à la
             // partager avec chaque page comme le reste de ces props.
@@ -154,10 +158,16 @@ class HandleInertiaRequests extends Middleware
                     ->whereHas('service.checklists', fn ($query) => $query->where('is_active', true))
                     ->doesntHave('reports')
                     ->count(),
+                'conversations' => $this->unreadConversationsForMember($memberId),
             ];
         }
 
         if (in_array($role, [OrganizationRole::Owner, OrganizationRole::Manager], true)) {
+            $memberId = OrganizationMember::query()
+                ->where('organization_id', $organization->id)
+                ->where('user_id', $user->id)
+                ->value('id');
+
             return [
                 // Missions en attente de validation (Lot 1) — même compte que
                 // `AppointmentController::index()`'s `awaitingValidationCount`.
@@ -169,10 +179,43 @@ class HandleInertiaRequests extends Middleware
                 // affiché maintenant directement dans la sidebar ("Requests"), pas seulement
                 // derrière la bannière de la page Jobs.
                 'requests' => AppointmentRequest::where('status', 'pending')->count(),
+                'conversations' => $this->unreadConversationsForMember($memberId),
             ];
         }
 
         return [];
+    }
+
+    /**
+     * Messagerie directe (2026-12-26) : pas de requête agrégée unique possible (le seuil de
+     * lecture est par conversation, jamais global) — le volume par membre reste trivial (une
+     * poignée de clients avec qui discuter), même principe que le tri en PHP de
+     * `ClientMessagesController::index()`.
+     */
+    private function unreadConversationsForMember(?int $memberId): int
+    {
+        if ($memberId === null) {
+            return 0;
+        }
+
+        return Conversation::query()
+            ->where('organization_member_id', $memberId)
+            ->get(['id', 'staff_last_read_at'])
+            ->sum(fn (Conversation $conversation) => $conversation->unreadCountForStaff());
+    }
+
+    private function unreadConversationsCountProp(Request $request): int
+    {
+        $customer = $request->user('customer');
+
+        if (! $customer instanceof Customer) {
+            return 0;
+        }
+
+        return Conversation::query()
+            ->where('customer_id', $customer->id)
+            ->get(['id', 'customer_last_read_at'])
+            ->sum(fn (Conversation $conversation) => $conversation->unreadCountForCustomer());
     }
 
     /**

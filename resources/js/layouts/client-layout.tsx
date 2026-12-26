@@ -23,15 +23,20 @@ import {
 import contracts from '@/routes/client/contracts';
 import { dashboard, logout } from '@/routes/client';
 import appointments from '@/routes/client/appointments';
+import conversations from '@/routes/client/conversations';
 import invoices from '@/routes/client/invoices';
 import messages from '@/routes/client/messages';
 import profile from '@/routes/client/profile';
 import { store as storeClientPushSubscription } from '@/routes/client/push-subscriptions';
 import { cn } from '@/lib/utils';
 
+// Messagerie directe type Messenger (2026-12-26, distincte de "Messages" ci-dessous qui reste le
+// fil par mission) — assez centrale dans l'usage attendu du portail pour mériter un onglet
+// principal mobile, jamais relégué dans "More" comme les autres rubriques secondaires.
 const SIDEBAR_LINKS = [
     { label: 'Home', href: dashboard(), icon: Home },
     { label: 'My Services', href: appointments.index(), icon: Wrench },
+    { label: 'Chat', href: conversations.index(), icon: MessageCircle },
     { label: 'Messages', href: messages.index(), icon: MessageCircle },
     { label: 'Invoices', href: invoices.index(), icon: Receipt },
     { label: 'Contracts', href: contracts.index(), icon: FileText },
@@ -41,6 +46,7 @@ const SIDEBAR_LINKS = [
 const MOBILE_TABS = [
     { label: 'Home', href: dashboard(), icon: Home },
     { label: 'Services', href: appointments.index(), icon: Wrench },
+    { label: 'Chat', href: conversations.index(), icon: MessageCircle },
     { label: 'Invoices', href: invoices.index(), icon: Receipt },
 ];
 
@@ -66,6 +72,7 @@ export default function ClientLayout({
 }) {
     const page = usePage();
     const { url } = page;
+    const unreadConversationsCount = page.props.unreadConversationsCount;
     const [moreOpen, setMoreOpen] = useState(false);
 
     const dashboardUrl = dashboard().url;
@@ -106,7 +113,13 @@ export default function ClientLayout({
                                         : 'text-foreground/70 hover:bg-secondary hover:text-foreground',
                                 )}
                             >
-                                <Icon className="size-5 shrink-0" />
+                                <span className="relative shrink-0">
+                                    <Icon className="size-5" />
+                                    {link.label === 'Chat' &&
+                                        unreadConversationsCount > 0 && (
+                                            <span className="absolute -top-1 -right-1.5 size-2 rounded-full bg-destructive" />
+                                        )}
+                                </span>
                                 {link.label}
                             </Link>
                         );
@@ -172,7 +185,13 @@ export default function ClientLayout({
                                     : 'text-muted-foreground',
                             )}
                         >
-                            <Icon className="size-5" />
+                            <span className="relative">
+                                <Icon className="size-5" />
+                                {tab.label === 'Chat' &&
+                                    unreadConversationsCount > 0 && (
+                                        <span className="absolute -top-1 -right-1.5 size-2 rounded-full bg-destructive" />
+                                    )}
+                            </span>
                             <span>{tab.label}</span>
                         </Link>
                     );

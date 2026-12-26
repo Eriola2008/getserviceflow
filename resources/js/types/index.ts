@@ -4,6 +4,7 @@ export type * from './auth';
 export type * from './billing';
 export type * from './checklist';
 export type * from './contract';
+export type * from './conversation';
 export type * from './customer';
 export type * from './invoice';
 export type * from './navigation';

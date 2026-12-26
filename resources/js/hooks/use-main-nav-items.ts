@@ -8,6 +8,7 @@ import {
     FileText,
     Inbox,
     LayoutGrid,
+    MessageCircle,
     Receipt,
     Users,
     Wallet,
@@ -20,6 +21,7 @@ import { index as billingIndex } from '@/routes/billing';
 import { index as checklistsIndex } from '@/routes/checklists';
 import { index as collectionsIndex } from '@/routes/collections';
 import { index as contractsIndex } from '@/routes/contracts';
+import { index as conversationsIndex } from '@/routes/conversations';
 import { index as customersIndex } from '@/routes/customers';
 import { index as invoicesIndex } from '@/routes/invoices';
 import { page as notificationsPage } from '@/routes/notifications';
@@ -70,6 +72,12 @@ export function useMainNavItems(): NavItem[] {
                 href: collectionsIndex(),
                 icon: Wallet,
                 badge: navCounts?.payments,
+            },
+            {
+                title: 'Chat',
+                href: conversationsIndex(),
+                icon: MessageCircle,
+                badge: navCounts?.conversations,
             },
             { title: 'Notifications', href: notificationsPage(), icon: Bell },
         ];
@@ -154,6 +162,13 @@ export function useMainNavItems(): NavItem[] {
             icon: CreditCard,
         });
     }
+
+    items.push({
+        title: 'Chat',
+        href: conversationsIndex(),
+        icon: MessageCircle,
+        badge: navCounts?.conversations,
+    });
 
     return items;
 }

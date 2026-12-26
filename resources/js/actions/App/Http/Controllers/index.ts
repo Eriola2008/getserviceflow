@@ -17,6 +17,7 @@ import AppointmentInternalMessageController from './AppointmentInternalMessageCo
 import AppointmentPhotoController from './AppointmentPhotoController'
 import AppointmentReportController from './AppointmentReportController'
 import AppointmentRequestController from './AppointmentRequestController'
+import ConversationController from './ConversationController'
 import InvoiceController from './InvoiceController'
 import PaymentProofController from './PaymentProofController'
 import PaymentController from './PaymentController'
@@ -45,6 +46,7 @@ const Controllers = {
     AppointmentPhotoController: Object.assign(AppointmentPhotoController, AppointmentPhotoController),
     AppointmentReportController: Object.assign(AppointmentReportController, AppointmentReportController),
     AppointmentRequestController: Object.assign(AppointmentRequestController, AppointmentRequestController),
+    ConversationController: Object.assign(ConversationController, ConversationController),
     InvoiceController: Object.assign(InvoiceController, InvoiceController),
     PaymentProofController: Object.assign(PaymentProofController, PaymentProofController),
     PaymentController: Object.assign(PaymentController, PaymentController),

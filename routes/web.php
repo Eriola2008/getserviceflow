@@ -9,6 +9,7 @@ use App\Http\Controllers\BillingController;
 use App\Http\Controllers\CashCollectionController;
 use App\Http\Controllers\ChecklistController;
 use App\Http\Controllers\ContractController;
+use App\Http\Controllers\ConversationController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\InvitationAcceptanceController;
@@ -247,6 +248,17 @@ Route::middleware(['auth', 'tenant'])->prefix('appointment-requests')->name('app
     Route::get('{appointmentRequest}/voice', [AppointmentRequestController::class, 'showVoice'])->name('voice.show');
     Route::post('{appointmentRequest}/offer-price', [AppointmentRequestController::class, 'offerPrice'])->name('offer-price');
     Route::post('{appointmentRequest}/decline', [AppointmentRequestController::class, 'decline'])->name('decline');
+});
+
+// Messagerie directe type Messenger (2026-12-26) — owner/manager/employé, chacun avec son propre
+// fil par client (voir `ConversationController`, et la note de migration
+// `create_conversations_tables` pour ce qui la distingue des messages déjà liés à une mission
+// précise). `{customer}` désigne toujours l'AUTRE partie : l'auteur staff est toujours résolu
+// depuis l'utilisateur connecté, jamais depuis l'URL.
+Route::middleware(['auth', 'tenant'])->prefix('conversations')->name('conversations.')->group(function () {
+    Route::get('/', [ConversationController::class, 'index'])->name('index');
+    Route::get('{customer}', [ConversationController::class, 'show'])->name('show');
+    Route::post('{customer}/messages', [ConversationController::class, 'store'])->name('messages.store');
 });
 
 // Phase 9 — Facturation. `employee` n'a aucun accès à ce groupe (04_SECURITY_AND_PERMISSIONS.md

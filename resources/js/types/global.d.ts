@@ -15,6 +15,7 @@ declare module '@inertiajs/core' {
             auth: Auth;
             unreadNotificationsCount: number;
             unreadClientNotificationsCount: number;
+            unreadConversationsCount: number;
             vapidPublicKey: string | null;
             sidebarOpen: boolean;
             organization: OrganizationSummary | null;

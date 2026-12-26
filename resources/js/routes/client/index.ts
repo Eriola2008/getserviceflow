@@ -6,6 +6,7 @@ import appointmentRequests from './appointment-requests'
 import contracts from './contracts'
 import invoices from './invoices'
 import messages from './messages'
+import conversations from './conversations'
 import profile from './profile'
 import notifications from './notifications'
 import pushSubscriptions from './push-subscriptions'
@@ -237,6 +238,7 @@ const client = {
     contracts: Object.assign(contracts, contracts),
     invoices: Object.assign(invoices, invoices),
     messages: Object.assign(messages, messages),
+    conversations: Object.assign(conversations, conversations),
     profile: Object.assign(profile, profile),
     notifications: Object.assign(notifications, notifications),
     pushSubscriptions: Object.assign(pushSubscriptions, pushSubscriptions),

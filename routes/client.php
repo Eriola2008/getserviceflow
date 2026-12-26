@@ -4,6 +4,7 @@ use App\Http\Controllers\Client\ClientAppointmentController;
 use App\Http\Controllers\Client\ClientAppointmentRequestController;
 use App\Http\Controllers\Client\ClientAuthController;
 use App\Http\Controllers\Client\ClientContractController;
+use App\Http\Controllers\Client\ClientConversationController;
 use App\Http\Controllers\Client\ClientDashboardController;
 use App\Http\Controllers\Client\ClientInvitationController;
 use App\Http\Controllers\Client\ClientInvoiceController;
@@ -59,6 +60,14 @@ Route::middleware(['auth:customer', 'tenant.client'])->prefix('client')->name('c
     Route::post('invoices/{invoice}/payment-proofs', [ClientPaymentProofController::class, 'store'])->name('invoices.payment-proofs.store');
 
     Route::get('messages', [ClientMessagesController::class, 'index'])->name('messages.index');
+
+    // Messagerie directe type Messenger (2026-12-26) — distincte de `messages` ci-dessus (fils
+    // liés à une mission précise) : le client choisit librement l'owner/manager de son
+    // organisation, ou un employé avec qui il a déjà eu une mission (voir
+    // `ClientConversationController`). `{organizationMember}` désigne toujours l'AUTRE partie.
+    Route::get('conversations', [ClientConversationController::class, 'index'])->name('conversations.index');
+    Route::get('conversations/{organizationMember}', [ClientConversationController::class, 'show'])->name('conversations.show');
+    Route::post('conversations/{organizationMember}/messages', [ClientConversationController::class, 'store'])->name('conversations.messages.store');
 
     Route::get('profile', [ClientProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('profile', [ClientProfileController::class, 'update'])->name('profile.update');
