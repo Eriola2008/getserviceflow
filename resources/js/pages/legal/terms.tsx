@@ -37,15 +37,15 @@ export default function TermsOfService() {
                 <li>
                     Paid plans (Starter, Growth, Pro) are billed in US Dollars
                     by Paddle.com, our payment provider and merchant of record,
-                    as a one-time payment for a 1, 3, or 6-month period that
-                    you choose.
+                    as a one-time payment for a 1, 3, or 6-month period that you
+                    choose.
                 </li>
                 <li>
-                    There is no automatic renewal and no recurring charge.
-                    Each payment simply extends your access by the period you
-                    paid for. When that period ends, access pauses until you
-                    choose to pay again — you decide if and when to extend,
-                    and there is nothing to cancel.
+                    There is no automatic renewal and no recurring charge. Each
+                    payment simply extends your access by the period you paid
+                    for. When that period ends, access pauses until you choose
+                    to pay again — you decide if and when to extend, and there
+                    is nothing to cancel.
                 </li>
             </ul>
             <p>

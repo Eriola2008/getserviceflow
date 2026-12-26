@@ -393,9 +393,9 @@ export default function BillingIndex({
                                     You'll be redirected to Paddle's secure
                                     checkout — we never see or store your card
                                     details. This is a one-time payment, not a
-                                    recurring subscription: once Paddle
-                                    confirms it to our server, your access is
-                                    simply extended by {months} month
+                                    recurring subscription: once Paddle confirms
+                                    it to our server, your access is simply
+                                    extended by {months} month
                                     {months === 1 ? '' : 's'}. There's no
                                     automatic renewal and nothing to cancel —
                                     you choose if and when to pay again.

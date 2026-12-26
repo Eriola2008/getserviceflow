@@ -21,8 +21,8 @@ export function PaymentDetailsNote({
 }) {
     const hasDetails = Boolean(
         details.mobile_money_number ||
-            details.beneficiary_name ||
-            details.instructions,
+        details.beneficiary_name ||
+        details.instructions,
     );
 
     return (

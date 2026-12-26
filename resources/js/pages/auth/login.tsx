@@ -24,9 +24,11 @@ type Props = {
 // `ClientAuthController` quand les identifiants ne correspondent à aucun compte — identique des
 // deux côtés par construction, jamais une coïncidence (voir les deux contrôleurs). C'est ce qui
 // rend ce "réessai silencieux" possible sans jamais afficher une erreur intermédiaire trompeuse.
-const CREDENTIALS_MISMATCH_MESSAGE = 'These credentials do not match our records.';
+const CREDENTIALS_MISMATCH_MESSAGE =
+    'These credentials do not match our records.';
 
-const TOO_MANY_ATTEMPTS_MESSAGE = 'Too many login attempts. Please wait a minute and try again.';
+const TOO_MANY_ATTEMPTS_MESSAGE =
+    'Too many login attempts. Please wait a minute and try again.';
 
 /**
  * Lien de connexion unique (retour terrain, 2026-12-26) : un seul "/login" pour owner/manager/

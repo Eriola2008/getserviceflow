@@ -219,9 +219,7 @@ export default function ClientInvoicesIndex({
                                                 'cash_to_employee' && (
                                                 <div className="space-y-2">
                                                     <PaymentDetailsNote
-                                                        details={
-                                                            paymentDetails
-                                                        }
+                                                        details={paymentDetails}
                                                     />
                                                     <Button
                                                         size="sm"
@@ -232,8 +230,7 @@ export default function ClientInvoicesIndex({
                                                         }
                                                     >
                                                         <Upload />
-                                                        I've paid — submit
-                                                        proof
+                                                        I've paid — submit proof
                                                     </Button>
                                                 </div>
                                             )}

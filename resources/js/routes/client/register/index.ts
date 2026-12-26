@@ -1,62 +1,73 @@
-import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition } from './../../../wayfinder'
+import {
+    queryParams,
+    type RouteQueryOptions,
+    type RouteDefinition,
+    type RouteFormDefinition,
+} from './../../../wayfinder';
 /**
-* @see \App\Http\Controllers\Client\ClientSelfRegistrationController::store
-* @see app/Http/Controllers/Client/ClientSelfRegistrationController.php:64
-* @route '/client/register'
-*/
-export const store = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+ * @see \App\Http\Controllers\Client\ClientSelfRegistrationController::store
+ * @see app/Http/Controllers/Client/ClientSelfRegistrationController.php:64
+ * @route '/client/register'
+ */
+export const store = (
+    options?: RouteQueryOptions,
+): RouteDefinition<'post'> => ({
     url: store.url(options),
     method: 'post',
-})
+});
 
 store.definition = {
-    methods: ["post"],
+    methods: ['post'],
     url: '/client/register',
-} satisfies RouteDefinition<["post"]>
+} satisfies RouteDefinition<['post']>;
 
 /**
-* @see \App\Http\Controllers\Client\ClientSelfRegistrationController::store
-* @see app/Http/Controllers/Client/ClientSelfRegistrationController.php:64
-* @route '/client/register'
-*/
+ * @see \App\Http\Controllers\Client\ClientSelfRegistrationController::store
+ * @see app/Http/Controllers/Client/ClientSelfRegistrationController.php:64
+ * @route '/client/register'
+ */
 store.url = (options?: RouteQueryOptions) => {
-    return store.definition.url + queryParams(options)
-}
+    return store.definition.url + queryParams(options);
+};
 
 /**
-* @see \App\Http\Controllers\Client\ClientSelfRegistrationController::store
-* @see app/Http/Controllers/Client/ClientSelfRegistrationController.php:64
-* @route '/client/register'
-*/
+ * @see \App\Http\Controllers\Client\ClientSelfRegistrationController::store
+ * @see app/Http/Controllers/Client/ClientSelfRegistrationController.php:64
+ * @route '/client/register'
+ */
 store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: store.url(options),
     method: 'post',
-})
+});
 
 /**
-* @see \App\Http\Controllers\Client\ClientSelfRegistrationController::store
-* @see app/Http/Controllers/Client/ClientSelfRegistrationController.php:64
-* @route '/client/register'
-*/
-const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+ * @see \App\Http\Controllers\Client\ClientSelfRegistrationController::store
+ * @see app/Http/Controllers/Client/ClientSelfRegistrationController.php:64
+ * @route '/client/register'
+ */
+const storeForm = (
+    options?: RouteQueryOptions,
+): RouteFormDefinition<'post'> => ({
     action: store.url(options),
     method: 'post',
-})
+});
 
 /**
-* @see \App\Http\Controllers\Client\ClientSelfRegistrationController::store
-* @see app/Http/Controllers/Client/ClientSelfRegistrationController.php:64
-* @route '/client/register'
-*/
-storeForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+ * @see \App\Http\Controllers\Client\ClientSelfRegistrationController::store
+ * @see app/Http/Controllers/Client/ClientSelfRegistrationController.php:64
+ * @route '/client/register'
+ */
+storeForm.post = (
+    options?: RouteQueryOptions,
+): RouteFormDefinition<'post'> => ({
     action: store.url(options),
     method: 'post',
-})
+});
 
-store.form = storeForm
+store.form = storeForm;
 
 const register = {
     store: Object.assign(store, store),
-}
+};
 
-export default register
+export default register;

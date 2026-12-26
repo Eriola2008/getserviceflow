@@ -1,151 +1,162 @@
-import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition } from './../../../../wayfinder'
+import {
+    queryParams,
+    type RouteQueryOptions,
+    type RouteDefinition,
+    type RouteFormDefinition,
+} from './../../../../wayfinder';
 /**
-* @see \App\Http\Controllers\OrganizationController::edit
-* @see app/Http/Controllers/OrganizationController.php:15
-* @route '/organization'
-*/
+ * @see \App\Http\Controllers\OrganizationController::edit
+ * @see app/Http/Controllers/OrganizationController.php:15
+ * @route '/organization'
+ */
 export const edit = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: edit.url(options),
     method: 'get',
-})
+});
 
 edit.definition = {
-    methods: ["get","head"],
+    methods: ['get', 'head'],
     url: '/organization',
-} satisfies RouteDefinition<["get","head"]>
+} satisfies RouteDefinition<['get', 'head']>;
 
 /**
-* @see \App\Http\Controllers\OrganizationController::edit
-* @see app/Http/Controllers/OrganizationController.php:15
-* @route '/organization'
-*/
+ * @see \App\Http\Controllers\OrganizationController::edit
+ * @see app/Http/Controllers/OrganizationController.php:15
+ * @route '/organization'
+ */
 edit.url = (options?: RouteQueryOptions) => {
-    return edit.definition.url + queryParams(options)
-}
+    return edit.definition.url + queryParams(options);
+};
 
 /**
-* @see \App\Http\Controllers\OrganizationController::edit
-* @see app/Http/Controllers/OrganizationController.php:15
-* @route '/organization'
-*/
+ * @see \App\Http\Controllers\OrganizationController::edit
+ * @see app/Http/Controllers/OrganizationController.php:15
+ * @route '/organization'
+ */
 edit.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: edit.url(options),
     method: 'get',
-})
+});
 
 /**
-* @see \App\Http\Controllers\OrganizationController::edit
-* @see app/Http/Controllers/OrganizationController.php:15
-* @route '/organization'
-*/
+ * @see \App\Http\Controllers\OrganizationController::edit
+ * @see app/Http/Controllers/OrganizationController.php:15
+ * @route '/organization'
+ */
 edit.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: edit.url(options),
     method: 'head',
-})
+});
 
 /**
-* @see \App\Http\Controllers\OrganizationController::edit
-* @see app/Http/Controllers/OrganizationController.php:15
-* @route '/organization'
-*/
+ * @see \App\Http\Controllers\OrganizationController::edit
+ * @see app/Http/Controllers/OrganizationController.php:15
+ * @route '/organization'
+ */
 const editForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: edit.url(options),
     method: 'get',
-})
+});
 
 /**
-* @see \App\Http\Controllers\OrganizationController::edit
-* @see app/Http/Controllers/OrganizationController.php:15
-* @route '/organization'
-*/
+ * @see \App\Http\Controllers\OrganizationController::edit
+ * @see app/Http/Controllers/OrganizationController.php:15
+ * @route '/organization'
+ */
 editForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: edit.url(options),
     method: 'get',
-})
+});
 
 /**
-* @see \App\Http\Controllers\OrganizationController::edit
-* @see app/Http/Controllers/OrganizationController.php:15
-* @route '/organization'
-*/
+ * @see \App\Http\Controllers\OrganizationController::edit
+ * @see app/Http/Controllers/OrganizationController.php:15
+ * @route '/organization'
+ */
 editForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: edit.url({
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'HEAD',
             ...(options?.query ?? options?.mergeQuery ?? {}),
-        }
+        },
     }),
     method: 'get',
-})
+});
 
-edit.form = editForm
+edit.form = editForm;
 
 /**
-* @see \App\Http\Controllers\OrganizationController::update
-* @see app/Http/Controllers/OrganizationController.php:37
-* @route '/organization'
-*/
-export const update = (options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
+ * @see \App\Http\Controllers\OrganizationController::update
+ * @see app/Http/Controllers/OrganizationController.php:37
+ * @route '/organization'
+ */
+export const update = (
+    options?: RouteQueryOptions,
+): RouteDefinition<'patch'> => ({
     url: update.url(options),
     method: 'patch',
-})
+});
 
 update.definition = {
-    methods: ["patch"],
+    methods: ['patch'],
     url: '/organization',
-} satisfies RouteDefinition<["patch"]>
+} satisfies RouteDefinition<['patch']>;
 
 /**
-* @see \App\Http\Controllers\OrganizationController::update
-* @see app/Http/Controllers/OrganizationController.php:37
-* @route '/organization'
-*/
+ * @see \App\Http\Controllers\OrganizationController::update
+ * @see app/Http/Controllers/OrganizationController.php:37
+ * @route '/organization'
+ */
 update.url = (options?: RouteQueryOptions) => {
-    return update.definition.url + queryParams(options)
-}
+    return update.definition.url + queryParams(options);
+};
 
 /**
-* @see \App\Http\Controllers\OrganizationController::update
-* @see app/Http/Controllers/OrganizationController.php:37
-* @route '/organization'
-*/
+ * @see \App\Http\Controllers\OrganizationController::update
+ * @see app/Http/Controllers/OrganizationController.php:37
+ * @route '/organization'
+ */
 update.patch = (options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
     url: update.url(options),
     method: 'patch',
-})
+});
 
 /**
-* @see \App\Http\Controllers\OrganizationController::update
-* @see app/Http/Controllers/OrganizationController.php:37
-* @route '/organization'
-*/
-const updateForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+ * @see \App\Http\Controllers\OrganizationController::update
+ * @see app/Http/Controllers/OrganizationController.php:37
+ * @route '/organization'
+ */
+const updateForm = (
+    options?: RouteQueryOptions,
+): RouteFormDefinition<'post'> => ({
     action: update.url({
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'PATCH',
             ...(options?.query ?? options?.mergeQuery ?? {}),
-        }
+        },
     }),
     method: 'post',
-})
+});
 
 /**
-* @see \App\Http\Controllers\OrganizationController::update
-* @see app/Http/Controllers/OrganizationController.php:37
-* @route '/organization'
-*/
-updateForm.patch = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+ * @see \App\Http\Controllers\OrganizationController::update
+ * @see app/Http/Controllers/OrganizationController.php:37
+ * @route '/organization'
+ */
+updateForm.patch = (
+    options?: RouteQueryOptions,
+): RouteFormDefinition<'post'> => ({
     action: update.url({
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'PATCH',
             ...(options?.query ?? options?.mergeQuery ?? {}),
-        }
+        },
     }),
     method: 'post',
-})
+});
 
-update.form = updateForm
+update.form = updateForm;
 
-const OrganizationController = { edit, update }
+const OrganizationController = { edit, update };
 
-export default OrganizationController
+export default OrganizationController;

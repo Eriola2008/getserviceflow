@@ -90,7 +90,7 @@ export default function AppointmentRequestsIndex({ requests, members }: Props) {
         setOfferedStartAt(
             alreadyOffered
                 ? (request.offered_start_at?.slice(0, 16) ?? '')
-                : (request.requested_start_at?.slice(0, 16) ?? '')
+                : (request.requested_start_at?.slice(0, 16) ?? ''),
         );
         setMemberId(
             alreadyOffered && request.offered_member
@@ -314,9 +314,7 @@ export default function AppointmentRequestsIndex({ requests, members }: Props) {
                                                     size="sm"
                                                     variant="outline"
                                                     onClick={() =>
-                                                        openOfferDialog(
-                                                            request,
-                                                        )
+                                                        openOfferDialog(request)
                                                     }
                                                 >
                                                     Edit price
@@ -345,7 +343,7 @@ export default function AppointmentRequestsIndex({ requests, members }: Props) {
                         <DialogDescription>
                             {offering?.status === 'awaiting_price_acceptance'
                                 ? "This replaces the offer currently waiting on the customer's answer — they'll be notified of the new price. The price is never locked in until they accept it."
-                                : 'The customer must accept this before any team member is sent. You can still change the price later, as long as they haven\'t accepted yet.'}
+                                : "The customer must accept this before any team member is sent. You can still change the price later, as long as they haven't accepted yet."}
                         </DialogDescription>
                     </DialogHeader>
                     <div className="space-y-4">

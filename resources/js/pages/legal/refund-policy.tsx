@@ -24,10 +24,10 @@ export default function RefundPolicy() {
             <h2>No automatic renewal</h2>
             <p>
                 Each payment is a one-time charge that extends your access by
-                the period you chose (1, 3, or 6 months) — there's no
-                recurring billing and nothing to cancel. Outside the 14-day
-                refund window, simply don't pay again if you want your access
-                to end at the close of your current period. See our{' '}
+                the period you chose (1, 3, or 6 months) — there's no recurring
+                billing and nothing to cancel. Outside the 14-day refund window,
+                simply don't pay again if you want your access to end at the
+                close of your current period. See our{' '}
                 <a href="/terms">Terms of Service</a> for details.
             </p>
         </LegalPageLayout>

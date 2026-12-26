@@ -108,7 +108,9 @@ export default function CustomersIndex({
                         <CardHeader>
                             <CardTitle>
                                 {pendingJoinRequests.length} client request
-                                {pendingJoinRequests.length === 1 ? '' : 's'}{' '}
+                                {pendingJoinRequests.length === 1
+                                    ? ''
+                                    : 's'}{' '}
                                 waiting
                             </CardTitle>
                         </CardHeader>

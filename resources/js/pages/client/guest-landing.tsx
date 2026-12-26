@@ -55,7 +55,11 @@ export default function ClientGuestLanding({
         router.get(
             '/client',
             { q: value },
-            { preserveState: true, preserveScroll: true, only: ['organizations', 'search'] },
+            {
+                preserveState: true,
+                preserveScroll: true,
+                only: ['organizations', 'search'],
+            },
         );
     };
 
@@ -95,7 +99,10 @@ export default function ClientGuestLanding({
             <Head title="Client portal" />
 
             {step === 'account' && (
-                <form onSubmit={continueToCompanyStep} className="flex flex-col gap-6">
+                <form
+                    onSubmit={continueToCompanyStep}
+                    className="flex flex-col gap-6"
+                >
                     <p className="text-center text-sm text-muted-foreground">
                         Create your client account to request services from any
                         cleaning company on ServiceFlow.
@@ -133,7 +140,9 @@ export default function ClientGuestLanding({
                             id="password"
                             required
                             value={password}
-                            onChange={(event) => setPassword(event.target.value)}
+                            onChange={(event) =>
+                                setPassword(event.target.value)
+                            }
                             placeholder="Password"
                         />
                         <InputError message={errors.password} />
@@ -170,9 +179,9 @@ export default function ClientGuestLanding({
             {step === 'company' && (
                 <div className="flex flex-col gap-6">
                     <p className="text-center text-sm text-muted-foreground">
-                        Choose the cleaning company you want to work with. They'll
-                        need to accept your request before you can order a
-                        service.
+                        Choose the cleaning company you want to work with.
+                        They'll need to accept your request before you can order
+                        a service.
                     </p>
 
                     <div className="relative">
@@ -204,7 +213,9 @@ export default function ClientGuestLanding({
                                     role="button"
                                     tabIndex={0}
                                     onClick={() =>
-                                        setSelectedOrganizationId(organization.id)
+                                        setSelectedOrganizationId(
+                                            organization.id,
+                                        )
                                     }
                                     className={
                                         isSelected
@@ -230,7 +241,8 @@ export default function ClientGuestLanding({
                                                     {organization.city}
                                                 </p>
                                             )}
-                                            {organization.services.length > 0 && (
+                                            {organization.services.length >
+                                                0 && (
                                                 <div className="mt-2 flex flex-wrap gap-2">
                                                     {organization.services
                                                         .slice(0, 4)
@@ -248,7 +260,9 @@ export default function ClientGuestLanding({
                                                                     className="inline-flex items-center gap-1 rounded-full bg-secondary px-2 py-1 text-xs text-secondary-foreground"
                                                                 >
                                                                     <Icon className="size-3" />
-                                                                    {service.name}
+                                                                    {
+                                                                        service.name
+                                                                    }
                                                                 </span>
                                                             );
                                                         })}
@@ -265,7 +279,9 @@ export default function ClientGuestLanding({
                         <Button
                             type="button"
                             className="w-full"
-                            disabled={processing || selectedOrganizationId === null}
+                            disabled={
+                                processing || selectedOrganizationId === null
+                            }
                             onClick={submit}
                         >
                             {processing && <Spinner />}

@@ -1,177 +1,271 @@
-import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../../wayfinder'
+import {
+    queryParams,
+    type RouteQueryOptions,
+    type RouteDefinition,
+    type RouteFormDefinition,
+    applyUrlDefaults,
+} from './../../../../../wayfinder';
 /**
-* @see \App\Http\Controllers\Client\ClientInvitationController::show
-* @see app/Http/Controllers/Client/ClientInvitationController.php:25
-* @route '/client/invitations/{token}'
-*/
-export const show = (args: { token: string | number } | [token: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+ * @see \App\Http\Controllers\Client\ClientInvitationController::show
+ * @see app/Http/Controllers/Client/ClientInvitationController.php:25
+ * @route '/client/invitations/{token}'
+ */
+export const show = (
+    args:
+        | { token: string | number }
+        | [token: string | number]
+        | string
+        | number,
+    options?: RouteQueryOptions,
+): RouteDefinition<'get'> => ({
     url: show.url(args, options),
     method: 'get',
-})
+});
 
 show.definition = {
-    methods: ["get","head"],
+    methods: ['get', 'head'],
     url: '/client/invitations/{token}',
-} satisfies RouteDefinition<["get","head"]>
+} satisfies RouteDefinition<['get', 'head']>;
 
 /**
-* @see \App\Http\Controllers\Client\ClientInvitationController::show
-* @see app/Http/Controllers/Client/ClientInvitationController.php:25
-* @route '/client/invitations/{token}'
-*/
-show.url = (args: { token: string | number } | [token: string | number ] | string | number, options?: RouteQueryOptions) => {
+ * @see \App\Http\Controllers\Client\ClientInvitationController::show
+ * @see app/Http/Controllers/Client/ClientInvitationController.php:25
+ * @route '/client/invitations/{token}'
+ */
+show.url = (
+    args:
+        | { token: string | number }
+        | [token: string | number]
+        | string
+        | number,
+    options?: RouteQueryOptions,
+) => {
     if (typeof args === 'string' || typeof args === 'number') {
-        args = { token: args }
+        args = { token: args };
     }
 
     if (Array.isArray(args)) {
         args = {
             token: args[0],
-        }
+        };
     }
 
-    args = applyUrlDefaults(args)
+    args = applyUrlDefaults(args);
 
     const parsedArgs = {
         token: args.token,
-    }
+    };
 
-    return show.definition.url
+    return (
+        show.definition.url
             .replace('{token}', parsedArgs.token.toString())
             .replace(/\/+$/, '') + queryParams(options)
-}
+    );
+};
 
 /**
-* @see \App\Http\Controllers\Client\ClientInvitationController::show
-* @see app/Http/Controllers/Client/ClientInvitationController.php:25
-* @route '/client/invitations/{token}'
-*/
-show.get = (args: { token: string | number } | [token: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+ * @see \App\Http\Controllers\Client\ClientInvitationController::show
+ * @see app/Http/Controllers/Client/ClientInvitationController.php:25
+ * @route '/client/invitations/{token}'
+ */
+show.get = (
+    args:
+        | { token: string | number }
+        | [token: string | number]
+        | string
+        | number,
+    options?: RouteQueryOptions,
+): RouteDefinition<'get'> => ({
     url: show.url(args, options),
     method: 'get',
-})
+});
 
 /**
-* @see \App\Http\Controllers\Client\ClientInvitationController::show
-* @see app/Http/Controllers/Client/ClientInvitationController.php:25
-* @route '/client/invitations/{token}'
-*/
-show.head = (args: { token: string | number } | [token: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+ * @see \App\Http\Controllers\Client\ClientInvitationController::show
+ * @see app/Http/Controllers/Client/ClientInvitationController.php:25
+ * @route '/client/invitations/{token}'
+ */
+show.head = (
+    args:
+        | { token: string | number }
+        | [token: string | number]
+        | string
+        | number,
+    options?: RouteQueryOptions,
+): RouteDefinition<'head'> => ({
     url: show.url(args, options),
     method: 'head',
-})
+});
 
 /**
-* @see \App\Http\Controllers\Client\ClientInvitationController::show
-* @see app/Http/Controllers/Client/ClientInvitationController.php:25
-* @route '/client/invitations/{token}'
-*/
-const showForm = (args: { token: string | number } | [token: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+ * @see \App\Http\Controllers\Client\ClientInvitationController::show
+ * @see app/Http/Controllers/Client/ClientInvitationController.php:25
+ * @route '/client/invitations/{token}'
+ */
+const showForm = (
+    args:
+        | { token: string | number }
+        | [token: string | number]
+        | string
+        | number,
+    options?: RouteQueryOptions,
+): RouteFormDefinition<'get'> => ({
     action: show.url(args, options),
     method: 'get',
-})
+});
 
 /**
-* @see \App\Http\Controllers\Client\ClientInvitationController::show
-* @see app/Http/Controllers/Client/ClientInvitationController.php:25
-* @route '/client/invitations/{token}'
-*/
-showForm.get = (args: { token: string | number } | [token: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+ * @see \App\Http\Controllers\Client\ClientInvitationController::show
+ * @see app/Http/Controllers/Client/ClientInvitationController.php:25
+ * @route '/client/invitations/{token}'
+ */
+showForm.get = (
+    args:
+        | { token: string | number }
+        | [token: string | number]
+        | string
+        | number,
+    options?: RouteQueryOptions,
+): RouteFormDefinition<'get'> => ({
     action: show.url(args, options),
     method: 'get',
-})
+});
 
 /**
-* @see \App\Http\Controllers\Client\ClientInvitationController::show
-* @see app/Http/Controllers/Client/ClientInvitationController.php:25
-* @route '/client/invitations/{token}'
-*/
-showForm.head = (args: { token: string | number } | [token: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+ * @see \App\Http\Controllers\Client\ClientInvitationController::show
+ * @see app/Http/Controllers/Client/ClientInvitationController.php:25
+ * @route '/client/invitations/{token}'
+ */
+showForm.head = (
+    args:
+        | { token: string | number }
+        | [token: string | number]
+        | string
+        | number,
+    options?: RouteQueryOptions,
+): RouteFormDefinition<'get'> => ({
     action: show.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'HEAD',
             ...(options?.query ?? options?.mergeQuery ?? {}),
-        }
+        },
     }),
     method: 'get',
-})
+});
 
-show.form = showForm
+show.form = showForm;
 
 /**
-* @see \App\Http\Controllers\Client\ClientInvitationController::accept
-* @see app/Http/Controllers/Client/ClientInvitationController.php:45
-* @route '/client/invitations/{token}/accept'
-*/
-export const accept = (args: { token: string | number } | [token: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+ * @see \App\Http\Controllers\Client\ClientInvitationController::accept
+ * @see app/Http/Controllers/Client/ClientInvitationController.php:45
+ * @route '/client/invitations/{token}/accept'
+ */
+export const accept = (
+    args:
+        | { token: string | number }
+        | [token: string | number]
+        | string
+        | number,
+    options?: RouteQueryOptions,
+): RouteDefinition<'post'> => ({
     url: accept.url(args, options),
     method: 'post',
-})
+});
 
 accept.definition = {
-    methods: ["post"],
+    methods: ['post'],
     url: '/client/invitations/{token}/accept',
-} satisfies RouteDefinition<["post"]>
+} satisfies RouteDefinition<['post']>;
 
 /**
-* @see \App\Http\Controllers\Client\ClientInvitationController::accept
-* @see app/Http/Controllers/Client/ClientInvitationController.php:45
-* @route '/client/invitations/{token}/accept'
-*/
-accept.url = (args: { token: string | number } | [token: string | number ] | string | number, options?: RouteQueryOptions) => {
+ * @see \App\Http\Controllers\Client\ClientInvitationController::accept
+ * @see app/Http/Controllers/Client/ClientInvitationController.php:45
+ * @route '/client/invitations/{token}/accept'
+ */
+accept.url = (
+    args:
+        | { token: string | number }
+        | [token: string | number]
+        | string
+        | number,
+    options?: RouteQueryOptions,
+) => {
     if (typeof args === 'string' || typeof args === 'number') {
-        args = { token: args }
+        args = { token: args };
     }
 
     if (Array.isArray(args)) {
         args = {
             token: args[0],
-        }
+        };
     }
 
-    args = applyUrlDefaults(args)
+    args = applyUrlDefaults(args);
 
     const parsedArgs = {
         token: args.token,
-    }
+    };
 
-    return accept.definition.url
+    return (
+        accept.definition.url
             .replace('{token}', parsedArgs.token.toString())
             .replace(/\/+$/, '') + queryParams(options)
-}
+    );
+};
 
 /**
-* @see \App\Http\Controllers\Client\ClientInvitationController::accept
-* @see app/Http/Controllers/Client/ClientInvitationController.php:45
-* @route '/client/invitations/{token}/accept'
-*/
-accept.post = (args: { token: string | number } | [token: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+ * @see \App\Http\Controllers\Client\ClientInvitationController::accept
+ * @see app/Http/Controllers/Client/ClientInvitationController.php:45
+ * @route '/client/invitations/{token}/accept'
+ */
+accept.post = (
+    args:
+        | { token: string | number }
+        | [token: string | number]
+        | string
+        | number,
+    options?: RouteQueryOptions,
+): RouteDefinition<'post'> => ({
     url: accept.url(args, options),
     method: 'post',
-})
+});
 
 /**
-* @see \App\Http\Controllers\Client\ClientInvitationController::accept
-* @see app/Http/Controllers/Client/ClientInvitationController.php:45
-* @route '/client/invitations/{token}/accept'
-*/
-const acceptForm = (args: { token: string | number } | [token: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+ * @see \App\Http\Controllers\Client\ClientInvitationController::accept
+ * @see app/Http/Controllers/Client/ClientInvitationController.php:45
+ * @route '/client/invitations/{token}/accept'
+ */
+const acceptForm = (
+    args:
+        | { token: string | number }
+        | [token: string | number]
+        | string
+        | number,
+    options?: RouteQueryOptions,
+): RouteFormDefinition<'post'> => ({
     action: accept.url(args, options),
     method: 'post',
-})
+});
 
 /**
-* @see \App\Http\Controllers\Client\ClientInvitationController::accept
-* @see app/Http/Controllers/Client/ClientInvitationController.php:45
-* @route '/client/invitations/{token}/accept'
-*/
-acceptForm.post = (args: { token: string | number } | [token: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+ * @see \App\Http\Controllers\Client\ClientInvitationController::accept
+ * @see app/Http/Controllers/Client/ClientInvitationController.php:45
+ * @route '/client/invitations/{token}/accept'
+ */
+acceptForm.post = (
+    args:
+        | { token: string | number }
+        | [token: string | number]
+        | string
+        | number,
+    options?: RouteQueryOptions,
+): RouteFormDefinition<'post'> => ({
     action: accept.url(args, options),
     method: 'post',
-})
+});
 
-accept.form = acceptForm
+accept.form = acceptForm;
 
-const ClientInvitationController = { show, accept }
+const ClientInvitationController = { show, accept };
 
-export default ClientInvitationController
+export default ClientInvitationController;

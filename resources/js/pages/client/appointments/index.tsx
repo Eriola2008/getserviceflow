@@ -27,7 +27,10 @@ import {
     declineOffer,
 } from '@/routes/client/appointment-requests';
 import { show } from '@/routes/client/appointments';
-import type { AppointmentStatusValue, PaymentCollectionMethodValue } from '@/types';
+import type {
+    AppointmentStatusValue,
+    PaymentCollectionMethodValue,
+} from '@/types';
 
 type ClientAppointment = {
     id: number;
