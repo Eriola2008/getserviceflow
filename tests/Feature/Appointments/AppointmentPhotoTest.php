@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\AppointmentStatus;
 use App\Enums\OrganizationRole;
 use App\Http\Requests\Appointments\StoreAppointmentPhotoRequest;
 use App\Models\ActivityLog;
@@ -293,7 +294,7 @@ it('allows the owner/manager to delete any photo, and removes the underlying fil
     Storage::disk('local')->assertMissing($photo->path);
 });
 
-it('never allows an employee to delete any photo, not even one they uploaded themselves (Abiola, overrides the original Phase 7.1 decision)', function () {
+it('never allows an employee to delete a generic (non before/after) photo, nor one uploaded by someone else', function () {
     [$organization, , $customer, $service] = makeOwnerWithCustomerAndServiceForAppointments();
 
     app(TenantContext::class)->setOrganization($organization->id);
@@ -307,21 +308,152 @@ it('never allows an employee to delete any photo, not even one they uploaded the
     $employee = makeAssignedEmployeeForPhotos($organization->id, $appointment);
 
     app(TenantContext::class)->setOrganization($organization->id);
-    $ownPhoto = AppointmentPhoto::factory()->create([
+    $genericOwnPhoto = AppointmentPhoto::factory()->create([
         'organization_id' => $organization->id,
         'appointment_id' => $appointment->id,
         'uploaded_by' => $employee->id,
+        'photo_type' => null,
     ]);
     $othersPhoto = AppointmentPhoto::factory()->create([
         'organization_id' => $organization->id,
         'appointment_id' => $appointment->id,
         'uploaded_by' => null,
+        'photo_type' => 'before',
     ]);
     app(TenantContext::class)->markUnresolved();
 
-    $this->actingAs($employee)->delete(route('appointments.photos.destroy', [$appointment, $ownPhoto]))->assertForbidden();
-    expect(AppointmentPhoto::find($ownPhoto->id))->not->toBeNull();
+    $this->actingAs($employee)->delete(route('appointments.photos.destroy', [$appointment, $genericOwnPhoto]))->assertForbidden();
+    expect(AppointmentPhoto::find($genericOwnPhoto->id))->not->toBeNull();
 
     $this->actingAs($employee)->delete(route('appointments.photos.destroy', [$appointment, $othersPhoto]))->assertForbidden();
     expect(AppointmentPhoto::find($othersPhoto->id))->not->toBeNull();
+});
+
+it('lets an employee delete and retake their own "before" photo while the appointment has not started yet, but never once in progress', function () {
+    [$organization, , $customer, $service] = makeOwnerWithCustomerAndServiceForAppointments();
+
+    app(TenantContext::class)->setOrganization($organization->id);
+    $scheduledAppointment = Appointment::factory()->create([
+        'organization_id' => $organization->id,
+        'customer_id' => $customer->id,
+        'service_id' => $service->id,
+        'status' => AppointmentStatus::Scheduled,
+    ]);
+    app(TenantContext::class)->markUnresolved();
+
+    $employee = makeAssignedEmployeeForPhotos($organization->id, $scheduledAppointment);
+
+    app(TenantContext::class)->setOrganization($organization->id);
+    $beforePhoto = AppointmentPhoto::factory()->create([
+        'organization_id' => $organization->id,
+        'appointment_id' => $scheduledAppointment->id,
+        'uploaded_by' => $employee->id,
+        'photo_type' => 'before',
+    ]);
+    app(TenantContext::class)->markUnresolved();
+
+    $this->actingAs($employee)->delete(route('appointments.photos.destroy', [$scheduledAppointment, $beforePhoto]))->assertRedirect();
+    expect(AppointmentPhoto::find($beforePhoto->id))->toBeNull();
+
+    // Once in progress, the same employee can no longer delete a "before" photo.
+    app(TenantContext::class)->setOrganization($organization->id);
+    $inProgressAppointment = Appointment::factory()->create([
+        'organization_id' => $organization->id,
+        'customer_id' => $customer->id,
+        'service_id' => $service->id,
+        'status' => AppointmentStatus::InProgress,
+    ]);
+    app(TenantContext::class)->markUnresolved();
+
+    $employee2 = makeAssignedEmployeeForPhotos($organization->id, $inProgressAppointment);
+
+    app(TenantContext::class)->setOrganization($organization->id);
+    $lateBeforePhoto = AppointmentPhoto::factory()->create([
+        'organization_id' => $organization->id,
+        'appointment_id' => $inProgressAppointment->id,
+        'uploaded_by' => $employee2->id,
+        'photo_type' => 'before',
+    ]);
+    app(TenantContext::class)->markUnresolved();
+
+    $this->actingAs($employee2)->delete(route('appointments.photos.destroy', [$inProgressAppointment, $lateBeforePhoto]))->assertForbidden();
+    expect(AppointmentPhoto::find($lateBeforePhoto->id))->not->toBeNull();
+});
+
+it('lets an employee delete and retake their own "after" photo while the appointment is in progress, but never once completed', function () {
+    [$organization, , $customer, $service] = makeOwnerWithCustomerAndServiceForAppointments();
+
+    app(TenantContext::class)->setOrganization($organization->id);
+    $inProgressAppointment = Appointment::factory()->create([
+        'organization_id' => $organization->id,
+        'customer_id' => $customer->id,
+        'service_id' => $service->id,
+        'status' => AppointmentStatus::InProgress,
+    ]);
+    app(TenantContext::class)->markUnresolved();
+
+    $employee = makeAssignedEmployeeForPhotos($organization->id, $inProgressAppointment);
+
+    app(TenantContext::class)->setOrganization($organization->id);
+    $afterPhoto = AppointmentPhoto::factory()->create([
+        'organization_id' => $organization->id,
+        'appointment_id' => $inProgressAppointment->id,
+        'uploaded_by' => $employee->id,
+        'photo_type' => 'after',
+    ]);
+    app(TenantContext::class)->markUnresolved();
+
+    $this->actingAs($employee)->delete(route('appointments.photos.destroy', [$inProgressAppointment, $afterPhoto]))->assertRedirect();
+    expect(AppointmentPhoto::find($afterPhoto->id))->toBeNull();
+
+    // Once awaiting validation, the same employee can no longer delete an "after" photo.
+    app(TenantContext::class)->setOrganization($organization->id);
+    $awaitingValidationAppointment = Appointment::factory()->create([
+        'organization_id' => $organization->id,
+        'customer_id' => $customer->id,
+        'service_id' => $service->id,
+        'status' => AppointmentStatus::AwaitingValidation,
+    ]);
+    app(TenantContext::class)->markUnresolved();
+
+    $employee2 = makeAssignedEmployeeForPhotos($organization->id, $awaitingValidationAppointment);
+
+    app(TenantContext::class)->setOrganization($organization->id);
+    $lateAfterPhoto = AppointmentPhoto::factory()->create([
+        'organization_id' => $organization->id,
+        'appointment_id' => $awaitingValidationAppointment->id,
+        'uploaded_by' => $employee2->id,
+        'photo_type' => 'after',
+    ]);
+    app(TenantContext::class)->markUnresolved();
+
+    $this->actingAs($employee2)->delete(route('appointments.photos.destroy', [$awaitingValidationAppointment, $lateAfterPhoto]))->assertForbidden();
+    expect(AppointmentPhoto::find($lateAfterPhoto->id))->not->toBeNull();
+});
+
+it('allows uploading multiple "before" and multiple "after" photos to the same appointment, no longer limited to one of each', function () {
+    [$organization, $owner, $customer, $service] = makeOwnerWithCustomerAndServiceForAppointments();
+
+    $appointment = Appointment::factory()->create([
+        'organization_id' => $organization->id,
+        'customer_id' => $customer->id,
+        'service_id' => $service->id,
+    ]);
+
+    foreach (range(1, 3) as $i) {
+        $this->actingAs($owner)->post(route('appointments.photos.store', $appointment), [
+            'photos' => [UploadedFile::fake()->image("before-{$i}.jpg")],
+            'photo_type' => 'before',
+        ])->assertRedirect()->assertSessionHasNoErrors();
+    }
+
+    foreach (range(1, 3) as $i) {
+        $this->actingAs($owner)->post(route('appointments.photos.store', $appointment), [
+            'photos' => [UploadedFile::fake()->image("after-{$i}.jpg")],
+            'photo_type' => 'after',
+        ])->assertRedirect()->assertSessionHasNoErrors();
+    }
+
+    expect(AppointmentPhoto::where('appointment_id', $appointment->id)->where('photo_type', 'before')->count())->toBe(3);
+    expect(AppointmentPhoto::where('appointment_id', $appointment->id)->where('photo_type', 'after')->count())->toBe(3);
 });

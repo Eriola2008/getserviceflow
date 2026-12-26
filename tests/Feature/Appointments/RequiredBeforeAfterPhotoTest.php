@@ -15,7 +15,8 @@ use Illuminate\Support\Facades\Storage;
  * Photos Avant/Après obligatoires (retour terrain d'Abiola, Partie 4) : une mission ne peut
  * jamais démarrer sans une photo "before" déjà envoyée, ni se terminer sans une photo "after" —
  * vérifié indépendamment de ce que montre l'interface (appel direct aux routes HTTP), jamais
- * contournable. Au plus une photo de chaque type par intervention (MVP : deux photos au total).
+ * contournable. Illimité en nombre depuis le 2026-12-26 (voir AppointmentPhotoTest.php pour la
+ * couverture dédiée de ce point et de la suppression/reprise par l'employé).
  */
 afterEach(function () {
     app(TenantContext::class)->markUnresolved();
@@ -91,7 +92,7 @@ it('lets a mission start and complete end-to-end once a before then an after pho
         ->and(AppointmentPhoto::where('appointment_id', $appointment->id)->where('photo_type', 'after')->count())->toBe(1);
 });
 
-it('rejects a second before photo once one already exists for the appointment', function () {
+it('allows a second (and third) before photo once one already exists for the appointment', function () {
     Storage::fake('local');
     [$organization, $owner, $customer, $service] = makeOwnerWithCustomerAndServiceForAppointments();
 
@@ -101,17 +102,15 @@ it('rejects a second before photo once one already exists for the appointment', 
     $this->actingAs($owner)->post(route('appointments.photos.store', $appointment), [
         'photos' => [UploadedFile::fake()->image('before-1.jpg')],
         'photo_type' => 'before',
-    ])->assertRedirect();
+    ])->assertRedirect()->assertSessionHasNoErrors();
 
-    $response = $this->actingAs($owner)->post(route('appointments.photos.store', $appointment), [
+    $this->actingAs($owner)->post(route('appointments.photos.store', $appointment), [
         'photos' => [UploadedFile::fake()->image('before-2.jpg')],
         'photo_type' => 'before',
-    ]);
-
-    $response->assertSessionHasErrors('photo_type');
+    ])->assertRedirect()->assertSessionHasNoErrors();
 
     app(TenantContext::class)->setOrganization($organization->id);
-    expect(AppointmentPhoto::where('appointment_id', $appointment->id)->where('photo_type', 'before')->count())->toBe(1);
+    expect(AppointmentPhoto::where('appointment_id', $appointment->id)->where('photo_type', 'before')->count())->toBe(2);
 });
 
 it('rejects uploading more than one file at once when photo_type is set', function () {
@@ -129,7 +128,7 @@ it('rejects uploading more than one file at once when photo_type is set', functi
     $response->assertSessionHasErrors('photos');
 });
 
-it('never lets an employee delete a before/after photo once sent, keeping the mandatory gate meaningful', function () {
+it('never lets an employee delete a before/after photo once the appointment has moved past that capture window, keeping the mandatory gate meaningful', function () {
     Storage::fake('local');
     [$organization, , $customer, $service] = makeOwnerWithCustomerAndServiceForAppointments();
 
@@ -158,9 +157,15 @@ it('never lets an employee delete a before/after photo once sent, keeping the ma
         'photo_type' => 'before',
     ])->assertRedirect();
 
+    // Still "scheduled" at this point: deletable (retour terrain, 2026-12-26 — see
+    // AppointmentPhotoTest.php for the dedicated coverage of this).
+    $this->actingAs($employeeUser)->post(route('appointments.start', $appointment))->assertRedirect();
+    expect($appointment->refresh()->status)->toBe(AppointmentStatus::InProgress);
+
     app(TenantContext::class)->setOrganization($organization->id);
     $photo = AppointmentPhoto::where('appointment_id', $appointment->id)->first();
     app(TenantContext::class)->markUnresolved();
 
+    // Now "in_progress": the "before" window has closed, never deletable again.
     $this->actingAs($employeeUser)->delete(route('appointments.photos.destroy', [$appointment, $photo]))->assertForbidden();
 });

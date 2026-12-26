@@ -40,61 +40,73 @@ afterEach(function () {
     app(TenantContext::class)->markUnresolved();
 });
 
-it('lets a customer request a job with a free-text title and no catalog service', function () {
+it('lets a customer request a job with only a custom "Other" item, no catalog service', function () {
     Notification::fake();
     [, $owner, $customer] = makeOrgOwnerCustomerAndService();
 
     $this->actingAs($customer, 'customer')->post(route('client.appointment-requests.store'), [
-        'title' => 'Fix a leaking kitchen faucet',
+        'items' => [
+            ['label' => 'Fix a leaking kitchen faucet', 'quantity' => 1, 'is_custom' => true],
+        ],
         'payment_collection_method' => 'pay_directly',
     ])->assertRedirect(route('client.appointments.index'));
 
     $appointmentRequest = AppointmentRequest::where('customer_id', $customer->id)->sole();
 
-    expect($appointmentRequest->title)->toBe('Fix a leaking kitchen faucet')
+    expect($appointmentRequest->title)->toBe('1x Fix a leaking kitchen faucet')
         ->and($appointmentRequest->service_id)->toBeNull()
         ->and($appointmentRequest->status->value)->toBe('pending');
+
+    $item = $appointmentRequest->items()->sole();
+    expect($item->label)->toBe('Fix a leaking kitchen faucet')
+        ->and($item->is_custom)->toBeTrue()
+        ->and($item->icon)->toBeNull();
 
     Notification::assertSentTo($owner, NewJobRequestNotification::class);
 });
 
-it('lets a customer request a job for a service visible to all customers', function () {
+it('lets a customer request a job with several catalog items plus a custom "Other" item', function () {
     Notification::fake();
-    [, $owner, $customer, $service] = makeOrgOwnerCustomerAndService();
+    [, $owner, $customer] = makeOrgOwnerCustomerAndService();
 
     $this->actingAs($customer, 'customer')->post(route('client.appointment-requests.store'), [
-        'title' => 'Routine service',
-        'service_id' => $service->id,
+        'items' => [
+            ['icon' => 'sofa', 'label' => 'Sofa', 'quantity' => 1],
+            ['icon' => 'mattress', 'label' => 'Mattress', 'quantity' => 2],
+            ['icon' => 'rug', 'label' => 'Rug', 'quantity' => 3],
+            ['label' => 'A very specific stain on the ceiling', 'quantity' => 1, 'is_custom' => true],
+        ],
         'requested_start_at' => now()->addDays(3)->toDateTimeString(),
         'notes' => 'Prefer the morning',
         'payment_collection_method' => 'cash_to_employee',
     ])->assertRedirect(route('client.appointments.index'));
 
-    expect(AppointmentRequest::where('customer_id', $customer->id)->where('service_id', $service->id)->exists())->toBeTrue();
+    $appointmentRequest = AppointmentRequest::where('customer_id', $customer->id)->sole();
+
+    expect($appointmentRequest->service_id)->toBeNull()
+        ->and($appointmentRequest->items()->count())->toBe(4)
+        ->and($appointmentRequest->items()->where('is_custom', true)->count())->toBe(1);
 
     Notification::assertSentTo($owner, NewJobRequestNotification::class);
-});
-
-it('blocks a customer from requesting a service targeted at other customers only', function () {
-    [$organization, , $customer] = makeOrgOwnerCustomerAndService();
-    $otherCustomer = Customer::factory()->create(['organization_id' => $organization->id]);
-    $restrictedService = Service::factory()->specificTo($otherCustomer)->create(['organization_id' => $organization->id]);
-
-    $this->actingAs($customer, 'customer')->post(route('client.appointment-requests.store'), [
-        'title' => 'Routine service',
-        'service_id' => $restrictedService->id,
-        'payment_collection_method' => 'pay_directly',
-    ])->assertForbidden();
-
-    expect(AppointmentRequest::where('customer_id', $customer->id)->exists())->toBeFalse();
 });
 
 it('requires the customer to choose a payment collection method', function () {
     [, , $customer] = makeOrgOwnerCustomerAndService();
 
     $this->actingAs($customer, 'customer')->post(route('client.appointment-requests.store'), [
-        'title' => 'Routine service',
+        'items' => [
+            ['label' => 'Routine service', 'quantity' => 1, 'is_custom' => true],
+        ],
     ])->assertInvalid(['payment_collection_method']);
+});
+
+it('requires at least one item', function () {
+    [, , $customer] = makeOrgOwnerCustomerAndService();
+
+    $this->actingAs($customer, 'customer')->post(route('client.appointment-requests.store'), [
+        'items' => [],
+        'payment_collection_method' => 'pay_directly',
+    ])->assertInvalid(['items']);
 });
 
 it('lets the owner send a firm price offer, and the customer accepting it creates the real job with no further negotiation', function () {
@@ -368,28 +380,13 @@ it('never lets an owner from another organization offer a price or decline a req
     expect($appointmentRequest->refresh()->status->value)->toBe('pending');
 });
 
-it('filters the request-a-service service list by the q search term', function () {
+it('renders the request-a-service page with just the customer address, no organization-specific catalog query', function () {
     [, , $customer] = makeOrgOwnerCustomerAndService();
-    Service::factory()->create(['organization_id' => $customer->organization_id, 'name' => 'House Cleaning']);
-    Service::factory()->create(['organization_id' => $customer->organization_id, 'name' => 'Gardening']);
 
-    $response = $this->actingAs($customer, 'customer')->get(route('client.appointment-requests.create', ['q' => 'clean']));
+    $response = $this->actingAs($customer, 'customer')->get(route('client.appointment-requests.create'));
 
     $response->assertOk();
     $response->assertInertia(fn ($page) => $page
         ->component('client/appointment-requests/create')
-        ->has('services', 1)
-        ->where('services.0.name', 'House Cleaning')
-        ->where('search', 'clean'));
-});
-
-it('preselects a service on the request-a-service page from the service query param', function () {
-    [, , $customer, $service] = makeOrgOwnerCustomerAndService();
-
-    $response = $this->actingAs($customer, 'customer')->get(route('client.appointment-requests.create', ['service' => $service->id]));
-
-    $response->assertOk();
-    $response->assertInertia(fn ($page) => $page
-        ->component('client/appointment-requests/create')
-        ->where('preselectedServiceId', $service->id));
+        ->where('customerAddress', $customer->address));
 });

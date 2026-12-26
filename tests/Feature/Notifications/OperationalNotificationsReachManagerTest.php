@@ -67,7 +67,9 @@ it('notifies both the owner and the manager of a new client job request, never t
     [, $owner, $manager, $employee, $customer] = makeOwnerManagerEmployeeOrg();
 
     $this->actingAs($customer, 'customer')->post(route('client.appointment-requests.store'), [
-        'title' => 'Fix a leaking kitchen faucet',
+        'items' => [
+            ['label' => 'Fix a leaking kitchen faucet', 'quantity' => 1, 'is_custom' => true],
+        ],
         'payment_collection_method' => 'pay_directly',
     ])->assertRedirect();
 

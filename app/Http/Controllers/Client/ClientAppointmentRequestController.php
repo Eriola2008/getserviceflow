@@ -5,10 +5,11 @@ namespace App\Http\Controllers\Client;
 use App\Actions\Appointments\CreateAppointment;
 use App\Enums\AppointmentRequestStatus;
 use App\Enums\PaymentCollectionMethod;
+use App\Enums\ServiceIcon;
 use App\Http\Controllers\Controller;
 use App\Models\AppointmentRequest;
+use App\Models\AppointmentRequestItem;
 use App\Models\AppointmentRequestPhoto;
-use App\Models\Service;
 use App\Notifications\JobOfferRespondedNotification;
 use App\Notifications\NewJobRequestNotification;
 use Illuminate\Http\RedirectResponse;
@@ -20,12 +21,14 @@ use Inertia\Inertia;
 use Inertia\Response;
 
 /**
- * Lot 2 (rework, 2026-12-25, autorisation explicite) : le client n'est plus limité au catalogue
- * de services de l'entreprise — `title`/`notes` (texte libre) portent ce qu'il veut faire faire,
- * `service_id` devient une simple étiquette optionnelle pour aider l'entreprise à trier, jamais
- * une contrainte. Le catalogue reste listé ici uniquement à titre d'inspiration (nom + icône),
- * jamais imposé — et plus jamais de prix affiché ici (retour terrain, 2026-12-26) : le prix est
- * toujours fixé après par l'équipe sur la demande elle-même.
+ * Annuaire universel client (demande explicite du porteur du projet, retour terrain, 2026-12-26,
+ * remplace le pick-one-service du Lot 2) : le client coche plusieurs articles d'un annuaire FIXE
+ * (`UNIVERSAL_CLEANING_CATALOG` côté frontend — jamais le catalogue propre à l'organisation,
+ * jamais une requête serveur) avec une quantité chacun, plus un ou plusieurs "Autre" en texte
+ * libre. `service_id` n'est plus jamais renseigné par ce flux (colonne conservée, nullable,
+ * jamais de risque de migration sur les anciennes lignes). `title` reste calculé automatiquement
+ * à partir des articles pour que tout le code existant qui le lit (liste owner, notifications)
+ * continue de fonctionner sans changement — le détail réel vit dans `items()`.
  */
 class ClientAppointmentRequestController extends Controller
 {
@@ -33,19 +36,7 @@ class ClientAppointmentRequestController extends Controller
     {
         $customer = $request->user('customer');
 
-        $search = trim((string) $request->query('q', ''));
-
         return Inertia::render('client/appointment-requests/create', [
-            'services' => Service::query()
-                ->where('is_active', true)
-                ->visibleTo($customer)
-                // `LOWER(...) LIKE` plutôt que `ilike` : se comporte identiquement sur PostgreSQL
-                // (production) et SQLite (suite de tests par défaut, `ilike` n'y existe pas).
-                ->when($search !== '', fn ($query) => $query->whereRaw('LOWER(name) LIKE ?', ['%'.mb_strtolower($search).'%']))
-                ->orderBy('name')
-                ->get(['id', 'name', 'description', 'estimated_duration_minutes', 'icon']),
-            'search' => $search,
-            'preselectedServiceId' => $request->integer('service') ?: null,
             'customerAddress' => $customer->address,
         ]);
     }
@@ -55,14 +46,11 @@ class ClientAppointmentRequestController extends Controller
         $customer = $request->user('customer');
 
         $validated = $request->validate([
-            'title' => ['required', 'string', 'max:150'],
-            'service_id' => [
-                'nullable',
-                'integer',
-                Rule::exists('services', 'id')->where(
-                    fn ($query) => $query->where('organization_id', $customer->organization_id)->where('is_active', true),
-                ),
-            ],
+            'items' => ['required', 'array', 'min:1'],
+            'items.*.label' => ['required', 'string', 'max:150'],
+            'items.*.quantity' => ['required', 'integer', 'min:1', 'max:50'],
+            'items.*.icon' => ['nullable', 'string', Rule::enum(ServiceIcon::class)],
+            'items.*.is_custom' => ['nullable', 'boolean'],
             'requested_start_at' => ['nullable', 'date', 'after:now'],
             'notes' => ['nullable', 'string', 'max:2000'],
             'proposed_price' => ['nullable', 'numeric', 'min:0', 'max:999999.99'],
@@ -91,15 +79,15 @@ class ClientAppointmentRequestController extends Controller
             'voice_duration_seconds' => ['nullable', 'integer', 'min:0', 'max:3600'],
         ]);
 
-        if (! empty($validated['service_id'])) {
-            $service = Service::findOrFail($validated['service_id']);
-
-            abort_unless($service->isVisibleToCustomer($customer), 403);
-        }
-
         $disk = (string) config('filesystems.default');
 
-        $appointmentRequest = DB::transaction(function () use ($customer, $validated, $disk, $request) {
+        $title = Str::limit(
+            collect($validated['items'])->map(fn (array $item) => "{$item['quantity']}x {$item['label']}")->implode(', '),
+            150,
+            '',
+        );
+
+        $appointmentRequest = DB::transaction(function () use ($customer, $validated, $disk, $request, $title) {
             $voice = $request->file('voice');
             $voicePath = null;
 
@@ -114,8 +102,8 @@ class ClientAppointmentRequestController extends Controller
             $appointmentRequest = AppointmentRequest::create([
                 'organization_id' => $customer->organization_id,
                 'customer_id' => $customer->id,
-                'service_id' => $validated['service_id'] ?? null,
-                'title' => $validated['title'],
+                'service_id' => null,
+                'title' => $title,
                 'requested_start_at' => $validated['requested_start_at'] ?? null,
                 'notes' => $validated['notes'] ?? null,
                 'proposed_price' => $validated['proposed_price'] ?? null,
@@ -125,6 +113,17 @@ class ClientAppointmentRequestController extends Controller
                 'voice_duration_seconds' => $validated['voice_duration_seconds'] ?? null,
                 'voice_mime_type' => $voice?->getMimeType(),
             ]);
+
+            foreach ($validated['items'] as $item) {
+                AppointmentRequestItem::create([
+                    'organization_id' => $customer->organization_id,
+                    'appointment_request_id' => $appointmentRequest->id,
+                    'icon' => $item['icon'] ?? null,
+                    'label' => $item['label'],
+                    'quantity' => $item['quantity'],
+                    'is_custom' => $item['is_custom'] ?? false,
+                ]);
+            }
 
             foreach ($request->file('photos', []) as $photo) {
                 $path = $photo->storeAs(
@@ -186,7 +185,7 @@ class ClientAppointmentRequestController extends Controller
             'unit_price' => $appointmentRequest->final_price,
             'tax_rate' => 0,
             'currency' => $appointmentRequest->organization->currency,
-            'payment_collection_method' => $appointmentRequest->payment_collection_method->value,
+            'payment_collection_method' => $appointmentRequest->payment_collection_method?->value,
         ]);
 
         $appointmentRequest->update([

@@ -388,6 +388,8 @@ export default function AppointmentsEdit({ appointment, members }: Props) {
                                     appointmentId={appointment.id}
                                     photos={appointment.photos ?? []}
                                     canUpload={appointment.can.managePhotos}
+                                    canStart={appointment.can.start}
+                                    canComplete={appointment.can.complete}
                                 />
                             </CardContent>
                         </Card>

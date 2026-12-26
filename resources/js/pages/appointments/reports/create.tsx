@@ -292,6 +292,8 @@ export default function AppointmentReportsCreate({
                                 appointmentId={appointment.id}
                                 photos={photos}
                                 canUpload
+                                canStart={false}
+                                canComplete={false}
                             />
                         </CardContent>
                     </Card>

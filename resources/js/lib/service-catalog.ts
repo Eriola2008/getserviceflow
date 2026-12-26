@@ -1,14 +1,17 @@
 import {
     AppWindow,
     Armchair,
+    Baby,
     Bath,
     BedDouble,
     BedSingle,
     Bike,
+    Biohazard,
     Blinds,
     Briefcase,
     Building2,
     Car,
+    CarFront,
     Castle,
     CookingPot,
     Grid2x2,
@@ -17,7 +20,10 @@ import {
     House,
     Package,
     RectangleHorizontal,
+    RockingChair,
     Sofa,
+    Sparkles,
+    Store,
     Truck,
     Tv2,
     type LucideIcon,
@@ -38,6 +44,7 @@ export type ServiceIconKey =
     | 'living_room'
     | 'sofa'
     | 'armchair'
+    | 'chair'
     | 'furniture'
     | 'bed'
     | 'mattress'
@@ -50,8 +57,13 @@ export type ServiceIconKey =
     | 'construction_cleanup'
     | 'moving'
     | 'car'
+    | 'car_seats'
     | 'motorcycle'
     | 'bike'
+    | 'shop'
+    | 'stroller'
+    | 'deep_cleaning'
+    | 'disinfection'
     | 'other';
 
 export const OTHER_ICON_KEY: ServiceIconKey = 'other';
@@ -64,6 +76,7 @@ export const SERVICE_ICON_MAP: Record<ServiceIconKey, LucideIcon> = {
     living_room: Tv2,
     sofa: Sofa,
     armchair: Armchair,
+    chair: RockingChair,
     furniture: Package,
     bed: BedDouble,
     mattress: BedSingle,
@@ -76,8 +89,13 @@ export const SERVICE_ICON_MAP: Record<ServiceIconKey, LucideIcon> = {
     construction_cleanup: HardHat,
     moving: Truck,
     car: Car,
+    car_seats: CarFront,
     motorcycle: Bike,
     bike: Bike,
+    shop: Store,
+    stroller: Baby,
+    deep_cleaning: Sparkles,
+    disinfection: Biohazard,
     other: HelpCircle,
 };
 
@@ -235,6 +253,7 @@ export const SERVICE_ICON_OPTIONS: { key: ServiceIconKey; label: string }[] = [
     { key: 'living_room', label: 'Living room' },
     { key: 'sofa', label: 'Sofa' },
     { key: 'armchair', label: 'Armchair' },
+    { key: 'chair', label: 'Chair' },
     { key: 'furniture', label: 'Furniture' },
     { key: 'bed', label: 'Bed' },
     { key: 'mattress', label: 'Mattress' },
@@ -247,7 +266,86 @@ export const SERVICE_ICON_OPTIONS: { key: ServiceIconKey; label: string }[] = [
     { key: 'construction_cleanup', label: 'End-of-construction' },
     { key: 'moving', label: 'Moving' },
     { key: 'car', label: 'Car' },
+    { key: 'car_seats', label: 'Car seats' },
     { key: 'motorcycle', label: 'Motorcycle' },
     { key: 'bike', label: 'Bike' },
+    { key: 'shop', label: 'Shop' },
+    { key: 'stroller', label: 'Stroller' },
+    { key: 'deep_cleaning', label: 'Deep cleaning' },
+    { key: 'disinfection', label: 'Disinfection' },
     { key: 'other', label: 'Other' },
+];
+
+export type CatalogItem = {
+    icon: ServiceIconKey;
+    label: string;
+};
+
+export type CatalogCategory = {
+    name: string;
+    items: CatalogItem[];
+};
+
+/**
+ * Annuaire universel client (demande explicite du porteur du projet, retour terrain,
+ * 2026-12-26) : liste fixe de "tout ce qu'on peut nettoyer", indépendante du catalogue propre à
+ * une organisation (`Service`, visibilité `all`/`specific`) — le client choisit dans CETTE liste,
+ * jamais celle configurée par l'entreprise. Si l'entreprise choisie ne propose pas réellement tel
+ * article, elle répond via "Autre"/la demande en Chat/facture (voir
+ * `ClientAppointmentRequestController`), jamais bloqué ici. Groupée en quelques catégories pour
+ * rester simple sur mobile (pas d'onglets, juste des sections dans le même défilement).
+ */
+export const UNIVERSAL_CLEANING_CATALOG: CatalogCategory[] = [
+    {
+        name: 'Furniture',
+        items: [
+            { icon: 'sofa', label: 'Sofa' },
+            { icon: 'armchair', label: 'Armchair' },
+            { icon: 'chair', label: 'Chair' },
+            { icon: 'bed', label: 'Bed' },
+            { icon: 'mattress', label: 'Mattress' },
+            { icon: 'furniture', label: 'Other furniture' },
+        ],
+    },
+    {
+        name: 'Textiles & surfaces',
+        items: [
+            { icon: 'rug', label: 'Rug' },
+            { icon: 'carpet', label: 'Carpet' },
+            { icon: 'curtain', label: 'Curtains' },
+            { icon: 'window', label: 'Windows' },
+        ],
+    },
+    {
+        name: 'Rooms & spaces',
+        items: [
+            { icon: 'kitchen', label: 'Kitchen' },
+            { icon: 'bathroom', label: 'Bathroom' },
+            { icon: 'living_room', label: 'Living room' },
+            { icon: 'house', label: 'Whole house' },
+            { icon: 'apartment', label: 'Apartment' },
+            { icon: 'villa', label: 'Villa' },
+            { icon: 'office', label: 'Office' },
+            { icon: 'shop', label: 'Shop' },
+        ],
+    },
+    {
+        name: 'Vehicles & baby gear',
+        items: [
+            { icon: 'car', label: 'Car interior' },
+            { icon: 'car_seats', label: 'Car seats' },
+            { icon: 'motorcycle', label: 'Motorcycle' },
+            { icon: 'bike', label: 'Bike' },
+            { icon: 'stroller', label: 'Stroller' },
+        ],
+    },
+    {
+        name: 'Special services',
+        items: [
+            { icon: 'construction_cleanup', label: 'End-of-construction' },
+            { icon: 'moving', label: 'Move-in / move-out' },
+            { icon: 'deep_cleaning', label: 'Deep cleaning' },
+            { icon: 'disinfection', label: 'Disinfection' },
+        ],
+    },
 ];

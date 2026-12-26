@@ -1,3 +1,82 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project
+
+ServiceFlow — multi-tenant B2B SaaS for professional cleaning companies (customers, contracts/services with recurrence, scheduling/appointments, employee assignment, checklists & photo reports, manual invoicing, Paddle-based SaaS subscription billing). Laravel 13 (PHP 8.4) + React 19/TypeScript + Inertia.js 3 + Tailwind CSS 4 + PostgreSQL 16+.
+
+**This repository is documentation-driven.** Before implementing any non-trivial feature, check `documentation/0X_*.md` for the relevant spec. `documentation/03_DATABASE_SCHEMA.md` and `documentation/02_TECHNICAL_ARCHITECTURE.md` are the tie-breakers whenever another doc disagrees with them. `PROJECT_MASTER_CONTEXT.md` has the full index and the locked architectural decisions; `DEVELOPMENT_RULES.md` has mandatory contributor rules (French); `IMPLEMENTATION_ROADMAP.md` tracks phase-by-phase status. Never treat `documentation/archive/` as current — it holds rejected decisions (Vue.js, MySQL, `tenant_id`, 7-role RBAC, ERP scope) kept only for history.
+
+If a requested feature is marked V2/V3+/out-of-scope in `documentation/01_MVP_SPECIFICATIONS.md`, stop and get explicit confirmation before building it.
+
+## Commands
+
+```bash
+composer run dev          # Laravel dev server + queue listener + Vite, concurrently (primary way to run locally)
+npm run dev                # Vite only
+npm run build               # production frontend build (vp build); run after frontend changes not reflected in UI
+npx tsc --noEmit            # TypeScript type-check (also: npm run types:check)
+npm run check / check:fix   # vp lint+format+types check, with autofix variant
+vendor/bin/pint --dirty --format agent   # fix PHP style on changed files only (required before finishing any PHP change)
+composer run lint:check     # pint --test, whole repo
+php artisan test                         # full test suite (SQLite by default)
+php artisan test --filter=testName       # single test
+php artisan test path/to/FooTest.php     # single file
+vendor/bin/pest path/to/FooTest.php      # pest directly, same filters work
+composer run types:check    # phpstan / larastan
+composer run ci:check        # npm check + tsc + full test suite (what CI runs)
+```
+
+Tests run against SQLite in-memory by default (`phpunit.xml`). A handful of real-locking tests under `tests/Feature/MultiTenant` and `tests/Unit/Support` require Postgres and use a separate config:
+
+```bash
+DB_CONNECTION=pgsql DB_HOST=127.0.0.1 DB_PORT=5432 \
+DB_DATABASE=serviceflow_test DB_USERNAME=serviceflow DB_PASSWORD=your_password \
+vendor/bin/pest -c phpunit.multitenant.xml
+```
+
+`DB_DATABASE` for that config must never point at the dev database — `RefreshDatabase` runs `migrate:fresh` (destructive) on every run.
+
+## Architecture
+
+### Multi-tenancy (read this before touching any organization-scoped model)
+
+- Shared database, `organization_id` column on every org-scoped table (no per-tenant databases/schemas).
+- `App\Support\TenantContext` holds the resolved organization for the current request. `App\Http\Middleware\ResolveOrganizationContext` resolves it: an explicit session selection (`current_organization_id`) if it matches an active membership, else the user's single active membership if they have exactly one, else the context stays **unresolved** — it is never guessed.
+- `App\Models\Scopes\OrganizationScope` is a global scope applied via `App\Models\Concerns\BelongsToOrganization` on every tenant model. It is fail-closed: no resolved context → the query returns zero rows (`whereRaw('1 = 0')`), never "all organizations." The only escape hatch is `TenantContext::runAsSystem(fn () => ...)`, scoped to a single callback (used for things like consuming an invitation token before any session/org context exists) — never a global toggle.
+- Never trust an `organization_id` passed from the frontend (header/query/body) to scope a query. Always resolve through `TenantContext`.
+
+### Auth: three fully separate guards
+
+Defined in `config/auth.php`, each with its own provider/table/session — a session on one guard never satisfies another:
+
+- `web` — organization owners/managers/employees (`App\Models\User`), 3 fixed roles via `App\Enums\OrganizationRole` enum (`owner`/`manager`/`employee`), no permissions table.
+- `customer` — the client portal (`App\Models\Customer`), routes in `routes/client.php`, prefixed `/client`, guarded by `guest:customer`/`auth:customer`. Has its own rate limiters (`client-login`, `client-register`) deliberately never shared with the `web` guard's `login` limiter.
+- `platform` — Super Admin, routes in `routes/admin.php` under `auth:platform`, prefix `admin`. No business routes/screens exist yet by design (V3+); the file only establishes the structural separation.
+
+Authorization within `web` is done via Laravel Policies (`app/Policies`), never frontend-only checks.
+
+### Backend structure
+
+- `app/Actions/<Domain>` — single-purpose action classes (invokable `handle()`), the primary place business logic lives; controllers stay thin and call into these. Wrap multi-step mutations in `DB::transaction`, write to `App\Models\ActivityLog` for auditable actions.
+- `app/Exceptions/<Domain>` — domain-specific exceptions thrown by Actions.
+- `app/Policies` — authorization, one per model, generally keyed off `OrganizationRole` and active-organization membership.
+- `app/Enums` — status/role enums backing most state machines (`AppointmentStatus`, `ContractStatus`, `InvoiceStatus`, etc.) — check these before adding ad-hoc string statuses.
+- `app/Support/TenantContext.php` — see multi-tenancy above.
+- Routes are split across `routes/web.php` (organization app), `routes/client.php` (customer portal), `routes/admin.php` (platform/Super Admin), `routes/settings.php`.
+
+### Frontend structure
+
+- Inertia pages in `resources/js/pages/<domain>`, shared UI in `resources/js/components` (shadcn/ui primitives under `components/ui`).
+- `resources/js/actions/` and `resources/js/routes/` are **generated by Laravel Wayfinder** (`@laravel/vite-plugin-wayfinder`) from PHP controllers/routes — don't hand-edit; they regenerate on `npm run dev`/`build`. Import controller-bound helpers from `@/actions/...`, named-route helpers from `@/routes/...`.
+- Production Docker builds set `WAYFINDER_SKIP=true` and rely on the already-committed `actions/routes/wayfinder` output instead of regenerating mid-build (`vite.config.ts`, `Dockerfile`) — if you change a controller signature or route, regenerate locally with `npm run dev` or `npm run build` and commit the result.
+- The toolchain is `vite-plus` (`vp` CLI) wrapping Vite/ESLint/Prettier/TS — `npm run check`/`check:fix` drive it, not raw `eslint`/`prettier`.
+
+### Service worker / PWA
+
+`/sw.js` is served by a route (`routes/web.php`), not a static file — its cache-busting version string is derived from the Vite manifest hash so the service worker's bytes change on every `npm run build`, which is what makes browsers detect a new deployed version. Don't replace it with a static `public/sw.js`.
+
 <laravel-boost-guidelines>
 === foundation rules ===
 
@@ -8,6 +87,7 @@
 This application is a Laravel application running on PHP 8.4. Always use the APIs that match the installed major version of each package — do not assume a version.
 
 Before relying on a package's API, confirm its installed version:
+
 - PHP packages: run `composer show --direct` to list direct dependencies with versions, or `composer show <vendor/package>` for a single package.
 - JS packages: check `package.json` for the installed versions.
 
@@ -74,7 +154,7 @@ Before relying on a package's API, confirm its installed version:
 
 - Execute PHP in app context for debugging and testing code. Do not create models without user approval, prefer tests with factories instead. Prefer existing Artisan commands over custom tinker code.
 - Always use single quotes to prevent shell expansion: `php artisan tinker --execute 'Your::code();'`
-  - Double quotes for PHP strings inside: `php artisan tinker --execute 'User::where("active", true)->count();'`
+    - Double quotes for PHP strings inside: `php artisan tinker --execute 'User::where("active", true)->count();'`
 
 === php rules ===
 

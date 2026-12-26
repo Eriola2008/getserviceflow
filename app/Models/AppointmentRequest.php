@@ -71,6 +71,17 @@ class AppointmentRequest extends Model
         return $this->hasMany(AppointmentRequestPhoto::class);
     }
 
+    /**
+     * Annuaire universel client (2026-12-26) : les articles cochés (catalogue fixe) et/ou "Autre"
+     * en texte libre composant cette demande — `title` reste renseigné (généré automatiquement à
+     * partir de cette liste) pour tout le code d'affichage/notification existant qui le lit
+     * encore, mais cette relation est la source réelle du détail.
+     */
+    public function items(): HasMany
+    {
+        return $this->hasMany(AppointmentRequestItem::class);
+    }
+
     public function offeredMember(): BelongsTo
     {
         return $this->belongsTo(OrganizationMember::class, 'offered_member_id');

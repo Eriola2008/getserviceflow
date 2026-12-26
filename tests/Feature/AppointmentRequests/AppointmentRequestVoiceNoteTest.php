@@ -47,7 +47,9 @@ it('lets a customer attach a voice note to a request, played back only by the ri
     })();
 
     $this->actingAs($customer, 'customer')->post(route('client.appointment-requests.store'), [
-        'title' => 'Fix a leaking kitchen faucet',
+        'items' => [
+            ['label' => 'Fix a leaking kitchen faucet', 'quantity' => 1, 'is_custom' => true],
+        ],
         'payment_collection_method' => 'pay_directly',
         'voice' => UploadedFile::fake()->create('note.webm', 80, 'audio/webm'),
         'voice_duration_seconds' => 25,
@@ -75,7 +77,9 @@ it('never requires a voice note to submit a request', function () {
     ]);
 
     $this->actingAs($customer, 'customer')->post(route('client.appointment-requests.store'), [
-        'title' => 'Fix a leaking kitchen faucet',
+        'items' => [
+            ['label' => 'Fix a leaking kitchen faucet', 'quantity' => 1, 'is_custom' => true],
+        ],
         'payment_collection_method' => 'pay_directly',
     ])->assertRedirect(route('client.appointments.index'));
 

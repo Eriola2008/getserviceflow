@@ -16,13 +16,16 @@ class StoreAppointmentPhotoRequest extends FormRequest
 {
     /**
      * Bornes V1 volontairement simples (pas de quota par organisation, hors périmètre) : au plus
-     * 10 fichiers par dépôt, 8 Mo par fichier, 20 photos au total par intervention.
+     * 10 fichiers par dépôt, 8 Mo par fichier. Plafond total par intervention relevé à 60
+     * (retour terrain, 2026-12-26 : Avant/Après n'ont plus de limite de un seul — un canapé sous
+     * tous les angles, un tapis, un matelas... ce plafond reste un garde-fou contre l'abus,
+     * jamais un plafond pratique pour un usage normal).
      */
     public const MAX_FILES_PER_UPLOAD = 10;
 
     public const MAX_FILE_SIZE_KB = 8192;
 
-    public const MAX_PHOTOS_PER_APPOINTMENT = 20;
+    public const MAX_PHOTOS_PER_APPOINTMENT = 60;
 
     public function authorize(): bool
     {
@@ -35,11 +38,13 @@ class StoreAppointmentPhotoRequest extends FormRequest
     public function rules(): array
     {
         return [
-            // Photos Avant/Après obligatoires (retour terrain d'Abiola, Partie 4) : un dépôt typé
-            // (`photo_type` renseigné) n'accepte jamais plus d'un fichier à la fois — une seule
-            // photo "before"/"after" par intervention (contrainte `UNIQUE` en base, revérifiée
-            // dans `UploadAppointmentPhotos`). Un dépôt générique (`photo_type` absent) garde le
-            // comportement existant (jusqu'à 10 fichiers).
+            // Photos Avant/Après illimitées (retour terrain, 2026-12-26) : un dépôt typé
+            // (`photo_type` renseigné) reste à un seul fichier à la fois — l'employé reprend
+            // l'appareil photo à chaque déclenchement, jamais plusieurs fichiers choisis d'un
+            // coup depuis une galerie — mais peut être appelé autant de fois que nécessaire,
+            // plus aucune contrainte `UNIQUE` en base ni vérification de doublon ci-dessous. Un
+            // dépôt générique (`photo_type` absent) garde le comportement existant (jusqu'à 10
+            // fichiers).
             'photo_type' => ['nullable', Rule::in(['before', 'after'])],
             'photos' => [
                 'required',
@@ -84,15 +89,9 @@ class StoreAppointmentPhotoRequest extends FormRequest
                 );
             }
 
-            $photoType = $this->input('photo_type');
-
-            if ($photoType !== null && AppointmentPhoto::where('appointment_id', $appointment)->where('photo_type', $photoType)->exists()) {
-                $label = $photoType === 'before' ? 'Before' : 'After';
-                $validator->errors()->add(
-                    'photo_type',
-                    "A \"{$label}\" photo already exists for this appointment. Ask an owner or manager to delete it first if you need to replace it.",
-                );
-            }
+            // Retour terrain (2026-12-26) : plus de vérification de doublon ici — Avant/Après
+            // acceptent désormais autant de photos que nécessaire (voir note de classe), la
+            // seule borne restant le plafond total ci-dessus.
         });
     }
 }

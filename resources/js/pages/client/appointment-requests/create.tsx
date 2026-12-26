@@ -7,6 +7,8 @@ import {
     Check,
     Clock,
     Image as ImageIcon,
+    Minus,
+    Plus,
     Search,
     Wallet,
     X,
@@ -20,51 +22,52 @@ import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import { Textarea } from '@/components/ui/textarea';
 import { VoiceRecorder } from '@/components/voice-recorder';
-import { OTHER_ICON_KEY, serviceIcon } from '@/lib/service-catalog';
+import {
+    OTHER_ICON_KEY,
+    serviceIcon,
+    type ServiceIconKey,
+    UNIVERSAL_CLEANING_CATALOG,
+} from '@/lib/service-catalog';
 import { index } from '@/routes/client/appointments';
 import { store } from '@/routes/client/appointment-requests';
 import type { PaymentCollectionMethodValue } from '@/types';
 
-type ServiceOption = {
-    id: number;
-    name: string;
-    description: string | null;
-    estimated_duration_minutes: number;
-    icon: string | null;
-};
-
 type Props = {
-    services: ServiceOption[];
-    search: string;
-    preselectedServiceId: number | null;
     customerAddress: string | null;
 };
 
-const MAX_PHOTOS = 5;
+type SelectedItem = {
+    icon: ServiceIconKey | null;
+    label: string;
+    quantity: number;
+    is_custom: boolean;
+};
 
-const STEPS = [
-    'service',
-    'describe',
-    'schedule',
-    'payment',
-    'extras',
-    'review',
-] as const;
+const MAX_PHOTOS = 5;
+const MAX_QUANTITY = 50;
+
+const STEPS = ['service', 'schedule', 'payment', 'extras', 'review'] as const;
 
 type Step = (typeof STEPS)[number];
 
-export default function ClientAppointmentRequestCreate({
-    services,
-    preselectedServiceId,
-}: Props) {
+export default function ClientAppointmentRequestCreate(_props: Props) {
     const [stepIndex, setStepIndex] = useState(0);
     const step: Step = STEPS[stepIndex];
-    const [serviceQuery, setServiceQuery] = useState('');
+    const [catalogQuery, setCatalogQuery] = useState('');
     const [asap, setAsap] = useState(true);
 
+    // Catalog picks keyed by icon (icons are unique per catalog entry), plus a single
+    // free-text "Other" entry — matches the explicit ask (one "Other, not in the list" tile
+    // with free text), not an open-ended list of custom entries.
+    const [selectedByIcon, setSelectedByIcon] = useState<
+        Record<string, { label: string; quantity: number }>
+    >({});
+    const [otherEnabled, setOtherEnabled] = useState(false);
+    const [otherLabel, setOtherLabel] = useState('');
+    const [otherQuantity, setOtherQuantity] = useState(1);
+
     const form = useForm<{
-        title: string;
-        service_id: string;
+        items: SelectedItem[];
         requested_start_at: string;
         notes: string;
         payment_collection_method: PaymentCollectionMethodValue | '';
@@ -72,10 +75,7 @@ export default function ClientAppointmentRequestCreate({
         voice: File | null;
         voice_duration_seconds: number | null;
     }>({
-        title: preselectedServiceId
-            ? (services.find((s) => s.id === preselectedServiceId)?.name ?? '')
-            : '',
-        service_id: preselectedServiceId ? String(preselectedServiceId) : '',
+        items: [],
         requested_start_at: '',
         notes: '',
         payment_collection_method: '',
@@ -84,34 +84,85 @@ export default function ClientAppointmentRequestCreate({
         voice_duration_seconds: null,
     });
 
-    const [otherService, setOtherService] = useState(false);
+    const selectedCount =
+        Object.keys(selectedByIcon).length +
+        (otherEnabled && otherLabel.trim() !== '' ? 1 : 0);
 
-    const filteredServices = useMemo(() => {
-        const needle = serviceQuery.trim().toLowerCase();
+    const filteredCatalog = useMemo(() => {
+        const needle = catalogQuery.trim().toLowerCase();
 
         if (needle === '') {
-            return services;
+            return UNIVERSAL_CLEANING_CATALOG;
         }
 
-        return services.filter((service) =>
-            service.name.toLowerCase().includes(needle),
-        );
-    }, [services, serviceQuery]);
+        return UNIVERSAL_CLEANING_CATALOG.map((category) => ({
+            ...category,
+            items: category.items.filter((item) =>
+                item.label.toLowerCase().includes(needle),
+            ),
+        })).filter((category) => category.items.length > 0);
+    }, [catalogQuery]);
 
-    function selectService(service: ServiceOption) {
-        setOtherService(false);
-        form.setData((data) => ({
-            ...data,
-            service_id: String(service.id),
-            title: service.name,
-        }));
-        goNext();
+    function toggleCatalogItem(icon: ServiceIconKey, label: string) {
+        setSelectedByIcon((current) => {
+            const next = { ...current };
+
+            if (next[icon]) {
+                delete next[icon];
+            } else {
+                next[icon] = { label, quantity: 1 };
+            }
+
+            return next;
+        });
     }
 
-    function selectOtherService() {
-        setOtherService(true);
-        form.setData((data) => ({ ...data, service_id: '', title: '' }));
-        goNext();
+    function changeCatalogQuantity(icon: string, delta: number) {
+        setSelectedByIcon((current) => {
+            const existing = current[icon];
+
+            if (!existing) {
+                return current;
+            }
+
+            const quantity = Math.min(
+                MAX_QUANTITY,
+                Math.max(1, existing.quantity + delta),
+            );
+
+            return { ...current, [icon]: { ...existing, quantity } };
+        });
+    }
+
+    function removeCatalogItem(icon: string) {
+        setSelectedByIcon((current) => {
+            const next = { ...current };
+            delete next[icon];
+
+            return next;
+        });
+    }
+
+    function buildItemsPayload(): SelectedItem[] {
+        const catalogItems: SelectedItem[] = Object.entries(selectedByIcon).map(
+            ([icon, { label, quantity }]) => ({
+                icon: icon as ServiceIconKey,
+                label,
+                quantity,
+                is_custom: false,
+            }),
+        );
+
+        if (otherEnabled && otherLabel.trim() !== '') {
+            catalogItems.push({
+                icon: null,
+                label: otherLabel.trim(),
+                quantity: otherQuantity,
+                is_custom: true,
+            });
+        }
+
+        return catalogItems;
     }
 
     function goNext() {
@@ -123,8 +174,8 @@ export default function ClientAppointmentRequestCreate({
     }
 
     function canAdvanceFrom(current: Step): boolean {
-        if (current === 'describe') {
-            return form.data.title.trim() !== '';
+        if (current === 'service') {
+            return selectedCount > 0;
         }
 
         if (current === 'payment') {
@@ -159,15 +210,18 @@ export default function ClientAppointmentRequestCreate({
     }
 
     function submit() {
+        form.transform((data) => ({
+            ...data,
+            items: buildItemsPayload(),
+        }));
         form.post(store().url, { forceFormData: true, preserveScroll: true });
     }
 
     const stepLabels: Record<Step, string> = {
-        service: 'What do you need?',
-        describe: 'Tell us more',
+        service: 'What do you need cleaned?',
         schedule: 'When?',
         payment: 'How will you pay?',
-        extras: 'Photo & voice note',
+        extras: 'Photo, voice note & details',
         review: 'Review & send',
     };
 
@@ -207,130 +261,224 @@ export default function ClientAppointmentRequestCreate({
                 </h1>
 
                 {step === 'service' && (
-                    <div className="space-y-3">
-                        {services.length > 3 && (
-                            <div className="relative">
-                                <Search className="absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
-                                <Input
-                                    value={serviceQuery}
-                                    onChange={(event) =>
-                                        setServiceQuery(event.target.value)
-                                    }
-                                    placeholder="Search a service..."
-                                    className="pl-8"
-                                />
+                    <div className="space-y-4">
+                        <div className="relative">
+                            <Search className="absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
+                            <Input
+                                value={catalogQuery}
+                                onChange={(event) =>
+                                    setCatalogQuery(event.target.value)
+                                }
+                                placeholder="Search (sofa, carpet, car...)"
+                                className="pl-8"
+                            />
+                        </div>
+
+                        {selectedCount > 0 && (
+                            <div className="space-y-2 rounded-xl border border-border bg-secondary/30 p-3">
+                                <p className="text-sm font-medium text-foreground">
+                                    Selected ({selectedCount})
+                                </p>
+                                <ul className="space-y-2">
+                                    {Object.entries(selectedByIcon).map(
+                                        ([icon, { label, quantity }]) => (
+                                            <li
+                                                key={icon}
+                                                className="flex items-center justify-between gap-2"
+                                                data-test={`selected-item-${icon}`}
+                                            >
+                                                <span className="text-sm">
+                                                    {label}
+                                                </span>
+                                                <div className="flex items-center gap-2">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() =>
+                                                            changeCatalogQuantity(
+                                                                icon,
+                                                                -1,
+                                                            )
+                                                        }
+                                                        className="flex size-7 items-center justify-center rounded-full border border-border"
+                                                    >
+                                                        <Minus className="size-3.5" />
+                                                    </button>
+                                                    <span className="w-5 text-center text-sm font-medium">
+                                                        {quantity}
+                                                    </span>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() =>
+                                                            changeCatalogQuantity(
+                                                                icon,
+                                                                1,
+                                                            )
+                                                        }
+                                                        className="flex size-7 items-center justify-center rounded-full border border-border"
+                                                    >
+                                                        <Plus className="size-3.5" />
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() =>
+                                                            removeCatalogItem(
+                                                                icon,
+                                                            )
+                                                        }
+                                                        className="text-muted-foreground hover:text-foreground"
+                                                    >
+                                                        <X className="size-4" />
+                                                    </button>
+                                                </div>
+                                            </li>
+                                        ),
+                                    )}
+                                    {otherEnabled && (
+                                        <li className="flex items-center justify-between gap-2">
+                                            <span className="text-sm">
+                                                {otherLabel.trim() ||
+                                                    'Other (describe below)'}
+                                            </span>
+                                            {otherLabel.trim() !== '' && (
+                                                <div className="flex items-center gap-2">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() =>
+                                                            setOtherQuantity(
+                                                                (q) =>
+                                                                    Math.max(
+                                                                        1,
+                                                                        q - 1,
+                                                                    ),
+                                                            )
+                                                        }
+                                                        className="flex size-7 items-center justify-center rounded-full border border-border"
+                                                    >
+                                                        <Minus className="size-3.5" />
+                                                    </button>
+                                                    <span className="w-5 text-center text-sm font-medium">
+                                                        {otherQuantity}
+                                                    </span>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() =>
+                                                            setOtherQuantity(
+                                                                (q) =>
+                                                                    Math.min(
+                                                                        MAX_QUANTITY,
+                                                                        q + 1,
+                                                                    ),
+                                                            )
+                                                        }
+                                                        className="flex size-7 items-center justify-center rounded-full border border-border"
+                                                    >
+                                                        <Plus className="size-3.5" />
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => {
+                                                            setOtherEnabled(
+                                                                false,
+                                                            );
+                                                            setOtherLabel('');
+                                                        }}
+                                                        className="text-muted-foreground hover:text-foreground"
+                                                    >
+                                                        <X className="size-4" />
+                                                    </button>
+                                                </div>
+                                            )}
+                                        </li>
+                                    )}
+                                </ul>
                             </div>
                         )}
 
-                        <div className="grid grid-cols-3 gap-2">
-                            {filteredServices.map((service) => {
-                                const Icon = serviceIcon(service.icon);
-                                const selected =
-                                    !otherService &&
-                                    form.data.service_id === String(service.id);
+                        <div className="space-y-5">
+                            {filteredCatalog.map((category) => (
+                                <div key={category.name} className="space-y-2">
+                                    <p className="text-sm font-medium text-muted-foreground">
+                                        {category.name}
+                                    </p>
+                                    <div className="grid grid-cols-3 gap-2">
+                                        {category.items.map((item) => {
+                                            const Icon = serviceIcon(item.icon);
+                                            const selected =
+                                                !!selectedByIcon[item.icon];
 
-                                return (
+                                            return (
+                                                <button
+                                                    key={item.icon}
+                                                    type="button"
+                                                    onClick={() =>
+                                                        toggleCatalogItem(
+                                                            item.icon,
+                                                            item.label,
+                                                        )
+                                                    }
+                                                    className={`flex flex-col items-center gap-1.5 rounded-xl border p-3 text-center text-xs ${selected ? 'border-primary bg-primary/10' : 'border-border bg-card'}`}
+                                                    data-test={`catalog-item-${item.icon}`}
+                                                >
+                                                    <Icon className="size-6 text-primary" />
+                                                    <span className="line-clamp-2 leading-tight">
+                                                        {item.label}
+                                                    </span>
+                                                    {selected && (
+                                                        <Check className="size-3.5 text-primary" />
+                                                    )}
+                                                </button>
+                                            );
+                                        })}
+                                    </div>
+                                </div>
+                            ))}
+
+                            {catalogQuery.trim() === '' && (
+                                <div className="space-y-2">
                                     <button
-                                        key={service.id}
                                         type="button"
-                                        onClick={() => selectService(service)}
-                                        className={`flex flex-col items-center gap-1.5 rounded-xl border p-3 text-center text-xs ${selected ? 'border-primary bg-primary/10' : 'border-border bg-card'}`}
+                                        onClick={() =>
+                                            setOtherEnabled((v) => !v)
+                                        }
+                                        className={`flex w-full flex-col items-center gap-1.5 rounded-xl border border-dashed p-3 text-center text-xs ${otherEnabled ? 'border-primary bg-primary/10' : 'border-border bg-card'}`}
+                                        data-test="catalog-other"
                                     >
-                                        <Icon className="size-6 text-primary" />
-                                        <span className="line-clamp-2 leading-tight">
-                                            {service.name}
+                                        {(() => {
+                                            const OtherIcon =
+                                                serviceIcon(OTHER_ICON_KEY);
+
+                                            return (
+                                                <OtherIcon className="size-6 text-primary" />
+                                            );
+                                        })()}
+                                        <span className="leading-tight font-medium">
+                                            Other, not in the list
                                         </span>
                                     </button>
-                                );
-                            })}
 
-                            <button
-                                type="button"
-                                onClick={selectOtherService}
-                                className={`flex flex-col items-center gap-1.5 rounded-xl border border-dashed p-3 text-center text-xs ${otherService ? 'border-primary bg-primary/10' : 'border-border bg-card'}`}
-                                data-test="service-other"
-                            >
-                                {(() => {
-                                    const OtherIcon =
-                                        serviceIcon(OTHER_ICON_KEY);
-
-                                    return (
-                                        <OtherIcon className="size-6 text-primary" />
-                                    );
-                                })()}
-                                <span className="leading-tight font-medium">
-                                    Other service
-                                </span>
-                            </button>
+                                    {otherEnabled && (
+                                        <Input
+                                            autoFocus
+                                            maxLength={150}
+                                            placeholder="Describe what you need cleaned..."
+                                            value={otherLabel}
+                                            onChange={(event) =>
+                                                setOtherLabel(
+                                                    event.target.value,
+                                                )
+                                            }
+                                            data-test="catalog-other-label"
+                                        />
+                                    )}
+                                </div>
+                            )}
                         </div>
 
                         <p className="text-center text-sm text-muted-foreground">
-                            Don't see it? Tap "Other service" — nothing is
-                            blocked, you can describe anything.
+                            Pick as many as you need. If the company doesn't
+                            offer something you picked, they'll reply in chat
+                            with a price or decline it.
                         </p>
-                    </div>
-                )}
-
-                {step === 'describe' && (
-                    <div className="space-y-4">
-                        {otherService ? (
-                            <div className="grid gap-2">
-                                <Label htmlFor="title">
-                                    What do you want cleaned or washed?
-                                </Label>
-                                <Input
-                                    id="title"
-                                    required
-                                    autoFocus
-                                    maxLength={150}
-                                    placeholder="e.g. Wash my bike, clean my living room curtains..."
-                                    value={form.data.title}
-                                    onChange={(event) =>
-                                        form.setData(
-                                            'title',
-                                            event.target.value,
-                                        )
-                                    }
-                                />
-                                <InputError message={form.errors.title} />
-                            </div>
-                        ) : (
-                            <div className="grid gap-2">
-                                <Label htmlFor="title">Title</Label>
-                                <Input
-                                    id="title"
-                                    required
-                                    maxLength={150}
-                                    value={form.data.title}
-                                    onChange={(event) =>
-                                        form.setData(
-                                            'title',
-                                            event.target.value,
-                                        )
-                                    }
-                                />
-                                <InputError message={form.errors.title} />
-                            </div>
-                        )}
-
-                        <div className="grid gap-2">
-                            <Label htmlFor="notes">
-                                Add details{' '}
-                                <span className="text-muted-foreground">
-                                    (optional)
-                                </span>
-                            </Label>
-                            <Textarea
-                                id="notes"
-                                rows={4}
-                                value={form.data.notes}
-                                onChange={(event) =>
-                                    form.setData('notes', event.target.value)
-                                }
-                                placeholder="Anything we should know?"
-                            />
-                            <InputError message={form.errors.notes} />
-                        </div>
                     </div>
                 )}
 
@@ -531,6 +679,25 @@ export default function ClientAppointmentRequestCreate({
                             )}
                             <InputError message={form.errors.photos} />
                         </div>
+
+                        <div className="grid gap-2">
+                            <Label htmlFor="notes">
+                                Anything else to add?{' '}
+                                <span className="text-muted-foreground">
+                                    (optional)
+                                </span>
+                            </Label>
+                            <Textarea
+                                id="notes"
+                                rows={4}
+                                value={form.data.notes}
+                                onChange={(event) =>
+                                    form.setData('notes', event.target.value)
+                                }
+                                placeholder="Anything we should know?"
+                            />
+                            <InputError message={form.errors.notes} />
+                        </div>
                     </div>
                 )}
 
@@ -542,11 +709,28 @@ export default function ClientAppointmentRequestCreate({
                                     <p className="text-muted-foreground">
                                         Request
                                     </p>
-                                    <p className="font-medium">
-                                        {form.data.title}
-                                    </p>
+                                    <ul className="space-y-1">
+                                        {buildItemsPayload().map((item, i) => (
+                                            <li
+                                                key={`${item.label}-${i}`}
+                                                className="flex items-center gap-2 font-medium"
+                                            >
+                                                {(() => {
+                                                    const Icon = serviceIcon(
+                                                        item.icon ??
+                                                            OTHER_ICON_KEY,
+                                                    );
+
+                                                    return (
+                                                        <Icon className="size-4 text-primary" />
+                                                    );
+                                                })()}
+                                                {item.quantity}x {item.label}
+                                            </li>
+                                        ))}
+                                    </ul>
                                     {form.data.notes && (
-                                        <p className="text-muted-foreground">
+                                        <p className="mt-2 text-muted-foreground">
                                             {form.data.notes}
                                         </p>
                                     )}
@@ -596,6 +780,8 @@ export default function ClientAppointmentRequestCreate({
                                 )}
                             </CardContent>
                         </Card>
+
+                        <InputError message={form.errors.items} />
 
                         <p className="text-center text-sm text-muted-foreground">
                             Send your request to the team. They'll reply with a

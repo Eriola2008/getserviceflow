@@ -34,7 +34,7 @@ class AppointmentRequestController extends Controller
         Gate::authorize('create', Appointment::class);
 
         $requests = AppointmentRequest::query()
-            ->with(['customer:id,name', 'service:id,name', 'photos', 'offeredMember.user:id,name'])
+            ->with(['customer:id,name', 'service:id,name', 'photos', 'items', 'offeredMember.user:id,name'])
             ->orderByRaw("CASE WHEN status = 'pending' THEN 0 WHEN status = 'awaiting_price_acceptance' THEN 1 ELSE 2 END")
             ->orderByDesc('created_at')
             ->get()

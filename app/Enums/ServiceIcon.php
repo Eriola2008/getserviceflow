@@ -32,5 +32,14 @@ enum ServiceIcon: string
     case Car = 'car';
     case Motorcycle = 'motorcycle';
     case Bike = 'bike';
+    // Annuaire universel client (retour terrain, 2026-12-26) : ajoutés pour couvrir la liste
+    // complète demandée côté portail client, jamais limitée au seul catalogue configuré par une
+    // organisation — voir `resources/js/lib/service-catalog.ts` (`UNIVERSAL_CLEANING_CATALOG`).
+    case Chair = 'chair';
+    case Shop = 'shop';
+    case CarSeats = 'car_seats';
+    case Stroller = 'stroller';
+    case DeepCleaning = 'deep_cleaning';
+    case Disinfection = 'disinfection';
     case Other = 'other';
 }

@@ -2,6 +2,7 @@
 
 namespace App\Policies;
 
+use App\Enums\AppointmentStatus;
 use App\Enums\OrganizationRole;
 use App\Models\Appointment;
 use App\Models\AppointmentPhoto;
@@ -11,13 +12,15 @@ use App\Models\User;
 /**
  * 04_SECURITY_AND_PERMISSIONS.md §3.1 « Gestion des rapports (`appointment_reports`,
  * `report_photos`) » / « Gestion des fichiers (`files`) » documentait à l'origine FULL owner /
- * FULL manager / OWN employee pour la suppression (décision Phase 7.1). **Changement explicite
- * (retour terrain d'Abiola, remplace la décision Phase 7.1 ci-dessus) :** une employée ne peut
- * plus supprimer AUCUNE photo après son envoi, pas même la sienne — les photos Avant/Après sont
- * une preuve de travail qui ne doit jamais pouvoir disparaître une fois transmise. Suppression
- * désormais strictement réservée à owner/manager (FULL/FULL/NONE, même patron que les factures).
- * Consultation/dépôt restent inchangés : un employé ne peut consulter/déposer des photos que sur
- * une intervention qui lui est assignée (jamais un accès général).
+ * FULL manager / OWN employee pour la suppression (décision Phase 7.1). Un changement explicite
+ * du 2026-12-18 avait ensuite retiré tout droit de suppression à l'employé, même sur sa propre
+ * photo. **Nouveau changement explicite (retour terrain, 2026-12-26, remplace celui du
+ * 2026-12-18) :** l'employé peut de nouveau supprimer SA PROPRE photo Avant/Après, mais
+ * UNIQUEMENT tant que la fenêtre de prise de vue correspondante est encore ouverte — reprendre
+ * une photo floue avant de valider, jamais après. Une fois la mission passée à l'étape suivante
+ * (Start pour "before", Complete pour "after"), la photo redevient une preuve figée, strictement
+ * owner/manager pour la suite — même règle que les photos génériques (`photo_type` NULL),
+ * jamais supprimables par un employé, à aucun moment.
  */
 class AppointmentPhotoPolicy
 {
@@ -54,9 +57,29 @@ class AppointmentPhotoPolicy
             return false;
         }
 
-        // Owner/manager uniquement — un employé ne peut plus jamais supprimer une photo, même la
-        // sienne, une fois envoyée (voir note de classe ci-dessus).
-        return $this->isOwnerOrManager($user);
+        if ($this->isOwnerOrManager($user)) {
+            return true;
+        }
+
+        return $this->canEmployeeDeleteOwnPhotoDuringCaptureWindow($user, $photo);
+    }
+
+    /**
+     * Retour terrain (2026-12-26) : seule SA PROPRE photo, seulement pendant la fenêtre de prise
+     * de vue correspondante — jamais une photo générique (`photo_type` NULL), jamais celle d'un
+     * autre employé, jamais une fois la mission passée à l'étape suivante.
+     */
+    private function canEmployeeDeleteOwnPhotoDuringCaptureWindow(User $user, AppointmentPhoto $photo): bool
+    {
+        if (! $this->isAssignedEmployee($user, $photo->appointment) || $photo->uploaded_by !== $user->id) {
+            return false;
+        }
+
+        return match ($photo->photo_type) {
+            'before' => in_array($photo->appointment->status, [AppointmentStatus::Scheduled, AppointmentStatus::Confirmed], true),
+            'after' => $photo->appointment->status === AppointmentStatus::InProgress,
+            default => false,
+        };
     }
 
     private function isOwnerOrManager(User $user): bool
