@@ -87,10 +87,34 @@
         <link rel="manifest" href="/manifest.webmanifest">
         <meta name="theme-color" content="#0f172a">
 
+        {{-- Retour terrain (2026-12-26) : sans ceci, un onglet/app PWA déjà ouvert continue
+             d'exécuter le bundle JS chargé en mémoire au démarrage, même longtemps après un
+             nouveau déploiement — `clients.claim()` (voir sw.blade.php) ne fait prendre le
+             contrôle au nouveau Service Worker que pour les requêtes FUTURES, jamais pour le code
+             JS déjà exécuté dans l'onglet courant. Un client resté sur une page ouverte depuis
+             avant un déploiement pouvait ainsi se retrouver bloqué sur une version de l'app
+             antérieure à une fonctionnalité entière (ex. la connexion unifiée), avec un
+             comportement différent d'une page à l'autre selon ce qui avait déjà été mis en cache.
+             `registration.update()` force une vérification immédiate au lieu d'attendre le
+             contrôle (throttlé) du navigateur ; `controllerchange` + un rechargement UNIQUE (garde
+             `refreshing`, jamais de boucle) applique la nouvelle version dès qu'elle est prête. --}}
         <script>
             if ('serviceWorker' in navigator) {
+                let refreshing = false;
+
+                navigator.serviceWorker.addEventListener('controllerchange', function () {
+                    if (refreshing) {
+                        return;
+                    }
+
+                    refreshing = true;
+                    window.location.reload();
+                });
+
                 window.addEventListener('load', function () {
-                    navigator.serviceWorker.register('/sw.js');
+                    navigator.serviceWorker.register('/sw.js').then(function (registration) {
+                        registration.update();
+                    });
                 });
             }
         </script>
