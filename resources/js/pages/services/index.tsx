@@ -17,8 +17,17 @@ import {
     TableRow,
 } from '@/components/ui/table';
 import { formatMoney } from '@/lib/currency';
+import { serviceIcon } from '@/lib/service-catalog';
 import { create, index } from '@/routes/services';
 import type { Paginated, Service } from '@/types';
+
+function ServicePrice({ service }: { service: Service }) {
+    return service.default_price ? (
+        <>{formatMoney(service.default_price, service.currency)}</>
+    ) : (
+        <span className="text-muted-foreground/70">Not set</span>
+    );
+}
 
 type Props = {
     services: Paginated<Service>;
@@ -156,41 +165,53 @@ export default function ServicesIndex({ services, filters, can }: Props) {
                                             </TableCell>
                                         </TableRow>
                                     )}
-                                    {services.data.map((service) => (
-                                        <TableRow key={service.id}>
-                                            <TableCell className="pl-6 font-medium">
-                                                {service.name}
-                                            </TableCell>
-                                            <TableCell className="text-muted-foreground">
-                                                {
-                                                    service.estimated_duration_minutes
-                                                }{' '}
-                                                min
-                                            </TableCell>
-                                            <TableCell className="text-muted-foreground">
-                                                {formatMoney(
-                                                    service.default_price,
-                                                    service.currency,
-                                                )}
-                                            </TableCell>
-                                            <TableCell className="text-muted-foreground">
-                                                {Number(
-                                                    service.default_tax_rate,
-                                                )}{' '}
-                                                %
-                                            </TableCell>
-                                            <TableCell>
-                                                <ServiceStatusBadge
-                                                    isActive={service.is_active}
-                                                />
-                                            </TableCell>
-                                            <TableCell className="pr-6">
-                                                <ServiceRowActions
-                                                    service={service}
-                                                />
-                                            </TableCell>
-                                        </TableRow>
-                                    ))}
+                                    {services.data.map((service) => {
+                                        const Icon = serviceIcon(service.icon);
+
+                                        return (
+                                            <TableRow key={service.id}>
+                                                <TableCell className="pl-6 font-medium">
+                                                    <span className="flex items-center gap-2">
+                                                        <Icon className="size-4 text-muted-foreground" />
+                                                        {service.name}
+                                                    </span>
+                                                </TableCell>
+                                                <TableCell className="text-muted-foreground">
+                                                    {
+                                                        service.estimated_duration_minutes
+                                                    }{' '}
+                                                    min
+                                                </TableCell>
+                                                <TableCell className="text-muted-foreground">
+                                                    <ServicePrice
+                                                        service={service}
+                                                    />
+                                                </TableCell>
+                                                <TableCell className="text-muted-foreground">
+                                                    {service.default_tax_rate !==
+                                                    null ? (
+                                                        `${Number(service.default_tax_rate)} %`
+                                                    ) : (
+                                                        <span className="text-muted-foreground/70">
+                                                            Not set
+                                                        </span>
+                                                    )}
+                                                </TableCell>
+                                                <TableCell>
+                                                    <ServiceStatusBadge
+                                                        isActive={
+                                                            service.is_active
+                                                        }
+                                                    />
+                                                </TableCell>
+                                                <TableCell className="pr-6">
+                                                    <ServiceRowActions
+                                                        service={service}
+                                                    />
+                                                </TableCell>
+                                            </TableRow>
+                                        );
+                                    })}
                                 </TableBody>
                             </Table>
                         </div>
@@ -204,59 +225,65 @@ export default function ServicesIndex({ services, filters, can }: Props) {
                         )}
 
                         <div className="flex flex-col gap-3 p-4 xl:hidden">
-                            {services.data.map((service) => (
-                                <div
-                                    key={service.id}
-                                    className="rounded-lg border bg-card p-4"
-                                >
-                                    <div className="flex items-start justify-between gap-3">
-                                        <p className="font-medium">
-                                            {service.name}
-                                        </p>
-                                        <ServiceStatusBadge
-                                            isActive={service.is_active}
-                                        />
-                                    </div>
-                                    <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
-                                        <div>
-                                            <p className="text-muted-foreground">
-                                                Duration
+                            {services.data.map((service) => {
+                                const Icon = serviceIcon(service.icon);
+
+                                return (
+                                    <div
+                                        key={service.id}
+                                        className="rounded-lg border bg-card p-4"
+                                    >
+                                        <div className="flex items-start justify-between gap-3">
+                                            <p className="flex items-center gap-2 font-medium">
+                                                <Icon className="size-4 text-muted-foreground" />
+                                                {service.name}
                                             </p>
-                                            <p>
-                                                {
-                                                    service.estimated_duration_minutes
-                                                }{' '}
-                                                min
-                                            </p>
+                                            <ServiceStatusBadge
+                                                isActive={service.is_active}
+                                            />
                                         </div>
-                                        <div>
-                                            <p className="text-muted-foreground">
-                                                Price
-                                            </p>
-                                            <p>
-                                                {formatMoney(
-                                                    service.default_price,
-                                                    service.currency,
-                                                )}
-                                            </p>
+                                        <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+                                            <div>
+                                                <p className="text-muted-foreground">
+                                                    Duration
+                                                </p>
+                                                <p>
+                                                    {
+                                                        service.estimated_duration_minutes
+                                                    }{' '}
+                                                    min
+                                                </p>
+                                            </div>
+                                            <div>
+                                                <p className="text-muted-foreground">
+                                                    Price
+                                                </p>
+                                                <p>
+                                                    <ServicePrice
+                                                        service={service}
+                                                    />
+                                                </p>
+                                            </div>
+                                            <div>
+                                                <p className="text-muted-foreground">
+                                                    Tax
+                                                </p>
+                                                <p>
+                                                    {service.default_tax_rate !==
+                                                    null
+                                                        ? `${Number(service.default_tax_rate)} %`
+                                                        : 'Not set'}
+                                                </p>
+                                            </div>
                                         </div>
-                                        <div>
-                                            <p className="text-muted-foreground">
-                                                Tax
-                                            </p>
-                                            <p>
-                                                {Number(
-                                                    service.default_tax_rate,
-                                                )}{' '}
-                                                %
-                                            </p>
+                                        <div className="mt-3 flex justify-end">
+                                            <ServiceRowActions
+                                                service={service}
+                                            />
                                         </div>
                                     </div>
-                                    <div className="mt-3 flex justify-end">
-                                        <ServiceRowActions service={service} />
-                                    </div>
-                                </div>
-                            ))}
+                                );
+                            })}
                         </div>
                     </CardContent>
                 </Card>

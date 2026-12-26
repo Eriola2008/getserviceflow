@@ -1,5 +1,5 @@
 import { Head, Link, router, usePage, usePoll } from '@inertiajs/react';
-import { CalendarDays, Plus } from 'lucide-react';
+import { CalendarDays, ChevronRight, Plus } from 'lucide-react';
 import { AppointmentRowActions } from '@/components/appointments/appointment-row-actions';
 import { AppointmentStatusBadge } from '@/components/appointments/appointment-status-badge';
 import Heading from '@/components/heading';
@@ -24,7 +24,7 @@ import {
 } from '@/components/ui/table';
 import { useOrganizationTimezone } from '@/hooks/use-organization-timezone';
 import { formatOrgDate, formatOrgTime } from '@/lib/datetime';
-import { calendar, create, index } from '@/routes/appointments';
+import { calendar, create, edit, index } from '@/routes/appointments';
 import { index as appointmentRequestsIndex } from '@/routes/appointment-requests';
 import type {
     Appointment,
@@ -421,62 +421,95 @@ export default function AppointmentsIndex({
                             horizontal. */}
                         {appointments.data.length > 0 && (
                             <ul className="divide-y xl:hidden">
-                                {appointments.data.map((appointment) => (
-                                    <li
-                                        key={appointment.id}
-                                        className="space-y-3 px-4 py-4"
-                                    >
-                                        <div className="flex items-start justify-between gap-2">
-                                            <div>
-                                                <div className="font-medium">
-                                                    {formatOrgDate(
-                                                        appointment.scheduled_start_at,
-                                                        timezone,
-                                                    )}{' '}
-                                                    ·{' '}
-                                                    {formatOrgTime(
-                                                        appointment.scheduled_start_at,
-                                                        timezone,
+                                {appointments.data.map((appointment) => {
+                                    const cardBody = (
+                                        <>
+                                            <div className="flex items-start justify-between gap-2">
+                                                <div>
+                                                    <div className="font-medium">
+                                                        {formatOrgDate(
+                                                            appointment.scheduled_start_at,
+                                                            timezone,
+                                                        )}{' '}
+                                                        ·{' '}
+                                                        {formatOrgTime(
+                                                            appointment.scheduled_start_at,
+                                                            timezone,
+                                                        )}
+                                                    </div>
+                                                    <div className="text-sm text-muted-foreground">
+                                                        {appointment.customer
+                                                            ?.name ?? '—'}
+                                                    </div>
+                                                </div>
+                                                <div className="flex items-center gap-1">
+                                                    <AppointmentStatusBadge
+                                                        status={
+                                                            appointment.status
+                                                        }
+                                                    />
+                                                    {appointment.can.view && (
+                                                        <ChevronRight className="size-4 text-muted-foreground" />
                                                     )}
                                                 </div>
-                                                <div className="text-sm text-muted-foreground">
-                                                    {appointment.customer
+                                            </div>
+                                            <div className="grid grid-cols-2 gap-2 text-sm text-muted-foreground">
+                                                <div>
+                                                    {appointment.service
                                                         ?.name ?? '—'}
                                                 </div>
-                                            </div>
-                                            <AppointmentStatusBadge
-                                                status={appointment.status}
-                                            />
-                                        </div>
-                                        <div className="grid grid-cols-2 gap-2 text-sm text-muted-foreground">
-                                            <div>
-                                                {appointment.service?.name ??
-                                                    '—'}
-                                            </div>
-                                            <div>
-                                                {formatDuration(
-                                                    appointment.scheduled_start_at,
-                                                    appointment.scheduled_end_at,
-                                                )}
-                                            </div>
-                                            <div className="col-span-2">
-                                                {(
-                                                    appointment.assigned_members ??
-                                                    []
-                                                )
-                                                    .map(
-                                                        (member) =>
-                                                            member.user.name,
+                                                <div>
+                                                    {formatDuration(
+                                                        appointment.scheduled_start_at,
+                                                        appointment.scheduled_end_at,
+                                                    )}
+                                                </div>
+                                                <div className="col-span-2">
+                                                    {(
+                                                        appointment.assigned_members ??
+                                                        []
                                                     )
-                                                    .join(', ') ||
-                                                    'No team member assigned'}
+                                                        .map(
+                                                            (member) =>
+                                                                member.user
+                                                                    .name,
+                                                        )
+                                                        .join(', ') ||
+                                                        'No team member assigned'}
+                                                </div>
                                             </div>
-                                        </div>
-                                        <AppointmentRowActions
-                                            appointment={appointment}
-                                        />
-                                    </li>
-                                ))}
+                                        </>
+                                    );
+
+                                    return (
+                                        <li
+                                            key={appointment.id}
+                                            className="space-y-3 px-4 py-4"
+                                        >
+                                            {/* Correctif réel (retour terrain, 2026-12-26) : toute la
+                                            carte (hors boutons d'action ci-dessous) ouvre
+                                            désormais la mission — avant ce correctif, un employé
+                                            n'avait aucun moyen de "rentrer dans le job" sur
+                                            mobile, seulement les boutons Start/Confirm inline. */}
+                                            {appointment.can.view ? (
+                                                <Link
+                                                    href={edit(appointment.id)}
+                                                    className="block space-y-3"
+                                                    data-test={`appointment-card-${appointment.id}`}
+                                                >
+                                                    {cardBody}
+                                                </Link>
+                                            ) : (
+                                                <div className="space-y-3">
+                                                    {cardBody}
+                                                </div>
+                                            )}
+                                            <AppointmentRowActions
+                                                appointment={appointment}
+                                            />
+                                        </li>
+                                    );
+                                })}
                             </ul>
                         )}
                     </CardContent>

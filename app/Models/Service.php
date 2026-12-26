@@ -24,6 +24,7 @@ class Service extends Model
         'estimated_duration_minutes',
         'is_active',
         'visibility',
+        'icon',
     ];
 
     protected function casts(): array

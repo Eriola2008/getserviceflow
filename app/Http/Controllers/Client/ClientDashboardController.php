@@ -65,15 +65,16 @@ class ClientDashboardController extends Controller
                 ],
             ],
             // Uniquement utile quand il n'y a aucun prochain rendez-vous (état vide) — grille de
-            // services réels (jamais inventés) avec leur prix de départ réel, pour inviter à
-            // réserver plutôt que de laisser un écran vide.
+            // services réels (jamais inventés), pour inviter à réserver plutôt que de laisser un
+            // écran vide. Jamais de prix affiché ici (retour terrain, 2026-12-26) : le prix est
+            // toujours fixé après par l'équipe sur la demande elle-même.
             'popularServices' => $nextAppointment === null
                 ? Service::query()
                     ->where('is_active', true)
                     ->visibleTo($customer)
                     ->orderBy('name')
                     ->limit(4)
-                    ->get(['id', 'name', 'default_price', 'currency'])
+                    ->get(['id', 'name', 'icon'])
                 : [],
         ]);
     }

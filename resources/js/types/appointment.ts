@@ -71,6 +71,7 @@ export type Appointment = {
     messages?: AppointmentClientMessage[];
     internal_messages?: AppointmentInternalMessage[];
     can: {
+        view: boolean;
         update: boolean;
         cancel: boolean;
         reschedule: boolean;
@@ -168,8 +169,8 @@ export type AppointmentCustomerOption = {
 export type AppointmentServiceOption = {
     id: number;
     name: string;
-    default_price: string;
-    default_tax_rate: string;
+    default_price: string | null;
+    default_tax_rate: string | null;
     currency: string;
     estimated_duration_minutes: number;
 };

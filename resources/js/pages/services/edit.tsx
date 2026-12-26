@@ -10,6 +10,11 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import { Textarea } from '@/components/ui/textarea';
+import {
+    SERVICE_ICON_OPTIONS,
+    serviceIcon,
+    type ServiceIconKey,
+} from '@/lib/service-catalog';
 import { index } from '@/routes/services';
 import type {
     Service,
@@ -26,6 +31,7 @@ export default function ServicesEdit({ service, customers }: Props) {
     const form = useForm<{
         name: string;
         description: string;
+        icon: ServiceIconKey | '';
         default_price: string;
         default_tax_rate: string;
         currency: string;
@@ -35,8 +41,9 @@ export default function ServicesEdit({ service, customers }: Props) {
     }>({
         name: service.name,
         description: service.description ?? '',
-        default_price: service.default_price,
-        default_tax_rate: service.default_tax_rate,
+        icon: (service.icon as ServiceIconKey) ?? '',
+        default_price: service.default_price ?? '',
+        default_tax_rate: service.default_tax_rate ?? '',
         currency: service.currency,
         estimated_duration_minutes: String(service.estimated_duration_minutes),
         visibility: service.visibility,
@@ -114,17 +121,52 @@ export default function ServicesEdit({ service, customers }: Props) {
                                 <InputError message={form.errors.description} />
                             </div>
 
+                            <div className="grid gap-2">
+                                <Label>Icon</Label>
+                                <div className="grid grid-cols-6 gap-2 sm:grid-cols-8">
+                                    {SERVICE_ICON_OPTIONS.map((option) => {
+                                        const Icon = serviceIcon(option.key);
+                                        const selected =
+                                            form.data.icon === option.key;
+
+                                        return (
+                                            <button
+                                                key={option.key}
+                                                type="button"
+                                                title={option.label}
+                                                onClick={() =>
+                                                    form.setData(
+                                                        'icon',
+                                                        option.key,
+                                                    )
+                                                }
+                                                className={`flex aspect-square items-center justify-center rounded-lg border ${selected ? 'border-primary bg-primary/10 text-primary' : 'hover:bg-accent'}`}
+                                            >
+                                                <Icon className="size-5" />
+                                                <span className="sr-only">
+                                                    {option.label}
+                                                </span>
+                                            </button>
+                                        );
+                                    })}
+                                </div>
+                                <InputError message={form.errors.icon} />
+                            </div>
+
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="grid gap-2">
                                     <Label htmlFor="default_price">
-                                        Default price
+                                        Reference price{' '}
+                                        <span className="text-muted-foreground">
+                                            (optional)
+                                        </span>
                                     </Label>
                                     <Input
                                         id="default_price"
                                         type="number"
                                         step="0.01"
                                         min="0"
-                                        required
+                                        placeholder="Set later, per request"
                                         value={form.data.default_price}
                                         onChange={(event) =>
                                             form.setData(
@@ -158,11 +200,18 @@ export default function ServicesEdit({ service, customers }: Props) {
                                     />
                                 </div>
                             </div>
+                            <p className="-mt-3 text-xs text-muted-foreground">
+                                Never shown to customers. The team sets the
+                                real, final price on each request.
+                            </p>
 
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="grid gap-2">
                                     <Label htmlFor="default_tax_rate">
-                                        Tax rate (%)
+                                        Tax rate (%){' '}
+                                        <span className="text-muted-foreground">
+                                            (optional)
+                                        </span>
                                     </Label>
                                     <Input
                                         id="default_tax_rate"
@@ -170,7 +219,6 @@ export default function ServicesEdit({ service, customers }: Props) {
                                         step="0.01"
                                         min="0"
                                         max="100"
-                                        required
                                         value={form.data.default_tax_rate}
                                         onChange={(event) =>
                                             form.setData(

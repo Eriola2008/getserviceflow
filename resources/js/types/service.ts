@@ -10,11 +10,12 @@ export type Service = {
     organization_id: number;
     name: string;
     description: string | null;
-    default_price: string;
-    default_tax_rate: string;
+    default_price: string | null;
+    default_tax_rate: string | null;
     currency: string;
     estimated_duration_minutes: number;
     is_active: boolean;
+    icon: string | null;
     visibility: ServiceVisibilityValue;
     customer_ids?: number[];
     created_at: string;

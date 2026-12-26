@@ -241,11 +241,9 @@ export default function AppointmentsCreate({
                                 <InputError message={form.errors.service_id} />
                                 {selectedService && (
                                     <p className="text-sm text-muted-foreground">
-                                        {formatMoney(
-                                            selectedService.default_price,
-                                            selectedService.currency,
-                                        )}{' '}
-                                        —{' '}
+                                        {selectedService.default_price
+                                            ? `${formatMoney(selectedService.default_price, selectedService.currency)} — `
+                                            : 'No default price set — '}
                                         {
                                             selectedService.estimated_duration_minutes
                                         }{' '}

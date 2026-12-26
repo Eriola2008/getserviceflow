@@ -33,6 +33,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { useOrganizationTimezone } from '@/hooks/use-organization-timezone';
 import { formatMoney } from '@/lib/currency';
 import { formatJobCardDateTime, formatJobCountdown } from '@/lib/datetime';
+import { serviceIcon } from '@/lib/service-catalog';
 import { create as createRequest } from '@/routes/client/appointment-requests';
 import appointmentRoutes, {
     confirm,
@@ -47,8 +48,7 @@ import type { AppointmentStatusValue } from '@/types';
 type PopularService = {
     id: number;
     name: string;
-    default_price: string | null;
-    currency: string;
+    icon: string | null;
 };
 
 type Props = {
@@ -521,34 +521,29 @@ export default function ClientDashboard({
                             Popular services
                         </h2>
                         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                            {popularServices.map((service) => (
-                                <Link
-                                    key={service.id}
-                                    href={createRequest({
-                                        query: { service: service.id },
-                                    })}
-                                >
-                                    <Card className="h-full rounded-2xl border-border shadow-sm transition-colors hover:bg-secondary/40">
-                                        <CardContent className="flex flex-col items-center gap-2 p-4 text-center">
-                                            <div className="flex size-10 items-center justify-center rounded-full bg-primary/10 text-primary">
-                                                <Wrench className="size-5" />
-                                            </div>
-                                            <p className="text-sm font-semibold text-foreground">
-                                                {service.name}
-                                            </p>
-                                            {service.default_price && (
-                                                <p className="text-xs text-muted-foreground">
-                                                    From{' '}
-                                                    {formatMoney(
-                                                        service.default_price,
-                                                        service.currency,
-                                                    )}
+                            {popularServices.map((service) => {
+                                const Icon = serviceIcon(service.icon);
+
+                                return (
+                                    <Link
+                                        key={service.id}
+                                        href={createRequest({
+                                            query: { service: service.id },
+                                        })}
+                                    >
+                                        <Card className="h-full rounded-2xl border-border shadow-sm transition-colors hover:bg-secondary/40">
+                                            <CardContent className="flex flex-col items-center gap-2 p-4 text-center">
+                                                <div className="flex size-10 items-center justify-center rounded-full bg-primary/10 text-primary">
+                                                    <Icon className="size-5" />
+                                                </div>
+                                                <p className="text-sm font-semibold text-foreground">
+                                                    {service.name}
                                                 </p>
-                                            )}
-                                        </CardContent>
-                                    </Card>
-                                </Link>
-                            ))}
+                                            </CardContent>
+                                        </Card>
+                                    </Link>
+                                );
+                            })}
                         </div>
                     </div>
                 )}

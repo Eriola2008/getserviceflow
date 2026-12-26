@@ -27,7 +27,12 @@ class AppointmentInternalMessageController extends Controller
 
         $validated = $request->validate([
             'body' => ['nullable', 'string', 'max:2000'],
-            'voice' => ['nullable', 'file', 'mimetypes:audio/webm,audio/mp4,audio/x-m4a,audio/mpeg,audio/ogg,audio/wav', 'max:10240'],
+            // `video/webm`/`video/mp4`/`audio/x-wav` ajoutés à dessein (même correctif que
+            // `ClientAppointmentRequestController::store()`) : un conteneur audio-only produit
+            // par `MediaRecorder` sur mobile est fréquemment détecté par `finfo` comme
+            // `video/webm`/`video/mp4`, jamais `audio/*` — et un `.wav` authentique (repli "Upload
+            // an audio file") est parfois détecté `audio/x-wav`, jamais `audio/wav`.
+            'voice' => ['nullable', 'file', 'mimetypes:audio/webm,audio/mp4,audio/x-m4a,audio/mpeg,audio/ogg,audio/wav,audio/x-wav,video/webm,video/mp4', 'max:10240'],
             'voice_duration_seconds' => ['nullable', 'integer', 'min:0', 'max:3600'],
         ]);
 

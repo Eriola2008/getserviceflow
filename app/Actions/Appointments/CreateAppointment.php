@@ -73,8 +73,11 @@ class CreateAppointment
                 $attributes['tax_rate'] = $contract->tax_rate;
                 $attributes['currency'] = $contract->currency;
             } elseif ($service !== null && ! array_key_exists('unit_price', $attributes)) {
-                $attributes['unit_price'] = $service->default_price;
-                $attributes['tax_rate'] = $service->default_tax_rate;
+                // Le prix du catalogue est désormais optionnel (retour terrain, 2026-12-26) —
+                // repli sur 0 pour ne jamais violer la contrainte NOT NULL de `appointments`,
+                // owner/manager ajuste ensuite manuellement si besoin.
+                $attributes['unit_price'] = $service->default_price ?? 0;
+                $attributes['tax_rate'] = $service->default_tax_rate ?? 0;
                 $attributes['currency'] = $service->currency;
             }
 

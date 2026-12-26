@@ -23,8 +23,9 @@ use Inertia\Response;
  * Lot 2 (rework, 2026-12-25, autorisation explicite) : le client n'est plus limité au catalogue
  * de services de l'entreprise — `title`/`notes` (texte libre) portent ce qu'il veut faire faire,
  * `service_id` devient une simple étiquette optionnelle pour aider l'entreprise à trier, jamais
- * une contrainte. Le catalogue reste listé ici uniquement à titre d'inspiration/référence
- * (prix de départ affichés), jamais imposé.
+ * une contrainte. Le catalogue reste listé ici uniquement à titre d'inspiration (nom + icône),
+ * jamais imposé — et plus jamais de prix affiché ici (retour terrain, 2026-12-26) : le prix est
+ * toujours fixé après par l'équipe sur la demande elle-même.
  */
 class ClientAppointmentRequestController extends Controller
 {
@@ -42,7 +43,7 @@ class ClientAppointmentRequestController extends Controller
                 // (production) et SQLite (suite de tests par défaut, `ilike` n'y existe pas).
                 ->when($search !== '', fn ($query) => $query->whereRaw('LOWER(name) LIKE ?', ['%'.mb_strtolower($search).'%']))
                 ->orderBy('name')
-                ->get(['id', 'name', 'description', 'estimated_duration_minutes', 'default_price', 'currency']),
+                ->get(['id', 'name', 'description', 'estimated_duration_minutes', 'icon']),
             'search' => $search,
             'preselectedServiceId' => $request->integer('service') ?: null,
             'customerAddress' => $customer->address,
@@ -71,7 +72,22 @@ class ClientAppointmentRequestController extends Controller
             // Lot 5 (2026-12-25) : note vocale facultative, déposée alors que le catalogue n'est
             // pas imposé (AJOUT 2 A) — le client peut décrire son besoin à l'oral plutôt qu'à
             // l'écrit.
-            'voice' => ['nullable', 'file', 'mimetypes:audio/webm,audio/mp4,audio/x-m4a,audio/mpeg,audio/ogg,audio/wav', 'max:10240'],
+            //
+            // Bug réel trouvé et corrigé (retour terrain, 2026-12-26) : l'enregistrement direct
+            // (mobile) via `MediaRecorder` échouait systématiquement à l'envoi. `video/webm` et
+            // `video/mp4` sont ajoutés ici à dessein — bien que le fichier soit purement audio, le
+            // conteneur WebM/MP4 produit par `MediaRecorder` sur de nombreux navigateurs mobiles
+            // (Chrome Android, Safari iOS) est régulièrement détecté par `finfo`/libmagic comme
+            // `video/webm`/`video/mp4` (le conteneur ne distingue pas audio/vidéo sans inspection
+            // profonde des pistes) — jamais `audio/webm`/`audio/mp4` comme on l'attendrait du
+            // `Content-Type` envoyé par le navigateur, qui n'est jamais ce que vérifie la règle
+            // `mimetypes` (toujours le type réel détecté côté serveur).
+            //
+            // `audio/x-wav` ajouté après un second bug réel trouvé en testant le repli "Upload an
+            // audio file" (`voice-recorder.tsx`) : un `.wav` authentique est détecté par certaines
+            // builds de libmagic comme `audio/x-wav` (alias historique), jamais `audio/wav` —
+            // vérifié empiriquement ici, pas une supposition.
+            'voice' => ['nullable', 'file', 'mimetypes:audio/webm,audio/mp4,audio/x-m4a,audio/mpeg,audio/ogg,audio/wav,audio/x-wav,video/webm,video/mp4', 'max:10240'],
             'voice_duration_seconds' => ['nullable', 'integer', 'min:0', 'max:3600'],
         ]);
 

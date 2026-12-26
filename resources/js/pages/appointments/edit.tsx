@@ -1,4 +1,5 @@
 import { Head, Link, useForm, usePage, usePoll } from '@inertiajs/react';
+import { useEffect, useRef } from 'react';
 import AppointmentController from '@/actions/App/Http/Controllers/AppointmentController';
 import { AppointmentAssignments } from '@/components/appointments/appointment-assignments';
 import { AppointmentPhotos } from '@/components/appointments/appointment-photos';
@@ -35,10 +36,26 @@ type Props = {
 export default function AppointmentsEdit({ appointment, members }: Props) {
     const timezone = useOrganizationTimezone();
     const { organization } = usePage().props;
+    const photosCardRef = useRef<HTMLDivElement>(null);
 
     // Correctif de précision (2026-12-25) : un nouveau message client, une note interne ou un
     // ajustement de prix doivent apparaître ici sans rechargement manuel.
     usePoll(15000, { only: ['appointment'] });
+
+    // Correctif réel (retour terrain, 2026-12-26) : quand "Start"/"Complete" échoue faute de
+    // photo "Before"/"After", le backend redirige ici avec `?focus=photos` plutôt que de laisser
+    // l'employé bloqué sur la liste des missions sans savoir où aller — on scrolle directement
+    // jusqu'à la carte "Photos" pour qu'il voie le bouton "Take photo".
+    useEffect(() => {
+        const params = new URLSearchParams(window.location.search);
+
+        if (params.get('focus') === 'photos') {
+            photosCardRef.current?.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center',
+            });
+        }
+    }, []);
 
     const form = useForm<{
         title: string;
@@ -362,7 +379,7 @@ export default function AppointmentsEdit({ appointment, members }: Props) {
 
                         <PriceAdjustmentCard appointment={appointment} />
 
-                        <Card>
+                        <Card ref={photosCardRef} className="scroll-mt-6">
                             <CardHeader>
                                 <CardTitle>Photos</CardTitle>
                             </CardHeader>

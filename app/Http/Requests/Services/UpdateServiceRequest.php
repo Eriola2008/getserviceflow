@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Services;
 
+use App\Enums\ServiceIcon;
 use App\Enums\ServiceVisibility;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -28,10 +29,11 @@ class UpdateServiceRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string', 'max:2000'],
-            'default_price' => ['required', 'numeric', 'min:0', 'max:9999999999.99'],
-            'default_tax_rate' => ['required', 'numeric', 'min:0', 'max:100'],
+            'default_price' => ['nullable', 'numeric', 'min:0', 'max:9999999999.99'],
+            'default_tax_rate' => ['nullable', 'numeric', 'min:0', 'max:100'],
             'currency' => ['required', 'string', 'regex:/^[A-Z]{3}$/'],
             'estimated_duration_minutes' => ['required', 'integer', 'min:1'],
+            'icon' => ['nullable', 'string', Rule::enum(ServiceIcon::class)],
             'visibility' => ['required', Rule::enum(ServiceVisibility::class)],
             'customer_ids' => ['required_if:visibility,specific', 'array'],
             'customer_ids.*' => [

@@ -9,6 +9,12 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import { Textarea } from '@/components/ui/textarea';
+import {
+    SERVICE_ICON_OPTIONS,
+    SERVICE_TEMPLATES,
+    serviceIcon,
+    type ServiceIconKey,
+} from '@/lib/service-catalog';
 import { index } from '@/routes/services';
 import type { ServiceCustomerOption, ServiceVisibilityValue } from '@/types';
 
@@ -21,6 +27,7 @@ export default function ServicesCreate({ defaultCurrency, customers }: Props) {
     const form = useForm<{
         name: string;
         description: string;
+        icon: ServiceIconKey | '';
         default_price: string;
         default_tax_rate: string;
         currency: string;
@@ -31,6 +38,7 @@ export default function ServicesCreate({ defaultCurrency, customers }: Props) {
     }>({
         name: '',
         description: '',
+        icon: '',
         default_price: '',
         default_tax_rate: '',
         currency: defaultCurrency ?? 'EUR',
@@ -49,6 +57,18 @@ export default function ServicesCreate({ defaultCurrency, customers }: Props) {
         );
     }
 
+    function applyTemplate(template: (typeof SERVICE_TEMPLATES)[number]) {
+        form.setData((data) => ({
+            ...data,
+            name: template.name,
+            description: template.description,
+            icon: template.icon,
+            estimated_duration_minutes: String(
+                template.estimated_duration_minutes,
+            ),
+        }));
+    }
+
     function submit() {
         form.post(ServiceController.store.url(), { preserveScroll: true });
     }
@@ -62,6 +82,37 @@ export default function ServicesCreate({ defaultCurrency, customers }: Props) {
                     title="Add a service"
                     description="Add a service to your catalog"
                 />
+
+                <Card className="max-w-xl">
+                    <CardHeader>
+                        <CardTitle>Quick add</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <p className="mb-3 text-sm text-muted-foreground">
+                            Tap a common cleaning/washing service to fill the
+                            form below — nothing is saved until you submit.
+                        </p>
+                        <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+                            {SERVICE_TEMPLATES.map((template) => {
+                                const Icon = serviceIcon(template.icon);
+
+                                return (
+                                    <button
+                                        key={template.name}
+                                        type="button"
+                                        onClick={() => applyTemplate(template)}
+                                        className="flex flex-col items-center gap-1.5 rounded-lg border p-3 text-center text-xs hover:border-primary hover:bg-accent"
+                                    >
+                                        <Icon className="size-5 text-primary" />
+                                        <span className="line-clamp-2">
+                                            {template.name}
+                                        </span>
+                                    </button>
+                                );
+                            })}
+                        </div>
+                    </CardContent>
+                </Card>
 
                 <Card className="max-w-xl">
                     <CardContent>
@@ -106,17 +157,52 @@ export default function ServicesCreate({ defaultCurrency, customers }: Props) {
                                 <InputError message={form.errors.description} />
                             </div>
 
+                            <div className="grid gap-2">
+                                <Label>Icon</Label>
+                                <div className="grid grid-cols-6 gap-2 sm:grid-cols-8">
+                                    {SERVICE_ICON_OPTIONS.map((option) => {
+                                        const Icon = serviceIcon(option.key);
+                                        const selected =
+                                            form.data.icon === option.key;
+
+                                        return (
+                                            <button
+                                                key={option.key}
+                                                type="button"
+                                                title={option.label}
+                                                onClick={() =>
+                                                    form.setData(
+                                                        'icon',
+                                                        option.key,
+                                                    )
+                                                }
+                                                className={`flex aspect-square items-center justify-center rounded-lg border ${selected ? 'border-primary bg-primary/10 text-primary' : 'hover:bg-accent'}`}
+                                            >
+                                                <Icon className="size-5" />
+                                                <span className="sr-only">
+                                                    {option.label}
+                                                </span>
+                                            </button>
+                                        );
+                                    })}
+                                </div>
+                                <InputError message={form.errors.icon} />
+                            </div>
+
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="grid gap-2">
                                     <Label htmlFor="default_price">
-                                        Default price
+                                        Reference price{' '}
+                                        <span className="text-muted-foreground">
+                                            (optional)
+                                        </span>
                                     </Label>
                                     <Input
                                         id="default_price"
                                         type="number"
                                         step="0.01"
                                         min="0"
-                                        required
+                                        placeholder="Set later, per request"
                                         value={form.data.default_price}
                                         onChange={(event) =>
                                             form.setData(
@@ -150,11 +236,18 @@ export default function ServicesCreate({ defaultCurrency, customers }: Props) {
                                     />
                                 </div>
                             </div>
+                            <p className="-mt-3 text-xs text-muted-foreground">
+                                Never shown to customers. The team sets the
+                                real, final price on each request.
+                            </p>
 
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="grid gap-2">
                                     <Label htmlFor="default_tax_rate">
-                                        Tax rate (%)
+                                        Tax rate (%){' '}
+                                        <span className="text-muted-foreground">
+                                            (optional)
+                                        </span>
                                     </Label>
                                     <Input
                                         id="default_tax_rate"
@@ -162,7 +255,6 @@ export default function ServicesCreate({ defaultCurrency, customers }: Props) {
                                         step="0.01"
                                         min="0"
                                         max="100"
-                                        required
                                         value={form.data.default_tax_rate}
                                         onChange={(event) =>
                                             form.setData(

@@ -99,6 +99,12 @@ class AppointmentController extends Controller
             ->through(fn (Appointment $appointment) => [
                 ...$appointment->toArray(),
                 'can' => [
+                    // Correctif réel (retour terrain, 2026-12-26) : un employé ne voyait jamais ce
+                    // lien (gardé jusqu'ici sur `can.update`, owner/manager uniquement) — il ne
+                    // pouvait donc jamais entrer dans sa propre mission pour y ajouter la photo
+                    // "Before" exigée par `StartAppointment`, seulement cliquer "Start" depuis
+                    // cette liste et recevoir une erreur sans jamais pouvoir la corriger.
+                    'view' => $request->user()->can('view', $appointment),
                     'update' => $request->user()->can('update', $appointment),
                     'cancel' => $request->user()->can('cancel', $appointment),
                     'reschedule' => $request->user()->can('reschedule', $appointment),
@@ -358,6 +364,10 @@ class AppointmentController extends Controller
                     ]),
                 ]),
                 'can' => [
+                    // Toujours vrai ici : `Gate::authorize('view', $appointment)` a déjà réussi
+                    // plus haut pour qu'on atteigne ce point — présent uniquement pour que le
+                    // type partagé `Appointment.can` (index + edit) reste cohérent côté frontend.
+                    'view' => true,
                     'update' => $user->can('update', $appointment),
                     'cancel' => $user->can('cancel', $appointment),
                     'reschedule' => $user->can('reschedule', $appointment),
@@ -487,7 +497,9 @@ class AppointmentController extends Controller
 
         try {
             $action->handle($appointment, $request->user());
-        } catch (InvalidAppointmentTransitionException|RequiredAppointmentPhotoMissingException|PendingPriceAdjustmentException $exception) {
+        } catch (RequiredAppointmentPhotoMissingException $exception) {
+            return $this->redirectToMissingPhoto($appointment, $exception);
+        } catch (InvalidAppointmentTransitionException|PendingPriceAdjustmentException $exception) {
             Inertia::flash('toast', ['type' => 'error', 'message' => $exception->getMessage()]);
 
             return back();
@@ -496,6 +508,20 @@ class AppointmentController extends Controller
         Inertia::flash('toast', ['type' => 'success', 'message' => $successMessage]);
 
         return back();
+    }
+
+    /**
+     * Correctif réel (retour terrain, 2026-12-26) : avant ce correctif, "Start"/"Complete" sans
+     * la photo requise renvoyait seulement un toast d'erreur sur la page d'où venait l'action
+     * (souvent la liste des missions) — un employé n'avait alors aucun moyen d'atteindre
+     * l'endroit où ajouter la photo. On l'emmène maintenant directement sur la page de la
+     * mission, avec `focus=photos` pour que le frontend scrolle jusqu'à la carte "Photos".
+     */
+    private function redirectToMissingPhoto(Appointment $appointment, RequiredAppointmentPhotoMissingException $exception): RedirectResponse
+    {
+        Inertia::flash('toast', ['type' => 'error', 'message' => $exception->getMessage()]);
+
+        return redirect()->route('appointments.edit', ['appointment' => $appointment->id, 'focus' => 'photos']);
     }
 
     public function confirm(Request $request, int $appointment, ConfirmAppointment $action): RedirectResponse
@@ -523,7 +549,9 @@ class AppointmentController extends Controller
 
         try {
             $action->handle($appointmentModel, $request->user(), $notes);
-        } catch (InvalidAppointmentTransitionException|RequiredAppointmentPhotoMissingException $exception) {
+        } catch (RequiredAppointmentPhotoMissingException $exception) {
+            return $this->redirectToMissingPhoto($appointmentModel, $exception);
+        } catch (InvalidAppointmentTransitionException $exception) {
             Inertia::flash('toast', ['type' => 'error', 'message' => $exception->getMessage()]);
 
             return back();
