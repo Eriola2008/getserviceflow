@@ -13,63 +13,66 @@ import {
     DialogTitle,
 } from '@/components/ui/dialog';
 import { Spinner } from '@/components/ui/spinner';
+import { useAppLanguage } from '@/lib/app-i18n';
 import type { Contract } from '@/types';
 
 type TransitionKey = 'pause' | 'resume' | 'end' | 'cancel';
-
-const TRANSITION_CONFIG: Record<
-    TransitionKey,
-    {
-        label: string;
-        icon: typeof Pause;
-        action: (id: number) => string;
-        confirmTitle: (title: string) => string;
-        confirmDescription: string;
-        variant: 'default' | 'destructive';
-    }
-> = {
-    pause: {
-        label: 'Pause',
-        icon: Pause,
-        action: (id) => ContractController.pause.url(id),
-        confirmTitle: (title) => `Pause ${title}?`,
-        confirmDescription:
-            'This contract will stop generating new jobs while paused. It can be resumed at any time.',
-        variant: 'default',
-    },
-    resume: {
-        label: 'Resume',
-        icon: Play,
-        action: (id) => ContractController.resume.url(id),
-        confirmTitle: (title) => `Resume ${title}?`,
-        confirmDescription: 'This contract becomes active again starting now.',
-        variant: 'default',
-    },
-    end: {
-        label: 'End',
-        icon: Ban,
-        action: (id) => ContractController.end.url(id),
-        confirmTitle: (title) => `End ${title}?`,
-        confirmDescription:
-            'Normal, planned end of the contract. This status is final: it cannot be reactivated, a new contract must be created if the relationship resumes.',
-        variant: 'destructive',
-    },
-    cancel: {
-        label: 'Cancel',
-        icon: XCircle,
-        action: (id) => ContractController.cancel.url(id),
-        confirmTitle: (title) => `Cancel ${title}?`,
-        confirmDescription:
-            'Early, unplanned termination of the contract. This status is final: it cannot be reactivated, a new contract must be created if the relationship resumes.',
-        variant: 'destructive',
-    },
-};
 
 export function ContractTransitionActions({
     contract,
 }: {
     contract: Contract;
 }) {
+    const { strings } = useAppLanguage();
+    const t = strings.contractTransitionActions;
+    const TRANSITION_CONFIG: Record<
+        TransitionKey,
+        {
+            label: string;
+            icon: typeof Pause;
+            action: (id: number) => string;
+            confirmTitle: (title: string) => string;
+            confirmDescription: string;
+            variant: 'default' | 'destructive';
+        }
+    > = {
+        pause: {
+            label: t.pauseLabel,
+            icon: Pause,
+            action: (id) => ContractController.pause.url(id),
+            confirmTitle: (title) =>
+                `${t.pauseTitlePrefix}${title}${strings.common.questionSuffix}`,
+            confirmDescription: t.pauseDescription,
+            variant: 'default',
+        },
+        resume: {
+            label: t.resumeLabel,
+            icon: Play,
+            action: (id) => ContractController.resume.url(id),
+            confirmTitle: (title) =>
+                `${t.resumeTitlePrefix}${title}${strings.common.questionSuffix}`,
+            confirmDescription: t.resumeDescription,
+            variant: 'default',
+        },
+        end: {
+            label: t.endLabel,
+            icon: Ban,
+            action: (id) => ContractController.end.url(id),
+            confirmTitle: (title) =>
+                `${t.endTitlePrefix}${title}${strings.common.questionSuffix}`,
+            confirmDescription: t.endDescription,
+            variant: 'destructive',
+        },
+        cancel: {
+            label: t.cancelLabel,
+            icon: XCircle,
+            action: (id) => ContractController.cancel.url(id),
+            confirmTitle: (title) =>
+                `${t.cancelTitlePrefix}${title}${strings.common.questionSuffix}`,
+            confirmDescription: t.cancelDescription,
+            variant: 'destructive',
+        },
+    };
     const [pending, setPending] = useState<TransitionKey | null>(null);
     const [processing, setProcessing] = useState(false);
 
@@ -152,7 +155,7 @@ export function ContractTransitionActions({
                             <DialogFooter className="gap-2">
                                 <DialogClose asChild>
                                     <Button variant="secondary" type="button">
-                                        Back
+                                        {strings.common.back}
                                     </Button>
                                 </DialogClose>
                                 <Button

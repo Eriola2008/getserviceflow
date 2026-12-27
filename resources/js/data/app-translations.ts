@@ -34,6 +34,9 @@ export type AppStrings = {
         dark: string;
         system: string;
         send: string;
+        questionSuffix: string;
+        optional: string;
+        name: string;
     };
     ownerNav: {
         dashboard: string;
@@ -621,6 +624,294 @@ export type AppStrings = {
         jobsUsed: string;
         employeesUsed: string;
     };
+    customerStatus: {
+        active: string;
+        archived: string;
+    };
+    customerPortalStatus: {
+        notInvited: string;
+        invited: string;
+        active: string;
+    };
+    activeInactiveStatus: {
+        active: string;
+        inactive: string;
+    };
+    customersIndex: {
+        headTitle: string;
+        title: string;
+        description: string;
+        addCustomer: string;
+        joinRequestWaitingSingular: string;
+        joinRequestWaitingPlural: string;
+        accept: string;
+        decline: string;
+        searchPlaceholder: string;
+        colCustomer: string;
+        colNo: string;
+        colPhone: string;
+        colEmail: string;
+        colCreatedOn: string;
+        noCustomerMatch: string;
+        noCustomersYet: string;
+        customerCountSingular: string;
+        customerCountPlural: string;
+        tabActive: string;
+        tabArchived: string;
+        tabAll: string;
+    };
+    customersForm: {
+        nameLabel: string;
+        emailLabel: string;
+        emailInviteNotice: string;
+        phoneLabel: string;
+        addressLabel: string;
+        notesLabel: string;
+        photoConsentLabel: string;
+        duplicateWarningTitle: string;
+        duplicateWarningBodyCreate: string;
+        duplicateWarningBodyEdit: string;
+        createAnyway: string;
+        saveAnyway: string;
+    };
+    customersCreate: {
+        headTitle: string;
+        title: string;
+        description: string;
+        submit: string;
+    };
+    customersEdit: {
+        editHeadTitlePrefix: string;
+        customerNumberPrefix: string;
+        portalAccessLabel: string;
+        portalActiveNotice: string;
+        portalInvitedNotice: string;
+        portalNotInvitedWithEmail: string;
+        portalNotInvitedNoEmail: string;
+        resendInvitation: string;
+        sendInvitation: string;
+    };
+    customerRowActions: {
+        editTooltip: string;
+        archiveLabel: string;
+        restoreLabel: string;
+        archiveTooltip: string;
+        restoreTooltip: string;
+        archiveTitlePrefix: string;
+        restoreTitlePrefix: string;
+        archiveDescription: string;
+        restoreDescription: string;
+    };
+    servicesIndex: {
+        headTitle: string;
+        title: string;
+        description: string;
+        addService: string;
+        searchPlaceholder: string;
+        colName: string;
+        colDuration: string;
+        colPrice: string;
+        colTax: string;
+        notSet: string;
+        minutesSuffix: string;
+        noServiceMatch: string;
+        noServicesYet: string;
+        serviceCountSingular: string;
+        serviceCountPlural: string;
+        tabActive: string;
+        tabInactive: string;
+        tabAll: string;
+    };
+    servicesForm: {
+        nameLabel: string;
+        descriptionLabel: string;
+        iconLabel: string;
+        referencePriceLabel: string;
+        referencePricePlaceholder: string;
+        currencyLabel: string;
+        priceNeverShownNotice: string;
+        taxRateLabel: string;
+        estimatedDurationLabel: string;
+        whoCanSeeTitle: string;
+        allCustomersLabel: string;
+        allCustomersDescription: string;
+        specificCustomersLabel: string;
+        specificCustomersDescription: string;
+        customersLabel: string;
+        noCustomersYet: string;
+    };
+    servicesCreate: {
+        headTitle: string;
+        title: string;
+        description: string;
+        quickAddTitle: string;
+        quickAddNotice: string;
+        activeAsCreatedLabel: string;
+        submit: string;
+    };
+    servicesEdit: {
+        editDescription: string;
+        statusManagedNotice: string;
+    };
+    serviceRowActions: {
+        editTooltip: string;
+        deactivateLabel: string;
+        reactivateLabel: string;
+        deactivateTooltip: string;
+        reactivateTooltip: string;
+        deactivateTitlePrefix: string;
+        reactivateTitlePrefix: string;
+        deactivateDescription: string;
+        reactivateDescription: string;
+    };
+    contractFrequency: {
+        once: string;
+        daily: string;
+        weekly: string;
+        monthly: string;
+    };
+    contractsIndex: {
+        headTitle: string;
+        title: string;
+        description: string;
+        addContract: string;
+        colCustomer: string;
+        colService: string;
+        colTitle: string;
+        colPrice: string;
+        colFrequency: string;
+        colStart: string;
+        colEnd: string;
+        noContractsYet: string;
+        contractCountSingular: string;
+        contractCountPlural: string;
+        tabAll: string;
+        tabActive: string;
+        tabPaused: string;
+        tabEnded: string;
+        tabCancelled: string;
+        customerPlaceholder: string;
+        allCustomers: string;
+        servicePlaceholder: string;
+        allServices: string;
+        frequencyPlaceholder: string;
+        allFrequencies: string;
+        editTooltip: string;
+    };
+    contractsForm: {
+        customerAndServiceTitle: string;
+        customerLabel: string;
+        selectCustomerPlaceholder: string;
+        serviceLabel: string;
+        selectServicePlaceholder: string;
+        titleLabel: string;
+        pricingTitle: string;
+        priceLabel: string;
+        taxRateLabel: string;
+        currencyLabel: string;
+        pricingHintCreate: string;
+        recurrenceTitle: string;
+        frequencyLabel: string;
+        jobDateLabel: string;
+        intervalLabel: string;
+        intervalUnitDays: string;
+        intervalUnitWeeks: string;
+        intervalUnitMonths: string;
+        daysOfWeekLabel: string;
+        weekdayMon: string;
+        weekdayTue: string;
+        weekdayWed: string;
+        weekdayThu: string;
+        weekdayFri: string;
+        weekdaySat: string;
+        weekdaySun: string;
+        dayOfMonthLabel: string;
+        dayOfMonthHint: string;
+        startTimeLabel: string;
+        ruleStartDateLabel: string;
+        ruleEndDateLabel: string;
+        datesAndNotesTitle: string;
+        contractStartDateLabel: string;
+        endDateLabel: string;
+        notesLabel: string;
+        submitCreate: string;
+    };
+    contractsCreate: {
+        headTitle: string;
+        title: string;
+        description: string;
+    };
+    contractsEdit: {
+        editHeadTitlePrefix: string;
+        terminalNoticePrefix: string;
+        terminalNoticeEnded: string;
+        terminalNoticeCancelled: string;
+        terminalNoticeSuffix: string;
+    };
+    contractTransitionActions: {
+        pauseLabel: string;
+        resumeLabel: string;
+        endLabel: string;
+        cancelLabel: string;
+        pauseTitlePrefix: string;
+        resumeTitlePrefix: string;
+        endTitlePrefix: string;
+        cancelTitlePrefix: string;
+        pauseDescription: string;
+        resumeDescription: string;
+        endDescription: string;
+        cancelDescription: string;
+    };
+    checklistsIndex: {
+        headTitle: string;
+        title: string;
+        description: string;
+        addChecklist: string;
+        colName: string;
+        colAssociatedService: string;
+        colItems: string;
+        generic: string;
+        itemSuffix: string;
+        noChecklistsYet: string;
+        checklistCountSingular: string;
+        checklistCountPlural: string;
+        tabActive: string;
+        tabInactive: string;
+        tabAll: string;
+    };
+    checklistsForm: {
+        generalInfoTitle: string;
+        nameLabel: string;
+        associatedServiceLabel: string;
+        genericPlaceholder: string;
+        controlItemsTitle: string;
+        itemPlaceholderPrefix: string;
+        moveUp: string;
+        moveDown: string;
+        remove: string;
+        addItem: string;
+        submitCreate: string;
+    };
+    checklistsCreate: {
+        headTitle: string;
+        title: string;
+        description: string;
+    };
+    checklistsEdit: {
+        editDescription: string;
+        editNotice: string;
+    };
+    checklistRowActions: {
+        editTooltip: string;
+        deactivateLabel: string;
+        reactivateLabel: string;
+        deactivateTooltip: string;
+        reactivateTooltip: string;
+        deactivateTitlePrefix: string;
+        reactivateTitlePrefix: string;
+        deactivateDescription: string;
+        reactivateDescription: string;
+    };
 };
 
 export const appTranslations: Record<LandingLanguage, AppStrings> = {
@@ -651,6 +942,9 @@ export const appTranslations: Record<LandingLanguage, AppStrings> = {
             dark: 'Sombre',
             system: 'Système',
             send: 'Envoyer',
+            questionSuffix: ' ?',
+            optional: 'facultatif',
+            name: 'Nom',
         },
         organization: {
             heading: 'Organisation',
@@ -1312,6 +1606,325 @@ export const appTranslations: Record<LandingLanguage, AppStrings> = {
             Services: 'Services',
             'Team members': 'Équipe',
         },
+        customerStatus: {
+            active: 'Actif',
+            archived: 'Archivé',
+        },
+        customerPortalStatus: {
+            notInvited: 'Non invité',
+            invited: 'Invitation envoyée',
+            active: 'Compte actif',
+        },
+        activeInactiveStatus: {
+            active: 'Actif',
+            inactive: 'Inactif',
+        },
+        customersIndex: {
+            headTitle: 'Clients',
+            title: 'Clients',
+            description: 'Les clients de votre organisation',
+            addCustomer: 'Ajouter un client',
+            joinRequestWaitingSingular: 'demande de client en attente',
+            joinRequestWaitingPlural: 'demandes de client en attente',
+            accept: 'Accepter',
+            decline: 'Refuser',
+            searchPlaceholder: 'Nom, email, téléphone, numéro...',
+            colCustomer: 'Client',
+            colNo: 'N°',
+            colPhone: 'Téléphone',
+            colEmail: 'Email',
+            colCreatedOn: 'Créé le',
+            noCustomerMatch: 'Aucun client ne correspond à votre recherche.',
+            noCustomersYet: 'Aucun client pour le moment.',
+            customerCountSingular: 'client',
+            customerCountPlural: 'clients',
+            tabActive: 'Actifs',
+            tabArchived: 'Archivés',
+            tabAll: 'Tous',
+        },
+        customersForm: {
+            nameLabel: 'Nom',
+            emailLabel: 'Email',
+            emailInviteNotice:
+                'Si renseigné, le client reçoit automatiquement une invitation par email pour créer son propre compte sur le portail client.',
+            phoneLabel: 'Téléphone',
+            addressLabel: 'Adresse',
+            notesLabel: 'Notes internes',
+            photoConsentLabel:
+                "J'autorise la prise de photos avant/après des zones nettoyées, pour vérifier le travail effectué.",
+            duplicateWarningTitle: 'Client potentiellement en double',
+            duplicateWarningBodyCreate:
+                'Un client existant partage le même email ou le même numéro de téléphone :',
+            duplicateWarningBodyEdit:
+                'Un autre client existant partage le même email ou le même numéro de téléphone :',
+            createAnyway: 'Créer quand même',
+            saveAnyway: 'Enregistrer quand même',
+        },
+        customersCreate: {
+            headTitle: 'Ajouter un client',
+            title: 'Ajouter un client',
+            description: "Enregistrer les informations d'un nouveau client",
+            submit: 'Créer le client',
+        },
+        customersEdit: {
+            editHeadTitlePrefix: 'Modifier ',
+            customerNumberPrefix: 'Client ',
+            portalAccessLabel: 'Accès au portail client',
+            portalActiveNotice:
+                'Ce client peut se connecter sur /login avec son email pour suivre ses missions, contrats et factures.',
+            portalInvitedNotice:
+                'Un email d’invitation a été envoyé. Le client peut l’utiliser pour définir son mot de passe et se connecter.',
+            portalNotInvitedWithEmail:
+                "Aucune invitation n'a encore été envoyée.",
+            portalNotInvitedNoEmail:
+                'Ajoutez une adresse email pour inviter ce client au portail client.',
+            resendInvitation: "Renvoyer l'invitation",
+            sendInvitation: "Envoyer l'invitation",
+        },
+        customerRowActions: {
+            editTooltip: 'Modifier ce client',
+            archiveLabel: 'Archiver',
+            restoreLabel: 'Restaurer',
+            archiveTooltip: 'Archiver ce client',
+            restoreTooltip: 'Restaurer ce client',
+            archiveTitlePrefix: 'Archiver ',
+            restoreTitlePrefix: 'Restaurer ',
+            archiveDescription:
+                'Ce client sera déplacé vers les clients archivés. Vous pouvez le restaurer à tout moment — aucune donnée n’est perdue.',
+            restoreDescription:
+                'Ce client redeviendra actif et visible dans la liste principale.',
+        },
+        servicesIndex: {
+            headTitle: 'Services',
+            title: 'Services',
+            description: 'Le catalogue de services de votre organisation',
+            addService: 'Ajouter un service',
+            searchPlaceholder: 'Nom du service...',
+            colName: 'Nom',
+            colDuration: 'Durée',
+            colPrice: 'Prix',
+            colTax: 'Taxe',
+            notSet: 'Non défini',
+            minutesSuffix: 'min',
+            noServiceMatch: 'Aucun service ne correspond à votre recherche.',
+            noServicesYet: 'Aucun service pour le moment.',
+            serviceCountSingular: 'service',
+            serviceCountPlural: 'services',
+            tabActive: 'Actifs',
+            tabInactive: 'Inactifs',
+            tabAll: 'Tous',
+        },
+        servicesForm: {
+            nameLabel: 'Nom',
+            descriptionLabel: 'Description',
+            iconLabel: 'Icône',
+            referencePriceLabel: 'Prix de référence',
+            referencePricePlaceholder: 'À définir plus tard, selon la demande',
+            currencyLabel: 'Devise',
+            priceNeverShownNotice:
+                "Jamais affiché aux clients. L'équipe fixe le prix réel et final à chaque demande.",
+            taxRateLabel: 'Taux de taxe (%)',
+            estimatedDurationLabel: 'Durée estimée (minutes)',
+            whoCanSeeTitle: 'Qui peut voir ce service ?',
+            allCustomersLabel: 'Tous les clients',
+            allCustomersDescription:
+                'Tous les clients peuvent voir et demander ce service.',
+            specificCustomersLabel: 'Clients spécifiques',
+            specificCustomersDescription:
+                'Seuls les clients que vous choisissez ci-dessous peuvent voir ce service.',
+            customersLabel: 'Clients',
+            noCustomersYet:
+                "Aucun client pour le moment — ajoutez-en un d'abord.",
+        },
+        servicesCreate: {
+            headTitle: 'Ajouter un service',
+            title: 'Ajouter un service',
+            description: 'Ajouter un service à votre catalogue',
+            quickAddTitle: 'Ajout rapide',
+            quickAddNotice:
+                'Touchez un service de nettoyage/lavage courant pour préremplir le formulaire ci-dessous — rien n’est enregistré avant la validation.',
+            activeAsCreatedLabel: 'Actif dès sa création',
+            submit: 'Créer le service',
+        },
+        servicesEdit: {
+            editDescription: 'Modifier ce service',
+            statusManagedNotice:
+                'Le statut actif/inactif se gère depuis la liste des services. Modifier ces informations n’affecte jamais les contrats déjà créés avec ce service.',
+        },
+        serviceRowActions: {
+            editTooltip: 'Modifier ce service',
+            deactivateLabel: 'Désactiver',
+            reactivateLabel: 'Réactiver',
+            deactivateTooltip: 'Désactiver ce service',
+            reactivateTooltip: 'Réactiver ce service',
+            deactivateTitlePrefix: 'Désactiver ',
+            reactivateTitlePrefix: 'Réactiver ',
+            deactivateDescription:
+                "Ce service n'apparaîtra plus dans les nouvelles réservations et ne pourra plus être assigné à un nouveau contrat. Les contrats existants qui l'utilisent ne sont pas affectés.",
+            reactivateDescription:
+                'Ce service redeviendra sélectionnable pour un nouveau contrat.',
+        },
+        contractFrequency: {
+            once: 'Une fois',
+            daily: 'Quotidien',
+            weekly: 'Hebdomadaire',
+            monthly: 'Mensuel',
+        },
+        contractsIndex: {
+            headTitle: 'Contrats',
+            title: 'Contrats',
+            description: 'Les contrats et récurrences de votre organisation',
+            addContract: 'Ajouter un contrat',
+            colCustomer: 'Client',
+            colService: 'Service',
+            colTitle: 'Titre',
+            colPrice: 'Prix',
+            colFrequency: 'Fréquence',
+            colStart: 'Début',
+            colEnd: 'Fin',
+            noContractsYet: 'Aucun contrat pour le moment.',
+            contractCountSingular: 'contrat',
+            contractCountPlural: 'contrats',
+            tabAll: 'Tous',
+            tabActive: 'Actifs',
+            tabPaused: 'En pause',
+            tabEnded: 'Terminés',
+            tabCancelled: 'Annulés',
+            customerPlaceholder: 'Client',
+            allCustomers: 'Tous les clients',
+            servicePlaceholder: 'Service',
+            allServices: 'Tous les services',
+            frequencyPlaceholder: 'Fréquence',
+            allFrequencies: 'Toutes les fréquences',
+            editTooltip: 'Modifier ce contrat',
+        },
+        contractsForm: {
+            customerAndServiceTitle: 'Client et service',
+            customerLabel: 'Client',
+            selectCustomerPlaceholder: 'Sélectionner un client',
+            serviceLabel: 'Service',
+            selectServicePlaceholder: 'Sélectionner un service actif',
+            titleLabel: 'Titre',
+            pricingTitle: 'Tarification du contrat',
+            priceLabel: 'Prix',
+            taxRateLabel: 'Taux de taxe (%)',
+            currencyLabel: 'Devise',
+            pricingHintCreate:
+                'Préremplis à partir du service sélectionné — librement modifiables. Une fois le contrat créé, ces valeurs ne sont plus jamais recalculées depuis le catalogue. Si vous changez la devise, le prix n’est jamais converti automatiquement.',
+            recurrenceTitle: 'Récurrence',
+            frequencyLabel: 'Fréquence',
+            jobDateLabel: 'Date de la mission',
+            intervalLabel: 'Intervalle',
+            intervalUnitDays: 'jours',
+            intervalUnitWeeks: 'semaines',
+            intervalUnitMonths: 'mois',
+            daysOfWeekLabel: 'Jours de la semaine',
+            weekdayMon: 'Lun',
+            weekdayTue: 'Mar',
+            weekdayWed: 'Mer',
+            weekdayThu: 'Jeu',
+            weekdayFri: 'Ven',
+            weekdaySat: 'Sam',
+            weekdaySun: 'Dim',
+            dayOfMonthLabel: 'Jour du mois',
+            dayOfMonthHint:
+                "Si le mois n'a pas ce jour, la mission sera générée le dernier jour disponible du mois.",
+            startTimeLabel: 'Heure de début',
+            ruleStartDateLabel: 'Date de début de la règle',
+            ruleEndDateLabel: 'Date de fin de la règle',
+            datesAndNotesTitle: 'Dates du contrat et notes',
+            contractStartDateLabel: 'Date de début du contrat',
+            endDateLabel: 'Date de fin',
+            notesLabel: 'Notes',
+            submitCreate: 'Créer le contrat',
+        },
+        contractsCreate: {
+            headTitle: 'Ajouter un contrat',
+            title: 'Ajouter un contrat',
+            description:
+                'Lier un client, un service et une règle de récurrence',
+        },
+        contractsEdit: {
+            editHeadTitlePrefix: 'Modifier ',
+            terminalNoticePrefix: 'Ce contrat est dans un état final (',
+            terminalNoticeEnded: 'terminé',
+            terminalNoticeCancelled: 'annulé',
+            terminalNoticeSuffix:
+                ') : les informations ci-dessous sont conservées à titre historique.',
+        },
+        contractTransitionActions: {
+            pauseLabel: 'Mettre en pause',
+            resumeLabel: 'Reprendre',
+            endLabel: 'Terminer',
+            cancelLabel: 'Annuler',
+            pauseTitlePrefix: 'Mettre en pause ',
+            resumeTitlePrefix: 'Reprendre ',
+            endTitlePrefix: 'Terminer ',
+            cancelTitlePrefix: 'Annuler ',
+            pauseDescription:
+                'Ce contrat cessera de générer de nouvelles missions tant qu’il est en pause. Il peut être repris à tout moment.',
+            resumeDescription: 'Ce contrat redevient actif dès maintenant.',
+            endDescription:
+                'Fin normale et planifiée du contrat. Ce statut est définitif : il ne peut pas être réactivé, un nouveau contrat doit être créé si la relation reprend.',
+            cancelDescription:
+                'Résiliation anticipée et non planifiée du contrat. Ce statut est définitif : il ne peut pas être réactivé, un nouveau contrat doit être créé si la relation reprend.',
+        },
+        checklistsIndex: {
+            headTitle: 'Checklists',
+            title: 'Checklists',
+            description:
+                'Checklists de contrôle réutilisables pour vos missions',
+            addChecklist: 'Ajouter une checklist',
+            colName: 'Nom',
+            colAssociatedService: 'Service associé',
+            colItems: 'Éléments',
+            generic: 'Générique',
+            itemSuffix: 'élément(s)',
+            noChecklistsYet: 'Aucune checklist pour le moment.',
+            checklistCountSingular: 'checklist',
+            checklistCountPlural: 'checklists',
+            tabActive: 'Actives',
+            tabInactive: 'Inactives',
+            tabAll: 'Toutes',
+        },
+        checklistsForm: {
+            generalInfoTitle: 'Informations générales',
+            nameLabel: 'Nom',
+            associatedServiceLabel: 'Service associé',
+            genericPlaceholder:
+                'Checklist générique, applicable à tout service',
+            controlItemsTitle: 'Éléments de contrôle',
+            itemPlaceholderPrefix: 'Élément ',
+            moveUp: 'Monter',
+            moveDown: 'Descendre',
+            remove: 'Retirer',
+            addItem: 'Ajouter un élément',
+            submitCreate: 'Créer la checklist',
+        },
+        checklistsCreate: {
+            headTitle: 'Ajouter une checklist',
+            title: 'Ajouter une checklist',
+            description:
+                'Créer une checklist de contrôle réutilisable pour vos missions',
+        },
+        checklistsEdit: {
+            editDescription: 'Modifier cette checklist',
+            editNotice:
+                'Modifier ces éléments n’affecte jamais les rapports déjà soumis : ils conservent une copie figée de la checklist telle qu’elle était au moment de l’envoi.',
+        },
+        checklistRowActions: {
+            editTooltip: 'Modifier cette checklist',
+            deactivateLabel: 'Désactiver',
+            reactivateLabel: 'Réactiver',
+            deactivateTooltip: 'Désactiver cette checklist',
+            reactivateTooltip: 'Réactiver cette checklist',
+            deactivateTitlePrefix: 'Désactiver ',
+            reactivateTitlePrefix: 'Réactiver ',
+            deactivateDescription:
+                'Cette checklist ne peut plus être sélectionnée pour un nouveau rapport. Les rapports déjà soumis avec elle restent entièrement consultables.',
+            reactivateDescription:
+                'Cette checklist redevient sélectionnable pour un nouveau rapport.',
+        },
     },
     en: {
         common: {
@@ -1340,6 +1953,9 @@ export const appTranslations: Record<LandingLanguage, AppStrings> = {
             dark: 'Dark',
             system: 'System',
             send: 'Send',
+            questionSuffix: '?',
+            optional: 'optional',
+            name: 'Name',
         },
         organization: {
             heading: 'Organization',
@@ -1989,6 +2605,320 @@ export const appTranslations: Record<LandingLanguage, AppStrings> = {
             Security: 'Security',
             Services: 'Services',
             'Team members': 'Team members',
+        },
+        customerStatus: {
+            active: 'Active',
+            archived: 'Archived',
+        },
+        customerPortalStatus: {
+            notInvited: 'Not invited',
+            invited: 'Invitation sent',
+            active: 'Account active',
+        },
+        activeInactiveStatus: {
+            active: 'Active',
+            inactive: 'Inactive',
+        },
+        customersIndex: {
+            headTitle: 'Customers',
+            title: 'Customers',
+            description: "Your organization's customers",
+            addCustomer: 'Add a customer',
+            joinRequestWaitingSingular: 'client request waiting',
+            joinRequestWaitingPlural: 'client requests waiting',
+            accept: 'Accept',
+            decline: 'Decline',
+            searchPlaceholder: 'Name, email, phone, number...',
+            colCustomer: 'Customer',
+            colNo: 'No.',
+            colPhone: 'Phone',
+            colEmail: 'Email',
+            colCreatedOn: 'Created on',
+            noCustomerMatch: 'No customer matches your search.',
+            noCustomersYet: 'No customers yet.',
+            customerCountSingular: 'customer',
+            customerCountPlural: 'customers',
+            tabActive: 'Active',
+            tabArchived: 'Archived',
+            tabAll: 'All',
+        },
+        customersForm: {
+            nameLabel: 'Name',
+            emailLabel: 'Email',
+            emailInviteNotice:
+                'If provided, the customer automatically receives an email invitation to set up their own client portal account.',
+            phoneLabel: 'Phone',
+            addressLabel: 'Address',
+            notesLabel: 'Internal notes',
+            photoConsentLabel:
+                'I authorize before/after photos of cleaned areas to be taken, to verify the work performed.',
+            duplicateWarningTitle: 'Potential duplicate customer',
+            duplicateWarningBodyCreate:
+                'An existing customer shares the same email or phone number:',
+            duplicateWarningBodyEdit:
+                'Another existing customer shares the same email or phone number:',
+            createAnyway: 'Create anyway',
+            saveAnyway: 'Save anyway',
+        },
+        customersCreate: {
+            headTitle: 'Add a customer',
+            title: 'Add a customer',
+            description: 'Save the information for a new customer',
+            submit: 'Create customer',
+        },
+        customersEdit: {
+            editHeadTitlePrefix: 'Edit ',
+            customerNumberPrefix: 'Customer ',
+            portalAccessLabel: 'Client portal access',
+            portalActiveNotice:
+                'This customer can sign in at /login with their email to track their own jobs, contracts and invoices.',
+            portalInvitedNotice:
+                'An invitation email was sent. The customer can use it to set their own password and sign in.',
+            portalNotInvitedWithEmail: 'No invitation has been sent yet.',
+            portalNotInvitedNoEmail:
+                'Add an email address to invite this customer to the client portal.',
+            resendInvitation: 'Resend invitation',
+            sendInvitation: 'Send invitation',
+        },
+        customerRowActions: {
+            editTooltip: 'Edit this customer',
+            archiveLabel: 'Archive',
+            restoreLabel: 'Restore',
+            archiveTooltip: 'Archive this customer',
+            restoreTooltip: 'Restore this customer',
+            archiveTitlePrefix: 'Archive ',
+            restoreTitlePrefix: 'Restore ',
+            archiveDescription:
+                'This customer will be moved to archived customers. You can restore it at any time — no data is lost.',
+            restoreDescription:
+                'This customer will become active again and visible in the main list.',
+        },
+        servicesIndex: {
+            headTitle: 'Services',
+            title: 'Services',
+            description: "Your organization's service catalog",
+            addService: 'Add a service',
+            searchPlaceholder: 'Service name...',
+            colName: 'Name',
+            colDuration: 'Duration',
+            colPrice: 'Price',
+            colTax: 'Tax',
+            notSet: 'Not set',
+            minutesSuffix: 'min',
+            noServiceMatch: 'No service matches your search.',
+            noServicesYet: 'No services yet.',
+            serviceCountSingular: 'service',
+            serviceCountPlural: 'services',
+            tabActive: 'Active',
+            tabInactive: 'Inactive',
+            tabAll: 'All',
+        },
+        servicesForm: {
+            nameLabel: 'Name',
+            descriptionLabel: 'Description',
+            iconLabel: 'Icon',
+            referencePriceLabel: 'Reference price',
+            referencePricePlaceholder: 'Set later, per request',
+            currencyLabel: 'Currency',
+            priceNeverShownNotice:
+                'Never shown to customers. The team sets the real, final price on each request.',
+            taxRateLabel: 'Tax rate (%)',
+            estimatedDurationLabel: 'Estimated duration (minutes)',
+            whoCanSeeTitle: 'Who can see this service?',
+            allCustomersLabel: 'All customers',
+            allCustomersDescription:
+                'Every customer can see and request this service.',
+            specificCustomersLabel: 'Specific customers',
+            specificCustomersDescription:
+                'Only the customers you pick below can see this service.',
+            customersLabel: 'Customers',
+            noCustomersYet: 'No customers yet — add one first.',
+        },
+        servicesCreate: {
+            headTitle: 'Add a service',
+            title: 'Add a service',
+            description: 'Add a service to your catalog',
+            quickAddTitle: 'Quick add',
+            quickAddNotice:
+                'Tap a common cleaning/washing service to fill the form below — nothing is saved until you submit.',
+            activeAsCreatedLabel: "Active as soon as it's created",
+            submit: 'Create service',
+        },
+        servicesEdit: {
+            editDescription: 'Edit this service',
+            statusManagedNotice:
+                'The active/inactive status is managed from the services list. Editing this information never affects contracts already created with this service.',
+        },
+        serviceRowActions: {
+            editTooltip: 'Edit this service',
+            deactivateLabel: 'Deactivate',
+            reactivateLabel: 'Reactivate',
+            deactivateTooltip: 'Deactivate this service',
+            reactivateTooltip: 'Reactivate this service',
+            deactivateTitlePrefix: 'Deactivate ',
+            reactivateTitlePrefix: 'Reactivate ',
+            deactivateDescription:
+                "This service will no longer appear in new bookings and can't be assigned to a new contract. Existing contracts that use it are not affected.",
+            reactivateDescription:
+                'This service will become selectable for a new contract again.',
+        },
+        contractFrequency: {
+            once: 'One time',
+            daily: 'Daily',
+            weekly: 'Weekly',
+            monthly: 'Monthly',
+        },
+        contractsIndex: {
+            headTitle: 'Contracts',
+            title: 'Contracts',
+            description: "Your organization's contracts and recurrences",
+            addContract: 'Add a contract',
+            colCustomer: 'Customer',
+            colService: 'Service',
+            colTitle: 'Title',
+            colPrice: 'Price',
+            colFrequency: 'Frequency',
+            colStart: 'Start',
+            colEnd: 'End',
+            noContractsYet: 'No contracts yet.',
+            contractCountSingular: 'contract',
+            contractCountPlural: 'contracts',
+            tabAll: 'All',
+            tabActive: 'Active',
+            tabPaused: 'Paused',
+            tabEnded: 'Ended',
+            tabCancelled: 'Cancelled',
+            customerPlaceholder: 'Customer',
+            allCustomers: 'All customers',
+            servicePlaceholder: 'Service',
+            allServices: 'All services',
+            frequencyPlaceholder: 'Frequency',
+            allFrequencies: 'All frequencies',
+            editTooltip: 'Edit this contract',
+        },
+        contractsForm: {
+            customerAndServiceTitle: 'Customer and service',
+            customerLabel: 'Customer',
+            selectCustomerPlaceholder: 'Select a customer',
+            serviceLabel: 'Service',
+            selectServicePlaceholder: 'Select an active service',
+            titleLabel: 'Title',
+            pricingTitle: 'Contract pricing',
+            priceLabel: 'Price',
+            taxRateLabel: 'Tax rate (%)',
+            currencyLabel: 'Currency',
+            pricingHintCreate:
+                'Pre-filled from the selected service — freely editable. Once the contract is created, these values are never recalculated from the catalog again. If you change the currency, the price is never converted automatically.',
+            recurrenceTitle: 'Recurrence',
+            frequencyLabel: 'Frequency',
+            jobDateLabel: 'Job date',
+            intervalLabel: 'Interval',
+            intervalUnitDays: 'days',
+            intervalUnitWeeks: 'weeks',
+            intervalUnitMonths: 'months',
+            daysOfWeekLabel: 'Days of the week',
+            weekdayMon: 'Mon',
+            weekdayTue: 'Tue',
+            weekdayWed: 'Wed',
+            weekdayThu: 'Thu',
+            weekdayFri: 'Fri',
+            weekdaySat: 'Sat',
+            weekdaySun: 'Sun',
+            dayOfMonthLabel: 'Day of the month',
+            dayOfMonthHint:
+                "If the month doesn't have this day, the job will be generated on the last available day of the month.",
+            startTimeLabel: 'Start time',
+            ruleStartDateLabel: 'Rule start date',
+            ruleEndDateLabel: 'Rule end date',
+            datesAndNotesTitle: 'Contract dates and notes',
+            contractStartDateLabel: 'Contract start date',
+            endDateLabel: 'End date',
+            notesLabel: 'Notes',
+            submitCreate: 'Create contract',
+        },
+        contractsCreate: {
+            headTitle: 'Add a contract',
+            title: 'Add a contract',
+            description: 'Link a customer, a service, and a recurrence rule',
+        },
+        contractsEdit: {
+            editHeadTitlePrefix: 'Edit ',
+            terminalNoticePrefix: 'This contract is in a terminal state (',
+            terminalNoticeEnded: 'ended',
+            terminalNoticeCancelled: 'cancelled',
+            terminalNoticeSuffix:
+                '): the information below is kept for historical reference.',
+        },
+        contractTransitionActions: {
+            pauseLabel: 'Pause',
+            resumeLabel: 'Resume',
+            endLabel: 'End',
+            cancelLabel: 'Cancel',
+            pauseTitlePrefix: 'Pause ',
+            resumeTitlePrefix: 'Resume ',
+            endTitlePrefix: 'End ',
+            cancelTitlePrefix: 'Cancel ',
+            pauseDescription:
+                'This contract will stop generating new jobs while paused. It can be resumed at any time.',
+            resumeDescription:
+                'This contract becomes active again starting now.',
+            endDescription:
+                'Normal, planned end of the contract. This status is final: it cannot be reactivated, a new contract must be created if the relationship resumes.',
+            cancelDescription:
+                'Early, unplanned termination of the contract. This status is final: it cannot be reactivated, a new contract must be created if the relationship resumes.',
+        },
+        checklistsIndex: {
+            headTitle: 'Checklists',
+            title: 'Checklists',
+            description: 'Reusable control checklists for your jobs',
+            addChecklist: 'Add a checklist',
+            colName: 'Name',
+            colAssociatedService: 'Associated service',
+            colItems: 'Items',
+            generic: 'Generic',
+            itemSuffix: 'item(s)',
+            noChecklistsYet: 'No checklists yet.',
+            checklistCountSingular: 'checklist',
+            checklistCountPlural: 'checklists',
+            tabActive: 'Active',
+            tabInactive: 'Inactive',
+            tabAll: 'All',
+        },
+        checklistsForm: {
+            generalInfoTitle: 'General information',
+            nameLabel: 'Name',
+            associatedServiceLabel: 'Associated service',
+            genericPlaceholder: 'Generic checklist, applicable to any service',
+            controlItemsTitle: 'Control items',
+            itemPlaceholderPrefix: 'Item ',
+            moveUp: 'Move up',
+            moveDown: 'Move down',
+            remove: 'Remove',
+            addItem: 'Add an item',
+            submitCreate: 'Create checklist',
+        },
+        checklistsCreate: {
+            headTitle: 'Add a checklist',
+            title: 'Add a checklist',
+            description: 'Create a reusable control checklist for your jobs',
+        },
+        checklistsEdit: {
+            editDescription: 'Edit this checklist',
+            editNotice:
+                'Editing these items never affects reports already submitted: they keep a frozen copy of the checklist as it was at submission time.',
+        },
+        checklistRowActions: {
+            editTooltip: 'Edit this checklist',
+            deactivateLabel: 'Deactivate',
+            reactivateLabel: 'Reactivate',
+            deactivateTooltip: 'Deactivate this checklist',
+            reactivateTooltip: 'Reactivate this checklist',
+            deactivateTitlePrefix: 'Deactivate ',
+            reactivateTitlePrefix: 'Reactivate ',
+            deactivateDescription:
+                'This checklist can no longer be selected for a new report. Reports already submitted using it remain fully viewable.',
+            reactivateDescription:
+                'This checklist becomes selectable again for a new report.',
         },
     },
 };

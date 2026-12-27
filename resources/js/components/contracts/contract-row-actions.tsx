@@ -7,10 +7,13 @@ import {
     TooltipContent,
     TooltipTrigger,
 } from '@/components/ui/tooltip';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { edit } from '@/routes/contracts';
 import type { Contract } from '@/types';
 
 export function ContractRowActions({ contract }: { contract: Contract }) {
+    const { strings } = useAppLanguage();
+
     return (
         <div className="flex flex-wrap items-center justify-end gap-2">
             <ContractTransitionActions contract={contract} />
@@ -21,11 +24,15 @@ export function ContractRowActions({ contract }: { contract: Contract }) {
                         <Button variant="ghost" size="icon" asChild>
                             <Link href={edit(contract.id)}>
                                 <Pencil />
-                                <span className="sr-only">Edit</span>
+                                <span className="sr-only">
+                                    {strings.common.edit}
+                                </span>
                             </Link>
                         </Button>
                     </TooltipTrigger>
-                    <TooltipContent>Edit this contract</TooltipContent>
+                    <TooltipContent>
+                        {strings.contractsIndex.editTooltip}
+                    </TooltipContent>
                 </Tooltip>
             )}
         </div>

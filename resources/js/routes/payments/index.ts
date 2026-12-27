@@ -1,87 +1,94 @@
-import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition } from './../../wayfinder'
+import {
+    queryParams,
+    type RouteQueryOptions,
+    type RouteDefinition,
+    type RouteFormDefinition,
+} from './../../wayfinder';
 /**
-* @see \App\Http\Controllers\PaymentController::index
-* @see app/Http/Controllers/PaymentController.php:20
-* @route '/payments'
-*/
+ * @see \App\Http\Controllers\PaymentController::index
+ * @see app/Http/Controllers/PaymentController.php:20
+ * @route '/payments'
+ */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: index.url(options),
     method: 'get',
-})
+});
 
 index.definition = {
-    methods: ["get","head"],
+    methods: ['get', 'head'],
     url: '/payments',
-} satisfies RouteDefinition<["get","head"]>
+} satisfies RouteDefinition<['get', 'head']>;
 
 /**
-* @see \App\Http\Controllers\PaymentController::index
-* @see app/Http/Controllers/PaymentController.php:20
-* @route '/payments'
-*/
+ * @see \App\Http\Controllers\PaymentController::index
+ * @see app/Http/Controllers/PaymentController.php:20
+ * @route '/payments'
+ */
 index.url = (options?: RouteQueryOptions) => {
-    return index.definition.url + queryParams(options)
-}
+    return index.definition.url + queryParams(options);
+};
 
 /**
-* @see \App\Http\Controllers\PaymentController::index
-* @see app/Http/Controllers/PaymentController.php:20
-* @route '/payments'
-*/
+ * @see \App\Http\Controllers\PaymentController::index
+ * @see app/Http/Controllers/PaymentController.php:20
+ * @route '/payments'
+ */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: index.url(options),
     method: 'get',
-})
+});
 
 /**
-* @see \App\Http\Controllers\PaymentController::index
-* @see app/Http/Controllers/PaymentController.php:20
-* @route '/payments'
-*/
+ * @see \App\Http\Controllers\PaymentController::index
+ * @see app/Http/Controllers/PaymentController.php:20
+ * @route '/payments'
+ */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: index.url(options),
     method: 'head',
-})
+});
 
 /**
-* @see \App\Http\Controllers\PaymentController::index
-* @see app/Http/Controllers/PaymentController.php:20
-* @route '/payments'
-*/
-const indexForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+ * @see \App\Http\Controllers\PaymentController::index
+ * @see app/Http/Controllers/PaymentController.php:20
+ * @route '/payments'
+ */
+const indexForm = (
+    options?: RouteQueryOptions,
+): RouteFormDefinition<'get'> => ({
     action: index.url(options),
     method: 'get',
-})
+});
 
 /**
-* @see \App\Http\Controllers\PaymentController::index
-* @see app/Http/Controllers/PaymentController.php:20
-* @route '/payments'
-*/
+ * @see \App\Http\Controllers\PaymentController::index
+ * @see app/Http/Controllers/PaymentController.php:20
+ * @route '/payments'
+ */
 indexForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: index.url(options),
     method: 'get',
-})
+});
 
 /**
-* @see \App\Http\Controllers\PaymentController::index
-* @see app/Http/Controllers/PaymentController.php:20
-* @route '/payments'
-*/
+ * @see \App\Http\Controllers\PaymentController::index
+ * @see app/Http/Controllers/PaymentController.php:20
+ * @route '/payments'
+ */
 indexForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: index.url({
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'HEAD',
             ...(options?.query ?? options?.mergeQuery ?? {}),
-        }
+        },
     }),
     method: 'get',
-})
+});
 
-index.form = indexForm
+index.form = indexForm;
 
 const payments = {
     index: Object.assign(index, index),
-}
+};
 
-export default payments
+export default payments;

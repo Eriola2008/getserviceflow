@@ -9,6 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import { Textarea } from '@/components/ui/textarea';
+import { useAppLanguage } from '@/lib/app-i18n';
 import {
     SERVICE_ICON_OPTIONS,
     SERVICE_TEMPLATES,
@@ -24,6 +25,9 @@ type Props = {
 };
 
 export default function ServicesCreate({ defaultCurrency, customers }: Props) {
+    const { strings } = useAppLanguage();
+    const t = strings.servicesCreate;
+    const f = strings.servicesForm;
     const form = useForm<{
         name: string;
         description: string;
@@ -75,22 +79,18 @@ export default function ServicesCreate({ defaultCurrency, customers }: Props) {
 
     return (
         <>
-            <Head title="Add a service" />
+            <Head title={t.headTitle} />
 
             <div className="space-y-6">
-                <Heading
-                    title="Add a service"
-                    description="Add a service to your catalog"
-                />
+                <Heading title={t.title} description={t.description} />
 
                 <Card className="max-w-xl">
                     <CardHeader>
-                        <CardTitle>Quick add</CardTitle>
+                        <CardTitle>{t.quickAddTitle}</CardTitle>
                     </CardHeader>
                     <CardContent>
                         <p className="mb-3 text-sm text-muted-foreground">
-                            Tap a common cleaning/washing service to fill the
-                            form below — nothing is saved until you submit.
+                            {t.quickAddNotice}
                         </p>
                         <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
                             {SERVICE_TEMPLATES.map((template) => {
@@ -124,7 +124,7 @@ export default function ServicesCreate({ defaultCurrency, customers }: Props) {
                             className="space-y-6"
                         >
                             <div className="grid gap-2">
-                                <Label htmlFor="name">Name</Label>
+                                <Label htmlFor="name">{f.nameLabel}</Label>
                                 <Input
                                     id="name"
                                     required
@@ -139,9 +139,9 @@ export default function ServicesCreate({ defaultCurrency, customers }: Props) {
 
                             <div className="grid gap-2">
                                 <Label htmlFor="description">
-                                    Description{' '}
+                                    {f.descriptionLabel}{' '}
                                     <span className="text-muted-foreground">
-                                        (optional)
+                                        ({strings.common.optional})
                                     </span>
                                 </Label>
                                 <Textarea
@@ -158,7 +158,7 @@ export default function ServicesCreate({ defaultCurrency, customers }: Props) {
                             </div>
 
                             <div className="grid gap-2">
-                                <Label>Icon</Label>
+                                <Label>{f.iconLabel}</Label>
                                 <div className="grid grid-cols-6 gap-2 sm:grid-cols-8">
                                     {SERVICE_ICON_OPTIONS.map((option) => {
                                         const Icon = serviceIcon(option.key);
@@ -192,9 +192,9 @@ export default function ServicesCreate({ defaultCurrency, customers }: Props) {
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="grid gap-2">
                                     <Label htmlFor="default_price">
-                                        Reference price{' '}
+                                        {f.referencePriceLabel}{' '}
                                         <span className="text-muted-foreground">
-                                            (optional)
+                                            ({strings.common.optional})
                                         </span>
                                     </Label>
                                     <Input
@@ -202,7 +202,9 @@ export default function ServicesCreate({ defaultCurrency, customers }: Props) {
                                         type="number"
                                         step="0.01"
                                         min="0"
-                                        placeholder="Set later, per request"
+                                        placeholder={
+                                            f.referencePricePlaceholder
+                                        }
                                         value={form.data.default_price}
                                         onChange={(event) =>
                                             form.setData(
@@ -217,7 +219,9 @@ export default function ServicesCreate({ defaultCurrency, customers }: Props) {
                                 </div>
 
                                 <div className="grid gap-2">
-                                    <Label htmlFor="currency">Currency</Label>
+                                    <Label htmlFor="currency">
+                                        {f.currencyLabel}
+                                    </Label>
                                     <Input
                                         id="currency"
                                         required
@@ -237,16 +241,15 @@ export default function ServicesCreate({ defaultCurrency, customers }: Props) {
                                 </div>
                             </div>
                             <p className="-mt-3 text-xs text-muted-foreground">
-                                Never shown to customers. The team sets the
-                                real, final price on each request.
+                                {f.priceNeverShownNotice}
                             </p>
 
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="grid gap-2">
                                     <Label htmlFor="default_tax_rate">
-                                        Tax rate (%){' '}
+                                        {f.taxRateLabel}{' '}
                                         <span className="text-muted-foreground">
-                                            (optional)
+                                            ({strings.common.optional})
                                         </span>
                                     </Label>
                                     <Input
@@ -270,7 +273,7 @@ export default function ServicesCreate({ defaultCurrency, customers }: Props) {
 
                                 <div className="grid gap-2">
                                     <Label htmlFor="estimated_duration_minutes">
-                                        Estimated duration (minutes)
+                                        {f.estimatedDurationLabel}
                                     </Label>
                                     <Input
                                         id="estimated_duration_minutes"
@@ -309,7 +312,7 @@ export default function ServicesCreate({ defaultCurrency, customers }: Props) {
                                     }
                                 />
                                 <Label htmlFor="is_active">
-                                    Active as soon as it's created
+                                    {t.activeAsCreatedLabel}
                                 </Label>
                             </div>
                         </form>
@@ -318,7 +321,7 @@ export default function ServicesCreate({ defaultCurrency, customers }: Props) {
 
                 <Card className="max-w-xl">
                     <CardHeader>
-                        <CardTitle>Who can see this service?</CardTitle>
+                        <CardTitle>{f.whoCanSeeTitle}</CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-4">
                         <div className="grid gap-2">
@@ -334,11 +337,10 @@ export default function ServicesCreate({ defaultCurrency, customers }: Props) {
                                 />
                                 <span>
                                     <span className="block font-medium">
-                                        All customers
+                                        {f.allCustomersLabel}
                                     </span>
                                     <span className="block text-sm text-muted-foreground">
-                                        Every customer can see and request this
-                                        service.
+                                        {f.allCustomersDescription}
                                     </span>
                                 </span>
                             </label>
@@ -356,11 +358,10 @@ export default function ServicesCreate({ defaultCurrency, customers }: Props) {
                                 />
                                 <span>
                                     <span className="block font-medium">
-                                        Specific customers
+                                        {f.specificCustomersLabel}
                                     </span>
                                     <span className="block text-sm text-muted-foreground">
-                                        Only the customers you pick below can
-                                        see this service.
+                                        {f.specificCustomersDescription}
                                     </span>
                                 </span>
                             </label>
@@ -369,10 +370,10 @@ export default function ServicesCreate({ defaultCurrency, customers }: Props) {
 
                         {form.data.visibility === 'specific' && (
                             <div className="grid gap-2">
-                                <Label>Customers</Label>
+                                <Label>{f.customersLabel}</Label>
                                 {customers.length === 0 ? (
                                     <p className="text-sm text-muted-foreground">
-                                        No customers yet — add one first.
+                                        {f.noCustomersYet}
                                     </p>
                                 ) : (
                                     <div className="max-h-64 space-y-1 overflow-y-auto rounded-lg border p-2">
@@ -411,10 +412,10 @@ export default function ServicesCreate({ defaultCurrency, customers }: Props) {
                         onClick={submit}
                     >
                         {form.processing && <Spinner />}
-                        Create service
+                        {t.submit}
                     </Button>
                     <Button variant="ghost" type="button" asChild>
-                        <Link href={index()}>Cancel</Link>
+                        <Link href={index()}>{strings.common.cancel}</Link>
                     </Button>
                 </div>
             </div>

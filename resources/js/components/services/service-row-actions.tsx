@@ -18,10 +18,13 @@ import {
     TooltipContent,
     TooltipTrigger,
 } from '@/components/ui/tooltip';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { edit } from '@/routes/services';
 import type { Service } from '@/types';
 
 export function ServiceRowActions({ service }: { service: Service }) {
+    const { strings } = useAppLanguage();
+    const t = strings.serviceRowActions;
     const [confirmToggle, setConfirmToggle] = useState(false);
     const [togglingStatus, setTogglingStatus] = useState(false);
 
@@ -57,11 +60,13 @@ export function ServiceRowActions({ service }: { service: Service }) {
                         <Button variant="ghost" size="icon" asChild>
                             <Link href={edit(service.id)}>
                                 <Pencil />
-                                <span className="sr-only">Edit</span>
+                                <span className="sr-only">
+                                    {strings.common.edit}
+                                </span>
                             </Link>
                         </Button>
                     </TooltipTrigger>
-                    <TooltipContent>Edit this service</TooltipContent>
+                    <TooltipContent>{t.editTooltip}</TooltipContent>
                 </Tooltip>
             )}
 
@@ -79,15 +84,15 @@ export function ServiceRowActions({ service }: { service: Service }) {
                                 {service.is_active ? <Ban /> : <CheckCircle2 />}
                                 <span className="sr-only">
                                     {service.is_active
-                                        ? 'Deactivate'
-                                        : 'Reactivate'}
+                                        ? t.deactivateLabel
+                                        : t.reactivateLabel}
                                 </span>
                             </Button>
                         </TooltipTrigger>
                         <TooltipContent>
                             {service.is_active
-                                ? 'Deactivate this service'
-                                : 'Reactivate this service'}
+                                ? t.deactivateTooltip
+                                : t.reactivateTooltip}
                         </TooltipContent>
                     </Tooltip>
 
@@ -99,19 +104,19 @@ export function ServiceRowActions({ service }: { service: Service }) {
                             <DialogHeader>
                                 <DialogTitle>
                                     {service.is_active
-                                        ? `Deactivate ${service.name}?`
-                                        : `Reactivate ${service.name}?`}
+                                        ? `${t.deactivateTitlePrefix}${service.name}${strings.common.questionSuffix}`
+                                        : `${t.reactivateTitlePrefix}${service.name}${strings.common.questionSuffix}`}
                                 </DialogTitle>
                                 <DialogDescription>
                                     {service.is_active
-                                        ? "This service will no longer appear in new bookings and can't be assigned to a new contract. Existing contracts that use it are not affected."
-                                        : 'This service will become selectable for a new contract again.'}
+                                        ? t.deactivateDescription
+                                        : t.reactivateDescription}
                                 </DialogDescription>
                             </DialogHeader>
                             <DialogFooter className="gap-2">
                                 <DialogClose asChild>
                                     <Button variant="secondary" type="button">
-                                        Back
+                                        {strings.common.back}
                                     </Button>
                                 </DialogClose>
                                 <Button
@@ -126,8 +131,8 @@ export function ServiceRowActions({ service }: { service: Service }) {
                                 >
                                     {togglingStatus && <Spinner />}
                                     {service.is_active
-                                        ? 'Deactivate'
-                                        : 'Reactivate'}
+                                        ? t.deactivateLabel
+                                        : t.reactivateLabel}
                                 </Button>
                             </DialogFooter>
                         </DialogContent>

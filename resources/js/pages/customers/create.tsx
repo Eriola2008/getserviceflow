@@ -11,6 +11,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import { Textarea } from '@/components/ui/textarea';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { index } from '@/routes/customers';
 import type { CustomerDuplicateMatch } from '@/types';
 
@@ -19,6 +20,9 @@ type Props = {
 };
 
 export default function CustomersCreate({ duplicateWarning }: Props) {
+    const { strings } = useAppLanguage();
+    const t = strings.customersCreate;
+    const f = strings.customersForm;
     const form = useForm({
         name: '',
         email: '',
@@ -38,13 +42,10 @@ export default function CustomersCreate({ duplicateWarning }: Props) {
 
     return (
         <>
-            <Head title="Add a customer" />
+            <Head title={t.headTitle} />
 
             <div className="space-y-6">
-                <Heading
-                    title="Add a customer"
-                    description="Save the information for a new customer"
-                />
+                <Heading title={t.title} description={t.description} />
 
                 <Card className="max-w-xl">
                     <CardContent>
@@ -56,7 +57,7 @@ export default function CustomersCreate({ duplicateWarning }: Props) {
                             className="space-y-6"
                         >
                             <div className="grid gap-2">
-                                <Label htmlFor="name">Name</Label>
+                                <Label htmlFor="name">{f.nameLabel}</Label>
                                 <Input
                                     id="name"
                                     required
@@ -71,9 +72,9 @@ export default function CustomersCreate({ duplicateWarning }: Props) {
 
                             <div className="grid gap-2">
                                 <Label htmlFor="email">
-                                    Email{' '}
+                                    {f.emailLabel}{' '}
                                     <span className="text-muted-foreground">
-                                        (optional)
+                                        ({strings.common.optional})
                                     </span>
                                 </Label>
                                 <Input
@@ -89,17 +90,15 @@ export default function CustomersCreate({ duplicateWarning }: Props) {
                                 />
                                 <InputError message={form.errors.email} />
                                 <p className="text-sm text-muted-foreground">
-                                    If provided, the customer automatically
-                                    receives an email invitation to set up their
-                                    own client portal account.
+                                    {f.emailInviteNotice}
                                 </p>
                             </div>
 
                             <div className="grid gap-2">
                                 <Label htmlFor="phone">
-                                    Phone{' '}
+                                    {f.phoneLabel}{' '}
                                     <span className="text-muted-foreground">
-                                        (optional)
+                                        ({strings.common.optional})
                                     </span>
                                 </Label>
                                 <Input
@@ -117,9 +116,9 @@ export default function CustomersCreate({ duplicateWarning }: Props) {
 
                             <div className="grid gap-2">
                                 <Label htmlFor="address">
-                                    Address{' '}
+                                    {f.addressLabel}{' '}
                                     <span className="text-muted-foreground">
-                                        (optional)
+                                        ({strings.common.optional})
                                     </span>
                                 </Label>
                                 <Input
@@ -137,9 +136,9 @@ export default function CustomersCreate({ duplicateWarning }: Props) {
 
                             <div className="grid gap-2">
                                 <Label htmlFor="notes">
-                                    Internal notes{' '}
+                                    {f.notesLabel}{' '}
                                     <span className="text-muted-foreground">
-                                        (optional)
+                                        ({strings.common.optional})
                                     </span>
                                 </Label>
                                 <Textarea
@@ -170,9 +169,7 @@ export default function CustomersCreate({ duplicateWarning }: Props) {
                                     htmlFor="photo_consent"
                                     className="font-normal text-muted-foreground"
                                 >
-                                    I authorize before/after photos of cleaned
-                                    areas to be taken, to verify the work
-                                    performed.
+                                    {f.photoConsentLabel}
                                 </Label>
                             </div>
 
@@ -181,12 +178,11 @@ export default function CustomersCreate({ duplicateWarning }: Props) {
                                     <Alert className="border-warning/40 bg-warning/5">
                                         <TriangleAlert className="text-warning" />
                                         <AlertTitle>
-                                            Potential duplicate customer
+                                            {f.duplicateWarningTitle}
                                         </AlertTitle>
                                         <AlertDescription>
                                             <p>
-                                                An existing customer shares the
-                                                same email or phone number:
+                                                {f.duplicateWarningBodyCreate}
                                             </p>
                                             <ul className="list-inside list-disc">
                                                 {duplicateWarning.matches.map(
@@ -209,7 +205,7 @@ export default function CustomersCreate({ duplicateWarning }: Props) {
                                                 disabled={form.processing}
                                                 onClick={() => submit(true)}
                                             >
-                                                Create anyway
+                                                {f.createAnyway}
                                             </Button>
                                         </AlertDescription>
                                     </Alert>
@@ -221,10 +217,12 @@ export default function CustomersCreate({ duplicateWarning }: Props) {
                                     disabled={form.processing}
                                 >
                                     {form.processing && <Spinner />}
-                                    Create customer
+                                    {t.submit}
                                 </Button>
                                 <Button variant="ghost" type="button" asChild>
-                                    <Link href={index()}>Cancel</Link>
+                                    <Link href={index()}>
+                                        {strings.common.cancel}
+                                    </Link>
                                 </Button>
                             </div>
                         </form>

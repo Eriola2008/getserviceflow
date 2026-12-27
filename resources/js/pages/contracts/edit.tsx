@@ -18,22 +18,13 @@ import {
 } from '@/components/ui/select';
 import { Spinner } from '@/components/ui/spinner';
 import { Textarea } from '@/components/ui/textarea';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { index } from '@/routes/contracts';
 import type { Contract, ContractFrequencyValue, RecurrenceRule } from '@/types';
 
 type Props = {
     contract: Contract;
 };
-
-const WEEKDAYS: { value: number; label: string }[] = [
-    { value: 1, label: 'Mon' },
-    { value: 2, label: 'Tue' },
-    { value: 3, label: 'Wed' },
-    { value: 4, label: 'Thu' },
-    { value: 5, label: 'Fri' },
-    { value: 6, label: 'Sat' },
-    { value: 7, label: 'Sun' },
-];
 
 function defaultRuleFor(frequency: ContractFrequencyValue): RecurrenceRule {
     switch (frequency) {
@@ -53,6 +44,18 @@ function toDateInputValue(value: string | null): string {
 }
 
 export default function ContractsEdit({ contract }: Props) {
+    const { strings } = useAppLanguage();
+    const t = strings.contractsEdit;
+    const f = strings.contractsForm;
+    const WEEKDAYS: { value: number; label: string }[] = [
+        { value: 1, label: f.weekdayMon },
+        { value: 2, label: f.weekdayTue },
+        { value: 3, label: f.weekdayWed },
+        { value: 4, label: f.weekdayThu },
+        { value: 5, label: f.weekdayFri },
+        { value: 6, label: f.weekdaySat },
+        { value: 7, label: f.weekdaySun },
+    ];
     const schedule = contract.active_schedule;
 
     const form = useForm<{
@@ -123,7 +126,7 @@ export default function ContractsEdit({ contract }: Props) {
 
     return (
         <>
-            <Head title={`Edit ${contract.title}`} />
+            <Head title={`${t.editHeadTitlePrefix}${contract.title}`} />
 
             <div className="space-y-6">
                 <div className="flex flex-wrap items-center gap-3">
@@ -138,9 +141,11 @@ export default function ContractsEdit({ contract }: Props) {
 
                 {isTerminal && (
                     <p className="text-sm text-muted-foreground">
-                        This contract is in a terminal state (
-                        {contract.status === 'ended' ? 'ended' : 'cancelled'}):
-                        the information below is kept for historical reference.
+                        {t.terminalNoticePrefix}
+                        {contract.status === 'ended'
+                            ? t.terminalNoticeEnded
+                            : t.terminalNoticeCancelled}
+                        {t.terminalNoticeSuffix}
                     </p>
                 )}
 
@@ -153,11 +158,13 @@ export default function ContractsEdit({ contract }: Props) {
                 >
                     <Card>
                         <CardHeader>
-                            <CardTitle>General information</CardTitle>
+                            <CardTitle>
+                                {strings.checklistsForm.generalInfoTitle}
+                            </CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-4">
                             <div className="grid gap-2">
-                                <Label htmlFor="title">Title</Label>
+                                <Label htmlFor="title">{f.titleLabel}</Label>
                                 <Input
                                     id="title"
                                     required
@@ -177,12 +184,14 @@ export default function ContractsEdit({ contract }: Props) {
 
                     <Card>
                         <CardHeader>
-                            <CardTitle>Contract pricing</CardTitle>
+                            <CardTitle>{f.pricingTitle}</CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-4">
                             <div className="grid grid-cols-3 gap-4">
                                 <div className="grid gap-2">
-                                    <Label htmlFor="unit_price">Price</Label>
+                                    <Label htmlFor="unit_price">
+                                        {f.priceLabel}
+                                    </Label>
                                     <Input
                                         id="unit_price"
                                         type="number"
@@ -205,7 +214,7 @@ export default function ContractsEdit({ contract }: Props) {
 
                                 <div className="grid gap-2">
                                     <Label htmlFor="tax_rate">
-                                        Tax rate (%)
+                                        {f.taxRateLabel}
                                     </Label>
                                     <Input
                                         id="tax_rate"
@@ -229,7 +238,9 @@ export default function ContractsEdit({ contract }: Props) {
                                 </div>
 
                                 <div className="grid gap-2">
-                                    <Label htmlFor="currency">Currency</Label>
+                                    <Label htmlFor="currency">
+                                        {f.currencyLabel}
+                                    </Label>
                                     <Input
                                         id="currency"
                                         required
@@ -254,11 +265,13 @@ export default function ContractsEdit({ contract }: Props) {
 
                     <Card>
                         <CardHeader>
-                            <CardTitle>Recurrence</CardTitle>
+                            <CardTitle>{f.recurrenceTitle}</CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-4">
                             <div className="grid gap-2">
-                                <Label htmlFor="frequency">Frequency</Label>
+                                <Label htmlFor="frequency">
+                                    {f.frequencyLabel}
+                                </Label>
                                 <Select
                                     value={frequency}
                                     onValueChange={selectFrequency}
@@ -269,16 +282,16 @@ export default function ContractsEdit({ contract }: Props) {
                                     </SelectTrigger>
                                     <SelectContent>
                                         <SelectItem value="once">
-                                            One time
+                                            {strings.contractFrequency.once}
                                         </SelectItem>
                                         <SelectItem value="daily">
-                                            Daily
+                                            {strings.contractFrequency.daily}
                                         </SelectItem>
                                         <SelectItem value="weekly">
-                                            Weekly
+                                            {strings.contractFrequency.weekly}
                                         </SelectItem>
                                         <SelectItem value="monthly">
-                                            Monthly
+                                            {strings.contractFrequency.monthly}
                                         </SelectItem>
                                     </SelectContent>
                                 </Select>
@@ -289,7 +302,9 @@ export default function ContractsEdit({ contract }: Props) {
 
                             {frequency === 'once' && (
                                 <div className="grid gap-2">
-                                    <Label htmlFor="rule_date">Job date</Label>
+                                    <Label htmlFor="rule_date">
+                                        {f.jobDateLabel}
+                                    </Label>
                                     <Input
                                         id="rule_date"
                                         type="date"
@@ -313,7 +328,7 @@ export default function ContractsEdit({ contract }: Props) {
                                 frequency === 'monthly') && (
                                 <div className="grid gap-2">
                                     <Label htmlFor="rule_interval">
-                                        Interval
+                                        {f.intervalLabel}
                                     </Label>
                                     <Input
                                         id="rule_interval"
@@ -339,7 +354,7 @@ export default function ContractsEdit({ contract }: Props) {
 
                             {frequency === 'weekly' && (
                                 <div className="grid gap-2">
-                                    <Label>Days of the week</Label>
+                                    <Label>{f.daysOfWeekLabel}</Label>
                                     <div className="flex flex-wrap gap-3">
                                         {WEEKDAYS.map((day) => (
                                             <label
@@ -365,7 +380,7 @@ export default function ContractsEdit({ contract }: Props) {
                             {frequency === 'monthly' && (
                                 <div className="grid gap-2">
                                     <Label htmlFor="rule_day_of_month">
-                                        Day of the month
+                                        {f.dayOfMonthLabel}
                                     </Label>
                                     <Input
                                         id="rule_day_of_month"
@@ -392,7 +407,7 @@ export default function ContractsEdit({ contract }: Props) {
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="grid gap-2">
                                     <Label htmlFor="schedule_start_time">
-                                        Start time
+                                        {f.startTimeLabel}
                                     </Label>
                                     <Input
                                         id="schedule_start_time"
@@ -418,7 +433,7 @@ export default function ContractsEdit({ contract }: Props) {
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="grid gap-2">
                                     <Label htmlFor="schedule_start_date">
-                                        Rule start date
+                                        {f.ruleStartDateLabel}
                                     </Label>
                                     <Input
                                         id="schedule_start_date"
@@ -442,9 +457,9 @@ export default function ContractsEdit({ contract }: Props) {
 
                                 <div className="grid gap-2">
                                     <Label htmlFor="schedule_end_date">
-                                        Rule end date{' '}
+                                        {f.ruleEndDateLabel}{' '}
                                         <span className="text-muted-foreground">
-                                            (optional)
+                                            ({strings.common.optional})
                                         </span>
                                     </Label>
                                     <Input
@@ -471,13 +486,13 @@ export default function ContractsEdit({ contract }: Props) {
 
                     <Card>
                         <CardHeader>
-                            <CardTitle>Contract dates and notes</CardTitle>
+                            <CardTitle>{f.datesAndNotesTitle}</CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-4">
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="grid gap-2">
                                     <Label htmlFor="start_date">
-                                        Contract start date
+                                        {f.contractStartDateLabel}
                                     </Label>
                                     <Input
                                         id="start_date"
@@ -499,9 +514,9 @@ export default function ContractsEdit({ contract }: Props) {
 
                                 <div className="grid gap-2">
                                     <Label htmlFor="end_date">
-                                        End date{' '}
+                                        {f.endDateLabel}{' '}
                                         <span className="text-muted-foreground">
-                                            (optional)
+                                            ({strings.common.optional})
                                         </span>
                                     </Label>
                                     <Input
@@ -524,9 +539,9 @@ export default function ContractsEdit({ contract }: Props) {
 
                             <div className="grid gap-2">
                                 <Label htmlFor="notes">
-                                    Notes{' '}
+                                    {f.notesLabel}{' '}
                                     <span className="text-muted-foreground">
-                                        (optional)
+                                        ({strings.common.optional})
                                     </span>
                                 </Label>
                                 <Textarea
@@ -549,10 +564,12 @@ export default function ContractsEdit({ contract }: Props) {
                         <div className="flex items-center gap-4">
                             <Button type="submit" disabled={form.processing}>
                                 {form.processing && <Spinner />}
-                                Save
+                                {strings.common.save}
                             </Button>
                             <Button variant="ghost" type="button" asChild>
-                                <Link href={index()}>Cancel</Link>
+                                <Link href={index()}>
+                                    {strings.common.cancel}
+                                </Link>
                             </Button>
                         </div>
                     )}

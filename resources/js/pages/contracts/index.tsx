@@ -21,9 +21,9 @@ import {
     TableHeader,
     TableRow,
 } from '@/components/ui/table';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { formatCalendarDate } from '@/lib/datetime';
 import { formatMoney } from '@/lib/currency';
-import { FREQUENCY_LABELS } from '@/lib/recurrence';
 import { create, index } from '@/routes/contracts';
 import type {
     Contract,
@@ -45,14 +45,6 @@ type Props = {
     };
 };
 
-const STATUS_TABS: { value: string; label: string }[] = [
-    { value: 'all', label: 'All' },
-    { value: 'active', label: 'Active' },
-    { value: 'paused', label: 'Paused' },
-    { value: 'ended', label: 'Ended' },
-    { value: 'cancelled', label: 'Cancelled' },
-];
-
 function formatDate(value: string | null): string {
     return value ? formatCalendarDate(value) : '—';
 }
@@ -63,6 +55,18 @@ export default function ContractsIndex({
     services,
     filters,
 }: Props) {
+    const { strings } = useAppLanguage();
+    const t = strings.contractsIndex;
+    const FREQUENCY_LABELS: Record<ContractFrequencyValue, string> =
+        strings.contractFrequency;
+    const STATUS_TABS: { value: string; label: string }[] = [
+        { value: 'all', label: t.tabAll },
+        { value: 'active', label: t.tabActive },
+        { value: 'paused', label: t.tabPaused },
+        { value: 'ended', label: t.tabEnded },
+        { value: 'cancelled', label: t.tabCancelled },
+    ];
+
     function updateFilters(next: Partial<Props['filters']>) {
         router.get(
             index(),
@@ -73,18 +77,15 @@ export default function ContractsIndex({
 
     return (
         <>
-            <Head title="Contracts" />
+            <Head title={t.headTitle} />
 
             <div className="space-y-6">
                 <div className="flex flex-wrap items-start justify-between gap-4">
-                    <Heading
-                        title="Contracts"
-                        description="Your organization's contracts and recurrences"
-                    />
+                    <Heading title={t.title} description={t.description} />
                     <Button asChild>
                         <Link href={create()}>
                             <Plus />
-                            Add a contract
+                            {t.addContract}
                         </Link>
                     </Button>
                 </div>
@@ -122,10 +123,12 @@ export default function ContractsIndex({
                         }
                     >
                         <SelectTrigger className="w-48">
-                            <SelectValue placeholder="Customer" />
+                            <SelectValue placeholder={t.customerPlaceholder} />
                         </SelectTrigger>
                         <SelectContent>
-                            <SelectItem value="all">All customers</SelectItem>
+                            <SelectItem value="all">
+                                {t.allCustomers}
+                            </SelectItem>
                             {customers.map((customer) => (
                                 <SelectItem
                                     key={customer.id}
@@ -150,10 +153,10 @@ export default function ContractsIndex({
                         }
                     >
                         <SelectTrigger className="w-48">
-                            <SelectValue placeholder="Service" />
+                            <SelectValue placeholder={t.servicePlaceholder} />
                         </SelectTrigger>
                         <SelectContent>
-                            <SelectItem value="all">All services</SelectItem>
+                            <SelectItem value="all">{t.allServices}</SelectItem>
                             {services.map((service) => (
                                 <SelectItem
                                     key={service.id}
@@ -174,10 +177,12 @@ export default function ContractsIndex({
                         }
                     >
                         <SelectTrigger className="w-48">
-                            <SelectValue placeholder="Frequency" />
+                            <SelectValue placeholder={t.frequencyPlaceholder} />
                         </SelectTrigger>
                         <SelectContent>
-                            <SelectItem value="all">All frequencies</SelectItem>
+                            <SelectItem value="all">
+                                {t.allFrequencies}
+                            </SelectItem>
                             {(
                                 Object.keys(
                                     FREQUENCY_LABELS,
@@ -194,14 +199,16 @@ export default function ContractsIndex({
                 <Card>
                     <CardHeader>
                         <CardTitle>
-                            {contracts.total} contract
-                            {contracts.total === 1 ? '' : 's'}
+                            {contracts.total}{' '}
+                            {contracts.total === 1
+                                ? t.contractCountSingular
+                                : t.contractCountPlural}
                         </CardTitle>
                     </CardHeader>
                     <CardContent className="px-0">
                         {contracts.data.length === 0 && (
                             <p className="h-24 content-center text-center text-muted-foreground">
-                                No contracts yet.
+                                {t.noContractsYet}
                             </p>
                         )}
 
@@ -210,17 +217,19 @@ export default function ContractsIndex({
                                 <TableHeader>
                                     <TableRow>
                                         <TableHead className="pl-6">
-                                            Customer
+                                            {t.colCustomer}
                                         </TableHead>
-                                        <TableHead>Service</TableHead>
-                                        <TableHead>Title</TableHead>
-                                        <TableHead>Price</TableHead>
-                                        <TableHead>Frequency</TableHead>
-                                        <TableHead>Status</TableHead>
-                                        <TableHead>Start</TableHead>
-                                        <TableHead>End</TableHead>
+                                        <TableHead>{t.colService}</TableHead>
+                                        <TableHead>{t.colTitle}</TableHead>
+                                        <TableHead>{t.colPrice}</TableHead>
+                                        <TableHead>{t.colFrequency}</TableHead>
+                                        <TableHead>
+                                            {strings.common.status}
+                                        </TableHead>
+                                        <TableHead>{t.colStart}</TableHead>
+                                        <TableHead>{t.colEnd}</TableHead>
                                         <TableHead className="pr-6 text-right">
-                                            Actions
+                                            {strings.common.actions}
                                         </TableHead>
                                     </TableRow>
                                 </TableHeader>
@@ -293,7 +302,7 @@ export default function ContractsIndex({
                                     <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
                                         <div>
                                             <p className="text-muted-foreground">
-                                                Service
+                                                {t.colService}
                                             </p>
                                             <p>
                                                 {contract.service?.name ?? '—'}
@@ -301,13 +310,13 @@ export default function ContractsIndex({
                                         </div>
                                         <div>
                                             <p className="text-muted-foreground">
-                                                Title
+                                                {t.colTitle}
                                             </p>
                                             <p>{contract.title}</p>
                                         </div>
                                         <div>
                                             <p className="text-muted-foreground">
-                                                Price
+                                                {t.colPrice}
                                             </p>
                                             <p>
                                                 {formatMoney(
@@ -318,7 +327,7 @@ export default function ContractsIndex({
                                         </div>
                                         <div>
                                             <p className="text-muted-foreground">
-                                                Frequency
+                                                {t.colFrequency}
                                             </p>
                                             <p>
                                                 {contract.active_schedule
@@ -332,7 +341,7 @@ export default function ContractsIndex({
                                         </div>
                                         <div>
                                             <p className="text-muted-foreground">
-                                                Start
+                                                {t.colStart}
                                             </p>
                                             <p>
                                                 {formatDate(
@@ -342,7 +351,7 @@ export default function ContractsIndex({
                                         </div>
                                         <div>
                                             <p className="text-muted-foreground">
-                                                End
+                                                {t.colEnd}
                                             </p>
                                             <p>
                                                 {formatDate(contract.end_date)}

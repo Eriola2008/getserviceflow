@@ -1,10 +1,6 @@
 import { Badge } from '@/components/ui/badge';
+import { useAppLanguage } from '@/lib/app-i18n';
 import type { CustomerStatusValue } from '@/types';
-
-const STATUS_LABELS: Record<CustomerStatusValue, string> = {
-    active: 'Active',
-    archived: 'Archived',
-};
 
 const STATUS_VARIANTS: Record<CustomerStatusValue, 'success' | 'outline'> = {
     active: 'success',
@@ -16,7 +12,11 @@ export function CustomerStatusBadge({
 }: {
     status: CustomerStatusValue;
 }) {
+    const { strings } = useAppLanguage();
+
     return (
-        <Badge variant={STATUS_VARIANTS[status]}>{STATUS_LABELS[status]}</Badge>
+        <Badge variant={STATUS_VARIANTS[status]}>
+            {strings.customerStatus[status]}
+        </Badge>
     );
 }

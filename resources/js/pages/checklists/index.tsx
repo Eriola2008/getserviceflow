@@ -14,6 +14,7 @@ import {
     TableHeader,
     TableRow,
 } from '@/components/ui/table';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { create, index } from '@/routes/checklists';
 import type { Checklist, Paginated } from '@/types';
 
@@ -25,32 +26,31 @@ type Props = {
     };
 };
 
-const STATUS_TABS: { value: string; label: string }[] = [
-    { value: 'active', label: 'Active' },
-    { value: 'inactive', label: 'Inactive' },
-    { value: 'all', label: 'All' },
-];
-
 export default function ChecklistsIndex({ checklists, filters, can }: Props) {
+    const { strings } = useAppLanguage();
+    const t = strings.checklistsIndex;
+    const STATUS_TABS: { value: string; label: string }[] = [
+        { value: 'active', label: t.tabActive },
+        { value: 'inactive', label: t.tabInactive },
+        { value: 'all', label: t.tabAll },
+    ];
+
     function changeStatus(status: string) {
         router.get(index(), { status }, { preserveState: true, replace: true });
     }
 
     return (
         <>
-            <Head title="Checklists" />
+            <Head title={t.headTitle} />
 
             <div className="space-y-6">
                 <div className="flex flex-wrap items-start justify-between gap-4">
-                    <Heading
-                        title="Checklists"
-                        description="Reusable control checklists for your jobs"
-                    />
+                    <Heading title={t.title} description={t.description} />
                     {can.create && (
                         <Button asChild>
                             <Link href={create()}>
                                 <Plus />
-                                Add a checklist
+                                {t.addChecklist}
                             </Link>
                         </Button>
                     )}
@@ -76,14 +76,16 @@ export default function ChecklistsIndex({ checklists, filters, can }: Props) {
                 <Card>
                     <CardHeader>
                         <CardTitle>
-                            {checklists.total} checklist
-                            {checklists.total === 1 ? '' : 's'}
+                            {checklists.total}{' '}
+                            {checklists.total === 1
+                                ? t.checklistCountSingular
+                                : t.checklistCountPlural}
                         </CardTitle>
                     </CardHeader>
                     <CardContent className="px-0">
                         {checklists.data.length === 0 && (
                             <p className="px-6 py-10 text-center text-sm text-muted-foreground">
-                                No checklists yet.
+                                {t.noChecklistsYet}
                             </p>
                         )}
 
@@ -93,15 +95,17 @@ export default function ChecklistsIndex({ checklists, filters, can }: Props) {
                                     <TableHeader>
                                         <TableRow>
                                             <TableHead className="pl-6">
-                                                Name
+                                                {t.colName}
                                             </TableHead>
                                             <TableHead>
-                                                Associated service
+                                                {t.colAssociatedService}
                                             </TableHead>
-                                            <TableHead>Items</TableHead>
-                                            <TableHead>Status</TableHead>
+                                            <TableHead>{t.colItems}</TableHead>
+                                            <TableHead>
+                                                {strings.common.status}
+                                            </TableHead>
                                             <TableHead className="pr-6 text-right">
-                                                Actions
+                                                {strings.common.actions}
                                             </TableHead>
                                         </TableRow>
                                     </TableHeader>
@@ -113,7 +117,7 @@ export default function ChecklistsIndex({ checklists, filters, can }: Props) {
                                                 </TableCell>
                                                 <TableCell className="text-muted-foreground">
                                                     {checklist.service?.name ??
-                                                        'Generic'}
+                                                        t.generic}
                                                 </TableCell>
                                                 <TableCell className="text-muted-foreground">
                                                     {checklist.items_count ??
@@ -152,12 +156,12 @@ export default function ChecklistsIndex({ checklists, filters, can }: Props) {
                                                 </div>
                                                 <div className="text-sm text-muted-foreground">
                                                     {checklist.service?.name ??
-                                                        'Generic'}{' '}
+                                                        t.generic}{' '}
                                                     ·{' '}
                                                     {checklist.items_count ??
                                                         checklist.items
                                                             .length}{' '}
-                                                    item(s)
+                                                    {t.itemSuffix}
                                                 </div>
                                             </div>
                                             <ChecklistStatusBadge

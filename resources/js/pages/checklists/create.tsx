@@ -15,6 +15,7 @@ import {
     SelectValue,
 } from '@/components/ui/select';
 import { Spinner } from '@/components/ui/spinner';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { index } from '@/routes/checklists';
 import type { ChecklistServiceOption } from '@/types';
 
@@ -23,6 +24,9 @@ type Props = {
 };
 
 export default function ChecklistsCreate({ services }: Props) {
+    const { strings } = useAppLanguage();
+    const t = strings.checklistsCreate;
+    const f = strings.checklistsForm;
     const form = useForm<{
         name: string;
         service_id: string;
@@ -68,13 +72,10 @@ export default function ChecklistsCreate({ services }: Props) {
 
     return (
         <>
-            <Head title="Add a checklist" />
+            <Head title={t.headTitle} />
 
             <div className="space-y-6">
-                <Heading
-                    title="Add a checklist"
-                    description="Create a reusable control checklist for your jobs"
-                />
+                <Heading title={t.title} description={t.description} />
 
                 <form
                     onSubmit={(event) => {
@@ -85,11 +86,11 @@ export default function ChecklistsCreate({ services }: Props) {
                 >
                     <Card>
                         <CardHeader>
-                            <CardTitle>General information</CardTitle>
+                            <CardTitle>{f.generalInfoTitle}</CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-4">
                             <div className="grid gap-2">
-                                <Label htmlFor="name">Name</Label>
+                                <Label htmlFor="name">{f.nameLabel}</Label>
                                 <Input
                                     id="name"
                                     required
@@ -103,9 +104,9 @@ export default function ChecklistsCreate({ services }: Props) {
 
                             <div className="grid gap-2">
                                 <Label htmlFor="service_id">
-                                    Associated service{' '}
+                                    {f.associatedServiceLabel}{' '}
                                     <span className="text-muted-foreground">
-                                        (optional)
+                                        ({strings.common.optional})
                                     </span>
                                 </Label>
                                 <Select
@@ -115,7 +116,9 @@ export default function ChecklistsCreate({ services }: Props) {
                                     }
                                 >
                                     <SelectTrigger id="service_id">
-                                        <SelectValue placeholder="Generic checklist, applicable to any service" />
+                                        <SelectValue
+                                            placeholder={f.genericPlaceholder}
+                                        />
                                     </SelectTrigger>
                                     <SelectContent>
                                         {services.map((service) => (
@@ -135,7 +138,7 @@ export default function ChecklistsCreate({ services }: Props) {
 
                     <Card>
                         <CardHeader>
-                            <CardTitle>Control items</CardTitle>
+                            <CardTitle>{f.controlItemsTitle}</CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-3">
                             {form.data.items.map((item, itemIndex) => (
@@ -145,7 +148,7 @@ export default function ChecklistsCreate({ services }: Props) {
                                 >
                                     <Input
                                         value={item.label}
-                                        placeholder={`Item ${itemIndex + 1}`}
+                                        placeholder={`${f.itemPlaceholderPrefix}${itemIndex + 1}`}
                                         onChange={(event) =>
                                             updateLabel(
                                                 itemIndex,
@@ -161,7 +164,9 @@ export default function ChecklistsCreate({ services }: Props) {
                                         onClick={() => moveItem(itemIndex, -1)}
                                     >
                                         <ArrowUp />
-                                        <span className="sr-only">Move up</span>
+                                        <span className="sr-only">
+                                            {f.moveUp}
+                                        </span>
                                     </Button>
                                     <Button
                                         type="button"
@@ -175,7 +180,7 @@ export default function ChecklistsCreate({ services }: Props) {
                                     >
                                         <ArrowDown />
                                         <span className="sr-only">
-                                            Move down
+                                            {f.moveDown}
                                         </span>
                                     </Button>
                                     <Button
@@ -186,7 +191,9 @@ export default function ChecklistsCreate({ services }: Props) {
                                         onClick={() => removeItem(itemIndex)}
                                     >
                                         <Trash2 />
-                                        <span className="sr-only">Remove</span>
+                                        <span className="sr-only">
+                                            {f.remove}
+                                        </span>
                                     </Button>
                                 </div>
                             ))}
@@ -198,7 +205,7 @@ export default function ChecklistsCreate({ services }: Props) {
                                 onClick={addItem}
                             >
                                 <Plus />
-                                Add an item
+                                {f.addItem}
                             </Button>
                         </CardContent>
                     </Card>
@@ -206,10 +213,10 @@ export default function ChecklistsCreate({ services }: Props) {
                     <div className="flex items-center gap-4">
                         <Button type="submit" disabled={form.processing}>
                             {form.processing && <Spinner />}
-                            Create checklist
+                            {f.submitCreate}
                         </Button>
                         <Button variant="ghost" type="button" asChild>
-                            <Link href={index()}>Cancel</Link>
+                            <Link href={index()}>{strings.common.cancel}</Link>
                         </Button>
                     </div>
                 </form>

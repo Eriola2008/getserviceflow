@@ -17,6 +17,7 @@ import {
     TableRow,
 } from '@/components/ui/table';
 import { useOrganizationTimezone } from '@/hooks/use-organization-timezone';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { formatOrgDate } from '@/lib/datetime';
 import {
     acceptJoinRequest,
@@ -43,18 +44,19 @@ type Props = {
     pendingJoinRequests: PendingJoinRequest[];
 };
 
-const STATUS_TABS: { value: string; label: string }[] = [
-    { value: 'active', label: 'Active' },
-    { value: 'archived', label: 'Archived' },
-    { value: 'all', label: 'All' },
-];
-
 export default function CustomersIndex({
     customers,
     filters,
     pendingJoinRequests,
 }: Props) {
     const timezone = useOrganizationTimezone();
+    const { strings } = useAppLanguage();
+    const t = strings.customersIndex;
+    const STATUS_TABS: { value: string; label: string }[] = [
+        { value: 'active', label: t.tabActive },
+        { value: 'archived', label: t.tabArchived },
+        { value: 'all', label: t.tabAll },
+    ];
     const [search, setSearch] = useState(filters.search);
     const isFirstRender = useRef(true);
 
@@ -87,18 +89,15 @@ export default function CustomersIndex({
 
     return (
         <>
-            <Head title="Customers" />
+            <Head title={t.headTitle} />
 
             <div className="space-y-6">
                 <div className="flex flex-wrap items-start justify-between gap-4">
-                    <Heading
-                        title="Customers"
-                        description="Your organization's customers"
-                    />
+                    <Heading title={t.title} description={t.description} />
                     <Button asChild>
                         <Link href={create()}>
                             <Plus />
-                            Add a customer
+                            {t.addCustomer}
                         </Link>
                     </Button>
                 </div>
@@ -107,11 +106,10 @@ export default function CustomersIndex({
                     <Card className="border-primary/30 bg-primary/5">
                         <CardHeader>
                             <CardTitle>
-                                {pendingJoinRequests.length} client request
+                                {pendingJoinRequests.length}{' '}
                                 {pendingJoinRequests.length === 1
-                                    ? ''
-                                    : 's'}{' '}
-                                waiting
+                                    ? t.joinRequestWaitingSingular
+                                    : t.joinRequestWaitingPlural}
                             </CardTitle>
                         </CardHeader>
                         <CardContent className="flex flex-col gap-3">
@@ -143,7 +141,7 @@ export default function CustomersIndex({
                                                 )
                                             }
                                         >
-                                            Accept
+                                            {t.accept}
                                         </Button>
                                         <Button
                                             size="sm"
@@ -156,7 +154,7 @@ export default function CustomersIndex({
                                                 )
                                             }
                                         >
-                                            Decline
+                                            {t.decline}
                                         </Button>
                                     </div>
                                 </div>
@@ -188,7 +186,7 @@ export default function CustomersIndex({
                         <Input
                             value={search}
                             onChange={(event) => setSearch(event.target.value)}
-                            placeholder="Name, email, phone, number..."
+                            placeholder={t.searchPlaceholder}
                             className="pl-8"
                         />
                     </div>
@@ -197,8 +195,10 @@ export default function CustomersIndex({
                 <Card>
                     <CardHeader>
                         <CardTitle>
-                            {customers.total} customer
-                            {customers.total === 1 ? '' : 's'}
+                            {customers.total}{' '}
+                            {customers.total === 1
+                                ? t.customerCountSingular
+                                : t.customerCountPlural}
                         </CardTitle>
                     </CardHeader>
                     <CardContent className="px-0">
@@ -207,15 +207,17 @@ export default function CustomersIndex({
                                 <TableHeader>
                                     <TableRow>
                                         <TableHead className="pl-6">
-                                            Customer
+                                            {t.colCustomer}
                                         </TableHead>
-                                        <TableHead>No.</TableHead>
-                                        <TableHead>Phone</TableHead>
-                                        <TableHead>Email</TableHead>
-                                        <TableHead>Status</TableHead>
-                                        <TableHead>Created on</TableHead>
+                                        <TableHead>{t.colNo}</TableHead>
+                                        <TableHead>{t.colPhone}</TableHead>
+                                        <TableHead>{t.colEmail}</TableHead>
+                                        <TableHead>
+                                            {strings.common.status}
+                                        </TableHead>
+                                        <TableHead>{t.colCreatedOn}</TableHead>
                                         <TableHead className="pr-6 text-right">
-                                            Actions
+                                            {strings.common.actions}
                                         </TableHead>
                                     </TableRow>
                                 </TableHeader>
@@ -227,8 +229,8 @@ export default function CustomersIndex({
                                                 className="h-24 text-center text-muted-foreground"
                                             >
                                                 {filters.search
-                                                    ? 'No customer matches your search.'
-                                                    : 'No customers yet.'}
+                                                    ? t.noCustomerMatch
+                                                    : t.noCustomersYet}
                                             </TableCell>
                                         </TableRow>
                                     )}
@@ -271,8 +273,8 @@ export default function CustomersIndex({
                         {customers.data.length === 0 && (
                             <p className="p-4 text-center text-sm text-muted-foreground xl:hidden">
                                 {filters.search
-                                    ? 'No customer matches your search.'
-                                    : 'No customers yet.'}
+                                    ? t.noCustomerMatch
+                                    : t.noCustomersYet}
                             </p>
                         )}
 
@@ -293,19 +295,19 @@ export default function CustomersIndex({
                                     <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
                                         <div>
                                             <p className="text-muted-foreground">
-                                                No.
+                                                {t.colNo}
                                             </p>
                                             <p>{customer.customer_number}</p>
                                         </div>
                                         <div>
                                             <p className="text-muted-foreground">
-                                                Phone
+                                                {t.colPhone}
                                             </p>
                                             <p>{customer.phone ?? '—'}</p>
                                         </div>
                                         <div>
                                             <p className="text-muted-foreground">
-                                                Email
+                                                {t.colEmail}
                                             </p>
                                             <p className="truncate">
                                                 {customer.email ?? '—'}
@@ -313,7 +315,7 @@ export default function CustomersIndex({
                                         </div>
                                         <div>
                                             <p className="text-muted-foreground">
-                                                Created on
+                                                {t.colCreatedOn}
                                             </p>
                                             <p>
                                                 {formatOrgDate(

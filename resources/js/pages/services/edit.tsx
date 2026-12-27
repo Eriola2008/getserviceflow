@@ -10,6 +10,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import { Textarea } from '@/components/ui/textarea';
+import { useAppLanguage } from '@/lib/app-i18n';
 import {
     SERVICE_ICON_OPTIONS,
     serviceIcon,
@@ -28,6 +29,9 @@ type Props = {
 };
 
 export default function ServicesEdit({ service, customers }: Props) {
+    const { strings } = useAppLanguage();
+    const t = strings.servicesEdit;
+    const f = strings.servicesForm;
     const form = useForm<{
         name: string;
         description: string;
@@ -67,13 +71,15 @@ export default function ServicesEdit({ service, customers }: Props) {
 
     return (
         <>
-            <Head title={`Edit ${service.name}`} />
+            <Head
+                title={`${strings.customersEdit.editHeadTitlePrefix}${service.name}`}
+            />
 
             <div className="space-y-6">
                 <div className="flex flex-wrap items-center gap-3">
                     <Heading
                         title={service.name}
-                        description="Edit this service"
+                        description={t.editDescription}
                     />
                     <ServiceStatusBadge isActive={service.is_active} />
                 </div>
@@ -88,7 +94,7 @@ export default function ServicesEdit({ service, customers }: Props) {
                             className="space-y-6"
                         >
                             <div className="grid gap-2">
-                                <Label htmlFor="name">Name</Label>
+                                <Label htmlFor="name">{f.nameLabel}</Label>
                                 <Input
                                     id="name"
                                     required
@@ -103,9 +109,9 @@ export default function ServicesEdit({ service, customers }: Props) {
 
                             <div className="grid gap-2">
                                 <Label htmlFor="description">
-                                    Description{' '}
+                                    {f.descriptionLabel}{' '}
                                     <span className="text-muted-foreground">
-                                        (optional)
+                                        ({strings.common.optional})
                                     </span>
                                 </Label>
                                 <Textarea
@@ -122,7 +128,7 @@ export default function ServicesEdit({ service, customers }: Props) {
                             </div>
 
                             <div className="grid gap-2">
-                                <Label>Icon</Label>
+                                <Label>{f.iconLabel}</Label>
                                 <div className="grid grid-cols-6 gap-2 sm:grid-cols-8">
                                     {SERVICE_ICON_OPTIONS.map((option) => {
                                         const Icon = serviceIcon(option.key);
@@ -156,9 +162,9 @@ export default function ServicesEdit({ service, customers }: Props) {
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="grid gap-2">
                                     <Label htmlFor="default_price">
-                                        Reference price{' '}
+                                        {f.referencePriceLabel}{' '}
                                         <span className="text-muted-foreground">
-                                            (optional)
+                                            ({strings.common.optional})
                                         </span>
                                     </Label>
                                     <Input
@@ -166,7 +172,9 @@ export default function ServicesEdit({ service, customers }: Props) {
                                         type="number"
                                         step="0.01"
                                         min="0"
-                                        placeholder="Set later, per request"
+                                        placeholder={
+                                            f.referencePricePlaceholder
+                                        }
                                         value={form.data.default_price}
                                         onChange={(event) =>
                                             form.setData(
@@ -181,7 +189,9 @@ export default function ServicesEdit({ service, customers }: Props) {
                                 </div>
 
                                 <div className="grid gap-2">
-                                    <Label htmlFor="currency">Currency</Label>
+                                    <Label htmlFor="currency">
+                                        {f.currencyLabel}
+                                    </Label>
                                     <Input
                                         id="currency"
                                         required
@@ -201,16 +211,15 @@ export default function ServicesEdit({ service, customers }: Props) {
                                 </div>
                             </div>
                             <p className="-mt-3 text-xs text-muted-foreground">
-                                Never shown to customers. The team sets the
-                                real, final price on each request.
+                                {f.priceNeverShownNotice}
                             </p>
 
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="grid gap-2">
                                     <Label htmlFor="default_tax_rate">
-                                        Tax rate (%){' '}
+                                        {f.taxRateLabel}{' '}
                                         <span className="text-muted-foreground">
-                                            (optional)
+                                            ({strings.common.optional})
                                         </span>
                                     </Label>
                                     <Input
@@ -234,7 +243,7 @@ export default function ServicesEdit({ service, customers }: Props) {
 
                                 <div className="grid gap-2">
                                     <Label htmlFor="estimated_duration_minutes">
-                                        Estimated duration (minutes)
+                                        {f.estimatedDurationLabel}
                                     </Label>
                                     <Input
                                         id="estimated_duration_minutes"
@@ -262,10 +271,7 @@ export default function ServicesEdit({ service, customers }: Props) {
                             </div>
 
                             <p className="text-sm text-muted-foreground">
-                                The active/inactive status is managed from the
-                                services list. Editing this information never
-                                affects contracts already created with this
-                                service.
+                                {t.statusManagedNotice}
                             </p>
                         </form>
                     </CardContent>
@@ -273,7 +279,7 @@ export default function ServicesEdit({ service, customers }: Props) {
 
                 <Card className="max-w-xl">
                     <CardHeader>
-                        <CardTitle>Who can see this service?</CardTitle>
+                        <CardTitle>{f.whoCanSeeTitle}</CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-4">
                         <div className="grid gap-2">
@@ -289,11 +295,10 @@ export default function ServicesEdit({ service, customers }: Props) {
                                 />
                                 <span>
                                     <span className="block font-medium">
-                                        All customers
+                                        {f.allCustomersLabel}
                                     </span>
                                     <span className="block text-sm text-muted-foreground">
-                                        Every customer can see and request this
-                                        service.
+                                        {f.allCustomersDescription}
                                     </span>
                                 </span>
                             </label>
@@ -311,11 +316,10 @@ export default function ServicesEdit({ service, customers }: Props) {
                                 />
                                 <span>
                                     <span className="block font-medium">
-                                        Specific customers
+                                        {f.specificCustomersLabel}
                                     </span>
                                     <span className="block text-sm text-muted-foreground">
-                                        Only the customers you pick below can
-                                        see this service.
+                                        {f.specificCustomersDescription}
                                     </span>
                                 </span>
                             </label>
@@ -324,10 +328,10 @@ export default function ServicesEdit({ service, customers }: Props) {
 
                         {form.data.visibility === 'specific' && (
                             <div className="grid gap-2">
-                                <Label>Customers</Label>
+                                <Label>{f.customersLabel}</Label>
                                 {customers.length === 0 ? (
                                     <p className="text-sm text-muted-foreground">
-                                        No customers yet — add one first.
+                                        {f.noCustomersYet}
                                     </p>
                                 ) : (
                                     <div className="max-h-64 space-y-1 overflow-y-auto rounded-lg border p-2">
@@ -366,10 +370,10 @@ export default function ServicesEdit({ service, customers }: Props) {
                         onClick={submit}
                     >
                         {form.processing && <Spinner />}
-                        Save
+                        {strings.common.save}
                     </Button>
                     <Button variant="ghost" type="button" asChild>
-                        <Link href={index()}>Cancel</Link>
+                        <Link href={index()}>{strings.common.cancel}</Link>
                     </Button>
                 </div>
             </div>

@@ -1,7 +1,7 @@
-import mailTest from './mail-test'
+import mailTest from './mail-test';
 
 const settings = {
     mailTest: Object.assign(mailTest, mailTest),
-}
+};
 
-export default settings
+export default settings;

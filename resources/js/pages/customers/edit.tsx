@@ -13,6 +13,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import { Textarea } from '@/components/ui/textarea';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { index } from '@/routes/customers';
 import type { Customer, CustomerDuplicateMatch } from '@/types';
 
@@ -22,6 +23,9 @@ type Props = {
 };
 
 export default function CustomersEdit({ customer, duplicateWarning }: Props) {
+    const { strings } = useAppLanguage();
+    const t = strings.customersEdit;
+    const f = strings.customersForm;
     const form = useForm({
         name: customer.name,
         email: customer.email ?? '',
@@ -51,13 +55,13 @@ export default function CustomersEdit({ customer, duplicateWarning }: Props) {
 
     return (
         <>
-            <Head title={`Edit ${customer.name}`} />
+            <Head title={`${t.editHeadTitlePrefix}${customer.name}`} />
 
             <div className="space-y-6">
                 <div className="flex flex-wrap items-center gap-3">
                     <Heading
                         title={customer.name}
-                        description={`Customer ${customer.customer_number}`}
+                        description={`${t.customerNumberPrefix}${customer.customer_number}`}
                     />
                     <CustomerStatusBadge status={customer.status} />
                 </div>
@@ -72,7 +76,7 @@ export default function CustomersEdit({ customer, duplicateWarning }: Props) {
                             className="space-y-6"
                         >
                             <div className="grid gap-2">
-                                <Label htmlFor="name">Name</Label>
+                                <Label htmlFor="name">{f.nameLabel}</Label>
                                 <Input
                                     id="name"
                                     required
@@ -87,9 +91,9 @@ export default function CustomersEdit({ customer, duplicateWarning }: Props) {
 
                             <div className="grid gap-2">
                                 <Label htmlFor="email">
-                                    Email{' '}
+                                    {f.emailLabel}{' '}
                                     <span className="text-muted-foreground">
-                                        (optional)
+                                        ({strings.common.optional})
                                     </span>
                                 </Label>
                                 <Input
@@ -108,9 +112,9 @@ export default function CustomersEdit({ customer, duplicateWarning }: Props) {
 
                             <div className="grid gap-2">
                                 <Label htmlFor="phone">
-                                    Phone{' '}
+                                    {f.phoneLabel}{' '}
                                     <span className="text-muted-foreground">
-                                        (optional)
+                                        ({strings.common.optional})
                                     </span>
                                 </Label>
                                 <Input
@@ -128,9 +132,9 @@ export default function CustomersEdit({ customer, duplicateWarning }: Props) {
 
                             <div className="grid gap-2">
                                 <Label htmlFor="address">
-                                    Address{' '}
+                                    {f.addressLabel}{' '}
                                     <span className="text-muted-foreground">
-                                        (optional)
+                                        ({strings.common.optional})
                                     </span>
                                 </Label>
                                 <Input
@@ -148,9 +152,9 @@ export default function CustomersEdit({ customer, duplicateWarning }: Props) {
 
                             <div className="grid gap-2">
                                 <Label htmlFor="notes">
-                                    Internal notes{' '}
+                                    {f.notesLabel}{' '}
                                     <span className="text-muted-foreground">
-                                        (optional)
+                                        ({strings.common.optional})
                                     </span>
                                 </Label>
                                 <Textarea
@@ -181,15 +185,13 @@ export default function CustomersEdit({ customer, duplicateWarning }: Props) {
                                     htmlFor="photo_consent"
                                     className="font-normal text-muted-foreground"
                                 >
-                                    I authorize before/after photos of cleaned
-                                    areas to be taken, to verify the work
-                                    performed.
+                                    {f.photoConsentLabel}
                                 </Label>
                             </div>
 
                             <div className="space-y-3 rounded-md border p-4">
                                 <div className="flex items-center justify-between gap-2">
-                                    <Label>Client portal access</Label>
+                                    <Label>{t.portalAccessLabel}</Label>
                                     <CustomerPortalStatusBadge
                                         status={
                                             customer.portal_status ??
@@ -200,15 +202,15 @@ export default function CustomersEdit({ customer, duplicateWarning }: Props) {
 
                                 <p className="text-sm text-muted-foreground">
                                     {customer.portal_status === 'active' &&
-                                        'This customer can sign in at /login with their email to track their own jobs, contracts and invoices.'}
+                                        t.portalActiveNotice}
                                     {customer.portal_status === 'invited' &&
-                                        'An invitation email was sent. The customer can use it to set their own password and sign in.'}
+                                        t.portalInvitedNotice}
                                     {(customer.portal_status === undefined ||
                                         customer.portal_status ===
                                             'not_invited') &&
                                         (customer.email
-                                            ? 'No invitation has been sent yet.'
-                                            : 'Add an email address to invite this customer to the client portal.')}
+                                            ? t.portalNotInvitedWithEmail
+                                            : t.portalNotInvitedNoEmail)}
                                 </p>
 
                                 {customer.portal_status !== 'active' &&
@@ -223,8 +225,8 @@ export default function CustomersEdit({ customer, duplicateWarning }: Props) {
                                         >
                                             {customer.portal_status ===
                                             'invited'
-                                                ? 'Resend invitation'
-                                                : 'Send invitation'}
+                                                ? t.resendInvitation
+                                                : t.sendInvitation}
                                         </Button>
                                     )}
                             </div>
@@ -234,13 +236,10 @@ export default function CustomersEdit({ customer, duplicateWarning }: Props) {
                                     <Alert className="border-warning/40 bg-warning/5">
                                         <TriangleAlert className="text-warning" />
                                         <AlertTitle>
-                                            Potential duplicate customer
+                                            {f.duplicateWarningTitle}
                                         </AlertTitle>
                                         <AlertDescription>
-                                            <p>
-                                                Another existing customer shares
-                                                the same email or phone number:
-                                            </p>
+                                            <p>{f.duplicateWarningBodyEdit}</p>
                                             <ul className="list-inside list-disc">
                                                 {duplicateWarning.matches.map(
                                                     (match) => (
@@ -262,7 +261,7 @@ export default function CustomersEdit({ customer, duplicateWarning }: Props) {
                                                 disabled={form.processing}
                                                 onClick={() => submit(true)}
                                             >
-                                                Save anyway
+                                                {f.saveAnyway}
                                             </Button>
                                         </AlertDescription>
                                     </Alert>
@@ -274,10 +273,12 @@ export default function CustomersEdit({ customer, duplicateWarning }: Props) {
                                     disabled={form.processing}
                                 >
                                     {form.processing && <Spinner />}
-                                    Save
+                                    {strings.common.save}
                                 </Button>
                                 <Button variant="ghost" type="button" asChild>
-                                    <Link href={index()}>Cancel</Link>
+                                    <Link href={index()}>
+                                        {strings.common.cancel}
+                                    </Link>
                                 </Button>
                             </div>
                         </form>

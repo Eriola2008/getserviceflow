@@ -18,10 +18,13 @@ import {
     TooltipContent,
     TooltipTrigger,
 } from '@/components/ui/tooltip';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { edit } from '@/routes/checklists';
 import type { Checklist } from '@/types';
 
 export function ChecklistRowActions({ checklist }: { checklist: Checklist }) {
+    const { strings } = useAppLanguage();
+    const t = strings.checklistRowActions;
     const [confirmToggle, setConfirmToggle] = useState(false);
     const [togglingStatus, setTogglingStatus] = useState(false);
 
@@ -57,11 +60,13 @@ export function ChecklistRowActions({ checklist }: { checklist: Checklist }) {
                         <Button variant="ghost" size="icon" asChild>
                             <Link href={edit(checklist.id)}>
                                 <Pencil />
-                                <span className="sr-only">Edit</span>
+                                <span className="sr-only">
+                                    {strings.common.edit}
+                                </span>
                             </Link>
                         </Button>
                     </TooltipTrigger>
-                    <TooltipContent>Edit this checklist</TooltipContent>
+                    <TooltipContent>{t.editTooltip}</TooltipContent>
                 </Tooltip>
             )}
 
@@ -83,15 +88,15 @@ export function ChecklistRowActions({ checklist }: { checklist: Checklist }) {
                                 )}
                                 <span className="sr-only">
                                     {checklist.is_active
-                                        ? 'Deactivate'
-                                        : 'Reactivate'}
+                                        ? t.deactivateLabel
+                                        : t.reactivateLabel}
                                 </span>
                             </Button>
                         </TooltipTrigger>
                         <TooltipContent>
                             {checklist.is_active
-                                ? 'Deactivate this checklist'
-                                : 'Reactivate this checklist'}
+                                ? t.deactivateTooltip
+                                : t.reactivateTooltip}
                         </TooltipContent>
                     </Tooltip>
 
@@ -103,19 +108,19 @@ export function ChecklistRowActions({ checklist }: { checklist: Checklist }) {
                             <DialogHeader>
                                 <DialogTitle>
                                     {checklist.is_active
-                                        ? `Deactivate ${checklist.name}?`
-                                        : `Reactivate ${checklist.name}?`}
+                                        ? `${t.deactivateTitlePrefix}${checklist.name}${strings.common.questionSuffix}`
+                                        : `${t.reactivateTitlePrefix}${checklist.name}${strings.common.questionSuffix}`}
                                 </DialogTitle>
                                 <DialogDescription>
                                     {checklist.is_active
-                                        ? 'This checklist can no longer be selected for a new report. Reports already submitted using it remain fully viewable.'
-                                        : 'This checklist becomes selectable again for a new report.'}
+                                        ? t.deactivateDescription
+                                        : t.reactivateDescription}
                                 </DialogDescription>
                             </DialogHeader>
                             <DialogFooter className="gap-2">
                                 <DialogClose asChild>
                                     <Button variant="secondary" type="button">
-                                        Back
+                                        {strings.common.back}
                                     </Button>
                                 </DialogClose>
                                 <Button
@@ -130,8 +135,8 @@ export function ChecklistRowActions({ checklist }: { checklist: Checklist }) {
                                 >
                                     {togglingStatus && <Spinner />}
                                     {checklist.is_active
-                                        ? 'Deactivate'
-                                        : 'Reactivate'}
+                                        ? t.deactivateLabel
+                                        : t.reactivateLabel}
                                 </Button>
                             </DialogFooter>
                         </DialogContent>

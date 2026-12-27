@@ -16,16 +16,21 @@ import {
     TableHeader,
     TableRow,
 } from '@/components/ui/table';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { formatMoney } from '@/lib/currency';
 import { serviceIcon } from '@/lib/service-catalog';
 import { create, index } from '@/routes/services';
 import type { Paginated, Service } from '@/types';
 
 function ServicePrice({ service }: { service: Service }) {
+    const { strings } = useAppLanguage();
+
     return service.default_price ? (
         <>{formatMoney(service.default_price, service.currency)}</>
     ) : (
-        <span className="text-muted-foreground/70">Not set</span>
+        <span className="text-muted-foreground/70">
+            {strings.servicesIndex.notSet}
+        </span>
     );
 }
 
@@ -42,13 +47,14 @@ type Props = {
     };
 };
 
-const STATUS_TABS: { value: string; label: string }[] = [
-    { value: 'active', label: 'Active' },
-    { value: 'inactive', label: 'Inactive' },
-    { value: 'all', label: 'All' },
-];
-
 export default function ServicesIndex({ services, filters, can }: Props) {
+    const { strings } = useAppLanguage();
+    const t = strings.servicesIndex;
+    const STATUS_TABS: { value: string; label: string }[] = [
+        { value: 'active', label: t.tabActive },
+        { value: 'inactive', label: t.tabInactive },
+        { value: 'all', label: t.tabAll },
+    ];
     const [search, setSearch] = useState(filters.search);
     const isFirstRender = useRef(true);
 
@@ -81,19 +87,16 @@ export default function ServicesIndex({ services, filters, can }: Props) {
 
     return (
         <>
-            <Head title="Services" />
+            <Head title={t.headTitle} />
 
             <div className="space-y-6">
                 <div className="flex flex-wrap items-start justify-between gap-4">
-                    <Heading
-                        title="Services"
-                        description="Your organization's service catalog"
-                    />
+                    <Heading title={t.title} description={t.description} />
                     {can.create && (
                         <Button asChild>
                             <Link href={create()}>
                                 <Plus />
-                                Add a service
+                                {t.addService}
                             </Link>
                         </Button>
                     )}
@@ -122,7 +125,7 @@ export default function ServicesIndex({ services, filters, can }: Props) {
                         <Input
                             value={search}
                             onChange={(event) => setSearch(event.target.value)}
-                            placeholder="Service name..."
+                            placeholder={t.searchPlaceholder}
                             className="pl-8"
                         />
                     </div>
@@ -131,8 +134,10 @@ export default function ServicesIndex({ services, filters, can }: Props) {
                 <Card>
                     <CardHeader>
                         <CardTitle>
-                            {services.total} service
-                            {services.total === 1 ? '' : 's'}
+                            {services.total}{' '}
+                            {services.total === 1
+                                ? t.serviceCountSingular
+                                : t.serviceCountPlural}
                         </CardTitle>
                     </CardHeader>
                     <CardContent className="px-0">
@@ -141,14 +146,16 @@ export default function ServicesIndex({ services, filters, can }: Props) {
                                 <TableHeader>
                                     <TableRow>
                                         <TableHead className="pl-6">
-                                            Name
+                                            {t.colName}
                                         </TableHead>
-                                        <TableHead>Duration</TableHead>
-                                        <TableHead>Price</TableHead>
-                                        <TableHead>Tax</TableHead>
-                                        <TableHead>Status</TableHead>
+                                        <TableHead>{t.colDuration}</TableHead>
+                                        <TableHead>{t.colPrice}</TableHead>
+                                        <TableHead>{t.colTax}</TableHead>
+                                        <TableHead>
+                                            {strings.common.status}
+                                        </TableHead>
                                         <TableHead className="pr-6 text-right">
-                                            Actions
+                                            {strings.common.actions}
                                         </TableHead>
                                     </TableRow>
                                 </TableHeader>
@@ -160,8 +167,8 @@ export default function ServicesIndex({ services, filters, can }: Props) {
                                                 className="h-24 text-center text-muted-foreground"
                                             >
                                                 {filters.search
-                                                    ? 'No service matches your search.'
-                                                    : 'No services yet.'}
+                                                    ? t.noServiceMatch
+                                                    : t.noServicesYet}
                                             </TableCell>
                                         </TableRow>
                                     )}
@@ -180,7 +187,7 @@ export default function ServicesIndex({ services, filters, can }: Props) {
                                                     {
                                                         service.estimated_duration_minutes
                                                     }{' '}
-                                                    min
+                                                    {t.minutesSuffix}
                                                 </TableCell>
                                                 <TableCell className="text-muted-foreground">
                                                     <ServicePrice
@@ -193,7 +200,7 @@ export default function ServicesIndex({ services, filters, can }: Props) {
                                                         `${Number(service.default_tax_rate)} %`
                                                     ) : (
                                                         <span className="text-muted-foreground/70">
-                                                            Not set
+                                                            {t.notSet}
                                                         </span>
                                                     )}
                                                 </TableCell>
@@ -219,8 +226,8 @@ export default function ServicesIndex({ services, filters, can }: Props) {
                         {services.data.length === 0 && (
                             <p className="p-4 text-center text-sm text-muted-foreground xl:hidden">
                                 {filters.search
-                                    ? 'No service matches your search.'
-                                    : 'No services yet.'}
+                                    ? t.noServiceMatch
+                                    : t.noServicesYet}
                             </p>
                         )}
 
@@ -245,18 +252,18 @@ export default function ServicesIndex({ services, filters, can }: Props) {
                                         <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
                                             <div>
                                                 <p className="text-muted-foreground">
-                                                    Duration
+                                                    {t.colDuration}
                                                 </p>
                                                 <p>
                                                     {
                                                         service.estimated_duration_minutes
                                                     }{' '}
-                                                    min
+                                                    {t.minutesSuffix}
                                                 </p>
                                             </div>
                                             <div>
                                                 <p className="text-muted-foreground">
-                                                    Price
+                                                    {t.colPrice}
                                                 </p>
                                                 <p>
                                                     <ServicePrice
@@ -266,13 +273,13 @@ export default function ServicesIndex({ services, filters, can }: Props) {
                                             </div>
                                             <div>
                                                 <p className="text-muted-foreground">
-                                                    Tax
+                                                    {t.colTax}
                                                 </p>
                                                 <p>
                                                     {service.default_tax_rate !==
                                                     null
                                                         ? `${Number(service.default_tax_rate)} %`
-                                                        : 'Not set'}
+                                                        : t.notSet}
                                                 </p>
                                             </div>
                                         </div>
