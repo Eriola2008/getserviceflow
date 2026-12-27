@@ -17,7 +17,7 @@ export default function FeatureCard({
     return (
         <div
             className={cn(
-                'group flex flex-col gap-4 rounded-2xl border bg-card/70 p-6 backdrop-blur-md transition-all duration-300 hover:-translate-y-1',
+                'group flex flex-col gap-4 rounded-3xl border border-white/20 bg-card/70 p-6 shadow-lg shadow-black/5 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 dark:border-white/10',
                 spotlight
                     ? 'border-info/20 bg-gradient-to-br from-info/5 via-card/70 to-card/70 shadow-sm hover:shadow-lg hover:shadow-info/10'
                     : 'border-border/70 hover:shadow-lg',

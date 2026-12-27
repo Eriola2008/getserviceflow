@@ -27,16 +27,16 @@ export default function LandingHero() {
                 className="pointer-events-none absolute -bottom-32 -left-24 -z-10 size-[26rem] rounded-full bg-success/10 blur-3xl"
             />
 
-            <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-12 lg:gap-8 lg:py-28">
+            <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-4 py-20 sm:px-6 sm:py-24 lg:grid-cols-12 lg:gap-10 lg:py-32">
                 <div className="motion-safe:animate-in motion-safe:duration-700 motion-safe:fade-in motion-safe:slide-in-from-bottom-6 lg:col-span-6">
                     <SectionEyebrow icon={Building2}>
                         {strings.hero.eyebrow}
                     </SectionEyebrow>
 
-                    <h1 className="mt-6 text-4xl leading-[1.1] font-semibold tracking-tight text-balance sm:text-5xl lg:text-[3.25rem]">
+                    <h1 className="mt-6 text-5xl leading-[1.05] font-semibold tracking-tight text-balance sm:text-6xl lg:text-[4rem]">
                         {strings.hero.titleBefore}{' '}
                         <span className="relative inline-block whitespace-nowrap">
-                            <span className="absolute inset-x-0 bottom-1 h-3 rounded-sm bg-info/25" />
+                            <span className="absolute inset-x-0 bottom-1 h-4 rounded-sm bg-info/25" />
                             <span className="relative">
                                 {strings.hero.titleHighlight}
                             </span>
@@ -44,12 +44,16 @@ export default function LandingHero() {
                         {strings.hero.titleAfter}
                     </h1>
 
-                    <p className="mt-6 max-w-xl text-lg text-muted-foreground">
+                    <p className="mt-6 max-w-xl text-lg text-muted-foreground sm:text-xl">
                         {strings.hero.description}
                     </p>
 
-                    <div className="mt-8 flex flex-wrap items-center gap-3">
-                        <Button size="lg" asChild>
+                    <div className="mt-10 flex flex-wrap items-center gap-3">
+                        <Button
+                            size="lg"
+                            className="h-[3.25rem] rounded-full px-7 text-base"
+                            asChild
+                        >
                             <Link href={register()}>
                                 {strings.hero.primaryCta}
                             </Link>
@@ -57,7 +61,7 @@ export default function LandingHero() {
                         <Button
                             size="lg"
                             variant="outline"
-                            className="border-info/30 bg-info/10 text-info hover:bg-info/20"
+                            className="h-[3.25rem] rounded-full border-info/30 bg-info/10 px-7 text-base text-info hover:bg-info/20"
                             asChild
                         >
                             <Link href={client.dashboard()}>
@@ -86,7 +90,7 @@ export default function LandingHero() {
                 </div>
 
                 <div className="motion-safe:animate-in motion-safe:delay-150 motion-safe:duration-700 motion-safe:fade-in motion-safe:slide-in-from-bottom-8 lg:col-span-6">
-                    <div className="overflow-hidden rounded-3xl shadow-[0_8px_24px_-8px_rgba(15,23,42,0.12),0_24px_48px_-16px_rgba(15,23,42,0.18)]">
+                    <div className="overflow-hidden rounded-[2rem] border border-white/20 shadow-[0_8px_32px_-8px_rgba(15,23,42,0.18),0_32px_64px_-16px_rgba(15,23,42,0.24)] dark:border-white/10">
                         <img
                             src="/images/landing/hero-cleaner-sofa.jpg"
                             alt={strings.hero.heroPhotoAlt}

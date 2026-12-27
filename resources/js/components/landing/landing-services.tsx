@@ -42,15 +42,15 @@ export default function LandingServices() {
                             {strings.services.eyebrow}
                         </SectionEyebrow>
                     </div>
-                    <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+                    <h2 className="mt-4 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
                         {strings.services.title}
                     </h2>
-                    <p className="mt-4 text-lg text-muted-foreground">
+                    <p className="mt-4 text-lg text-muted-foreground sm:text-xl">
                         {strings.services.description}
                     </p>
                 </div>
 
-                <div className="mt-12 grid grid-cols-2 items-start gap-5 sm:grid-cols-3 lg:grid-cols-4">
+                <div className="mt-14 grid grid-cols-2 items-start gap-6 sm:grid-cols-3 lg:grid-cols-4">
                     {strings.services.items.map((item) => {
                         const photo = SERVICE_PHOTOS[item.key];
                         const Icon = serviceIcon(SERVICE_ICON_KEYS[item.key]);
@@ -62,7 +62,7 @@ export default function LandingServices() {
                             return (
                                 <div
                                     key={item.key}
-                                    className="flex flex-col items-start gap-3 rounded-2xl border border-info/20 bg-info/5 p-5"
+                                    className="flex flex-col items-start gap-3 rounded-3xl border border-info/20 bg-info/[0.07] p-6 backdrop-blur-sm"
                                 >
                                     <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-info/15 text-info">
                                         <Icon className="size-5" />
@@ -82,7 +82,7 @@ export default function LandingServices() {
                         return (
                             <div
                                 key={item.key}
-                                className="flex flex-col overflow-hidden rounded-2xl border bg-card"
+                                className="flex flex-col overflow-hidden rounded-3xl border border-white/20 bg-card/70 shadow-lg shadow-black/5 backdrop-blur-xl transition-transform duration-300 hover:-translate-y-1 dark:border-white/10"
                             >
                                 <img
                                     src={photo}
@@ -93,7 +93,7 @@ export default function LandingServices() {
                                     decoding="async"
                                     className="aspect-[4/3] w-full object-cover"
                                 />
-                                <div className="p-4">
+                                <div className="p-5">
                                     <h3 className="font-semibold text-foreground">
                                         {item.title}
                                     </h3>

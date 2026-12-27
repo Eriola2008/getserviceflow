@@ -29,7 +29,7 @@ export default function LandingBenefits() {
                         {strings.benefits.description}
                     </p>
 
-                    <div className="mt-8 flex items-start gap-3 rounded-xl border border-success/30 bg-success/5 p-4">
+                    <div className="mt-8 flex items-start gap-3 rounded-2xl border border-success/30 bg-success/5 p-5 backdrop-blur-sm">
                         <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-success" />
                         <p className="text-sm text-muted-foreground">
                             {strings.benefits.allInOneNote}
@@ -38,7 +38,7 @@ export default function LandingBenefits() {
                 </div>
 
                 <div className="lg:col-span-7">
-                    <ul className="flex flex-col divide-y divide-border/70 overflow-hidden rounded-2xl border bg-card">
+                    <ul className="flex flex-col divide-y divide-border/70 overflow-hidden rounded-3xl border border-white/20 bg-card/70 shadow-lg shadow-black/5 backdrop-blur-xl dark:border-white/10">
                         {strings.benefits.items.map((item, index) => {
                             const Icon = BENEFIT_ICONS[index] ?? LayoutGrid;
 

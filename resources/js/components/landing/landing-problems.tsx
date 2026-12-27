@@ -24,7 +24,7 @@ export default function LandingProblems() {
                 </div>
 
                 <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12">
-                    <div className="rounded-2xl border border-destructive/20 bg-destructive/5 p-6">
+                    <div className="rounded-3xl border border-destructive/20 bg-destructive/5 p-7 backdrop-blur-sm">
                         <ul className="flex flex-col divide-y divide-destructive/10">
                             {copy.problems.map((item) => (
                                 <li
@@ -45,7 +45,7 @@ export default function LandingProblems() {
                         </ul>
                     </div>
 
-                    <div className="rounded-2xl border border-success/20 bg-success/5 p-6">
+                    <div className="rounded-3xl border border-success/20 bg-success/5 p-7 backdrop-blur-sm">
                         <h3 className="mb-2 text-sm font-semibold tracking-wide text-success uppercase">
                             {copy.solutionsTitle}
                         </h3>

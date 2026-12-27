@@ -15,7 +15,7 @@ function FaqItem({ question, answer }: { question: string; answer: string }) {
         <Collapsible
             open={isOpen}
             onOpenChange={setIsOpen}
-            className="rounded-2xl border bg-card"
+            className="rounded-3xl border border-white/20 bg-card/70 shadow-lg shadow-black/5 backdrop-blur-xl dark:border-white/10"
         >
             <CollapsibleTrigger className="flex w-full items-center justify-between gap-4 p-5 text-left">
                 <span className="font-semibold text-foreground">

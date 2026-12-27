@@ -3,6 +3,7 @@ import { Menu } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { AppearanceToggleDropdown } from '@/components/appearance-toggle-dropdown';
 import AppLogoFull from '@/components/app-logo-full';
+import { LandingLanguageToggle } from '@/components/landing/landing-language-toggle';
 import { Button } from '@/components/ui/button';
 import {
     Sheet,
@@ -88,6 +89,7 @@ export default function LandingNavbar() {
                 </nav>
 
                 <div className="hidden items-center gap-3 lg:flex">
+                    <LandingLanguageToggle />
                     <AppearanceToggleDropdown />
                     {isAuthenticated ? (
                         <Button size="sm" asChild>
@@ -115,6 +117,7 @@ export default function LandingNavbar() {
                 </div>
 
                 <div className="flex items-center gap-2 lg:hidden">
+                    <LandingLanguageToggle />
                     <AppearanceToggleDropdown />
                     <Sheet open={isMobileOpen} onOpenChange={setIsMobileOpen}>
                         <SheetTrigger asChild>
