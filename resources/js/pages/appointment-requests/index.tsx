@@ -316,6 +316,11 @@ export default function AppointmentRequestsIndex({ requests, members }: Props) {
                                             >
                                                 {STATUS_LABEL[request.status]}
                                             </Badge>
+                                            {request.journey_step && (
+                                                <span className="text-xs text-muted-foreground">
+                                                    {request.journey_step}
+                                                </span>
+                                            )}
                                             {request.status ===
                                                 'awaiting_price_acceptance' && (
                                                 <Button

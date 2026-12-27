@@ -27,9 +27,10 @@ class ClientPaymentProofController extends Controller
             ->whereIn('status', [InvoiceStatus::Issued->value, InvoiceStatus::Sent->value])
             ->findOrFail($invoice);
 
+        // Flux de paiement complet (2026-12-27) : "un clic, caméra ou galerie, sans formulaire
+        // compliqué" — `amount`/`paid_at` ne sont plus saisis par le client, voir
+        // `SubmitPaymentProof` pour leur calcul (solde dû / aujourd'hui).
         $validated = $request->validate([
-            'amount' => ['required', 'numeric', 'min:0.01'],
-            'paid_at' => ['required', 'date', 'before_or_equal:today'],
             'payment_method' => ['required', Rule::enum(PaymentMethod::class)],
             'payment_reference' => ['nullable', 'string', 'max:255'],
             'photo' => ['required', 'image', 'max:8192'],

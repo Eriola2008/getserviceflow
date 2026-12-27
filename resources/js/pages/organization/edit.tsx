@@ -387,39 +387,106 @@ export default function OrganizationEdit({
                                                     customers
                                                 </h3>
                                                 <p className="text-sm text-muted-foreground">
-                                                    Shown on invoices when a
-                                                    customer pays you directly
-                                                    instead of handing cash to
-                                                    the team member on site. All
+                                                    Set this up once — it fills
+                                                    in automatically on every
+                                                    job and invoice. All
                                                     optional.
                                                 </p>
                                             </div>
 
                                             <div className="grid gap-2">
-                                                <Label htmlFor="payment_mobile_money_number">
-                                                    Mobile Money number{' '}
+                                                <Label htmlFor="payment_collection_method">
+                                                    Who gets paid{' '}
                                                     <span className="text-muted-foreground">
-                                                        (optional)
+                                                        (optional default)
                                                     </span>
                                                 </Label>
-                                                <Input
-                                                    id="payment_mobile_money_number"
-                                                    name="payment_mobile_money_number"
+                                                <NativeSelect
+                                                    id="payment_collection_method"
+                                                    name="payment_collection_method"
                                                     defaultValue={
-                                                        organizationDetails.payment_mobile_money_number ??
+                                                        organizationDetails.payment_collection_method ??
                                                         ''
                                                     }
-                                                />
+                                                >
+                                                    <option value="">
+                                                        Let the client choose
+                                                        per job
+                                                    </option>
+                                                    <option value="pay_directly">
+                                                        The company (customer
+                                                        sees these payment
+                                                        details)
+                                                    </option>
+                                                    <option value="cash_to_employee">
+                                                        The team member, cash on
+                                                        site
+                                                    </option>
+                                                </NativeSelect>
+                                                <p className="text-xs text-muted-foreground">
+                                                    When set, only the
+                                                    company&apos;s own payment
+                                                    details below are ever shown
+                                                    to a client — never an
+                                                    employee&apos;s.
+                                                </p>
                                                 <InputError
                                                     message={
-                                                        errors.payment_mobile_money_number
+                                                        errors.payment_collection_method
                                                     }
                                                 />
                                             </div>
 
+                                            <div className="grid grid-cols-2 gap-4">
+                                                <div className="grid gap-2">
+                                                    <Label htmlFor="payment_mobile_money_network">
+                                                        Mobile Money network{' '}
+                                                        <span className="text-muted-foreground">
+                                                            (optional)
+                                                        </span>
+                                                    </Label>
+                                                    <Input
+                                                        id="payment_mobile_money_network"
+                                                        name="payment_mobile_money_network"
+                                                        placeholder="e.g. MTN, Orange, Moov"
+                                                        defaultValue={
+                                                            organizationDetails.payment_mobile_money_network ??
+                                                            ''
+                                                        }
+                                                    />
+                                                    <InputError
+                                                        message={
+                                                            errors.payment_mobile_money_network
+                                                        }
+                                                    />
+                                                </div>
+
+                                                <div className="grid gap-2">
+                                                    <Label htmlFor="payment_mobile_money_number">
+                                                        Mobile Money number{' '}
+                                                        <span className="text-muted-foreground">
+                                                            (optional)
+                                                        </span>
+                                                    </Label>
+                                                    <Input
+                                                        id="payment_mobile_money_number"
+                                                        name="payment_mobile_money_number"
+                                                        defaultValue={
+                                                            organizationDetails.payment_mobile_money_number ??
+                                                            ''
+                                                        }
+                                                    />
+                                                    <InputError
+                                                        message={
+                                                            errors.payment_mobile_money_number
+                                                        }
+                                                    />
+                                                </div>
+                                            </div>
+
                                             <div className="grid gap-2">
                                                 <Label htmlFor="payment_beneficiary_name">
-                                                    Beneficiary name{' '}
+                                                    Mobile Money account name{' '}
                                                     <span className="text-muted-foreground">
                                                         (optional)
                                                     </span>
@@ -435,6 +502,140 @@ export default function OrganizationEdit({
                                                 <InputError
                                                     message={
                                                         errors.payment_beneficiary_name
+                                                    }
+                                                />
+                                            </div>
+
+                                            <div className="grid grid-cols-2 gap-4">
+                                                <div className="grid gap-2">
+                                                    <Label htmlFor="payment_bank_name">
+                                                        Bank name{' '}
+                                                        <span className="text-muted-foreground">
+                                                            (optional)
+                                                        </span>
+                                                    </Label>
+                                                    <Input
+                                                        id="payment_bank_name"
+                                                        name="payment_bank_name"
+                                                        defaultValue={
+                                                            organizationDetails.payment_bank_name ??
+                                                            ''
+                                                        }
+                                                    />
+                                                    <InputError
+                                                        message={
+                                                            errors.payment_bank_name
+                                                        }
+                                                    />
+                                                </div>
+
+                                                <div className="grid gap-2">
+                                                    <Label htmlFor="payment_bank_account_name">
+                                                        Bank account name{' '}
+                                                        <span className="text-muted-foreground">
+                                                            (optional)
+                                                        </span>
+                                                    </Label>
+                                                    <Input
+                                                        id="payment_bank_account_name"
+                                                        name="payment_bank_account_name"
+                                                        defaultValue={
+                                                            organizationDetails.payment_bank_account_name ??
+                                                            ''
+                                                        }
+                                                    />
+                                                    <InputError
+                                                        message={
+                                                            errors.payment_bank_account_name
+                                                        }
+                                                    />
+                                                </div>
+                                            </div>
+
+                                            <div className="grid gap-2">
+                                                <Label htmlFor="payment_bank_account_number">
+                                                    Bank account number (IBAN /
+                                                    RIB){' '}
+                                                    <span className="text-muted-foreground">
+                                                        (optional)
+                                                    </span>
+                                                </Label>
+                                                <Input
+                                                    id="payment_bank_account_number"
+                                                    name="payment_bank_account_number"
+                                                    defaultValue={
+                                                        organizationDetails.payment_bank_account_number ??
+                                                        ''
+                                                    }
+                                                />
+                                                <InputError
+                                                    message={
+                                                        errors.payment_bank_account_number
+                                                    }
+                                                />
+                                            </div>
+
+                                            <div className="grid gap-2">
+                                                <Label htmlFor="payment_card_link">
+                                                    Card payment link{' '}
+                                                    <span className="text-muted-foreground">
+                                                        (optional)
+                                                    </span>
+                                                </Label>
+                                                <Input
+                                                    id="payment_card_link"
+                                                    name="payment_card_link"
+                                                    type="url"
+                                                    placeholder="https://..."
+                                                    defaultValue={
+                                                        organizationDetails.payment_card_link ??
+                                                        ''
+                                                    }
+                                                />
+                                                <p className="text-xs text-muted-foreground">
+                                                    A link to your own card
+                                                    payment page, if you have
+                                                    one. We never ask for or
+                                                    store a card number.
+                                                </p>
+                                                <InputError
+                                                    message={
+                                                        errors.payment_card_link
+                                                    }
+                                                />
+                                            </div>
+
+                                            <div className="flex items-center gap-2">
+                                                {/* Un input checkbox décoché n'est jamais inclus
+                                                    dans FormData — ce champ caché "0" soumis
+                                                    AVANT garantit qu'une décoche soit bien
+                                                    envoyée (dernière valeur du même nom qui
+                                                    gagne), jamais une valeur simplement absente
+                                                    et donc ignorée par `$request->validated()`. */}
+                                                <input
+                                                    type="hidden"
+                                                    name="payment_cash_accepted"
+                                                    value="0"
+                                                />
+                                                <input
+                                                    id="payment_cash_accepted"
+                                                    name="payment_cash_accepted"
+                                                    type="checkbox"
+                                                    value="1"
+                                                    defaultChecked={
+                                                        organizationDetails.payment_cash_accepted
+                                                    }
+                                                    className="size-4 rounded border-input"
+                                                />
+                                                <Label
+                                                    htmlFor="payment_cash_accepted"
+                                                    className="font-normal"
+                                                >
+                                                    Cash is accepted
+                                                </Label>
+                                                <InputError
+                                                    message={
+                                                        errors.payment_cash_accepted
                                                     }
                                                 />
                                             </div>

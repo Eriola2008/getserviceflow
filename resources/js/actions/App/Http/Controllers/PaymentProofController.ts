@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\PaymentProofController::showPhoto
-* @see app/Http/Controllers/PaymentProofController.php:23
+* @see app/Http/Controllers/PaymentProofController.php:24
 * @route '/payment-proofs/{proof}/photo'
 */
 export const showPhoto = (args: { proof: string | number } | [proof: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ showPhoto.definition = {
 
 /**
 * @see \App\Http\Controllers\PaymentProofController::showPhoto
-* @see app/Http/Controllers/PaymentProofController.php:23
+* @see app/Http/Controllers/PaymentProofController.php:24
 * @route '/payment-proofs/{proof}/photo'
 */
 showPhoto.url = (args: { proof: string | number } | [proof: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -43,7 +43,7 @@ showPhoto.url = (args: { proof: string | number } | [proof: string | number ] | 
 
 /**
 * @see \App\Http\Controllers\PaymentProofController::showPhoto
-* @see app/Http/Controllers/PaymentProofController.php:23
+* @see app/Http/Controllers/PaymentProofController.php:24
 * @route '/payment-proofs/{proof}/photo'
 */
 showPhoto.get = (args: { proof: string | number } | [proof: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -53,7 +53,7 @@ showPhoto.get = (args: { proof: string | number } | [proof: string | number ] | 
 
 /**
 * @see \App\Http\Controllers\PaymentProofController::showPhoto
-* @see app/Http/Controllers/PaymentProofController.php:23
+* @see app/Http/Controllers/PaymentProofController.php:24
 * @route '/payment-proofs/{proof}/photo'
 */
 showPhoto.head = (args: { proof: string | number } | [proof: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -63,7 +63,7 @@ showPhoto.head = (args: { proof: string | number } | [proof: string | number ] |
 
 /**
 * @see \App\Http\Controllers\PaymentProofController::showPhoto
-* @see app/Http/Controllers/PaymentProofController.php:23
+* @see app/Http/Controllers/PaymentProofController.php:24
 * @route '/payment-proofs/{proof}/photo'
 */
 const showPhotoForm = (args: { proof: string | number } | [proof: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -73,7 +73,7 @@ const showPhotoForm = (args: { proof: string | number } | [proof: string | numbe
 
 /**
 * @see \App\Http\Controllers\PaymentProofController::showPhoto
-* @see app/Http/Controllers/PaymentProofController.php:23
+* @see app/Http/Controllers/PaymentProofController.php:24
 * @route '/payment-proofs/{proof}/photo'
 */
 showPhotoForm.get = (args: { proof: string | number } | [proof: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -83,7 +83,7 @@ showPhotoForm.get = (args: { proof: string | number } | [proof: string | number 
 
 /**
 * @see \App\Http\Controllers\PaymentProofController::showPhoto
-* @see app/Http/Controllers/PaymentProofController.php:23
+* @see app/Http/Controllers/PaymentProofController.php:24
 * @route '/payment-proofs/{proof}/photo'
 */
 showPhotoForm.head = (args: { proof: string | number } | [proof: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -100,7 +100,7 @@ showPhoto.form = showPhotoForm
 
 /**
 * @see \App\Http\Controllers\PaymentProofController::validate
-* @see app/Http/Controllers/PaymentProofController.php:36
+* @see app/Http/Controllers/PaymentProofController.php:37
 * @route '/payment-proofs/{proof}/validate'
 */
 export const validate = (args: { proof: string | number } | [proof: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -115,7 +115,7 @@ validate.definition = {
 
 /**
 * @see \App\Http\Controllers\PaymentProofController::validate
-* @see app/Http/Controllers/PaymentProofController.php:36
+* @see app/Http/Controllers/PaymentProofController.php:37
 * @route '/payment-proofs/{proof}/validate'
 */
 validate.url = (args: { proof: string | number } | [proof: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -142,7 +142,7 @@ validate.url = (args: { proof: string | number } | [proof: string | number ] | s
 
 /**
 * @see \App\Http\Controllers\PaymentProofController::validate
-* @see app/Http/Controllers/PaymentProofController.php:36
+* @see app/Http/Controllers/PaymentProofController.php:37
 * @route '/payment-proofs/{proof}/validate'
 */
 validate.post = (args: { proof: string | number } | [proof: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -152,7 +152,7 @@ validate.post = (args: { proof: string | number } | [proof: string | number ] | 
 
 /**
 * @see \App\Http\Controllers\PaymentProofController::validate
-* @see app/Http/Controllers/PaymentProofController.php:36
+* @see app/Http/Controllers/PaymentProofController.php:37
 * @route '/payment-proofs/{proof}/validate'
 */
 const validateForm = (args: { proof: string | number } | [proof: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -162,7 +162,7 @@ const validateForm = (args: { proof: string | number } | [proof: string | number
 
 /**
 * @see \App\Http\Controllers\PaymentProofController::validate
-* @see app/Http/Controllers/PaymentProofController.php:36
+* @see app/Http/Controllers/PaymentProofController.php:37
 * @route '/payment-proofs/{proof}/validate'
 */
 validateForm.post = (args: { proof: string | number } | [proof: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -174,7 +174,7 @@ validate.form = validateForm
 
 /**
 * @see \App\Http\Controllers\PaymentProofController::decline
-* @see app/Http/Controllers/PaymentProofController.php:55
+* @see app/Http/Controllers/PaymentProofController.php:61
 * @route '/payment-proofs/{proof}/decline'
 */
 export const decline = (args: { proof: string | number } | [proof: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -189,7 +189,7 @@ decline.definition = {
 
 /**
 * @see \App\Http\Controllers\PaymentProofController::decline
-* @see app/Http/Controllers/PaymentProofController.php:55
+* @see app/Http/Controllers/PaymentProofController.php:61
 * @route '/payment-proofs/{proof}/decline'
 */
 decline.url = (args: { proof: string | number } | [proof: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -216,7 +216,7 @@ decline.url = (args: { proof: string | number } | [proof: string | number ] | st
 
 /**
 * @see \App\Http\Controllers\PaymentProofController::decline
-* @see app/Http/Controllers/PaymentProofController.php:55
+* @see app/Http/Controllers/PaymentProofController.php:61
 * @route '/payment-proofs/{proof}/decline'
 */
 decline.post = (args: { proof: string | number } | [proof: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -226,7 +226,7 @@ decline.post = (args: { proof: string | number } | [proof: string | number ] | s
 
 /**
 * @see \App\Http\Controllers\PaymentProofController::decline
-* @see app/Http/Controllers/PaymentProofController.php:55
+* @see app/Http/Controllers/PaymentProofController.php:61
 * @route '/payment-proofs/{proof}/decline'
 */
 const declineForm = (args: { proof: string | number } | [proof: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -236,7 +236,7 @@ const declineForm = (args: { proof: string | number } | [proof: string | number 
 
 /**
 * @see \App\Http\Controllers\PaymentProofController::decline
-* @see app/Http/Controllers/PaymentProofController.php:55
+* @see app/Http/Controllers/PaymentProofController.php:61
 * @route '/payment-proofs/{proof}/decline'
 */
 declineForm.post = (args: { proof: string | number } | [proof: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

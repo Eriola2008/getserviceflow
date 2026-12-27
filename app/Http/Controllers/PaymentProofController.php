@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Actions\Invoices\DeclinePaymentProof;
 use App\Actions\Invoices\ValidatePaymentProof;
 use App\Exceptions\Invoices\InvalidInvoiceTransitionException;
+use App\Exceptions\Subscriptions\AppointmentLimitExceededException;
 use App\Models\PaymentProof;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -41,7 +42,12 @@ class PaymentProofController extends Controller
 
         try {
             $invoice = $action->handle($proofModel, $request->user());
-        } catch (InvalidInvoiceTransitionException $exception) {
+        } catch (InvalidInvoiceTransitionException|AppointmentLimitExceededException $exception) {
+            // Flux de paiement complet (2026-12-27) : pour un paiement "avant le travail", valider
+            // la preuve crée aussi la vraie mission — si l'organisation a atteint sa limite
+            // d'abonnement à cet instant précis, toute la transaction annule (facture non payée,
+            // preuve toujours en attente, voir `ValidatePaymentProof`) ; l'owner voit une erreur
+            // claire plutôt qu'une page cassée.
             Inertia::flash('toast', ['type' => 'error', 'message' => $exception->getMessage()]);
 
             return back();

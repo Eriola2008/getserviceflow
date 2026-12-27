@@ -49,6 +49,7 @@ it('lets a customer request a job with only a custom "Other" item, no catalog se
             ['label' => 'Fix a leaking kitchen faucet', 'quantity' => 1, 'is_custom' => true],
         ],
         'payment_collection_method' => 'pay_directly',
+        'payment_timing' => 'after_validation',
     ])->assertRedirect(route('client.appointments.index'));
 
     $appointmentRequest = AppointmentRequest::where('customer_id', $customer->id)->sole();
@@ -79,6 +80,7 @@ it('lets a customer request a job with several catalog items plus a custom "Othe
         'requested_start_at' => now()->addDays(3)->toDateTimeString(),
         'notes' => 'Prefer the morning',
         'payment_collection_method' => 'cash_to_employee',
+        'payment_timing' => 'after_validation',
     ])->assertRedirect(route('client.appointments.index'));
 
     $appointmentRequest = AppointmentRequest::where('customer_id', $customer->id)->sole();
@@ -90,14 +92,30 @@ it('lets a customer request a job with several catalog items plus a custom "Othe
     Notification::assertSentTo($owner, NewJobRequestNotification::class);
 });
 
-it('requires the customer to choose a payment collection method', function () {
+it('requires the customer to choose a payment collection method when the organization has no default', function () {
     [, , $customer] = makeOrgOwnerCustomerAndService();
 
     $this->actingAs($customer, 'customer')->post(route('client.appointment-requests.store'), [
         'items' => [
             ['label' => 'Routine service', 'quantity' => 1, 'is_custom' => true],
         ],
+        'payment_timing' => 'after_validation',
     ])->assertInvalid(['payment_collection_method']);
+});
+
+it('falls back to the organization default payment collection method when the customer omits it', function () {
+    [$organization, $owner, $customer] = makeOrgOwnerCustomerAndService();
+    $organization->update(['payment_collection_method' => 'cash_to_employee']);
+
+    $this->actingAs($customer, 'customer')->post(route('client.appointment-requests.store'), [
+        'items' => [
+            ['label' => 'Routine service', 'quantity' => 1, 'is_custom' => true],
+        ],
+        'payment_timing' => 'after_validation',
+    ])->assertRedirect(route('client.appointments.index'));
+
+    $appointmentRequest = AppointmentRequest::where('customer_id', $customer->id)->sole();
+    expect($appointmentRequest->payment_collection_method->value)->toBe('cash_to_employee');
 });
 
 it('requires at least one item', function () {
@@ -106,7 +124,19 @@ it('requires at least one item', function () {
     $this->actingAs($customer, 'customer')->post(route('client.appointment-requests.store'), [
         'items' => [],
         'payment_collection_method' => 'pay_directly',
+        'payment_timing' => 'after_validation',
     ])->assertInvalid(['items']);
+});
+
+it('requires the customer to choose a payment timing', function () {
+    [, , $customer] = makeOrgOwnerCustomerAndService();
+
+    $this->actingAs($customer, 'customer')->post(route('client.appointment-requests.store'), [
+        'items' => [
+            ['label' => 'Routine service', 'quantity' => 1, 'is_custom' => true],
+        ],
+        'payment_collection_method' => 'pay_directly',
+    ])->assertInvalid(['payment_timing']);
 });
 
 it('lets the owner send a firm price offer, and the customer accepting it creates the real job with no further negotiation', function () {

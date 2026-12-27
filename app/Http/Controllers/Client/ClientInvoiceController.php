@@ -46,7 +46,13 @@ class ClientInvoiceController extends Controller
             'invoices' => $invoices,
             'paymentDetails' => [
                 'mobile_money_number' => $organization?->payment_mobile_money_number,
+                'mobile_money_network' => $organization?->payment_mobile_money_network,
                 'beneficiary_name' => $organization?->payment_beneficiary_name,
+                'bank_name' => $organization?->payment_bank_name,
+                'bank_account_name' => $organization?->payment_bank_account_name,
+                'bank_account_number' => $organization?->payment_bank_account_number,
+                'card_link' => $organization?->payment_card_link,
+                'cash_accepted' => (bool) $organization?->payment_cash_accepted,
                 'instructions' => $organization?->payment_instructions,
             ],
         ]);

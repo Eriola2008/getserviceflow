@@ -20,11 +20,17 @@ use Illuminate\Support\Str;
  * owner/manager (`ValidatePaymentProof`) fait réellement passer la facture à `paid`. Acteur
  * `Customer`, jamais `User` : ne réutilise pas `TransitionsInvoiceStatus` (même raisonnement que
  * `ConfirmAppointmentByCustomer`), `activity_logs.user_id` reste `null`.
+ *
+ * Flux de paiement complet (2026-12-27) : "un clic, caméra ou galerie, sans formulaire
+ * compliqué" — `amount`/`paid_at`/`payment_reference` sont désormais facultatifs et calculés ici
+ * (solde dû / aujourd'hui / rien) plutôt que saisis par le client, pour que les DEUX points
+ * d'entrée (facture normale, écran "payer maintenant" avant travail) bénéficient du même
+ * comportement sans dupliquer la logique côté contrôleur.
  */
 class SubmitPaymentProof
 {
     /**
-     * @param  array{amount: float|string, paid_at: string, payment_method: string, payment_reference?: string|null}  $attributes
+     * @param  array{amount?: float|string|null, paid_at?: string|null, payment_method: string, payment_reference?: string|null}  $attributes
      */
     public function handle(Invoice $invoice, Customer $customer, array $attributes, UploadedFile $photo): PaymentProof
     {
@@ -48,8 +54,8 @@ class SubmitPaymentProof
             $proof = PaymentProof::create([
                 'invoice_id' => $locked->id,
                 'submitted_by_customer_id' => $customer->id,
-                'amount' => $attributes['amount'],
-                'paid_at' => $attributes['paid_at'],
+                'amount' => $attributes['amount'] ?? $locked->balanceDue(),
+                'paid_at' => $attributes['paid_at'] ?? now()->toDateString(),
                 'payment_method' => PaymentMethod::from($attributes['payment_method']),
                 'payment_reference' => $attributes['payment_reference'] ?? null,
                 'photo_disk' => $disk,

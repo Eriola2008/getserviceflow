@@ -1,38 +1,18 @@
-import { Head, useForm, usePoll } from '@inertiajs/react';
-import { Banknote, Download, Receipt, Upload } from 'lucide-react';
-import { useState } from 'react';
+import { Head, usePoll } from '@inertiajs/react';
+import { Banknote, Download, Receipt } from 'lucide-react';
 import { InvoiceStatusBadge } from '@/components/invoices/invoice-status-badge';
 import {
     PaymentDetailsNote,
     type PaymentDetails,
 } from '@/components/payment-details-note';
+import { PaymentProofOneTap } from '@/components/payment-proof-one-tap';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import {
-    Dialog,
-    DialogClose,
-    DialogContent,
-    DialogDescription,
-    DialogFooter,
-    DialogHeader,
-    DialogTitle,
-} from '@/components/ui/dialog';
-import InputError from '@/components/input-error';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import {
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
-} from '@/components/ui/select';
-import { Spinner } from '@/components/ui/spinner';
 import { formatCalendarDate } from '@/lib/datetime';
 import { formatMoney } from '@/lib/currency';
 import { pdf } from '@/routes/client/invoices';
 import { store as storePaymentProof } from '@/routes/client/invoices/payment-proofs';
-import type { InvoiceStatusValue, PaymentMethodValue } from '@/types';
+import type { InvoiceStatusValue } from '@/types';
 
 type ClientInvoice = {
     id: number;
@@ -52,14 +32,6 @@ type Props = {
     paymentDetails: PaymentDetails;
 };
 
-const PAYMENT_METHODS: { value: PaymentMethodValue; label: string }[] = [
-    { value: 'cash', label: 'Cash' },
-    { value: 'mobile_money', label: 'Mobile Money' },
-    { value: 'bank_transfer', label: 'Bank transfer' },
-    { value: 'cheque', label: 'Cheque' },
-    { value: 'other', label: 'Other' },
-];
-
 function isOverdue(invoice: ClientInvoice): boolean {
     if (invoice.status !== 'issued' && invoice.status !== 'sent') {
         return false;
@@ -72,48 +44,9 @@ export default function ClientInvoicesIndex({
     invoices,
     paymentDetails,
 }: Props) {
-    const [submittingFor, setSubmittingFor] = useState<ClientInvoice | null>(
-        null,
-    );
-
     // Correctif de précision (2026-12-25) : une facture nouvellement émise, ou un paiement
     // validé/refusé, doivent apparaître ici sans rechargement manuel.
     usePoll(15000, { only: ['invoices'] });
-
-    const form = useForm<{
-        amount: string;
-        paid_at: string;
-        payment_method: PaymentMethodValue | '';
-        payment_reference: string;
-        photo: File | null;
-    }>({
-        amount: '',
-        paid_at: new Date().toISOString().slice(0, 10),
-        payment_method: '',
-        payment_reference: '',
-        photo: null,
-    });
-
-    function openSubmitDialog(invoice: ClientInvoice) {
-        form.reset();
-        form.setData('amount', invoice.total_amount);
-        setSubmittingFor(invoice);
-    }
-
-    function submitProof() {
-        if (!submittingFor) {
-            return;
-        }
-
-        form.post(storePaymentProof(submittingFor.id).url, {
-            forceFormData: true,
-            preserveScroll: true,
-            onSuccess: () => {
-                setSubmittingFor(null);
-                form.reset();
-            },
-        });
-    }
 
     return (
         <>
@@ -221,17 +154,14 @@ export default function ClientInvoicesIndex({
                                                     <PaymentDetailsNote
                                                         details={paymentDetails}
                                                     />
-                                                    <Button
-                                                        size="sm"
-                                                        onClick={() =>
-                                                            openSubmitDialog(
-                                                                invoice,
-                                                            )
+                                                    <PaymentProofOneTap
+                                                        details={paymentDetails}
+                                                        action={
+                                                            storePaymentProof(
+                                                                invoice.id,
+                                                            ).url
                                                         }
-                                                    >
-                                                        <Upload />
-                                                        I've paid — submit proof
-                                                    </Button>
+                                                    />
                                                 </div>
                                             )}
                                     </CardContent>
@@ -241,136 +171,6 @@ export default function ClientInvoicesIndex({
                     </div>
                 )}
             </div>
-
-            <Dialog
-                open={submittingFor !== null}
-                onOpenChange={(open) => !open && setSubmittingFor(null)}
-            >
-                <DialogContent>
-                    <DialogHeader>
-                        <DialogTitle>Submit payment proof</DialogTitle>
-                        <DialogDescription>
-                            An owner or manager will review this and confirm
-                            your payment. This is not automatic.
-                        </DialogDescription>
-                    </DialogHeader>
-
-                    <div className="space-y-4">
-                        <div className="grid gap-2">
-                            <Label htmlFor="amount">Amount paid</Label>
-                            <Input
-                                id="amount"
-                                type="number"
-                                step="0.01"
-                                min="0"
-                                value={form.data.amount}
-                                onChange={(event) =>
-                                    form.setData('amount', event.target.value)
-                                }
-                            />
-                            <InputError message={form.errors.amount} />
-                        </div>
-
-                        <div className="grid gap-2">
-                            <Label htmlFor="paid_at">Payment date</Label>
-                            <Input
-                                id="paid_at"
-                                type="date"
-                                value={form.data.paid_at}
-                                onChange={(event) =>
-                                    form.setData('paid_at', event.target.value)
-                                }
-                            />
-                            <InputError message={form.errors.paid_at} />
-                        </div>
-
-                        <div className="grid gap-2">
-                            <Label htmlFor="payment_method">
-                                Payment method
-                            </Label>
-                            <Select
-                                value={form.data.payment_method}
-                                onValueChange={(value) =>
-                                    form.setData(
-                                        'payment_method',
-                                        value as PaymentMethodValue,
-                                    )
-                                }
-                            >
-                                <SelectTrigger id="payment_method">
-                                    <SelectValue placeholder="Select a method" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    {PAYMENT_METHODS.map((method) => (
-                                        <SelectItem
-                                            key={method.value}
-                                            value={method.value}
-                                        >
-                                            {method.label}
-                                        </SelectItem>
-                                    ))}
-                                </SelectContent>
-                            </Select>
-                            <InputError message={form.errors.payment_method} />
-                        </div>
-
-                        <div className="grid gap-2">
-                            <Label htmlFor="payment_reference">
-                                Reference{' '}
-                                <span className="text-muted-foreground">
-                                    (optional)
-                                </span>
-                            </Label>
-                            <Input
-                                id="payment_reference"
-                                value={form.data.payment_reference}
-                                onChange={(event) =>
-                                    form.setData(
-                                        'payment_reference',
-                                        event.target.value,
-                                    )
-                                }
-                            />
-                            <InputError
-                                message={form.errors.payment_reference}
-                            />
-                        </div>
-
-                        <div className="grid gap-2">
-                            <Label htmlFor="photo">
-                                Proof (photo or screenshot)
-                            </Label>
-                            <Input
-                                id="photo"
-                                type="file"
-                                accept="image/*"
-                                onChange={(event) =>
-                                    form.setData(
-                                        'photo',
-                                        event.target.files?.[0] ?? null,
-                                    )
-                                }
-                            />
-                            <InputError message={form.errors.photo} />
-                        </div>
-                    </div>
-
-                    <DialogFooter className="gap-2">
-                        <DialogClose asChild>
-                            <Button variant="secondary" type="button">
-                                Back
-                            </Button>
-                        </DialogClose>
-                        <Button
-                            disabled={form.processing}
-                            onClick={submitProof}
-                        >
-                            {form.processing && <Spinner />}
-                            Submit
-                        </Button>
-                    </DialogFooter>
-                </DialogContent>
-            </Dialog>
         </>
     );
 }

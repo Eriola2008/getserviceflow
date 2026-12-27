@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../wayfinder'
 /**
 * @see \App\Http\Controllers\AppointmentRequestController::show
-* @see app/Http/Controllers/AppointmentRequestController.php:75
+* @see app/Http/Controllers/AppointmentRequestController.php:87
 * @route '/appointment-requests/{appointmentRequest}/voice'
 */
 export const show = (args: { appointmentRequest: string | number } | [appointmentRequest: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ show.definition = {
 
 /**
 * @see \App\Http\Controllers\AppointmentRequestController::show
-* @see app/Http/Controllers/AppointmentRequestController.php:75
+* @see app/Http/Controllers/AppointmentRequestController.php:87
 * @route '/appointment-requests/{appointmentRequest}/voice'
 */
 show.url = (args: { appointmentRequest: string | number } | [appointmentRequest: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -43,7 +43,7 @@ show.url = (args: { appointmentRequest: string | number } | [appointmentRequest:
 
 /**
 * @see \App\Http\Controllers\AppointmentRequestController::show
-* @see app/Http/Controllers/AppointmentRequestController.php:75
+* @see app/Http/Controllers/AppointmentRequestController.php:87
 * @route '/appointment-requests/{appointmentRequest}/voice'
 */
 show.get = (args: { appointmentRequest: string | number } | [appointmentRequest: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -53,7 +53,7 @@ show.get = (args: { appointmentRequest: string | number } | [appointmentRequest:
 
 /**
 * @see \App\Http\Controllers\AppointmentRequestController::show
-* @see app/Http/Controllers/AppointmentRequestController.php:75
+* @see app/Http/Controllers/AppointmentRequestController.php:87
 * @route '/appointment-requests/{appointmentRequest}/voice'
 */
 show.head = (args: { appointmentRequest: string | number } | [appointmentRequest: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -63,7 +63,7 @@ show.head = (args: { appointmentRequest: string | number } | [appointmentRequest
 
 /**
 * @see \App\Http\Controllers\AppointmentRequestController::show
-* @see app/Http/Controllers/AppointmentRequestController.php:75
+* @see app/Http/Controllers/AppointmentRequestController.php:87
 * @route '/appointment-requests/{appointmentRequest}/voice'
 */
 const showForm = (args: { appointmentRequest: string | number } | [appointmentRequest: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -73,7 +73,7 @@ const showForm = (args: { appointmentRequest: string | number } | [appointmentRe
 
 /**
 * @see \App\Http\Controllers\AppointmentRequestController::show
-* @see app/Http/Controllers/AppointmentRequestController.php:75
+* @see app/Http/Controllers/AppointmentRequestController.php:87
 * @route '/appointment-requests/{appointmentRequest}/voice'
 */
 showForm.get = (args: { appointmentRequest: string | number } | [appointmentRequest: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -83,7 +83,7 @@ showForm.get = (args: { appointmentRequest: string | number } | [appointmentRequ
 
 /**
 * @see \App\Http\Controllers\AppointmentRequestController::show
-* @see app/Http/Controllers/AppointmentRequestController.php:75
+* @see app/Http/Controllers/AppointmentRequestController.php:87
 * @route '/appointment-requests/{appointmentRequest}/voice'
 */
 showForm.head = (args: { appointmentRequest: string | number } | [appointmentRequest: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({

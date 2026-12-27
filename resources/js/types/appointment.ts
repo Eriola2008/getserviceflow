@@ -57,6 +57,7 @@ export type Appointment = {
     price_adjustment_decline_reason: string | null;
     price_adjusted_by: { id: number; name: string } | null;
     status: AppointmentStatusValue;
+    journey_step: string | null;
     cancellation_reason: string | null;
     rescheduled_to_appointment_id: number | null;
     created_at: string;

@@ -36,6 +36,7 @@ const PAYMENT_METHOD_LABELS: Record<PaymentMethodValue, string> = {
     bank_transfer: 'Bank transfer',
     cheque: 'Cheque',
     mobile_money: 'Mobile Money',
+    card: 'Card',
     other: 'Other',
 };
 

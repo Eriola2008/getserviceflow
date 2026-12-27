@@ -2,10 +2,13 @@
 
 namespace App\Actions\Invoices;
 
+use App\Actions\Appointments\CreateAppointment;
+use App\Enums\AppointmentRequestStatus;
 use App\Enums\InvoiceStatus;
 use App\Enums\PaymentProofStatus;
 use App\Exceptions\Invoices\InvalidInvoiceTransitionException;
 use App\Models\ActivityLog;
+use App\Models\AppointmentRequest;
 use App\Models\Invoice;
 use App\Models\Payment;
 use App\Models\PaymentProof;
@@ -20,9 +23,21 @@ use Illuminate\Support\Facades\DB;
  * jamais une seconde comptabilité parallèle). Marque le solde total réglé (montant de la preuve
  * non comparé au centime près : si le montant semblait incorrect, l'owner/manager doit refuser
  * et demander une nouvelle soumission, jamais une validation partielle ambiguë).
+ *
+ * Flux de paiement complet (2026-12-27) : quand la facture validée vient du parcours "paiement
+ * avant le travail" (`appointment_id` encore `null` à ce stade — voir
+ * `AppointmentRequestController::offerPrice()`), c'est ICI, et seulement ici, que la vraie
+ * `Appointment` est enfin créée — confirmation explicite du porteur du projet : rien n'apparaît
+ * sur le calendrier/l'agenda de l'employé tant que le paiement n'est pas confirmé. Mêmes
+ * attributs que `ClientAppointmentRequestController::acceptOffer()` (même conversion de fuseau
+ * horaire pour `offered_start_at`), dans la MÊME transaction que le paiement : si
+ * `CreateAppointment` échoue (ex. limite d'abonnement atteinte), tout annule — la facture reste
+ * non payée, la preuve reste en attente, jamais un paiement confirmé sans mission réelle créée.
  */
 class ValidatePaymentProof
 {
+    public function __construct(private readonly CreateAppointment $createAppointment) {}
+
     public function handle(PaymentProof $proof, User $actor): Invoice
     {
         $invoice = DB::transaction(function () use ($proof, $actor) {
@@ -52,7 +67,49 @@ class ValidatePaymentProof
                 'notes' => "Validated from payment proof #{$lockedProof->id}",
             ]);
 
-            $locked->update(['status' => InvoiceStatus::Paid]);
+            $appointmentId = null;
+
+            // Un `appointment_id` absent ne signifie PAS, à lui seul, "vient du parcours paiement
+            // avant le travail" — une facture créée manuellement (`InvoiceController`, jamais liée
+            // à une demande) n'en a pas non plus. Seule l'existence réelle d'une `AppointmentRequest`
+            // pointant vers cette facture déclenche la création de mission ici.
+            $appointmentRequest = $locked->appointment_id === null
+                ? AppointmentRequest::where('invoice_id', $locked->id)->lockForUpdate()->first()
+                : null;
+
+            if ($appointmentRequest !== null) {
+                $wallClockStart = $appointmentRequest->offered_start_at->copy()
+                    ->setTimezone($appointmentRequest->organization->timezone)
+                    ->format('Y-m-d H:i:s');
+
+                $appointment = $this->createAppointment->handle($appointmentRequest->priceSetBy, [
+                    'customer_id' => $appointmentRequest->customer_id,
+                    'service_id' => $appointmentRequest->service_id,
+                    'title' => $appointmentRequest->title ?? $appointmentRequest->service?->name,
+                    'description' => $appointmentRequest->notes,
+                    'address' => $appointmentRequest->customer->address,
+                    'scheduled_start_at' => $wallClockStart,
+                    'organization_member_ids' => [$appointmentRequest->offered_member_id],
+                    'unit_price' => $appointmentRequest->final_price,
+                    'tax_rate' => 0,
+                    'currency' => $appointmentRequest->organization->currency,
+                    'payment_collection_method' => $appointmentRequest->payment_collection_method?->value,
+                    'payment_timing' => $appointmentRequest->payment_timing?->value,
+                ]);
+
+                $appointmentId = $appointment->id;
+
+                $appointmentRequest->update([
+                    'status' => AppointmentRequestStatus::Approved,
+                    'appointment_id' => $appointment->id,
+                    'reviewed_at' => now(),
+                ]);
+            }
+
+            $locked->update([
+                'status' => InvoiceStatus::Paid,
+                ...($appointmentId !== null ? ['appointment_id' => $appointmentId] : []),
+            ]);
 
             $lockedProof->update([
                 'status' => PaymentProofStatus::Approved,

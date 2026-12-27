@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\AppointmentRequestStatus;
 use App\Enums\PaymentCollectionMethod;
+use App\Enums\PaymentTiming;
 use App\Models\Concerns\BelongsToOrganization;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -27,6 +28,8 @@ class AppointmentRequest extends Model
         'offered_start_at',
         'offered_member_id',
         'payment_collection_method',
+        'payment_timing',
+        'invoice_id',
         'decline_reason',
         'voice_disk',
         'voice_path',
@@ -48,6 +51,7 @@ class AppointmentRequest extends Model
             'price_set_at' => 'datetime',
             'offered_start_at' => 'datetime',
             'payment_collection_method' => PaymentCollectionMethod::class,
+            'payment_timing' => PaymentTiming::class,
         ];
     }
 
@@ -64,6 +68,17 @@ class AppointmentRequest extends Model
     public function appointment(): BelongsTo
     {
         return $this->belongsTo(Appointment::class);
+    }
+
+    /**
+     * Lien court terme (flux de paiement complet, 2026-12-27) : renseigné dès la mise à prix
+     * quand `payment_timing` est "avant le travail", le temps que le client paie — jamais une
+     * seconde source de vérité durable, voir `ValidatePaymentProof` qui recopie vers
+     * `appointment_id`/`invoices.appointment_id` dès paiement confirmé.
+     */
+    public function invoice(): BelongsTo
+    {
+        return $this->belongsTo(Invoice::class);
     }
 
     public function photos(): HasMany

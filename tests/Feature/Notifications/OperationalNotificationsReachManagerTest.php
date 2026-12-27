@@ -71,6 +71,7 @@ it('notifies both the owner and the manager of a new client job request, never t
             ['label' => 'Fix a leaking kitchen faucet', 'quantity' => 1, 'is_custom' => true],
         ],
         'payment_collection_method' => 'pay_directly',
+        'payment_timing' => 'after_validation',
     ])->assertRedirect();
 
     Notification::assertSentTo($owner, NewJobRequestNotification::class);

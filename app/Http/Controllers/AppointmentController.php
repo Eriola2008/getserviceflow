@@ -39,6 +39,7 @@ use App\Models\Customer;
 use App\Models\OrganizationMember;
 use App\Models\Service;
 use App\Notifications\JobMessageRepliedNotification;
+use App\Support\JobJourneyStep;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -69,7 +70,12 @@ class AppointmentController extends Controller
         $organizationTimezone = $user->activeOrganization()?->timezone ?? 'UTC';
 
         $appointments = Appointment::query()
-            ->with(['customer:id,name,address,phone', 'service:id,name', 'assignedMembers.user:id,name'])
+            ->with([
+                'customer:id,name,address,phone', 'service:id,name', 'assignedMembers.user:id,name',
+                // Flux de paiement complet (2026-12-27) : vocabulaire unifié `JobJourneyStep`,
+                // additif à côté du statut existant — voir `JobJourneyStep::forAppointment()`.
+                'appointmentRequest.invoice.paymentProofs', 'invoices.paymentProofs',
+            ])
             ->when($isEmployeeOnly, function ($query) use ($user) {
                 $memberId = OrganizationMember::query()
                     ->where('organization_id', $user->activeOrganization()?->id)
@@ -98,6 +104,7 @@ class AppointmentController extends Controller
             ->withQueryString()
             ->through(fn (Appointment $appointment) => [
                 ...$appointment->toArray(),
+                'journey_step' => JobJourneyStep::forAppointment($appointment),
                 'can' => [
                     // Correctif réel (retour terrain, 2026-12-26) : un employé ne voyait jamais ce
                     // lien (gardé jusqu'ici sur `can.update`, owner/manager uniquement) — il ne

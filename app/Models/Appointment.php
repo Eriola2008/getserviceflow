@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\AppointmentStatus;
 use App\Enums\PaymentCollectionMethod;
+use App\Enums\PaymentTiming;
 use App\Enums\PriceAdjustmentStatus;
 use App\Models\Concerns\BelongsToOrganization;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -11,6 +12,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Appointment extends Model
@@ -47,6 +49,7 @@ class Appointment extends Model
         'price_adjustment_reviewed_by',
         'price_adjustment_reviewed_at',
         'payment_collection_method',
+        'payment_timing',
     ];
 
     protected function casts(): array
@@ -65,6 +68,7 @@ class Appointment extends Model
             'price_adjustment_status' => PriceAdjustmentStatus::class,
             'price_adjustment_reviewed_at' => 'datetime',
             'payment_collection_method' => PaymentCollectionMethod::class,
+            'payment_timing' => PaymentTiming::class,
         ];
     }
 
@@ -148,6 +152,16 @@ class Appointment extends Model
     public function invoices(): HasMany
     {
         return $this->hasMany(Invoice::class);
+    }
+
+    /**
+     * Flux de paiement complet (2026-12-27) : inverse de `AppointmentRequest::appointment()` —
+     * `null` pour une mission créée directement par l'organisation, jamais issue d'une demande
+     * client. Sert uniquement au calcul additif de `JobJourneyStep`, jamais à la logique métier.
+     */
+    public function appointmentRequest(): HasOne
+    {
+        return $this->hasOne(AppointmentRequest::class);
     }
 
     public function priceAdjustedBy(): BelongsTo

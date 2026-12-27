@@ -14,6 +14,7 @@ import {
     PaymentDetailsNote,
     type PaymentDetails,
 } from '@/components/payment-details-note';
+import { PaymentProofOneTap } from '@/components/payment-proof-one-tap';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -27,9 +28,11 @@ import {
     declineOffer,
 } from '@/routes/client/appointment-requests';
 import { show } from '@/routes/client/appointments';
+import { store as storePaymentProof } from '@/routes/client/invoices/payment-proofs';
 import type {
     AppointmentStatusValue,
     PaymentCollectionMethodValue,
+    PaymentTimingValue,
 } from '@/types';
 
 type ClientAppointment = {
@@ -52,6 +55,10 @@ type ClientAppointmentRequest = {
     offered_start_at: string | null;
     offered_member: string | null;
     payment_collection_method: PaymentCollectionMethodValue;
+    payment_timing: PaymentTimingValue | null;
+    invoice_id: number | null;
+    invoice_status: string | null;
+    journey_step: string | null;
     currency: string;
 };
 
@@ -139,6 +146,11 @@ export default function ClientAppointmentsIndex({
                                                 : 'Price offer received'}
                                         </Badge>
                                     </div>
+                                    {request.journey_step && (
+                                        <p className="text-xs text-muted-foreground">
+                                            {request.journey_step}
+                                        </p>
+                                    )}
 
                                     {request.status === 'pending' && (
                                         <p className="text-sm text-muted-foreground">
@@ -179,48 +191,123 @@ export default function ClientAppointmentsIndex({
                                                 )}
                                             </div>
 
-                                            {request.payment_collection_method ===
-                                                'pay_directly' && (
-                                                <PaymentDetailsNote
-                                                    details={paymentDetails}
-                                                    title="Your request is accepted — here's how to pay once the job is done"
-                                                />
-                                            )}
-
-                                            <div className="flex gap-2">
-                                                <Button
-                                                    size="sm"
-                                                    disabled={
-                                                        respondingId ===
-                                                        request.id
-                                                    }
-                                                    onClick={() =>
-                                                        respond(request, true)
-                                                    }
-                                                >
-                                                    {respondingId ===
-                                                    request.id ? (
-                                                        <Spinner />
+                                            {request.payment_timing ===
+                                                'before_work' &&
+                                            request.invoice_id ? (
+                                                <>
+                                                    {request.invoice_status ===
+                                                    'payment_pending_verification' ? (
+                                                        <div className="rounded-lg bg-secondary/60 p-3 text-sm text-muted-foreground">
+                                                            We're verifying your
+                                                            payment — we'll
+                                                            confirm and schedule
+                                                            the job as soon as
+                                                            it's approved.
+                                                        </div>
                                                     ) : (
-                                                        <Check />
+                                                        <>
+                                                            <PaymentDetailsNote
+                                                                details={
+                                                                    paymentDetails
+                                                                }
+                                                                title="Pay now to confirm this job — it's scheduled as soon as we confirm your payment"
+                                                            />
+                                                            <PaymentProofOneTap
+                                                                details={
+                                                                    paymentDetails
+                                                                }
+                                                                action={
+                                                                    storePaymentProof(
+                                                                        request.invoice_id,
+                                                                    ).url
+                                                                }
+                                                                buttonLabel="I've paid — send proof"
+                                                                onSuccess={() =>
+                                                                    router.reload(
+                                                                        {
+                                                                            only: [
+                                                                                'requests',
+                                                                            ],
+                                                                        },
+                                                                    )
+                                                                }
+                                                            />
+                                                        </>
                                                     )}
-                                                    Accept
-                                                </Button>
-                                                <Button
-                                                    size="sm"
-                                                    variant="outline"
-                                                    disabled={
-                                                        respondingId ===
-                                                        request.id
-                                                    }
-                                                    onClick={() =>
-                                                        respond(request, false)
-                                                    }
-                                                >
-                                                    <X />
-                                                    Decline
-                                                </Button>
-                                            </div>
+                                                    <Button
+                                                        size="sm"
+                                                        variant="outline"
+                                                        disabled={
+                                                            respondingId ===
+                                                                request.id ||
+                                                            request.invoice_status ===
+                                                                'payment_pending_verification'
+                                                        }
+                                                        onClick={() =>
+                                                            respond(
+                                                                request,
+                                                                false,
+                                                            )
+                                                        }
+                                                    >
+                                                        <X />
+                                                        Decline
+                                                    </Button>
+                                                </>
+                                            ) : (
+                                                <>
+                                                    {request.payment_collection_method ===
+                                                        'pay_directly' && (
+                                                        <PaymentDetailsNote
+                                                            details={
+                                                                paymentDetails
+                                                            }
+                                                            title="Your request is accepted — here's how to pay once the job is done"
+                                                        />
+                                                    )}
+
+                                                    <div className="flex gap-2">
+                                                        <Button
+                                                            size="sm"
+                                                            disabled={
+                                                                respondingId ===
+                                                                request.id
+                                                            }
+                                                            onClick={() =>
+                                                                respond(
+                                                                    request,
+                                                                    true,
+                                                                )
+                                                            }
+                                                        >
+                                                            {respondingId ===
+                                                            request.id ? (
+                                                                <Spinner />
+                                                            ) : (
+                                                                <Check />
+                                                            )}
+                                                            Accept
+                                                        </Button>
+                                                        <Button
+                                                            size="sm"
+                                                            variant="outline"
+                                                            disabled={
+                                                                respondingId ===
+                                                                request.id
+                                                            }
+                                                            onClick={() =>
+                                                                respond(
+                                                                    request,
+                                                                    false,
+                                                                )
+                                                            }
+                                                        >
+                                                            <X />
+                                                            Decline
+                                                        </Button>
+                                                    </div>
+                                                </>
+                                            )}
                                         </>
                                     )}
                                 </CardContent>

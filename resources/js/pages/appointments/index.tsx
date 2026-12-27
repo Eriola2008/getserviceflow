@@ -400,6 +400,13 @@ export default function AppointmentsIndex({
                                                                 appointment.status
                                                             }
                                                         />
+                                                        {appointment.journey_step && (
+                                                            <p className="mt-1 text-xs text-muted-foreground">
+                                                                {
+                                                                    appointment.journey_step
+                                                                }
+                                                            </p>
+                                                        )}
                                                     </TableCell>
                                                     <TableCell className="pr-6">
                                                         <AppointmentRowActions
@@ -441,6 +448,13 @@ export default function AppointmentsIndex({
                                                         {appointment.customer
                                                             ?.name ?? '—'}
                                                     </div>
+                                                    {appointment.journey_step && (
+                                                        <div className="text-xs text-muted-foreground">
+                                                            {
+                                                                appointment.journey_step
+                                                            }
+                                                        </div>
+                                                    )}
                                                 </div>
                                                 <div className="flex items-center gap-1">
                                                     <AppointmentStatusBadge

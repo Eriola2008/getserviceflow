@@ -29,7 +29,14 @@ export type Organization = {
     timezone: string;
     status: 'active' | 'suspended' | 'archived';
     payment_mobile_money_number: string | null;
+    payment_mobile_money_network: string | null;
     payment_beneficiary_name: string | null;
+    payment_bank_name: string | null;
+    payment_bank_account_name: string | null;
+    payment_bank_account_number: string | null;
+    payment_card_link: string | null;
+    payment_cash_accepted: boolean;
+    payment_collection_method: 'cash_to_employee' | 'pay_directly' | null;
     payment_instructions: string | null;
 };
 

@@ -51,6 +51,7 @@ it('lets a customer attach a voice note to a request, played back only by the ri
             ['label' => 'Fix a leaking kitchen faucet', 'quantity' => 1, 'is_custom' => true],
         ],
         'payment_collection_method' => 'pay_directly',
+        'payment_timing' => 'after_validation',
         'voice' => UploadedFile::fake()->create('note.webm', 80, 'audio/webm'),
         'voice_duration_seconds' => 25,
     ])->assertRedirect(route('client.appointments.index'));
@@ -81,6 +82,7 @@ it('never requires a voice note to submit a request', function () {
             ['label' => 'Fix a leaking kitchen faucet', 'quantity' => 1, 'is_custom' => true],
         ],
         'payment_collection_method' => 'pay_directly',
+        'payment_timing' => 'after_validation',
     ])->assertRedirect(route('client.appointments.index'));
 
     $appointmentRequest = AppointmentRequest::where('customer_id', $customer->id)->sole();

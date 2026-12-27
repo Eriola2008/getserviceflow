@@ -14,6 +14,7 @@ use App\Models\Organization;
 use App\Notifications\JobCancellationRequestedNotification;
 use App\Notifications\JobMessageReceivedNotification;
 use App\Notifications\JobRescheduleRequestedNotification;
+use App\Support\JobJourneyStep;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -46,7 +47,15 @@ class ClientAppointmentController extends Controller
         $requests = $customer
             ->appointmentRequests()
             ->whereIn('status', [AppointmentRequestStatus::Pending, AppointmentRequestStatus::AwaitingPriceAcceptance])
-            ->with('offeredMember.user:id,name', 'service:id,name')
+            ->with(
+                'offeredMember.user:id,name',
+                'service:id,name',
+                // Flux de paiement complet (2026-12-27) : `JobJourneyStep` a besoin de l'intégralité
+                // de l'invoice (pas juste `id,status`) pour résoudre `paymentProofs` — voir
+                // `JobJourneyStep::forRequest()`.
+                'invoice.paymentProofs',
+                'appointment.invoices.paymentProofs',
+            )
             ->orderByDesc('created_at')
             ->get()
             ->map(fn (AppointmentRequest $appointmentRequest) => [
@@ -58,6 +67,10 @@ class ClientAppointmentController extends Controller
                 'offered_start_at' => $appointmentRequest->offered_start_at,
                 'offered_member' => $appointmentRequest->offeredMember?->user?->name,
                 'payment_collection_method' => $appointmentRequest->payment_collection_method?->value,
+                'payment_timing' => $appointmentRequest->payment_timing?->value,
+                'invoice_id' => $appointmentRequest->invoice_id,
+                'invoice_status' => $appointmentRequest->invoice?->status?->value,
+                'journey_step' => JobJourneyStep::forRequest($appointmentRequest),
                 'currency' => $appointmentRequest->organization->currency,
             ]);
 
@@ -72,13 +85,19 @@ class ClientAppointmentController extends Controller
     }
 
     /**
-     * @return array{mobile_money_number: string|null, beneficiary_name: string|null, instructions: string|null}
+     * @return array{mobile_money_number: string|null, mobile_money_network: string|null, beneficiary_name: string|null, bank_name: string|null, bank_account_name: string|null, bank_account_number: string|null, card_link: string|null, cash_accepted: bool, instructions: string|null}
      */
     private function paymentDetails(?Organization $organization): array
     {
         return [
             'mobile_money_number' => $organization?->payment_mobile_money_number,
+            'mobile_money_network' => $organization?->payment_mobile_money_network,
             'beneficiary_name' => $organization?->payment_beneficiary_name,
+            'bank_name' => $organization?->payment_bank_name,
+            'bank_account_name' => $organization?->payment_bank_account_name,
+            'bank_account_number' => $organization?->payment_bank_account_number,
+            'card_link' => $organization?->payment_card_link,
+            'cash_accepted' => (bool) $organization?->payment_cash_accepted,
             'instructions' => $organization?->payment_instructions,
         ];
     }

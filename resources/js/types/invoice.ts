@@ -34,6 +34,7 @@ export type PaymentMethodValue =
     | 'bank_transfer'
     | 'cheque'
     | 'mobile_money'
+    | 'card'
     | 'other';
 
 export type InvoiceItem = {

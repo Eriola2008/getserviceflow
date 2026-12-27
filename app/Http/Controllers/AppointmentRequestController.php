@@ -2,12 +2,18 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\Invoices\CancelInvoice;
+use App\Actions\Invoices\CreateInvoiceFromJob;
+use App\Actions\Invoices\IssueInvoice;
 use App\Enums\AppointmentRequestStatus;
+use App\Enums\InvoiceStatus;
+use App\Enums\PaymentTiming;
 use App\Models\Appointment;
 use App\Models\AppointmentRequest;
 use App\Models\OrganizationMember;
 use App\Notifications\JobRequestDeclinedNotification;
 use App\Notifications\JobRequestPriceOfferedNotification;
+use App\Support\JobJourneyStep;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -34,7 +40,12 @@ class AppointmentRequestController extends Controller
         Gate::authorize('create', Appointment::class);
 
         $requests = AppointmentRequest::query()
-            ->with(['customer:id,name', 'service:id,name', 'photos', 'items', 'offeredMember.user:id,name'])
+            ->with([
+                'customer:id,name', 'service:id,name', 'photos', 'items', 'offeredMember.user:id,name',
+                // Flux de paiement complet (2026-12-27) : vocabulaire unifié `JobJourneyStep`,
+                // calculé sans requête supplémentaire — voir `JobJourneyStep::forRequest()`.
+                'invoice.paymentProofs', 'appointment.invoices.paymentProofs',
+            ])
             ->orderByRaw("CASE WHEN status = 'pending' THEN 0 WHEN status = 'awaiting_price_acceptance' THEN 1 ELSE 2 END")
             ->orderByDesc('created_at')
             ->get()
@@ -46,6 +57,7 @@ class AppointmentRequestController extends Controller
                 'voice_url' => $appointmentRequest->hasVoiceNote()
                     ? route('appointment-requests.voice.show', $appointmentRequest->id)
                     : null,
+                'journey_step' => JobJourneyStep::forRequest($appointmentRequest),
             ]);
 
         return Inertia::render('appointment-requests/index', [
@@ -95,8 +107,13 @@ class AppointmentRequestController extends Controller
      * une fois `approved` (la vraie mission existe déjà à ce stade, voir `acceptOffer()`) ni
      * `declined`. Chaque appel écrase simplement l'offre précédente et renotifie le client.
      */
-    public function offerPrice(Request $request, int $appointmentRequest): RedirectResponse
-    {
+    public function offerPrice(
+        Request $request,
+        int $appointmentRequest,
+        CreateInvoiceFromJob $createInvoiceFromJob,
+        IssueInvoice $issueInvoice,
+        CancelInvoice $cancelInvoice,
+    ): RedirectResponse {
         Gate::authorize('create', Appointment::class);
 
         $appointmentRequest = AppointmentRequest::findOrFail($appointmentRequest);
@@ -133,6 +150,31 @@ class AppointmentRequestController extends Controller
             'price_set_at' => now(),
             'status' => AppointmentRequestStatus::AwaitingPriceAcceptance,
         ]);
+
+        // Paiement "avant le travail" (flux de paiement complet, 2026-12-27) : le client doit
+        // recevoir le montant et les moyens de paiement DÈS la mise à prix, jamais après une
+        // acceptation explicite (voir `ClientAppointmentRequestController::acceptOffer()`, qui
+        // refuse désormais ce chemin pour ce choix de paiement — payer EST l'acceptation). Une
+        // révision de prix remplace entièrement la facture précédente plutôt que de la modifier
+        // en place, jamais une fois une preuve de paiement est déjà en cours d'examen.
+        if ($appointmentRequest->payment_timing === PaymentTiming::BeforeWork) {
+            $existingInvoice = $appointmentRequest->invoice;
+
+            if ($existingInvoice !== null) {
+                abort_if(
+                    $existingInvoice->status === InvoiceStatus::PaymentPendingVerification,
+                    409,
+                    'A payment proof is already pending review for this request — review it before changing the price.',
+                );
+
+                if ($existingInvoice->status->canTransitionTo(InvoiceStatus::Cancelled)) {
+                    $cancelInvoice->handle($existingInvoice, $request->user());
+                }
+            }
+
+            $invoice = $createInvoiceFromJob->handle($request->user(), $appointmentRequest->fresh());
+            $issueInvoice->handle($invoice, $request->user());
+        }
 
         $appointmentRequest->customer->notify(new JobRequestPriceOfferedNotification($appointmentRequest, $isRevision));
 

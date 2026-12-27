@@ -2,7 +2,13 @@ import { Wallet } from 'lucide-react';
 
 export type PaymentDetails = {
     mobile_money_number: string | null;
+    mobile_money_network: string | null;
     beneficiary_name: string | null;
+    bank_name: string | null;
+    bank_account_name: string | null;
+    bank_account_number: string | null;
+    card_link: string | null;
+    cash_accepted: boolean;
     instructions: string | null;
 };
 
@@ -22,6 +28,10 @@ export function PaymentDetailsNote({
     const hasDetails = Boolean(
         details.mobile_money_number ||
         details.beneficiary_name ||
+        details.bank_name ||
+        details.bank_account_number ||
+        details.card_link ||
+        details.cash_accepted ||
         details.instructions,
     );
 
@@ -35,7 +45,11 @@ export function PaymentDetailsNote({
                 <div className="mt-1 space-y-0.5 text-muted-foreground">
                     {details.mobile_money_number && (
                         <p>
-                            Mobile Money:{' '}
+                            Mobile Money
+                            {details.mobile_money_network
+                                ? ` (${details.mobile_money_network})`
+                                : ''}
+                            :{' '}
                             <span className="font-medium text-foreground">
                                 {details.mobile_money_number}
                             </span>
@@ -49,6 +63,38 @@ export function PaymentDetailsNote({
                             </span>
                         </p>
                     )}
+                    {details.bank_name && (
+                        <p>
+                            Bank transfer:{' '}
+                            <span className="font-medium text-foreground">
+                                {details.bank_name}
+                            </span>
+                            {details.bank_account_name &&
+                                ` — ${details.bank_account_name}`}
+                        </p>
+                    )}
+                    {details.bank_account_number && (
+                        <p>
+                            Account / IBAN:{' '}
+                            <span className="font-medium text-foreground">
+                                {details.bank_account_number}
+                            </span>
+                        </p>
+                    )}
+                    {details.card_link && (
+                        <p>
+                            Pay by card:{' '}
+                            <a
+                                href={details.card_link}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="font-medium text-foreground underline"
+                            >
+                                Open payment link
+                            </a>
+                        </p>
+                    )}
+                    {details.cash_accepted && <p>Cash is accepted.</p>}
                     {details.instructions && (
                         <p className="mt-1">{details.instructions}</p>
                     )}

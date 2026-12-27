@@ -30,10 +30,11 @@ import {
 } from '@/lib/service-catalog';
 import { index } from '@/routes/client/appointments';
 import { store } from '@/routes/client/appointment-requests';
-import type { PaymentCollectionMethodValue } from '@/types';
+import type { PaymentCollectionMethodValue, PaymentTimingValue } from '@/types';
 
 type Props = {
     customerAddress: string | null;
+    organizationPaymentCollectionMethod: PaymentCollectionMethodValue | null;
 };
 
 type SelectedItem = {
@@ -50,7 +51,9 @@ const STEPS = ['service', 'schedule', 'payment', 'extras', 'review'] as const;
 
 type Step = (typeof STEPS)[number];
 
-export default function ClientAppointmentRequestCreate(_props: Props) {
+export default function ClientAppointmentRequestCreate({
+    organizationPaymentCollectionMethod,
+}: Props) {
     const [stepIndex, setStepIndex] = useState(0);
     const step: Step = STEPS[stepIndex];
     const [catalogQuery, setCatalogQuery] = useState('');
@@ -71,6 +74,7 @@ export default function ClientAppointmentRequestCreate(_props: Props) {
         requested_start_at: string;
         notes: string;
         payment_collection_method: PaymentCollectionMethodValue | '';
+        payment_timing: PaymentTimingValue | '';
         photos: File[];
         voice: File | null;
         voice_duration_seconds: number | null;
@@ -79,6 +83,7 @@ export default function ClientAppointmentRequestCreate(_props: Props) {
         requested_start_at: '',
         notes: '',
         payment_collection_method: '',
+        payment_timing: '',
         photos: [],
         voice: null,
         voice_duration_seconds: null,
@@ -179,7 +184,11 @@ export default function ClientAppointmentRequestCreate(_props: Props) {
         }
 
         if (current === 'payment') {
-            return form.data.payment_collection_method !== '';
+            const methodOk =
+                organizationPaymentCollectionMethod !== null ||
+                form.data.payment_collection_method !== '';
+
+            return methodOk && form.data.payment_timing !== '';
         }
 
         return true;
@@ -547,59 +556,127 @@ export default function ClientAppointmentRequestCreate(_props: Props) {
                 )}
 
                 {step === 'payment' && (
-                    <div className="space-y-3">
-                        <button
-                            type="button"
-                            onClick={() =>
-                                form.setData(
-                                    'payment_collection_method',
-                                    'cash_to_employee',
-                                )
-                            }
-                            className={`flex w-full items-center gap-3 rounded-xl border p-4 text-left ${form.data.payment_collection_method === 'cash_to_employee' ? 'border-primary bg-primary/10' : 'border-border bg-card'}`}
-                        >
-                            <Banknote className="size-5 text-primary" />
-                            <div>
-                                <p className="font-medium">
-                                    Cash to the team member
+                    <div className="space-y-6">
+                        {organizationPaymentCollectionMethod === null && (
+                            <div className="space-y-3">
+                                <p className="text-sm font-medium text-muted-foreground">
+                                    Who do you pay?
                                 </p>
-                                <p className="text-sm text-muted-foreground">
-                                    Pay on site, once the job is done.
-                                </p>
-                            </div>
-                            {form.data.payment_collection_method ===
-                                'cash_to_employee' && (
-                                <Check className="ml-auto size-5 text-primary" />
-                            )}
-                        </button>
+                                <button
+                                    type="button"
+                                    onClick={() =>
+                                        form.setData(
+                                            'payment_collection_method',
+                                            'cash_to_employee',
+                                        )
+                                    }
+                                    className={`flex w-full items-center gap-3 rounded-xl border p-4 text-left ${form.data.payment_collection_method === 'cash_to_employee' ? 'border-primary bg-primary/10' : 'border-border bg-card'}`}
+                                >
+                                    <Banknote className="size-5 text-primary" />
+                                    <div>
+                                        <p className="font-medium">
+                                            Cash to the team member
+                                        </p>
+                                        <p className="text-sm text-muted-foreground">
+                                            Pay on site, once the job is done.
+                                        </p>
+                                    </div>
+                                    {form.data.payment_collection_method ===
+                                        'cash_to_employee' && (
+                                        <Check className="ml-auto size-5 text-primary" />
+                                    )}
+                                </button>
 
-                        <button
-                            type="button"
-                            onClick={() =>
-                                form.setData(
-                                    'payment_collection_method',
-                                    'pay_directly',
-                                )
-                            }
-                            className={`flex w-full items-center gap-3 rounded-xl border p-4 text-left ${form.data.payment_collection_method === 'pay_directly' ? 'border-primary bg-primary/10' : 'border-border bg-card'}`}
-                        >
-                            <Wallet className="size-5 text-primary" />
-                            <div>
-                                <p className="font-medium">
-                                    Pay the company directly
-                                </p>
-                                <p className="text-sm text-muted-foreground">
-                                    The team will tell you how.
-                                </p>
+                                <button
+                                    type="button"
+                                    onClick={() =>
+                                        form.setData(
+                                            'payment_collection_method',
+                                            'pay_directly',
+                                        )
+                                    }
+                                    className={`flex w-full items-center gap-3 rounded-xl border p-4 text-left ${form.data.payment_collection_method === 'pay_directly' ? 'border-primary bg-primary/10' : 'border-border bg-card'}`}
+                                >
+                                    <Wallet className="size-5 text-primary" />
+                                    <div>
+                                        <p className="font-medium">
+                                            Pay the company directly
+                                        </p>
+                                        <p className="text-sm text-muted-foreground">
+                                            The team will tell you how.
+                                        </p>
+                                    </div>
+                                    {form.data.payment_collection_method ===
+                                        'pay_directly' && (
+                                        <Check className="ml-auto size-5 text-primary" />
+                                    )}
+                                </button>
+                                <InputError
+                                    message={
+                                        form.errors.payment_collection_method
+                                    }
+                                />
                             </div>
-                            {form.data.payment_collection_method ===
-                                'pay_directly' && (
-                                <Check className="ml-auto size-5 text-primary" />
-                            )}
-                        </button>
-                        <InputError
-                            message={form.errors.payment_collection_method}
-                        />
+                        )}
+
+                        <div className="space-y-3">
+                            <p className="text-sm font-medium text-muted-foreground">
+                                When do you want to pay?
+                            </p>
+                            <button
+                                type="button"
+                                onClick={() =>
+                                    form.setData(
+                                        'payment_timing',
+                                        'before_work',
+                                    )
+                                }
+                                className={`flex w-full items-center gap-3 rounded-xl border p-4 text-left ${form.data.payment_timing === 'before_work' ? 'border-primary bg-primary/10' : 'border-border bg-card'}`}
+                            >
+                                <Wallet className="size-5 text-primary" />
+                                <div>
+                                    <p className="font-medium">
+                                        Pay before the work starts
+                                    </p>
+                                    <p className="text-sm text-muted-foreground">
+                                        Once the price is set, pay first and
+                                        send proof. The job is scheduled as soon
+                                        as we confirm your payment.
+                                    </p>
+                                </div>
+                                {form.data.payment_timing === 'before_work' && (
+                                    <Check className="ml-auto size-5 text-primary" />
+                                )}
+                            </button>
+
+                            <button
+                                type="button"
+                                onClick={() =>
+                                    form.setData(
+                                        'payment_timing',
+                                        'after_validation',
+                                    )
+                                }
+                                className={`flex w-full items-center gap-3 rounded-xl border p-4 text-left ${form.data.payment_timing === 'after_validation' ? 'border-primary bg-primary/10' : 'border-border bg-card'}`}
+                            >
+                                <Banknote className="size-5 text-primary" />
+                                <div>
+                                    <p className="font-medium">
+                                        Pay after the work is validated
+                                    </p>
+                                    <p className="text-sm text-muted-foreground">
+                                        The job is scheduled right away. Pay
+                                        once the company reviews and validates
+                                        the finished work.
+                                    </p>
+                                </div>
+                                {form.data.payment_timing ===
+                                    'after_validation' && (
+                                    <Check className="ml-auto size-5 text-primary" />
+                                )}
+                            </button>
+                            <InputError message={form.errors.payment_timing} />
+                        </div>
                     </div>
                 )}
 
@@ -752,10 +829,16 @@ export default function ClientAppointmentRequestCreate(_props: Props) {
                                         Payment
                                     </p>
                                     <p className="font-medium">
-                                        {form.data.payment_collection_method ===
+                                        {(form.data.payment_collection_method ||
+                                            organizationPaymentCollectionMethod) ===
                                         'cash_to_employee'
                                             ? 'Cash to the team member'
                                             : 'Pay the company directly'}
+                                        {' · '}
+                                        {form.data.payment_timing ===
+                                        'before_work'
+                                            ? 'before the work starts'
+                                            : 'after validation'}
                                     </p>
                                 </div>
                                 {(form.data.photos.length > 0 ||

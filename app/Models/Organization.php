@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\PaymentCollectionMethod;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -27,9 +28,24 @@ class Organization extends Model
         'timezone',
         'status',
         'payment_mobile_money_number',
+        'payment_mobile_money_network',
         'payment_beneficiary_name',
+        'payment_bank_name',
+        'payment_bank_account_name',
+        'payment_bank_account_number',
+        'payment_card_link',
+        'payment_cash_accepted',
+        'payment_collection_method',
         'payment_instructions',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'payment_cash_accepted' => 'boolean',
+            'payment_collection_method' => PaymentCollectionMethod::class,
+        ];
+    }
 
     /**
      * Pas de BelongsToOrganization ici : cette table EST le tenant, elle ne lui appartient pas.

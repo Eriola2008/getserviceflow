@@ -6,6 +6,8 @@ export type AppointmentRequestStatusValue =
 
 export type PaymentCollectionMethodValue = 'cash_to_employee' | 'pay_directly';
 
+export type PaymentTimingValue = 'before_work' | 'after_validation';
+
 export type AppointmentRequestItemRecord = {
     id: number;
     icon: string | null;
@@ -23,8 +25,10 @@ export type AppointmentRequestRecord = {
     final_price: string | null;
     offered_start_at: string | null;
     payment_collection_method: PaymentCollectionMethodValue | null;
+    payment_timing: PaymentTimingValue | null;
     decline_reason: string | null;
     status: AppointmentRequestStatusValue;
+    journey_step: string | null;
     currency: string;
     created_at: string;
     customer: { id: number; name: string } | null;
