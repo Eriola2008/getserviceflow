@@ -6,6 +6,7 @@ import {
     MessageCircle,
 } from 'lucide-react';
 import SectionEyebrow from '@/components/landing/section-eyebrow';
+import { useLandingLanguage } from '@/lib/landing-i18n';
 
 const CONTACT_METHODS = [
     {
@@ -44,17 +45,21 @@ const SOCIAL_LINKS = [
  * the same addresses so a visitor finds them either way.
  */
 export default function LandingContact() {
+    const { strings } = useLandingLanguage();
+
     return (
         <section id="contact" className="border-t py-20 sm:py-24">
             <div className="mx-auto w-full max-w-2xl px-4 text-center sm:px-6">
                 <div className="flex justify-center">
-                    <SectionEyebrow icon={Mail}>Contact</SectionEyebrow>
+                    <SectionEyebrow icon={Mail}>
+                        {strings.contact.eyebrow}
+                    </SectionEyebrow>
                 </div>
                 <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-                    Get in touch
+                    {strings.contact.title}
                 </h2>
                 <p className="mt-4 text-lg text-muted-foreground">
-                    Questions about ServiceFlow? We're happy to help.
+                    {strings.contact.description}
                 </p>
 
                 <div className="mt-8 flex flex-col items-center gap-3">
