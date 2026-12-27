@@ -54,7 +54,12 @@ export default function LandingHero() {
                                 {strings.hero.primaryCta}
                             </Link>
                         </Button>
-                        <Button size="lg" variant="outline" asChild>
+                        <Button
+                            size="lg"
+                            variant="outline"
+                            className="border-info/30 bg-info/10 text-info hover:bg-info/20"
+                            asChild
+                        >
                             <Link href={client.dashboard()}>
                                 {strings.hero.secondaryCta}
                             </Link>
