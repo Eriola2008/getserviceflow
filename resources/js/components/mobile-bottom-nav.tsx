@@ -3,6 +3,7 @@ import { Menu } from 'lucide-react';
 import { useSidebar } from '@/components/ui/sidebar';
 import { useCurrentUrl } from '@/hooks/use-current-url';
 import { useMainNavItems } from '@/hooks/use-main-nav-items';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { cn } from '@/lib/utils';
 
 const MAX_PRIMARY_TABS = 4;
@@ -17,6 +18,7 @@ export function MobileBottomNav() {
     const { isMobile, setOpenMobile } = useSidebar();
     const { isCurrentUrl } = useCurrentUrl();
     const items = useMainNavItems();
+    const { strings } = useAppLanguage();
 
     if (!isMobile) {
         return null;
@@ -64,7 +66,7 @@ export function MobileBottomNav() {
                     className="flex min-h-16 flex-1 press-scale flex-col items-center justify-center gap-1 text-xs text-muted-foreground"
                 >
                     <Menu className="size-5" />
-                    <span>More</span>
+                    <span>{strings.common.more}</span>
                 </button>
             )}
         </nav>

@@ -28,6 +28,7 @@ import { page as notificationsPage } from '@/routes/notifications';
 import { collaborators } from '@/routes/organization';
 import { index as paymentsIndex } from '@/routes/payments';
 import { index as servicesIndex } from '@/routes/services';
+import { useAppLanguage } from '@/lib/app-i18n';
 import type { NavItem } from '@/types';
 
 /**
@@ -44,49 +45,51 @@ import type { NavItem } from '@/types';
  */
 export function useMainNavItems(): NavItem[] {
     const { organization, navCounts } = usePage().props;
+    const { strings } = useAppLanguage();
+    const t = strings.ownerNav;
 
     const isEmployee = organization?.role === 'employee';
 
     if (isEmployee) {
         return [
             {
-                title: 'Dashboard',
-                shortTitle: 'Home',
+                title: t.dashboard,
+                shortTitle: t.home,
                 href: dashboard(),
                 icon: LayoutGrid,
             },
             {
-                title: 'Jobs',
+                title: t.jobs,
                 href: appointmentsIndex(),
                 icon: CalendarClock,
                 badge: navCounts?.jobs,
             },
             {
-                title: 'Checklists',
+                title: t.checklists,
                 href: checklistsIndex(),
                 icon: CheckSquare,
                 badge: navCounts?.checklists,
             },
             {
-                title: 'Payments',
+                title: t.payments,
                 href: collectionsIndex(),
                 icon: Wallet,
                 badge: navCounts?.payments,
             },
             {
-                title: 'Chat',
+                title: t.chat,
                 href: conversationsIndex(),
                 icon: MessageCircle,
                 badge: navCounts?.conversations,
             },
-            { title: 'Notifications', href: notificationsPage(), icon: Bell },
+            { title: t.notifications, href: notificationsPage(), icon: Bell },
         ];
     }
 
     const items: NavItem[] = [
         {
-            title: 'Dashboard',
-            shortTitle: 'Home',
+            title: t.dashboard,
+            shortTitle: t.home,
             href: dashboard(),
             icon: LayoutGrid,
         },
@@ -94,19 +97,23 @@ export function useMainNavItems(): NavItem[] {
 
     if (organization?.canManageCustomers) {
         items.push({
-            title: 'Customers',
+            title: t.customers,
             href: customersIndex(),
             icon: Contact,
         });
     }
 
     if (organization?.canManageServices) {
-        items.push({ title: 'Services', href: servicesIndex(), icon: Wrench });
+        items.push({
+            title: strings.ownerNav.services,
+            href: servicesIndex(),
+            icon: Wrench,
+        });
     }
 
     if (organization?.canManageContracts) {
         items.push({
-            title: 'Contracts',
+            title: t.contracts,
             href: contractsIndex(),
             icon: FileText,
         });
@@ -114,7 +121,7 @@ export function useMainNavItems(): NavItem[] {
 
     if (organization?.canManageAppointments) {
         items.push({
-            title: 'Jobs',
+            title: t.jobs,
             href: appointmentsIndex(),
             icon: CalendarClock,
             badge: navCounts?.jobs,
@@ -122,7 +129,7 @@ export function useMainNavItems(): NavItem[] {
         // Correctif de précision (2026-12-25) : visible directement dans la sidebar, jamais
         // seulement derrière la bannière de la page Jobs.
         items.push({
-            title: 'Requests',
+            title: t.requests,
             href: appointmentRequestsIndex(),
             icon: Inbox,
             badge: navCounts?.requests,
@@ -131,7 +138,7 @@ export function useMainNavItems(): NavItem[] {
 
     if (organization?.canManageChecklists) {
         items.push({
-            title: 'Checklists',
+            title: t.checklists,
             href: checklistsIndex(),
             icon: CheckSquare,
         });
@@ -139,17 +146,17 @@ export function useMainNavItems(): NavItem[] {
 
     if (organization?.canManageInvoices) {
         items.push({
-            title: 'Invoices',
+            title: t.invoices,
             href: invoicesIndex(),
             icon: Receipt,
             badge: navCounts?.invoices,
         });
-        items.push({ title: 'Payments', href: paymentsIndex(), icon: Wallet });
+        items.push({ title: t.payments, href: paymentsIndex(), icon: Wallet });
     }
 
     if (organization?.canManageCollaborators) {
         items.push({
-            title: 'Team members',
+            title: t.teamMembers,
             href: collaborators(),
             icon: Users,
         });
@@ -157,7 +164,7 @@ export function useMainNavItems(): NavItem[] {
 
     if (organization?.role === 'owner') {
         items.push({
-            title: 'Billing',
+            title: t.billing,
             href: billingIndex(),
             icon: CreditCard,
         });
@@ -169,7 +176,7 @@ export function useMainNavItems(): NavItem[] {
     // sienne (voir `EmptyOrganizationState` sur le tableau de bord).
     if (organization) {
         items.push({
-            title: 'Chat',
+            title: t.chat,
             href: conversationsIndex(),
             icon: MessageCircle,
             badge: navCounts?.conversations,

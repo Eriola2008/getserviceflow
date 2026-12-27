@@ -26,6 +26,7 @@ import {
 } from '@/components/ui/card';
 import { useInitials } from '@/hooks/use-initials';
 import { useOrganizationTimezone } from '@/hooks/use-organization-timezone';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { formatMoney } from '@/lib/currency';
 import { formatOrgDate, formatOrgDateTime } from '@/lib/datetime';
 import { formatPlanUsage } from '@/lib/plan-limits';
@@ -100,34 +101,23 @@ type Props = {
     weeklyActivity?: WeeklyActivityPoint[];
 };
 
-const ACTIVITY_LABELS: Record<string, string> = {
-    'organization.created': 'created the organization',
-    'invitation.created': 'sent an invitation',
-    'invitation.resent': 'resent an invitation',
-    'invitation.revoked': 'revoked an invitation',
-    'invitation.accepted': 'joined the organization',
-    'member.role_updated': 'updated a role',
-    'member.deactivated': 'deactivated a team member',
-    'member.reactivated': 'reactivated a team member',
-};
-
 function EmptyOrganizationState() {
+    const { strings } = useAppLanguage();
+    const t = strings.dashboard;
+
     return (
         <div className="flex flex-col items-center justify-center gap-4 rounded-xl border border-dashed py-16 text-center">
             <div className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
                 <Building2 className="size-6" />
             </div>
             <div className="space-y-1">
-                <h2 className="text-lg font-semibold">
-                    Create your organization
-                </h2>
+                <h2 className="text-lg font-semibold">{t.emptyOrgTitle}</h2>
                 <p className="mx-auto max-w-sm text-sm text-muted-foreground">
-                    You don't belong to any organization yet. Create yours to
-                    start inviting your team and running your business.
+                    {t.emptyOrgDescription}
                 </p>
             </div>
             <Button asChild>
-                <Link href={createOrganization()}>Create my organization</Link>
+                <Link href={createOrganization()}>{t.emptyOrgCta}</Link>
             </Button>
         </div>
     );
@@ -136,7 +126,19 @@ function EmptyOrganizationState() {
 function ActivityRow({ entry }: { entry: ActivityEntry }) {
     const getInitials = useInitials();
     const timezone = useOrganizationTimezone();
-    const label = ACTIVITY_LABELS[entry.action] ?? entry.action;
+    const { strings } = useAppLanguage();
+    const t = strings.dashboard;
+    const activityLabels: Record<string, string> = {
+        'organization.created': t.activityCreatedOrg,
+        'invitation.created': t.activityInvited,
+        'invitation.resent': t.activityResentInvite,
+        'invitation.revoked': t.activityRevokedInvite,
+        'invitation.accepted': t.activityJoined,
+        'member.role_updated': t.activityRoleUpdated,
+        'member.deactivated': t.activityDeactivated,
+        'member.reactivated': t.activityReactivated,
+    };
+    const label = activityLabels[entry.action] ?? entry.action;
 
     return (
         <div className="flex items-start gap-3 py-3">
@@ -148,7 +150,7 @@ function ActivityRow({ entry }: { entry: ActivityEntry }) {
             <div className="min-w-0 flex-1">
                 <p className="text-sm break-words">
                     <span className="font-medium">
-                        {entry.user?.name ?? 'System'}
+                        {entry.user?.name ?? t.systemUser}
                     </span>{' '}
                     <span className="text-muted-foreground">{label}</span>
                 </p>
@@ -187,6 +189,8 @@ const PLAN_LIMIT_PROGRESS_COLOR = (used: number, limit: number | null) => {
 };
 
 function WelcomeBanner({ welcome }: { welcome: WelcomeData }) {
+    const { strings } = useAppLanguage();
+    const t = strings.dashboard;
     const { appointments_used: used, appointments_limit: limit } = welcome;
     const atLimit = limit !== null && used >= limit;
     const progressPercent =
@@ -209,7 +213,7 @@ function WelcomeBanner({ welcome }: { welcome: WelcomeData }) {
                         {formatOrgDate(`${welcome.today}T00:00:00Z`, 'UTC')}
                     </p>
                     <h1 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">
-                        Hi {welcome.first_name}, here's your day
+                        {t.greeting.replace('{name}', welcome.first_name)}
                     </h1>
 
                     {welcome.plan_label && (
@@ -218,8 +222,8 @@ function WelcomeBanner({ welcome }: { welcome: WelcomeData }) {
                                 <span className="font-medium">
                                     Plan {welcome.plan_label.toUpperCase()} —{' '}
                                     {used}
-                                    {limit !== null ? ` / ${limit}` : ''} jobs
-                                    used
+                                    {limit !== null ? ` / ${limit}` : ''}{' '}
+                                    {t.jobsUsed}
                                 </span>
                             </div>
                             {limit !== null && (
@@ -238,8 +242,7 @@ function WelcomeBanner({ welcome }: { welcome: WelcomeData }) {
                             )}
                             {atLimit && (
                                 <p className="mt-2 text-sm font-semibold text-primary-foreground">
-                                    You've reached your job limit. Discover the
-                                    other plans.
+                                    {t.atLimit}
                                 </p>
                             )}
                             {welcome.employees_used !== null && (
@@ -247,7 +250,7 @@ function WelcomeBanner({ welcome }: { welcome: WelcomeData }) {
                                     {formatPlanUsage(
                                         welcome.employees_used,
                                         welcome.employees_limit,
-                                        'employees used',
+                                        t.employeesUsed,
                                     )}
                                 </p>
                             )}
@@ -268,7 +271,7 @@ function WelcomeBanner({ welcome }: { welcome: WelcomeData }) {
                             }
                         >
                             <Plus />
-                            {atLimit ? 'View plans' : 'Create a job'}
+                            {atLimit ? t.viewPlans : t.createJob}
                         </Link>
                     </Button>
                 )}
@@ -321,11 +324,6 @@ function KpiCard({
     );
 }
 
-const EMPLOYEE_STATUS_LABELS: Record<string, string> = {
-    active: 'Active',
-    suspended: 'Suspended',
-};
-
 const STATUS_DOT: Record<string, string> = {
     scheduled: 'bg-muted-foreground',
     confirmed: 'bg-muted-foreground',
@@ -344,6 +342,8 @@ function TodaysMissionCard({
 }) {
     const assignedMember = appointment.assigned_members?.[0];
     const getInitials = useInitials();
+    const { strings } = useAppLanguage();
+    const t = strings.dashboard;
 
     return (
         <div className="rounded-xl border bg-card p-4">
@@ -360,8 +360,7 @@ function TodaysMissionCard({
                             {appointment.title}
                         </p>
                         <p className="text-sm text-muted-foreground">
-                            {appointment.customer?.address ??
-                                'No address on file'}
+                            {appointment.customer?.address ?? t.noAddressOnFile}
                         </p>
                     </div>
                 </div>
@@ -378,7 +377,7 @@ function TodaysMissionCard({
                         ).split(', ')[1]
                     }
                     {appointment.started_at &&
-                        ` (started ${formatOrgDateTime(appointment.started_at, timezone).split(', ')[1]})`}
+                        ` (${t.started} ${formatOrgDateTime(appointment.started_at, timezone).split(', ')[1]})`}
                 </span>
 
                 {assignedMember && (
@@ -442,6 +441,8 @@ export default function Dashboard({
     const { organization } = usePage().props;
     const timezone = useOrganizationTimezone();
     const getInitials = useInitials();
+    const { strings } = useAppLanguage();
+    const t = strings.dashboard;
 
     return (
         <>
@@ -450,7 +451,7 @@ export default function Dashboard({
             <div className="min-w-0 space-y-6">
                 {!organization ? (
                     <>
-                        <Heading title="Welcome to ServiceFlow" />
+                        <Heading title={t.welcomeTitle} />
                         <EmptyOrganizationState />
                     </>
                 ) : (
@@ -461,7 +462,7 @@ export default function Dashboard({
                             <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
                                 <KpiCard
                                     staggerIndex={0}
-                                    title="Jobs today"
+                                    title={t.jobsToday}
                                     value={kpis.today}
                                     icon={Calendar}
                                     colorClass="bg-info/15 text-info"
@@ -476,7 +477,7 @@ export default function Dashboard({
                                 />
                                 <KpiCard
                                     staggerIndex={1}
-                                    title="Completed this month"
+                                    title={t.completedThisMonth}
                                     value={kpis.completed_this_month}
                                     icon={CheckCircle2}
                                     colorClass="bg-success/15 text-success"
@@ -488,7 +489,7 @@ export default function Dashboard({
                                 />
                                 <KpiCard
                                     staggerIndex={2}
-                                    title="In progress"
+                                    title={t.inProgress}
                                     value={kpis.in_progress}
                                     icon={Clock}
                                     colorClass="bg-warning/15 text-warning"
@@ -500,7 +501,7 @@ export default function Dashboard({
                                 />
                                 <KpiCard
                                     staggerIndex={3}
-                                    title="Needs a report"
+                                    title={t.needsReport}
                                     value={kpis.to_follow_up}
                                     icon={ClipboardCheck}
                                     colorClass="bg-chart-4/15 text-chart-4"
@@ -525,20 +526,17 @@ export default function Dashboard({
                             >
                                 <CardHeader>
                                     <CardTitle className="text-xl">
-                                        Today's jobs
+                                        {t.todaysJobs}
                                     </CardTitle>
                                     <CardDescription>
-                                        {todaysAppointments.length} job
-                                        {todaysAppointments.length === 1
-                                            ? ''
-                                            : 's'}{' '}
-                                        scheduled today
+                                        {todaysAppointments.length}{' '}
+                                        {t.jobsScheduledToday}
                                     </CardDescription>
                                 </CardHeader>
                                 <CardContent className="space-y-3">
                                     {todaysAppointments.length === 0 ? (
                                         <p className="py-8 text-center text-sm text-muted-foreground">
-                                            No jobs scheduled today.
+                                            {t.noJobsToday}
                                         </p>
                                     ) : (
                                         todaysAppointments.map(
@@ -568,18 +566,18 @@ export default function Dashboard({
                                     <CardHeader className="flex flex-row items-center justify-between">
                                         <div>
                                             <CardTitle className="text-xl">
-                                                My employees
+                                                {t.myEmployees}
                                             </CardTitle>
                                             <CardDescription>
                                                 {stats?.members_count ?? 0}{' '}
-                                                active
+                                                {t.active}
                                             </CardDescription>
                                         </div>
                                     </CardHeader>
                                     <CardContent className="space-y-3">
                                         {employees.length === 0 ? (
                                             <p className="py-4 text-center text-sm text-muted-foreground">
-                                                No team members yet.
+                                                {t.noTeamMembers}
                                             </p>
                                         ) : (
                                             employees.map((employee) => (
@@ -609,7 +607,9 @@ export default function Dashboard({
                                                                 {
                                                                     employee.completed_appointments_count
                                                                 }{' '}
-                                                                completed
+                                                                {
+                                                                    t.completedSuffix
+                                                                }
                                                             </p>
                                                         </div>
                                                     </div>
@@ -622,9 +622,10 @@ export default function Dashboard({
                                                         }
                                                         className="shrink-0"
                                                     >
-                                                        {EMPLOYEE_STATUS_LABELS[
-                                                            employee.status
-                                                        ] ?? employee.status}
+                                                        {employee.status ===
+                                                        'active'
+                                                            ? t.employeeActive
+                                                            : t.employeeSuspended}
                                                     </Badge>
                                                 </div>
                                             ))
@@ -634,7 +635,7 @@ export default function Dashboard({
                                             <Button variant="outline" asChild>
                                                 <Link href={collaborators()}>
                                                     <Users />
-                                                    View all
+                                                    {t.viewAll}
                                                 </Link>
                                             </Button>
                                             {organization.canManageCollaborators && (
@@ -652,10 +653,10 @@ export default function Dashboard({
                         >
                             <CardHeader>
                                 <CardTitle className="text-xl">
-                                    Activity over the last 7 days
+                                    {t.activityLast7Days}
                                 </CardTitle>
                                 <CardDescription>
-                                    Jobs completed per day
+                                    {t.jobsCompletedPerDay}
                                 </CardDescription>
                             </CardHeader>
                             <CardContent>
@@ -676,7 +677,7 @@ export default function Dashboard({
                                     <CardHeader className="flex flex-row items-center justify-between">
                                         <div className="min-w-0">
                                             <CardDescription>
-                                                Unpaid invoices
+                                                {t.unpaidInvoices}
                                             </CardDescription>
                                             <CardTitle className="text-3xl">
                                                 <AnimatedCounter
@@ -702,7 +703,7 @@ export default function Dashboard({
                                 >
                                     <CardHeader>
                                         <CardDescription>
-                                            Collected this month
+                                            {t.collectedThisMonth}
                                         </CardDescription>
                                         <CardTitle className="text-3xl">
                                             {formatMoney(
@@ -723,16 +724,16 @@ export default function Dashboard({
                             >
                                 <CardHeader>
                                     <CardTitle className="text-base">
-                                        Recent activity
+                                        {t.recentActivity}
                                     </CardTitle>
                                     <CardDescription>
-                                        Latest actions on your organization
+                                        {t.latestActions}
                                     </CardDescription>
                                 </CardHeader>
                                 <CardContent>
                                     {recentActivity.length === 0 ? (
                                         <p className="py-8 text-center text-sm text-muted-foreground">
-                                            No activity yet.
+                                            {t.noActivityYet}
                                         </p>
                                     ) : (
                                         <div className="divide-y">
@@ -754,7 +755,7 @@ export default function Dashboard({
                                 >
                                     <CardHeader>
                                         <CardTitle className="text-base">
-                                            Quick actions
+                                            {t.quickActions}
                                         </CardTitle>
                                     </CardHeader>
                                     <CardContent className="flex flex-col gap-2">
@@ -766,7 +767,7 @@ export default function Dashboard({
                                             >
                                                 <Link href={collaborators()}>
                                                     <Users />
-                                                    Manage team members
+                                                    {t.manageTeamMembers}
                                                 </Link>
                                             </Button>
                                         )}
@@ -777,7 +778,7 @@ export default function Dashboard({
                                         >
                                             <Link href={editOrganization()}>
                                                 <Building2 />
-                                                Organization settings
+                                                {t.organizationSettings}
                                             </Link>
                                         </Button>
                                     </CardContent>

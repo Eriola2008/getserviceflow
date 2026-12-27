@@ -12,6 +12,7 @@ import {
 import { useState } from 'react';
 import { AppearanceToggleDropdown } from '@/components/appearance-toggle-dropdown';
 import AppLogoIcon from '@/components/app-logo-icon';
+import { AppLanguageToggle } from '@/components/app-language-toggle';
 import { ClientNotificationBell } from '@/components/client/client-notification-bell';
 import EnableNotificationsPrompt from '@/components/enable-notifications-prompt';
 import {
@@ -29,33 +30,91 @@ import invoices from '@/routes/client/invoices';
 import messages from '@/routes/client/messages';
 import profile from '@/routes/client/profile';
 import { store as storeClientPushSubscription } from '@/routes/client/push-subscriptions';
+import { AppLanguageProvider, useAppLanguage } from '@/lib/app-i18n';
 import { cn } from '@/lib/utils';
 
 // Messagerie directe type Messenger (2026-12-26, distincte de "Messages" ci-dessous qui reste le
 // fil par mission) — assez centrale dans l'usage attendu du portail pour mériter un onglet
 // principal mobile, jamais relégué dans "More" comme les autres rubriques secondaires.
-const SIDEBAR_LINKS = [
-    { label: 'Home', href: dashboard(), icon: Home },
-    { label: 'My Services', href: appointments.index(), icon: Wrench },
-    { label: 'Chat', href: conversations.index(), icon: MessageCircle },
-    { label: 'Messages', href: messages.index(), icon: MessageCircle },
-    { label: 'Invoices', href: invoices.index(), icon: Receipt },
-    { label: 'Contracts', href: contracts.index(), icon: FileText },
-    { label: 'Profile', href: profile.edit(), icon: User },
-];
+function useClientNavLinks() {
+    const { strings } = useAppLanguage();
+    const t = strings.clientNav;
 
-const MOBILE_TABS = [
-    { label: 'Home', href: dashboard(), icon: Home },
-    { label: 'Services', href: appointments.index(), icon: Wrench },
-    { label: 'Chat', href: conversations.index(), icon: MessageCircle },
-    { label: 'Invoices', href: invoices.index(), icon: Receipt },
-];
+    const sidebarLinks = [
+        { key: 'home', label: t.home, href: dashboard(), icon: Home },
+        {
+            key: 'myServices',
+            label: t.myServices,
+            href: appointments.index(),
+            icon: Wrench,
+        },
+        {
+            key: 'chat',
+            label: t.chat,
+            href: conversations.index(),
+            icon: MessageCircle,
+        },
+        {
+            key: 'messages',
+            label: t.messages,
+            href: messages.index(),
+            icon: MessageCircle,
+        },
+        {
+            key: 'invoices',
+            label: t.invoices,
+            href: invoices.index(),
+            icon: Receipt,
+        },
+        {
+            key: 'contracts',
+            label: t.contracts,
+            href: contracts.index(),
+            icon: FileText,
+        },
+        { key: 'profile', label: t.profile, href: profile.edit(), icon: User },
+    ];
 
-const MORE_LINKS = [
-    { label: 'Messages', href: messages.index(), icon: MessageCircle },
-    { label: 'Contracts', href: contracts.index(), icon: FileText },
-    { label: 'Profile', href: profile.edit(), icon: User },
-];
+    const mobileTabs = [
+        { key: 'home', label: t.home, href: dashboard(), icon: Home },
+        {
+            key: 'myServices',
+            label: t.myServices,
+            href: appointments.index(),
+            icon: Wrench,
+        },
+        {
+            key: 'chat',
+            label: t.chat,
+            href: conversations.index(),
+            icon: MessageCircle,
+        },
+        {
+            key: 'invoices',
+            label: t.invoices,
+            href: invoices.index(),
+            icon: Receipt,
+        },
+    ];
+
+    const moreLinks = [
+        {
+            key: 'messages',
+            label: t.messages,
+            href: messages.index(),
+            icon: MessageCircle,
+        },
+        {
+            key: 'contracts',
+            label: t.contracts,
+            href: contracts.index(),
+            icon: FileText,
+        },
+        { key: 'profile', label: t.profile, href: profile.edit(), icon: User },
+    ];
+
+    return { sidebarLinks, mobileTabs, moreLinks };
+}
 
 /**
  * Client portal shell — shares the single unified ServiceFlow palette (Lot 0, 2026-12-25, see
@@ -71,10 +130,20 @@ export default function ClientLayout({
 }: {
     children: React.ReactNode;
 }) {
+    return (
+        <AppLanguageProvider>
+            <ClientLayoutContent>{children}</ClientLayoutContent>
+        </AppLanguageProvider>
+    );
+}
+
+function ClientLayoutContent({ children }: { children: React.ReactNode }) {
     const page = usePage();
     const { url } = page;
     const unreadConversationsCount = page.props.unreadConversationsCount;
     const [moreOpen, setMoreOpen] = useState(false);
+    const { strings } = useAppLanguage();
+    const { sidebarLinks, mobileTabs, moreLinks } = useClientNavLinks();
 
     const dashboardUrl = dashboard().url;
 
@@ -98,13 +167,13 @@ export default function ClientLayout({
                 </div>
 
                 <nav className="flex flex-1 flex-col gap-1 px-3">
-                    {SIDEBAR_LINKS.map((link) => {
+                    {sidebarLinks.map((link) => {
                         const Icon = link.icon;
                         const active = isActive(link.href);
 
                         return (
                             <Link
-                                key={link.label}
+                                key={link.key}
                                 href={link.href}
                                 prefetch
                                 className={cn(
@@ -116,7 +185,7 @@ export default function ClientLayout({
                             >
                                 <span className="relative shrink-0">
                                     <Icon className="size-5" />
-                                    {link.label === 'Chat' &&
+                                    {link.key === 'chat' &&
                                         unreadConversationsCount > 0 && (
                                             <span className="absolute -top-1 -right-1.5 size-2 rounded-full bg-destructive" />
                                         )}
@@ -135,7 +204,7 @@ export default function ClientLayout({
                         className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-destructive hover:bg-destructive/10"
                     >
                         <LogOut className="size-5 shrink-0" />
-                        Log out
+                        {strings.common.logOut}
                     </button>
                 </div>
             </aside>
@@ -151,6 +220,7 @@ export default function ClientLayout({
                         <span>ServiceFlow</span>
                     </Link>
                     <div className="flex items-center gap-1">
+                        <AppLanguageToggle />
                         <AppearanceToggleDropdown />
                         <ClientNotificationBell />
                     </div>
@@ -159,6 +229,7 @@ export default function ClientLayout({
 
             {/* Desktop top bar (just the bell, nav lives in the sidebar) */}
             <div className="sticky top-0 z-10 hidden items-center justify-end gap-1 border-b border-border bg-background/80 px-8 py-3 backdrop-blur-sm lg:flex lg:pl-72">
+                <AppLanguageToggle />
                 <AppearanceToggleDropdown />
                 <ClientNotificationBell />
             </div>
@@ -174,13 +245,13 @@ export default function ClientLayout({
                 data-test="client-bottom-nav"
                 className="fixed inset-x-0 bottom-0 z-20 flex border-t border-border bg-card pb-[env(safe-area-inset-bottom)] lg:hidden"
             >
-                {MOBILE_TABS.map((tab) => {
+                {mobileTabs.map((tab) => {
                     const active = isActive(tab.href);
                     const Icon = tab.icon;
 
                     return (
                         <Link
-                            key={tab.label}
+                            key={tab.key}
                             href={tab.href}
                             prefetch
                             className={cn(
@@ -192,7 +263,7 @@ export default function ClientLayout({
                         >
                             <span className="relative">
                                 <Icon className="size-5" />
-                                {tab.label === 'Chat' &&
+                                {tab.key === 'chat' &&
                                     unreadConversationsCount > 0 && (
                                         <span className="absolute -top-1 -right-1.5 size-2 rounded-full bg-destructive" />
                                     )}
@@ -210,21 +281,21 @@ export default function ClientLayout({
                         className="flex min-h-16 flex-1 press-scale flex-col items-center justify-center gap-1 text-xs font-medium text-muted-foreground"
                     >
                         <Menu className="size-5" />
-                        <span>More</span>
+                        <span>{strings.common.more}</span>
                     </button>
                     <SheetContent
                         side="bottom"
                         className="rounded-t-2xl border-x-0 border-b-0 bg-card"
                     >
                         <SheetHeader>
-                            <SheetTitle>More</SheetTitle>
+                            <SheetTitle>{strings.common.more}</SheetTitle>
                         </SheetHeader>
                         <div className="flex flex-col gap-1 px-4 pb-6">
-                            {MORE_LINKS.map((link) => {
+                            {moreLinks.map((link) => {
                                 const Icon = link.icon;
 
                                 return (
-                                    <SheetClose asChild key={link.label}>
+                                    <SheetClose asChild key={link.key}>
                                         <Link
                                             href={link.href}
                                             className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium hover:bg-secondary"
@@ -243,7 +314,7 @@ export default function ClientLayout({
                                     className="flex items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-medium text-destructive hover:bg-destructive/10"
                                 >
                                     <LogOut className="size-5" />
-                                    Log out
+                                    {strings.common.logOut}
                                 </button>
                             </SheetClose>
                         </div>

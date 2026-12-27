@@ -13,6 +13,7 @@ import { NativeSelect } from '@/components/ui/native-select';
 import { Spinner } from '@/components/ui/spinner';
 import { ALL_CURRENCY_CODES, COUNTRIES, findCountry } from '@/data/countries';
 import { listIanaTimezones } from '@/lib/timezones';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { collaborators, edit } from '@/routes/organization';
 import type { Organization } from '@/types';
 
@@ -61,6 +62,7 @@ export default function OrganizationEdit({
     organizationDetails,
     canManage,
 }: Props) {
+    const { strings } = useAppLanguage();
     const [countryCode, setCountryCode] = useState(
         organizationDetails.country_code ?? '',
     );
@@ -104,13 +106,13 @@ export default function OrganizationEdit({
             <div className="space-y-6">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                     <Heading
-                        title="Organization"
-                        description="General information about your organization"
+                        title={strings.organization.heading}
+                        description={strings.organization.description}
                     />
                     <Button variant="outline" asChild>
                         <Link href={collaborators()}>
                             <Users />
-                            View team members
+                            {strings.organization.viewTeamMembers}
                         </Link>
                     </Button>
                 </div>

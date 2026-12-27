@@ -1,6 +1,7 @@
 import { Link } from '@inertiajs/react';
 import { AppearanceToggleDropdown } from '@/components/appearance-toggle-dropdown';
 import AppLogoIcon from '@/components/app-logo-icon';
+import { AppLanguageToggle } from '@/components/app-language-toggle';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { NotificationBell } from '@/components/notification-bell';
 import { SidebarTrigger } from '@/components/ui/sidebar';
@@ -33,6 +34,7 @@ export function AppSidebarHeader({
             </div>
 
             <div className="flex items-center gap-1">
+                <AppLanguageToggle />
                 <AppearanceToggleDropdown />
                 <NotificationBell />
             </div>
