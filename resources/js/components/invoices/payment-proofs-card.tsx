@@ -16,6 +16,7 @@ import {
 } from '@/components/ui/dialog';
 import { Spinner } from '@/components/ui/spinner';
 import { Textarea } from '@/components/ui/textarea';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { formatCalendarDate } from '@/lib/datetime';
 import { formatMoney } from '@/lib/currency';
 import type { Invoice, PaymentProof } from '@/types';
@@ -29,7 +30,26 @@ const STATUS_VARIANTS: Record<
     declined: 'destructive',
 };
 
+function toPaymentOneTapKey(
+    value: PaymentProof['payment_method'],
+): 'cash' | 'bankTransfer' | 'cheque' | 'mobileMoney' | 'card' | 'other' {
+    const map = {
+        cash: 'cash',
+        bank_transfer: 'bankTransfer',
+        cheque: 'cheque',
+        mobile_money: 'mobileMoney',
+        card: 'card',
+        other: 'other',
+    } as const;
+
+    return map[value];
+}
+
 export function PaymentProofsCard({ invoice }: { invoice: Invoice }) {
+    const { strings } = useAppLanguage();
+    const t = strings.paymentProofsCard;
+    const STATUS_LABEL: Record<PaymentProof['status'], string> =
+        strings.paymentProofStatus;
     const proofs = invoice.payment_proofs ?? [];
     const [declining, setDeclining] = useState<PaymentProof | null>(null);
     const [reason, setReason] = useState('');
@@ -71,7 +91,7 @@ export function PaymentProofsCard({ invoice }: { invoice: Invoice }) {
     return (
         <Card>
             <CardHeader>
-                <CardTitle>Payment proofs</CardTitle>
+                <CardTitle>{t.title}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
                 {proofs.map((proof) => (
@@ -87,24 +107,33 @@ export function PaymentProofsCard({ invoice }: { invoice: Invoice }) {
                                         proof.amount,
                                         invoice.currency,
                                     )}{' '}
-                                    — {proof.payment_method_label}
+                                    —{' '}
+                                    {
+                                        strings.paymentOneTap[
+                                            toPaymentOneTapKey(
+                                                proof.payment_method,
+                                            )
+                                        ]
+                                    }
                                 </p>
                                 <p className="text-sm text-muted-foreground">
-                                    Submitted by{' '}
-                                    {proof.submitted_by ?? 'unknown'}
+                                    {t.submittedByPrefix}
+                                    {proof.submitted_by ?? t.unknownSubmitter}
                                     {proof.submitted_by_type === 'employee'
-                                        ? ' (team member, cash)'
-                                        : ''}{' '}
-                                    on {formatCalendarDate(proof.created_at)}
+                                        ? t.teamMemberCashSuffix
+                                        : ''}
+                                    {t.onDatePrefix}
+                                    {formatCalendarDate(proof.created_at)}
                                 </p>
                                 {proof.payment_reference && (
                                     <p className="text-sm text-muted-foreground">
-                                        Reference: {proof.payment_reference}
+                                        {t.referencePrefix}
+                                        {proof.payment_reference}
                                     </p>
                                 )}
                             </div>
                             <Badge variant={STATUS_VARIANTS[proof.status]}>
-                                {proof.status_label}
+                                {STATUS_LABEL[proof.status]}
                             </Badge>
                         </div>
 
@@ -117,7 +146,7 @@ export function PaymentProofsCard({ invoice }: { invoice: Invoice }) {
                             >
                                 <img
                                     src={proof.photo_url}
-                                    alt="Payment proof"
+                                    alt={t.photoAlt}
                                     className="h-32 w-auto object-cover"
                                 />
                             </a>
@@ -126,7 +155,8 @@ export function PaymentProofsCard({ invoice }: { invoice: Invoice }) {
                         {proof.status === 'declined' &&
                             proof.decline_reason && (
                                 <p className="mt-2 text-sm text-destructive">
-                                    Declined: {proof.decline_reason}
+                                    {t.declinedPrefix}
+                                    {proof.decline_reason}
                                 </p>
                             )}
 
@@ -140,7 +170,7 @@ export function PaymentProofsCard({ invoice }: { invoice: Invoice }) {
                                 >
                                     {processing && <Spinner />}
                                     <Check />
-                                    Validate
+                                    {t.validate}
                                 </Button>
                                 <Button
                                     size="sm"
@@ -149,7 +179,7 @@ export function PaymentProofsCard({ invoice }: { invoice: Invoice }) {
                                     data-test={`payment-proof-decline-${proof.id}`}
                                 >
                                     <X />
-                                    Decline
+                                    {t.decline}
                                 </Button>
                             </div>
                         )}
@@ -163,22 +193,21 @@ export function PaymentProofsCard({ invoice }: { invoice: Invoice }) {
             >
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>Decline this payment proof?</DialogTitle>
+                        <DialogTitle>{t.declineTitle}</DialogTitle>
                         <DialogDescription>
-                            The invoice goes back to its previous status and the
-                            customer is notified with your reason.
+                            {t.declineDescription}
                         </DialogDescription>
                     </DialogHeader>
                     <Textarea
                         value={reason}
                         onChange={(event) => setReason(event.target.value)}
-                        placeholder="e.g. Amount doesn't match the invoice total"
+                        placeholder={t.declineReasonPlaceholder}
                         required
                     />
                     <DialogFooter className="gap-2">
                         <DialogClose asChild>
                             <Button variant="secondary" type="button">
-                                Back
+                                {strings.transitionActions.back}
                             </Button>
                         </DialogClose>
                         <Button
@@ -187,7 +216,7 @@ export function PaymentProofsCard({ invoice }: { invoice: Invoice }) {
                             onClick={submitDecline}
                         >
                             {processing && <Spinner />}
-                            Decline
+                            {t.decline}
                         </Button>
                     </DialogFooter>
                 </DialogContent>

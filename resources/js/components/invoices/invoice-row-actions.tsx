@@ -18,10 +18,13 @@ import {
     TooltipContent,
     TooltipTrigger,
 } from '@/components/ui/tooltip';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { edit } from '@/routes/invoices';
 import type { Invoice } from '@/types';
 
 export function InvoiceRowActions({ invoice }: { invoice: Invoice }) {
+    const { strings } = useAppLanguage();
+    const t = strings.invoiceRowActions;
     const [confirmDelete, setConfirmDelete] = useState(false);
     const [deleting, setDeleting] = useState(false);
 
@@ -45,15 +48,15 @@ export function InvoiceRowActions({ invoice }: { invoice: Invoice }) {
                         <Link href={edit(invoice.id)}>
                             <Pencil />
                             <span className="sr-only">
-                                {invoice.status === 'draft' ? 'Edit' : 'View'}
+                                {invoice.status === 'draft'
+                                    ? t.editSr
+                                    : t.viewSr}
                             </span>
                         </Link>
                     </Button>
                 </TooltipTrigger>
                 <TooltipContent>
-                    {invoice.status === 'draft'
-                        ? 'Edit this invoice'
-                        : 'View this invoice'}
+                    {invoice.status === 'draft' ? t.editTooltip : t.viewTooltip}
                 </TooltipContent>
             </Tooltip>
 
@@ -69,10 +72,10 @@ export function InvoiceRowActions({ invoice }: { invoice: Invoice }) {
                                 data-test={`delete-invoice-${invoice.id}`}
                             >
                                 <Trash2 />
-                                <span className="sr-only">Delete</span>
+                                <span className="sr-only">{t.deleteSr}</span>
                             </Button>
                         </TooltipTrigger>
-                        <TooltipContent>Delete this draft</TooltipContent>
+                        <TooltipContent>{t.deleteTooltip}</TooltipContent>
                     </Tooltip>
 
                     <Dialog
@@ -81,18 +84,15 @@ export function InvoiceRowActions({ invoice }: { invoice: Invoice }) {
                     >
                         <DialogContent>
                             <DialogHeader>
-                                <DialogTitle>
-                                    Delete this draft invoice?
-                                </DialogTitle>
+                                <DialogTitle>{t.deleteTitle}</DialogTitle>
                                 <DialogDescription>
-                                    This action is permanent. Only drafts can be
-                                    deleted — an issued invoice can never be.
+                                    {t.deleteDescription}
                                 </DialogDescription>
                             </DialogHeader>
                             <DialogFooter className="gap-2">
                                 <DialogClose asChild>
                                     <Button variant="secondary" type="button">
-                                        Back
+                                        {strings.transitionActions.back}
                                     </Button>
                                 </DialogClose>
                                 <Button
@@ -102,7 +102,7 @@ export function InvoiceRowActions({ invoice }: { invoice: Invoice }) {
                                     data-test={`confirm-delete-invoice-${invoice.id}`}
                                 >
                                     {deleting && <Spinner />}
-                                    Delete
+                                    {strings.common.delete}
                                 </Button>
                             </DialogFooter>
                         </DialogContent>

@@ -912,6 +912,142 @@ export type AppStrings = {
         deactivateDescription: string;
         reactivateDescription: string;
     };
+    invoicesIndex: {
+        headTitle: string;
+        title: string;
+        description: string;
+        addInvoice: string;
+        tabAll: string;
+        colNumber: string;
+        colCustomer: string;
+        colIssued: string;
+        colDue: string;
+        colTotal: string;
+        colPaid: string;
+        colBalanceDue: string;
+        colStatus: string;
+        colActions: string;
+        noInvoicesYet: string;
+        invoiceCountSingular: string;
+        invoiceCountPlural: string;
+        customerPlaceholder: string;
+        allCustomers: string;
+        invoiceNumberPlaceholder: string;
+    };
+    invoicesForm: {
+        generalInformation: string;
+        customerLabel: string;
+        selectCustomerPlaceholder: string;
+        dueDateLabel: string;
+        currencyLabel: string;
+        lineItems: string;
+        serviceLabel: string;
+        customPlaceholder: string;
+        descriptionLabel: string;
+        qtyLabel: string;
+        unitPriceLabel: string;
+        taxPercentLabel: string;
+        removeLabel: string;
+        addLineItem: string;
+        subtotal: string;
+        tax: string;
+        total: string;
+        notesLabel: string;
+    };
+    invoicesCreate: {
+        headTitle: string;
+        title: string;
+        description: string;
+        prefillNotice: string;
+        submit: string;
+    };
+    invoicesEdit: {
+        draftInvoiceFallbackTitle: string;
+        totalsTitle: string;
+        totalLabel: string;
+        paidLabel: string;
+        balanceDueLabel: string;
+        dueDateLabel: string;
+        issuedNotice: string;
+        paymentHistoryTitle: string;
+        noPaymentsYet: string;
+        colDate: string;
+        colAmount: string;
+        colMethod: string;
+        colReference: string;
+        colRecordedBy: string;
+        save: string;
+    };
+    invoiceRowActions: {
+        editSr: string;
+        viewSr: string;
+        editTooltip: string;
+        viewTooltip: string;
+        deleteSr: string;
+        deleteTooltip: string;
+        deleteTitle: string;
+        deleteDescription: string;
+    };
+    invoiceTransitionActions: {
+        issueLabel: string;
+        issueConfirmTitle: string;
+        issueConfirmDescription: string;
+        sendLabel: string;
+        sendConfirmTitle: string;
+        sendConfirmDescription: string;
+        cancelLabel: string;
+        cancelConfirmTitle: string;
+        cancelConfirmDescription: string;
+    };
+    paymentProofStatus: {
+        pending: string;
+        approved: string;
+        declined: string;
+    };
+    paymentProofsCard: {
+        title: string;
+        submittedByPrefix: string;
+        teamMemberCashSuffix: string;
+        unknownSubmitter: string;
+        onDatePrefix: string;
+        referencePrefix: string;
+        declinedPrefix: string;
+        validate: string;
+        decline: string;
+        declineTitle: string;
+        declineDescription: string;
+        declineReasonPlaceholder: string;
+        photoAlt: string;
+    };
+    recordPaymentDialog: {
+        trigger: string;
+        title: string;
+        remainingBalancePrefix: string;
+        amountLabel: string;
+        paymentMethodLabel: string;
+        paymentDateLabel: string;
+        referenceLabel: string;
+        noteLabel: string;
+        recordButton: string;
+    };
+    paymentsIndex: {
+        headTitle: string;
+        title: string;
+        description: string;
+        customerPlaceholder: string;
+        allCustomers: string;
+        paymentMethodPlaceholder: string;
+        allMethods: string;
+        colReference: string;
+        colCustomer: string;
+        colInvoice: string;
+        colDate: string;
+        colAmount: string;
+        colMethod: string;
+        paymentCountSingular: string;
+        paymentCountPlural: string;
+        noPaymentsYet: string;
+    };
 };
 
 export const appTranslations: Record<LandingLanguage, AppStrings> = {
@@ -1925,6 +2061,152 @@ export const appTranslations: Record<LandingLanguage, AppStrings> = {
             reactivateDescription:
                 'Cette checklist redevient sélectionnable pour un nouveau rapport.',
         },
+        invoicesIndex: {
+            headTitle: 'Factures',
+            title: 'Factures',
+            description: 'Facturation de votre organisation',
+            addInvoice: 'Ajouter une facture',
+            tabAll: 'Toutes',
+            colNumber: 'Numéro',
+            colCustomer: 'Client',
+            colIssued: 'Émise',
+            colDue: 'Échéance',
+            colTotal: 'Total',
+            colPaid: 'Payé',
+            colBalanceDue: 'Solde dû',
+            colStatus: 'Statut',
+            colActions: 'Actions',
+            noInvoicesYet: 'Aucune facture pour le moment.',
+            invoiceCountSingular: 'facture',
+            invoiceCountPlural: 'factures',
+            customerPlaceholder: 'Client',
+            allCustomers: 'Tous les clients',
+            invoiceNumberPlaceholder: 'Numéro de facture',
+        },
+        invoicesForm: {
+            generalInformation: 'Informations générales',
+            customerLabel: 'Client',
+            selectCustomerPlaceholder: 'Sélectionner un client',
+            dueDateLabel: "Date d'échéance",
+            currencyLabel: 'Devise',
+            lineItems: 'Lignes de facture',
+            serviceLabel: 'Service',
+            customPlaceholder: 'Personnalisé',
+            descriptionLabel: 'Description',
+            qtyLabel: 'Qté',
+            unitPriceLabel: 'Prix unitaire',
+            taxPercentLabel: 'TVA %',
+            removeLabel: 'Retirer',
+            addLineItem: 'Ajouter une ligne',
+            subtotal: 'Sous-total',
+            tax: 'TVA',
+            total: 'Total',
+            notesLabel: 'Notes',
+        },
+        invoicesCreate: {
+            headTitle: 'Ajouter une facture',
+            title: 'Ajouter une facture',
+            description:
+                "Créer une facture brouillon — le numéro définitif est attribué à l'émission",
+            prefillNotice:
+                'Pré-rempli depuis la mission terminée — client, description et prix accepté sont déjà renseignés ci-dessous. Vérifiez et ajustez avant émission si nécessaire.',
+            submit: 'Créer la facture',
+        },
+        invoicesEdit: {
+            draftInvoiceFallbackTitle: 'Facture brouillon',
+            totalsTitle: 'Totaux',
+            totalLabel: 'Total',
+            paidLabel: 'Payé',
+            balanceDueLabel: 'Solde dû',
+            dueDateLabel: "Date d'échéance",
+            issuedNotice:
+                'Cette facture a été émise : ses lignes et montants sont figés et conservés pour l’historique. Seuls les changements de statut et l’enregistrement de paiements restent possibles.',
+            paymentHistoryTitle: 'Historique des paiements',
+            noPaymentsYet: 'Aucun paiement enregistré pour le moment.',
+            colDate: 'Date',
+            colAmount: 'Montant',
+            colMethod: 'Méthode',
+            colReference: 'Référence',
+            colRecordedBy: 'Enregistré par',
+            save: 'Enregistrer',
+        },
+        invoiceRowActions: {
+            editSr: 'Modifier',
+            viewSr: 'Voir',
+            editTooltip: 'Modifier cette facture',
+            viewTooltip: 'Voir cette facture',
+            deleteSr: 'Supprimer',
+            deleteTooltip: 'Supprimer ce brouillon',
+            deleteTitle: 'Supprimer cette facture brouillon ?',
+            deleteDescription:
+                'Cette action est définitive. Seuls les brouillons peuvent être supprimés — une facture émise ne le peut jamais.',
+        },
+        invoiceTransitionActions: {
+            issueLabel: 'Émettre',
+            issueConfirmTitle: 'Émettre cette facture ?',
+            issueConfirmDescription:
+                'Elle recevra un numéro définitif, apparaîtra dans le portail du client, et le client sera notifié immédiatement. Elle ne pourra plus être modifiée après cela — cette action est irréversible.',
+            sendLabel: 'Marquer comme envoyée',
+            sendConfirmTitle: 'Marquer cette facture comme envoyée ?',
+            sendConfirmDescription:
+                "Le client a déjà été notifié à l'émission de la facture — ceci enregistre seulement que vous l'avez aussi envoyée par un autre canal (ex. une copie imprimée ou par e-mail).",
+            cancelLabel: 'Annuler',
+            cancelConfirmTitle: 'Annuler cette facture ?',
+            cancelConfirmDescription:
+                'Ce statut est définitif : il ne peut pas être réactivé, une nouvelle facture devra être créée si besoin.',
+        },
+        paymentProofStatus: {
+            pending: 'En attente',
+            approved: 'Validée',
+            declined: 'Refusée',
+        },
+        paymentProofsCard: {
+            title: 'Preuves de paiement',
+            submittedByPrefix: 'Envoyée par ',
+            teamMemberCashSuffix: " (membre de l'équipe, espèces)",
+            unknownSubmitter: 'inconnu',
+            onDatePrefix: ' le ',
+            referencePrefix: 'Référence : ',
+            declinedPrefix: 'Refusée : ',
+            validate: 'Valider',
+            decline: 'Refuser',
+            declineTitle: 'Refuser cette preuve de paiement ?',
+            declineDescription:
+                'La facture revient à son statut précédent et le client est notifié avec votre motif.',
+            declineReasonPlaceholder:
+                'ex. le montant ne correspond pas au total de la facture',
+            photoAlt: 'Preuve de paiement',
+        },
+        recordPaymentDialog: {
+            trigger: 'Enregistrer un paiement',
+            title: 'Enregistrer un paiement',
+            remainingBalancePrefix: 'Solde restant dû : ',
+            amountLabel: 'Montant',
+            paymentMethodLabel: 'Méthode de paiement',
+            paymentDateLabel: 'Date de paiement',
+            referenceLabel: 'Référence',
+            noteLabel: 'Note',
+            recordButton: 'Enregistrer',
+        },
+        paymentsIndex: {
+            headTitle: 'Paiements',
+            title: 'Paiements',
+            description:
+                'Historique des paiements enregistrés, toutes factures confondues',
+            customerPlaceholder: 'Client',
+            allCustomers: 'Tous les clients',
+            paymentMethodPlaceholder: 'Méthode de paiement',
+            allMethods: 'Toutes les méthodes',
+            colReference: 'Référence',
+            colCustomer: 'Client',
+            colInvoice: 'Facture',
+            colDate: 'Date',
+            colAmount: 'Montant',
+            colMethod: 'Méthode',
+            paymentCountSingular: 'paiement',
+            paymentCountPlural: 'paiements',
+            noPaymentsYet: 'Aucun paiement pour le moment.',
+        },
     },
     en: {
         common: {
@@ -2919,6 +3201,151 @@ export const appTranslations: Record<LandingLanguage, AppStrings> = {
                 'This checklist can no longer be selected for a new report. Reports already submitted using it remain fully viewable.',
             reactivateDescription:
                 'This checklist becomes selectable again for a new report.',
+        },
+        invoicesIndex: {
+            headTitle: 'Invoices',
+            title: 'Invoices',
+            description: "Your organization's invoicing",
+            addInvoice: 'Add an invoice',
+            tabAll: 'All',
+            colNumber: 'Number',
+            colCustomer: 'Customer',
+            colIssued: 'Issued',
+            colDue: 'Due',
+            colTotal: 'Total',
+            colPaid: 'Paid',
+            colBalanceDue: 'Balance due',
+            colStatus: 'Status',
+            colActions: 'Actions',
+            noInvoicesYet: 'No invoices yet.',
+            invoiceCountSingular: 'invoice',
+            invoiceCountPlural: 'invoices',
+            customerPlaceholder: 'Customer',
+            allCustomers: 'All customers',
+            invoiceNumberPlaceholder: 'Invoice number',
+        },
+        invoicesForm: {
+            generalInformation: 'General information',
+            customerLabel: 'Customer',
+            selectCustomerPlaceholder: 'Select a customer',
+            dueDateLabel: 'Due date',
+            currencyLabel: 'Currency',
+            lineItems: 'Line items',
+            serviceLabel: 'Service',
+            customPlaceholder: 'Custom',
+            descriptionLabel: 'Description',
+            qtyLabel: 'Qty',
+            unitPriceLabel: 'Unit price',
+            taxPercentLabel: 'Tax %',
+            removeLabel: 'Remove',
+            addLineItem: 'Add a line item',
+            subtotal: 'Subtotal',
+            tax: 'Tax',
+            total: 'Total',
+            notesLabel: 'Notes',
+        },
+        invoicesCreate: {
+            headTitle: 'Add an invoice',
+            title: 'Add an invoice',
+            description:
+                'Create a draft invoice — the final number is assigned when issued',
+            prefillNotice:
+                'Pre-filled from the completed job — customer, description and the accepted price are already set below. Review and adjust before issuing if needed.',
+            submit: 'Create invoice',
+        },
+        invoicesEdit: {
+            draftInvoiceFallbackTitle: 'Draft invoice',
+            totalsTitle: 'Totals',
+            totalLabel: 'Total',
+            paidLabel: 'Paid',
+            balanceDueLabel: 'Balance due',
+            dueDateLabel: 'Due date',
+            issuedNotice:
+                'This invoice has been issued: its line items and amounts are frozen and kept for historical record. Only status transitions and recording payments remain possible.',
+            paymentHistoryTitle: 'Payment history',
+            noPaymentsYet: 'No payments recorded yet.',
+            colDate: 'Date',
+            colAmount: 'Amount',
+            colMethod: 'Method',
+            colReference: 'Reference',
+            colRecordedBy: 'Recorded by',
+            save: 'Save',
+        },
+        invoiceRowActions: {
+            editSr: 'Edit',
+            viewSr: 'View',
+            editTooltip: 'Edit this invoice',
+            viewTooltip: 'View this invoice',
+            deleteSr: 'Delete',
+            deleteTooltip: 'Delete this draft',
+            deleteTitle: 'Delete this draft invoice?',
+            deleteDescription:
+                'This action is permanent. Only drafts can be deleted — an issued invoice can never be.',
+        },
+        invoiceTransitionActions: {
+            issueLabel: 'Issue',
+            issueConfirmTitle: 'Issue this invoice?',
+            issueConfirmDescription:
+                "It will be assigned a final number, appear in the customer's portal, and the customer will be notified immediately. It can no longer be edited after this — this action is irreversible.",
+            sendLabel: 'Mark as sent',
+            sendConfirmTitle: 'Mark this invoice as sent?',
+            sendConfirmDescription:
+                'The customer was already notified when the invoice was issued — this only records that you also sent it through another channel (e.g. a printed or emailed copy).',
+            cancelLabel: 'Cancel',
+            cancelConfirmTitle: 'Cancel this invoice?',
+            cancelConfirmDescription:
+                'This status is final: it cannot be reactivated, and a new invoice would need to be created if needed.',
+        },
+        paymentProofStatus: {
+            pending: 'Pending',
+            approved: 'Approved',
+            declined: 'Declined',
+        },
+        paymentProofsCard: {
+            title: 'Payment proofs',
+            submittedByPrefix: 'Submitted by ',
+            teamMemberCashSuffix: ' (team member, cash)',
+            unknownSubmitter: 'unknown',
+            onDatePrefix: ' on ',
+            referencePrefix: 'Reference: ',
+            declinedPrefix: 'Declined: ',
+            validate: 'Validate',
+            decline: 'Decline',
+            declineTitle: 'Decline this payment proof?',
+            declineDescription:
+                'The invoice goes back to its previous status and the customer is notified with your reason.',
+            declineReasonPlaceholder:
+                "e.g. Amount doesn't match the invoice total",
+            photoAlt: 'Payment proof',
+        },
+        recordPaymentDialog: {
+            trigger: 'Record a payment',
+            title: 'Record a payment',
+            remainingBalancePrefix: 'Remaining balance due: ',
+            amountLabel: 'Amount',
+            paymentMethodLabel: 'Payment method',
+            paymentDateLabel: 'Payment date',
+            referenceLabel: 'Reference',
+            noteLabel: 'Note',
+            recordButton: 'Record',
+        },
+        paymentsIndex: {
+            headTitle: 'Payments',
+            title: 'Payments',
+            description: 'History of recorded payments, across all invoices',
+            customerPlaceholder: 'Customer',
+            allCustomers: 'All customers',
+            paymentMethodPlaceholder: 'Payment method',
+            allMethods: 'All methods',
+            colReference: 'Reference',
+            colCustomer: 'Customer',
+            colInvoice: 'Invoice',
+            colDate: 'Date',
+            colAmount: 'Amount',
+            colMethod: 'Method',
+            paymentCountSingular: 'payment',
+            paymentCountPlural: 'payments',
+            noPaymentsYet: 'No payments yet.',
         },
     },
 };

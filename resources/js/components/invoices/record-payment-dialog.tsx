@@ -24,18 +24,20 @@ import {
 } from '@/components/ui/select';
 import { Spinner } from '@/components/ui/spinner';
 import { Textarea } from '@/components/ui/textarea';
+import { useAppLanguage } from '@/lib/app-i18n';
 import type { Invoice, PaymentMethodValue } from '@/types';
 
-const PAYMENT_METHOD_LABELS: Record<PaymentMethodValue, string> = {
-    cash: 'Cash',
-    bank_transfer: 'Bank transfer',
-    cheque: 'Cheque',
-    mobile_money: 'Mobile Money',
-    card: 'Card',
-    other: 'Other',
-};
-
 export function RecordPaymentDialog({ invoice }: { invoice: Invoice }) {
+    const { strings } = useAppLanguage();
+    const t = strings.recordPaymentDialog;
+    const PAYMENT_METHOD_LABELS: Record<PaymentMethodValue, string> = {
+        cash: strings.paymentOneTap.cash,
+        bank_transfer: strings.paymentOneTap.bankTransfer,
+        cheque: strings.paymentOneTap.cheque,
+        mobile_money: strings.paymentOneTap.mobileMoney,
+        card: strings.paymentOneTap.card,
+        other: strings.paymentOneTap.other,
+    };
     const [open, setOpen] = useState(false);
 
     const form = useForm<{
@@ -85,7 +87,7 @@ export function RecordPaymentDialog({ invoice }: { invoice: Invoice }) {
                     data-test={`record-payment-${invoice.id}`}
                 >
                     <CircleDollarSign />
-                    Record a payment
+                    {t.trigger}
                 </Button>
             </DialogTrigger>
             <DialogContent>
@@ -97,15 +99,15 @@ export function RecordPaymentDialog({ invoice }: { invoice: Invoice }) {
                     className="space-y-4"
                 >
                     <DialogHeader>
-                        <DialogTitle>Record a payment</DialogTitle>
+                        <DialogTitle>{t.title}</DialogTitle>
                         <DialogDescription>
-                            Remaining balance due: {invoice.balance_due}{' '}
-                            {invoice.currency}
+                            {t.remainingBalancePrefix}
+                            {invoice.balance_due} {invoice.currency}
                         </DialogDescription>
                     </DialogHeader>
 
                     <div className="grid gap-2">
-                        <Label htmlFor="amount">Amount</Label>
+                        <Label htmlFor="amount">{t.amountLabel}</Label>
                         <Input
                             id="amount"
                             type="number"
@@ -121,7 +123,9 @@ export function RecordPaymentDialog({ invoice }: { invoice: Invoice }) {
                     </div>
 
                     <div className="grid gap-2">
-                        <Label htmlFor="payment_method">Payment method</Label>
+                        <Label htmlFor="payment_method">
+                            {t.paymentMethodLabel}
+                        </Label>
                         <Select
                             value={form.data.payment_method}
                             onValueChange={(value) =>
@@ -150,7 +154,7 @@ export function RecordPaymentDialog({ invoice }: { invoice: Invoice }) {
                     </div>
 
                     <div className="grid gap-2">
-                        <Label htmlFor="paid_at">Payment date</Label>
+                        <Label htmlFor="paid_at">{t.paymentDateLabel}</Label>
                         <Input
                             id="paid_at"
                             type="date"
@@ -166,9 +170,9 @@ export function RecordPaymentDialog({ invoice }: { invoice: Invoice }) {
 
                     <div className="grid gap-2">
                         <Label htmlFor="payment_reference">
-                            Reference{' '}
+                            {t.referenceLabel}{' '}
                             <span className="text-muted-foreground">
-                                (optional)
+                                ({strings.common.optional})
                             </span>
                         </Label>
                         <Input
@@ -186,9 +190,9 @@ export function RecordPaymentDialog({ invoice }: { invoice: Invoice }) {
 
                     <div className="grid gap-2">
                         <Label htmlFor="notes">
-                            Note{' '}
+                            {t.noteLabel}{' '}
                             <span className="text-muted-foreground">
-                                (optional)
+                                ({strings.common.optional})
                             </span>
                         </Label>
                         <Textarea
@@ -204,7 +208,7 @@ export function RecordPaymentDialog({ invoice }: { invoice: Invoice }) {
                     <DialogFooter className="gap-2">
                         <Button type="submit" disabled={form.processing}>
                             {form.processing && <Spinner />}
-                            Record
+                            {t.recordButton}
                         </Button>
                     </DialogFooter>
                 </form>

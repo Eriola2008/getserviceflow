@@ -22,6 +22,7 @@ import {
     TableHeader,
     TableRow,
 } from '@/components/ui/table';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { formatMoney } from '@/lib/currency';
 import { formatCalendarDate } from '@/lib/datetime';
 import { create, index } from '@/routes/invoices';
@@ -37,20 +38,22 @@ type Props = {
     };
 };
 
-const STATUS_TABS: { value: string; label: string }[] = [
-    { value: 'all', label: 'All' },
-    { value: 'draft', label: 'Drafts' },
-    { value: 'issued', label: 'Issued' },
-    { value: 'sent', label: 'Sent' },
-    { value: 'paid', label: 'Paid' },
-    { value: 'cancelled', label: 'Cancelled' },
-];
-
 function formatDate(value: string | null): string {
     return value ? formatCalendarDate(value) : '—';
 }
 
 export default function InvoicesIndex({ invoices, customers, filters }: Props) {
+    const { strings } = useAppLanguage();
+    const t = strings.invoicesIndex;
+    const STATUS_TABS: { value: string; label: string }[] = [
+        { value: 'all', label: t.tabAll },
+        { value: 'draft', label: strings.invoiceStatus.draft },
+        { value: 'issued', label: strings.invoiceStatus.issued },
+        { value: 'sent', label: strings.invoiceStatus.sent },
+        { value: 'paid', label: strings.invoiceStatus.paid },
+        { value: 'cancelled', label: strings.invoiceStatus.cancelled },
+    ];
+
     // Correctif de précision (2026-12-25) : une preuve de paiement soumise par un client/employé
     // doit apparaître ici sans rechargement manuel — remplace la liste à chaque poll, jamais un
     // ajout en double (`only` ne renvoie que cette prop, Inertia la remplace intégralement).
@@ -66,18 +69,15 @@ export default function InvoicesIndex({ invoices, customers, filters }: Props) {
 
     return (
         <>
-            <Head title="Invoices" />
+            <Head title={t.headTitle} />
 
             <div className="space-y-6">
                 <div className="flex flex-wrap items-start justify-between gap-4">
-                    <Heading
-                        title="Invoices"
-                        description="Your organization's invoicing"
-                    />
+                    <Heading title={t.title} description={t.description} />
                     <Button asChild>
                         <Link href={create()}>
                             <Plus />
-                            Add an invoice
+                            {t.addInvoice}
                         </Link>
                     </Button>
                 </div>
@@ -115,10 +115,12 @@ export default function InvoicesIndex({ invoices, customers, filters }: Props) {
                         }
                     >
                         <SelectTrigger className="w-48">
-                            <SelectValue placeholder="Customer" />
+                            <SelectValue placeholder={t.customerPlaceholder} />
                         </SelectTrigger>
                         <SelectContent>
-                            <SelectItem value="all">All customers</SelectItem>
+                            <SelectItem value="all">
+                                {t.allCustomers}
+                            </SelectItem>
                             {customers.map((customer) => (
                                 <SelectItem
                                     key={customer.id}
@@ -131,7 +133,7 @@ export default function InvoicesIndex({ invoices, customers, filters }: Props) {
                     </Select>
 
                     <Input
-                        placeholder="Invoice number"
+                        placeholder={t.invoiceNumberPlaceholder}
                         className="w-56"
                         defaultValue={filters.search}
                         onChange={(event) =>
@@ -143,14 +145,16 @@ export default function InvoicesIndex({ invoices, customers, filters }: Props) {
                 <Card>
                     <CardHeader>
                         <CardTitle>
-                            {invoices.total} invoice
-                            {invoices.total === 1 ? '' : 's'}
+                            {invoices.total}{' '}
+                            {invoices.total === 1
+                                ? t.invoiceCountSingular
+                                : t.invoiceCountPlural}
                         </CardTitle>
                     </CardHeader>
                     <CardContent className="px-0">
                         {invoices.data.length === 0 && (
                             <p className="h-24 content-center text-center text-muted-foreground">
-                                No invoices yet.
+                                {t.noInvoicesYet}
                             </p>
                         )}
 
@@ -159,17 +163,17 @@ export default function InvoicesIndex({ invoices, customers, filters }: Props) {
                                 <TableHeader>
                                     <TableRow>
                                         <TableHead className="pl-6">
-                                            Number
+                                            {t.colNumber}
                                         </TableHead>
-                                        <TableHead>Customer</TableHead>
-                                        <TableHead>Issued</TableHead>
-                                        <TableHead>Due</TableHead>
-                                        <TableHead>Total</TableHead>
-                                        <TableHead>Paid</TableHead>
-                                        <TableHead>Balance due</TableHead>
-                                        <TableHead>Status</TableHead>
+                                        <TableHead>{t.colCustomer}</TableHead>
+                                        <TableHead>{t.colIssued}</TableHead>
+                                        <TableHead>{t.colDue}</TableHead>
+                                        <TableHead>{t.colTotal}</TableHead>
+                                        <TableHead>{t.colPaid}</TableHead>
+                                        <TableHead>{t.colBalanceDue}</TableHead>
+                                        <TableHead>{t.colStatus}</TableHead>
                                         <TableHead className="pr-6 text-right">
-                                            Actions
+                                            {t.colActions}
                                         </TableHead>
                                     </TableRow>
                                 </TableHeader>
@@ -243,7 +247,7 @@ export default function InvoicesIndex({ invoices, customers, filters }: Props) {
                                     <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
                                         <div>
                                             <p className="text-muted-foreground">
-                                                Customer
+                                                {t.colCustomer}
                                             </p>
                                             <p>
                                                 {invoice.customer?.name ?? '—'}
@@ -251,7 +255,7 @@ export default function InvoicesIndex({ invoices, customers, filters }: Props) {
                                         </div>
                                         <div>
                                             <p className="text-muted-foreground">
-                                                Issued
+                                                {t.colIssued}
                                             </p>
                                             <p>
                                                 {formatDate(invoice.issue_date)}
@@ -259,7 +263,7 @@ export default function InvoicesIndex({ invoices, customers, filters }: Props) {
                                         </div>
                                         <div>
                                             <p className="text-muted-foreground">
-                                                Due
+                                                {t.colDue}
                                             </p>
                                             <p>
                                                 {formatDate(invoice.due_date)}
@@ -267,7 +271,7 @@ export default function InvoicesIndex({ invoices, customers, filters }: Props) {
                                         </div>
                                         <div>
                                             <p className="text-muted-foreground">
-                                                Total
+                                                {t.colTotal}
                                             </p>
                                             <p>
                                                 {formatMoney(
@@ -278,7 +282,7 @@ export default function InvoicesIndex({ invoices, customers, filters }: Props) {
                                         </div>
                                         <div>
                                             <p className="text-muted-foreground">
-                                                Paid
+                                                {t.colPaid}
                                             </p>
                                             <p>
                                                 {formatMoney(
@@ -289,7 +293,7 @@ export default function InvoicesIndex({ invoices, customers, filters }: Props) {
                                         </div>
                                         <div>
                                             <p className="text-muted-foreground">
-                                                Balance due
+                                                {t.colBalanceDue}
                                             </p>
                                             <p>
                                                 {formatMoney(

@@ -16,6 +16,7 @@ import {
 } from '@/components/ui/select';
 import { Spinner } from '@/components/ui/spinner';
 import { Textarea } from '@/components/ui/textarea';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { formatMoney } from '@/lib/currency';
 import { index } from '@/routes/invoices';
 import type { InvoiceCustomerOption, InvoiceServiceOption } from '@/types';
@@ -80,6 +81,9 @@ export default function InvoicesCreate({
     defaultCurrency,
     prefillFromAppointment,
 }: Props) {
+    const { strings } = useAppLanguage();
+    const t = strings.invoicesCreate;
+    const tForm = strings.invoicesForm;
     const form = useForm<{
         customer_id: string;
         appointment_id: string;
@@ -157,19 +161,14 @@ export default function InvoicesCreate({
 
     return (
         <>
-            <Head title="Add an invoice" />
+            <Head title={t.headTitle} />
 
             <div className="space-y-6">
-                <Heading
-                    title="Add an invoice"
-                    description="Create a draft invoice — the final number is assigned when issued"
-                />
+                <Heading title={t.title} description={t.description} />
 
                 {prefillFromAppointment && (
                     <p className="rounded-lg border border-border bg-secondary/40 px-4 py-2 text-sm text-muted-foreground">
-                        Pre-filled from the completed job — customer,
-                        description and the accepted price are already set
-                        below. Review and adjust before issuing if needed.
+                        {t.prefillNotice}
                     </p>
                 )}
 
@@ -182,11 +181,13 @@ export default function InvoicesCreate({
                 >
                     <Card>
                         <CardHeader>
-                            <CardTitle>General information</CardTitle>
+                            <CardTitle>{tForm.generalInformation}</CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-4">
                             <div className="grid gap-2">
-                                <Label htmlFor="customer_id">Customer</Label>
+                                <Label htmlFor="customer_id">
+                                    {tForm.customerLabel}
+                                </Label>
                                 <Select
                                     value={form.data.customer_id}
                                     onValueChange={(value) =>
@@ -194,7 +195,11 @@ export default function InvoicesCreate({
                                     }
                                 >
                                     <SelectTrigger id="customer_id">
-                                        <SelectValue placeholder="Select a customer" />
+                                        <SelectValue
+                                            placeholder={
+                                                tForm.selectCustomerPlaceholder
+                                            }
+                                        />
                                     </SelectTrigger>
                                     <SelectContent>
                                         {customers.map((customer) => (
@@ -213,9 +218,9 @@ export default function InvoicesCreate({
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="grid gap-2">
                                     <Label htmlFor="due_date">
-                                        Due date{' '}
+                                        {tForm.dueDateLabel}{' '}
                                         <span className="text-muted-foreground">
-                                            (optional)
+                                            ({strings.common.optional})
                                         </span>
                                     </Label>
                                     <Input
@@ -235,7 +240,9 @@ export default function InvoicesCreate({
                                 </div>
 
                                 <div className="grid gap-2">
-                                    <Label htmlFor="currency">Currency</Label>
+                                    <Label htmlFor="currency">
+                                        {tForm.currencyLabel}
+                                    </Label>
                                     <Input
                                         id="currency"
                                         required
@@ -259,7 +266,7 @@ export default function InvoicesCreate({
 
                     <Card>
                         <CardHeader>
-                            <CardTitle>Line items</CardTitle>
+                            <CardTitle>{tForm.lineItems}</CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-4">
                             {form.data.items.map((item, itemIndex) => (
@@ -269,7 +276,7 @@ export default function InvoicesCreate({
                                 >
                                     <div className="col-span-12 grid gap-1 sm:col-span-3">
                                         <Label className="text-xs text-muted-foreground">
-                                            Service
+                                            {tForm.serviceLabel}
                                         </Label>
                                         <Select
                                             value={item.service_id}
@@ -278,7 +285,11 @@ export default function InvoicesCreate({
                                             }
                                         >
                                             <SelectTrigger>
-                                                <SelectValue placeholder="Custom" />
+                                                <SelectValue
+                                                    placeholder={
+                                                        tForm.customPlaceholder
+                                                    }
+                                                />
                                             </SelectTrigger>
                                             <SelectContent>
                                                 {services.map((service) => (
@@ -297,7 +308,7 @@ export default function InvoicesCreate({
 
                                     <div className="col-span-12 grid gap-1 sm:col-span-3">
                                         <Label className="text-xs text-muted-foreground">
-                                            Description
+                                            {tForm.descriptionLabel}
                                         </Label>
                                         <Input
                                             required
@@ -320,7 +331,7 @@ export default function InvoicesCreate({
 
                                     <div className="col-span-4 grid gap-1 sm:col-span-2">
                                         <Label className="text-xs text-muted-foreground">
-                                            Qty
+                                            {tForm.qtyLabel}
                                         </Label>
                                         <Input
                                             type="number"
@@ -339,7 +350,7 @@ export default function InvoicesCreate({
 
                                     <div className="col-span-4 grid gap-1 sm:col-span-2">
                                         <Label className="text-xs text-muted-foreground">
-                                            Unit price
+                                            {tForm.unitPriceLabel}
                                         </Label>
                                         <Input
                                             type="number"
@@ -358,7 +369,7 @@ export default function InvoicesCreate({
 
                                     <div className="col-span-3 grid gap-1 sm:col-span-1">
                                         <Label className="text-xs text-muted-foreground">
-                                            Tax %
+                                            {tForm.taxPercentLabel}
                                         </Label>
                                         <Input
                                             type="number"
@@ -390,7 +401,7 @@ export default function InvoicesCreate({
                                         >
                                             <Trash2 />
                                             <span className="sr-only">
-                                                Remove
+                                                {tForm.removeLabel}
                                             </span>
                                         </Button>
                                     </div>
@@ -404,13 +415,13 @@ export default function InvoicesCreate({
                                 onClick={addItem}
                             >
                                 <Plus />
-                                Add a line item
+                                {tForm.addLineItem}
                             </Button>
 
                             <div className="ml-auto grid w-full max-w-xs gap-1 text-sm">
                                 <div className="flex justify-between">
                                     <span className="text-muted-foreground">
-                                        Subtotal
+                                        {tForm.subtotal}
                                     </span>
                                     <span>
                                         {formatMoney(totals.subtotal, currency)}
@@ -418,7 +429,7 @@ export default function InvoicesCreate({
                                 </div>
                                 <div className="flex justify-between">
                                     <span className="text-muted-foreground">
-                                        Tax
+                                        {tForm.tax}
                                     </span>
                                     <span>
                                         {formatMoney(
@@ -428,7 +439,7 @@ export default function InvoicesCreate({
                                     </span>
                                 </div>
                                 <div className="flex justify-between font-medium">
-                                    <span>Total</span>
+                                    <span>{tForm.total}</span>
                                     <span>
                                         {formatMoney(totals.total, currency)}
                                     </span>
@@ -439,14 +450,14 @@ export default function InvoicesCreate({
 
                     <Card>
                         <CardHeader>
-                            <CardTitle>Notes</CardTitle>
+                            <CardTitle>{tForm.notesLabel}</CardTitle>
                         </CardHeader>
                         <CardContent>
                             <div className="grid gap-2">
                                 <Label htmlFor="notes">
-                                    Notes{' '}
+                                    {tForm.notesLabel}{' '}
                                     <span className="text-muted-foreground">
-                                        (optional)
+                                        ({strings.common.optional})
                                     </span>
                                 </Label>
                                 <Textarea
@@ -467,10 +478,10 @@ export default function InvoicesCreate({
                     <div className="flex items-center gap-4">
                         <Button type="submit" disabled={form.processing}>
                             {form.processing && <Spinner />}
-                            Create invoice
+                            {t.submit}
                         </Button>
                         <Button variant="ghost" type="button" asChild>
-                            <Link href={index()}>Cancel</Link>
+                            <Link href={index()}>{strings.common.cancel}</Link>
                         </Button>
                     </div>
                 </form>

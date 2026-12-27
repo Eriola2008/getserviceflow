@@ -19,6 +19,7 @@ import {
     TableRow,
 } from '@/components/ui/table';
 import { useOrganizationTimezone } from '@/hooks/use-organization-timezone';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { formatMoney } from '@/lib/currency';
 import { formatOrgDate } from '@/lib/datetime';
 import { edit as editInvoice } from '@/routes/invoices';
@@ -39,17 +40,18 @@ type Props = {
     };
 };
 
-const PAYMENT_METHOD_LABELS: Record<PaymentMethodValue, string> = {
-    cash: 'Cash',
-    bank_transfer: 'Bank transfer',
-    cheque: 'Cheque',
-    mobile_money: 'Mobile Money',
-    card: 'Card',
-    other: 'Other',
-};
-
 export default function PaymentsIndex({ payments, customers, filters }: Props) {
     const timezone = useOrganizationTimezone();
+    const { strings } = useAppLanguage();
+    const t = strings.paymentsIndex;
+    const PAYMENT_METHOD_LABELS: Record<PaymentMethodValue, string> = {
+        cash: strings.paymentOneTap.cash,
+        bank_transfer: strings.paymentOneTap.bankTransfer,
+        cheque: strings.paymentOneTap.cheque,
+        mobile_money: strings.paymentOneTap.mobileMoney,
+        card: strings.paymentOneTap.card,
+        other: strings.paymentOneTap.other,
+    };
 
     function updateFilters(next: Partial<Props['filters']>) {
         router.get(
@@ -61,13 +63,10 @@ export default function PaymentsIndex({ payments, customers, filters }: Props) {
 
     return (
         <>
-            <Head title="Payments" />
+            <Head title={t.headTitle} />
 
             <div className="space-y-6">
-                <Heading
-                    title="Payments"
-                    description="History of recorded payments, across all invoices"
-                />
+                <Heading title={t.title} description={t.description} />
 
                 <div className="flex flex-wrap items-center gap-4">
                     <Select
@@ -83,10 +82,12 @@ export default function PaymentsIndex({ payments, customers, filters }: Props) {
                         }
                     >
                         <SelectTrigger className="w-48">
-                            <SelectValue placeholder="Customer" />
+                            <SelectValue placeholder={t.customerPlaceholder} />
                         </SelectTrigger>
                         <SelectContent>
-                            <SelectItem value="all">All customers</SelectItem>
+                            <SelectItem value="all">
+                                {t.allCustomers}
+                            </SelectItem>
                             {customers.map((customer) => (
                                 <SelectItem
                                     key={customer.id}
@@ -107,10 +108,12 @@ export default function PaymentsIndex({ payments, customers, filters }: Props) {
                         }
                     >
                         <SelectTrigger className="w-48">
-                            <SelectValue placeholder="Payment method" />
+                            <SelectValue
+                                placeholder={t.paymentMethodPlaceholder}
+                            />
                         </SelectTrigger>
                         <SelectContent>
-                            <SelectItem value="all">All methods</SelectItem>
+                            <SelectItem value="all">{t.allMethods}</SelectItem>
                             {(
                                 Object.keys(
                                     PAYMENT_METHOD_LABELS,
@@ -127,14 +130,16 @@ export default function PaymentsIndex({ payments, customers, filters }: Props) {
                 <Card>
                     <CardHeader>
                         <CardTitle>
-                            {payments.total} payment
-                            {payments.total === 1 ? '' : 's'}
+                            {payments.total}{' '}
+                            {payments.total === 1
+                                ? t.paymentCountSingular
+                                : t.paymentCountPlural}
                         </CardTitle>
                     </CardHeader>
                     <CardContent className="px-0">
                         {payments.data.length === 0 && (
                             <p className="h-24 content-center text-center text-muted-foreground">
-                                No payments yet.
+                                {t.noPaymentsYet}
                             </p>
                         )}
 
@@ -143,14 +148,14 @@ export default function PaymentsIndex({ payments, customers, filters }: Props) {
                                 <TableHeader>
                                     <TableRow>
                                         <TableHead className="pl-6">
-                                            Reference
+                                            {t.colReference}
                                         </TableHead>
-                                        <TableHead>Customer</TableHead>
-                                        <TableHead>Invoice</TableHead>
-                                        <TableHead>Date</TableHead>
-                                        <TableHead>Amount</TableHead>
+                                        <TableHead>{t.colCustomer}</TableHead>
+                                        <TableHead>{t.colInvoice}</TableHead>
+                                        <TableHead>{t.colDate}</TableHead>
+                                        <TableHead>{t.colAmount}</TableHead>
                                         <TableHead className="pr-6">
-                                            Method
+                                            {t.colMethod}
                                         </TableHead>
                                     </TableRow>
                                 </TableHeader>
@@ -227,7 +232,7 @@ export default function PaymentsIndex({ payments, customers, filters }: Props) {
                                     <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
                                         <div>
                                             <p className="text-muted-foreground">
-                                                Customer
+                                                {t.colCustomer}
                                             </p>
                                             <p>
                                                 {payment.customer?.name ?? '—'}
@@ -235,7 +240,7 @@ export default function PaymentsIndex({ payments, customers, filters }: Props) {
                                         </div>
                                         <div>
                                             <p className="text-muted-foreground">
-                                                Invoice
+                                                {t.colInvoice}
                                             </p>
                                             <p>
                                                 {payment.invoice ? (
@@ -256,7 +261,7 @@ export default function PaymentsIndex({ payments, customers, filters }: Props) {
                                         </div>
                                         <div>
                                             <p className="text-muted-foreground">
-                                                Date
+                                                {t.colDate}
                                             </p>
                                             <p>
                                                 {formatOrgDate(
@@ -267,7 +272,7 @@ export default function PaymentsIndex({ payments, customers, filters }: Props) {
                                         </div>
                                         <div>
                                             <p className="text-muted-foreground">
-                                                Amount
+                                                {t.colAmount}
                                             </p>
                                             <p>
                                                 {formatMoney(
