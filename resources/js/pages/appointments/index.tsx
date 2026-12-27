@@ -22,7 +22,9 @@ import {
     TableHeader,
     TableRow,
 } from '@/components/ui/table';
+import { translateJourneyStep } from '@/data/app-translations';
 import { useOrganizationTimezone } from '@/hooks/use-organization-timezone';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { formatOrgDate, formatOrgTime } from '@/lib/datetime';
 import { calendar, create, edit, index } from '@/routes/appointments';
 import { index as appointmentRequestsIndex } from '@/routes/appointment-requests';
@@ -54,29 +56,6 @@ type Props = {
     awaitingValidationCount: number;
 };
 
-const STATUS_TABS: { value: string; label: string }[] = [
-    { value: 'all', label: 'All' },
-    { value: 'scheduled', label: 'Scheduled' },
-    { value: 'confirmed', label: 'Confirmed' },
-    { value: 'in_progress', label: 'In progress' },
-    { value: 'awaiting_validation', label: 'Awaiting validation' },
-    { value: 'completed', label: 'Completed' },
-    { value: 'cancelled', label: 'Cancelled' },
-    { value: 'no_show', label: 'No-shows' },
-];
-
-// Simplified tab set for the employee view (field feedback, past mission) — only their own jobs,
-// fewer statuses than the owner/manager view. Kept, but now fully in English like the rest of
-// the app (it used to show French labels here only).
-const EMPLOYEE_STATUS_TABS: { value: string; label: string }[] = [
-    { value: 'all', label: 'All' },
-    { value: 'scheduled', label: 'Scheduled' },
-    { value: 'in_progress', label: 'In progress' },
-    { value: 'awaiting_validation', label: 'Awaiting validation' },
-    { value: 'completed', label: 'Completed' },
-    { value: 'cancelled', label: 'Cancelled' },
-];
-
 function formatDuration(start: string, end: string): string {
     const minutes = Math.round(
         (new Date(end).getTime() - new Date(start).getTime()) / 60000,
@@ -98,6 +77,29 @@ export default function AppointmentsIndex({
     const timezone = useOrganizationTimezone();
     const { organization } = usePage().props;
     const isEmployee = organization?.role === 'employee';
+    const { strings } = useAppLanguage();
+    const t = strings.ownerAppointments;
+    const s = strings.appointmentStatus;
+    const STATUS_TABS: { value: string; label: string }[] = [
+        { value: 'all', label: t.tabAll },
+        { value: 'scheduled', label: s.scheduled },
+        { value: 'confirmed', label: s.confirmed },
+        { value: 'in_progress', label: s.inProgress },
+        { value: 'awaiting_validation', label: s.awaitingValidation },
+        { value: 'completed', label: s.completed },
+        { value: 'cancelled', label: s.cancelled },
+        { value: 'no_show', label: t.tabNoShows },
+    ];
+    // Simplified tab set for the employee view (field feedback, past mission) — only their own
+    // jobs, fewer statuses than the owner/manager view.
+    const EMPLOYEE_STATUS_TABS: { value: string; label: string }[] = [
+        { value: 'all', label: t.tabAll },
+        { value: 'scheduled', label: s.scheduled },
+        { value: 'in_progress', label: s.inProgress },
+        { value: 'awaiting_validation', label: s.awaitingValidation },
+        { value: 'completed', label: s.completed },
+        { value: 'cancelled', label: s.cancelled },
+    ];
     const statusTabs = isEmployee ? EMPLOYEE_STATUS_TABS : STATUS_TABS;
 
     // Correctif de précision (2026-12-25) : une mission nouvellement assignée apparaît ici sans
@@ -120,30 +122,30 @@ export default function AppointmentsIndex({
 
     return (
         <>
-            <Head title={isEmployee ? 'My jobs' : 'Jobs'} />
+            <Head title={isEmployee ? t.myJobsTitle : t.jobsTitle} />
 
             <div className="space-y-6">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                     {isEmployee ? (
-                        <Heading title="My jobs" />
+                        <Heading title={t.myJobsTitle} />
                     ) : (
                         <Heading
-                            title="Jobs"
-                            description="Your organization's job schedule"
+                            title={t.jobsTitle}
+                            description={t.jobsDescription}
                         />
                     )}
                     <div className="flex items-center gap-2">
                         <Button variant="outline" asChild>
                             <Link href={calendar()}>
                                 <CalendarDays />
-                                Calendar
+                                {t.calendar}
                             </Link>
                         </Button>
                         {can.create && (
                             <Button asChild>
                                 <Link href={create()}>
                                     <Plus />
-                                    Add a job
+                                    {t.addAJob}
                                 </Link>
                             </Button>
                         )}
@@ -156,11 +158,9 @@ export default function AppointmentsIndex({
                         className="flex items-center justify-between rounded-lg border border-warning/40 bg-warning/10 px-4 py-3 text-sm font-medium hover:bg-warning/15"
                     >
                         <span>
-                            {pendingRequestsCount} pending job request
-                            {pendingRequestsCount === 1 ? '' : 's'} from
-                            customers
+                            {pendingRequestsCount} {t.pendingRequestsNotice}
                         </span>
-                        <span className="text-warning">Review →</span>
+                        <span className="text-warning">{t.review}</span>
                     </Link>
                 )}
 
@@ -173,11 +173,10 @@ export default function AppointmentsIndex({
                         data-test="awaiting-validation-banner"
                     >
                         <span>
-                            {awaitingValidationCount} job
-                            {awaitingValidationCount === 1 ? '' : 's'} awaiting
-                            your validation
+                            {awaitingValidationCount}{' '}
+                            {t.awaitingValidationNotice}
                         </span>
-                        <span className="text-warning">Review →</span>
+                        <span className="text-warning">{t.review}</span>
                     </Link>
                 )}
 
@@ -214,10 +213,12 @@ export default function AppointmentsIndex({
                         }
                     >
                         <SelectTrigger className="w-48">
-                            <SelectValue placeholder="Customer" />
+                            <SelectValue placeholder={t.customer} />
                         </SelectTrigger>
                         <SelectContent>
-                            <SelectItem value="all">All customers</SelectItem>
+                            <SelectItem value="all">
+                                {t.allCustomers}
+                            </SelectItem>
                             {customers.map((customer) => (
                                 <SelectItem
                                     key={customer.id}
@@ -242,10 +243,10 @@ export default function AppointmentsIndex({
                         }
                     >
                         <SelectTrigger className="w-48">
-                            <SelectValue placeholder="Service" />
+                            <SelectValue placeholder={t.service} />
                         </SelectTrigger>
                         <SelectContent>
-                            <SelectItem value="all">All services</SelectItem>
+                            <SelectItem value="all">{t.allServices}</SelectItem>
                             {services.map((service) => (
                                 <SelectItem
                                     key={service.id}
@@ -271,11 +272,11 @@ export default function AppointmentsIndex({
                         }
                     >
                         <SelectTrigger className="w-48">
-                            <SelectValue placeholder="Team member" />
+                            <SelectValue placeholder={t.teamMember} />
                         </SelectTrigger>
                         <SelectContent>
                             <SelectItem value="all">
-                                All team members
+                                {t.allTeamMembers}
                             </SelectItem>
                             {members.map((member) => (
                                 <SelectItem
@@ -309,25 +310,13 @@ export default function AppointmentsIndex({
                 <Card>
                     <CardHeader>
                         <CardTitle>
-                            {isEmployee ? (
-                                <>
-                                    {appointments.total} job
-                                    {appointments.total === 1 ? '' : 's'}
-                                </>
-                            ) : (
-                                <>
-                                    {appointments.total} job
-                                    {appointments.total === 1 ? '' : 's'}
-                                </>
-                            )}
+                            {appointments.total} {t.jobsCount}
                         </CardTitle>
                     </CardHeader>
                     <CardContent className="px-0">
                         {appointments.data.length === 0 && (
                             <p className="px-6 py-10 text-center text-sm text-muted-foreground">
-                                {isEmployee
-                                    ? 'No jobs for you right now. Take a break.'
-                                    : 'No jobs yet.'}
+                                {isEmployee ? t.noJobsForYou : t.noJobsYet}
                             </p>
                         )}
 
@@ -339,16 +328,24 @@ export default function AppointmentsIndex({
                                     <TableHeader>
                                         <TableRow>
                                             <TableHead className="pl-6">
-                                                Date
+                                                {t.colDate}
                                             </TableHead>
-                                            <TableHead>Time</TableHead>
-                                            <TableHead>Customer</TableHead>
-                                            <TableHead>Service</TableHead>
-                                            <TableHead>Team member</TableHead>
-                                            <TableHead>Duration</TableHead>
-                                            <TableHead>Status</TableHead>
+                                            <TableHead>{t.colTime}</TableHead>
+                                            <TableHead>
+                                                {t.colCustomer}
+                                            </TableHead>
+                                            <TableHead>
+                                                {t.colService}
+                                            </TableHead>
+                                            <TableHead>
+                                                {t.colTeamMember}
+                                            </TableHead>
+                                            <TableHead>
+                                                {t.colDuration}
+                                            </TableHead>
+                                            <TableHead>{t.colStatus}</TableHead>
                                             <TableHead className="pr-6 text-right">
-                                                Actions
+                                                {t.colActions}
                                             </TableHead>
                                         </TableRow>
                                     </TableHeader>
@@ -402,9 +399,10 @@ export default function AppointmentsIndex({
                                                         />
                                                         {appointment.journey_step && (
                                                             <p className="mt-1 text-xs text-muted-foreground">
-                                                                {
-                                                                    appointment.journey_step
-                                                                }
+                                                                {translateJourneyStep(
+                                                                    strings,
+                                                                    appointment.journey_step,
+                                                                )}
                                                             </p>
                                                         )}
                                                     </TableCell>
@@ -450,9 +448,10 @@ export default function AppointmentsIndex({
                                                     </div>
                                                     {appointment.journey_step && (
                                                         <div className="text-xs text-muted-foreground">
-                                                            {
-                                                                appointment.journey_step
-                                                            }
+                                                            {translateJourneyStep(
+                                                                strings,
+                                                                appointment.journey_step,
+                                                            )}
                                                         </div>
                                                     )}
                                                 </div>
@@ -489,7 +488,7 @@ export default function AppointmentsIndex({
                                                                     .name,
                                                         )
                                                         .join(', ') ||
-                                                        'No team member assigned'}
+                                                        t.noTeamMemberAssigned}
                                                 </div>
                                             </div>
                                         </>

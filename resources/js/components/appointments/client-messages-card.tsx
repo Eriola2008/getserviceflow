@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Spinner } from '@/components/ui/spinner';
 import { Textarea } from '@/components/ui/textarea';
 import { useOrganizationTimezone } from '@/hooks/use-organization-timezone';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { formatOrgDateTime } from '@/lib/datetime';
 import type { Appointment } from '@/types';
 
@@ -22,6 +23,8 @@ export function ClientMessagesCard({
     appointment: Appointment;
 }) {
     const timezone = useOrganizationTimezone();
+    const { strings } = useAppLanguage();
+    const t = strings.clientMessagesCard;
     const [body, setBody] = useState('');
     const [processing, setProcessing] = useState(false);
 
@@ -51,12 +54,12 @@ export function ClientMessagesCard({
     return (
         <Card>
             <CardHeader>
-                <CardTitle>Messages with the customer</CardTitle>
+                <CardTitle>{t.title}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
                 {(appointment.messages ?? []).length === 0 ? (
                     <p className="text-sm text-muted-foreground">
-                        No messages yet.
+                        {t.noMessagesYet}
                     </p>
                 ) : (
                     <ul className="space-y-3">
@@ -90,7 +93,7 @@ export function ClientMessagesCard({
                     <Textarea
                         value={body}
                         onChange={(event) => setBody(event.target.value)}
-                        placeholder="Reply to the customer..."
+                        placeholder={t.replyPlaceholder}
                     />
                     <div className="flex justify-end">
                         <Button
@@ -100,7 +103,7 @@ export function ClientMessagesCard({
                         >
                             {processing && <Spinner />}
                             <Send />
-                            Send
+                            {t.send}
                         </Button>
                     </div>
                 </div>

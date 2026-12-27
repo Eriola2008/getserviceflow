@@ -12,6 +12,7 @@ import {
     SelectValue,
 } from '@/components/ui/select';
 import { useOrganizationTimezone } from '@/hooks/use-organization-timezone';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { formatOrgTime, orgDateKey } from '@/lib/datetime';
 import { cn } from '@/lib/utils';
 import { calendar, create, edit, index } from '@/routes/appointments';
@@ -34,14 +35,6 @@ type Props = {
         create: boolean;
     };
 };
-
-const VIEW_LABELS: Record<AppointmentCalendarView, string> = {
-    day: 'Day',
-    week: 'Week',
-    month: 'Month',
-};
-
-const WEEKDAY_LABELS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 function enumerateDays(start: string, end: string): string[] {
     const days: string[] = [];
@@ -119,6 +112,22 @@ export default function AppointmentsCalendar({
     can,
 }: Props) {
     const timezone = useOrganizationTimezone();
+    const { strings } = useAppLanguage();
+    const t = strings.appointmentCalendar;
+    const VIEW_LABELS: Record<AppointmentCalendarView, string> = {
+        day: t.viewDay,
+        week: t.viewWeek,
+        month: t.viewMonth,
+    };
+    const WEEKDAY_LABELS = [
+        t.weekdayMon,
+        t.weekdayTue,
+        t.weekdayWed,
+        t.weekdayThu,
+        t.weekdayFri,
+        t.weekdaySat,
+        t.weekdaySun,
+    ];
     const days = enumerateDays(range.start, range.end);
     const anchorMonth = new Date(`${range.date}T00:00:00`).getMonth();
 
@@ -140,26 +149,23 @@ export default function AppointmentsCalendar({
 
     return (
         <>
-            <Head title="Job calendar" />
+            <Head title={t.headTitle} />
 
             <div className="space-y-6">
                 <div className="flex flex-wrap items-start justify-between gap-4">
-                    <Heading
-                        title="Calendar"
-                        description="Schedule view of your organization's jobs"
-                    />
+                    <Heading title={t.title} description={t.description} />
                     <div className="flex items-center gap-2">
                         <Button variant="outline" asChild>
                             <Link href={index()}>
                                 <List />
-                                List
+                                {t.list}
                             </Link>
                         </Button>
                         {can.create && (
                             <Button asChild>
                                 <Link href={create()}>
                                     <Plus />
-                                    Add a job
+                                    {t.addJob}
                                 </Link>
                             </Button>
                         )}
@@ -183,7 +189,7 @@ export default function AppointmentsCalendar({
                                 navigate(range, 0, filters, timezone)
                             }
                         >
-                            Today
+                            {t.today}
                         </Button>
                         <Button
                             variant="outline"
@@ -242,11 +248,13 @@ export default function AppointmentsCalendar({
                             }
                         >
                             <SelectTrigger className="w-48">
-                                <SelectValue placeholder="Team member" />
+                                <SelectValue
+                                    placeholder={t.teamMemberPlaceholder}
+                                />
                             </SelectTrigger>
                             <SelectContent>
                                 <SelectItem value="all">
-                                    All team members
+                                    {t.allTeamMembers}
                                 </SelectItem>
                                 {members.map((member) => (
                                     <SelectItem
@@ -268,29 +276,31 @@ export default function AppointmentsCalendar({
                             }
                         >
                             <SelectTrigger className="w-40">
-                                <SelectValue placeholder="Status" />
+                                <SelectValue
+                                    placeholder={t.statusPlaceholder}
+                                />
                             </SelectTrigger>
                             <SelectContent>
                                 <SelectItem value="all">
-                                    All statuses
+                                    {t.allStatuses}
                                 </SelectItem>
                                 <SelectItem value="scheduled">
-                                    Scheduled
+                                    {strings.appointmentStatus.scheduled}
                                 </SelectItem>
                                 <SelectItem value="confirmed">
-                                    Confirmed
+                                    {strings.appointmentStatus.confirmed}
                                 </SelectItem>
                                 <SelectItem value="in_progress">
-                                    In progress
+                                    {strings.appointmentStatus.inProgress}
                                 </SelectItem>
                                 <SelectItem value="completed">
-                                    Completed
+                                    {strings.appointmentStatus.completed}
                                 </SelectItem>
                                 <SelectItem value="cancelled">
-                                    Cancelled
+                                    {strings.appointmentStatus.cancelled}
                                 </SelectItem>
                                 <SelectItem value="no_show">
-                                    No-shows
+                                    {strings.ownerAppointments.tabNoShows}
                                 </SelectItem>
                             </SelectContent>
                         </Select>
@@ -391,7 +401,7 @@ export default function AppointmentsCalendar({
                                                             +
                                                             {dayAppointments.length -
                                                                 3}{' '}
-                                                            more
+                                                            {t.more}
                                                         </div>
                                                     )}
                                                 </div>
@@ -410,7 +420,7 @@ export default function AppointmentsCalendar({
                                 (day) => (byDay.get(day) ?? []).length === 0,
                             ) && (
                                 <p className="px-1 text-sm text-muted-foreground">
-                                    No jobs this month.
+                                    {t.noJobsThisMonth}
                                 </p>
                             )}
                             {days.map((day) => {
@@ -533,7 +543,7 @@ export default function AppointmentsCalendar({
                                         </div>
                                         {dayAppointments.length === 0 && (
                                             <p className="text-xs text-muted-foreground">
-                                                Nothing scheduled
+                                                {t.nothingScheduled}
                                             </p>
                                         )}
                                         {dayAppointments.map((appointment) => (
@@ -584,7 +594,7 @@ export default function AppointmentsCalendar({
                                             })}
                                         >
                                             <Plus />
-                                            Add
+                                            {t.add}
                                         </Link>
                                     </Button>
                                 )}
@@ -592,7 +602,7 @@ export default function AppointmentsCalendar({
 
                             {(byDay.get(range.date) ?? []).length === 0 && (
                                 <p className="text-sm text-muted-foreground">
-                                    No jobs on this day.
+                                    {t.noJobsOnThisDay}
                                 </p>
                             )}
 

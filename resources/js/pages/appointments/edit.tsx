@@ -39,6 +39,7 @@ export default function AppointmentsEdit({ appointment, members }: Props) {
     const { organization } = usePage().props;
     const photosCardRef = useRef<HTMLDivElement>(null);
     const { strings } = useAppLanguage();
+    const t = strings.appointmentDetail;
     const appointmentStatusLabels = getAppointmentStatusLabels(
         strings.appointmentStatus,
     );
@@ -101,7 +102,7 @@ export default function AppointmentsEdit({ appointment, members }: Props) {
                                         query: { appointment: appointment.id },
                                     })}
                                 >
-                                    Create invoice
+                                    {t.createInvoice}
                                 </Link>
                             </Button>
                         )}
@@ -110,21 +111,21 @@ export default function AppointmentsEdit({ appointment, members }: Props) {
                 {appointment.status === 'cancelled' &&
                     appointment.cancellation_reason && (
                         <p className="text-sm text-muted-foreground">
-                            Cancellation reason:{' '}
+                            {t.cancellationReason}{' '}
                             {appointment.cancellation_reason}
                         </p>
                     )}
 
                 {appointment.rescheduled_to_appointment_id && (
                     <p className="text-sm text-muted-foreground">
-                        Rescheduled to{' '}
+                        {t.rescheduledTo}{' '}
                         <Link
                             className="underline"
                             href={AppointmentController.edit.url(
                                 appointment.rescheduled_to_appointment_id,
                             )}
                         >
-                            a new job
+                            {t.aNewJob}
                         </Link>
                         .
                     </p>
@@ -134,13 +135,13 @@ export default function AppointmentsEdit({ appointment, members }: Props) {
                     <div className="space-y-6 lg:col-span-2">
                         <Card>
                             <CardHeader>
-                                <CardTitle>Customer</CardTitle>
+                                <CardTitle>{t.customer}</CardTitle>
                             </CardHeader>
                             <CardContent>
                                 <dl className="grid gap-4 text-sm sm:grid-cols-2">
                                     <div>
                                         <dt className="text-muted-foreground">
-                                            Name
+                                            {t.name}
                                         </dt>
                                         <dd className="font-medium">
                                             {appointment.customer?.name ?? '—'}
@@ -148,7 +149,7 @@ export default function AppointmentsEdit({ appointment, members }: Props) {
                                     </div>
                                     <div>
                                         <dt className="text-muted-foreground">
-                                            Phone
+                                            {t.phone}
                                         </dt>
                                         <dd>
                                             {appointment.customer?.phone ? (
@@ -165,7 +166,7 @@ export default function AppointmentsEdit({ appointment, members }: Props) {
                                     </div>
                                     <div className="sm:col-span-2">
                                         <dt className="text-muted-foreground">
-                                            Address
+                                            {t.address}
                                         </dt>
                                         <dd>
                                             {appointment.customer?.address ??
@@ -185,11 +186,13 @@ export default function AppointmentsEdit({ appointment, members }: Props) {
                         >
                             <Card>
                                 <CardHeader>
-                                    <CardTitle>General information</CardTitle>
+                                    <CardTitle>
+                                        {t.generalInformation}
+                                    </CardTitle>
                                 </CardHeader>
                                 <CardContent className="space-y-4">
                                     <div className="grid gap-2">
-                                        <Label htmlFor="title">Title</Label>
+                                        <Label htmlFor="title">{t.title}</Label>
                                         <Input
                                             id="title"
                                             required
@@ -209,9 +212,9 @@ export default function AppointmentsEdit({ appointment, members }: Props) {
 
                                     <div className="grid gap-2">
                                         <Label htmlFor="description">
-                                            Notes{' '}
+                                            {t.notes}{' '}
                                             <span className="text-muted-foreground">
-                                                (optional)
+                                                {t.optional}
                                             </span>
                                         </Label>
                                         <Textarea
@@ -232,9 +235,9 @@ export default function AppointmentsEdit({ appointment, members }: Props) {
 
                                     <div className="grid gap-2">
                                         <Label htmlFor="address">
-                                            Address{' '}
+                                            {t.address}{' '}
                                             <span className="text-muted-foreground">
-                                                (optional)
+                                                {t.optional}
                                             </span>
                                         </Label>
                                         <Input
@@ -247,7 +250,7 @@ export default function AppointmentsEdit({ appointment, members }: Props) {
                                                     event.target.value,
                                                 )
                                             }
-                                            placeholder="Where the job takes place"
+                                            placeholder={t.whereJobTakesPlace}
                                         />
                                         <InputError
                                             message={form.errors.address}
@@ -257,7 +260,7 @@ export default function AppointmentsEdit({ appointment, members }: Props) {
                                     <dl className="grid grid-cols-1 gap-4 text-sm sm:grid-cols-2">
                                         <div>
                                             <dt className="text-muted-foreground">
-                                                Scheduled start
+                                                {t.scheduledStart}
                                             </dt>
                                             <dd>
                                                 {formatOrgDateTime(
@@ -268,7 +271,7 @@ export default function AppointmentsEdit({ appointment, members }: Props) {
                                         </div>
                                         <div>
                                             <dt className="text-muted-foreground">
-                                                Scheduled end
+                                                {t.scheduledEnd}
                                             </dt>
                                             <dd>
                                                 {formatOrgDateTime(
@@ -279,7 +282,7 @@ export default function AppointmentsEdit({ appointment, members }: Props) {
                                         </div>
                                         <div>
                                             <dt className="text-muted-foreground">
-                                                Actual start
+                                                {t.actualStart}
                                             </dt>
                                             <dd>
                                                 {appointment.started_at
@@ -292,7 +295,7 @@ export default function AppointmentsEdit({ appointment, members }: Props) {
                                         </div>
                                         <div>
                                             <dt className="text-muted-foreground">
-                                                Actual end
+                                                {t.actualEnd}
                                             </dt>
                                             <dd>
                                                 {appointment.completed_at
@@ -307,8 +310,8 @@ export default function AppointmentsEdit({ appointment, members }: Props) {
                                             <dt className="text-muted-foreground">
                                                 {appointment.status ===
                                                 'in_progress'
-                                                    ? 'Elapsed time'
-                                                    : 'Actual duration'}
+                                                    ? t.elapsedTime
+                                                    : t.actualDuration}
                                             </dt>
                                             <dd>
                                                 {appointment.status ===
@@ -329,7 +332,7 @@ export default function AppointmentsEdit({ appointment, members }: Props) {
                                         </div>
                                         <div>
                                             <dt className="text-muted-foreground">
-                                                Price
+                                                {t.price}
                                             </dt>
                                             <dd>
                                                 {formatMoney(
@@ -340,7 +343,7 @@ export default function AppointmentsEdit({ appointment, members }: Props) {
                                         </div>
                                         <div>
                                             <dt className="text-muted-foreground">
-                                                Tax rate
+                                                {t.taxRate}
                                             </dt>
                                             <dd>
                                                 {Number(appointment.tax_rate)} %
@@ -357,14 +360,14 @@ export default function AppointmentsEdit({ appointment, members }: Props) {
                                         disabled={form.processing}
                                     >
                                         {form.processing && <Spinner />}
-                                        Save
+                                        {t.save}
                                     </Button>
                                     <Button
                                         variant="ghost"
                                         type="button"
                                         asChild
                                     >
-                                        <Link href={index()}>Cancel</Link>
+                                        <Link href={index()}>{t.cancel}</Link>
                                     </Button>
                                 </div>
                             )}
@@ -372,7 +375,7 @@ export default function AppointmentsEdit({ appointment, members }: Props) {
 
                         <Card>
                             <CardHeader>
-                                <CardTitle>Assigned team members</CardTitle>
+                                <CardTitle>{t.assignedTeamMembers}</CardTitle>
                             </CardHeader>
                             <CardContent>
                                 <AppointmentAssignments
@@ -386,7 +389,7 @@ export default function AppointmentsEdit({ appointment, members }: Props) {
 
                         <Card ref={photosCardRef} className="scroll-mt-6">
                             <CardHeader>
-                                <CardTitle>Photos</CardTitle>
+                                <CardTitle>{t.photos}</CardTitle>
                             </CardHeader>
                             <CardContent>
                                 <AppointmentPhotos
@@ -401,13 +404,13 @@ export default function AppointmentsEdit({ appointment, members }: Props) {
 
                         <Card>
                             <CardHeader className="flex flex-row items-center justify-between gap-3">
-                                <CardTitle>Job reports</CardTitle>
+                                <CardTitle>{t.jobReports}</CardTitle>
                                 {appointment.can.submitReport && (
                                     <Button size="sm" asChild>
                                         <Link
                                             href={createReport(appointment.id)}
                                         >
-                                            Submit a report
+                                            {t.submitAReport}
                                         </Link>
                                     </Button>
                                 )}
@@ -416,8 +419,8 @@ export default function AppointmentsEdit({ appointment, members }: Props) {
                                 {(appointment.reports ?? []).length === 0 && (
                                     <p className="text-sm text-muted-foreground">
                                         {appointment.status === 'completed'
-                                            ? 'No report submitted yet.'
-                                            : 'The report can only be submitted once the job is completed.'}
+                                            ? t.noReportYet
+                                            : t.reportOnlyAfterCompleted}
                                     </p>
                                 )}
 
@@ -429,8 +432,8 @@ export default function AppointmentsEdit({ appointment, members }: Props) {
                                         <div className="flex flex-wrap items-center justify-between gap-2">
                                             <div className="text-sm font-medium">
                                                 {report.corrects_report_id
-                                                    ? 'Correction'
-                                                    : 'Initial report'}
+                                                    ? t.correction
+                                                    : t.initialReport}
                                                 {report.checklist
                                                     ? ` — ${report.checklist.name}`
                                                     : ''}
@@ -448,7 +451,7 @@ export default function AppointmentsEdit({ appointment, members }: Props) {
                                                     )}
                                                     className="text-sm text-muted-foreground underline"
                                                 >
-                                                    Correct
+                                                    {t.correct}
                                                 </Link>
                                             )}
                                         </div>
@@ -527,8 +530,8 @@ export default function AppointmentsEdit({ appointment, members }: Props) {
 
                                         {report.photos.length > 0 && (
                                             <p className="text-sm text-muted-foreground">
-                                                {report.photos.length} photo(s)
-                                                attached
+                                                {report.photos.length}{' '}
+                                                {t.photosAttached}
                                             </p>
                                         )}
                                     </div>
@@ -543,13 +546,13 @@ export default function AppointmentsEdit({ appointment, members }: Props) {
 
                     <Card>
                         <CardHeader>
-                            <CardTitle>History</CardTitle>
+                            <CardTitle>{t.history}</CardTitle>
                         </CardHeader>
                         <CardContent>
                             {(appointment.status_history ?? []).length ===
                                 0 && (
                                 <p className="text-sm text-muted-foreground">
-                                    No changes recorded.
+                                    {t.noChangesRecorded}
                                 </p>
                             )}
                             <ol className="space-y-4">

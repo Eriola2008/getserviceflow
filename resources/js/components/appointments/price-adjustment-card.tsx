@@ -17,6 +17,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import { Textarea } from '@/components/ui/textarea';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { formatMoney } from '@/lib/currency';
 import type { Appointment } from '@/types';
 
@@ -37,6 +38,13 @@ export function PriceAdjustmentCard({
 }: {
     appointment: Appointment;
 }) {
+    const { strings } = useAppLanguage();
+    const t = strings.priceAdjustment;
+    const STATUS_LABEL = {
+        pending: t.statusPending,
+        approved: t.statusApproved,
+        declined: t.statusDeclined,
+    } as const;
     const [proposing, setProposing] = useState(false);
     const [reviewing, setReviewing] = useState<'approve' | 'decline' | null>(
         null,
@@ -109,17 +117,17 @@ export function PriceAdjustmentCard({
     return (
         <Card>
             <CardHeader className="flex flex-row items-center justify-between gap-3">
-                <CardTitle>On-site price adjustment</CardTitle>
+                <CardTitle>{t.title}</CardTitle>
                 {status && (
-                    <Badge variant={STATUS_VARIANT[status]}>{status}</Badge>
+                    <Badge variant={STATUS_VARIANT[status]}>
+                        {STATUS_LABEL[status]}
+                    </Badge>
                 )}
             </CardHeader>
             <CardContent className="space-y-3">
                 {status === null && (
                     <p className="text-sm text-muted-foreground">
-                        If the real work differs from the request, you can
-                        propose a new price before starting. The job cannot
-                        start until it is agreed by everyone.
+                        {t.explainer}
                     </p>
                 )}
 
@@ -127,7 +135,7 @@ export function PriceAdjustmentCard({
                     <dl className="grid grid-cols-2 gap-3 text-sm">
                         <div>
                             <dt className="text-muted-foreground">
-                                Proposed price
+                                {t.proposedPrice}
                             </dt>
                             <dd className="font-medium">
                                 {formatMoney(
@@ -138,7 +146,7 @@ export function PriceAdjustmentCard({
                         </div>
                         <div>
                             <dt className="text-muted-foreground">
-                                Proposed by
+                                {t.proposedBy}
                             </dt>
                             <dd>
                                 {appointment.price_adjusted_by?.name ?? '—'}
@@ -147,7 +155,7 @@ export function PriceAdjustmentCard({
                         {appointment.adjustment_reason && (
                             <div className="col-span-2">
                                 <dt className="text-muted-foreground">
-                                    Reason
+                                    {t.reason}
                                 </dt>
                                 <dd>{appointment.adjustment_reason}</dd>
                             </div>
@@ -156,7 +164,7 @@ export function PriceAdjustmentCard({
                             appointment.price_adjustment_decline_reason && (
                                 <div className="col-span-2">
                                     <dt className="text-muted-foreground">
-                                        Decline reason
+                                        {t.declineReason}
                                     </dt>
                                     <dd>
                                         {
@@ -175,7 +183,7 @@ export function PriceAdjustmentCard({
                             variant="outline"
                             onClick={() => setProposing(true)}
                         >
-                            Propose a different price
+                            {t.proposeDifferentPrice}
                         </Button>
                     )}
                     {appointment.can.reviewPriceAdjustment &&
@@ -185,14 +193,14 @@ export function PriceAdjustmentCard({
                                     size="sm"
                                     onClick={() => setReviewing('approve')}
                                 >
-                                    Approve
+                                    {t.approve}
                                 </Button>
                                 <Button
                                     size="sm"
                                     variant="outline"
                                     onClick={() => setReviewing('decline')}
                                 >
-                                    Decline
+                                    {t.decline}
                                 </Button>
                             </>
                         )}
@@ -202,15 +210,14 @@ export function PriceAdjustmentCard({
             <Dialog open={proposing} onOpenChange={setProposing}>
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>Propose a new price</DialogTitle>
+                        <DialogTitle>{t.proposeTitle}</DialogTitle>
                         <DialogDescription>
-                            Sent to the owner/manager for review — the job
-                            cannot start until it is approved or declined.
+                            {t.proposeDescription}
                         </DialogDescription>
                     </DialogHeader>
                     <div className="space-y-4">
                         <div className="grid gap-2">
-                            <Label htmlFor="adjusted_price">New price</Label>
+                            <Label htmlFor="adjusted_price">{t.newPrice}</Label>
                             <Input
                                 id="adjusted_price"
                                 type="number"
@@ -223,7 +230,7 @@ export function PriceAdjustmentCard({
                             />
                         </div>
                         <div className="grid gap-2">
-                            <Label htmlFor="reason">Reason</Label>
+                            <Label htmlFor="reason">{t.reason}</Label>
                             <Textarea
                                 id="reason"
                                 value={reason}
@@ -236,7 +243,7 @@ export function PriceAdjustmentCard({
                     <DialogFooter className="gap-2">
                         <DialogClose asChild>
                             <Button variant="secondary" type="button">
-                                Back
+                                {t.back}
                             </Button>
                         </DialogClose>
                         <Button
@@ -244,7 +251,7 @@ export function PriceAdjustmentCard({
                             onClick={submitPropose}
                         >
                             {processing && <Spinner />}
-                            Send for review
+                            {t.sendForReview}
                         </Button>
                     </DialogFooter>
                 </DialogContent>
@@ -256,19 +263,19 @@ export function PriceAdjustmentCard({
             >
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>Approve the price adjustment?</DialogTitle>
+                        <DialogTitle>{t.approveTitle}</DialogTitle>
                         <DialogDescription>
-                            Leave blank to approve exactly{' '}
+                            {t.approveDescriptionPrefix}{' '}
                             {formatMoney(
                                 appointment.adjusted_price ?? '0',
                                 appointment.currency,
                             )}
-                            , or enter your own corrected amount instead.
+                            {t.approveDescriptionSuffix}
                         </DialogDescription>
                     </DialogHeader>
                     <div className="grid gap-2">
                         <Label htmlFor="corrected_price">
-                            Corrected price (optional)
+                            {t.correctedPriceOptional}
                         </Label>
                         <Input
                             id="corrected_price"
@@ -284,12 +291,12 @@ export function PriceAdjustmentCard({
                     <DialogFooter className="gap-2">
                         <DialogClose asChild>
                             <Button variant="secondary" type="button">
-                                Back
+                                {t.back}
                             </Button>
                         </DialogClose>
                         <Button disabled={processing} onClick={submitApprove}>
                             {processing && <Spinner />}
-                            Approve
+                            {t.approve}
                         </Button>
                     </DialogFooter>
                 </DialogContent>
@@ -301,14 +308,13 @@ export function PriceAdjustmentCard({
             >
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>Decline the price adjustment?</DialogTitle>
+                        <DialogTitle>{t.declineTitle}</DialogTitle>
                         <DialogDescription>
-                            The original price stays unchanged. The team member
-                            is notified.
+                            {t.declineDescription}
                         </DialogDescription>
                     </DialogHeader>
                     <div className="grid gap-2">
-                        <Label htmlFor="decline_reason">Reason</Label>
+                        <Label htmlFor="decline_reason">{t.reason}</Label>
                         <Textarea
                             id="decline_reason"
                             value={declineReason}
@@ -320,7 +326,7 @@ export function PriceAdjustmentCard({
                     <DialogFooter className="gap-2">
                         <DialogClose asChild>
                             <Button variant="secondary" type="button">
-                                Back
+                                {t.back}
                             </Button>
                         </DialogClose>
                         <Button
@@ -329,7 +335,7 @@ export function PriceAdjustmentCard({
                             onClick={submitDecline}
                         >
                             {processing && <Spinner />}
-                            Decline
+                            {t.decline}
                         </Button>
                     </DialogFooter>
                 </DialogContent>

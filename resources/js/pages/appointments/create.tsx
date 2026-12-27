@@ -15,6 +15,7 @@ import {
 } from '@/components/ui/select';
 import { Spinner } from '@/components/ui/spinner';
 import { Textarea } from '@/components/ui/textarea';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { formatMoney } from '@/lib/currency';
 import { index } from '@/routes/appointments';
 import type {
@@ -48,6 +49,8 @@ export default function AppointmentsCreate({
     members,
     contracts,
 }: Props) {
+    const { strings } = useAppLanguage();
+    const t = strings.appointmentForm;
     const form = useForm<{
         customer_id: string;
         service_id: string;
@@ -138,12 +141,12 @@ export default function AppointmentsCreate({
 
     return (
         <>
-            <Head title="Add a job" />
+            <Head title={t.addJobTitle} />
 
             <div className="space-y-6">
                 <Heading
-                    title="Add a job"
-                    description="Schedule a job for a customer"
+                    title={t.addJobTitle}
+                    description={t.addJobDescription}
                 />
 
                 <form
@@ -155,15 +158,15 @@ export default function AppointmentsCreate({
                 >
                     <Card>
                         <CardHeader>
-                            <CardTitle>Customer and service</CardTitle>
+                            <CardTitle>{t.customerAndService}</CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-4">
                             {contracts.length > 0 && (
                                 <div className="grid gap-2">
                                     <Label htmlFor="contract_id">
-                                        Linked contract{' '}
+                                        {t.linkedContract}{' '}
                                         <span className="text-muted-foreground">
-                                            (optional)
+                                            {t.optional}
                                         </span>
                                     </Label>
                                     <Select
@@ -171,7 +174,9 @@ export default function AppointmentsCreate({
                                         onValueChange={selectContract}
                                     >
                                         <SelectTrigger id="contract_id">
-                                            <SelectValue placeholder="No contract — one-off job" />
+                                            <SelectValue
+                                                placeholder={t.noContractOneOff}
+                                            />
                                         </SelectTrigger>
                                         <SelectContent>
                                             {contracts.map((contract) => (
@@ -192,14 +197,18 @@ export default function AppointmentsCreate({
                             )}
 
                             <div className="grid gap-2">
-                                <Label htmlFor="customer_id">Customer</Label>
+                                <Label htmlFor="customer_id">
+                                    {t.customer}
+                                </Label>
                                 <Select
                                     value={form.data.customer_id}
                                     onValueChange={selectCustomer}
                                     disabled={form.data.contract_id !== ''}
                                 >
                                     <SelectTrigger id="customer_id">
-                                        <SelectValue placeholder="Select a customer" />
+                                        <SelectValue
+                                            placeholder={t.selectCustomer}
+                                        />
                                     </SelectTrigger>
                                     <SelectContent>
                                         {customers.map((customer) => (
@@ -216,7 +225,7 @@ export default function AppointmentsCreate({
                             </div>
 
                             <div className="grid gap-2">
-                                <Label htmlFor="service_id">Service</Label>
+                                <Label htmlFor="service_id">{t.service}</Label>
                                 <Select
                                     value={form.data.service_id}
                                     onValueChange={(value) =>
@@ -225,7 +234,9 @@ export default function AppointmentsCreate({
                                     disabled={form.data.contract_id !== ''}
                                 >
                                     <SelectTrigger id="service_id">
-                                        <SelectValue placeholder="Select an active service" />
+                                        <SelectValue
+                                            placeholder={t.selectActiveService}
+                                        />
                                     </SelectTrigger>
                                     <SelectContent>
                                         {services.map((service) => (
@@ -243,17 +254,17 @@ export default function AppointmentsCreate({
                                     <p className="text-sm text-muted-foreground">
                                         {selectedService.default_price
                                             ? `${formatMoney(selectedService.default_price, selectedService.currency)} — `
-                                            : 'No default price set — '}
+                                            : t.noDefaultPrice}
                                         {
                                             selectedService.estimated_duration_minutes
                                         }{' '}
-                                        min
+                                        {t.minSuffix}
                                     </p>
                                 )}
                             </div>
 
                             <div className="grid gap-2">
-                                <Label htmlFor="title">Title</Label>
+                                <Label htmlFor="title">{t.title}</Label>
                                 <Input
                                     id="title"
                                     required
@@ -272,12 +283,12 @@ export default function AppointmentsCreate({
 
                     <Card>
                         <CardHeader>
-                            <CardTitle>Scheduling</CardTitle>
+                            <CardTitle>{t.scheduling}</CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-4">
                             <div className="grid gap-2">
                                 <Label htmlFor="scheduled_start_at">
-                                    Start date and time
+                                    {t.startDateTime}
                                 </Label>
                                 <Input
                                     id="scheduled_start_at"
@@ -297,7 +308,7 @@ export default function AppointmentsCreate({
                             </div>
 
                             <div className="grid gap-2">
-                                <Label>Estimated end time</Label>
+                                <Label>{t.estimatedEndTime}</Label>
                                 <p className="text-sm text-muted-foreground">
                                     {estimatedEnd
                                         ? estimatedEnd.toLocaleString('en-US', {
@@ -308,16 +319,16 @@ export default function AppointmentsCreate({
                                               minute: '2-digit',
                                               hour12: false,
                                           })
-                                        : 'Select a service and a start date.'}
+                                        : t.selectServiceAndDate}
                                 </p>
                             </div>
 
                             {members.length > 0 && (
                                 <div className="grid gap-2">
                                     <Label htmlFor="organization_member_id">
-                                        Team member{' '}
+                                        {t.teamMember}{' '}
                                         <span className="text-muted-foreground">
-                                            (optional)
+                                            {t.optional}
                                         </span>
                                     </Label>
                                     <Select
@@ -332,7 +343,9 @@ export default function AppointmentsCreate({
                                         onValueChange={selectSingleMember}
                                     >
                                         <SelectTrigger id="organization_member_id">
-                                            <SelectValue placeholder="Not assigned yet" />
+                                            <SelectValue
+                                                placeholder={t.notAssignedYet}
+                                            />
                                         </SelectTrigger>
                                         <SelectContent>
                                             {members.map((member) => (
@@ -346,18 +359,16 @@ export default function AppointmentsCreate({
                                         </SelectContent>
                                     </Select>
                                     <p className="text-sm text-muted-foreground">
-                                        One team member per job for now —
-                                        availability conflicts are checked by
-                                        the server when saving.
+                                        {t.oneTeamMemberHint}
                                     </p>
                                 </div>
                             )}
 
                             <div className="grid gap-2">
                                 <Label htmlFor="address">
-                                    Address{' '}
+                                    {t.address}{' '}
                                     <span className="text-muted-foreground">
-                                        (optional)
+                                        {t.optional}
                                     </span>
                                 </Label>
                                 <Input
@@ -369,7 +380,7 @@ export default function AppointmentsCreate({
                                             event.target.value,
                                         )
                                     }
-                                    placeholder="Where the job takes place"
+                                    placeholder={t.whereJobTakesPlace}
                                 />
                                 <InputError message={form.errors.address} />
                             </div>
@@ -378,14 +389,14 @@ export default function AppointmentsCreate({
 
                     <Card>
                         <CardHeader>
-                            <CardTitle>Additional information</CardTitle>
+                            <CardTitle>{t.additionalInfo}</CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-4">
                             <div className="grid gap-2">
                                 <Label htmlFor="description">
-                                    Notes{' '}
+                                    {t.notes}{' '}
                                     <span className="text-muted-foreground">
-                                        (optional)
+                                        {t.optional}
                                     </span>
                                 </Label>
                                 <Textarea
@@ -406,10 +417,10 @@ export default function AppointmentsCreate({
                     <div className="flex items-center gap-4">
                         <Button type="submit" disabled={form.processing}>
                             {form.processing && <Spinner />}
-                            Create job
+                            {t.createJob}
                         </Button>
                         <Button variant="ghost" type="button" asChild>
-                            <Link href={index()}>Cancel</Link>
+                            <Link href={index()}>{t.cancel}</Link>
                         </Button>
                     </div>
                 </form>

@@ -8,6 +8,7 @@ import {
     BreadcrumbPage,
     BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
+import { useAppLanguage } from '@/lib/app-i18n';
 import type { BreadcrumbItem as BreadcrumbItemType } from '@/types';
 
 export function Breadcrumbs({
@@ -15,6 +16,9 @@ export function Breadcrumbs({
 }: {
     breadcrumbs: BreadcrumbItemType[];
 }) {
+    const { strings } = useAppLanguage();
+    const labels = strings.breadcrumbLabels;
+
     return (
         <>
             {breadcrumbs.length > 0 && (
@@ -28,12 +32,14 @@ export function Breadcrumbs({
                                     <BreadcrumbItem>
                                         {isLast ? (
                                             <BreadcrumbPage>
-                                                {item.title}
+                                                {labels[item.title] ??
+                                                    item.title}
                                             </BreadcrumbPage>
                                         ) : (
                                             <BreadcrumbLink asChild>
                                                 <Link href={item.href}>
-                                                    {item.title}
+                                                    {labels[item.title] ??
+                                                        item.title}
                                                 </Link>
                                             </BreadcrumbLink>
                                         )}

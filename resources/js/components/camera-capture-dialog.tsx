@@ -9,6 +9,7 @@ import {
     DialogTitle,
 } from '@/components/ui/dialog';
 import { Spinner } from '@/components/ui/spinner';
+import { useAppLanguage } from '@/lib/app-i18n';
 
 type Props = {
     open: boolean;
@@ -39,6 +40,8 @@ export function CameraCaptureDialog({
     onCapture,
     busy = false,
 }: Props) {
+    const { strings } = useAppLanguage();
+    const t = strings.cameraCaptureDialog;
     const videoRef = useRef<HTMLVideoElement>(null);
     const streamRef = useRef<MediaStream | null>(null);
     const capturedBlobRef = useRef<Blob | null>(null);
@@ -70,9 +73,7 @@ export function CameraCaptureDialog({
             typeof navigator === 'undefined' ||
             !navigator.mediaDevices?.getUserMedia
         ) {
-            setError(
-                "La caméra n'est pas accessible sur cet appareil ou ce navigateur (connexion non sécurisée, ou aucune caméra détectée). La sélection de photos depuis la galerie n'est pas proposée à la place — réessayez avec la caméra depuis un autre appareil ou navigateur.",
-            );
+            setError(t.cameraNotAccessible);
             setStarting(false);
 
             return;
@@ -91,9 +92,7 @@ export function CameraCaptureDialog({
                 await videoRef.current.play().catch(() => {});
             }
         } catch {
-            setError(
-                "L'accès à la caméra a été refusé ou a échoué. Autorisez l'accès à la caméra pour ce site dans les paramètres de votre navigateur, puis réessayez — la galerie n'est pas proposée à la place.",
-            );
+            setError(t.cameraAccessDenied);
         } finally {
             setStarting(false);
         }
@@ -190,7 +189,7 @@ export function CameraCaptureDialog({
                                 data-test="camera-retake"
                             >
                                 <RotateCcw />
-                                Retake
+                                {t.retake}
                             </Button>
                             <Button
                                 type="button"
@@ -200,7 +199,7 @@ export function CameraCaptureDialog({
                                 data-test="camera-confirm"
                             >
                                 {busy ? <Spinner /> : <Check />}
-                                Use this photo
+                                {t.usePhoto}
                             </Button>
                         </div>
                     </div>
@@ -221,7 +220,7 @@ export function CameraCaptureDialog({
                             data-test="camera-capture"
                         >
                             {starting ? <Spinner /> : <Camera />}
-                            Capture
+                            {t.capture}
                         </Button>
                     </div>
                 )}
@@ -232,7 +231,7 @@ export function CameraCaptureDialog({
                         variant="secondary"
                         onClick={() => onOpenChange(false)}
                     >
-                        Done
+                        {t.done}
                     </Button>
                 </DialogFooter>
             </DialogContent>

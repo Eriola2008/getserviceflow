@@ -7,6 +7,7 @@ import {
     TooltipContent,
     TooltipTrigger,
 } from '@/components/ui/tooltip';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { edit } from '@/routes/appointments';
 import type { Appointment } from '@/types';
 
@@ -15,6 +16,9 @@ export function AppointmentRowActions({
 }: {
     appointment: Appointment;
 }) {
+    const { strings } = useAppLanguage();
+    const t = strings.ownerAppointments;
+
     return (
         <div className="flex flex-wrap items-center justify-end gap-2">
             <AppointmentTransitionActions appointment={appointment} />
@@ -32,11 +36,11 @@ export function AppointmentRowActions({
                                 data-test={`appointment-open-${appointment.id}`}
                             >
                                 <ChevronRight />
-                                <span className="sr-only">Open job</span>
+                                <span className="sr-only">{t.openJob}</span>
                             </Link>
                         </Button>
                     </TooltipTrigger>
-                    <TooltipContent>Open job</TooltipContent>
+                    <TooltipContent>{t.openJob}</TooltipContent>
                 </Tooltip>
             )}
         </div>

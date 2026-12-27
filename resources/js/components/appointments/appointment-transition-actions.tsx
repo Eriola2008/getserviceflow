@@ -22,43 +22,43 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import { Textarea } from '@/components/ui/textarea';
+import { useAppLanguage } from '@/lib/app-i18n';
 import type { Appointment } from '@/types';
 
 type SimpleKey = 'confirm' | 'noShow';
-
-const SIMPLE_CONFIG: Record<
-    SimpleKey,
-    {
-        label: string;
-        confirmTitle: string;
-        icon: typeof PlayCircle;
-        action: (id: number) => string;
-        confirmDescription: string;
-    }
-> = {
-    confirm: {
-        label: 'Confirm',
-        confirmTitle: 'Confirm this job?',
-        icon: CheckCircle2,
-        action: (id) => AppointmentController.confirm.url(id),
-        confirmDescription:
-            'The customer and the team member are notified that the job is confirmed.',
-    },
-    noShow: {
-        label: 'No-show',
-        confirmTitle: 'Mark this job as a no-show?',
-        icon: UserX,
-        action: (id) => AppointmentController.noShow.url(id),
-        confirmDescription:
-            'The customer did not show up. This status is final.',
-    },
-};
 
 export function AppointmentTransitionActions({
     appointment,
 }: {
     appointment: Appointment;
 }) {
+    const { strings } = useAppLanguage();
+    const t = strings.transitionActions;
+    const SIMPLE_CONFIG: Record<
+        SimpleKey,
+        {
+            label: string;
+            confirmTitle: string;
+            icon: typeof PlayCircle;
+            action: (id: number) => string;
+            confirmDescription: string;
+        }
+    > = {
+        confirm: {
+            label: t.confirm,
+            confirmTitle: t.confirmTitle,
+            icon: CheckCircle2,
+            action: (id) => AppointmentController.confirm.url(id),
+            confirmDescription: t.confirmDescription,
+        },
+        noShow: {
+            label: t.noShow,
+            confirmTitle: t.noShowTitle,
+            icon: UserX,
+            action: (id) => AppointmentController.noShow.url(id),
+            confirmDescription: t.noShowDescription,
+        },
+    };
     const [pendingSimple, setPendingSimple] = useState<SimpleKey | null>(null);
     const [completing, setCompleting] = useState(false);
     const [cancelling, setCancelling] = useState(false);
@@ -228,7 +228,7 @@ export function AppointmentTransitionActions({
                     data-test={`appointment-start-${appointment.id}`}
                 >
                     {starting ? <Spinner /> : <PlayCircle />}
-                    Start
+                    {t.start}
                 </Button>
             )}
 
@@ -240,7 +240,7 @@ export function AppointmentTransitionActions({
                     onClick={() => setCompleting(true)}
                 >
                     <CheckCircle2 />
-                    Complete
+                    {t.complete}
                 </Button>
             )}
 
@@ -252,7 +252,7 @@ export function AppointmentTransitionActions({
                     data-test={`appointment-validate-${appointment.id}`}
                 >
                     <CheckCircle2 />
-                    Validate
+                    {t.validate}
                 </Button>
             )}
 
@@ -264,7 +264,7 @@ export function AppointmentTransitionActions({
                     onClick={() => setCorrecting(true)}
                     data-test={`appointment-request-correction-${appointment.id}`}
                 >
-                    Send back for correction
+                    {t.sendBackForCorrection}
                 </Button>
             )}
 
@@ -276,7 +276,7 @@ export function AppointmentTransitionActions({
                     onClick={() => setRescheduling(true)}
                 >
                     <CalendarClock />
-                    Reschedule
+                    {t.reschedule}
                 </Button>
             )}
 
@@ -288,7 +288,7 @@ export function AppointmentTransitionActions({
                     onClick={() => setCancelling(true)}
                 >
                     <Ban />
-                    Cancel
+                    {t.cancel}
                 </Button>
             )}
 
@@ -313,7 +313,7 @@ export function AppointmentTransitionActions({
                             <DialogFooter className="gap-2">
                                 <DialogClose asChild>
                                     <Button variant="secondary" type="button">
-                                        Back
+                                        {t.back}
                                     </Button>
                                 </DialogClose>
                                 <Button
@@ -332,18 +332,16 @@ export function AppointmentTransitionActions({
             <Dialog open={completing} onOpenChange={setCompleting}>
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>Mark this job as done?</DialogTitle>
+                        <DialogTitle>{t.completeTitle}</DialogTitle>
                         <DialogDescription>
-                            An owner or manager will review and validate it
-                            before the customer is notified that the service is
-                            complete.
+                            {t.completeDescription}
                         </DialogDescription>
                     </DialogHeader>
                     <div className="grid gap-2">
                         <Label htmlFor="complete_notes">
-                            Notes{' '}
+                            {t.notes}{' '}
                             <span className="text-muted-foreground">
-                                (optional)
+                                {t.optional}
                             </span>
                         </Label>
                         <Textarea
@@ -355,12 +353,12 @@ export function AppointmentTransitionActions({
                     <DialogFooter className="gap-2">
                         <DialogClose asChild>
                             <Button variant="secondary" type="button">
-                                Back
+                                {t.back}
                             </Button>
                         </DialogClose>
                         <Button disabled={processing} onClick={submitComplete}>
                             {processing && <Spinner />}
-                            Complete
+                            {t.complete}
                         </Button>
                     </DialogFooter>
                 </DialogContent>
@@ -369,16 +367,16 @@ export function AppointmentTransitionActions({
             <Dialog open={cancelling} onOpenChange={setCancelling}>
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>Cancel this job?</DialogTitle>
+                        <DialogTitle>{t.cancelTitle}</DialogTitle>
                         <DialogDescription>
-                            This status is final.
+                            {t.cancelDescription}
                         </DialogDescription>
                     </DialogHeader>
                     <div className="grid gap-2">
                         <Label htmlFor="cancel_reason">
-                            Reason{' '}
+                            {t.reason}{' '}
                             <span className="text-muted-foreground">
-                                (optional)
+                                {t.optional}
                             </span>
                         </Label>
                         <Textarea
@@ -392,7 +390,7 @@ export function AppointmentTransitionActions({
                     <DialogFooter className="gap-2">
                         <DialogClose asChild>
                             <Button variant="secondary" type="button">
-                                Back
+                                {t.back}
                             </Button>
                         </DialogClose>
                         <Button
@@ -401,7 +399,7 @@ export function AppointmentTransitionActions({
                             onClick={submitCancel}
                         >
                             {processing && <Spinner />}
-                            Cancel job
+                            {t.cancelJob}
                         </Button>
                     </DialogFooter>
                 </DialogContent>
@@ -410,16 +408,15 @@ export function AppointmentTransitionActions({
             <Dialog open={rescheduling} onOpenChange={setRescheduling}>
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>Reschedule the job</DialogTitle>
+                        <DialogTitle>{t.rescheduleTitle}</DialogTitle>
                         <DialogDescription>
-                            The current job will be cancelled and replaced by a
-                            new one, with the same assignments.
+                            {t.rescheduleDescription}
                         </DialogDescription>
                     </DialogHeader>
                     <div className="space-y-4">
                         <div className="grid gap-2">
                             <Label htmlFor="reschedule_date">
-                                New date and time
+                                {t.newDateTime}
                             </Label>
                             <Input
                                 id="reschedule_date"
@@ -432,9 +429,9 @@ export function AppointmentTransitionActions({
                         </div>
                         <div className="grid gap-2">
                             <Label htmlFor="reschedule_reason">
-                                Reason{' '}
+                                {t.reason}{' '}
                                 <span className="text-muted-foreground">
-                                    (optional)
+                                    {t.optional}
                                 </span>
                             </Label>
                             <Textarea
@@ -449,7 +446,7 @@ export function AppointmentTransitionActions({
                     <DialogFooter className="gap-2">
                         <DialogClose asChild>
                             <Button variant="secondary" type="button">
-                                Back
+                                {t.back}
                             </Button>
                         </DialogClose>
                         <Button
@@ -457,7 +454,7 @@ export function AppointmentTransitionActions({
                             onClick={submitReschedule}
                         >
                             {processing && <Spinner />}
-                            Reschedule
+                            {t.reschedule}
                         </Button>
                     </DialogFooter>
                 </DialogContent>
@@ -466,22 +463,20 @@ export function AppointmentTransitionActions({
             <Dialog open={validating} onOpenChange={setValidating}>
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>Validate this job?</DialogTitle>
+                        <DialogTitle>{t.validateTitle}</DialogTitle>
                         <DialogDescription>
-                            The customer will be notified right away that their
-                            service is complete, with the before/after photos.
-                            This status is final.
+                            {t.validateDescription}
                         </DialogDescription>
                     </DialogHeader>
                     <DialogFooter className="gap-2">
                         <DialogClose asChild>
                             <Button variant="secondary" type="button">
-                                Back
+                                {t.back}
                             </Button>
                         </DialogClose>
                         <Button disabled={processing} onClick={submitValidate}>
                             {processing && <Spinner />}
-                            Validate
+                            {t.validate}
                         </Button>
                     </DialogFooter>
                 </DialogContent>
@@ -490,15 +485,13 @@ export function AppointmentTransitionActions({
             <Dialog open={correcting} onOpenChange={setCorrecting}>
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>Send back for correction</DialogTitle>
+                        <DialogTitle>{t.correctionTitle}</DialogTitle>
                         <DialogDescription>
-                            The job goes back to "In progress" for the assigned
-                            team member. The customer is never notified of this
-                            — they only hear from us once the job is validated.
+                            {t.correctionDescription}
                         </DialogDescription>
                     </DialogHeader>
                     <div className="grid gap-2">
-                        <Label htmlFor="correction_reason">Reason</Label>
+                        <Label htmlFor="correction_reason">{t.reason}</Label>
                         <Textarea
                             id="correction_reason"
                             required
@@ -511,7 +504,7 @@ export function AppointmentTransitionActions({
                     <DialogFooter className="gap-2">
                         <DialogClose asChild>
                             <Button variant="secondary" type="button">
-                                Back
+                                {t.back}
                             </Button>
                         </DialogClose>
                         <Button
@@ -522,7 +515,7 @@ export function AppointmentTransitionActions({
                             onClick={submitCorrection}
                         >
                             {processing && <Spinner />}
-                            Send back
+                            {t.sendBack}
                         </Button>
                     </DialogFooter>
                 </DialogContent>

@@ -17,6 +17,7 @@ import {
 } from '@/components/ui/select';
 import { Spinner } from '@/components/ui/spinner';
 import { Textarea } from '@/components/ui/textarea';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { edit as editAppointment } from '@/routes/appointments';
 import type { AppointmentPhoto, ChecklistAnswer } from '@/types';
 
@@ -57,6 +58,8 @@ export default function AppointmentReportsCreate({
     photos,
     correctedReport,
 }: Props) {
+    const { strings } = useAppLanguage();
+    const t = strings.reportCreate;
     const form = useForm<{
         checklist_id: string;
         notes: string;
@@ -132,24 +135,26 @@ export default function AppointmentReportsCreate({
     return (
         <>
             <Head
-                title={correctedReport ? 'Correct report' : 'Submit a report'}
+                title={
+                    correctedReport
+                        ? t.correctReportHeadTitle
+                        : t.submitReportHeadTitle
+                }
             />
 
             <div className="space-y-6">
                 <Heading
                     title={
                         correctedReport
-                            ? 'Correct the report'
-                            : 'Submit a job report'
+                            ? t.correctTheReport
+                            : t.submitAJobReport
                     }
                     description={`${appointment.title}${appointment.service ? ` — ${appointment.service.name}` : ''}`}
                 />
 
                 {correctedReport && (
                     <p className="text-sm text-muted-foreground">
-                        This submission creates a new, separate report linked to
-                        the corrected report. The original report stays
-                        unchanged and remains viewable.
+                        {t.correctionNotice}
                     </p>
                 )}
 
@@ -162,14 +167,14 @@ export default function AppointmentReportsCreate({
                 >
                     <Card>
                         <CardHeader>
-                            <CardTitle>Checklist</CardTitle>
+                            <CardTitle>{t.checklist}</CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-4">
                             <div className="grid gap-2">
                                 <Label htmlFor="checklist_id">
-                                    Checklist{' '}
+                                    {t.checklist}{' '}
                                     <span className="text-muted-foreground">
-                                        (optional)
+                                        ({strings.transitionActions.optional})
                                     </span>
                                 </Label>
                                 <Select
@@ -177,7 +182,11 @@ export default function AppointmentReportsCreate({
                                     onValueChange={selectChecklist}
                                 >
                                     <SelectTrigger id="checklist_id">
-                                        <SelectValue placeholder="No checklist — notes and photos only" />
+                                        <SelectValue
+                                            placeholder={
+                                                t.noChecklistPlaceholder
+                                            }
+                                        />
                                     </SelectTrigger>
                                     <SelectContent>
                                         {checklists.map((checklist) => (
@@ -233,12 +242,14 @@ export default function AppointmentReportsCreate({
                                                                 )
                                                             }
                                                         />
-                                                        Compliant
+                                                        {t.compliant}
                                                     </label>
                                                 </div>
                                                 <Textarea
                                                     className="mt-2"
-                                                    placeholder="Comment (optional)"
+                                                    placeholder={
+                                                        t.commentOptional
+                                                    }
                                                     value={
                                                         answer?.comment ?? ''
                                                     }
@@ -264,7 +275,9 @@ export default function AppointmentReportsCreate({
 
                     <Card>
                         <CardHeader>
-                            <CardTitle>Notes</CardTitle>
+                            <CardTitle>
+                                {strings.transitionActions.notes}
+                            </CardTitle>
                         </CardHeader>
                         <CardContent>
                             <Textarea
@@ -272,7 +285,7 @@ export default function AppointmentReportsCreate({
                                 onChange={(event) =>
                                     form.setData('notes', event.target.value)
                                 }
-                                placeholder="Observations, notes for the customer or the team..."
+                                placeholder={t.notesPlaceholder}
                             />
                             <InputError message={form.errors.notes} />
                         </CardContent>
@@ -280,13 +293,13 @@ export default function AppointmentReportsCreate({
 
                     <Card>
                         <CardHeader>
-                            <CardTitle>Photos</CardTitle>
+                            <CardTitle>
+                                {strings.appointmentDetail.photos}
+                            </CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-3">
                             <p className="text-sm text-muted-foreground">
-                                Photos already taken during the job are
-                                automatically attached to the report when it's
-                                submitted.
+                                {t.photosAutoAttachedNotice}
                             </p>
                             <AppointmentPhotos
                                 appointmentId={appointment.id}
@@ -302,12 +315,12 @@ export default function AppointmentReportsCreate({
                         <Button type="submit" disabled={form.processing}>
                             {form.processing && <Spinner />}
                             {correctedReport
-                                ? 'Submit correction'
-                                : 'Submit report'}
+                                ? t.submitCorrection
+                                : t.submitReport}
                         </Button>
                         <Button variant="ghost" type="button" asChild>
                             <Link href={editAppointment(appointment.id)}>
-                                Cancel
+                                {strings.common.cancel}
                             </Link>
                         </Button>
                     </div>

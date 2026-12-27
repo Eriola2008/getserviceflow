@@ -8,6 +8,7 @@ import { Spinner } from '@/components/ui/spinner';
 import { Textarea } from '@/components/ui/textarea';
 import { VoiceRecorder } from '@/components/voice-recorder';
 import { useOrganizationTimezone } from '@/hooks/use-organization-timezone';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { formatOrgDateTime } from '@/lib/datetime';
 import type { Appointment } from '@/types';
 
@@ -22,6 +23,8 @@ export function InternalMessagesCard({
     appointment: Appointment;
 }) {
     const timezone = useOrganizationTimezone();
+    const { strings } = useAppLanguage();
+    const t = strings.internalMessagesCard;
     const [body, setBody] = useState('');
     const [voice, setVoice] = useState<{
         file: File;
@@ -64,17 +67,16 @@ export function InternalMessagesCard({
     return (
         <Card>
             <CardHeader>
-                <CardTitle>Team notes</CardTitle>
+                <CardTitle>{t.title}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
                 <p className="text-xs text-muted-foreground">
-                    Visible to the team only (owner, manager, assigned member) —
-                    never shown to the customer.
+                    {t.visibilityNote}
                 </p>
 
                 {(appointment.internal_messages ?? []).length === 0 ? (
                     <p className="text-sm text-muted-foreground">
-                        No internal notes yet.
+                        {t.noNotesYet}
                     </p>
                 ) : (
                     <ul className="space-y-3">
@@ -119,7 +121,7 @@ export function InternalMessagesCard({
                         <Textarea
                             value={body}
                             onChange={(event) => setBody(event.target.value)}
-                            placeholder="Leave a note for the team..."
+                            placeholder={t.leaveNotePlaceholder}
                         />
                         <div className="flex flex-wrap items-center justify-between gap-2">
                             <VoiceRecorder value={voice} onChange={setVoice} />
@@ -132,7 +134,7 @@ export function InternalMessagesCard({
                             >
                                 {processing && <Spinner />}
                                 <Send />
-                                Send
+                                {t.send}
                             </Button>
                         </div>
                     </div>

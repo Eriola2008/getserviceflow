@@ -65,6 +65,7 @@ export type AppStrings = {
         french: string;
         english: string;
     };
+    breadcrumbLabels: Record<string, string>;
     organization: {
         heading: string;
         description: string;
@@ -187,6 +188,280 @@ export type AppStrings = {
         sendRequestNotice: string;
         sendRequest: string;
         continueButton: string;
+    };
+    ownerAppointments: {
+        myJobsTitle: string;
+        jobsTitle: string;
+        jobsDescription: string;
+        calendar: string;
+        addAJob: string;
+        pendingRequestsNotice: string;
+        review: string;
+        awaitingValidationNotice: string;
+        tabAll: string;
+        tabNoShows: string;
+        customer: string;
+        service: string;
+        teamMember: string;
+        allCustomers: string;
+        allServices: string;
+        allTeamMembers: string;
+        colDate: string;
+        colTime: string;
+        colCustomer: string;
+        colService: string;
+        colTeamMember: string;
+        colDuration: string;
+        colStatus: string;
+        colActions: string;
+        jobsCount: string;
+        noJobsForYou: string;
+        noJobsYet: string;
+        noTeamMemberAssigned: string;
+        openJob: string;
+    };
+    transitionActions: {
+        confirm: string;
+        confirmTitle: string;
+        confirmDescription: string;
+        noShow: string;
+        noShowTitle: string;
+        noShowDescription: string;
+        start: string;
+        complete: string;
+        completeTitle: string;
+        completeDescription: string;
+        notes: string;
+        optional: string;
+        validate: string;
+        validateTitle: string;
+        validateDescription: string;
+        sendBackForCorrection: string;
+        correctionTitle: string;
+        correctionDescription: string;
+        reason: string;
+        reasonOptional: string;
+        reschedule: string;
+        rescheduleTitle: string;
+        rescheduleDescription: string;
+        newDateTime: string;
+        cancel: string;
+        cancelTitle: string;
+        cancelDescription: string;
+        cancelJob: string;
+        back: string;
+        sendBack: string;
+    };
+    appointmentForm: {
+        addJobTitle: string;
+        addJobDescription: string;
+        customerAndService: string;
+        linkedContract: string;
+        optional: string;
+        noContractOneOff: string;
+        customer: string;
+        selectCustomer: string;
+        service: string;
+        selectActiveService: string;
+        noDefaultPrice: string;
+        minSuffix: string;
+        title: string;
+        scheduling: string;
+        startDateTime: string;
+        estimatedEndTime: string;
+        selectServiceAndDate: string;
+        teamMember: string;
+        notAssignedYet: string;
+        oneTeamMemberHint: string;
+        address: string;
+        whereJobTakesPlace: string;
+        additionalInfo: string;
+        notes: string;
+        createJob: string;
+        cancel: string;
+    };
+    clientMessagesCard: {
+        title: string;
+        noMessagesYet: string;
+        replyPlaceholder: string;
+        send: string;
+    };
+    internalMessagesCard: {
+        title: string;
+        visibilityNote: string;
+        noNotesYet: string;
+        leaveNotePlaceholder: string;
+        send: string;
+    };
+    priceAdjustment: {
+        title: string;
+        statusPending: string;
+        statusApproved: string;
+        statusDeclined: string;
+        explainer: string;
+        proposedPrice: string;
+        proposedBy: string;
+        reason: string;
+        declineReason: string;
+        proposeDifferentPrice: string;
+        approve: string;
+        decline: string;
+        proposeTitle: string;
+        proposeDescription: string;
+        newPrice: string;
+        back: string;
+        sendForReview: string;
+        approveTitle: string;
+        approveDescriptionPrefix: string;
+        approveDescriptionSuffix: string;
+        correctedPriceOptional: string;
+        declineTitle: string;
+        declineDescription: string;
+    };
+    appointmentAssignments: {
+        noneAssignedYet: string;
+        remove: string;
+        assignTeamMember: string;
+        assign: string;
+    };
+    cameraCaptureDialog: {
+        cameraNotAccessible: string;
+        cameraAccessDenied: string;
+        retake: string;
+        usePhoto: string;
+        capture: string;
+        done: string;
+    };
+    appointmentPhotos: {
+        delete: string;
+        noPhotoYet: string;
+        takeAPhoto: string;
+        takeAnotherPhoto: string;
+        beforeLabel: string;
+        afterLabel: string;
+        safetyNotice: string;
+        doneStartJob: string;
+        doneFinishJob: string;
+        otherPhotos: string;
+        deleteThisPhoto: string;
+        actionIsPermanent: string;
+        photoCountSingular: string;
+        photoCountPlural: string;
+    };
+    appointmentCalendar: {
+        headTitle: string;
+        title: string;
+        description: string;
+        list: string;
+        addJob: string;
+        add: string;
+        today: string;
+        viewDay: string;
+        viewWeek: string;
+        viewMonth: string;
+        weekdayMon: string;
+        weekdayTue: string;
+        weekdayWed: string;
+        weekdayThu: string;
+        weekdayFri: string;
+        weekdaySat: string;
+        weekdaySun: string;
+        teamMemberPlaceholder: string;
+        allTeamMembers: string;
+        statusPlaceholder: string;
+        allStatuses: string;
+        more: string;
+        noJobsThisMonth: string;
+        nothingScheduled: string;
+        noJobsOnThisDay: string;
+    };
+    reportCreate: {
+        correctReportHeadTitle: string;
+        submitReportHeadTitle: string;
+        correctTheReport: string;
+        submitAJobReport: string;
+        correctionNotice: string;
+        checklist: string;
+        noChecklistPlaceholder: string;
+        compliant: string;
+        commentOptional: string;
+        notesPlaceholder: string;
+        photosAutoAttachedNotice: string;
+        submitCorrection: string;
+        submitReport: string;
+    };
+    appointmentDetail: {
+        createInvoice: string;
+        cancellationReason: string;
+        rescheduledTo: string;
+        aNewJob: string;
+        customer: string;
+        name: string;
+        phone: string;
+        address: string;
+        generalInformation: string;
+        title: string;
+        notes: string;
+        optional: string;
+        whereJobTakesPlace: string;
+        scheduledStart: string;
+        scheduledEnd: string;
+        actualStart: string;
+        actualEnd: string;
+        elapsedTime: string;
+        actualDuration: string;
+        price: string;
+        taxRate: string;
+        save: string;
+        cancel: string;
+        assignedTeamMembers: string;
+        photos: string;
+        jobReports: string;
+        submitAReport: string;
+        noReportYet: string;
+        reportOnlyAfterCompleted: string;
+        correction: string;
+        initialReport: string;
+        correct: string;
+        photosAttached: string;
+        history: string;
+        noChangesRecorded: string;
+    };
+    ownerRequests: {
+        title: string;
+        description: string;
+        statusPending: string;
+        statusAwaitingPriceAcceptance: string;
+        statusApproved: string;
+        statusDeclined: string;
+        cashToTeamMember: string;
+        payCompanyDirectly: string;
+        notSpecified: string;
+        noPendingRequests: string;
+        preferred: string;
+        preferredAsap: string;
+        customerProposed: string;
+        payment: string;
+        requestAttachment: string;
+        offerAPrice: string;
+        decline: string;
+        asSoonAsPossible: string;
+        offered: string;
+        editPrice: string;
+        editPriceOfferTitle: string;
+        sendPriceOfferTitle: string;
+        editOfferDescription: string;
+        sendOfferDescription: string;
+        finalPrice: string;
+        dateAndTime: string;
+        teamMember: string;
+        selectTeamMember: string;
+        back: string;
+        sendUpdatedOffer: string;
+        sendOffer: string;
+        declineRequestTitle: string;
+        customerWillBeNotified: string;
+        reasonOptional: string;
     };
     clientMessages: {
         title: string;
@@ -511,6 +786,307 @@ export const appTranslations: Record<LandingLanguage, AppStrings> = {
             sendRequest: 'Envoyer la demande',
             continueButton: 'Continuer',
         },
+        ownerAppointments: {
+            myJobsTitle: 'Mes missions',
+            jobsTitle: 'Missions',
+            jobsDescription: 'Calendrier des missions de votre organisation',
+            calendar: 'Calendrier',
+            addAJob: 'Ajouter une mission',
+            pendingRequestsNotice:
+                'demande(s) de mission en attente des clients',
+            review: 'Examiner →',
+            awaitingValidationNotice:
+                'mission(s) en attente de votre validation',
+            tabAll: 'Toutes',
+            tabNoShows: 'Absences',
+            customer: 'Client',
+            service: 'Service',
+            teamMember: "Membre de l'équipe",
+            allCustomers: 'Tous les clients',
+            allServices: 'Tous les services',
+            allTeamMembers: "Tous les membres de l'équipe",
+            colDate: 'Date',
+            colTime: 'Heure',
+            colCustomer: 'Client',
+            colService: 'Service',
+            colTeamMember: 'Équipe',
+            colDuration: 'Durée',
+            colStatus: 'Statut',
+            colActions: 'Actions',
+            jobsCount: 'mission(s)',
+            noJobsForYou:
+                'Aucune mission pour vous en ce moment. Profitez-en pour souffler.',
+            noJobsYet: 'Aucune mission pour le moment.',
+            noTeamMemberAssigned: 'Aucun membre assigné',
+            openJob: 'Ouvrir la mission',
+        },
+        transitionActions: {
+            confirm: 'Confirmer',
+            confirmTitle: 'Confirmer cette mission ?',
+            confirmDescription:
+                "Le client et le membre de l'équipe sont informés que la mission est confirmée.",
+            noShow: 'Absence',
+            noShowTitle: 'Marquer cette mission comme une absence ?',
+            noShowDescription:
+                "Le client ne s'est pas présenté. Ce statut est définitif.",
+            start: 'Démarrer',
+            complete: 'Terminer',
+            completeTitle: 'Marquer cette mission comme terminée ?',
+            completeDescription:
+                "Un patron ou un manager l'examinera et la validera avant que le client ne soit informé que le service est terminé.",
+            notes: 'Notes',
+            optional: '(facultatif)',
+            validate: 'Valider',
+            validateTitle: 'Valider cette mission ?',
+            validateDescription:
+                'Le client sera notifié tout de suite que son service est terminé, avec les photos avant/après. Ce statut est définitif.',
+            sendBackForCorrection: 'Renvoyer pour correction',
+            correctionTitle: 'Renvoyer pour correction',
+            correctionDescription:
+                "La mission repasse en « En cours » pour le membre assigné. Le client n'en est jamais informé — il n'entend parler de nous qu'une fois la mission validée.",
+            reason: 'Motif',
+            reasonOptional: 'Motif (facultatif)',
+            reschedule: 'Reporter',
+            rescheduleTitle: 'Reporter la mission',
+            rescheduleDescription:
+                'La mission actuelle sera annulée et remplacée par une nouvelle, avec les mêmes affectations.',
+            newDateTime: 'Nouvelle date et heure',
+            cancel: 'Annuler',
+            cancelTitle: 'Annuler cette mission ?',
+            cancelDescription: 'Ce statut est définitif.',
+            cancelJob: 'Annuler la mission',
+            back: 'Retour',
+            sendBack: 'Renvoyer',
+        },
+        appointmentForm: {
+            addJobTitle: 'Ajouter une mission',
+            addJobDescription: 'Planifier une mission pour un client',
+            customerAndService: 'Client et service',
+            linkedContract: 'Contrat lié',
+            optional: '(facultatif)',
+            noContractOneOff: 'Aucun contrat — mission ponctuelle',
+            customer: 'Client',
+            selectCustomer: 'Sélectionner un client',
+            service: 'Service',
+            selectActiveService: 'Sélectionner un service actif',
+            noDefaultPrice: 'Aucun prix par défaut — ',
+            minSuffix: 'min',
+            title: 'Titre',
+            scheduling: 'Planification',
+            startDateTime: 'Date et heure de début',
+            estimatedEndTime: 'Heure de fin estimée',
+            selectServiceAndDate:
+                'Sélectionnez un service et une date de début.',
+            teamMember: "Membre de l'équipe",
+            notAssignedYet: 'Pas encore assigné',
+            oneTeamMemberHint:
+                "Un seul membre d'équipe par mission pour le moment — les conflits de disponibilité sont vérifiés par le serveur à l'enregistrement.",
+            address: 'Adresse',
+            whereJobTakesPlace: 'Où la mission a lieu',
+            additionalInfo: 'Informations complémentaires',
+            notes: 'Notes',
+            createJob: 'Créer la mission',
+            cancel: 'Annuler',
+        },
+        clientMessagesCard: {
+            title: 'Messages avec le client',
+            noMessagesYet: 'Aucun message pour le moment.',
+            replyPlaceholder: 'Répondre au client...',
+            send: 'Envoyer',
+        },
+        internalMessagesCard: {
+            title: "Notes de l'équipe",
+            visibilityNote:
+                "Visible uniquement par l'équipe (patron, manager, membre assigné) — jamais montré au client.",
+            noNotesYet: 'Aucune note interne pour le moment.',
+            leaveNotePlaceholder: "Laisser une note pour l'équipe...",
+            send: 'Envoyer',
+        },
+        priceAdjustment: {
+            title: 'Ajustement de prix sur place',
+            statusPending: 'En attente',
+            statusApproved: 'Approuvé',
+            statusDeclined: 'Refusé',
+            explainer:
+                "Si le travail réel diffère de la demande, vous pouvez proposer un nouveau prix avant de commencer. La mission ne peut pas démarrer tant que tout le monde n'est pas d'accord.",
+            proposedPrice: 'Prix proposé',
+            proposedBy: 'Proposé par',
+            reason: 'Motif',
+            declineReason: 'Motif du refus',
+            proposeDifferentPrice: 'Proposer un prix différent',
+            approve: 'Approuver',
+            decline: 'Refuser',
+            proposeTitle: 'Proposer un nouveau prix',
+            proposeDescription:
+                "Envoyé au patron/manager pour examen — la mission ne peut pas démarrer tant qu'il n'est pas approuvé ou refusé.",
+            newPrice: 'Nouveau prix',
+            back: 'Retour',
+            sendForReview: 'Envoyer pour examen',
+            approveTitle: "Approuver l'ajustement de prix ?",
+            approveDescriptionPrefix: 'Laissez vide pour approuver exactement',
+            approveDescriptionSuffix:
+                ', ou saisissez votre propre montant corrigé.',
+            correctedPriceOptional: 'Prix corrigé (facultatif)',
+            declineTitle: "Refuser l'ajustement de prix ?",
+            declineDescription:
+                "Le prix d'origine reste inchangé. Le membre de l'équipe est notifié.",
+        },
+        appointmentAssignments: {
+            noneAssignedYet: 'Aucun membre assigné pour le moment.',
+            remove: 'Retirer',
+            assignTeamMember: "Assigner un membre de l'équipe",
+            assign: 'Assigner',
+        },
+        cameraCaptureDialog: {
+            cameraNotAccessible:
+                "La caméra n'est pas accessible sur cet appareil ou ce navigateur (connexion non sécurisée, ou aucune caméra détectée). La sélection de photos depuis la galerie n'est pas proposée à la place — réessayez avec la caméra depuis un autre appareil ou navigateur.",
+            cameraAccessDenied:
+                "L'accès à la caméra a été refusé ou a échoué. Autorisez l'accès à la caméra pour ce site dans les paramètres de votre navigateur, puis réessayez — la galerie n'est pas proposée à la place.",
+            retake: 'Reprendre',
+            usePhoto: 'Utiliser cette photo',
+            capture: 'Capturer',
+            done: 'Terminé',
+        },
+        appointmentPhotos: {
+            delete: 'Supprimer',
+            noPhotoYet: 'Aucune photo pour le moment.',
+            takeAPhoto: 'Prendre une photo',
+            takeAnotherPhoto: 'Prendre une autre photo',
+            beforeLabel: 'Avant',
+            afterLabel: 'Après',
+            safetyNotice:
+                "Photographiez uniquement la pièce nettoyée. Ne photographiez jamais de chambres, de personnes ou d'effets personnels.",
+            doneStartJob: 'Terminé — démarrer la mission',
+            doneFinishJob: 'Terminé — finir la mission',
+            otherPhotos: 'Autres photos',
+            deleteThisPhoto: 'Supprimer cette photo ?',
+            actionIsPermanent: 'Cette action est définitive.',
+            photoCountSingular: 'photo',
+            photoCountPlural: 'photos',
+        },
+        appointmentCalendar: {
+            headTitle: 'Calendrier des missions',
+            title: 'Calendrier',
+            description: 'Vue planning des missions de votre organisation',
+            list: 'Liste',
+            addJob: 'Ajouter une mission',
+            add: 'Ajouter',
+            today: "Aujourd'hui",
+            viewDay: 'Jour',
+            viewWeek: 'Semaine',
+            viewMonth: 'Mois',
+            weekdayMon: 'Lun',
+            weekdayTue: 'Mar',
+            weekdayWed: 'Mer',
+            weekdayThu: 'Jeu',
+            weekdayFri: 'Ven',
+            weekdaySat: 'Sam',
+            weekdaySun: 'Dim',
+            teamMemberPlaceholder: "Membre de l'équipe",
+            allTeamMembers: "Tous les membres de l'équipe",
+            statusPlaceholder: 'Statut',
+            allStatuses: 'Tous les statuts',
+            more: 'de plus',
+            noJobsThisMonth: 'Aucune mission ce mois-ci.',
+            nothingScheduled: 'Rien de prévu',
+            noJobsOnThisDay: 'Aucune mission ce jour-là.',
+        },
+        reportCreate: {
+            correctReportHeadTitle: 'Corriger le rapport',
+            submitReportHeadTitle: 'Soumettre un rapport',
+            correctTheReport: 'Corriger le rapport',
+            submitAJobReport: 'Soumettre un rapport de mission',
+            correctionNotice:
+                "Cet envoi crée un nouveau rapport distinct, lié au rapport corrigé. Le rapport d'origine reste inchangé et consultable.",
+            checklist: 'Checklist',
+            noChecklistPlaceholder:
+                'Aucune checklist — notes et photos uniquement',
+            compliant: 'Conforme',
+            commentOptional: 'Commentaire (facultatif)',
+            notesPlaceholder:
+                "Observations, notes pour le client ou l'équipe...",
+            photosAutoAttachedNotice:
+                'Les photos déjà prises pendant la mission sont automatiquement jointes au rapport lors de son envoi.',
+            submitCorrection: 'Soumettre la correction',
+            submitReport: 'Soumettre le rapport',
+        },
+        appointmentDetail: {
+            createInvoice: 'Créer une facture',
+            cancellationReason: "Motif d'annulation :",
+            rescheduledTo: 'Reportée vers',
+            aNewJob: 'une nouvelle mission',
+            customer: 'Client',
+            name: 'Nom',
+            phone: 'Téléphone',
+            address: 'Adresse',
+            generalInformation: 'Informations générales',
+            title: 'Titre',
+            notes: 'Notes',
+            optional: '(facultatif)',
+            whereJobTakesPlace: 'Où la mission a lieu',
+            scheduledStart: 'Début prévu',
+            scheduledEnd: 'Fin prévue',
+            actualStart: 'Début réel',
+            actualEnd: 'Fin réelle',
+            elapsedTime: 'Temps écoulé',
+            actualDuration: 'Durée réelle',
+            price: 'Prix',
+            taxRate: 'Taux de TVA',
+            save: 'Enregistrer',
+            cancel: 'Annuler',
+            assignedTeamMembers: "Membres de l'équipe assignés",
+            photos: 'Photos',
+            jobReports: 'Rapports de mission',
+            submitAReport: 'Soumettre un rapport',
+            noReportYet: 'Aucun rapport soumis pour le moment.',
+            reportOnlyAfterCompleted:
+                "Le rapport ne peut être soumis qu'une fois la mission terminée.",
+            correction: 'Correction',
+            initialReport: 'Rapport initial',
+            correct: 'Corriger',
+            photosAttached: 'photo(s) jointe(s)',
+            history: 'Historique',
+            noChangesRecorded: 'Aucun changement enregistré.',
+        },
+        ownerRequests: {
+            title: 'Demandes de mission',
+            description:
+                'Demandes envoyées par les clients depuis le portail client',
+            statusPending: 'En attente',
+            statusAwaitingPriceAcceptance: 'Offre envoyée',
+            statusApproved: 'Approuvée',
+            statusDeclined: 'Refusée',
+            cashToTeamMember: "Espèces au membre de l'équipe",
+            payCompanyDirectly: "Payer l'entreprise directement",
+            notSpecified: 'Non précisé',
+            noPendingRequests: 'Aucune demande en attente.',
+            preferred: 'Préféré :',
+            preferredAsap: 'Préféré : dès que possible',
+            customerProposed: 'Proposé par le client :',
+            payment: 'Paiement :',
+            requestAttachment: 'Pièce jointe de la demande',
+            offerAPrice: 'Proposer un prix',
+            decline: 'Refuser',
+            asSoonAsPossible: 'Dès que possible',
+            offered: 'Proposé :',
+            editPrice: 'Modifier le prix',
+            editPriceOfferTitle: "Modifier l'offre de prix",
+            sendPriceOfferTitle: 'Envoyer une offre de prix',
+            editOfferDescription:
+                "Ceci remplace l'offre actuellement en attente de réponse du client — il sera notifié du nouveau prix. Le prix n'est jamais définitif tant qu'il ne l'a pas accepté.",
+            sendOfferDescription:
+                "Le client doit accepter avant qu'un membre de l'équipe ne soit envoyé. Vous pouvez encore changer le prix tant qu'il n'a pas accepté.",
+            finalPrice: 'Prix final',
+            dateAndTime: 'Date et heure',
+            teamMember: "Membre de l'équipe",
+            selectTeamMember: "Sélectionner un membre de l'équipe",
+            back: 'Retour',
+            sendUpdatedOffer: "Envoyer l'offre mise à jour",
+            sendOffer: "Envoyer l'offre",
+            declineRequestTitle: 'Refuser cette demande ?',
+            customerWillBeNotified: 'Le client sera notifié.',
+            reasonOptional: 'Motif (facultatif)',
+        },
         clientMessages: {
             title: 'Messages',
             noMessagesYet: 'Aucun message pour le moment',
@@ -712,6 +1288,30 @@ export const appTranslations: Record<LandingLanguage, AppStrings> = {
             french: 'Français',
             english: 'Anglais',
         },
+        breadcrumbLabels: {
+            Add: 'Ajouter',
+            Appearance: 'Apparence',
+            Billing: 'Abonnement',
+            Calendar: 'Calendrier',
+            Chat: 'Discussion',
+            Checklists: 'Checklists',
+            Contracts: 'Contrats',
+            Customers: 'Clients',
+            Dashboard: 'Tableau de bord',
+            Detail: 'Détail',
+            Edit: 'Modifier',
+            'Email test': "Test d'e-mail",
+            Invoices: 'Factures',
+            'Job requests': 'Demandes de mission',
+            Jobs: 'Missions',
+            Organization: 'Organisation',
+            Payments: 'Paiements',
+            Profile: 'Profil',
+            Report: 'Rapport',
+            Security: 'Sécurité',
+            Services: 'Services',
+            'Team members': 'Équipe',
+        },
     },
     en: {
         common: {
@@ -871,6 +1471,302 @@ export const appTranslations: Record<LandingLanguage, AppStrings> = {
                 "Send your request to the team. They'll reply with a firm price. Nothing is confirmed until you accept it.",
             sendRequest: 'Send request',
             continueButton: 'Continue',
+        },
+        ownerAppointments: {
+            myJobsTitle: 'My jobs',
+            jobsTitle: 'Jobs',
+            jobsDescription: "Your organization's job schedule",
+            calendar: 'Calendar',
+            addAJob: 'Add a job',
+            pendingRequestsNotice: 'pending job request(s) from customers',
+            review: 'Review →',
+            awaitingValidationNotice: 'job(s) awaiting your validation',
+            tabAll: 'All',
+            tabNoShows: 'No-shows',
+            customer: 'Customer',
+            service: 'Service',
+            teamMember: 'Team member',
+            allCustomers: 'All customers',
+            allServices: 'All services',
+            allTeamMembers: 'All team members',
+            colDate: 'Date',
+            colTime: 'Time',
+            colCustomer: 'Customer',
+            colService: 'Service',
+            colTeamMember: 'Team member',
+            colDuration: 'Duration',
+            colStatus: 'Status',
+            colActions: 'Actions',
+            jobsCount: 'job(s)',
+            noJobsForYou: 'No jobs for you right now. Take a break.',
+            noJobsYet: 'No jobs yet.',
+            noTeamMemberAssigned: 'No team member assigned',
+            openJob: 'Open job',
+        },
+        transitionActions: {
+            confirm: 'Confirm',
+            confirmTitle: 'Confirm this job?',
+            confirmDescription:
+                'The customer and the team member are notified that the job is confirmed.',
+            noShow: 'No-show',
+            noShowTitle: 'Mark this job as a no-show?',
+            noShowDescription:
+                'The customer did not show up. This status is final.',
+            start: 'Start',
+            complete: 'Complete',
+            completeTitle: 'Mark this job as done?',
+            completeDescription:
+                'An owner or manager will review and validate it before the customer is notified that the service is complete.',
+            notes: 'Notes',
+            optional: '(optional)',
+            validate: 'Validate',
+            validateTitle: 'Validate this job?',
+            validateDescription:
+                'The customer will be notified right away that their service is complete, with the before/after photos. This status is final.',
+            sendBackForCorrection: 'Send back for correction',
+            correctionTitle: 'Send back for correction',
+            correctionDescription:
+                'The job goes back to "In progress" for the assigned team member. The customer is never notified of this — they only hear from us once the job is validated.',
+            reason: 'Reason',
+            reasonOptional: 'Reason (optional)',
+            reschedule: 'Reschedule',
+            rescheduleTitle: 'Reschedule the job',
+            rescheduleDescription:
+                'The current job will be cancelled and replaced by a new one, with the same assignments.',
+            newDateTime: 'New date and time',
+            cancel: 'Cancel',
+            cancelTitle: 'Cancel this job?',
+            cancelDescription: 'This status is final.',
+            cancelJob: 'Cancel job',
+            back: 'Back',
+            sendBack: 'Send back',
+        },
+        appointmentForm: {
+            addJobTitle: 'Add a job',
+            addJobDescription: 'Schedule a job for a customer',
+            customerAndService: 'Customer and service',
+            linkedContract: 'Linked contract',
+            optional: '(optional)',
+            noContractOneOff: 'No contract — one-off job',
+            customer: 'Customer',
+            selectCustomer: 'Select a customer',
+            service: 'Service',
+            selectActiveService: 'Select an active service',
+            noDefaultPrice: 'No default price set — ',
+            minSuffix: 'min',
+            title: 'Title',
+            scheduling: 'Scheduling',
+            startDateTime: 'Start date and time',
+            estimatedEndTime: 'Estimated end time',
+            selectServiceAndDate: 'Select a service and a start date.',
+            teamMember: 'Team member',
+            notAssignedYet: 'Not assigned yet',
+            oneTeamMemberHint:
+                'One team member per job for now — availability conflicts are checked by the server when saving.',
+            address: 'Address',
+            whereJobTakesPlace: 'Where the job takes place',
+            additionalInfo: 'Additional information',
+            notes: 'Notes',
+            createJob: 'Create job',
+            cancel: 'Cancel',
+        },
+        clientMessagesCard: {
+            title: 'Messages with the customer',
+            noMessagesYet: 'No messages yet.',
+            replyPlaceholder: 'Reply to the customer...',
+            send: 'Send',
+        },
+        internalMessagesCard: {
+            title: 'Team notes',
+            visibilityNote:
+                'Visible to the team only (owner, manager, assigned member) — never shown to the customer.',
+            noNotesYet: 'No internal notes yet.',
+            leaveNotePlaceholder: 'Leave a note for the team...',
+            send: 'Send',
+        },
+        priceAdjustment: {
+            title: 'On-site price adjustment',
+            statusPending: 'Pending',
+            statusApproved: 'Approved',
+            statusDeclined: 'Declined',
+            explainer:
+                'If the real work differs from the request, you can propose a new price before starting. The job cannot start until it is agreed by everyone.',
+            proposedPrice: 'Proposed price',
+            proposedBy: 'Proposed by',
+            reason: 'Reason',
+            declineReason: 'Decline reason',
+            proposeDifferentPrice: 'Propose a different price',
+            approve: 'Approve',
+            decline: 'Decline',
+            proposeTitle: 'Propose a new price',
+            proposeDescription:
+                'Sent to the owner/manager for review — the job cannot start until it is approved or declined.',
+            newPrice: 'New price',
+            back: 'Back',
+            sendForReview: 'Send for review',
+            approveTitle: 'Approve the price adjustment?',
+            approveDescriptionPrefix: 'Leave blank to approve exactly',
+            approveDescriptionSuffix:
+                ', or enter your own corrected amount instead.',
+            correctedPriceOptional: 'Corrected price (optional)',
+            declineTitle: 'Decline the price adjustment?',
+            declineDescription:
+                'The original price stays unchanged. The team member is notified.',
+        },
+        appointmentAssignments: {
+            noneAssignedYet: 'No team member assigned yet.',
+            remove: 'Remove',
+            assignTeamMember: 'Assign a team member',
+            assign: 'Assign',
+        },
+        cameraCaptureDialog: {
+            cameraNotAccessible:
+                'The camera is not accessible on this device or browser (insecure connection, or no camera detected). Picking photos from the gallery is not offered instead — try again with the camera on a different device or browser.',
+            cameraAccessDenied:
+                'Camera access was denied or failed. Allow camera access for this site in your browser settings, then try again — the gallery is not offered instead.',
+            retake: 'Retake',
+            usePhoto: 'Use this photo',
+            capture: 'Capture',
+            done: 'Done',
+        },
+        appointmentPhotos: {
+            delete: 'Delete',
+            noPhotoYet: 'No photo yet.',
+            takeAPhoto: 'Take a photo',
+            takeAnotherPhoto: 'Take another photo',
+            beforeLabel: 'Before',
+            afterLabel: 'After',
+            safetyNotice:
+                'Photograph only the room you cleaned. Never photograph bedrooms, people, or personal belongings.',
+            doneStartJob: 'Done — start the job',
+            doneFinishJob: 'Done — finish the job',
+            otherPhotos: 'Other photos',
+            deleteThisPhoto: 'Delete this photo?',
+            actionIsPermanent: 'This action is permanent.',
+            photoCountSingular: 'photo',
+            photoCountPlural: 'photos',
+        },
+        appointmentCalendar: {
+            headTitle: 'Job calendar',
+            title: 'Calendar',
+            description: "Schedule view of your organization's jobs",
+            list: 'List',
+            addJob: 'Add a job',
+            add: 'Add',
+            today: 'Today',
+            viewDay: 'Day',
+            viewWeek: 'Week',
+            viewMonth: 'Month',
+            weekdayMon: 'Mon',
+            weekdayTue: 'Tue',
+            weekdayWed: 'Wed',
+            weekdayThu: 'Thu',
+            weekdayFri: 'Fri',
+            weekdaySat: 'Sat',
+            weekdaySun: 'Sun',
+            teamMemberPlaceholder: 'Team member',
+            allTeamMembers: 'All team members',
+            statusPlaceholder: 'Status',
+            allStatuses: 'All statuses',
+            more: 'more',
+            noJobsThisMonth: 'No jobs this month.',
+            nothingScheduled: 'Nothing scheduled',
+            noJobsOnThisDay: 'No jobs on this day.',
+        },
+        reportCreate: {
+            correctReportHeadTitle: 'Correct report',
+            submitReportHeadTitle: 'Submit a report',
+            correctTheReport: 'Correct the report',
+            submitAJobReport: 'Submit a job report',
+            correctionNotice:
+                'This submission creates a new, separate report linked to the corrected report. The original report stays unchanged and remains viewable.',
+            checklist: 'Checklist',
+            noChecklistPlaceholder: 'No checklist — notes and photos only',
+            compliant: 'Compliant',
+            commentOptional: 'Comment (optional)',
+            notesPlaceholder:
+                'Observations, notes for the customer or the team...',
+            photosAutoAttachedNotice:
+                "Photos already taken during the job are automatically attached to the report when it's submitted.",
+            submitCorrection: 'Submit correction',
+            submitReport: 'Submit report',
+        },
+        appointmentDetail: {
+            createInvoice: 'Create invoice',
+            cancellationReason: 'Cancellation reason:',
+            rescheduledTo: 'Rescheduled to',
+            aNewJob: 'a new job',
+            customer: 'Customer',
+            name: 'Name',
+            phone: 'Phone',
+            address: 'Address',
+            generalInformation: 'General information',
+            title: 'Title',
+            notes: 'Notes',
+            optional: '(optional)',
+            whereJobTakesPlace: 'Where the job takes place',
+            scheduledStart: 'Scheduled start',
+            scheduledEnd: 'Scheduled end',
+            actualStart: 'Actual start',
+            actualEnd: 'Actual end',
+            elapsedTime: 'Elapsed time',
+            actualDuration: 'Actual duration',
+            price: 'Price',
+            taxRate: 'Tax rate',
+            save: 'Save',
+            cancel: 'Cancel',
+            assignedTeamMembers: 'Assigned team members',
+            photos: 'Photos',
+            jobReports: 'Job reports',
+            submitAReport: 'Submit a report',
+            noReportYet: 'No report submitted yet.',
+            reportOnlyAfterCompleted:
+                'The report can only be submitted once the job is completed.',
+            correction: 'Correction',
+            initialReport: 'Initial report',
+            correct: 'Correct',
+            photosAttached: 'photo(s) attached',
+            history: 'History',
+            noChangesRecorded: 'No changes recorded.',
+        },
+        ownerRequests: {
+            title: 'Job requests',
+            description:
+                'Requests submitted by customers from the client portal',
+            statusPending: 'Pending',
+            statusAwaitingPriceAcceptance: 'Price offer sent',
+            statusApproved: 'Approved',
+            statusDeclined: 'Declined',
+            cashToTeamMember: 'Cash to team member',
+            payCompanyDirectly: 'Pay company directly',
+            notSpecified: 'Not specified',
+            noPendingRequests: 'No pending requests.',
+            preferred: 'Preferred:',
+            preferredAsap: 'Preferred: as soon as possible',
+            customerProposed: 'Customer proposed:',
+            payment: 'Payment:',
+            requestAttachment: 'Request attachment',
+            offerAPrice: 'Offer a price',
+            decline: 'Decline',
+            asSoonAsPossible: 'As soon as possible',
+            offered: 'Offered:',
+            editPrice: 'Edit price',
+            editPriceOfferTitle: 'Edit the price offer',
+            sendPriceOfferTitle: 'Send a price offer',
+            editOfferDescription:
+                "This replaces the offer currently waiting on the customer's answer — they'll be notified of the new price. The price is never locked in until they accept it.",
+            sendOfferDescription:
+                "The customer must accept this before any team member is sent. You can still change the price later, as long as they haven't accepted yet.",
+            finalPrice: 'Final price',
+            dateAndTime: 'Date and time',
+            teamMember: 'Team member',
+            selectTeamMember: 'Select a team member',
+            back: 'Back',
+            sendUpdatedOffer: 'Send updated offer',
+            sendOffer: 'Send offer',
+            declineRequestTitle: 'Decline this request?',
+            customerWillBeNotified: 'The customer will be notified.',
+            reasonOptional: 'Reason (optional)',
         },
         clientMessages: {
             title: 'Messages',
@@ -1069,6 +1965,30 @@ export const appTranslations: Record<LandingLanguage, AppStrings> = {
             label: 'Language',
             french: 'French',
             english: 'English',
+        },
+        breadcrumbLabels: {
+            Add: 'Add',
+            Appearance: 'Appearance',
+            Billing: 'Billing',
+            Calendar: 'Calendar',
+            Chat: 'Chat',
+            Checklists: 'Checklists',
+            Contracts: 'Contracts',
+            Customers: 'Customers',
+            Dashboard: 'Dashboard',
+            Detail: 'Detail',
+            Edit: 'Edit',
+            'Email test': 'Email test',
+            Invoices: 'Invoices',
+            'Job requests': 'Job requests',
+            Jobs: 'Jobs',
+            Organization: 'Organization',
+            Payments: 'Payments',
+            Profile: 'Profile',
+            Report: 'Report',
+            Security: 'Security',
+            Services: 'Services',
+            'Team members': 'Team members',
         },
     },
 };

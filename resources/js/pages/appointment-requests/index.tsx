@@ -25,7 +25,9 @@ import {
 } from '@/components/ui/select';
 import { Spinner } from '@/components/ui/spinner';
 import { Textarea } from '@/components/ui/textarea';
+import { translateJourneyStep } from '@/data/app-translations';
 import { useOrganizationTimezone } from '@/hooks/use-organization-timezone';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { formatMoney } from '@/lib/currency';
 import { formatOrgDateTime } from '@/lib/datetime';
 import { decline, index, offerPrice } from '@/routes/appointment-requests';
@@ -45,18 +47,6 @@ const STATUS_VARIANT = {
     declined: 'destructive',
 } as const;
 
-const STATUS_LABEL = {
-    pending: 'Pending',
-    awaiting_price_acceptance: 'Price offer sent',
-    approved: 'Approved',
-    declined: 'Declined',
-} as const;
-
-const PAYMENT_METHOD_LABEL = {
-    cash_to_employee: 'Cash to team member',
-    pay_directly: 'Pay company directly',
-} as const;
-
 function requestSummary(request: AppointmentRequestRecord): string {
     if (request.items.length > 0) {
         return request.items
@@ -69,6 +59,18 @@ function requestSummary(request: AppointmentRequestRecord): string {
 
 export default function AppointmentRequestsIndex({ requests, members }: Props) {
     const timezone = useOrganizationTimezone();
+    const { strings } = useAppLanguage();
+    const t = strings.ownerRequests;
+    const STATUS_LABEL = {
+        pending: t.statusPending,
+        awaiting_price_acceptance: t.statusAwaitingPriceAcceptance,
+        approved: t.statusApproved,
+        declined: t.statusDeclined,
+    } as const;
+    const PAYMENT_METHOD_LABEL = {
+        cash_to_employee: t.cashToTeamMember,
+        pay_directly: t.payCompanyDirectly,
+    } as const;
     const [offering, setOffering] = useState<AppointmentRequestRecord | null>(
         null,
     );
@@ -154,19 +156,16 @@ export default function AppointmentRequestsIndex({ requests, members }: Props) {
 
     return (
         <>
-            <Head title="Job requests" />
+            <Head title={t.title} />
 
             <div className="space-y-6">
-                <Heading
-                    title="Job requests"
-                    description="Requests submitted by customers from the client portal"
-                />
+                <Heading title={t.title} description={t.description} />
 
                 <Card>
                     <CardContent className="p-0">
                         {pending.length === 0 ? (
                             <p className="px-6 py-10 text-center text-sm text-muted-foreground">
-                                No pending requests.
+                                {t.noPendingRequests}
                             </p>
                         ) : (
                             <ul className="divide-y">
@@ -183,12 +182,12 @@ export default function AppointmentRequestsIndex({ requests, members }: Props) {
                                                 </p>
                                                 <p className="text-sm text-muted-foreground">
                                                     {request.requested_start_at
-                                                        ? `Preferred: ${formatOrgDateTime(request.requested_start_at, timezone)}`
-                                                        : 'Preferred: as soon as possible'}
+                                                        ? `${t.preferred} ${formatOrgDateTime(request.requested_start_at, timezone)}`
+                                                        : t.preferredAsap}
                                                 </p>
                                                 {request.proposed_price && (
                                                     <p className="text-sm text-muted-foreground">
-                                                        Customer proposed:{' '}
+                                                        {t.customerProposed}{' '}
                                                         {formatMoney(
                                                             request.proposed_price,
                                                             request.currency,
@@ -196,13 +195,13 @@ export default function AppointmentRequestsIndex({ requests, members }: Props) {
                                                     </p>
                                                 )}
                                                 <p className="text-sm text-muted-foreground">
-                                                    Payment:{' '}
+                                                    {t.payment}{' '}
                                                     {request.payment_collection_method
                                                         ? PAYMENT_METHOD_LABEL[
                                                               request
                                                                   .payment_collection_method
                                                           ]
-                                                        : 'Not specified'}
+                                                        : t.notSpecified}
                                                 </p>
                                                 {request.notes && (
                                                     <p className="mt-1 text-sm text-muted-foreground">
@@ -224,7 +223,9 @@ export default function AppointmentRequestsIndex({ requests, members }: Props) {
                                                                         src={
                                                                             url
                                                                         }
-                                                                        alt="Request attachment"
+                                                                        alt={
+                                                                            t.requestAttachment
+                                                                        }
                                                                         className="size-16 rounded-md border object-cover"
                                                                     />
                                                                 </a>
@@ -248,7 +249,7 @@ export default function AppointmentRequestsIndex({ requests, members }: Props) {
                                                     }
                                                 >
                                                     <Check />
-                                                    Offer a price
+                                                    {t.offerAPrice}
                                                 </Button>
                                                 <Button
                                                     size="sm"
@@ -258,7 +259,7 @@ export default function AppointmentRequestsIndex({ requests, members }: Props) {
                                                     }
                                                 >
                                                     <X />
-                                                    Decline
+                                                    {t.decline}
                                                 </Button>
                                             </div>
                                         </div>
@@ -294,11 +295,11 @@ export default function AppointmentRequestsIndex({ requests, members }: Props) {
                                                             request.requested_start_at,
                                                             timezone,
                                                         )
-                                                      : 'As soon as possible'}
+                                                      : t.asSoonAsPossible}
                                             </p>
                                             {request.final_price && (
                                                 <p className="text-sm text-muted-foreground">
-                                                    Offered:{' '}
+                                                    {t.offered}{' '}
                                                     {formatMoney(
                                                         request.final_price,
                                                         request.currency,
@@ -318,7 +319,10 @@ export default function AppointmentRequestsIndex({ requests, members }: Props) {
                                             </Badge>
                                             {request.journey_step && (
                                                 <span className="text-xs text-muted-foreground">
-                                                    {request.journey_step}
+                                                    {translateJourneyStep(
+                                                        strings,
+                                                        request.journey_step,
+                                                    )}
                                                 </span>
                                             )}
                                             {request.status ===
@@ -330,7 +334,7 @@ export default function AppointmentRequestsIndex({ requests, members }: Props) {
                                                         openOfferDialog(request)
                                                     }
                                                 >
-                                                    Edit price
+                                                    {t.editPrice}
                                                 </Button>
                                             )}
                                         </div>
@@ -350,18 +354,18 @@ export default function AppointmentRequestsIndex({ requests, members }: Props) {
                     <DialogHeader>
                         <DialogTitle>
                             {offering?.status === 'awaiting_price_acceptance'
-                                ? 'Edit the price offer'
-                                : 'Send a price offer'}
+                                ? t.editPriceOfferTitle
+                                : t.sendPriceOfferTitle}
                         </DialogTitle>
                         <DialogDescription>
                             {offering?.status === 'awaiting_price_acceptance'
-                                ? "This replaces the offer currently waiting on the customer's answer — they'll be notified of the new price. The price is never locked in until they accept it."
-                                : "The customer must accept this before any team member is sent. You can still change the price later, as long as they haven't accepted yet."}
+                                ? t.editOfferDescription
+                                : t.sendOfferDescription}
                         </DialogDescription>
                     </DialogHeader>
                     <div className="space-y-4">
                         <div className="grid gap-2">
-                            <Label htmlFor="final_price">Final price</Label>
+                            <Label htmlFor="final_price">{t.finalPrice}</Label>
                             <Input
                                 id="final_price"
                                 type="number"
@@ -375,7 +379,7 @@ export default function AppointmentRequestsIndex({ requests, members }: Props) {
                         </div>
                         <div className="grid gap-2">
                             <Label htmlFor="offered_start_at">
-                                Date and time
+                                {t.dateAndTime}
                             </Label>
                             <Input
                                 id="offered_start_at"
@@ -388,14 +392,16 @@ export default function AppointmentRequestsIndex({ requests, members }: Props) {
                         </div>
                         <div className="grid gap-2">
                             <Label htmlFor="offered_member_id">
-                                Team member
+                                {t.teamMember}
                             </Label>
                             <Select
                                 value={memberId}
                                 onValueChange={setMemberId}
                             >
                                 <SelectTrigger id="offered_member_id">
-                                    <SelectValue placeholder="Select a team member" />
+                                    <SelectValue
+                                        placeholder={t.selectTeamMember}
+                                    />
                                 </SelectTrigger>
                                 <SelectContent>
                                     {members.map((member) => (
@@ -413,7 +419,7 @@ export default function AppointmentRequestsIndex({ requests, members }: Props) {
                     <DialogFooter className="gap-2">
                         <DialogClose asChild>
                             <Button variant="secondary" type="button">
-                                Back
+                                {t.back}
                             </Button>
                         </DialogClose>
                         <Button
@@ -427,8 +433,8 @@ export default function AppointmentRequestsIndex({ requests, members }: Props) {
                         >
                             {processing && <Spinner />}
                             {offering?.status === 'awaiting_price_acceptance'
-                                ? 'Send updated offer'
-                                : 'Send offer'}
+                                ? t.sendUpdatedOffer
+                                : t.sendOffer}
                         </Button>
                     </DialogFooter>
                 </DialogContent>
@@ -440,9 +446,9 @@ export default function AppointmentRequestsIndex({ requests, members }: Props) {
             >
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>Decline this request?</DialogTitle>
+                        <DialogTitle>{t.declineRequestTitle}</DialogTitle>
                         <DialogDescription>
-                            The customer will be notified.
+                            {t.customerWillBeNotified}
                         </DialogDescription>
                     </DialogHeader>
                     <Textarea
@@ -450,12 +456,12 @@ export default function AppointmentRequestsIndex({ requests, members }: Props) {
                         onChange={(event) =>
                             setDeclineReason(event.target.value)
                         }
-                        placeholder="Reason (optional)"
+                        placeholder={t.reasonOptional}
                     />
                     <DialogFooter className="gap-2">
                         <DialogClose asChild>
                             <Button variant="secondary" type="button">
-                                Back
+                                {t.back}
                             </Button>
                         </DialogClose>
                         <Button
@@ -464,7 +470,7 @@ export default function AppointmentRequestsIndex({ requests, members }: Props) {
                             onClick={submitDecline}
                         >
                             {processing && <Spinner />}
-                            Decline
+                            {t.decline}
                         </Button>
                     </DialogFooter>
                 </DialogContent>

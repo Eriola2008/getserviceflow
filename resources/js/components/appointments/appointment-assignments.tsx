@@ -11,6 +11,7 @@ import {
     SelectValue,
 } from '@/components/ui/select';
 import { Spinner } from '@/components/ui/spinner';
+import { useAppLanguage } from '@/lib/app-i18n';
 import type { Appointment, AppointmentMemberOption } from '@/types';
 
 type Props = {
@@ -19,6 +20,8 @@ type Props = {
 };
 
 export function AppointmentAssignments({ appointment, members }: Props) {
+    const { strings } = useAppLanguage();
+    const t = strings.appointmentAssignments;
     const [selected, setSelected] = useState('');
     const [assigning, setAssigning] = useState(false);
     const [removingId, setRemovingId] = useState<number | null>(null);
@@ -68,7 +71,7 @@ export function AppointmentAssignments({ appointment, members }: Props) {
         <div className="space-y-4">
             {assignedMembers.length === 0 && (
                 <p className="text-sm text-muted-foreground">
-                    No team member assigned yet.
+                    {t.noneAssignedYet}
                 </p>
             )}
 
@@ -96,7 +99,7 @@ export function AppointmentAssignments({ appointment, members }: Props) {
                                     ) : (
                                         <UserMinus />
                                     )}
-                                    <span className="sr-only">Remove</span>
+                                    <span className="sr-only">{t.remove}</span>
                                 </Button>
                             )}
                         </li>
@@ -108,7 +111,7 @@ export function AppointmentAssignments({ appointment, members }: Props) {
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
                     <Select value={selected} onValueChange={setSelected}>
                         <SelectTrigger className="w-full sm:w-64">
-                            <SelectValue placeholder="Assign a team member" />
+                            <SelectValue placeholder={t.assignTeamMember} />
                         </SelectTrigger>
                         <SelectContent>
                             {availableMembers.map((member) => (
@@ -128,7 +131,7 @@ export function AppointmentAssignments({ appointment, members }: Props) {
                         onClick={assign}
                     >
                         {assigning ? <Spinner /> : <UserPlus />}
-                        Assign
+                        {t.assign}
                     </Button>
                 </div>
             )}

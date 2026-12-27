@@ -25,6 +25,7 @@ import { Spinner } from '@/components/ui/spinner';
 import { Textarea } from '@/components/ui/textarea';
 import { formatOrgDate, formatOrgTime } from '@/lib/datetime';
 import { useOrganizationTimezone } from '@/hooks/use-organization-timezone';
+import { useAppLanguage } from '@/lib/app-i18n';
 import type { AppointmentPhoto, AppointmentPhotoType } from '@/types';
 
 type Props = {
@@ -45,6 +46,8 @@ function PhotoThumbnail({
     onRequestDelete: (photo: AppointmentPhoto) => void;
 }) {
     const timezone = useOrganizationTimezone();
+    const { strings } = useAppLanguage();
+    const t = strings.appointmentPhotos;
 
     return (
         <div className="group relative overflow-hidden rounded-md border">
@@ -77,7 +80,7 @@ function PhotoThumbnail({
                     data-test={`delete-photo-${photo.id}`}
                 >
                     <Trash2 className="size-3.5" />
-                    <span className="sr-only">Delete</span>
+                    <span className="sr-only">{t.delete}</span>
                 </Button>
             )}
         </div>
@@ -113,6 +116,8 @@ function BeforeAfterGroup({
     onRequestDelete: (photo: AppointmentPhoto) => void;
     doneAction: React.ReactNode | null;
 }) {
+    const { strings } = useAppLanguage();
+    const t = strings.appointmentPhotos;
     const [cameraOpen, setCameraOpen] = useState(false);
     const [uploading, setUploading] = useState(false);
 
@@ -135,7 +140,10 @@ function BeforeAfterGroup({
             <div className="flex items-center justify-between">
                 <p className="text-sm font-semibold">{label}</p>
                 <span className="text-xs text-muted-foreground">
-                    {photos.length} photo{photos.length === 1 ? '' : 's'}
+                    {photos.length}{' '}
+                    {photos.length === 1
+                        ? t.photoCountSingular
+                        : t.photoCountPlural}
                 </span>
             </div>
 
@@ -151,7 +159,7 @@ function BeforeAfterGroup({
                     ))}
                 </div>
             ) : (
-                <p className="text-xs text-muted-foreground">No photo yet.</p>
+                <p className="text-xs text-muted-foreground">{t.noPhotoYet}</p>
             )}
 
             {canUpload && (
@@ -165,7 +173,7 @@ function BeforeAfterGroup({
                 >
                     {uploading ? <Spinner /> : <Camera />}
                     <span>
-                        Take {photos.length > 0 ? 'another' : 'a'} photo
+                        {photos.length > 0 ? t.takeAnotherPhoto : t.takeAPhoto}
                     </span>
                 </Button>
             )}
@@ -190,6 +198,9 @@ export function AppointmentPhotos({
     canStart,
     canComplete,
 }: Props) {
+    const { strings } = useAppLanguage();
+    const t = strings.appointmentPhotos;
+    const tTransition = strings.transitionActions;
     const [pendingDelete, setPendingDelete] = useState<AppointmentPhoto | null>(
         null,
     );
@@ -267,8 +278,7 @@ export function AppointmentPhotos({
             {canUpload && (
                 <p className="flex items-start gap-2 rounded-md border border-dashed p-3 text-sm text-muted-foreground">
                     <ShieldAlert className="mt-0.5 size-4 shrink-0" />
-                    Photograph only the room you cleaned. Never photograph
-                    bedrooms, people, or personal belongings.
+                    {t.safetyNotice}
                 </p>
             )}
 
@@ -278,7 +288,7 @@ export function AppointmentPhotos({
                     photoType="before"
                     photos={beforePhotos}
                     canUpload={canUpload}
-                    label="Before"
+                    label={t.beforeLabel}
                     onRequestDelete={setPendingDelete}
                     doneAction={
                         canStart ? (
@@ -290,7 +300,7 @@ export function AppointmentPhotos({
                                 data-test={`photos-done-start-${appointmentId}`}
                             >
                                 {starting ? <Spinner /> : <PlayCircle />}
-                                Done — start the job
+                                {t.doneStartJob}
                             </Button>
                         ) : null
                     }
@@ -300,7 +310,7 @@ export function AppointmentPhotos({
                     photoType="after"
                     photos={afterPhotos}
                     canUpload={canUpload}
-                    label="After"
+                    label={t.afterLabel}
                     onRequestDelete={setPendingDelete}
                     doneAction={
                         canComplete ? (
@@ -311,7 +321,7 @@ export function AppointmentPhotos({
                                 data-test={`photos-done-complete-${appointmentId}`}
                             >
                                 <CheckCircle2 />
-                                Done — finish the job
+                                {t.doneFinishJob}
                             </Button>
                         ) : null
                     }
@@ -320,7 +330,7 @@ export function AppointmentPhotos({
 
             {legacyOtherPhotos.length > 0 && (
                 <div className="space-y-2">
-                    <p className="text-sm font-semibold">Other photos</p>
+                    <p className="text-sm font-semibold">{t.otherPhotos}</p>
                     <div className="grid grid-cols-3 gap-2">
                         {legacyOtherPhotos.map((photo) => (
                             <PhotoThumbnail
@@ -340,15 +350,15 @@ export function AppointmentPhotos({
             >
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>Delete this photo?</DialogTitle>
+                        <DialogTitle>{t.deleteThisPhoto}</DialogTitle>
                         <DialogDescription>
-                            This action is permanent.
+                            {t.actionIsPermanent}
                         </DialogDescription>
                     </DialogHeader>
                     <DialogFooter className="gap-2">
                         <DialogClose asChild>
                             <Button variant="secondary" type="button">
-                                Back
+                                {tTransition.back}
                             </Button>
                         </DialogClose>
                         <Button
@@ -357,7 +367,7 @@ export function AppointmentPhotos({
                             onClick={confirmDelete}
                         >
                             {deleting && <Spinner />}
-                            Delete
+                            {t.delete}
                         </Button>
                     </DialogFooter>
                 </DialogContent>
@@ -366,18 +376,16 @@ export function AppointmentPhotos({
             <Dialog open={completing} onOpenChange={setCompleting}>
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>Mark this job as done?</DialogTitle>
+                        <DialogTitle>{tTransition.completeTitle}</DialogTitle>
                         <DialogDescription>
-                            An owner or manager will review and validate it
-                            before the customer is notified that the service is
-                            complete.
+                            {tTransition.completeDescription}
                         </DialogDescription>
                     </DialogHeader>
                     <div className="grid gap-2">
                         <Label htmlFor="photos_complete_notes">
-                            Notes{' '}
+                            {tTransition.notes}{' '}
                             <span className="text-muted-foreground">
-                                (optional)
+                                ({tTransition.optional})
                             </span>
                         </Label>
                         <Textarea
@@ -391,7 +399,7 @@ export function AppointmentPhotos({
                     <DialogFooter className="gap-2">
                         <DialogClose asChild>
                             <Button variant="secondary" type="button">
-                                Back
+                                {tTransition.back}
                             </Button>
                         </DialogClose>
                         <Button
@@ -399,7 +407,7 @@ export function AppointmentPhotos({
                             onClick={submitComplete}
                         >
                             {processingComplete && <Spinner />}
-                            Complete
+                            {tTransition.complete}
                         </Button>
                     </DialogFooter>
                 </DialogContent>
