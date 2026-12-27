@@ -1,16 +1,21 @@
 import { Badge } from '@/components/ui/badge';
+import { useAppLanguage } from '@/lib/app-i18n';
+import type { AppStrings } from '@/data/app-translations';
 import type { AppointmentStatusValue } from '@/types';
 
-export const APPOINTMENT_STATUS_LABELS: Record<AppointmentStatusValue, string> =
-    {
-        scheduled: 'Scheduled',
-        confirmed: 'Confirmed',
-        in_progress: 'In progress',
-        awaiting_validation: 'Awaiting validation',
-        completed: 'Completed',
-        cancelled: 'Cancelled',
-        no_show: 'No-show',
+export function getAppointmentStatusLabels(
+    t: AppStrings['appointmentStatus'],
+): Record<AppointmentStatusValue, string> {
+    return {
+        scheduled: t.scheduled,
+        confirmed: t.confirmed,
+        in_progress: t.inProgress,
+        awaiting_validation: t.awaitingValidation,
+        completed: t.completed,
+        cancelled: t.cancelled,
+        no_show: t.noShow,
     };
+}
 
 const STATUS_VARIANTS: Record<
     AppointmentStatusValue,
@@ -30,9 +35,8 @@ export function AppointmentStatusBadge({
 }: {
     status: AppointmentStatusValue;
 }) {
-    return (
-        <Badge variant={STATUS_VARIANTS[status]}>
-            {APPOINTMENT_STATUS_LABELS[status]}
-        </Badge>
-    );
+    const { strings } = useAppLanguage();
+    const labels = getAppointmentStatusLabels(strings.appointmentStatus);
+
+    return <Badge variant={STATUS_VARIANTS[status]}>{labels[status]}</Badge>;
 }

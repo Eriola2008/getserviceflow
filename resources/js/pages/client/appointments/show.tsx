@@ -7,7 +7,10 @@ import {
     XCircle,
 } from 'lucide-react';
 import { useState } from 'react';
-import { AppointmentStatusBadge } from '@/components/appointments/appointment-status-badge';
+import {
+    AppointmentStatusBadge,
+    getAppointmentStatusLabels,
+} from '@/components/appointments/appointment-status-badge';
 import { LiveChronometer } from '@/components/appointments/live-chronometer';
 import {
     PaymentDetailsNote,
@@ -27,6 +30,7 @@ import {
 import { Spinner } from '@/components/ui/spinner';
 import { Textarea } from '@/components/ui/textarea';
 import { useOrganizationTimezone } from '@/hooks/use-organization-timezone';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { formatJobCardDateTime } from '@/lib/datetime';
 import appointmentRoutes, {
     confirm,
@@ -83,13 +87,6 @@ type Props = {
     paymentDetails: PaymentDetails;
 };
 
-const TIMELINE_STEPS: { status: string; label: string }[] = [
-    { status: 'scheduled', label: 'Scheduled' },
-    { status: 'confirmed', label: 'Confirmed' },
-    { status: 'in_progress', label: 'In progress' },
-    { status: 'completed', label: 'Completed' },
-];
-
 /**
  * The client's mental model stays the simple 4-step timeline above — `awaiting_validation`
  * (Lot 1, 2026-12-25) is an internal admin-review state between the employee finishing and the
@@ -108,6 +105,15 @@ export default function ClientAppointmentShow({
     paymentDetails,
 }: Props) {
     const timezone = useOrganizationTimezone();
+    const { strings } = useAppLanguage();
+    const t = strings.clientAppointmentShow;
+    const statusLabels = getAppointmentStatusLabels(strings.appointmentStatus);
+    const TIMELINE_STEPS: { status: string; label: string }[] = [
+        { status: 'scheduled', label: statusLabels.scheduled },
+        { status: 'confirmed', label: statusLabels.confirmed },
+        { status: 'in_progress', label: statusLabels.in_progress },
+        { status: 'completed', label: statusLabels.completed },
+    ];
     const [rescheduling, setRescheduling] = useState(false);
     const [cancelling, setCancelling] = useState(false);
     const [messaging, setMessaging] = useState(false);
@@ -257,7 +263,7 @@ export default function ClientAppointmentShow({
                 {isCancelledOrNoShow && appointment.cancellation_reason && (
                     <Card className="rounded-2xl border-border shadow-sm">
                         <CardContent className="p-4 text-sm text-muted-foreground">
-                            Cancellation reason:{' '}
+                            {t.cancellationReason}{' '}
                             {appointment.cancellation_reason}
                         </CardContent>
                     </Card>
@@ -268,7 +274,7 @@ export default function ClientAppointmentShow({
                         <Card className="rounded-2xl border-border shadow-sm">
                             <CardContent className="flex items-center justify-between p-4">
                                 <span className="text-sm text-muted-foreground">
-                                    Work in progress — elapsed time
+                                    {t.workInProgressElapsed}
                                 </span>
                                 <LiveChronometer
                                     startedAt={appointment.started_at}
@@ -281,7 +287,7 @@ export default function ClientAppointmentShow({
                     <Card className="rounded-2xl border-border shadow-sm">
                         <CardContent className="flex items-center justify-between p-4">
                             <span className="text-sm text-muted-foreground">
-                                Actual duration
+                                {t.actualDuration}
                             </span>
                             <span className="font-semibold text-foreground">
                                 {appointment.actual_duration_minutes} min
@@ -304,7 +310,7 @@ export default function ClientAppointmentShow({
                                         {appointment.assigned_member}
                                     </p>
                                     <p className="text-xs text-muted-foreground">
-                                        Assigned to your job
+                                        {t.assignedToJob}
                                     </p>
                                 </div>
                             </div>
@@ -323,7 +329,7 @@ export default function ClientAppointmentShow({
                                         rel="noopener noreferrer"
                                     >
                                         <Navigation />
-                                        Directions
+                                        {t.directions}
                                     </a>
                                 </Button>
                             </div>
@@ -332,7 +338,7 @@ export default function ClientAppointmentShow({
                         {appointment.description && (
                             <div>
                                 <p className="text-xs font-medium text-muted-foreground">
-                                    Notes
+                                    {t.notes}
                                 </p>
                                 <p className="text-sm">
                                     {appointment.description}
@@ -351,7 +357,9 @@ export default function ClientAppointmentShow({
                 {appointment.photos.length > 0 && (
                     <Card className="rounded-2xl border-border shadow-sm">
                         <CardHeader>
-                            <CardTitle className="text-base">Photos</CardTitle>
+                            <CardTitle className="text-base">
+                                {t.photos}
+                            </CardTitle>
                         </CardHeader>
                         <CardContent className="grid grid-cols-3 gap-2">
                             {appointment.photos.map((photo) => (
@@ -374,7 +382,7 @@ export default function ClientAppointmentShow({
                                                 photo: photo.id,
                                             }).url
                                         }
-                                        alt={photo.photo_type ?? 'Job photo'}
+                                        alt={photo.photo_type ?? t.jobPhoto}
                                         className="size-full object-cover transition-transform group-hover:scale-105"
                                     />
                                     <span className="absolute right-1 bottom-1 left-1 flex items-center justify-between gap-1 rounded bg-black/60 px-1.5 py-0.5 text-[10px] text-white">
@@ -398,14 +406,16 @@ export default function ClientAppointmentShow({
 
                 <Card className="rounded-2xl border-border shadow-sm">
                     <CardHeader className="flex flex-row items-center justify-between">
-                        <CardTitle className="text-base">Messages</CardTitle>
+                        <CardTitle className="text-base">
+                            {t.messages}
+                        </CardTitle>
                         <Button
                             variant="outline"
                             size="sm"
                             onClick={() => setMessaging(true)}
                         >
                             <MessageCircle />
-                            Message the team
+                            {t.messageTheTeam}
                         </Button>
                     </CardHeader>
                     {appointment.messages.length > 0 && (
@@ -437,12 +447,12 @@ export default function ClientAppointmentShow({
 
                 <Card className="rounded-2xl border-border shadow-sm">
                     <CardHeader>
-                        <CardTitle className="text-base">History</CardTitle>
+                        <CardTitle className="text-base">{t.history}</CardTitle>
                     </CardHeader>
                     <CardContent>
                         {appointment.status_history.length === 0 ? (
                             <p className="text-sm text-muted-foreground">
-                                No changes recorded.
+                                {t.noChangesRecorded}
                             </p>
                         ) : (
                             <ol className="space-y-2 text-sm">
@@ -452,7 +462,13 @@ export default function ClientAppointmentShow({
                                         className="text-muted-foreground"
                                     >
                                         <span className="font-medium text-foreground">
-                                            {entry.new_status.replace('_', ' ')}
+                                            {statusLabels[
+                                                entry.new_status as keyof typeof statusLabels
+                                            ] ??
+                                                entry.new_status.replace(
+                                                    '_',
+                                                    ' ',
+                                                )}
                                         </span>{' '}
                                         —{' '}
                                         {formatJobCardDateTime(
@@ -477,7 +493,7 @@ export default function ClientAppointmentShow({
                             >
                                 {processing && <Spinner />}
                                 <CheckCircle2 />
-                                Confirm
+                                {t.confirm}
                             </Button>
                         )}
                         {appointment.can.requestReschedule && (
@@ -485,7 +501,7 @@ export default function ClientAppointmentShow({
                                 variant="outline"
                                 onClick={() => setRescheduling(true)}
                             >
-                                Request reschedule
+                                {t.requestReschedule}
                             </Button>
                         )}
                         {appointment.can.requestCancellation && (
@@ -494,7 +510,7 @@ export default function ClientAppointmentShow({
                                 onClick={() => setCancelling(true)}
                             >
                                 <XCircle />
-                                Request cancellation
+                                {t.requestCancellation}
                             </Button>
                         )}
                     </div>
@@ -504,21 +520,20 @@ export default function ClientAppointmentShow({
             <Dialog open={rescheduling} onOpenChange={setRescheduling}>
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>Request a reschedule</DialogTitle>
+                        <DialogTitle>{t.rescheduleDialogTitle}</DialogTitle>
                         <DialogDescription>
-                            We'll let the team know right away. They'll get back
-                            to you to confirm a new time.
+                            {t.rescheduleDialogDescription}
                         </DialogDescription>
                     </DialogHeader>
                     <Textarea
                         value={reason}
                         onChange={(event) => setReason(event.target.value)}
-                        placeholder="Preferred new date/time, or anything else we should know (optional)"
+                        placeholder={t.reschedulePlaceholder}
                     />
                     <DialogFooter className="gap-2">
                         <DialogClose asChild>
                             <Button variant="secondary" type="button">
-                                Back
+                                {t.back}
                             </Button>
                         </DialogClose>
                         <Button
@@ -526,7 +541,7 @@ export default function ClientAppointmentShow({
                             onClick={submitReschedule}
                         >
                             {processing && <Spinner />}
-                            Send request
+                            {t.sendRequest}
                         </Button>
                     </DialogFooter>
                 </DialogContent>
@@ -535,21 +550,20 @@ export default function ClientAppointmentShow({
             <Dialog open={cancelling} onOpenChange={setCancelling}>
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>Request a cancellation</DialogTitle>
+                        <DialogTitle>{t.cancelDialogTitle}</DialogTitle>
                         <DialogDescription>
-                            We'll let the team know right away and they'll
-                            confirm the cancellation with you.
+                            {t.cancelDialogDescription}
                         </DialogDescription>
                     </DialogHeader>
                     <Textarea
                         value={reason}
                         onChange={(event) => setReason(event.target.value)}
-                        placeholder="Reason (optional)"
+                        placeholder={t.cancelPlaceholder}
                     />
                     <DialogFooter className="gap-2">
                         <DialogClose asChild>
                             <Button variant="secondary" type="button">
-                                Back
+                                {t.back}
                             </Button>
                         </DialogClose>
                         <Button
@@ -558,7 +572,7 @@ export default function ClientAppointmentShow({
                             onClick={submitCancellation}
                         >
                             {processing && <Spinner />}
-                            Send request
+                            {t.sendRequest}
                         </Button>
                     </DialogFooter>
                 </DialogContent>
@@ -567,21 +581,21 @@ export default function ClientAppointmentShow({
             <Dialog open={messaging} onOpenChange={setMessaging}>
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>Message the team</DialogTitle>
+                        <DialogTitle>{t.messageDialogTitle}</DialogTitle>
                         <DialogDescription>
-                            They'll be notified right away.
+                            {t.messageDialogDescription}
                         </DialogDescription>
                     </DialogHeader>
                     <Textarea
                         value={messageBody}
                         onChange={(event) => setMessageBody(event.target.value)}
-                        placeholder="Type your message..."
+                        placeholder={t.messagePlaceholder}
                         autoFocus
                     />
                     <DialogFooter className="gap-2">
                         <DialogClose asChild>
                             <Button variant="secondary" type="button">
-                                Back
+                                {t.back}
                             </Button>
                         </DialogClose>
                         <Button
@@ -589,7 +603,7 @@ export default function ClientAppointmentShow({
                             onClick={submitMessage}
                         >
                             {processing && <Spinner />}
-                            Send
+                            {strings.common.send}
                         </Button>
                     </DialogFooter>
                 </DialogContent>

@@ -2,6 +2,7 @@ import { Head, Link } from '@inertiajs/react';
 import { ChevronRight, MessageCircle } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { useOrganizationTimezone } from '@/hooks/use-organization-timezone';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { formatJobCardDateTime } from '@/lib/datetime';
 import { show } from '@/routes/client/appointments';
 
@@ -21,14 +22,16 @@ type Props = {
 
 export default function ClientMessagesIndex({ threads }: Props) {
     const timezone = useOrganizationTimezone();
+    const { strings } = useAppLanguage();
+    const t = strings.clientMessages;
 
     return (
         <>
-            <Head title="Messages" />
+            <Head title={t.title} />
 
             <div className="space-y-6">
                 <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-                    Messages
+                    {t.title}
                 </h1>
 
                 {threads.length === 0 ? (
@@ -38,11 +41,10 @@ export default function ClientMessagesIndex({ threads }: Props) {
                                 <MessageCircle className="size-7 text-primary" />
                             </div>
                             <p className="font-bold text-foreground">
-                                No messages yet
+                                {t.noMessagesYet}
                             </p>
                             <p className="text-sm text-muted-foreground">
-                                Open a service and tap "Message" to start a
-                                conversation with the team.
+                                {t.openServiceHint}
                             </p>
                         </CardContent>
                     </Card>

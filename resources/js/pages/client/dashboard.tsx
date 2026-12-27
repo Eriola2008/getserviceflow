@@ -15,7 +15,10 @@ import {
     XCircle,
 } from 'lucide-react';
 import { useState } from 'react';
-import { AppointmentStatusBadge } from '@/components/appointments/appointment-status-badge';
+import {
+    AppointmentStatusBadge,
+    getAppointmentStatusLabels,
+} from '@/components/appointments/appointment-status-badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import {
@@ -31,6 +34,7 @@ import { Input } from '@/components/ui/input';
 import { Spinner } from '@/components/ui/spinner';
 import { Textarea } from '@/components/ui/textarea';
 import { useOrganizationTimezone } from '@/hooks/use-organization-timezone';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { formatMoney } from '@/lib/currency';
 import { formatJobCardDateTime, formatJobCountdown } from '@/lib/datetime';
 import { serviceIcon } from '@/lib/service-catalog';
@@ -77,13 +81,6 @@ type Props = {
     popularServices: PopularService[];
 };
 
-const TIMELINE_STEPS: { status: string; label: string }[] = [
-    { status: 'scheduled', label: 'Scheduled' },
-    { status: 'confirmed', label: 'Confirmed' },
-    { status: 'in_progress', label: 'In progress' },
-    { status: 'completed', label: 'Completed' },
-];
-
 /**
  * The client's mental model stays the simple 4-step timeline above — `awaiting_validation`
  * (Lot 1, 2026-12-25) is an internal admin-review state between the employee finishing and the
@@ -97,12 +94,6 @@ function clientDisplayStatus(
     return status === 'awaiting_validation' ? 'in_progress' : status;
 }
 
-const QUICK_LINKS = [
-    { label: 'My Services', href: appointmentRoutes.index(), icon: Wrench },
-    { label: 'Contracts', href: contracts.index(), icon: FileText },
-    { label: 'Invoices', href: invoices.index(), icon: Receipt },
-];
-
 export default function ClientDashboard({
     customer,
     upcomingJobsCount,
@@ -113,6 +104,38 @@ export default function ClientDashboard({
     popularServices,
 }: Props) {
     const timezone = useOrganizationTimezone();
+    const { strings } = useAppLanguage();
+    const t = strings.clientDashboard;
+    const statusLabels = getAppointmentStatusLabels(strings.appointmentStatus);
+    const TIMELINE_STEPS: { status: string; label: string }[] = [
+        { status: 'scheduled', label: statusLabels.scheduled },
+        { status: 'confirmed', label: statusLabels.confirmed },
+        { status: 'in_progress', label: statusLabels.in_progress },
+        { status: 'completed', label: statusLabels.completed },
+    ];
+    const QUICK_LINKS = [
+        {
+            key: 'myServices',
+            label: strings.clientNav.myServices,
+            href: appointmentRoutes.index(),
+            icon: Wrench,
+            count: upcomingJobsCount,
+        },
+        {
+            key: 'contracts',
+            label: strings.clientNav.contracts,
+            href: contracts.index(),
+            icon: FileText,
+            count: activeContractsCount,
+        },
+        {
+            key: 'invoices',
+            label: strings.clientNav.invoices,
+            href: invoices.index(),
+            icon: Receipt,
+            count: unpaidInvoicesCount,
+        },
+    ];
     const [search, setSearch] = useState('');
     const [rescheduling, setRescheduling] = useState(false);
     const [cancelling, setCancelling] = useState(false);
@@ -120,12 +143,6 @@ export default function ClientDashboard({
     const [reason, setReason] = useState('');
     const [messageBody, setMessageBody] = useState('');
     const [processing, setProcessing] = useState(false);
-
-    const counts: Record<string, number> = {
-        'My Services': upcomingJobsCount,
-        Contracts: activeContractsCount,
-        Invoices: unpaidInvoicesCount,
-    };
 
     const requiredActionsCount =
         unpaidInvoicesCount + awaitingConfirmationCount;
@@ -210,7 +227,7 @@ export default function ClientDashboard({
 
     return (
         <>
-            <Head title="Home" />
+            <Head title={strings.clientNav.home} />
 
             <div className="space-y-8">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -220,7 +237,7 @@ export default function ClientDashboard({
                         </div>
                         <div>
                             <p className="text-sm text-muted-foreground">
-                                Hello,
+                                {t.hello}
                             </p>
                             <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
                                 {customer.first_name}
@@ -230,7 +247,7 @@ export default function ClientDashboard({
                     <Button asChild size="lg" className="shadow-sm">
                         <Link href={createRequest()}>
                             <Plus />
-                            New service request
+                            {t.newServiceRequest}
                         </Link>
                     </Button>
                 </div>
@@ -246,7 +263,7 @@ export default function ClientDashboard({
                     <Input
                         value={search}
                         onChange={(event) => setSearch(event.target.value)}
-                        placeholder="Search for a service (cleaning, ironing, gardening...)"
+                        placeholder={t.searchPlaceholder}
                         className="h-12 rounded-2xl border-border bg-card pl-11 text-base shadow-sm"
                     />
                 </form>
@@ -257,7 +274,7 @@ export default function ClientDashboard({
                             <div className="flex items-start justify-between gap-3">
                                 <div>
                                     <p className="text-xs font-semibold tracking-wide text-primary uppercase">
-                                        Next service
+                                        {t.nextService}
                                     </p>
                                     <h2 className="mt-1 text-xl font-bold text-foreground sm:text-2xl">
                                         {nextAppointment.service_name ??
@@ -344,7 +361,7 @@ export default function ClientDashboard({
                                                     }
                                                 </p>
                                                 <p className="text-xs text-muted-foreground">
-                                                    Your provider
+                                                    {t.yourProvider}
                                                 </p>
                                             </div>
                                         </div>
@@ -354,7 +371,7 @@ export default function ClientDashboard({
                                             onClick={() => setMessaging(true)}
                                         >
                                             <MessageCircle />
-                                            Message
+                                            {t.message}
                                         </Button>
                                     </div>
                                 )}
@@ -376,7 +393,7 @@ export default function ClientDashboard({
                                                 rel="noopener noreferrer"
                                             >
                                                 <Navigation />
-                                                Directions
+                                                {t.directions}
                                             </a>
                                         </Button>
                                     </div>
@@ -385,7 +402,7 @@ export default function ClientDashboard({
                                 {nextAppointment.estimated_price && (
                                     <div className="sm:col-span-2">
                                         <p className="text-sm text-muted-foreground">
-                                            Estimated price:{' '}
+                                            {t.estimatedPrice}{' '}
                                             <span className="font-semibold text-foreground">
                                                 {formatMoney(
                                                     nextAppointment.estimated_price,
@@ -406,7 +423,7 @@ export default function ClientDashboard({
                                     >
                                         {processing && <Spinner />}
                                         <CheckCircle2 />
-                                        Confirm
+                                        {t.confirm}
                                     </Button>
                                 )}
                                 {nextAppointment.can.requestReschedule && (
@@ -414,7 +431,7 @@ export default function ClientDashboard({
                                         variant="outline"
                                         onClick={() => setRescheduling(true)}
                                     >
-                                        Reschedule
+                                        {t.reschedule}
                                     </Button>
                                 )}
                                 {nextAppointment.can.requestCancellation && (
@@ -423,14 +440,14 @@ export default function ClientDashboard({
                                         onClick={() => setCancelling(true)}
                                     >
                                         <XCircle />
-                                        Cancel
+                                        {t.cancel}
                                     </Button>
                                 )}
                                 <Link
                                     href={showAppointment(nextAppointment.id)}
                                     className="ml-auto flex items-center gap-1 text-sm font-semibold text-primary"
                                 >
-                                    View details
+                                    {t.viewDetails}
                                     <ChevronRight className="size-4" />
                                 </Link>
                             </div>
@@ -447,10 +464,10 @@ export default function ClientDashboard({
                             </div>
                             <div>
                                 <p className="text-lg font-bold text-foreground">
-                                    No service scheduled
+                                    {t.noServiceScheduled}
                                 </p>
                                 <p className="text-sm text-muted-foreground">
-                                    Book a service whenever you need us.
+                                    {t.bookWheneverNeeded}
                                 </p>
                             </div>
                         </CardContent>
@@ -460,7 +477,7 @@ export default function ClientDashboard({
                 {requiredActionsCount > 0 && (
                     <div className="space-y-3">
                         <h2 className="text-lg font-bold text-foreground">
-                            Required actions
+                            {t.requiredActions}
                         </h2>
                         <div className="grid gap-3 sm:grid-cols-2">
                             {awaitingConfirmationCount > 0 &&
@@ -477,11 +494,12 @@ export default function ClientDashboard({
                                                 </span>
                                                 <div>
                                                     <p className="text-sm font-semibold text-foreground">
-                                                        Confirm your service
+                                                        {t.confirmYourService}
                                                     </p>
                                                     <p className="text-xs text-muted-foreground">
-                                                        Please confirm the
-                                                        scheduled time
+                                                        {
+                                                            t.pleaseConfirmScheduledTime
+                                                        }
                                                     </p>
                                                 </div>
                                             </CardContent>
@@ -497,14 +515,12 @@ export default function ClientDashboard({
                                             </span>
                                             <div>
                                                 <p className="text-sm font-semibold text-foreground">
-                                                    Invoice
                                                     {unpaidInvoicesCount === 1
-                                                        ? ''
-                                                        : 's'}{' '}
-                                                    to pay
+                                                        ? t.invoiceToPay
+                                                        : t.invoicesToPay}
                                                 </p>
                                                 <p className="text-xs text-muted-foreground">
-                                                    Please arrange payment
+                                                    {t.pleaseArrangePayment}
                                                 </p>
                                             </div>
                                         </CardContent>
@@ -518,7 +534,7 @@ export default function ClientDashboard({
                 {nextAppointment === null && popularServices.length > 0 && (
                     <div className="space-y-3">
                         <h2 className="text-lg font-bold text-foreground">
-                            Popular services
+                            {t.popularServices}
                         </h2>
                         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                             {popularServices.map((service) => {
@@ -553,12 +569,12 @@ export default function ClientDashboard({
                         const Icon = link.icon;
 
                         return (
-                            <Link key={link.label} href={link.href}>
+                            <Link key={link.key} href={link.href}>
                                 <Card className="rounded-2xl border-border shadow-sm transition-colors hover:bg-secondary/40">
                                     <CardContent className="flex flex-col items-center gap-2 p-4 text-center">
                                         <Icon className="size-5 text-primary" />
                                         <span className="text-lg font-bold text-foreground">
-                                            {counts[link.label]}
+                                            {link.count}
                                         </span>
                                         <span className="text-xs text-muted-foreground">
                                             {link.label}
@@ -574,21 +590,30 @@ export default function ClientDashboard({
             <Dialog open={rescheduling} onOpenChange={setRescheduling}>
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>Request a reschedule</DialogTitle>
+                        <DialogTitle>
+                            {
+                                strings.clientAppointmentShow
+                                    .rescheduleDialogTitle
+                            }
+                        </DialogTitle>
                         <DialogDescription>
-                            We'll let the team know right away. They'll get back
-                            to you to confirm a new time.
+                            {
+                                strings.clientAppointmentShow
+                                    .rescheduleDialogDescription
+                            }
                         </DialogDescription>
                     </DialogHeader>
                     <Textarea
                         value={reason}
                         onChange={(event) => setReason(event.target.value)}
-                        placeholder="Preferred new date/time, or anything else we should know (optional)"
+                        placeholder={
+                            strings.clientAppointmentShow.reschedulePlaceholder
+                        }
                     />
                     <DialogFooter className="gap-2">
                         <DialogClose asChild>
                             <Button variant="secondary" type="button">
-                                Back
+                                {strings.clientAppointmentShow.back}
                             </Button>
                         </DialogClose>
                         <Button
@@ -596,7 +621,7 @@ export default function ClientDashboard({
                             onClick={submitReschedule}
                         >
                             {processing && <Spinner />}
-                            Send request
+                            {strings.clientAppointmentShow.sendRequest}
                         </Button>
                     </DialogFooter>
                 </DialogContent>
@@ -605,21 +630,27 @@ export default function ClientDashboard({
             <Dialog open={cancelling} onOpenChange={setCancelling}>
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>Request a cancellation</DialogTitle>
+                        <DialogTitle>
+                            {strings.clientAppointmentShow.cancelDialogTitle}
+                        </DialogTitle>
                         <DialogDescription>
-                            We'll let the team know right away and they'll
-                            confirm the cancellation with you.
+                            {
+                                strings.clientAppointmentShow
+                                    .cancelDialogDescription
+                            }
                         </DialogDescription>
                     </DialogHeader>
                     <Textarea
                         value={reason}
                         onChange={(event) => setReason(event.target.value)}
-                        placeholder="Reason (optional)"
+                        placeholder={
+                            strings.clientAppointmentShow.cancelPlaceholder
+                        }
                     />
                     <DialogFooter className="gap-2">
                         <DialogClose asChild>
                             <Button variant="secondary" type="button">
-                                Back
+                                {strings.clientAppointmentShow.back}
                             </Button>
                         </DialogClose>
                         <Button
@@ -628,7 +659,7 @@ export default function ClientDashboard({
                             onClick={submitCancellation}
                         >
                             {processing && <Spinner />}
-                            Send request
+                            {strings.clientAppointmentShow.sendRequest}
                         </Button>
                     </DialogFooter>
                 </DialogContent>
@@ -637,21 +668,23 @@ export default function ClientDashboard({
             <Dialog open={messaging} onOpenChange={setMessaging}>
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>Message your provider</DialogTitle>
+                        <DialogTitle>{t.messageProviderTitle}</DialogTitle>
                         <DialogDescription>
-                            They'll be notified right away.
+                            {t.theyllBeNotified}
                         </DialogDescription>
                     </DialogHeader>
                     <Textarea
                         value={messageBody}
                         onChange={(event) => setMessageBody(event.target.value)}
-                        placeholder="Type your message..."
+                        placeholder={
+                            strings.clientAppointmentShow.messagePlaceholder
+                        }
                         autoFocus
                     />
                     <DialogFooter className="gap-2">
                         <DialogClose asChild>
                             <Button variant="secondary" type="button">
-                                Back
+                                {strings.clientAppointmentShow.back}
                             </Button>
                         </DialogClose>
                         <Button
@@ -659,7 +692,7 @@ export default function ClientDashboard({
                             onClick={submitMessage}
                         >
                             {processing && <Spinner />}
-                            Send
+                            {strings.common.send}
                         </Button>
                     </DialogFooter>
                 </DialogContent>

@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import PasswordInput from '@/components/password-input';
 import { Spinner } from '@/components/ui/spinner';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { update, password as passwordRoute } from '@/routes/client/profile';
 
 type Props = {
@@ -18,6 +19,8 @@ type Props = {
 };
 
 export default function ClientProfile({ customer }: Props) {
+    const { strings } = useAppLanguage();
+    const t = strings.clientProfile;
     const profileForm = useForm({
         name: customer.name,
         email: customer.email ?? '',
@@ -44,17 +47,17 @@ export default function ClientProfile({ customer }: Props) {
 
     return (
         <>
-            <Head title="Profile" />
+            <Head title={t.title} />
 
             <div className="space-y-6">
                 <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-                    Profile
+                    {t.title}
                 </h1>
 
                 <Card className="rounded-2xl border-border shadow-sm">
                     <CardHeader>
                         <CardTitle className="text-base">
-                            Your details
+                            {t.yourDetails}
                         </CardTitle>
                     </CardHeader>
                     <CardContent>
@@ -66,7 +69,7 @@ export default function ClientProfile({ customer }: Props) {
                             className="space-y-4"
                         >
                             <div className="grid gap-2">
-                                <Label htmlFor="name">Name</Label>
+                                <Label htmlFor="name">{t.name}</Label>
                                 <Input
                                     id="name"
                                     required
@@ -82,7 +85,7 @@ export default function ClientProfile({ customer }: Props) {
                             </div>
 
                             <div className="grid gap-2">
-                                <Label htmlFor="email">Email</Label>
+                                <Label htmlFor="email">{t.email}</Label>
                                 <Input
                                     id="email"
                                     type="email"
@@ -102,9 +105,9 @@ export default function ClientProfile({ customer }: Props) {
 
                             <div className="grid gap-2">
                                 <Label htmlFor="phone">
-                                    Phone{' '}
+                                    {t.phone}{' '}
                                     <span className="text-muted-foreground">
-                                        (optional)
+                                        {t.optional}
                                     </span>
                                 </Label>
                                 <Input
@@ -124,9 +127,9 @@ export default function ClientProfile({ customer }: Props) {
 
                             <div className="grid gap-2">
                                 <Label htmlFor="address">
-                                    Address{' '}
+                                    {t.address}{' '}
                                     <span className="text-muted-foreground">
-                                        (optional)
+                                        {t.optional}
                                     </span>
                                 </Label>
                                 <Input
@@ -149,7 +152,7 @@ export default function ClientProfile({ customer }: Props) {
                                 disabled={profileForm.processing}
                             >
                                 {profileForm.processing && <Spinner />}
-                                Save
+                                {t.save}
                             </Button>
                         </form>
                     </CardContent>
@@ -157,7 +160,9 @@ export default function ClientProfile({ customer }: Props) {
 
                 <Card className="rounded-2xl border-border shadow-sm">
                     <CardHeader>
-                        <CardTitle className="text-base">Password</CardTitle>
+                        <CardTitle className="text-base">
+                            {t.password}
+                        </CardTitle>
                     </CardHeader>
                     <CardContent>
                         <form
@@ -169,7 +174,7 @@ export default function ClientProfile({ customer }: Props) {
                         >
                             <div className="grid gap-2">
                                 <Label htmlFor="current_password">
-                                    Current password
+                                    {t.currentPassword}
                                 </Label>
                                 <PasswordInput
                                     id="current_password"
@@ -190,7 +195,9 @@ export default function ClientProfile({ customer }: Props) {
                             </div>
 
                             <div className="grid gap-2">
-                                <Label htmlFor="password">New password</Label>
+                                <Label htmlFor="password">
+                                    {t.newPassword}
+                                </Label>
                                 <PasswordInput
                                     id="password"
                                     name="password"
@@ -209,7 +216,7 @@ export default function ClientProfile({ customer }: Props) {
 
                             <div className="grid gap-2">
                                 <Label htmlFor="password_confirmation">
-                                    Confirm new password
+                                    {t.confirmNewPassword}
                                 </Label>
                                 <PasswordInput
                                     id="password_confirmation"
@@ -231,7 +238,7 @@ export default function ClientProfile({ customer }: Props) {
                                 disabled={passwordForm.processing}
                             >
                                 {passwordForm.processing && <Spinner />}
-                                Update password
+                                {t.updatePassword}
                             </Button>
                         </form>
                     </CardContent>

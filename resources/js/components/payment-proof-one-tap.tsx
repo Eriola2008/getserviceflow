@@ -5,17 +5,9 @@ import InputError from '@/components/input-error';
 import type { PaymentDetails } from '@/components/payment-details-note';
 import { Spinner } from '@/components/ui/spinner';
 import { buttonVariants } from '@/components/ui/button';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { cn } from '@/lib/utils';
 import type { PaymentMethodValue } from '@/types';
-
-const METHOD_LABELS: Record<PaymentMethodValue, string> = {
-    cash: 'Cash',
-    mobile_money: 'Mobile Money',
-    bank_transfer: 'Bank transfer',
-    cheque: 'Cheque',
-    card: 'Card',
-    other: 'Other',
-};
 
 const ALL_METHODS: PaymentMethodValue[] = [
     'cash',
@@ -59,13 +51,25 @@ export function PaymentProofOneTap({
     details,
     action,
     onSuccess,
-    buttonLabel = "I've paid — send proof",
+    buttonLabel,
 }: {
     details: PaymentDetails;
     action: string;
     onSuccess?: () => void;
     buttonLabel?: string;
 }) {
+    const { strings } = useAppLanguage();
+    const t = strings.paymentOneTap;
+    const resolvedButtonLabel = buttonLabel ?? t.iPaidSendProof;
+    const methodLabels: Record<PaymentMethodValue, string> = {
+        cash: t.cash,
+        mobile_money: t.mobileMoney,
+        bank_transfer: t.bankTransfer,
+        cheque: t.cheque,
+        card: t.card,
+        other: t.other,
+    };
+
     const pickerMethods = useMemo(() => {
         const methods = configuredMethods(details);
 
@@ -80,7 +84,7 @@ export function PaymentProofOneTap({
 
     function submitPhoto(file: File) {
         if (method === '') {
-            setError('Please choose how you paid.');
+            setError(t.choosePaymentMethod);
             return;
         }
 
@@ -96,7 +100,7 @@ export function PaymentProofOneTap({
             preserveScroll: true,
             onSuccess: () => onSuccess?.(),
             onError: (errors) =>
-                setError(Object.values(errors)[0] ?? 'Something went wrong.'),
+                setError(Object.values(errors)[0] ?? t.somethingWentWrong),
             onFinish: () => setProcessing(false),
         });
     }
@@ -117,7 +121,7 @@ export function PaymentProofOneTap({
                                     : 'border-border bg-card text-muted-foreground',
                             )}
                         >
-                            {METHOD_LABELS[value]}
+                            {methodLabels[value]}
                         </button>
                     ))}
                 </div>
@@ -134,7 +138,7 @@ export function PaymentProofOneTap({
                 )}
             >
                 {processing ? <Spinner /> : <Camera />}
-                {buttonLabel}
+                {resolvedButtonLabel}
                 <input
                     type="file"
                     accept="image/*"

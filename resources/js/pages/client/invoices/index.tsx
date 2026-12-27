@@ -8,6 +8,7 @@ import {
 import { PaymentProofOneTap } from '@/components/payment-proof-one-tap';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { formatCalendarDate } from '@/lib/datetime';
 import { formatMoney } from '@/lib/currency';
 import { pdf } from '@/routes/client/invoices';
@@ -44,17 +45,20 @@ export default function ClientInvoicesIndex({
     invoices,
     paymentDetails,
 }: Props) {
+    const { strings } = useAppLanguage();
+    const t = strings.clientInvoices;
+
     // Correctif de précision (2026-12-25) : une facture nouvellement émise, ou un paiement
     // validé/refusé, doivent apparaître ici sans rechargement manuel.
     usePoll(15000, { only: ['invoices'] });
 
     return (
         <>
-            <Head title="Invoices" />
+            <Head title={t.title} />
 
             <div className="space-y-6">
                 <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-                    Invoices
+                    {t.title}
                 </h1>
 
                 {invoices.length === 0 ? (
@@ -64,7 +68,7 @@ export default function ClientInvoicesIndex({
                                 <Receipt className="size-7 text-primary" />
                             </div>
                             <p className="font-bold text-foreground">
-                                No invoices yet
+                                {t.noInvoicesYet}
                             </p>
                         </CardContent>
                     </Card>
@@ -91,7 +95,7 @@ export default function ClientInvoicesIndex({
                                                     {invoice.invoice_number}
                                                 </p>
                                                 <p className="text-sm text-muted-foreground">
-                                                    Due{' '}
+                                                    {t.due}{' '}
                                                     {invoice.due_date
                                                         ? formatCalendarDate(
                                                               invoice.due_date,
@@ -118,15 +122,13 @@ export default function ClientInvoicesIndex({
                                             >
                                                 <a href={pdf(invoice.id).url}>
                                                     <Download />
-                                                    PDF
+                                                    {t.pdf}
                                                 </a>
                                             </Button>
                                         </div>
                                         {pendingVerification && (
                                             <div className="rounded-lg bg-secondary/60 p-3 text-sm text-muted-foreground">
-                                                We're verifying your payment —
-                                                we'll let you know as soon as
-                                                it's confirmed.
+                                                {t.verifyingPayment}
                                             </div>
                                         )}
                                         {unpaid &&
@@ -135,15 +137,16 @@ export default function ClientInvoicesIndex({
                                                 <div className="rounded-lg bg-secondary/60 p-3 text-sm">
                                                     <p className="flex items-center gap-1.5 font-medium text-foreground">
                                                         <Banknote className="size-4" />
-                                                        Pay on site
+                                                        {t.payOnSite}
                                                     </p>
                                                     <p className="mt-1 text-muted-foreground">
                                                         {invoice.employee_name
-                                                            ? `Pay ${invoice.employee_name} directly, in cash, once the job is done.`
-                                                            : 'Pay the team member directly, in cash, once the job is done.'}{' '}
-                                                        No action needed here —
-                                                        they'll confirm they
-                                                        received it.
+                                                            ? t.payEmployeeCash.replace(
+                                                                  '{name}',
+                                                                  invoice.employee_name,
+                                                              )
+                                                            : t.payTeamMemberCash}{' '}
+                                                        {t.noActionNeeded}
                                                     </p>
                                                 </div>
                                             )}

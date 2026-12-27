@@ -1,12 +1,6 @@
 import { Badge } from '@/components/ui/badge';
+import { useAppLanguage } from '@/lib/app-i18n';
 import type { ContractStatusValue } from '@/types';
-
-const STATUS_LABELS: Record<ContractStatusValue, string> = {
-    active: 'Active',
-    paused: 'Paused',
-    ended: 'Ended',
-    cancelled: 'Cancelled',
-};
 
 const STATUS_VARIANTS: Record<
     ContractStatusValue,
@@ -23,7 +17,11 @@ export function ContractStatusBadge({
 }: {
     status: ContractStatusValue;
 }) {
+    const { strings } = useAppLanguage();
+
     return (
-        <Badge variant={STATUS_VARIANTS[status]}>{STATUS_LABELS[status]}</Badge>
+        <Badge variant={STATUS_VARIANTS[status]}>
+            {strings.contractStatus[status]}
+        </Badge>
     );
 }

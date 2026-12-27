@@ -5,6 +5,7 @@ import { ContractStatusBadge } from '@/components/contracts/contract-status-badg
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Spinner } from '@/components/ui/spinner';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { formatCalendarDate } from '@/lib/datetime';
 import { formatMoney } from '@/lib/currency';
 import { sign } from '@/routes/client/contracts';
@@ -28,6 +29,8 @@ type Props = {
 };
 
 export default function ClientContractsIndex({ contracts }: Props) {
+    const { strings } = useAppLanguage();
+    const t = strings.clientContracts;
     const [signingId, setSigningId] = useState<number | null>(null);
 
     function handleSign(contractId: number) {
@@ -41,11 +44,11 @@ export default function ClientContractsIndex({ contracts }: Props) {
 
     return (
         <>
-            <Head title="Contracts" />
+            <Head title={t.title} />
 
             <div className="space-y-6">
                 <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-                    Contracts
+                    {t.title}
                 </h1>
 
                 {contracts.length === 0 ? (
@@ -55,7 +58,7 @@ export default function ClientContractsIndex({ contracts }: Props) {
                                 <FileText className="size-7 text-primary" />
                             </div>
                             <p className="font-bold text-foreground">
-                                No contracts yet
+                                {t.noContractsYet}
                             </p>
                         </CardContent>
                     </Card>
@@ -96,14 +99,14 @@ export default function ClientContractsIndex({ contracts }: Props) {
                                                 ? formatCalendarDate(
                                                       contract.end_date,
                                                   )
-                                                : 'ongoing'}
+                                                : t.ongoing}
                                         </span>
                                     </div>
 
                                     {contract.signed_at ? (
                                         <p className="flex items-center gap-1.5 text-sm text-success">
                                             <CheckCircle2 className="size-4" />
-                                            Accepted{' '}
+                                            {t.acceptedOn}{' '}
                                             {formatCalendarDate(
                                                 contract.signed_at,
                                             )}
@@ -119,7 +122,7 @@ export default function ClientContractsIndex({ contracts }: Props) {
                                             {signingId === contract.id && (
                                                 <Spinner />
                                             )}
-                                            Sign
+                                            {t.sign}
                                         </Button>
                                     ) : null}
                                 </CardContent>

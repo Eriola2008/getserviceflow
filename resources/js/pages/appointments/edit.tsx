@@ -5,7 +5,7 @@ import { AppointmentAssignments } from '@/components/appointments/appointment-as
 import { AppointmentPhotos } from '@/components/appointments/appointment-photos';
 import {
     AppointmentStatusBadge,
-    APPOINTMENT_STATUS_LABELS,
+    getAppointmentStatusLabels,
 } from '@/components/appointments/appointment-status-badge';
 import { AppointmentTransitionActions } from '@/components/appointments/appointment-transition-actions';
 import { ClientMessagesCard } from '@/components/appointments/client-messages-card';
@@ -21,6 +21,7 @@ import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import { Textarea } from '@/components/ui/textarea';
 import { useOrganizationTimezone } from '@/hooks/use-organization-timezone';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { formatOrgDateTime } from '@/lib/datetime';
 import { formatMoney } from '@/lib/currency';
 import { index } from '@/routes/appointments';
@@ -37,6 +38,10 @@ export default function AppointmentsEdit({ appointment, members }: Props) {
     const timezone = useOrganizationTimezone();
     const { organization } = usePage().props;
     const photosCardRef = useRef<HTMLDivElement>(null);
+    const { strings } = useAppLanguage();
+    const appointmentStatusLabels = getAppointmentStatusLabels(
+        strings.appointmentStatus,
+    );
 
     // Correctif de précision (2026-12-25) : un nouveau message client, une note interne ou un
     // ajustement de prix doivent apparaître ici sans rechargement manuel.
@@ -553,10 +558,10 @@ export default function AppointmentsEdit({ appointment, members }: Props) {
                                         <li key={entry.id} className="text-sm">
                                             <div className="font-medium">
                                                 {entry.old_status
-                                                    ? `${APPOINTMENT_STATUS_LABELS[entry.old_status]} → `
+                                                    ? `${appointmentStatusLabels[entry.old_status]} → `
                                                     : ''}
                                                 {
-                                                    APPOINTMENT_STATUS_LABELS[
+                                                    appointmentStatusLabels[
                                                         entry.new_status
                                                     ]
                                                 }

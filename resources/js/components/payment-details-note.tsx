@@ -1,4 +1,5 @@
 import { Wallet } from 'lucide-react';
+import { useAppLanguage } from '@/lib/app-i18n';
 
 export type PaymentDetails = {
     mobile_money_number: string | null;
@@ -20,11 +21,14 @@ export type PaymentDetails = {
  */
 export function PaymentDetailsNote({
     details,
-    title = "How you'll pay",
+    title,
 }: {
     details: PaymentDetails;
     title?: string;
 }) {
+    const { strings } = useAppLanguage();
+    const t = strings.paymentDetails;
+    const resolvedTitle = title ?? t.title;
     const hasDetails = Boolean(
         details.mobile_money_number ||
         details.beneficiary_name ||
@@ -39,13 +43,13 @@ export function PaymentDetailsNote({
         <div className="rounded-lg bg-secondary/60 p-3 text-sm">
             <p className="flex items-center gap-1.5 font-medium text-foreground">
                 <Wallet className="size-4" />
-                {title}
+                {resolvedTitle}
             </p>
             {hasDetails ? (
                 <div className="mt-1 space-y-0.5 text-muted-foreground">
                     {details.mobile_money_number && (
                         <p>
-                            Mobile Money
+                            {t.mobileMoney}
                             {details.mobile_money_network
                                 ? ` (${details.mobile_money_network})`
                                 : ''}
@@ -57,7 +61,7 @@ export function PaymentDetailsNote({
                     )}
                     {details.beneficiary_name && (
                         <p>
-                            Beneficiary:{' '}
+                            {t.beneficiary}:{' '}
                             <span className="font-medium text-foreground">
                                 {details.beneficiary_name}
                             </span>
@@ -65,7 +69,7 @@ export function PaymentDetailsNote({
                     )}
                     {details.bank_name && (
                         <p>
-                            Bank transfer:{' '}
+                            {t.bankTransfer}:{' '}
                             <span className="font-medium text-foreground">
                                 {details.bank_name}
                             </span>
@@ -75,7 +79,7 @@ export function PaymentDetailsNote({
                     )}
                     {details.bank_account_number && (
                         <p>
-                            Account / IBAN:{' '}
+                            {t.accountIban}:{' '}
                             <span className="font-medium text-foreground">
                                 {details.bank_account_number}
                             </span>
@@ -83,25 +87,25 @@ export function PaymentDetailsNote({
                     )}
                     {details.card_link && (
                         <p>
-                            Pay by card:{' '}
+                            {t.payByCard}:{' '}
                             <a
                                 href={details.card_link}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="font-medium text-foreground underline"
                             >
-                                Open payment link
+                                {t.openPaymentLink}
                             </a>
                         </p>
                     )}
-                    {details.cash_accepted && <p>Cash is accepted.</p>}
+                    {details.cash_accepted && <p>{t.cashAccepted}</p>}
                     {details.instructions && (
                         <p className="mt-1">{details.instructions}</p>
                     )}
                 </div>
             ) : (
                 <p className="mt-1 text-muted-foreground">
-                    Please contact us to arrange payment.
+                    {t.contactToArrange}
                 </p>
             )}
         </div>

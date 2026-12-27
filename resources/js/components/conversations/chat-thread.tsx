@@ -3,6 +3,7 @@ import { ArrowLeft, Send } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { useOrganizationTimezone } from '@/hooks/use-organization-timezone';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { formatOrgTime } from '@/lib/datetime';
 import { cn } from '@/lib/utils';
 import type { InertiaLinkProps } from '@inertiajs/react';
@@ -29,6 +30,8 @@ export function ChatThread({
     postUrl: string;
 }) {
     const timezone = useOrganizationTimezone();
+    const { strings } = useAppLanguage();
+    const t = strings.conversations;
     const [body, setBody] = useState('');
     const [sending, setSending] = useState(false);
     const bottomRef = useRef<HTMLDivElement>(null);
@@ -68,7 +71,7 @@ export function ChatThread({
                 <Button variant="ghost" size="icon" asChild>
                     <Link href={backHref}>
                         <ArrowLeft />
-                        <span className="sr-only">Back</span>
+                        <span className="sr-only">{t.back}</span>
                     </Link>
                 </Button>
                 <div className="min-w-0">
@@ -86,7 +89,7 @@ export function ChatThread({
             <div className="flex-1 space-y-3 overflow-y-auto py-4">
                 {messages.length === 0 && (
                     <p className="pt-10 text-center text-sm text-muted-foreground">
-                        No messages yet — say hello!
+                        {t.noMessagesYet}
                     </p>
                 )}
 
@@ -146,7 +149,7 @@ export function ChatThread({
                             submit();
                         }
                     }}
-                    placeholder="Write a message..."
+                    placeholder={t.writeMessage}
                     rows={1}
                     className="flex-1 resize-none rounded-2xl border border-input bg-background px-4 py-3 text-sm focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
                 />
@@ -159,7 +162,7 @@ export function ChatThread({
                     data-test="chat-send-button"
                 >
                     <Send />
-                    <span className="sr-only">Send</span>
+                    <span className="sr-only">{t.send}</span>
                 </Button>
             </div>
         </div>

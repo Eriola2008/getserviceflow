@@ -28,6 +28,7 @@ import {
     type ServiceIconKey,
     UNIVERSAL_CLEANING_CATALOG,
 } from '@/lib/service-catalog';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { index } from '@/routes/client/appointments';
 import { store } from '@/routes/client/appointment-requests';
 import type { PaymentCollectionMethodValue, PaymentTimingValue } from '@/types';
@@ -54,6 +55,8 @@ type Step = (typeof STEPS)[number];
 export default function ClientAppointmentRequestCreate({
     organizationPaymentCollectionMethod,
 }: Props) {
+    const { strings } = useAppLanguage();
+    const t = strings.clientRequestWizard;
     const [stepIndex, setStepIndex] = useState(0);
     const step: Step = STEPS[stepIndex];
     const [catalogQuery, setCatalogQuery] = useState('');
@@ -227,23 +230,23 @@ export default function ClientAppointmentRequestCreate({
     }
 
     const stepLabels: Record<Step, string> = {
-        service: 'What do you need cleaned?',
-        schedule: 'When?',
-        payment: 'How will you pay?',
-        extras: 'Photo, voice note & details',
-        review: 'Review & send',
+        service: t.stepService,
+        schedule: t.stepSchedule,
+        payment: t.stepPayment,
+        extras: t.stepExtras,
+        review: t.stepReview,
     };
 
     return (
         <>
-            <Head title="New service request" />
+            <Head title={t.headTitle} />
 
             <div className="mx-auto max-w-lg space-y-4">
                 <div className="flex items-center justify-between gap-3">
                     {stepIndex > 0 ? (
                         <Button variant="ghost" size="sm" onClick={goBack}>
                             <ArrowLeft className="size-4" />
-                            Back
+                            {t.back}
                         </Button>
                     ) : (
                         <span />
@@ -252,7 +255,7 @@ export default function ClientAppointmentRequestCreate({
                         href={index()}
                         className="text-sm text-muted-foreground underline"
                     >
-                        Cancel
+                        {t.cancel}
                     </Link>
                 </div>
 
@@ -278,7 +281,7 @@ export default function ClientAppointmentRequestCreate({
                                 onChange={(event) =>
                                     setCatalogQuery(event.target.value)
                                 }
-                                placeholder="Search (sofa, carpet, car...)"
+                                placeholder={t.searchPlaceholder}
                                 className="pl-8"
                             />
                         </div>
@@ -286,7 +289,7 @@ export default function ClientAppointmentRequestCreate({
                         {selectedCount > 0 && (
                             <div className="space-y-2 rounded-xl border border-border bg-secondary/30 p-3">
                                 <p className="text-sm font-medium text-foreground">
-                                    Selected ({selectedCount})
+                                    {t.selectedCount} ({selectedCount})
                                 </p>
                                 <ul className="space-y-2">
                                     {Object.entries(selectedByIcon).map(
@@ -346,7 +349,7 @@ export default function ClientAppointmentRequestCreate({
                                         <li className="flex items-center justify-between gap-2">
                                             <span className="text-sm">
                                                 {otherLabel.trim() ||
-                                                    'Other (describe below)'}
+                                                    t.otherDescribeBelow}
                                             </span>
                                             {otherLabel.trim() !== '' && (
                                                 <div className="flex items-center gap-2">
@@ -461,7 +464,7 @@ export default function ClientAppointmentRequestCreate({
                                             );
                                         })()}
                                         <span className="leading-tight font-medium">
-                                            Other, not in the list
+                                            {t.otherNotInList}
                                         </span>
                                     </button>
 
@@ -469,7 +472,7 @@ export default function ClientAppointmentRequestCreate({
                                         <Input
                                             autoFocus
                                             maxLength={150}
-                                            placeholder="Describe what you need cleaned..."
+                                            placeholder={t.describeWhatYouNeed}
                                             value={otherLabel}
                                             onChange={(event) =>
                                                 setOtherLabel(
@@ -484,9 +487,7 @@ export default function ClientAppointmentRequestCreate({
                         </div>
 
                         <p className="text-center text-sm text-muted-foreground">
-                            Pick as many as you need. If the company doesn't
-                            offer something you picked, they'll reply in chat
-                            with a price or decline it.
+                            {t.pickAsManyAsNeeded}
                         </p>
                     </div>
                 )}
@@ -503,11 +504,9 @@ export default function ClientAppointmentRequestCreate({
                         >
                             <Clock className="size-5 text-primary" />
                             <div>
-                                <p className="font-medium">
-                                    As soon as possible
-                                </p>
+                                <p className="font-medium">{t.asap}</p>
                                 <p className="text-sm text-muted-foreground">
-                                    The team picks a time and confirms with you.
+                                    {t.asapDescription}
                                 </p>
                             </div>
                             {asap && (
@@ -522,11 +521,9 @@ export default function ClientAppointmentRequestCreate({
                         >
                             <Calendar className="size-5 text-primary" />
                             <div>
-                                <p className="font-medium">
-                                    Pick a date and time
-                                </p>
+                                <p className="font-medium">{t.pickDateTime}</p>
                                 <p className="text-sm text-muted-foreground">
-                                    Tell us when you'd prefer.
+                                    {t.pickDateTimeDescription}
                                 </p>
                             </div>
                             {!asap && (
@@ -560,7 +557,7 @@ export default function ClientAppointmentRequestCreate({
                         {organizationPaymentCollectionMethod === null && (
                             <div className="space-y-3">
                                 <p className="text-sm font-medium text-muted-foreground">
-                                    Who do you pay?
+                                    {t.whoDoYouPay}
                                 </p>
                                 <button
                                     type="button"
@@ -575,10 +572,10 @@ export default function ClientAppointmentRequestCreate({
                                     <Banknote className="size-5 text-primary" />
                                     <div>
                                         <p className="font-medium">
-                                            Cash to the team member
+                                            {t.cashToTeamMember}
                                         </p>
                                         <p className="text-sm text-muted-foreground">
-                                            Pay on site, once the job is done.
+                                            {t.cashOnSiteDescription}
                                         </p>
                                     </div>
                                     {form.data.payment_collection_method ===
@@ -600,10 +597,10 @@ export default function ClientAppointmentRequestCreate({
                                     <Wallet className="size-5 text-primary" />
                                     <div>
                                         <p className="font-medium">
-                                            Pay the company directly
+                                            {t.payCompanyDirectly}
                                         </p>
                                         <p className="text-sm text-muted-foreground">
-                                            The team will tell you how.
+                                            {t.payCompanyDescription}
                                         </p>
                                     </div>
                                     {form.data.payment_collection_method ===
@@ -621,7 +618,7 @@ export default function ClientAppointmentRequestCreate({
 
                         <div className="space-y-3">
                             <p className="text-sm font-medium text-muted-foreground">
-                                When do you want to pay?
+                                {t.whenDoYouWantToPay}
                             </p>
                             <button
                                 type="button"
@@ -636,12 +633,10 @@ export default function ClientAppointmentRequestCreate({
                                 <Wallet className="size-5 text-primary" />
                                 <div>
                                     <p className="font-medium">
-                                        Pay before the work starts
+                                        {t.payBeforeWork}
                                     </p>
                                     <p className="text-sm text-muted-foreground">
-                                        Once the price is set, pay first and
-                                        send proof. The job is scheduled as soon
-                                        as we confirm your payment.
+                                        {t.payBeforeWorkDescription}
                                     </p>
                                 </div>
                                 {form.data.payment_timing === 'before_work' && (
@@ -662,12 +657,10 @@ export default function ClientAppointmentRequestCreate({
                                 <Banknote className="size-5 text-primary" />
                                 <div>
                                     <p className="font-medium">
-                                        Pay after the work is validated
+                                        {t.payAfterValidation}
                                     </p>
                                     <p className="text-sm text-muted-foreground">
-                                        The job is scheduled right away. Pay
-                                        once the company reviews and validates
-                                        the finished work.
+                                        {t.payAfterValidationDescription}
                                     </p>
                                 </div>
                                 {form.data.payment_timing ===
@@ -684,9 +677,9 @@ export default function ClientAppointmentRequestCreate({
                     <div className="space-y-6">
                         <div className="grid gap-2">
                             <Label>
-                                Voice note{' '}
+                                {t.voiceNote}{' '}
                                 <span className="text-muted-foreground">
-                                    (optional)
+                                    {t.optional}
                                 </span>
                             </Label>
                             <VoiceRecorder
@@ -708,9 +701,12 @@ export default function ClientAppointmentRequestCreate({
 
                         <div className="grid gap-2">
                             <Label htmlFor="photos">
-                                Photos{' '}
+                                {t.photosLabel}{' '}
                                 <span className="text-muted-foreground">
-                                    (optional, up to {MAX_PHOTOS})
+                                    {t.photosOptionalUpTo.replace(
+                                        '{max}',
+                                        String(MAX_PHOTOS),
+                                    )}
                                 </span>
                             </Label>
                             <label
@@ -718,7 +714,7 @@ export default function ClientAppointmentRequestCreate({
                                 className="flex items-center justify-center gap-2 rounded-xl border border-dashed p-4 text-sm text-muted-foreground"
                             >
                                 <Camera className="size-5" />
-                                Add photos
+                                {t.addPhotos}
                             </label>
                             <Input
                                 id="photos"
@@ -759,9 +755,9 @@ export default function ClientAppointmentRequestCreate({
 
                         <div className="grid gap-2">
                             <Label htmlFor="notes">
-                                Anything else to add?{' '}
+                                {t.anythingElseToAdd}{' '}
                                 <span className="text-muted-foreground">
-                                    (optional)
+                                    {t.optional}
                                 </span>
                             </Label>
                             <Textarea
@@ -771,7 +767,7 @@ export default function ClientAppointmentRequestCreate({
                                 onChange={(event) =>
                                     form.setData('notes', event.target.value)
                                 }
-                                placeholder="Anything we should know?"
+                                placeholder={t.anythingWeShouldKnow}
                             />
                             <InputError message={form.errors.notes} />
                         </div>
@@ -784,7 +780,7 @@ export default function ClientAppointmentRequestCreate({
                             <CardContent className="space-y-3 p-4 text-sm">
                                 <div>
                                     <p className="text-muted-foreground">
-                                        Request
+                                        {t.request}
                                     </p>
                                     <ul className="space-y-1">
                                         {buildItemsPayload().map((item, i) => (
@@ -814,11 +810,11 @@ export default function ClientAppointmentRequestCreate({
                                 </div>
                                 <div>
                                     <p className="text-muted-foreground">
-                                        When
+                                        {t.when}
                                     </p>
                                     <p className="font-medium">
                                         {asap || !form.data.requested_start_at
-                                            ? 'As soon as possible'
+                                            ? t.asap
                                             : new Date(
                                                   form.data.requested_start_at,
                                               ).toLocaleString()}
@@ -826,38 +822,38 @@ export default function ClientAppointmentRequestCreate({
                                 </div>
                                 <div>
                                     <p className="text-muted-foreground">
-                                        Payment
+                                        {t.payment}
                                     </p>
                                     <p className="font-medium">
                                         {(form.data.payment_collection_method ||
                                             organizationPaymentCollectionMethod) ===
                                         'cash_to_employee'
-                                            ? 'Cash to the team member'
-                                            : 'Pay the company directly'}
+                                            ? t.cashToTeamMember
+                                            : t.payCompanyDirectly}
                                         {' · '}
                                         {form.data.payment_timing ===
                                         'before_work'
-                                            ? 'before the work starts'
-                                            : 'after validation'}
+                                            ? t.beforeWorkStarts
+                                            : t.afterValidationShort}
                                     </p>
                                 </div>
                                 {(form.data.photos.length > 0 ||
                                     form.data.voice) && (
                                     <div>
                                         <p className="text-muted-foreground">
-                                            Attached
+                                            {t.attached}
                                         </p>
                                         <p className="font-medium">
                                             {[
                                                 form.data.photos.length > 0
-                                                    ? `${form.data.photos.length} photo(s)`
+                                                    ? `${form.data.photos.length} ${t.photoCount}`
                                                     : null,
                                                 form.data.voice
-                                                    ? 'a voice note'
+                                                    ? t.aVoiceNote
                                                     : null,
                                             ]
                                                 .filter(Boolean)
-                                                .join(' and ')}
+                                                .join(` ${t.and} `)}
                                         </p>
                                     </div>
                                 )}
@@ -867,9 +863,7 @@ export default function ClientAppointmentRequestCreate({
                         <InputError message={form.errors.items} />
 
                         <p className="text-center text-sm text-muted-foreground">
-                            Send your request to the team. They'll reply with a
-                            firm price. Nothing is confirmed until you accept
-                            it.
+                            {t.sendRequestNotice}
                         </p>
 
                         <div className="space-y-2">
@@ -881,7 +875,7 @@ export default function ClientAppointmentRequestCreate({
                                 onClick={submit}
                             >
                                 {form.processing && <Spinner />}
-                                Send request
+                                {t.sendRequest}
                             </Button>
                             <Button
                                 type="button"
@@ -890,7 +884,7 @@ export default function ClientAppointmentRequestCreate({
                                 className="h-14 w-full text-base"
                                 asChild
                             >
-                                <Link href={index()}>Cancel</Link>
+                                <Link href={index()}>{t.cancel}</Link>
                             </Button>
                         </div>
                     </div>
@@ -904,7 +898,7 @@ export default function ClientAppointmentRequestCreate({
                         disabled={!canAdvanceFrom(step)}
                         onClick={goNext}
                     >
-                        Continue
+                        {t.continueButton}
                     </Button>
                 )}
             </div>

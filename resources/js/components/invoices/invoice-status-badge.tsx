@@ -1,14 +1,6 @@
 import { Badge } from '@/components/ui/badge';
+import { useAppLanguage } from '@/lib/app-i18n';
 import type { InvoiceStatusValue } from '@/types';
-
-const STATUS_LABELS: Record<InvoiceStatusValue, string> = {
-    draft: 'Draft',
-    issued: 'Issued',
-    sent: 'Sent',
-    payment_pending_verification: 'Payment to verify',
-    paid: 'Paid',
-    cancelled: 'Cancelled',
-};
 
 const STATUS_VARIANTS: Record<
     InvoiceStatusValue,
@@ -29,11 +21,23 @@ export function InvoiceStatusBadge({
     status: InvoiceStatusValue;
     isOverdue?: boolean;
 }) {
+    const { strings } = useAppLanguage();
+    const t = strings.invoiceStatus;
+
+    const statusLabels: Record<InvoiceStatusValue, string> = {
+        draft: t.draft,
+        issued: t.issued,
+        sent: t.sent,
+        payment_pending_verification: t.paymentPendingVerification,
+        paid: t.paid,
+        cancelled: t.cancelled,
+    };
+
     if (isOverdue) {
-        return <Badge variant="destructive">Overdue</Badge>;
+        return <Badge variant="destructive">{t.overdue}</Badge>;
     }
 
     return (
-        <Badge variant={STATUS_VARIANTS[status]}>{STATUS_LABELS[status]}</Badge>
+        <Badge variant={STATUS_VARIANTS[status]}>{statusLabels[status]}</Badge>
     );
 }

@@ -19,7 +19,9 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Spinner } from '@/components/ui/spinner';
+import { translateJourneyStep } from '@/data/app-translations';
 import { useOrganizationTimezone } from '@/hooks/use-organization-timezone';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { formatMoney } from '@/lib/currency';
 import { formatJobCardDateTime } from '@/lib/datetime';
 import {
@@ -80,6 +82,8 @@ export default function ClientAppointmentsIndex({
     paymentDetails,
 }: Props) {
     const timezone = useOrganizationTimezone();
+    const { strings } = useAppLanguage();
+    const t = strings.clientAppointments;
     const [tab, setTab] = useState<'upcoming' | 'past'>('upcoming');
     const [respondingId, setRespondingId] = useState<number | null>(null);
 
@@ -107,17 +111,17 @@ export default function ClientAppointmentsIndex({
 
     return (
         <>
-            <Head title="My Services" />
+            <Head title={t.title} />
 
             <div className="space-y-6">
                 <div className="flex items-center justify-between gap-4">
                     <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-                        My Services
+                        {t.title}
                     </h1>
                     <Button asChild>
                         <Link href={createRequest()}>
                             <Plus />
-                            Request
+                            {t.request}
                         </Link>
                     </Button>
                 </div>
@@ -142,21 +146,22 @@ export default function ClientAppointmentsIndex({
                                             }
                                         >
                                             {request.status === 'pending'
-                                                ? 'Waiting for a response'
-                                                : 'Price offer received'}
+                                                ? t.waitingForResponse
+                                                : t.priceOfferReceived}
                                         </Badge>
                                     </div>
                                     {request.journey_step && (
                                         <p className="text-xs text-muted-foreground">
-                                            {request.journey_step}
+                                            {translateJourneyStep(
+                                                strings,
+                                                request.journey_step,
+                                            )}
                                         </p>
                                     )}
 
                                     {request.status === 'pending' && (
                                         <p className="text-sm text-muted-foreground">
-                                            We'll send you a firm price and a
-                                            time as soon as we review your
-                                            request.
+                                            {t.willSendPrice}
                                         </p>
                                     )}
 
@@ -165,7 +170,7 @@ export default function ClientAppointmentsIndex({
                                         <>
                                             <div className="space-y-1 text-sm text-muted-foreground">
                                                 <p>
-                                                    Price offered:{' '}
+                                                    {t.priceOffered}{' '}
                                                     <span className="font-semibold text-foreground">
                                                         {formatMoney(
                                                             request.final_price ??
@@ -176,7 +181,7 @@ export default function ClientAppointmentsIndex({
                                                 </p>
                                                 {request.offered_start_at && (
                                                     <p>
-                                                        When:{' '}
+                                                        {t.when}{' '}
                                                         {formatJobCardDateTime(
                                                             request.offered_start_at,
                                                             timezone,
@@ -185,7 +190,7 @@ export default function ClientAppointmentsIndex({
                                                 )}
                                                 {request.offered_member && (
                                                     <p>
-                                                        Team member:{' '}
+                                                        {t.teamMember}{' '}
                                                         {request.offered_member}
                                                     </p>
                                                 )}
@@ -198,11 +203,9 @@ export default function ClientAppointmentsIndex({
                                                     {request.invoice_status ===
                                                     'payment_pending_verification' ? (
                                                         <div className="rounded-lg bg-secondary/60 p-3 text-sm text-muted-foreground">
-                                                            We're verifying your
-                                                            payment — we'll
-                                                            confirm and schedule
-                                                            the job as soon as
-                                                            it's approved.
+                                                            {
+                                                                t.verifyingPaymentSchedule
+                                                            }
                                                         </div>
                                                     ) : (
                                                         <>
@@ -210,7 +213,9 @@ export default function ClientAppointmentsIndex({
                                                                 details={
                                                                     paymentDetails
                                                                 }
-                                                                title="Pay now to confirm this job — it's scheduled as soon as we confirm your payment"
+                                                                title={
+                                                                    t.payNowTitle
+                                                                }
                                                             />
                                                             <PaymentProofOneTap
                                                                 details={
@@ -221,7 +226,6 @@ export default function ClientAppointmentsIndex({
                                                                         request.invoice_id,
                                                                     ).url
                                                                 }
-                                                                buttonLabel="I've paid — send proof"
                                                                 onSuccess={() =>
                                                                     router.reload(
                                                                         {
@@ -251,7 +255,7 @@ export default function ClientAppointmentsIndex({
                                                         }
                                                     >
                                                         <X />
-                                                        Decline
+                                                        {t.decline}
                                                     </Button>
                                                 </>
                                             ) : (
@@ -262,7 +266,9 @@ export default function ClientAppointmentsIndex({
                                                             details={
                                                                 paymentDetails
                                                             }
-                                                            title="Your request is accepted — here's how to pay once the job is done"
+                                                            title={
+                                                                t.acceptedPayLaterTitle
+                                                            }
                                                         />
                                                     )}
 
@@ -286,7 +292,7 @@ export default function ClientAppointmentsIndex({
                                                             ) : (
                                                                 <Check />
                                                             )}
-                                                            Accept
+                                                            {t.accept}
                                                         </Button>
                                                         <Button
                                                             size="sm"
@@ -303,7 +309,7 @@ export default function ClientAppointmentsIndex({
                                                             }
                                                         >
                                                             <X />
-                                                            Decline
+                                                            {t.decline}
                                                         </Button>
                                                     </div>
                                                 </>
@@ -326,7 +332,7 @@ export default function ClientAppointmentsIndex({
                                 : 'rounded-lg px-3.5 py-1.5 text-sm text-muted-foreground hover:text-foreground'
                         }
                     >
-                        Upcoming ({upcoming.length})
+                        {t.upcoming} ({upcoming.length})
                     </button>
                     <button
                         type="button"
@@ -337,7 +343,7 @@ export default function ClientAppointmentsIndex({
                                 : 'rounded-lg px-3.5 py-1.5 text-sm text-muted-foreground hover:text-foreground'
                         }
                     >
-                        Past ({past.length})
+                        {t.past} ({past.length})
                     </button>
                 </div>
 
@@ -349,12 +355,12 @@ export default function ClientAppointmentsIndex({
                             </div>
                             <p className="font-bold text-foreground">
                                 {tab === 'upcoming'
-                                    ? 'No upcoming services'
-                                    : 'No past services yet'}
+                                    ? t.noUpcomingServices
+                                    : t.noPastServices}
                             </p>
                             {tab === 'upcoming' && (
                                 <p className="text-sm text-muted-foreground">
-                                    Request a service whenever you need us.
+                                    {t.requestWheneverNeeded}
                                 </p>
                             )}
                         </CardContent>
