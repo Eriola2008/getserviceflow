@@ -1,6 +1,7 @@
 import { Head, router } from '@inertiajs/react';
 import { Clock, LogOut, XCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { logout } from '@/routes/client';
 
 type Props = {
@@ -14,11 +15,13 @@ export default function ClientJoinRequestStatus({
     status,
     requestedAt,
 }: Props) {
+    const { strings } = useAppLanguage();
+    const t = strings.clientJoinRequestStatus;
     const isDeclined = status === 'declined';
 
     return (
         <>
-            <Head title="Your request" />
+            <Head title={t.headTitle} />
 
             <div className="flex flex-col items-center gap-4 text-center">
                 <div
@@ -38,25 +41,24 @@ export default function ClientJoinRequestStatus({
                 {isDeclined ? (
                     <>
                         <h1 className="text-lg font-bold text-foreground">
-                            "{organization.name}" declined your request
+                            "{organization.name}"{t.declinedTitleSuffix}
                         </h1>
                         <p className="text-sm text-muted-foreground">
-                            Contact them directly for details, or log out and
-                            send a request to a different company.
+                            {t.declinedDescription}
                         </p>
                     </>
                 ) : (
                     <>
                         <h1 className="text-lg font-bold text-foreground">
-                            Waiting for acceptance
+                            {t.waitingTitle}
                         </h1>
                         <p className="text-sm text-muted-foreground">
-                            Your request to join "{organization.name}" was sent
+                            {t.waitingDescriptionJoinPrefix}"{organization.name}
+                            "{t.waitingDescriptionSentSuffix}
                             {requestedAt
-                                ? ` on ${new Date(requestedAt).toLocaleDateString()}`
+                                ? `${t.onDatePrefix}${new Date(requestedAt).toLocaleDateString()}`
                                 : ''}
-                            . You'll be notified as soon as they respond — you
-                            can't request services until then.
+                            . {t.waitingDescriptionTail}
                         </p>
                     </>
                 )}
@@ -69,7 +71,9 @@ export default function ClientJoinRequestStatus({
                     onClick={() => router.post(logout().url)}
                 >
                     <LogOut className="size-4" />
-                    {isDeclined ? 'Browse other companies' : 'Log out'}
+                    {isDeclined
+                        ? t.browseOtherCompanies
+                        : strings.common.logOut}
                 </Button>
             </div>
         </>

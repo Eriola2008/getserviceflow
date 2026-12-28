@@ -8,6 +8,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { serviceIcon } from '@/lib/service-catalog';
 import { login } from '@/routes';
 import { store } from '@/routes/client/register';
@@ -33,6 +34,8 @@ export default function ClientGuestLanding({
     organizations,
     search: initialSearch,
 }: Props) {
+    const { strings } = useAppLanguage();
+    const t = strings.clientGuestLanding;
     const [step, setStep] = useState<Step>('account');
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');
@@ -96,7 +99,7 @@ export default function ClientGuestLanding({
 
     return (
         <>
-            <Head title="Client portal" />
+            <Head title={t.headTitle} />
 
             {step === 'account' && (
                 <form
@@ -104,38 +107,37 @@ export default function ClientGuestLanding({
                     className="flex flex-col gap-6"
                 >
                     <p className="text-center text-sm text-muted-foreground">
-                        Create your client account to request services from any
-                        cleaning company on ServiceFlow.
+                        {t.accountStepIntro}
                     </p>
 
                     <div className="grid gap-2">
-                        <Label htmlFor="name">Full name</Label>
+                        <Label htmlFor="name">{t.fullName}</Label>
                         <Input
                             id="name"
                             required
                             autoFocus
                             value={name}
                             onChange={(event) => setName(event.target.value)}
-                            placeholder="Your full name"
+                            placeholder={t.fullNamePlaceholder}
                         />
                         <InputError message={errors.name} />
                     </div>
 
                     <div className="grid gap-2">
-                        <Label htmlFor="email">Email address</Label>
+                        <Label htmlFor="email">{t.emailAddress}</Label>
                         <Input
                             id="email"
                             type="email"
                             required
                             value={email}
                             onChange={(event) => setEmail(event.target.value)}
-                            placeholder="you@example.com"
+                            placeholder={t.emailPlaceholder}
                         />
                         <InputError message={errors.email} />
                     </div>
 
                     <div className="grid gap-2">
-                        <Label htmlFor="password">Password</Label>
+                        <Label htmlFor="password">{t.password}</Label>
                         <PasswordInput
                             id="password"
                             required
@@ -143,14 +145,14 @@ export default function ClientGuestLanding({
                             onChange={(event) =>
                                 setPassword(event.target.value)
                             }
-                            placeholder="Password"
+                            placeholder={t.passwordPlaceholder}
                         />
                         <InputError message={errors.password} />
                     </div>
 
                     <div className="grid gap-2">
                         <Label htmlFor="password_confirmation">
-                            Confirm password
+                            {t.confirmPassword}
                         </Label>
                         <PasswordInput
                             id="password_confirmation"
@@ -159,18 +161,18 @@ export default function ClientGuestLanding({
                             onChange={(event) =>
                                 setPasswordConfirmation(event.target.value)
                             }
-                            placeholder="Confirm password"
+                            placeholder={t.confirmPasswordPlaceholder}
                         />
                     </div>
 
                     <Button type="submit" className="w-full">
-                        Continue
+                        {t.continueButton}
                     </Button>
 
                     <div className="text-center text-sm text-muted-foreground">
-                        Already have an account?{' '}
+                        {t.alreadyHaveAccountPrefix}
                         <Link href={login()} className="underline">
-                            Log in
+                            {t.logIn}
                         </Link>
                     </div>
                 </form>
@@ -179,9 +181,7 @@ export default function ClientGuestLanding({
             {step === 'company' && (
                 <div className="flex flex-col gap-6">
                     <p className="text-center text-sm text-muted-foreground">
-                        Choose the cleaning company you want to work with.
-                        They'll need to accept your request before you can order
-                        a service.
+                        {t.companyStepIntro}
                     </p>
 
                     <div className="relative">
@@ -189,7 +189,7 @@ export default function ClientGuestLanding({
                         <Input
                             value={search}
                             onChange={(event) => runSearch(event.target.value)}
-                            placeholder="Search by name or city"
+                            placeholder={t.searchPlaceholder}
                             className="pl-9"
                         />
                     </div>
@@ -199,7 +199,7 @@ export default function ClientGuestLanding({
                     <div className="flex flex-col gap-3">
                         {organizations.length === 0 && (
                             <p className="py-8 text-center text-sm text-muted-foreground">
-                                No companies found.
+                                {t.noCompaniesFound}
                             </p>
                         )}
 
@@ -285,7 +285,7 @@ export default function ClientGuestLanding({
                             onClick={submit}
                         >
                             {processing && <Spinner />}
-                            Send request
+                            {t.sendRequest}
                         </Button>
                         <Button
                             type="button"
@@ -293,7 +293,7 @@ export default function ClientGuestLanding({
                             className="w-full"
                             onClick={() => setStep('account')}
                         >
-                            Back
+                            {strings.common.back}
                         </Button>
                     </div>
                 </div>

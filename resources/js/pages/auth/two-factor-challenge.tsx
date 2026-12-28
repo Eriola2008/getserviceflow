@@ -10,9 +10,12 @@ import {
     InputOTPSlot,
 } from '@/components/ui/input-otp';
 import { OTP_MAX_LENGTH } from '@/hooks/use-two-factor-auth';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { store } from '@/routes/two-factor/login';
 
 export default function TwoFactorChallenge() {
+    const { strings } = useAppLanguage();
+    const t = strings.authTwoFactorChallenge;
     const [showRecoveryInput, setShowRecoveryInput] = useState<boolean>(false);
     const [code, setCode] = useState<string>('');
 
@@ -23,20 +26,18 @@ export default function TwoFactorChallenge() {
     }>(() => {
         if (showRecoveryInput) {
             return {
-                title: 'Recovery code',
-                description:
-                    'Please confirm access to your account by entering one of your emergency recovery codes.',
-                toggleText: 'use an authentication code',
+                title: t.recoveryCodeTitle,
+                description: t.recoveryCodeDescription,
+                toggleText: t.useAuthCodeToggle,
             };
         }
 
         return {
-            title: 'Authentication code',
-            description:
-                'Enter the authentication code provided by your authenticator app.',
-            toggleText: 'use a recovery code',
+            title: t.authCodeTitle,
+            description: t.authCodeDescription,
+            toggleText: t.useRecoveryCodeToggle,
         };
-    }, [showRecoveryInput]);
+    }, [showRecoveryInput, t]);
 
     setLayoutProps({
         title: authConfigContent.title,
@@ -51,7 +52,7 @@ export default function TwoFactorChallenge() {
 
     return (
         <>
-            <Head title="Two-factor authentication" />
+            <Head title={t.headTitle} />
 
             <div className="space-y-6">
                 <Form
@@ -67,7 +68,7 @@ export default function TwoFactorChallenge() {
                                     <Input
                                         name="recovery_code"
                                         type="text"
-                                        placeholder="Enter the recovery code"
+                                        placeholder={t.recoveryCodePlaceholder}
                                         autoFocus={showRecoveryInput}
                                         required
                                     />
@@ -109,11 +110,11 @@ export default function TwoFactorChallenge() {
                                 className="w-full"
                                 disabled={processing}
                             >
-                                Continue
+                                {t.continueButton}
                             </Button>
 
                             <div className="text-center text-sm text-muted-foreground">
-                                <span>or you can </span>
+                                <span>{t.orYouCanPrefix}</span>
                                 <button
                                     type="button"
                                     className="cursor-pointer text-foreground underline decoration-neutral-300 underline-offset-4 transition-colors duration-300 ease-out hover:decoration-current! dark:decoration-neutral-500"

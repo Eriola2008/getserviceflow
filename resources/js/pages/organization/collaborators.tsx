@@ -26,6 +26,7 @@ import {
 } from '@/components/ui/table';
 import { useInitials } from '@/hooks/use-initials';
 import { useOrganizationTimezone } from '@/hooks/use-organization-timezone';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { formatOrgDate } from '@/lib/datetime';
 import { formatPlanUsage } from '@/lib/plan-limits';
 import { collaborators, edit } from '@/routes/organization';
@@ -70,6 +71,8 @@ export default function Collaborators({
 }: Props) {
     const timezone = useOrganizationTimezone();
     const { organization } = usePage().props;
+    const { strings } = useAppLanguage();
+    const t = strings.organizationCollaborators;
     const pendingInvitations = invitations.filter(
         (invitation) => invitation.status === 'pending',
     );
@@ -79,16 +82,16 @@ export default function Collaborators({
 
     return (
         <>
-            <Head title="Team members" />
+            <Head title={t.headTitle} />
 
             <div className="space-y-8">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                     <div>
                         <Heading
-                            title="Team members"
+                            title={t.headTitle}
                             description={
                                 organization
-                                    ? `Members and invitations for ${organization.name}`
+                                    ? `${t.membersAndInvitationsForPrefix}${organization.name}`
                                     : undefined
                             }
                         />
@@ -99,7 +102,8 @@ export default function Collaborators({
                             {formatPlanUsage(
                                 employeesUsed,
                                 employeeLimit,
-                                'employees used on your current plan',
+                                strings.dashboard.employeesUsed,
+                                strings.organizationChoosePlan.unlimited,
                             )}
                         </p>
                     </div>
@@ -108,17 +112,19 @@ export default function Collaborators({
 
                 <Card>
                     <CardHeader>
-                        <CardTitle>Members</CardTitle>
+                        <CardTitle>{t.membersTitle}</CardTitle>
                         <CardDescription>
-                            {members.length} member
-                            {members.length === 1 ? '' : 's'} in this
-                            organization
+                            {members.length}{' '}
+                            {members.length === 1
+                                ? t.memberCountSingular
+                                : t.memberCountPlural}{' '}
+                            {t.inThisOrganization}
                         </CardDescription>
                     </CardHeader>
                     <CardContent className="px-0">
                         {members.length === 0 && (
                             <p className="h-24 content-center text-center text-muted-foreground">
-                                No members yet.
+                                {t.noMembersYet}
                             </p>
                         )}
 
@@ -127,13 +133,13 @@ export default function Collaborators({
                                 <TableHeader>
                                     <TableRow>
                                         <TableHead className="pl-6">
-                                            Name
+                                            {t.colName}
                                         </TableHead>
-                                        <TableHead>Status</TableHead>
-                                        <TableHead>Job title</TableHead>
-                                        <TableHead>Added on</TableHead>
+                                        <TableHead>{t.colStatus}</TableHead>
+                                        <TableHead>{t.colJobTitle}</TableHead>
+                                        <TableHead>{t.colAddedOn}</TableHead>
                                         <TableHead className="pr-6 text-right">
-                                            Role / Actions
+                                            {t.colRoleActions}
                                         </TableHead>
                                     </TableRow>
                                 </TableHeader>
@@ -194,13 +200,13 @@ export default function Collaborators({
                                     <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
                                         <div>
                                             <p className="text-muted-foreground">
-                                                Job title
+                                                {t.colJobTitle}
                                             </p>
                                             <p>{member.job_title ?? '—'}</p>
                                         </div>
                                         <div>
                                             <p className="text-muted-foreground">
-                                                Added on
+                                                {t.colAddedOn}
                                             </p>
                                             <p>
                                                 {formatJoinedAt(
@@ -225,17 +231,19 @@ export default function Collaborators({
 
                 <Card>
                     <CardHeader>
-                        <CardTitle>Pending invitations</CardTitle>
+                        <CardTitle>{t.pendingInvitationsTitle}</CardTitle>
                         <CardDescription>
-                            {pendingInvitations.length} invitation
-                            {pendingInvitations.length === 1 ? '' : 's'} not yet
-                            accepted
+                            {pendingInvitations.length}{' '}
+                            {pendingInvitations.length === 1
+                                ? t.invitationCountSingular
+                                : t.invitationCountPlural}{' '}
+                            {t.notYetAccepted}
                         </CardDescription>
                     </CardHeader>
                     <CardContent className="px-0">
                         {pendingInvitations.length === 0 && (
                             <p className="h-24 content-center text-center text-muted-foreground">
-                                No pending invitations.
+                                {t.noPendingInvitations}
                             </p>
                         )}
 
@@ -244,13 +252,13 @@ export default function Collaborators({
                                 <TableHeader>
                                     <TableRow>
                                         <TableHead className="pl-6">
-                                            Email
+                                            {t.colEmail}
                                         </TableHead>
-                                        <TableHead>Role</TableHead>
-                                        <TableHead>Status</TableHead>
-                                        <TableHead>Expires on</TableHead>
+                                        <TableHead>{t.colRole}</TableHead>
+                                        <TableHead>{t.colStatus}</TableHead>
+                                        <TableHead>{t.colExpiresOn}</TableHead>
                                         <TableHead className="pr-6 text-right">
-                                            Actions
+                                            {t.colActions}
                                         </TableHead>
                                     </TableRow>
                                 </TableHeader>
@@ -305,13 +313,13 @@ export default function Collaborators({
                                     <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
                                         <div>
                                             <p className="text-muted-foreground">
-                                                Role
+                                                {t.colRole}
                                             </p>
                                             <RoleBadge role={invitation.role} />
                                         </div>
                                         <div>
                                             <p className="text-muted-foreground">
-                                                Expires on
+                                                {t.colExpiresOn}
                                             </p>
                                             <p>
                                                 {formatOrgDate(
@@ -336,7 +344,7 @@ export default function Collaborators({
                 {pastInvitations.length > 0 && (
                     <Card>
                         <CardHeader>
-                            <CardTitle>Invitation history</CardTitle>
+                            <CardTitle>{t.invitationHistoryTitle}</CardTitle>
                         </CardHeader>
                         <CardContent className="px-0">
                             <div className="hidden xl:block">
@@ -344,11 +352,11 @@ export default function Collaborators({
                                     <TableHeader>
                                         <TableRow>
                                             <TableHead className="pl-6">
-                                                Email
+                                                {t.colEmail}
                                             </TableHead>
-                                            <TableHead>Role</TableHead>
+                                            <TableHead>{t.colRole}</TableHead>
                                             <TableHead className="pr-6">
-                                                Status
+                                                {t.colStatus}
                                             </TableHead>
                                         </TableRow>
                                     </TableHeader>
@@ -392,7 +400,7 @@ export default function Collaborators({
                                         </div>
                                         <div className="mt-3 text-sm">
                                             <p className="text-muted-foreground">
-                                                Role
+                                                {t.colRole}
                                             </p>
                                             <RoleBadge role={invitation.role} />
                                         </div>

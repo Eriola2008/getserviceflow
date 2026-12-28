@@ -4,6 +4,7 @@ import Heading from '@/components/heading';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { useCurrentUrl } from '@/hooks/use-current-url';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { cn, toUrl } from '@/lib/utils';
 import { edit as editAppearance } from '@/routes/appearance';
 import { edit } from '@/routes/profile';
@@ -11,27 +12,29 @@ import { edit as editSecurity } from '@/routes/security';
 import { edit as editMailTest } from '@/routes/settings/mail-test';
 import type { NavItem } from '@/types';
 
-const baseSidebarNavItems: NavItem[] = [
-    {
-        title: 'Profile',
-        href: edit(),
-        icon: null,
-    },
-    {
-        title: 'Security',
-        href: editSecurity(),
-        icon: null,
-    },
-    {
-        title: 'Appearance',
-        href: editAppearance(),
-        icon: null,
-    },
-];
-
 export default function SettingsLayout({ children }: PropsWithChildren) {
     const { isCurrentOrParentUrl } = useCurrentUrl();
     const { organization } = usePage().props;
+    const { strings } = useAppLanguage();
+    const t = strings.settingsLayout;
+
+    const baseSidebarNavItems: NavItem[] = [
+        {
+            title: strings.breadcrumbLabels.Profile,
+            href: edit(),
+            icon: null,
+        },
+        {
+            title: strings.breadcrumbLabels.Security,
+            href: editSecurity(),
+            icon: null,
+        },
+        {
+            title: strings.breadcrumbLabels.Appearance,
+            href: editAppearance(),
+            icon: null,
+        },
+    ];
 
     // Même restriction que `MailTestController` (`Gate::allows('manage-organization')`, owner
     // uniquement) — jamais affiché à un rôle qui recevrait un 403 en le suivant.
@@ -39,22 +42,23 @@ export default function SettingsLayout({ children }: PropsWithChildren) {
         organization?.role === 'owner'
             ? [
                   ...baseSidebarNavItems,
-                  { title: 'Email test', href: editMailTest(), icon: null },
+                  {
+                      title: strings.breadcrumbLabels['Email test'],
+                      href: editMailTest(),
+                      icon: null,
+                  },
               ]
             : baseSidebarNavItems;
 
     return (
         <div>
-            <Heading
-                title="Settings"
-                description="Manage your profile and account settings"
-            />
+            <Heading title={t.heading} description={t.description} />
 
             <div className="flex flex-col lg:flex-row lg:space-x-12">
                 <aside className="w-full max-w-xl lg:w-48">
                     <nav
                         className="flex flex-col space-y-1 space-x-0"
-                        aria-label="Settings"
+                        aria-label={t.heading}
                     >
                         {sidebarNavItems.map((item, index) => (
                             <Button

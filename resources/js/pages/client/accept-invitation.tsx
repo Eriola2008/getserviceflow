@@ -7,6 +7,7 @@ import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import InputError from '@/components/input-error';
 import PasswordInput from '@/components/password-input';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { login as clientLogin } from '@/routes/client';
 
 type Props = {
@@ -20,25 +21,22 @@ export default function AcceptCustomerInvitation({
     valid,
     customerName,
 }: Props) {
+    const { strings } = useAppLanguage();
+    const t = strings.clientAcceptInvitation;
+
     if (!valid) {
         return (
             <>
-                <Head title="Invalid invitation" />
+                <Head title={t.invalidHeadTitle} />
 
                 <Alert variant="destructive">
                     <AlertTriangle />
-                    <AlertTitle>
-                        This invitation link is no longer valid
-                    </AlertTitle>
-                    <AlertDescription>
-                        It may have already been used or expired. Ask the
-                        company that invited you to resend the invitation from
-                        your customer record.
-                    </AlertDescription>
+                    <AlertTitle>{t.invalidTitle}</AlertTitle>
+                    <AlertDescription>{t.invalidDescription}</AlertDescription>
                 </Alert>
 
                 <Button variant="outline" asChild className="mt-6 w-full">
-                    <Link href={clientLogin()}>Back to client sign in</Link>
+                    <Link href={clientLogin()}>{t.backToSignIn}</Link>
                 </Button>
             </>
         );
@@ -46,15 +44,15 @@ export default function AcceptCustomerInvitation({
 
     return (
         <>
-            <Head title="Set up your client portal access" />
+            <Head title={t.setupHeadTitle} />
 
             {customerName && (
                 <div className="mb-2 text-center text-sm text-muted-foreground">
-                    Welcome,{' '}
+                    {t.welcomePrefix}
                     <span className="font-medium text-foreground">
                         {customerName}
                     </span>
-                    . Choose a password to finish setting up your account.
+                    {t.welcomeSuffix}
                 </div>
             )}
 
@@ -68,28 +66,28 @@ export default function AcceptCustomerInvitation({
                         <InputError message={errors.token} />
 
                         <div className="grid gap-2">
-                            <Label htmlFor="password">Password</Label>
+                            <Label htmlFor="password">{t.password}</Label>
                             <PasswordInput
                                 id="password"
                                 name="password"
                                 required
                                 autoFocus
                                 autoComplete="new-password"
-                                placeholder="At least 8 characters"
+                                placeholder={t.passwordPlaceholder}
                             />
                             <InputError message={errors.password} />
                         </div>
 
                         <div className="grid gap-2">
                             <Label htmlFor="password_confirmation">
-                                Confirm password
+                                {t.confirmPassword}
                             </Label>
                             <PasswordInput
                                 id="password_confirmation"
                                 name="password_confirmation"
                                 required
                                 autoComplete="new-password"
-                                placeholder="Repeat your password"
+                                placeholder={t.confirmPasswordPlaceholder}
                             />
                             <InputError
                                 message={errors.password_confirmation}
@@ -103,7 +101,7 @@ export default function AcceptCustomerInvitation({
                             data-test="accept-customer-invitation-button"
                         >
                             {processing && <Spinner />}
-                            Activate my account
+                            {t.activateButton}
                         </Button>
                     </>
                 )}

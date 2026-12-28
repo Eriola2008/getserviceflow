@@ -220,8 +220,8 @@ function WelcomeBanner({ welcome }: { welcome: WelcomeData }) {
                         <div className="mt-5 max-w-sm">
                             <div className="flex items-center justify-between text-sm">
                                 <span className="font-medium">
-                                    Plan {welcome.plan_label.toUpperCase()} —{' '}
-                                    {used}
+                                    {t.planLabelPrefix}{' '}
+                                    {welcome.plan_label.toUpperCase()} — {used}
                                     {limit !== null ? ` / ${limit}` : ''}{' '}
                                     {t.jobsUsed}
                                 </span>
@@ -251,6 +251,8 @@ function WelcomeBanner({ welcome }: { welcome: WelcomeData }) {
                                         welcome.employees_used,
                                         welcome.employees_limit,
                                         t.employeesUsed,
+                                        strings.organizationChoosePlan
+                                            .unlimited,
                                     )}
                                 </p>
                             )}

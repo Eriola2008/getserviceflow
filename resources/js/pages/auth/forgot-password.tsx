@@ -6,13 +6,17 @@ import TextLink from '@/components/text-link';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { login } from '@/routes';
 import { email } from '@/routes/password';
 
 export default function ForgotPassword({ status }: { status?: string }) {
+    const { strings } = useAppLanguage();
+    const t = strings.authForgotPassword;
+
     return (
         <>
-            <Head title="Forgot password" />
+            <Head title={t.headTitle} />
 
             {status && (
                 <div className="mb-4 text-center text-sm font-medium text-success">
@@ -25,14 +29,14 @@ export default function ForgotPassword({ status }: { status?: string }) {
                     {({ processing, errors }) => (
                         <>
                             <div className="grid gap-2">
-                                <Label htmlFor="email">Email address</Label>
+                                <Label htmlFor="email">{t.emailAddress}</Label>
                                 <Input
                                     id="email"
                                     type="email"
                                     name="email"
                                     autoComplete="off"
                                     autoFocus
-                                    placeholder="you@example.com"
+                                    placeholder={t.emailPlaceholder}
                                 />
 
                                 <InputError message={errors.email} />
@@ -47,7 +51,7 @@ export default function ForgotPassword({ status }: { status?: string }) {
                                     {processing && (
                                         <LoaderCircle className="h-4 w-4 animate-spin" />
                                     )}
-                                    Send reset link
+                                    {t.sendResetLink}
                                 </Button>
                             </div>
                         </>
@@ -55,8 +59,8 @@ export default function ForgotPassword({ status }: { status?: string }) {
                 </Form>
 
                 <div className="space-x-1 text-center text-sm text-muted-foreground">
-                    <span>Or return to</span>
-                    <TextLink href={login()}>sign in</TextLink>
+                    <span>{t.orReturnTo}</span>
+                    <TextLink href={login()}>{t.signIn}</TextLink>
                 </div>
             </div>
         </>

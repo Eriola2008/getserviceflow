@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { formatJobCardDateTime } from '@/lib/datetime';
 import { useOrganizationTimezone } from '@/hooks/use-organization-timezone';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { read, readAll } from '@/routes/notifications';
 
 type NotificationItem = {
@@ -28,6 +29,8 @@ type Props = {
  */
 export default function NotificationsIndex({ notifications }: Props) {
     const timezone = useOrganizationTimezone();
+    const { strings } = useAppLanguage();
+    const t = strings.notificationsIndex;
 
     usePoll(15000, { only: ['notifications'] });
 
@@ -49,13 +52,13 @@ export default function NotificationsIndex({ notifications }: Props) {
 
     return (
         <>
-            <Head title="Notifications" />
+            <Head title={strings.ownerNav.notifications} />
 
             <div className="space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                     <Heading
-                        title="Notifications"
-                        description="Every alert, in one place"
+                        title={strings.ownerNav.notifications}
+                        description={t.description}
                     />
                     {unreadCount > 0 && (
                         <Button
@@ -63,7 +66,7 @@ export default function NotificationsIndex({ notifications }: Props) {
                             size="sm"
                             onClick={handleMarkAllAsRead}
                         >
-                            Mark all as read
+                            {t.markAllAsRead}
                         </Button>
                     )}
                 </div>
@@ -73,7 +76,9 @@ export default function NotificationsIndex({ notifications }: Props) {
                         {notifications.length === 0 ? (
                             <div className="flex flex-col items-center gap-2 py-12 text-center text-muted-foreground">
                                 <Bell className="size-8" />
-                                <p className="text-sm">No notifications yet.</p>
+                                <p className="text-sm">
+                                    {t.noNotificationsYet}
+                                </p>
                             </div>
                         ) : (
                             <ul className="divide-y">

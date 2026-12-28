@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { edit as editMailTest } from '@/routes/settings/mail-test';
 
 type Props = {
@@ -23,23 +24,25 @@ export default function MailTest({
     defaultTestEmail,
 }: Props) {
     const isLogMailer = mailer === 'log';
+    const { strings } = useAppLanguage();
+    const t = strings.settingsMailTest;
 
     return (
         <>
-            <Head title="Email test" />
+            <Head title={t.title} />
 
-            <h1 className="sr-only">Email test</h1>
+            <h1 className="sr-only">{t.title}</h1>
 
             <div className="space-y-6">
                 <Heading
                     variant="small"
-                    title="Email test"
-                    description="Send a real test email to confirm outgoing mail actually works"
+                    title={t.title}
+                    description={t.description}
                 />
 
                 <div className="flex flex-wrap items-center gap-2 text-sm">
                     <span className="text-muted-foreground">
-                        Active mailer:
+                        {t.activeMailer}
                     </span>
                     <Badge
                         variant={isLogMailer ? 'destructive' : 'success'}
@@ -48,19 +51,19 @@ export default function MailTest({
                         {mailer}
                         {host ? ` (${host})` : ''}
                     </Badge>
-                    <span className="text-muted-foreground">From:</span>
+                    <span className="text-muted-foreground">{t.from}</span>
                     <Badge variant="outline">{fromAddress}</Badge>
                 </div>
 
                 {isLogMailer && (
                     <p className="rounded-md border border-dashed border-destructive/30 bg-destructive/5 p-3 text-sm text-muted-foreground">
-                        The <code>log</code> mailer only writes emails to the
-                        server log — nothing is ever actually sent. Set{' '}
-                        <code>MAIL_MAILER=smtp</code> in your production{' '}
-                        <code>.env</code> with a real provider (Brevo, Resend,
-                        Gmail...) before relying on password resets,
-                        invitations, job confirmations or invoice emails
-                        reaching anyone.
+                        {t.logMailerWarningPrefix}
+                        <code>log</code>
+                        {t.logMailerWarningMiddle}
+                        <code>MAIL_MAILER=smtp</code>
+                        {t.logMailerWarningMiddle2}
+                        <code>.env</code>
+                        {t.logMailerWarningSuffix}
                     </p>
                 )}
 
@@ -73,7 +76,7 @@ export default function MailTest({
                         <>
                             <div className="grid max-w-sm gap-2">
                                 <Label htmlFor="email">
-                                    Send test email to
+                                    {t.sendTestEmailTo}
                                 </Label>
                                 <Input
                                     id="email"
@@ -94,18 +97,14 @@ export default function MailTest({
                                     data-test="send-test-email-button"
                                 >
                                     {processing && <Spinner />}
-                                    Send test email
+                                    {t.sendTestEmail}
                                 </Button>
                             </div>
                         </>
                     )}
                 </Form>
 
-                <p className="text-sm text-muted-foreground">
-                    A successful result here only means the mailer accepted the
-                    message for delivery — always check the destination inbox
-                    (and its spam folder) to confirm it really arrived.
-                </p>
+                <p className="text-sm text-muted-foreground">{t.successNote}</p>
             </div>
         </>
     );

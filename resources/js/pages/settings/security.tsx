@@ -6,6 +6,7 @@ import InputError from '@/components/input-error';
 import PasswordInput from '@/components/password-input';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { edit } from '@/routes/security';
 import type { Props as ManagePasskeysProps } from '@/components/manage-passkeys';
 import ManagePasskeys from '@/components/manage-passkeys';
@@ -21,18 +22,20 @@ type Props = {
 export default function Security(props: Props) {
     const passwordInput = useRef<HTMLInputElement>(null);
     const currentPasswordInput = useRef<HTMLInputElement>(null);
+    const { strings } = useAppLanguage();
+    const t = strings.settingsSecurity;
 
     return (
         <>
-            <Head title="Security" />
+            <Head title={t.title} />
 
-            <h1 className="sr-only">Security settings</h1>
+            <h1 className="sr-only">{t.title}</h1>
 
             <div className="space-y-6">
                 <Heading
                     variant="small"
-                    title="Update password"
-                    description="Use a long, random password to keep your account secure"
+                    title={t.updatePasswordTitle}
+                    description={t.updatePasswordDescription}
                 />
 
                 <Form
@@ -61,7 +64,7 @@ export default function Security(props: Props) {
                         <>
                             <div className="grid gap-2">
                                 <Label htmlFor="current_password">
-                                    Current password
+                                    {t.currentPassword}
                                 </Label>
 
                                 <PasswordInput
@@ -70,14 +73,16 @@ export default function Security(props: Props) {
                                     name="current_password"
                                     className="mt-1 block w-full"
                                     autoComplete="current-password"
-                                    placeholder="Current password"
+                                    placeholder={t.currentPassword}
                                 />
 
                                 <InputError message={errors.current_password} />
                             </div>
 
                             <div className="grid gap-2">
-                                <Label htmlFor="password">New password</Label>
+                                <Label htmlFor="password">
+                                    {t.newPassword}
+                                </Label>
 
                                 <PasswordInput
                                     id="password"
@@ -85,7 +90,7 @@ export default function Security(props: Props) {
                                     name="password"
                                     className="mt-1 block w-full"
                                     autoComplete="new-password"
-                                    placeholder="New password"
+                                    placeholder={t.newPassword}
                                     passwordrules={props.passwordRules}
                                 />
 
@@ -94,7 +99,7 @@ export default function Security(props: Props) {
 
                             <div className="grid gap-2">
                                 <Label htmlFor="password_confirmation">
-                                    Confirm password
+                                    {t.confirmPassword}
                                 </Label>
 
                                 <PasswordInput
@@ -102,7 +107,7 @@ export default function Security(props: Props) {
                                     name="password_confirmation"
                                     className="mt-1 block w-full"
                                     autoComplete="new-password"
-                                    placeholder="Confirm password"
+                                    placeholder={t.confirmPassword}
                                     passwordrules={props.passwordRules}
                                 />
 
@@ -116,7 +121,7 @@ export default function Security(props: Props) {
                                     disabled={processing}
                                     data-test="update-password-button"
                                 >
-                                    Save
+                                    {t.save}
                                 </Button>
                             </div>
                         </>

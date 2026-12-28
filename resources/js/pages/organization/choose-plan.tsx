@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Spinner } from '@/components/ui/spinner';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { cn } from '@/lib/utils';
 import type { SubscriptionPlanId } from '@/types/billing';
 
@@ -23,27 +24,27 @@ export default function ChoosePlan({
     const [selectedPlan, setSelectedPlan] = useState<SubscriptionPlanId | null>(
         null,
     );
+    const { strings } = useAppLanguage();
+    const t = strings.organizationChoosePlan;
 
     return (
         <>
-            <Head title="Choose your plan" />
+            <Head title={t.headTitle} />
 
             <div className="flex flex-col gap-6">
                 {eligibleForTrial ? (
                     <p className="flex items-start gap-2 rounded-md border border-dashed border-info/30 bg-info/5 p-3 text-sm text-muted-foreground">
                         <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-info" />
-                        "{pendingOrganizationName}" gets a{' '}
-                        {subscriptionTrialDays}-day free trial on the plan you
-                        pick below — no card required. You'll only be charged
-                        for this plan once the trial ends.
+                        {t.trialNoticePrefix}
+                        {pendingOrganizationName}
+                        {t.trialNoticeMiddle}
+                        {subscriptionTrialDays}
+                        {t.trialNoticeSuffix}
                     </p>
                 ) : (
                     <p className="flex items-start gap-2 rounded-md border border-dashed border-destructive/30 bg-destructive/5 p-3 text-sm text-muted-foreground">
                         <TriangleAlert className="mt-0.5 size-4 shrink-0 text-destructive" />
-                        You've already used your free trial on a previous
-                        organization, so this one won't get a second one. Pick a
-                        plan below — you'll be asked to pay for it on the
-                        Billing page before you can start creating jobs.
+                        {t.noTrialNotice}
                     </p>
                 )}
 
@@ -92,7 +93,7 @@ export default function ChoosePlan({
                                                     variant="success"
                                                     className="absolute -top-3 left-1/2 -translate-x-1/2 shadow-sm"
                                                 >
-                                                    Most popular
+                                                    {t.mostPopular}
                                                 </Badge>
                                             )}
 
@@ -112,18 +113,18 @@ export default function ChoosePlan({
                                                         {plan.monthly_price_usd}
                                                     </span>
                                                     <span className="text-sm text-muted-foreground">
-                                                        / month
+                                                        {t.perMonth}
                                                     </span>
                                                 </div>
                                                 <p className="text-sm text-muted-foreground">
                                                     {plan.employee_limit ??
-                                                        'Unlimited'}{' '}
-                                                    team members
+                                                        t.unlimited}
+                                                    {t.teamMembersSuffix}
                                                 </p>
                                                 <p className="text-sm text-muted-foreground">
                                                     {plan.appointments_per_month_limit ??
-                                                        'Unlimited'}{' '}
-                                                    jobs / month
+                                                        t.unlimited}
+                                                    {t.jobsPerMonthSuffix}
                                                 </p>
                                             </CardContent>
                                         </Card>
@@ -141,8 +142,8 @@ export default function ChoosePlan({
                             >
                                 {processing && <Spinner />}
                                 {eligibleForTrial
-                                    ? `Start my ${subscriptionTrialDays}-day free trial`
-                                    : 'Continue'}
+                                    ? `${t.startTrialPrefix}${subscriptionTrialDays}${t.startTrialSuffix}`
+                                    : t.continueLabel}
                             </Button>
                         </>
                     )}

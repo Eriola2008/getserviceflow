@@ -9,6 +9,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { register } from '@/routes';
 import { store as storeOrgLogin } from '@/routes/login';
 import { store as storeClientLogin } from '@/routes/client/login';
@@ -27,9 +28,6 @@ type Props = {
 const CREDENTIALS_MISMATCH_MESSAGE =
     'These credentials do not match our records.';
 
-const TOO_MANY_ATTEMPTS_MESSAGE =
-    'Too many login attempts. Please wait a minute and try again.';
-
 /**
  * Lien de connexion unique (retour terrain, 2026-12-26) : un seul "/login" pour owner/manager/
  * employé ET client — jamais un lien séparé à retenir ou à communiquer. On essaie toujours
@@ -45,6 +43,8 @@ export default function Login({ status, canResetPassword }: Props) {
     const [remember, setRemember] = useState(false);
     const [processing, setProcessing] = useState(false);
     const [errors, setErrors] = useState<Errors>({});
+    const { strings } = useAppLanguage();
+    const t = strings.authLogin;
 
     // Retour terrain (2026-12-26) : un 429 brut (limiteur `throttle`, avant même que la requête
     // n'atteigne `HandleInertiaRequests`) n'a pas l'en-tête `x-inertia` — Inertia n'appelle alors
@@ -56,8 +56,8 @@ export default function Login({ status, canResetPassword }: Props) {
     const handleHttpException = (response: HttpExceptionResponse): boolean => {
         setErrors(
             response.status === 429
-                ? { email: TOO_MANY_ATTEMPTS_MESSAGE }
-                : { email: 'Something went wrong. Please try again.' },
+                ? { email: t.tooManyAttempts }
+                : { email: t.genericError },
         );
 
         return false;
@@ -113,18 +113,18 @@ export default function Login({ status, canResetPassword }: Props) {
 
     return (
         <>
-            <Head title="Sign in" />
+            <Head title={t.headTitle} />
 
             <PasskeyVerify
-                label="Sign in with a passkey"
-                loadingLabel="Authenticating..."
-                separator="Or continue with email"
+                label={strings.passkeyVerify.signInWithPasskey}
+                loadingLabel={strings.passkeyVerify.authenticating}
+                separator={strings.passkeyVerify.orContinueWithEmail}
             />
 
             <form onSubmit={submit} className="flex flex-col gap-6">
                 <div className="grid gap-6">
                     <div className="grid gap-2">
-                        <Label htmlFor="email">Email address</Label>
+                        <Label htmlFor="email">{t.emailAddress}</Label>
                         <Input
                             id="email"
                             type="email"
@@ -132,7 +132,7 @@ export default function Login({ status, canResetPassword }: Props) {
                             autoFocus
                             tabIndex={1}
                             autoComplete="email"
-                            placeholder="you@example.com"
+                            placeholder={t.emailPlaceholder}
                             value={email}
                             onChange={(event) => setEmail(event.target.value)}
                         />
@@ -141,14 +141,14 @@ export default function Login({ status, canResetPassword }: Props) {
 
                     <div className="grid gap-2">
                         <div className="flex items-center">
-                            <Label htmlFor="password">Password</Label>
+                            <Label htmlFor="password">{t.password}</Label>
                             {canResetPassword && (
                                 <TextLink
                                     href={request()}
                                     className="ml-auto text-sm"
                                     tabIndex={5}
                                 >
-                                    Forgot password?
+                                    {t.forgotPassword}
                                 </TextLink>
                             )}
                         </div>
@@ -157,7 +157,7 @@ export default function Login({ status, canResetPassword }: Props) {
                             required
                             tabIndex={2}
                             autoComplete="current-password"
-                            placeholder="Password"
+                            placeholder={t.passwordPlaceholder}
                             value={password}
                             onChange={(event) =>
                                 setPassword(event.target.value)
@@ -175,7 +175,7 @@ export default function Login({ status, canResetPassword }: Props) {
                                 setRemember(checked === true)
                             }
                         />
-                        <Label htmlFor="remember">Remember me</Label>
+                        <Label htmlFor="remember">{t.rememberMe}</Label>
                     </div>
 
                     <Button
@@ -186,14 +186,14 @@ export default function Login({ status, canResetPassword }: Props) {
                         data-test="login-button"
                     >
                         {processing && <Spinner />}
-                        Sign in
+                        {t.signIn}
                     </Button>
                 </div>
 
                 <div className="text-center text-sm text-muted-foreground">
-                    Don't have an account?{' '}
+                    {t.noAccountPrefix}
                     <TextLink href={register()} tabIndex={5}>
-                        Create an account
+                        {t.createAnAccount}
                     </TextLink>
                 </div>
             </form>

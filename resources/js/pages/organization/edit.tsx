@@ -24,12 +24,6 @@ type Props = {
 
 const FALLBACK_TIMEZONES = listIanaTimezones();
 
-const STATUS_LABELS: Record<Organization['status'], string> = {
-    active: 'Active',
-    suspended: 'Suspended',
-    archived: 'Archived',
-};
-
 const STATUS_VARIANTS: Record<
     Organization['status'],
     'success' | 'destructive' | 'outline'
@@ -63,6 +57,12 @@ export default function OrganizationEdit({
     canManage,
 }: Props) {
     const { strings } = useAppLanguage();
+    const t = strings.organizationEdit;
+    const STATUS_LABELS: Record<Organization['status'], string> = {
+        active: t.statusActive,
+        suspended: t.statusSuspended,
+        archived: t.statusArchived,
+    };
     const [countryCode, setCountryCode] = useState(
         organizationDetails.country_code ?? '',
     );
@@ -101,7 +101,7 @@ export default function OrganizationEdit({
 
     return (
         <>
-            <Head title="Organization" />
+            <Head title={t.headTitle} />
 
             <div className="space-y-6">
                 <div className="flex flex-wrap items-start justify-between gap-4">
@@ -148,7 +148,7 @@ export default function OrganizationEdit({
                                     <>
                                         <div className="grid gap-2">
                                             <Label htmlFor="name">
-                                                Business name
+                                                {t.businessName}
                                             </Label>
                                             <Input
                                                 id="name"
@@ -163,7 +163,7 @@ export default function OrganizationEdit({
 
                                         <div className="grid gap-2">
                                             <Label htmlFor="legal_name">
-                                                Legal name
+                                                {t.legalName}
                                             </Label>
                                             <Input
                                                 id="legal_name"
@@ -179,7 +179,9 @@ export default function OrganizationEdit({
                                         </div>
 
                                         <div className="grid gap-2">
-                                            <Label htmlFor="email">Email</Label>
+                                            <Label htmlFor="email">
+                                                {t.email}
+                                            </Label>
                                             <Input
                                                 id="email"
                                                 type="email"
@@ -195,7 +197,9 @@ export default function OrganizationEdit({
                                         </div>
 
                                         <div className="grid gap-2">
-                                            <Label htmlFor="phone">Phone</Label>
+                                            <Label htmlFor="phone">
+                                                {t.phone}
+                                            </Label>
                                             <Input
                                                 id="phone"
                                                 name="phone"
@@ -211,7 +215,7 @@ export default function OrganizationEdit({
 
                                         <div className="grid gap-2">
                                             <Label htmlFor="address">
-                                                Address
+                                                {t.address}
                                             </Label>
                                             <Input
                                                 id="address"
@@ -229,7 +233,7 @@ export default function OrganizationEdit({
                                         <div className="grid grid-cols-2 gap-4">
                                             <div className="grid gap-2">
                                                 <Label htmlFor="country_code">
-                                                    Country
+                                                    {t.country}
                                                 </Label>
                                                 <NativeSelect
                                                     id="country_code"
@@ -243,7 +247,7 @@ export default function OrganizationEdit({
                                                     }
                                                 >
                                                     <option value="" disabled>
-                                                        Select a country
+                                                        {t.selectACountry}
                                                     </option>
                                                     {COUNTRIES.map(
                                                         (country) => (
@@ -269,7 +273,7 @@ export default function OrganizationEdit({
                                             </div>
                                             <div className="grid gap-2">
                                                 <Label htmlFor="city">
-                                                    City
+                                                    {t.city}
                                                 </Label>
                                                 <Input
                                                     id="city"
@@ -288,7 +292,7 @@ export default function OrganizationEdit({
 
                                         <div className="grid gap-2">
                                             <Label htmlFor="timezone">
-                                                Time zone
+                                                {t.timeZone}
                                             </Label>
                                             <NativeSelect
                                                 id="timezone"
@@ -313,14 +317,11 @@ export default function OrganizationEdit({
                                                 )}
                                             </NativeSelect>
                                             <p className="text-sm text-muted-foreground">
-                                                All jobs for this organization
-                                                are displayed in this time zone,
-                                                regardless of where each team
-                                                member is physically located.
+                                                {t.timezoneNotice}
                                                 {selectedCountry &&
                                                     selectedCountry.timezones
                                                         .length > 1 &&
-                                                    ' This country spans several time zones — pick the one matching your city.'}
+                                                    t.timezoneMultiZoneNotice}
                                             </p>
                                             <InputError
                                                 message={errors.timezone}
@@ -329,7 +330,7 @@ export default function OrganizationEdit({
 
                                         <div className="grid gap-2">
                                             <Label htmlFor="currency">
-                                                Currency
+                                                {t.currency}
                                             </Label>
                                             <NativeSelect
                                                 id="currency"
@@ -354,11 +355,7 @@ export default function OrganizationEdit({
                                                 )}
                                             </NativeSelect>
                                             <p className="text-sm text-muted-foreground">
-                                                Used for your customer invoices.
-                                                Never the currency of your
-                                                ServiceFlow subscription itself,
-                                                which is always billed in USD
-                                                through Paddle.
+                                                {t.currencyNotice}
                                             </p>
                                             <InputError
                                                 message={errors.currency}
@@ -367,7 +364,7 @@ export default function OrganizationEdit({
 
                                         <div className="grid gap-2">
                                             <Label htmlFor="postal_code">
-                                                Postal code
+                                                {t.postalCode}
                                             </Label>
                                             <Input
                                                 id="postal_code"
@@ -385,22 +382,20 @@ export default function OrganizationEdit({
                                         <div className="space-y-4 border-t pt-6">
                                             <div>
                                                 <h3 className="font-medium">
-                                                    Payment details for
-                                                    customers
+                                                    {t.paymentDetailsTitle}
                                                 </h3>
                                                 <p className="text-sm text-muted-foreground">
-                                                    Set this up once — it fills
-                                                    in automatically on every
-                                                    job and invoice. All
-                                                    optional.
+                                                    {
+                                                        t.paymentDetailsDescription
+                                                    }
                                                 </p>
                                             </div>
 
                                             <div className="grid gap-2">
                                                 <Label htmlFor="payment_collection_method">
-                                                    Who gets paid{' '}
+                                                    {t.whoGetsPaid}{' '}
                                                     <span className="text-muted-foreground">
-                                                        (optional default)
+                                                        ({t.optionalDefault})
                                                     </span>
                                                 </Label>
                                                 <NativeSelect
@@ -412,25 +407,17 @@ export default function OrganizationEdit({
                                                     }
                                                 >
                                                     <option value="">
-                                                        Let the client choose
-                                                        per job
+                                                        {t.letClientChoose}
                                                     </option>
                                                     <option value="pay_directly">
-                                                        The company (customer
-                                                        sees these payment
-                                                        details)
+                                                        {t.companyOption}
                                                     </option>
                                                     <option value="cash_to_employee">
-                                                        The team member, cash on
-                                                        site
+                                                        {t.teamMemberCashOption}
                                                     </option>
                                                 </NativeSelect>
                                                 <p className="text-xs text-muted-foreground">
-                                                    When set, only the
-                                                    company&apos;s own payment
-                                                    details below are ever shown
-                                                    to a client — never an
-                                                    employee&apos;s.
+                                                    {t.whoGetsPaidHint}
                                                 </p>
                                                 <InputError
                                                     message={
@@ -442,15 +429,22 @@ export default function OrganizationEdit({
                                             <div className="grid grid-cols-2 gap-4">
                                                 <div className="grid gap-2">
                                                     <Label htmlFor="payment_mobile_money_network">
-                                                        Mobile Money network{' '}
+                                                        {t.mobileMoneyNetwork}{' '}
                                                         <span className="text-muted-foreground">
-                                                            (optional)
+                                                            (
+                                                            {
+                                                                strings.common
+                                                                    .optional
+                                                            }
+                                                            )
                                                         </span>
                                                     </Label>
                                                     <Input
                                                         id="payment_mobile_money_network"
                                                         name="payment_mobile_money_network"
-                                                        placeholder="e.g. MTN, Orange, Moov"
+                                                        placeholder={
+                                                            t.mobileMoneyNetworkPlaceholder
+                                                        }
                                                         defaultValue={
                                                             organizationDetails.payment_mobile_money_network ??
                                                             ''
@@ -465,9 +459,14 @@ export default function OrganizationEdit({
 
                                                 <div className="grid gap-2">
                                                     <Label htmlFor="payment_mobile_money_number">
-                                                        Mobile Money number{' '}
+                                                        {t.mobileMoneyNumber}{' '}
                                                         <span className="text-muted-foreground">
-                                                            (optional)
+                                                            (
+                                                            {
+                                                                strings.common
+                                                                    .optional
+                                                            }
+                                                            )
                                                         </span>
                                                     </Label>
                                                     <Input
@@ -488,9 +487,14 @@ export default function OrganizationEdit({
 
                                             <div className="grid gap-2">
                                                 <Label htmlFor="payment_beneficiary_name">
-                                                    Mobile Money account name{' '}
+                                                    {t.mobileMoneyAccountName}{' '}
                                                     <span className="text-muted-foreground">
-                                                        (optional)
+                                                        (
+                                                        {
+                                                            strings.common
+                                                                .optional
+                                                        }
+                                                        )
                                                     </span>
                                                 </Label>
                                                 <Input
@@ -511,9 +515,14 @@ export default function OrganizationEdit({
                                             <div className="grid grid-cols-2 gap-4">
                                                 <div className="grid gap-2">
                                                     <Label htmlFor="payment_bank_name">
-                                                        Bank name{' '}
+                                                        {t.bankName}{' '}
                                                         <span className="text-muted-foreground">
-                                                            (optional)
+                                                            (
+                                                            {
+                                                                strings.common
+                                                                    .optional
+                                                            }
+                                                            )
                                                         </span>
                                                     </Label>
                                                     <Input
@@ -533,9 +542,14 @@ export default function OrganizationEdit({
 
                                                 <div className="grid gap-2">
                                                     <Label htmlFor="payment_bank_account_name">
-                                                        Bank account name{' '}
+                                                        {t.bankAccountName}{' '}
                                                         <span className="text-muted-foreground">
-                                                            (optional)
+                                                            (
+                                                            {
+                                                                strings.common
+                                                                    .optional
+                                                            }
+                                                            )
                                                         </span>
                                                     </Label>
                                                     <Input
@@ -556,10 +570,14 @@ export default function OrganizationEdit({
 
                                             <div className="grid gap-2">
                                                 <Label htmlFor="payment_bank_account_number">
-                                                    Bank account number (IBAN /
-                                                    RIB){' '}
+                                                    {t.bankAccountNumber}{' '}
                                                     <span className="text-muted-foreground">
-                                                        (optional)
+                                                        (
+                                                        {
+                                                            strings.common
+                                                                .optional
+                                                        }
+                                                        )
                                                     </span>
                                                 </Label>
                                                 <Input
@@ -579,9 +597,14 @@ export default function OrganizationEdit({
 
                                             <div className="grid gap-2">
                                                 <Label htmlFor="payment_card_link">
-                                                    Card payment link{' '}
+                                                    {t.cardPaymentLink}{' '}
                                                     <span className="text-muted-foreground">
-                                                        (optional)
+                                                        (
+                                                        {
+                                                            strings.common
+                                                                .optional
+                                                        }
+                                                        )
                                                     </span>
                                                 </Label>
                                                 <Input
@@ -595,10 +618,7 @@ export default function OrganizationEdit({
                                                     }
                                                 />
                                                 <p className="text-xs text-muted-foreground">
-                                                    A link to your own card
-                                                    payment page, if you have
-                                                    one. We never ask for or
-                                                    store a card number.
+                                                    {t.cardPaymentLinkHint}
                                                 </p>
                                                 <InputError
                                                     message={
@@ -633,7 +653,7 @@ export default function OrganizationEdit({
                                                     htmlFor="payment_cash_accepted"
                                                     className="font-normal"
                                                 >
-                                                    Cash is accepted
+                                                    {t.cashAccepted}
                                                 </Label>
                                                 <InputError
                                                     message={
@@ -644,9 +664,14 @@ export default function OrganizationEdit({
 
                                             <div className="grid gap-2">
                                                 <Label htmlFor="payment_instructions">
-                                                    Payment instructions{' '}
+                                                    {t.paymentInstructions}{' '}
                                                     <span className="text-muted-foreground">
-                                                        (optional)
+                                                        (
+                                                        {
+                                                            strings.common
+                                                                .optional
+                                                        }
+                                                        )
                                                     </span>
                                                 </Label>
                                                 <textarea
@@ -658,7 +683,9 @@ export default function OrganizationEdit({
                                                     }
                                                     rows={3}
                                                     className="flex w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-xs outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
-                                                    placeholder="e.g. Please include your invoice number as the payment reference."
+                                                    placeholder={
+                                                        t.paymentInstructionsPlaceholder
+                                                    }
                                                 />
                                                 <InputError
                                                     message={
@@ -674,7 +701,7 @@ export default function OrganizationEdit({
                                                 data-test="update-organization-button"
                                             >
                                                 {processing && <Spinner />}
-                                                Save
+                                                {t.save}
                                             </Button>
                                         </div>
                                     </>
@@ -683,23 +710,23 @@ export default function OrganizationEdit({
                         ) : (
                             <dl className="space-y-4 text-sm">
                                 <Field
-                                    label="Business name"
+                                    label={t.businessName}
                                     value={organizationDetails.name}
                                 />
                                 <Field
-                                    label="Legal name"
+                                    label={t.legalName}
                                     value={organizationDetails.legal_name}
                                 />
                                 <Field
-                                    label="Email"
+                                    label={t.email}
                                     value={organizationDetails.email}
                                 />
                                 <Field
-                                    label="Phone"
+                                    label={t.phone}
                                     value={organizationDetails.phone}
                                 />
                                 <Field
-                                    label="Address"
+                                    label={t.address}
                                     value={[
                                         organizationDetails.address,
                                         organizationDetails.city,
@@ -709,7 +736,7 @@ export default function OrganizationEdit({
                                         .join(', ')}
                                 />
                                 <Field
-                                    label="Country"
+                                    label={t.country}
                                     value={
                                         organizationDetails.country_code
                                             ? countryName(
@@ -719,29 +746,29 @@ export default function OrganizationEdit({
                                     }
                                 />
                                 <Field
-                                    label="Time zone"
+                                    label={t.timeZone}
                                     value={organizationDetails.timezone}
                                 />
                                 <Field
-                                    label="Mobile Money number"
+                                    label={t.mobileMoneyNumber}
                                     value={
                                         organizationDetails.payment_mobile_money_number
                                     }
                                 />
                                 <Field
-                                    label="Beneficiary name"
+                                    label={t.beneficiaryName}
                                     value={
                                         organizationDetails.payment_beneficiary_name
                                     }
                                 />
                                 <Field
-                                    label="Payment instructions"
+                                    label={t.paymentInstructions}
                                     value={
                                         organizationDetails.payment_instructions
                                     }
                                 />
                                 <p className="text-muted-foreground">
-                                    Only the owner can change this information.
+                                    {t.readOnlyNotice}
                                 </p>
                             </dl>
                         )}

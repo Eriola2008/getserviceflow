@@ -18,6 +18,7 @@ import {
     TooltipContent,
     TooltipTrigger,
 } from '@/components/ui/tooltip';
+import { useAppLanguage } from '@/lib/app-i18n';
 import type { OrganizationInvitation } from '@/types';
 
 export function InvitationRowActions({
@@ -26,6 +27,8 @@ export function InvitationRowActions({
     invitation: OrganizationInvitation;
 }) {
     const [confirmRevoke, setConfirmRevoke] = useState(false);
+    const { strings } = useAppLanguage();
+    const t = strings.invitationRowActions;
 
     if (invitation.status !== 'pending') {
         return <span className="text-sm text-muted-foreground">—</span>;
@@ -49,11 +52,11 @@ export function InvitationRowActions({
                             >
                                 {processing ? <Spinner /> : <RotateCcw />}
                                 <span className="sr-only">
-                                    Resend invitation
+                                    {t.resendInvitation}
                                 </span>
                             </Button>
                         </TooltipTrigger>
-                        <TooltipContent>Resend invitation</TooltipContent>
+                        <TooltipContent>{t.resendInvitation}</TooltipContent>
                     </Tooltip>
                 )}
             </Form>
@@ -68,20 +71,20 @@ export function InvitationRowActions({
                         data-test={`revoke-invitation-${invitation.id}`}
                     >
                         <XCircle />
-                        <span className="sr-only">Revoke invitation</span>
+                        <span className="sr-only">{t.revokeInvitation}</span>
                     </Button>
                 </TooltipTrigger>
-                <TooltipContent>Revoke invitation</TooltipContent>
+                <TooltipContent>{t.revokeInvitation}</TooltipContent>
             </Tooltip>
 
             <Dialog open={confirmRevoke} onOpenChange={setConfirmRevoke}>
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>Revoke this invitation?</DialogTitle>
+                        <DialogTitle>{t.revokeTitle}</DialogTitle>
                         <DialogDescription>
-                            The invitation sent to {invitation.email} will no
-                            longer be acceptable. You can send a new one later
-                            if needed.
+                            {t.revokeDescriptionPrefix}
+                            {invitation.email}
+                            {t.revokeDescriptionSuffix}
                         </DialogDescription>
                     </DialogHeader>
 
@@ -96,7 +99,7 @@ export function InvitationRowActions({
                             <DialogFooter className="gap-2">
                                 <DialogClose asChild>
                                     <Button variant="secondary" type="button">
-                                        Back
+                                        {t.back}
                                     </Button>
                                 </DialogClose>
                                 <Button
@@ -105,7 +108,7 @@ export function InvitationRowActions({
                                     data-test={`confirm-revoke-${invitation.id}`}
                                 >
                                     {processing && <Spinner />}
-                                    Revoke invitation
+                                    {t.revokeInvitationButton}
                                 </Button>
                             </DialogFooter>
                         )}

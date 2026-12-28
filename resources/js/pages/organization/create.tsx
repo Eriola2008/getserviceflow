@@ -8,6 +8,7 @@ import { Label } from '@/components/ui/label';
 import { NativeSelect } from '@/components/ui/native-select';
 import { Spinner } from '@/components/ui/spinner';
 import { ALL_CURRENCY_CODES, COUNTRIES, findCountry } from '@/data/countries';
+import { useAppLanguage } from '@/lib/app-i18n';
 import { listIanaTimezones } from '@/lib/timezones';
 
 const FALLBACK_TIMEZONES = listIanaTimezones();
@@ -16,6 +17,8 @@ export default function CreateOrganization() {
     const [countryCode, setCountryCode] = useState('');
     const [timezone, setTimezone] = useState('');
     const [currency, setCurrency] = useState('');
+    const { strings } = useAppLanguage();
+    const t = strings.organizationCreate;
 
     const selectedCountry = countryCode ? findCountry(countryCode) : undefined;
     // Pays à plusieurs fuseaux (ex. États-Unis, Canada) : la liste se limite aux fuseaux réels de
@@ -44,7 +47,7 @@ export default function CreateOrganization() {
 
     return (
         <>
-            <Head title="Create your organization" />
+            <Head title={t.headTitle} />
 
             <Form
                 {...OrganizationCreationController.store.form()}
@@ -53,34 +56,34 @@ export default function CreateOrganization() {
                 {({ processing, errors }) => (
                     <>
                         <div className="grid gap-2">
-                            <Label htmlFor="name">Business name</Label>
+                            <Label htmlFor="name">{t.businessName}</Label>
                             <Input
                                 id="name"
                                 name="name"
                                 required
                                 autoFocus
-                                placeholder="Sparkle Cleaning Co"
+                                placeholder={t.businessNamePlaceholder}
                             />
                             <InputError message={errors.name} />
                         </div>
 
                         <div className="grid gap-2">
-                            <Label htmlFor="email">Business email</Label>
+                            <Label htmlFor="email">{t.businessEmail}</Label>
                             <Input
                                 id="email"
                                 type="email"
                                 name="email"
                                 required
-                                placeholder="contact@sparkle-cleaning.com"
+                                placeholder={t.businessEmailPlaceholder}
                             />
                             <InputError message={errors.email} />
                         </div>
 
                         <div className="grid gap-2">
                             <Label htmlFor="phone">
-                                Phone{' '}
+                                {t.phone}{' '}
                                 <span className="text-muted-foreground">
-                                    (optional)
+                                    ({strings.common.optional})
                                 </span>
                             </Label>
                             <Input id="phone" name="phone" />
@@ -89,9 +92,9 @@ export default function CreateOrganization() {
 
                         <div className="grid gap-2">
                             <Label htmlFor="address">
-                                Address{' '}
+                                {t.address}{' '}
                                 <span className="text-muted-foreground">
-                                    (optional)
+                                    ({strings.common.optional})
                                 </span>
                             </Label>
                             <Input id="address" name="address" />
@@ -100,7 +103,9 @@ export default function CreateOrganization() {
 
                         <div className="grid grid-cols-2 gap-4">
                             <div className="grid gap-2">
-                                <Label htmlFor="country_code">Country</Label>
+                                <Label htmlFor="country_code">
+                                    {t.country}
+                                </Label>
                                 <NativeSelect
                                     id="country_code"
                                     name="country_code"
@@ -111,7 +116,7 @@ export default function CreateOrganization() {
                                     }
                                 >
                                     <option value="" disabled>
-                                        Select a country
+                                        {t.selectACountry}
                                     </option>
                                     {COUNTRIES.map((country) => (
                                         <option
@@ -125,14 +130,14 @@ export default function CreateOrganization() {
                                 <InputError message={errors.country_code} />
                             </div>
                             <div className="grid gap-2">
-                                <Label htmlFor="city">City</Label>
+                                <Label htmlFor="city">{t.city}</Label>
                                 <Input id="city" name="city" required />
                                 <InputError message={errors.city} />
                             </div>
                         </div>
 
                         <div className="grid gap-2">
-                            <Label htmlFor="timezone">Time zone</Label>
+                            <Label htmlFor="timezone">{t.timeZone}</Label>
                             <NativeSelect
                                 id="timezone"
                                 name="timezone"
@@ -143,7 +148,7 @@ export default function CreateOrganization() {
                                 }
                             >
                                 <option value="" disabled>
-                                    Select a time zone
+                                    {t.selectATimeZone}
                                 </option>
                                 {timezoneOptions.map((option) => (
                                     <option
@@ -155,18 +160,16 @@ export default function CreateOrganization() {
                                 ))}
                             </NativeSelect>
                             <p className="text-sm text-muted-foreground">
-                                All jobs for this organization are displayed in
-                                this time zone, regardless of where each team
-                                member is physically located.
+                                {t.timezoneNotice}
                                 {selectedCountry &&
                                     selectedCountry.timezones.length > 1 &&
-                                    ' This country spans several time zones — pick the one matching your city.'}
+                                    t.timezoneMultiZoneNotice}
                             </p>
                             <InputError message={errors.timezone} />
                         </div>
 
                         <div className="grid gap-2">
-                            <Label htmlFor="currency">Currency</Label>
+                            <Label htmlFor="currency">{t.currency}</Label>
                             <NativeSelect
                                 id="currency"
                                 name="currency"
@@ -177,7 +180,7 @@ export default function CreateOrganization() {
                                 }
                             >
                                 <option value="" disabled>
-                                    Select a currency
+                                    {t.selectACurrency}
                                 </option>
                                 {ALL_CURRENCY_CODES.map((code) => (
                                     <option key={code} value={code}>
@@ -186,20 +189,16 @@ export default function CreateOrganization() {
                                 ))}
                             </NativeSelect>
                             <p className="text-sm text-muted-foreground">
-                                Suggested from your country — change it any time
-                                in your organization settings. This is never the
-                                currency of your ServiceFlow subscription
-                                itself, which is always billed in USD through
-                                Paddle.
+                                {t.currencyNotice}
                             </p>
                             <InputError message={errors.currency} />
                         </div>
 
                         <div className="grid gap-2">
                             <Label htmlFor="postal_code">
-                                Postal code{' '}
+                                {t.postalCode}{' '}
                                 <span className="text-muted-foreground">
-                                    (optional)
+                                    ({strings.common.optional})
                                 </span>
                             </Label>
                             <Input id="postal_code" name="postal_code" />
@@ -213,7 +212,7 @@ export default function CreateOrganization() {
                             data-test="create-organization-button"
                         >
                             {processing && <Spinner />}
-                            Create my organization
+                            {t.createMyOrganization}
                         </Button>
                     </>
                 )}

@@ -25,9 +25,12 @@ import {
     TooltipContent,
     TooltipTrigger,
 } from '@/components/ui/tooltip';
+import { useAppLanguage } from '@/lib/app-i18n';
 import type { OrganizationMember, OrganizationRoleValue } from '@/types';
 
 export function MemberRowActions({ member }: { member: OrganizationMember }) {
+    const { strings } = useAppLanguage();
+    const t = strings.memberRowActions;
     const [updatingRole, setUpdatingRole] = useState(false);
     const [confirmToggle, setConfirmToggle] = useState(false);
     const [togglingStatus, setTogglingStatus] = useState(false);
@@ -88,11 +91,15 @@ export function MemberRowActions({ member }: { member: OrganizationMember }) {
                     disabled={updatingRole}
                 >
                     <SelectTrigger size="sm" className="w-[115px]">
-                        <SelectValue placeholder="Owner" />
+                        <SelectValue placeholder={t.ownerPlaceholder} />
                     </SelectTrigger>
                     <SelectContent>
-                        <SelectItem value="manager">Manager</SelectItem>
-                        <SelectItem value="employee">Employee</SelectItem>
+                        <SelectItem value="manager">
+                            {strings.organizationRoles.manager}
+                        </SelectItem>
+                        <SelectItem value="employee">
+                            {strings.organizationRoles.employee}
+                        </SelectItem>
                     </SelectContent>
                 </Select>
             )}
@@ -115,15 +122,15 @@ export function MemberRowActions({ member }: { member: OrganizationMember }) {
                                 )}
                                 <span className="sr-only">
                                     {member.status === 'active'
-                                        ? 'Deactivate'
-                                        : 'Reactivate'}
+                                        ? t.deactivate
+                                        : t.reactivate}
                                 </span>
                             </Button>
                         </TooltipTrigger>
                         <TooltipContent>
                             {member.status === 'active'
-                                ? 'Deactivate this team member'
-                                : 'Reactivate this team member'}
+                                ? t.deactivateTooltip
+                                : t.reactivateTooltip}
                         </TooltipContent>
                     </Tooltip>
 
@@ -135,19 +142,21 @@ export function MemberRowActions({ member }: { member: OrganizationMember }) {
                             <DialogHeader>
                                 <DialogTitle>
                                     {member.status === 'active'
-                                        ? `Deactivate ${member.user.name}?`
-                                        : `Reactivate ${member.user.name}?`}
+                                        ? t.deactivateTitlePrefix
+                                        : t.reactivateTitlePrefix}
+                                    {member.user.name}
+                                    {t.titleSuffix}
                                 </DialogTitle>
                                 <DialogDescription>
                                     {member.status === 'active'
-                                        ? 'This team member will immediately lose access to the organization until reactivated.'
-                                        : 'This team member will regain access to the organization.'}
+                                        ? t.deactivateDescription
+                                        : t.reactivateDescription}
                                 </DialogDescription>
                             </DialogHeader>
                             <DialogFooter className="gap-2">
                                 <DialogClose asChild>
                                     <Button variant="secondary" type="button">
-                                        Back
+                                        {t.back}
                                     </Button>
                                 </DialogClose>
                                 <Button
@@ -162,8 +171,8 @@ export function MemberRowActions({ member }: { member: OrganizationMember }) {
                                 >
                                     {togglingStatus && <Spinner />}
                                     {member.status === 'active'
-                                        ? 'Deactivate'
-                                        : 'Reactivate'}
+                                        ? t.deactivate
+                                        : t.reactivate}
                                 </Button>
                             </DialogFooter>
                         </DialogContent>

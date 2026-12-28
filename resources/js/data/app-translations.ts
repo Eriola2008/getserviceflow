@@ -37,6 +37,8 @@ export type AppStrings = {
         questionSuffix: string;
         optional: string;
         name: string;
+        showPassword: string;
+        hidePassword: string;
     };
     ownerNav: {
         dashboard: string;
@@ -69,10 +71,394 @@ export type AppStrings = {
         english: string;
     };
     breadcrumbLabels: Record<string, string>;
+    settingsLayout: {
+        heading: string;
+        description: string;
+    };
+    settingsAppearance: {
+        srOnlyTitle: string;
+        title: string;
+        description: string;
+    };
+    settingsMailTest: {
+        title: string;
+        description: string;
+        activeMailer: string;
+        from: string;
+        logMailerWarningPrefix: string;
+        logMailerWarningMiddle: string;
+        logMailerWarningMiddle2: string;
+        logMailerWarningSuffix: string;
+        sendTestEmailTo: string;
+        sendTestEmail: string;
+        successNote: string;
+    };
+    settingsProfile: {
+        title: string;
+        description: string;
+        emailAddress: string;
+        fullNamePlaceholder: string;
+        emailAddressPlaceholder: string;
+        save: string;
+    };
+    deleteUser: {
+        title: string;
+        description: string;
+        warning: string;
+        warningDescription: string;
+        deleteAccount: string;
+        confirmTitle: string;
+        confirmDescription: string;
+        password: string;
+        cancel: string;
+    };
+    settingsSecurity: {
+        title: string;
+        updatePasswordTitle: string;
+        updatePasswordDescription: string;
+        currentPassword: string;
+        newPassword: string;
+        confirmPassword: string;
+        save: string;
+    };
+    twoFactorAuth: {
+        title: string;
+        description: string;
+        enabledInfo: string;
+        disable2fa: string;
+        disabledInfo: string;
+        continueSetup: string;
+        enable2fa: string;
+    };
+    twoFactorRecoveryCodes: {
+        title: string;
+        description: string;
+        hideCodes: string;
+        viewCodes: string;
+        regenerateCodes: string;
+        loadingLabel: string;
+        recoveryCodesLabel: string;
+        regenerateWarningPrefix: string;
+        regenerateWarningBold: string;
+        regenerateWarningSuffix: string;
+    };
+    twoFactorSetupModal: {
+        enabledTitle: string;
+        enabledDescription: string;
+        close: string;
+        verifyTitle: string;
+        verifyDescription: string;
+        continueLabel: string;
+        enableTitle: string;
+        enableDescription: string;
+        orEnterManually: string;
+        back: string;
+        confirm: string;
+    };
+    alertError: {
+        defaultTitle: string;
+    };
+    managePasskeys: {
+        title: string;
+        description: string;
+        noPasskeysYet: string;
+        addPasskeyHint: string;
+    };
+    passkeyItem: {
+        remove: string;
+        removePasskeyTitle: string;
+        removePasskeyConfirmPrefix: string;
+        removePasskeyConfirmSuffix: string;
+        cancel: string;
+        removing: string;
+        removePasskey: string;
+        addedPrefix: string;
+        lastUsedPrefix: string;
+    };
+    passkeyRegister: {
+        notSupported: string;
+        addPasskey: string;
+        passkeyName: string;
+        passkeyNamePlaceholder: string;
+        nameHint: string;
+        registering: string;
+        registerPasskey: string;
+        cancel: string;
+    };
+    passkeyVerify: {
+        signInWithPasskey: string;
+        authenticating: string;
+        orContinueWithEmail: string;
+    };
     organization: {
         heading: string;
         description: string;
         viewTeamMembers: string;
+    };
+    organizationChoosePlan: {
+        headTitle: string;
+        trialNoticePrefix: string;
+        trialNoticeMiddle: string;
+        trialNoticeSuffix: string;
+        noTrialNotice: string;
+        mostPopular: string;
+        perMonth: string;
+        teamMembersSuffix: string;
+        unlimited: string;
+        jobsPerMonthSuffix: string;
+        startTrialPrefix: string;
+        startTrialSuffix: string;
+        continueLabel: string;
+    };
+    organizationRoles: {
+        owner: string;
+        manager: string;
+        employee: string;
+    };
+    organizationStatusBadges: {
+        memberActive: string;
+        memberSuspended: string;
+        memberRemoved: string;
+        invitationPending: string;
+        invitationAccepted: string;
+        invitationRevoked: string;
+        invitationExpired: string;
+    };
+    invitationRowActions: {
+        resendInvitation: string;
+        revokeInvitation: string;
+        revokeTitle: string;
+        revokeDescriptionPrefix: string;
+        revokeDescriptionSuffix: string;
+        back: string;
+        revokeInvitationButton: string;
+    };
+    memberRowActions: {
+        ownerPlaceholder: string;
+        deactivate: string;
+        reactivate: string;
+        deactivateTooltip: string;
+        reactivateTooltip: string;
+        deactivateTitlePrefix: string;
+        reactivateTitlePrefix: string;
+        titleSuffix: string;
+        deactivateDescription: string;
+        reactivateDescription: string;
+        back: string;
+    };
+    inviteCollaboratorDialog: {
+        inviteButton: string;
+        title: string;
+        description: string;
+        emailAddress: string;
+        role: string;
+        cancel: string;
+        sendInvitation: string;
+    };
+    organizationCollaborators: {
+        headTitle: string;
+        membersAndInvitationsForPrefix: string;
+        membersTitle: string;
+        memberCountSingular: string;
+        memberCountPlural: string;
+        inThisOrganization: string;
+        noMembersYet: string;
+        colName: string;
+        colStatus: string;
+        colJobTitle: string;
+        colAddedOn: string;
+        colRoleActions: string;
+        pendingInvitationsTitle: string;
+        invitationCountSingular: string;
+        invitationCountPlural: string;
+        notYetAccepted: string;
+        noPendingInvitations: string;
+        colEmail: string;
+        colRole: string;
+        colExpiresOn: string;
+        colActions: string;
+        invitationHistoryTitle: string;
+    };
+    organizationCreate: {
+        headTitle: string;
+        businessName: string;
+        businessNamePlaceholder: string;
+        businessEmail: string;
+        businessEmailPlaceholder: string;
+        phone: string;
+        address: string;
+        country: string;
+        selectACountry: string;
+        city: string;
+        timeZone: string;
+        selectATimeZone: string;
+        timezoneNotice: string;
+        timezoneMultiZoneNotice: string;
+        currency: string;
+        selectACurrency: string;
+        currencyNotice: string;
+        postalCode: string;
+        createMyOrganization: string;
+    };
+    authLayoutText: Record<string, string>;
+    organizationEdit: {
+        headTitle: string;
+        statusActive: string;
+        statusSuspended: string;
+        statusArchived: string;
+        businessName: string;
+        legalName: string;
+        email: string;
+        phone: string;
+        address: string;
+        country: string;
+        selectACountry: string;
+        city: string;
+        timeZone: string;
+        timezoneNotice: string;
+        timezoneMultiZoneNotice: string;
+        currency: string;
+        currencyNotice: string;
+        postalCode: string;
+        paymentDetailsTitle: string;
+        paymentDetailsDescription: string;
+        whoGetsPaid: string;
+        optionalDefault: string;
+        letClientChoose: string;
+        companyOption: string;
+        teamMemberCashOption: string;
+        whoGetsPaidHint: string;
+        mobileMoneyNetwork: string;
+        mobileMoneyNetworkPlaceholder: string;
+        mobileMoneyNumber: string;
+        mobileMoneyAccountName: string;
+        bankName: string;
+        bankAccountName: string;
+        bankAccountNumber: string;
+        cardPaymentLink: string;
+        cardPaymentLinkHint: string;
+        cashAccepted: string;
+        paymentInstructions: string;
+        paymentInstructionsPlaceholder: string;
+        save: string;
+        beneficiaryName: string;
+        readOnlyNotice: string;
+    };
+    notificationsIndex: {
+        description: string;
+        markAllAsRead: string;
+        noNotificationsYet: string;
+    };
+    authLogin: {
+        headTitle: string;
+        tooManyAttempts: string;
+        genericError: string;
+        emailAddress: string;
+        emailPlaceholder: string;
+        password: string;
+        forgotPassword: string;
+        passwordPlaceholder: string;
+        rememberMe: string;
+        signIn: string;
+        noAccountPrefix: string;
+        createAnAccount: string;
+    };
+    authRegister: {
+        headTitle: string;
+        fullName: string;
+        fullNamePlaceholder: string;
+        emailAddress: string;
+        emailPlaceholder: string;
+        password: string;
+        passwordPlaceholder: string;
+        confirmPassword: string;
+        confirmPasswordPlaceholder: string;
+        createMyAccount: string;
+        alreadyHaveAccountPrefix: string;
+        signIn: string;
+    };
+    authForgotPassword: {
+        headTitle: string;
+        emailAddress: string;
+        emailPlaceholder: string;
+        sendResetLink: string;
+        orReturnTo: string;
+        signIn: string;
+    };
+    authResetPassword: {
+        headTitle: string;
+        description: string;
+        emailAddress: string;
+        newPassword: string;
+        passwordPlaceholder: string;
+        confirmPassword: string;
+        confirmPasswordPlaceholder: string;
+        resetPassword: string;
+    };
+    authConfirmPassword: {
+        headTitle: string;
+        passkeyLabel: string;
+        passkeyLoadingLabel: string;
+        orSeparator: string;
+        password: string;
+        passwordPlaceholder: string;
+        confirmPassword: string;
+    };
+    authTwoFactorChallenge: {
+        headTitle: string;
+        recoveryCodeTitle: string;
+        recoveryCodeDescription: string;
+        useAuthCodeToggle: string;
+        authCodeTitle: string;
+        authCodeDescription: string;
+        useRecoveryCodeToggle: string;
+        recoveryCodePlaceholder: string;
+        continueButton: string;
+        orYouCanPrefix: string;
+    };
+    clientGuestLanding: {
+        headTitle: string;
+        accountStepIntro: string;
+        fullName: string;
+        fullNamePlaceholder: string;
+        emailAddress: string;
+        emailPlaceholder: string;
+        password: string;
+        passwordPlaceholder: string;
+        confirmPassword: string;
+        confirmPasswordPlaceholder: string;
+        continueButton: string;
+        alreadyHaveAccountPrefix: string;
+        logIn: string;
+        companyStepIntro: string;
+        searchPlaceholder: string;
+        noCompaniesFound: string;
+        sendRequest: string;
+    };
+    clientAcceptInvitation: {
+        invalidHeadTitle: string;
+        setupHeadTitle: string;
+        invalidTitle: string;
+        invalidDescription: string;
+        backToSignIn: string;
+        welcomePrefix: string;
+        welcomeSuffix: string;
+        password: string;
+        passwordPlaceholder: string;
+        confirmPassword: string;
+        confirmPasswordPlaceholder: string;
+        activateButton: string;
+    };
+    clientJoinRequestStatus: {
+        headTitle: string;
+        declinedTitleSuffix: string;
+        declinedDescription: string;
+        waitingTitle: string;
+        waitingDescriptionJoinPrefix: string;
+        waitingDescriptionSentSuffix: string;
+        onDatePrefix: string;
+        waitingDescriptionTail: string;
+        browseOtherCompanies: string;
     };
     appointmentStatus: {
         scheduled: string;
@@ -622,6 +1008,7 @@ export type AppStrings = {
         employeeActive: string;
         employeeSuspended: string;
         jobsUsed: string;
+        planLabelPrefix: string;
         employeesUsed: string;
     };
     customerStatus: {
@@ -1081,11 +1468,335 @@ export const appTranslations: Record<LandingLanguage, AppStrings> = {
             questionSuffix: ' ?',
             optional: 'facultatif',
             name: 'Nom',
+            showPassword: 'Afficher le mot de passe',
+            hidePassword: 'Masquer le mot de passe',
         },
         organization: {
             heading: 'Organisation',
             description: 'Informations générales sur votre organisation',
             viewTeamMembers: "Voir l'équipe",
+        },
+        organizationChoosePlan: {
+            headTitle: 'Choisissez votre forfait',
+            trialNoticePrefix: '« ',
+            trialNoticeMiddle: " » bénéficie d'un essai gratuit de ",
+            trialNoticeSuffix:
+                " jours sur le forfait que vous choisissez ci-dessous — aucune carte requise. Vous ne serez facturé pour ce forfait qu'une fois l'essai terminé.",
+            noTrialNotice:
+                "Vous avez déjà utilisé votre essai gratuit sur une organisation précédente, donc celle-ci n'en bénéficiera pas d'un second. Choisissez un forfait ci-dessous — on vous demandera de le payer sur la page Abonnement avant de pouvoir créer des missions.",
+            mostPopular: 'Le plus populaire',
+            perMonth: '/ mois',
+            teamMembersSuffix: " membres de l'équipe",
+            unlimited: 'Illimité',
+            jobsPerMonthSuffix: ' missions / mois',
+            startTrialPrefix: 'Démarrer mon essai gratuit de ',
+            startTrialSuffix: ' jours',
+            continueLabel: 'Continuer',
+        },
+        organizationRoles: {
+            owner: 'Propriétaire',
+            manager: 'Manager',
+            employee: 'Employé',
+        },
+        organizationStatusBadges: {
+            memberActive: 'Actif',
+            memberSuspended: 'Suspendu',
+            memberRemoved: 'Retiré',
+            invitationPending: 'En attente',
+            invitationAccepted: 'Acceptée',
+            invitationRevoked: 'Révoquée',
+            invitationExpired: 'Expirée',
+        },
+        invitationRowActions: {
+            resendInvitation: "Renvoyer l'invitation",
+            revokeInvitation: "Révoquer l'invitation",
+            revokeTitle: 'Révoquer cette invitation ?',
+            revokeDescriptionPrefix: "L'invitation envoyée à ",
+            revokeDescriptionSuffix:
+                ' ne pourra plus être acceptée. Vous pourrez en envoyer une nouvelle plus tard si besoin.',
+            back: 'Retour',
+            revokeInvitationButton: "Révoquer l'invitation",
+        },
+        memberRowActions: {
+            ownerPlaceholder: 'Propriétaire',
+            deactivate: 'Désactiver',
+            reactivate: 'Réactiver',
+            deactivateTooltip: "Désactiver ce membre de l'équipe",
+            reactivateTooltip: "Réactiver ce membre de l'équipe",
+            deactivateTitlePrefix: 'Désactiver ',
+            reactivateTitlePrefix: 'Réactiver ',
+            titleSuffix: ' ?',
+            deactivateDescription:
+                "Ce membre de l'équipe perdra immédiatement l'accès à l'organisation jusqu'à sa réactivation.",
+            reactivateDescription:
+                "Ce membre de l'équipe retrouvera l'accès à l'organisation.",
+            back: 'Retour',
+        },
+        inviteCollaboratorDialog: {
+            inviteButton: "Inviter un membre de l'équipe",
+            title: "Inviter un membre de l'équipe",
+            description:
+                "Un véritable e-mail d'invitation est envoyé à cette adresse. Le lien expire automatiquement après quelques jours.",
+            emailAddress: 'Adresse e-mail',
+            role: 'Rôle',
+            cancel: 'Annuler',
+            sendInvitation: "Envoyer l'invitation",
+        },
+        organizationCollaborators: {
+            headTitle: 'Équipe',
+            membersAndInvitationsForPrefix: 'Membres et invitations pour ',
+            membersTitle: 'Membres',
+            memberCountSingular: 'membre',
+            memberCountPlural: 'membres',
+            inThisOrganization: 'dans cette organisation',
+            noMembersYet: 'Aucun membre pour le moment.',
+            colName: 'Nom',
+            colStatus: 'Statut',
+            colJobTitle: 'Poste',
+            colAddedOn: 'Ajouté le',
+            colRoleActions: 'Rôle / Actions',
+            pendingInvitationsTitle: 'Invitations en attente',
+            invitationCountSingular: 'invitation',
+            invitationCountPlural: 'invitations',
+            notYetAccepted: 'pas encore acceptée(s)',
+            noPendingInvitations: 'Aucune invitation en attente.',
+            colEmail: 'E-mail',
+            colRole: 'Rôle',
+            colExpiresOn: 'Expire le',
+            colActions: 'Actions',
+            invitationHistoryTitle: 'Historique des invitations',
+        },
+        organizationCreate: {
+            headTitle: 'Créer votre organisation',
+            businessName: "Nom de l'entreprise",
+            businessNamePlaceholder: 'Sparkle Cleaning Co',
+            businessEmail: "E-mail de l'entreprise",
+            businessEmailPlaceholder: 'contact@sparkle-cleaning.com',
+            phone: 'Téléphone',
+            address: 'Adresse',
+            country: 'Pays',
+            selectACountry: 'Sélectionnez un pays',
+            city: 'Ville',
+            timeZone: 'Fuseau horaire',
+            selectATimeZone: 'Sélectionnez un fuseau horaire',
+            timezoneNotice:
+                "Toutes les missions de cette organisation s'affichent dans ce fuseau horaire, peu importe où se trouve physiquement chaque membre de l'équipe.",
+            timezoneMultiZoneNotice:
+                ' Ce pays couvre plusieurs fuseaux horaires — choisissez celui qui correspond à votre ville.',
+            currency: 'Devise',
+            selectACurrency: 'Sélectionnez une devise',
+            currencyNotice:
+                "Suggérée selon votre pays — modifiable à tout moment dans les paramètres de votre organisation. Ce n'est jamais la devise de votre abonnement ServiceFlow, qui est toujours facturé en USD via Paddle.",
+            postalCode: 'Code postal',
+            createMyOrganization: 'Créer mon organisation',
+        },
+        authLayoutText: {
+            'Confirm password': 'Confirmer le mot de passe',
+            'This is a secure area of the application. Please confirm your password before continuing.':
+                "C'est une zone sécurisée de l'application. Veuillez confirmer votre mot de passe avant de continuer.",
+            'Reset password': 'Réinitialiser le mot de passe',
+            'Enter your new password below':
+                'Saisissez votre nouveau mot de passe ci-dessous',
+            'Create your account': 'Créez votre compte',
+            'Enter your information to create your account':
+                'Saisissez vos informations pour créer votre compte',
+            'Forgot password': 'Mot de passe oublié',
+            'Enter your email to receive a reset link':
+                'Saisissez votre e-mail pour recevoir un lien de réinitialisation',
+            'Sign in to your account': 'Connectez-vous à votre compte',
+            'Enter your email and password to continue':
+                'Saisissez votre e-mail et votre mot de passe pour continuer',
+            'Client portal': 'Portail client',
+            'Create your account and find your cleaning company':
+                'Créez votre compte et retrouvez votre entreprise de nettoyage',
+            'Your request': 'Votre demande',
+            'Status of your request to join a company':
+                'Statut de votre demande pour rejoindre une entreprise',
+            'Join an organization': 'Rejoindre une organisation',
+            'Accept an invitation to access your organization':
+                'Acceptez une invitation pour accéder à votre organisation',
+            'Create your organization': 'Créez votre organisation',
+            "You'll automatically become the owner of this organization":
+                'Vous deviendrez automatiquement le propriétaire de cette organisation',
+            'Set up your password to access your client portal account':
+                'Définissez votre mot de passe pour accéder à votre compte du portail client',
+        },
+        organizationEdit: {
+            headTitle: 'Organisation',
+            statusActive: 'Active',
+            statusSuspended: 'Suspendue',
+            statusArchived: 'Archivée',
+            businessName: "Nom de l'entreprise",
+            legalName: 'Raison sociale',
+            email: 'E-mail',
+            phone: 'Téléphone',
+            address: 'Adresse',
+            country: 'Pays',
+            selectACountry: 'Sélectionnez un pays',
+            city: 'Ville',
+            timeZone: 'Fuseau horaire',
+            timezoneNotice:
+                "Toutes les missions de cette organisation s'affichent dans ce fuseau horaire, peu importe où se trouve physiquement chaque membre de l'équipe.",
+            timezoneMultiZoneNotice:
+                ' Ce pays couvre plusieurs fuseaux horaires — choisissez celui qui correspond à votre ville.',
+            currency: 'Devise',
+            currencyNotice:
+                'Utilisée pour les factures de vos clients. Jamais la devise de votre abonnement ServiceFlow, qui est toujours facturé en USD via Paddle.',
+            postalCode: 'Code postal',
+            paymentDetailsTitle: 'Coordonnées de paiement pour les clients',
+            paymentDetailsDescription:
+                'Configurez ceci une fois — ça se remplit automatiquement sur chaque mission et facture. Tout est facultatif.',
+            whoGetsPaid: 'Qui est payé',
+            optionalDefault: 'défaut facultatif',
+            letClientChoose: 'Laisser le client choisir par mission',
+            companyOption:
+                "L'entreprise (le client voit ces coordonnées de paiement)",
+            teamMemberCashOption: "Le membre de l'équipe, en espèces sur place",
+            whoGetsPaidHint:
+                "Une fois défini, seules les coordonnées de paiement de l'entreprise ci-dessous sont montrées au client — jamais celles d'un employé.",
+            mobileMoneyNetwork: 'Réseau Mobile Money',
+            mobileMoneyNetworkPlaceholder: 'ex. MTN, Orange, Moov',
+            mobileMoneyNumber: 'Numéro Mobile Money',
+            mobileMoneyAccountName: 'Nom du compte Mobile Money',
+            bankName: 'Nom de la banque',
+            bankAccountName: 'Nom du compte bancaire',
+            bankAccountNumber: 'Numéro de compte bancaire (IBAN / RIB)',
+            cardPaymentLink: 'Lien de paiement par carte',
+            cardPaymentLinkHint:
+                'Un lien vers votre propre page de paiement par carte, si vous en avez une. Nous ne demandons ni ne stockons jamais de numéro de carte.',
+            cashAccepted: 'Les espèces sont acceptées',
+            paymentInstructions: 'Instructions de paiement',
+            paymentInstructionsPlaceholder:
+                'ex. Veuillez indiquer le numéro de facture comme référence de paiement.',
+            save: 'Enregistrer',
+            beneficiaryName: 'Nom du bénéficiaire',
+            readOnlyNotice:
+                'Seul le propriétaire peut modifier ces informations.',
+        },
+        notificationsIndex: {
+            description: 'Toutes les alertes, au même endroit',
+            markAllAsRead: 'Tout marquer comme lu',
+            noNotificationsYet: 'Aucune notification pour le moment.',
+        },
+        authLogin: {
+            headTitle: 'Connexion',
+            tooManyAttempts:
+                'Trop de tentatives de connexion. Veuillez patienter une minute puis réessayer.',
+            genericError: "Une erreur s'est produite. Veuillez réessayer.",
+            emailAddress: 'Adresse e-mail',
+            emailPlaceholder: 'vous@exemple.com',
+            password: 'Mot de passe',
+            forgotPassword: 'Mot de passe oublié ?',
+            passwordPlaceholder: 'Mot de passe',
+            rememberMe: 'Se souvenir de moi',
+            signIn: 'Se connecter',
+            noAccountPrefix: "Vous n'avez pas de compte ? ",
+            createAnAccount: 'Créer un compte',
+        },
+        authRegister: {
+            headTitle: 'Créer un compte',
+            fullName: 'Nom complet',
+            fullNamePlaceholder: 'Votre nom complet',
+            emailAddress: 'Adresse e-mail',
+            emailPlaceholder: 'vous@exemple.com',
+            password: 'Mot de passe',
+            passwordPlaceholder: 'Mot de passe',
+            confirmPassword: 'Confirmer le mot de passe',
+            confirmPasswordPlaceholder: 'Confirmer le mot de passe',
+            createMyAccount: 'Créer mon compte',
+            alreadyHaveAccountPrefix: 'Vous avez déjà un compte ? ',
+            signIn: 'Se connecter',
+        },
+        authForgotPassword: {
+            headTitle: 'Mot de passe oublié',
+            emailAddress: 'Adresse e-mail',
+            emailPlaceholder: 'vous@exemple.com',
+            sendResetLink: 'Envoyer le lien de réinitialisation',
+            orReturnTo: 'Ou retournez à la',
+            signIn: 'connexion',
+        },
+        authResetPassword: {
+            headTitle: 'Réinitialiser le mot de passe',
+            description: 'Saisissez votre nouveau mot de passe ci-dessous',
+            emailAddress: 'Adresse e-mail',
+            newPassword: 'Nouveau mot de passe',
+            passwordPlaceholder: 'Mot de passe',
+            confirmPassword: 'Confirmer le mot de passe',
+            confirmPasswordPlaceholder: 'Confirmer le mot de passe',
+            resetPassword: 'Réinitialiser le mot de passe',
+        },
+        authConfirmPassword: {
+            headTitle: 'Confirmer le mot de passe',
+            passkeyLabel: "Confirmer avec une clé d'accès",
+            passkeyLoadingLabel: 'Confirmation...',
+            orSeparator: 'Ou confirmez avec votre mot de passe',
+            password: 'Mot de passe',
+            passwordPlaceholder: 'Mot de passe',
+            confirmPassword: 'Confirmer le mot de passe',
+        },
+        authTwoFactorChallenge: {
+            headTitle: 'Authentification à deux facteurs',
+            recoveryCodeTitle: 'Code de récupération',
+            recoveryCodeDescription:
+                "Veuillez confirmer l'accès à votre compte en saisissant l'un de vos codes de récupération d'urgence.",
+            useAuthCodeToggle: "utiliser un code d'authentification",
+            authCodeTitle: "Code d'authentification",
+            authCodeDescription:
+                "Saisissez le code d'authentification fourni par votre application d'authentification.",
+            useRecoveryCodeToggle: 'utiliser un code de récupération',
+            recoveryCodePlaceholder: 'Saisissez le code de récupération',
+            continueButton: 'Continuer',
+            orYouCanPrefix: 'ou vous pouvez ',
+        },
+        clientGuestLanding: {
+            headTitle: 'Portail client',
+            accountStepIntro:
+                'Créez votre compte client pour demander des services à toute entreprise de nettoyage sur ServiceFlow.',
+            fullName: 'Nom complet',
+            fullNamePlaceholder: 'Votre nom complet',
+            emailAddress: 'Adresse e-mail',
+            emailPlaceholder: 'vous@exemple.com',
+            password: 'Mot de passe',
+            passwordPlaceholder: 'Mot de passe',
+            confirmPassword: 'Confirmer le mot de passe',
+            confirmPasswordPlaceholder: 'Confirmer le mot de passe',
+            continueButton: 'Continuer',
+            alreadyHaveAccountPrefix: 'Vous avez déjà un compte ? ',
+            logIn: 'Se connecter',
+            companyStepIntro:
+                "Choisissez l'entreprise de nettoyage avec laquelle vous souhaitez travailler. Elle devra accepter votre demande avant que vous puissiez commander un service.",
+            searchPlaceholder: 'Rechercher par nom ou ville',
+            noCompaniesFound: 'Aucune entreprise trouvée.',
+            sendRequest: 'Envoyer la demande',
+        },
+        clientAcceptInvitation: {
+            invalidHeadTitle: 'Invitation invalide',
+            setupHeadTitle: "Configurer l'accès à votre portail client",
+            invalidTitle: "Ce lien d'invitation n'est plus valide",
+            invalidDescription:
+                "Il a peut-être déjà été utilisé ou a expiré. Demandez à l'entreprise qui vous a invité de renvoyer l'invitation depuis votre fiche client.",
+            backToSignIn: 'Retour à la connexion client',
+            welcomePrefix: 'Bienvenue, ',
+            welcomeSuffix:
+                '. Choisissez un mot de passe pour terminer la configuration de votre compte.',
+            password: 'Mot de passe',
+            passwordPlaceholder: 'Au moins 8 caractères',
+            confirmPassword: 'Confirmer le mot de passe',
+            confirmPasswordPlaceholder: 'Répétez votre mot de passe',
+            activateButton: 'Activer mon compte',
+        },
+        clientJoinRequestStatus: {
+            headTitle: 'Votre demande',
+            declinedTitleSuffix: ' a refusé votre demande',
+            declinedDescription:
+                'Contactez-les directement pour plus de détails, ou déconnectez-vous pour envoyer une demande à une autre entreprise.',
+            waitingTitle: "En attente d'acceptation",
+            waitingDescriptionJoinPrefix: 'Votre demande pour rejoindre ',
+            waitingDescriptionSentSuffix: ' a été envoyée',
+            onDatePrefix: ' le ',
+            waitingDescriptionTail:
+                "Vous serez notifié dès qu'ils répondront — vous ne pouvez pas demander de services avant cela.",
+            browseOtherCompanies: "Parcourir d'autres entreprises",
         },
         appointmentStatus: {
             scheduled: 'Planifiée',
@@ -1686,6 +2397,7 @@ export const appTranslations: Record<LandingLanguage, AppStrings> = {
             employeeActive: 'Actif',
             employeeSuspended: 'Suspendu',
             jobsUsed: 'missions utilisées',
+            planLabelPrefix: 'Forfait',
             employeesUsed: 'employés utilisés',
         },
         ownerNav: {
@@ -1741,6 +2453,145 @@ export const appTranslations: Record<LandingLanguage, AppStrings> = {
             Security: 'Sécurité',
             Services: 'Services',
             'Team members': 'Équipe',
+        },
+        settingsLayout: {
+            heading: 'Paramètres',
+            description: 'Gérez votre profil et vos paramètres de compte',
+        },
+        settingsAppearance: {
+            srOnlyTitle: "Paramètres d'apparence",
+            title: 'Apparence',
+            description: "Choisissez le thème de l'interface",
+        },
+        settingsMailTest: {
+            title: "Test d'e-mail",
+            description:
+                "Envoyez un e-mail de test réel pour confirmer que l'envoi fonctionne bien",
+            activeMailer: 'Service de messagerie actif :',
+            from: 'De :',
+            logMailerWarningPrefix: 'Le service de messagerie ',
+            logMailerWarningMiddle:
+                " se contente d'écrire les e-mails dans le journal du serveur — rien n'est jamais réellement envoyé. Définissez ",
+            logMailerWarningMiddle2: ' dans votre ',
+            logMailerWarningSuffix:
+                ' de production avec un vrai fournisseur (Brevo, Resend, Gmail...) avant de compter sur les réinitialisations de mot de passe, invitations, confirmations de mission ou e-mails de facture pour atteindre qui que ce soit.',
+            sendTestEmailTo: "Envoyer l'e-mail de test à",
+            sendTestEmail: "Envoyer l'e-mail de test",
+            successNote:
+                "Un résultat réussi ici signifie seulement que le service de messagerie a accepté le message pour envoi — vérifiez toujours la boîte de réception de destination (et son dossier spam) pour confirmer qu'il est bien arrivé.",
+        },
+        settingsProfile: {
+            title: 'Profil',
+            description: 'Mettez à jour votre nom et votre adresse e-mail',
+            emailAddress: 'Adresse e-mail',
+            fullNamePlaceholder: 'Nom complet',
+            emailAddressPlaceholder: 'Adresse e-mail',
+            save: 'Enregistrer',
+        },
+        deleteUser: {
+            title: 'Supprimer le compte',
+            description: 'Supprimez votre compte et toutes ses ressources',
+            warning: 'Attention',
+            warningDescription:
+                'Veuillez procéder avec prudence, cette action est irréversible.',
+            deleteAccount: 'Supprimer le compte',
+            confirmTitle: 'Êtes-vous sûr de vouloir supprimer votre compte ?',
+            confirmDescription:
+                'Une fois votre compte supprimé, toutes ses ressources et données seront définitivement effacées. Veuillez saisir votre mot de passe pour confirmer que vous souhaitez supprimer définitivement votre compte.',
+            password: 'Mot de passe',
+            cancel: 'Annuler',
+        },
+        settingsSecurity: {
+            title: 'Sécurité',
+            updatePasswordTitle: 'Mettre à jour le mot de passe',
+            updatePasswordDescription:
+                'Utilisez un mot de passe long et aléatoire pour garder votre compte sécurisé',
+            currentPassword: 'Mot de passe actuel',
+            newPassword: 'Nouveau mot de passe',
+            confirmPassword: 'Confirmer le mot de passe',
+            save: 'Enregistrer',
+        },
+        twoFactorAuth: {
+            title: 'Authentification à deux facteurs',
+            description:
+                "Gérez vos paramètres d'authentification à deux facteurs",
+            enabledInfo:
+                'Vous serez invité à saisir un code sécurisé et aléatoire lors de la connexion, que vous pouvez récupérer depuis votre application TOTP sur votre téléphone.',
+            disable2fa: 'Désactiver la 2FA',
+            disabledInfo:
+                "Lorsque vous activez l'authentification à deux facteurs, vous serez invité à saisir un code sécurisé lors de la connexion. Ce code peut être récupéré depuis une application TOTP sur votre téléphone.",
+            continueSetup: 'Continuer la configuration',
+            enable2fa: 'Activer la 2FA',
+        },
+        twoFactorRecoveryCodes: {
+            title: 'Codes de récupération 2FA',
+            description:
+                "Les codes de récupération vous permettent de retrouver l'accès si vous perdez votre appareil 2FA. Conservez-les dans un gestionnaire de mots de passe sécurisé.",
+            hideCodes: 'Masquer les codes de récupération',
+            viewCodes: 'Voir les codes de récupération',
+            regenerateCodes: 'Régénérer les codes',
+            loadingLabel: 'Chargement des codes de récupération',
+            recoveryCodesLabel: 'Codes de récupération',
+            regenerateWarningPrefix:
+                "Chaque code de récupération ne peut être utilisé qu'une seule fois pour accéder à votre compte et sera supprimé après usage. Si vous en avez besoin de plus, cliquez sur ",
+            regenerateWarningBold: 'Régénérer les codes',
+            regenerateWarningSuffix: ' ci-dessus.',
+        },
+        twoFactorSetupModal: {
+            enabledTitle: 'Authentification à deux facteurs activée',
+            enabledDescription:
+                "L'authentification à deux facteurs est maintenant activée. Scannez le code QR ou saisissez la clé de configuration dans votre application d'authentification.",
+            close: 'Fermer',
+            verifyTitle: "Vérifier le code d'authentification",
+            verifyDescription:
+                "Saisissez le code à 6 chiffres de votre application d'authentification",
+            continueLabel: 'Continuer',
+            enableTitle: "Activer l'authentification à deux facteurs",
+            enableDescription:
+                "Pour terminer l'activation de l'authentification à deux facteurs, scannez le code QR ou saisissez la clé de configuration dans votre application d'authentification",
+            orEnterManually: 'ou, saisissez le code manuellement',
+            back: 'Retour',
+            confirm: 'Confirmer',
+        },
+        alertError: {
+            defaultTitle: "Une erreur s'est produite.",
+        },
+        managePasskeys: {
+            title: "Clés d'accès",
+            description:
+                "Gérez vos clés d'accès pour une connexion sans mot de passe",
+            noPasskeysYet: "Aucune clé d'accès pour le moment",
+            addPasskeyHint:
+                "Ajoutez une clé d'accès pour vous connecter sans mot de passe",
+        },
+        passkeyItem: {
+            remove: 'Supprimer',
+            removePasskeyTitle: "Supprimer la clé d'accès",
+            removePasskeyConfirmPrefix:
+                "Êtes-vous sûr de vouloir supprimer la clé d'accès « ",
+            removePasskeyConfirmSuffix:
+                " » ? Vous ne pourrez plus l'utiliser pour vous connecter.",
+            cancel: 'Annuler',
+            removing: 'Suppression…',
+            removePasskey: "Supprimer la clé d'accès",
+            addedPrefix: 'Ajoutée ',
+            lastUsedPrefix: 'Dernière utilisation ',
+        },
+        passkeyRegister: {
+            notSupported:
+                "Les clés d'accès ne sont pas prises en charge par ce navigateur.",
+            addPasskey: "Ajouter une clé d'accès",
+            passkeyName: "Nom de la clé d'accès",
+            passkeyNamePlaceholder: 'ex. MacBook Pro, iPhone',
+            nameHint: 'Un nom vous aide à identifier cette clé plus tard.',
+            registering: 'Enregistrement…',
+            registerPasskey: "Enregistrer la clé d'accès",
+            cancel: 'Annuler',
+        },
+        passkeyVerify: {
+            signInWithPasskey: "Se connecter avec une clé d'accès",
+            authenticating: 'Authentification…',
+            orContinueWithEmail: 'Ou continuer avec un e-mail',
         },
         customerStatus: {
             active: 'Actif',
@@ -2238,11 +3089,332 @@ export const appTranslations: Record<LandingLanguage, AppStrings> = {
             questionSuffix: '?',
             optional: 'optional',
             name: 'Name',
+            showPassword: 'Show password',
+            hidePassword: 'Hide password',
         },
         organization: {
             heading: 'Organization',
             description: 'General information about your organization',
             viewTeamMembers: 'View team members',
+        },
+        organizationChoosePlan: {
+            headTitle: 'Choose your plan',
+            trialNoticePrefix: '"',
+            trialNoticeMiddle: '" gets a ',
+            trialNoticeSuffix:
+                "-day free trial on the plan you pick below — no card required. You'll only be charged for this plan once the trial ends.",
+            noTrialNotice:
+                "You've already used your free trial on a previous organization, so this one won't get a second one. Pick a plan below — you'll be asked to pay for it on the Billing page before you can start creating jobs.",
+            mostPopular: 'Most popular',
+            perMonth: '/ month',
+            teamMembersSuffix: ' team members',
+            unlimited: 'Unlimited',
+            jobsPerMonthSuffix: ' jobs / month',
+            startTrialPrefix: 'Start my ',
+            startTrialSuffix: '-day free trial',
+            continueLabel: 'Continue',
+        },
+        organizationRoles: {
+            owner: 'Owner',
+            manager: 'Manager',
+            employee: 'Employee',
+        },
+        organizationStatusBadges: {
+            memberActive: 'Active',
+            memberSuspended: 'Suspended',
+            memberRemoved: 'Removed',
+            invitationPending: 'Pending',
+            invitationAccepted: 'Accepted',
+            invitationRevoked: 'Revoked',
+            invitationExpired: 'Expired',
+        },
+        invitationRowActions: {
+            resendInvitation: 'Resend invitation',
+            revokeInvitation: 'Revoke invitation',
+            revokeTitle: 'Revoke this invitation?',
+            revokeDescriptionPrefix: 'The invitation sent to ',
+            revokeDescriptionSuffix:
+                ' will no longer be acceptable. You can send a new one later if needed.',
+            back: 'Back',
+            revokeInvitationButton: 'Revoke invitation',
+        },
+        memberRowActions: {
+            ownerPlaceholder: 'Owner',
+            deactivate: 'Deactivate',
+            reactivate: 'Reactivate',
+            deactivateTooltip: 'Deactivate this team member',
+            reactivateTooltip: 'Reactivate this team member',
+            deactivateTitlePrefix: 'Deactivate ',
+            reactivateTitlePrefix: 'Reactivate ',
+            titleSuffix: '?',
+            deactivateDescription:
+                'This team member will immediately lose access to the organization until reactivated.',
+            reactivateDescription:
+                'This team member will regain access to the organization.',
+            back: 'Back',
+        },
+        inviteCollaboratorDialog: {
+            inviteButton: 'Invite a team member',
+            title: 'Invite a team member',
+            description:
+                'A real invitation email is sent to this address. The link expires automatically after a few days.',
+            emailAddress: 'Email address',
+            role: 'Role',
+            cancel: 'Cancel',
+            sendInvitation: 'Send invitation',
+        },
+        organizationCollaborators: {
+            headTitle: 'Team members',
+            membersAndInvitationsForPrefix: 'Members and invitations for ',
+            membersTitle: 'Members',
+            memberCountSingular: 'member',
+            memberCountPlural: 'members',
+            inThisOrganization: 'in this organization',
+            noMembersYet: 'No members yet.',
+            colName: 'Name',
+            colStatus: 'Status',
+            colJobTitle: 'Job title',
+            colAddedOn: 'Added on',
+            colRoleActions: 'Role / Actions',
+            pendingInvitationsTitle: 'Pending invitations',
+            invitationCountSingular: 'invitation',
+            invitationCountPlural: 'invitations',
+            notYetAccepted: 'not yet accepted',
+            noPendingInvitations: 'No pending invitations.',
+            colEmail: 'Email',
+            colRole: 'Role',
+            colExpiresOn: 'Expires on',
+            colActions: 'Actions',
+            invitationHistoryTitle: 'Invitation history',
+        },
+        organizationCreate: {
+            headTitle: 'Create your organization',
+            businessName: 'Business name',
+            businessNamePlaceholder: 'Sparkle Cleaning Co',
+            businessEmail: 'Business email',
+            businessEmailPlaceholder: 'contact@sparkle-cleaning.com',
+            phone: 'Phone',
+            address: 'Address',
+            country: 'Country',
+            selectACountry: 'Select a country',
+            city: 'City',
+            timeZone: 'Time zone',
+            selectATimeZone: 'Select a time zone',
+            timezoneNotice:
+                'All jobs for this organization are displayed in this time zone, regardless of where each team member is physically located.',
+            timezoneMultiZoneNotice:
+                ' This country spans several time zones — pick the one matching your city.',
+            currency: 'Currency',
+            selectACurrency: 'Select a currency',
+            currencyNotice:
+                'Suggested from your country — change it any time in your organization settings. This is never the currency of your ServiceFlow subscription itself, which is always billed in USD through Paddle.',
+            postalCode: 'Postal code',
+            createMyOrganization: 'Create my organization',
+        },
+        authLayoutText: {
+            'Confirm password': 'Confirm password',
+            'This is a secure area of the application. Please confirm your password before continuing.':
+                'This is a secure area of the application. Please confirm your password before continuing.',
+            'Reset password': 'Reset password',
+            'Enter your new password below': 'Enter your new password below',
+            'Create your account': 'Create your account',
+            'Enter your information to create your account':
+                'Enter your information to create your account',
+            'Forgot password': 'Forgot password',
+            'Enter your email to receive a reset link':
+                'Enter your email to receive a reset link',
+            'Sign in to your account': 'Sign in to your account',
+            'Enter your email and password to continue':
+                'Enter your email and password to continue',
+            'Client portal': 'Client portal',
+            'Create your account and find your cleaning company':
+                'Create your account and find your cleaning company',
+            'Your request': 'Your request',
+            'Status of your request to join a company':
+                'Status of your request to join a company',
+            'Join an organization': 'Join an organization',
+            'Accept an invitation to access your organization':
+                'Accept an invitation to access your organization',
+            'Create your organization': 'Create your organization',
+            "You'll automatically become the owner of this organization":
+                "You'll automatically become the owner of this organization",
+            'Set up your password to access your client portal account':
+                'Set up your password to access your client portal account',
+        },
+        organizationEdit: {
+            headTitle: 'Organization',
+            statusActive: 'Active',
+            statusSuspended: 'Suspended',
+            statusArchived: 'Archived',
+            businessName: 'Business name',
+            legalName: 'Legal name',
+            email: 'Email',
+            phone: 'Phone',
+            address: 'Address',
+            country: 'Country',
+            selectACountry: 'Select a country',
+            city: 'City',
+            timeZone: 'Time zone',
+            timezoneNotice:
+                'All jobs for this organization are displayed in this time zone, regardless of where each team member is physically located.',
+            timezoneMultiZoneNotice:
+                ' This country spans several time zones — pick the one matching your city.',
+            currency: 'Currency',
+            currencyNotice:
+                'Used for your customer invoices. Never the currency of your ServiceFlow subscription itself, which is always billed in USD through Paddle.',
+            postalCode: 'Postal code',
+            paymentDetailsTitle: 'Payment details for customers',
+            paymentDetailsDescription:
+                'Set this up once — it fills in automatically on every job and invoice. All optional.',
+            whoGetsPaid: 'Who gets paid',
+            optionalDefault: 'optional default',
+            letClientChoose: 'Let the client choose per job',
+            companyOption: 'The company (customer sees these payment details)',
+            teamMemberCashOption: 'The team member, cash on site',
+            whoGetsPaidHint:
+                "When set, only the company's own payment details below are ever shown to a client — never an employee's.",
+            mobileMoneyNetwork: 'Mobile Money network',
+            mobileMoneyNetworkPlaceholder: 'e.g. MTN, Orange, Moov',
+            mobileMoneyNumber: 'Mobile Money number',
+            mobileMoneyAccountName: 'Mobile Money account name',
+            bankName: 'Bank name',
+            bankAccountName: 'Bank account name',
+            bankAccountNumber: 'Bank account number (IBAN / RIB)',
+            cardPaymentLink: 'Card payment link',
+            cardPaymentLinkHint:
+                'A link to your own card payment page, if you have one. We never ask for or store a card number.',
+            cashAccepted: 'Cash is accepted',
+            paymentInstructions: 'Payment instructions',
+            paymentInstructionsPlaceholder:
+                'e.g. Please include your invoice number as the payment reference.',
+            save: 'Save',
+            beneficiaryName: 'Beneficiary name',
+            readOnlyNotice: 'Only the owner can change this information.',
+        },
+        notificationsIndex: {
+            description: 'Every alert, in one place',
+            markAllAsRead: 'Mark all as read',
+            noNotificationsYet: 'No notifications yet.',
+        },
+        authLogin: {
+            headTitle: 'Sign in',
+            tooManyAttempts:
+                'Too many login attempts. Please wait a minute and try again.',
+            genericError: 'Something went wrong. Please try again.',
+            emailAddress: 'Email address',
+            emailPlaceholder: 'you@example.com',
+            password: 'Password',
+            forgotPassword: 'Forgot password?',
+            passwordPlaceholder: 'Password',
+            rememberMe: 'Remember me',
+            signIn: 'Sign in',
+            noAccountPrefix: "Don't have an account? ",
+            createAnAccount: 'Create an account',
+        },
+        authRegister: {
+            headTitle: 'Create an account',
+            fullName: 'Full name',
+            fullNamePlaceholder: 'Your full name',
+            emailAddress: 'Email address',
+            emailPlaceholder: 'you@example.com',
+            password: 'Password',
+            passwordPlaceholder: 'Password',
+            confirmPassword: 'Confirm password',
+            confirmPasswordPlaceholder: 'Confirm password',
+            createMyAccount: 'Create my account',
+            alreadyHaveAccountPrefix: 'Already have an account? ',
+            signIn: 'Sign in',
+        },
+        authForgotPassword: {
+            headTitle: 'Forgot password',
+            emailAddress: 'Email address',
+            emailPlaceholder: 'you@example.com',
+            sendResetLink: 'Send reset link',
+            orReturnTo: 'Or return to',
+            signIn: 'sign in',
+        },
+        authResetPassword: {
+            headTitle: 'Reset password',
+            description: 'Enter your new password below',
+            emailAddress: 'Email',
+            newPassword: 'New password',
+            passwordPlaceholder: 'Password',
+            confirmPassword: 'Confirm password',
+            confirmPasswordPlaceholder: 'Confirm password',
+            resetPassword: 'Reset password',
+        },
+        authConfirmPassword: {
+            headTitle: 'Confirm password',
+            passkeyLabel: 'Confirm with a passkey',
+            passkeyLoadingLabel: 'Confirming...',
+            orSeparator: 'Or confirm with your password',
+            password: 'Password',
+            passwordPlaceholder: 'Password',
+            confirmPassword: 'Confirm password',
+        },
+        authTwoFactorChallenge: {
+            headTitle: 'Two-factor authentication',
+            recoveryCodeTitle: 'Recovery code',
+            recoveryCodeDescription:
+                'Please confirm access to your account by entering one of your emergency recovery codes.',
+            useAuthCodeToggle: 'use an authentication code',
+            authCodeTitle: 'Authentication code',
+            authCodeDescription:
+                'Enter the authentication code provided by your authenticator app.',
+            useRecoveryCodeToggle: 'use a recovery code',
+            recoveryCodePlaceholder: 'Enter the recovery code',
+            continueButton: 'Continue',
+            orYouCanPrefix: 'or you can ',
+        },
+        clientGuestLanding: {
+            headTitle: 'Client portal',
+            accountStepIntro:
+                'Create your client account to request services from any cleaning company on ServiceFlow.',
+            fullName: 'Full name',
+            fullNamePlaceholder: 'Your full name',
+            emailAddress: 'Email address',
+            emailPlaceholder: 'you@example.com',
+            password: 'Password',
+            passwordPlaceholder: 'Password',
+            confirmPassword: 'Confirm password',
+            confirmPasswordPlaceholder: 'Confirm password',
+            continueButton: 'Continue',
+            alreadyHaveAccountPrefix: 'Already have an account? ',
+            logIn: 'Log in',
+            companyStepIntro:
+                "Choose the cleaning company you want to work with. They'll need to accept your request before you can order a service.",
+            searchPlaceholder: 'Search by name or city',
+            noCompaniesFound: 'No companies found.',
+            sendRequest: 'Send request',
+        },
+        clientAcceptInvitation: {
+            invalidHeadTitle: 'Invalid invitation',
+            setupHeadTitle: 'Set up your client portal access',
+            invalidTitle: 'This invitation link is no longer valid',
+            invalidDescription:
+                'It may have already been used or expired. Ask the company that invited you to resend the invitation from your customer record.',
+            backToSignIn: 'Back to client sign in',
+            welcomePrefix: 'Welcome, ',
+            welcomeSuffix:
+                '. Choose a password to finish setting up your account.',
+            password: 'Password',
+            passwordPlaceholder: 'At least 8 characters',
+            confirmPassword: 'Confirm password',
+            confirmPasswordPlaceholder: 'Repeat your password',
+            activateButton: 'Activate my account',
+        },
+        clientJoinRequestStatus: {
+            headTitle: 'Your request',
+            declinedTitleSuffix: ' declined your request',
+            declinedDescription:
+                'Contact them directly for details, or log out and send a request to a different company.',
+            waitingTitle: 'Waiting for acceptance',
+            waitingDescriptionJoinPrefix: 'Your request to join ',
+            waitingDescriptionSentSuffix: ' was sent',
+            onDatePrefix: ' on ',
+            waitingDescriptionTail:
+                "You'll be notified as soon as they respond — you can't request services until then.",
+            browseOtherCompanies: 'Browse other companies',
         },
         appointmentStatus: {
             scheduled: 'Scheduled',
@@ -2832,6 +4004,7 @@ export const appTranslations: Record<LandingLanguage, AppStrings> = {
             employeeActive: 'Active',
             employeeSuspended: 'Suspended',
             jobsUsed: 'jobs used',
+            planLabelPrefix: 'Plan',
             employeesUsed: 'employees used',
         },
         ownerNav: {
@@ -2887,6 +4060,140 @@ export const appTranslations: Record<LandingLanguage, AppStrings> = {
             Security: 'Security',
             Services: 'Services',
             'Team members': 'Team members',
+        },
+        settingsLayout: {
+            heading: 'Settings',
+            description: 'Manage your profile and account settings',
+        },
+        settingsAppearance: {
+            srOnlyTitle: 'Appearance settings',
+            title: 'Appearance',
+            description: 'Choose the interface theme',
+        },
+        settingsMailTest: {
+            title: 'Email test',
+            description:
+                'Send a real test email to confirm outgoing mail actually works',
+            activeMailer: 'Active mailer:',
+            from: 'From:',
+            logMailerWarningPrefix: 'The ',
+            logMailerWarningMiddle:
+                ' mailer only writes emails to the server log — nothing is ever actually sent. Set ',
+            logMailerWarningMiddle2: ' in your production ',
+            logMailerWarningSuffix:
+                ' with a real provider (Brevo, Resend, Gmail...) before relying on password resets, invitations, job confirmations or invoice emails reaching anyone.',
+            sendTestEmailTo: 'Send test email to',
+            sendTestEmail: 'Send test email',
+            successNote:
+                'A successful result here only means the mailer accepted the message for delivery — always check the destination inbox (and its spam folder) to confirm it really arrived.',
+        },
+        settingsProfile: {
+            title: 'Profile',
+            description: 'Update your name and email address',
+            emailAddress: 'Email address',
+            fullNamePlaceholder: 'Full name',
+            emailAddressPlaceholder: 'Email address',
+            save: 'Save',
+        },
+        deleteUser: {
+            title: 'Delete account',
+            description: 'Delete your account and all of its resources',
+            warning: 'Warning',
+            warningDescription:
+                'Please proceed with caution, this action cannot be undone.',
+            deleteAccount: 'Delete account',
+            confirmTitle: 'Are you sure you want to delete your account?',
+            confirmDescription:
+                "Once your account is deleted, all of its resources and data will be permanently erased. Please enter your password to confirm you'd like to permanently delete your account.",
+            password: 'Password',
+            cancel: 'Cancel',
+        },
+        settingsSecurity: {
+            title: 'Security',
+            updatePasswordTitle: 'Update password',
+            updatePasswordDescription:
+                'Use a long, random password to keep your account secure',
+            currentPassword: 'Current password',
+            newPassword: 'New password',
+            confirmPassword: 'Confirm password',
+            save: 'Save',
+        },
+        twoFactorAuth: {
+            title: 'Two-factor authentication',
+            description: 'Manage your two-factor authentication settings',
+            enabledInfo:
+                'You will be prompted for a secure, random pin during login, which you can retrieve from the TOTP-supported application on your phone.',
+            disable2fa: 'Disable 2FA',
+            disabledInfo:
+                'When you enable two-factor authentication, you will be prompted for a secure pin during login. This pin can be retrieved from a TOTP-supported application on your phone.',
+            continueSetup: 'Continue setup',
+            enable2fa: 'Enable 2FA',
+        },
+        twoFactorRecoveryCodes: {
+            title: '2FA recovery codes',
+            description:
+                'Recovery codes let you regain access if you lose your 2FA device. Store them in a secure password manager.',
+            hideCodes: 'Hide recovery codes',
+            viewCodes: 'View recovery codes',
+            regenerateCodes: 'Regenerate codes',
+            loadingLabel: 'Loading recovery codes',
+            recoveryCodesLabel: 'Recovery codes',
+            regenerateWarningPrefix:
+                'Each recovery code can be used once to access your account and will be removed after use. If you need more, click ',
+            regenerateWarningBold: 'Regenerate codes',
+            regenerateWarningSuffix: ' above.',
+        },
+        twoFactorSetupModal: {
+            enabledTitle: 'Two-factor authentication enabled',
+            enabledDescription:
+                'Two-factor authentication is now enabled. Scan the QR code or enter the setup key in your authenticator app.',
+            close: 'Close',
+            verifyTitle: 'Verify authentication code',
+            verifyDescription:
+                'Enter the 6-digit code from your authenticator app',
+            continueLabel: 'Continue',
+            enableTitle: 'Enable two-factor authentication',
+            enableDescription:
+                'To finish enabling two-factor authentication, scan the QR code or enter the setup key in your authenticator app',
+            orEnterManually: 'or, enter the code manually',
+            back: 'Back',
+            confirm: 'Confirm',
+        },
+        alertError: {
+            defaultTitle: 'Something went wrong.',
+        },
+        managePasskeys: {
+            title: 'Passkeys',
+            description: 'Manage your passkeys for passwordless sign-in',
+            noPasskeysYet: 'No passkeys yet',
+            addPasskeyHint: 'Add a passkey to sign in without a password',
+        },
+        passkeyItem: {
+            remove: 'Remove',
+            removePasskeyTitle: 'Remove passkey',
+            removePasskeyConfirmPrefix: 'Are you sure you want to remove the "',
+            removePasskeyConfirmSuffix:
+                '" passkey? You will no longer be able to use it to sign in.',
+            cancel: 'Cancel',
+            removing: 'Removing...',
+            removePasskey: 'Remove passkey',
+            addedPrefix: 'Added ',
+            lastUsedPrefix: 'Last used ',
+        },
+        passkeyRegister: {
+            notSupported: 'Passkeys are not supported in this browser.',
+            addPasskey: 'Add passkey',
+            passkeyName: 'Passkey name',
+            passkeyNamePlaceholder: 'e.g., MacBook Pro, iPhone',
+            nameHint: 'A name helps you identify this passkey later.',
+            registering: 'Registering...',
+            registerPasskey: 'Register passkey',
+            cancel: 'Cancel',
+        },
+        passkeyVerify: {
+            signInWithPasskey: 'Sign in with a passkey',
+            authenticating: 'Authenticating...',
+            orContinueWithEmail: 'Or continue with email',
         },
         customerStatus: {
             active: 'Active',

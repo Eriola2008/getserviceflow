@@ -24,26 +24,26 @@ import {
     SelectValue,
 } from '@/components/ui/select';
 import { Spinner } from '@/components/ui/spinner';
+import { useAppLanguage } from '@/lib/app-i18n';
 
 export function InviteCollaboratorDialog() {
     const [open, setOpen] = useState(false);
     const [role, setRole] = useState('employee');
+    const { strings } = useAppLanguage();
+    const t = strings.inviteCollaboratorDialog;
 
     return (
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
                 <Button data-test="invite-collaborator-button">
                     <UserPlus />
-                    Invite a team member
+                    {t.inviteButton}
                 </Button>
             </DialogTrigger>
             <DialogContent>
                 <DialogHeader>
-                    <DialogTitle>Invite a team member</DialogTitle>
-                    <DialogDescription>
-                        A real invitation email is sent to this address. The
-                        link expires automatically after a few days.
-                    </DialogDescription>
+                    <DialogTitle>{t.title}</DialogTitle>
+                    <DialogDescription>{t.description}</DialogDescription>
                 </DialogHeader>
 
                 <Form
@@ -56,7 +56,7 @@ export function InviteCollaboratorDialog() {
                         <>
                             <div className="grid gap-2">
                                 <Label htmlFor="invite-email">
-                                    Email address
+                                    {t.emailAddress}
                                 </Label>
                                 <Input
                                     id="invite-email"
@@ -70,7 +70,7 @@ export function InviteCollaboratorDialog() {
                             </div>
 
                             <div className="grid gap-2">
-                                <Label htmlFor="invite-role">Role</Label>
+                                <Label htmlFor="invite-role">{t.role}</Label>
                                 <Select
                                     name="role"
                                     value={role}
@@ -84,10 +84,10 @@ export function InviteCollaboratorDialog() {
                                     </SelectTrigger>
                                     <SelectContent>
                                         <SelectItem value="manager">
-                                            Manager
+                                            {strings.organizationRoles.manager}
                                         </SelectItem>
                                         <SelectItem value="employee">
-                                            Employee
+                                            {strings.organizationRoles.employee}
                                         </SelectItem>
                                     </SelectContent>
                                 </Select>
@@ -97,7 +97,7 @@ export function InviteCollaboratorDialog() {
                             <DialogFooter className="gap-2">
                                 <DialogClose asChild>
                                     <Button variant="secondary" type="button">
-                                        Cancel
+                                        {t.cancel}
                                     </Button>
                                 </DialogClose>
                                 <Button
@@ -105,7 +105,7 @@ export function InviteCollaboratorDialog() {
                                     data-test="send-invitation-button"
                                 >
                                     {processing && <Spinner />}
-                                    Send invitation
+                                    {t.sendInvitation}
                                 </Button>
                             </DialogFooter>
                         </>
