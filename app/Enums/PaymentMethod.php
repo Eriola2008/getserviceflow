@@ -14,6 +14,7 @@ enum PaymentMethod: string
     case Cheque = 'cheque';
     case MobileMoney = 'mobile_money';
     case Card = 'card';
+    case Paypal = 'paypal';
     case Other = 'other';
 
     public function label(): string
@@ -24,6 +25,7 @@ enum PaymentMethod: string
             self::Cheque => 'Cheque',
             self::MobileMoney => 'Mobile Money',
             self::Card => 'Card',
+            self::Paypal => 'PayPal',
             self::Other => 'Other',
         };
     }

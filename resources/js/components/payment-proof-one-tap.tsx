@@ -9,32 +9,23 @@ import { useAppLanguage } from '@/lib/app-i18n';
 import { cn } from '@/lib/utils';
 import type { PaymentMethodValue } from '@/types';
 
-const ALL_METHODS: PaymentMethodValue[] = [
-    'cash',
-    'mobile_money',
-    'bank_transfer',
-    'card',
-    'cheque',
-    'other',
-];
-
 function configuredMethods(details: PaymentDetails): PaymentMethodValue[] {
     const methods: PaymentMethodValue[] = [];
 
-    if (details.cash_accepted) {
+    if (details.cashAccepted) {
         methods.push('cash');
     }
 
-    if (details.mobile_money_number) {
+    if (details.methods.some((method) => method.type === 'mobile_money')) {
         methods.push('mobile_money');
     }
 
-    if (details.bank_name) {
+    if (details.methods.some((method) => method.type === 'bank_transfer')) {
         methods.push('bank_transfer');
     }
 
-    if (details.card_link) {
-        methods.push('card');
+    if (details.methods.some((method) => method.type === 'paypal')) {
+        methods.push('paypal');
     }
 
     return methods;
@@ -45,7 +36,10 @@ function configuredMethods(details: PaymentDetails): PaymentMethodValue[] {
  * compliqué" — un simple `<input type="file" accept="image/*">` (jamais `capture`, qui
  * forcerait la caméra et retirerait le choix de la galerie côté mobile) poste la preuve dès
  * que la photo est choisie. Le sélecteur de méthode disparaît entièrement quand l'organisation
- * n'a configuré qu'un seul moyen de paiement — il n'y a alors rien à choisir.
+ * n'a configuré qu'un seul moyen de paiement — il n'y a alors rien à choisir. Refonte des moyens
+ * de réception (2026-12-28) : si l'organisation n'a AUCUN moyen actif, ce composant ne rend plus
+ * rien du tout — plus de secours "les 6 méthodes possibles" (bug signalé par le porteur du
+ * projet) — c'est à l'appelant de montrer un message à la place (voir chaque page).
  */
 export function PaymentProofOneTap({
     details,
@@ -67,14 +61,11 @@ export function PaymentProofOneTap({
         bank_transfer: t.bankTransfer,
         cheque: t.cheque,
         card: t.card,
+        paypal: t.paypal,
         other: t.other,
     };
 
-    const pickerMethods = useMemo(() => {
-        const methods = configuredMethods(details);
-
-        return methods.length > 0 ? methods : ALL_METHODS;
-    }, [details]);
+    const pickerMethods = useMemo(() => configuredMethods(details), [details]);
 
     const [method, setMethod] = useState<PaymentMethodValue | ''>(
         pickerMethods.length === 1 ? pickerMethods[0] : '',
@@ -103,6 +94,10 @@ export function PaymentProofOneTap({
                 setError(Object.values(errors)[0] ?? t.somethingWentWrong),
             onFinish: () => setProcessing(false),
         });
+    }
+
+    if (!details.hasActiveMethod) {
+        return null;
     }
 
     return (

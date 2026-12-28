@@ -9,7 +9,7 @@ import photos from './photos';
 import voice from './voice';
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::index
- * @see app/Http/Controllers/AppointmentRequestController.php:38
+ * @see app/Http/Controllers/AppointmentRequestController.php:39
  * @route '/appointment-requests'
  */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -24,7 +24,7 @@ index.definition = {
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::index
- * @see app/Http/Controllers/AppointmentRequestController.php:38
+ * @see app/Http/Controllers/AppointmentRequestController.php:39
  * @route '/appointment-requests'
  */
 index.url = (options?: RouteQueryOptions) => {
@@ -33,7 +33,7 @@ index.url = (options?: RouteQueryOptions) => {
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::index
- * @see app/Http/Controllers/AppointmentRequestController.php:38
+ * @see app/Http/Controllers/AppointmentRequestController.php:39
  * @route '/appointment-requests'
  */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -43,7 +43,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::index
- * @see app/Http/Controllers/AppointmentRequestController.php:38
+ * @see app/Http/Controllers/AppointmentRequestController.php:39
  * @route '/appointment-requests'
  */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -53,7 +53,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::index
- * @see app/Http/Controllers/AppointmentRequestController.php:38
+ * @see app/Http/Controllers/AppointmentRequestController.php:39
  * @route '/appointment-requests'
  */
 const indexForm = (
@@ -65,7 +65,7 @@ const indexForm = (
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::index
- * @see app/Http/Controllers/AppointmentRequestController.php:38
+ * @see app/Http/Controllers/AppointmentRequestController.php:39
  * @route '/appointment-requests'
  */
 indexForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -75,7 +75,7 @@ indexForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::index
- * @see app/Http/Controllers/AppointmentRequestController.php:38
+ * @see app/Http/Controllers/AppointmentRequestController.php:39
  * @route '/appointment-requests'
  */
 indexForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -92,7 +92,7 @@ index.form = indexForm;
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::offerPrice
- * @see app/Http/Controllers/AppointmentRequestController.php:110
+ * @see app/Http/Controllers/AppointmentRequestController.php:111
  * @route '/appointment-requests/{appointmentRequest}/offer-price'
  */
 export const offerPrice = (
@@ -114,7 +114,7 @@ offerPrice.definition = {
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::offerPrice
- * @see app/Http/Controllers/AppointmentRequestController.php:110
+ * @see app/Http/Controllers/AppointmentRequestController.php:111
  * @route '/appointment-requests/{appointmentRequest}/offer-price'
  */
 offerPrice.url = (
@@ -153,7 +153,7 @@ offerPrice.url = (
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::offerPrice
- * @see app/Http/Controllers/AppointmentRequestController.php:110
+ * @see app/Http/Controllers/AppointmentRequestController.php:111
  * @route '/appointment-requests/{appointmentRequest}/offer-price'
  */
 offerPrice.post = (
@@ -170,7 +170,7 @@ offerPrice.post = (
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::offerPrice
- * @see app/Http/Controllers/AppointmentRequestController.php:110
+ * @see app/Http/Controllers/AppointmentRequestController.php:111
  * @route '/appointment-requests/{appointmentRequest}/offer-price'
  */
 const offerPriceForm = (
@@ -187,7 +187,7 @@ const offerPriceForm = (
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::offerPrice
- * @see app/Http/Controllers/AppointmentRequestController.php:110
+ * @see app/Http/Controllers/AppointmentRequestController.php:111
  * @route '/appointment-requests/{appointmentRequest}/offer-price'
  */
 offerPriceForm.post = (
@@ -206,7 +206,7 @@ offerPrice.form = offerPriceForm;
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::decline
- * @see app/Http/Controllers/AppointmentRequestController.php:186
+ * @see app/Http/Controllers/AppointmentRequestController.php:199
  * @route '/appointment-requests/{appointmentRequest}/decline'
  */
 export const decline = (
@@ -228,7 +228,7 @@ decline.definition = {
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::decline
- * @see app/Http/Controllers/AppointmentRequestController.php:186
+ * @see app/Http/Controllers/AppointmentRequestController.php:199
  * @route '/appointment-requests/{appointmentRequest}/decline'
  */
 decline.url = (
@@ -267,7 +267,7 @@ decline.url = (
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::decline
- * @see app/Http/Controllers/AppointmentRequestController.php:186
+ * @see app/Http/Controllers/AppointmentRequestController.php:199
  * @route '/appointment-requests/{appointmentRequest}/decline'
  */
 decline.post = (
@@ -284,7 +284,7 @@ decline.post = (
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::decline
- * @see app/Http/Controllers/AppointmentRequestController.php:186
+ * @see app/Http/Controllers/AppointmentRequestController.php:199
  * @route '/appointment-requests/{appointmentRequest}/decline'
  */
 const declineForm = (
@@ -301,7 +301,7 @@ const declineForm = (
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::decline
- * @see app/Http/Controllers/AppointmentRequestController.php:186
+ * @see app/Http/Controllers/AppointmentRequestController.php:199
  * @route '/appointment-requests/{appointmentRequest}/decline'
  */
 declineForm.post = (

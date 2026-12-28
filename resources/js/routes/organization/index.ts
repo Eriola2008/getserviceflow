@@ -156,7 +156,7 @@ store.form = storeForm;
 
 /**
  * @see \App\Http\Controllers\OrganizationController::edit
- * @see app/Http/Controllers/OrganizationController.php:15
+ * @see app/Http/Controllers/OrganizationController.php:16
  * @route '/organization'
  */
 export const edit = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -171,7 +171,7 @@ edit.definition = {
 
 /**
  * @see \App\Http\Controllers\OrganizationController::edit
- * @see app/Http/Controllers/OrganizationController.php:15
+ * @see app/Http/Controllers/OrganizationController.php:16
  * @route '/organization'
  */
 edit.url = (options?: RouteQueryOptions) => {
@@ -180,7 +180,7 @@ edit.url = (options?: RouteQueryOptions) => {
 
 /**
  * @see \App\Http\Controllers\OrganizationController::edit
- * @see app/Http/Controllers/OrganizationController.php:15
+ * @see app/Http/Controllers/OrganizationController.php:16
  * @route '/organization'
  */
 edit.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -190,7 +190,7 @@ edit.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
  * @see \App\Http\Controllers\OrganizationController::edit
- * @see app/Http/Controllers/OrganizationController.php:15
+ * @see app/Http/Controllers/OrganizationController.php:16
  * @route '/organization'
  */
 edit.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -200,7 +200,7 @@ edit.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
  * @see \App\Http\Controllers\OrganizationController::edit
- * @see app/Http/Controllers/OrganizationController.php:15
+ * @see app/Http/Controllers/OrganizationController.php:16
  * @route '/organization'
  */
 const editForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -210,7 +210,7 @@ const editForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 
 /**
  * @see \App\Http\Controllers\OrganizationController::edit
- * @see app/Http/Controllers/OrganizationController.php:15
+ * @see app/Http/Controllers/OrganizationController.php:16
  * @route '/organization'
  */
 editForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -220,7 +220,7 @@ editForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 
 /**
  * @see \App\Http\Controllers\OrganizationController::edit
- * @see app/Http/Controllers/OrganizationController.php:15
+ * @see app/Http/Controllers/OrganizationController.php:16
  * @route '/organization'
  */
 editForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -237,7 +237,7 @@ edit.form = editForm;
 
 /**
  * @see \App\Http\Controllers\OrganizationController::update
- * @see app/Http/Controllers/OrganizationController.php:37
+ * @see app/Http/Controllers/OrganizationController.php:42
  * @route '/organization'
  */
 export const update = (
@@ -254,7 +254,7 @@ update.definition = {
 
 /**
  * @see \App\Http\Controllers\OrganizationController::update
- * @see app/Http/Controllers/OrganizationController.php:37
+ * @see app/Http/Controllers/OrganizationController.php:42
  * @route '/organization'
  */
 update.url = (options?: RouteQueryOptions) => {
@@ -263,7 +263,7 @@ update.url = (options?: RouteQueryOptions) => {
 
 /**
  * @see \App\Http\Controllers\OrganizationController::update
- * @see app/Http/Controllers/OrganizationController.php:37
+ * @see app/Http/Controllers/OrganizationController.php:42
  * @route '/organization'
  */
 update.patch = (options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -273,7 +273,7 @@ update.patch = (options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
 
 /**
  * @see \App\Http\Controllers\OrganizationController::update
- * @see app/Http/Controllers/OrganizationController.php:37
+ * @see app/Http/Controllers/OrganizationController.php:42
  * @route '/organization'
  */
 const updateForm = (
@@ -290,7 +290,7 @@ const updateForm = (
 
 /**
  * @see \App\Http\Controllers\OrganizationController::update
- * @see app/Http/Controllers/OrganizationController.php:37
+ * @see app/Http/Controllers/OrganizationController.php:42
  * @route '/organization'
  */
 updateForm.patch = (

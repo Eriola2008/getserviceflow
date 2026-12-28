@@ -8,7 +8,7 @@ import {
 import payments from './payments';
 /**
  * @see \App\Http\Controllers\InvoiceController::index
- * @see app/Http/Controllers/InvoiceController.php:30
+ * @see app/Http/Controllers/InvoiceController.php:33
  * @route '/invoices'
  */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -23,7 +23,7 @@ index.definition = {
 
 /**
  * @see \App\Http\Controllers\InvoiceController::index
- * @see app/Http/Controllers/InvoiceController.php:30
+ * @see app/Http/Controllers/InvoiceController.php:33
  * @route '/invoices'
  */
 index.url = (options?: RouteQueryOptions) => {
@@ -32,7 +32,7 @@ index.url = (options?: RouteQueryOptions) => {
 
 /**
  * @see \App\Http\Controllers\InvoiceController::index
- * @see app/Http/Controllers/InvoiceController.php:30
+ * @see app/Http/Controllers/InvoiceController.php:33
  * @route '/invoices'
  */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -42,7 +42,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
  * @see \App\Http\Controllers\InvoiceController::index
- * @see app/Http/Controllers/InvoiceController.php:30
+ * @see app/Http/Controllers/InvoiceController.php:33
  * @route '/invoices'
  */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -52,7 +52,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
  * @see \App\Http\Controllers\InvoiceController::index
- * @see app/Http/Controllers/InvoiceController.php:30
+ * @see app/Http/Controllers/InvoiceController.php:33
  * @route '/invoices'
  */
 const indexForm = (
@@ -64,7 +64,7 @@ const indexForm = (
 
 /**
  * @see \App\Http\Controllers\InvoiceController::index
- * @see app/Http/Controllers/InvoiceController.php:30
+ * @see app/Http/Controllers/InvoiceController.php:33
  * @route '/invoices'
  */
 indexForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -74,7 +74,7 @@ indexForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 
 /**
  * @see \App\Http\Controllers\InvoiceController::index
- * @see app/Http/Controllers/InvoiceController.php:30
+ * @see app/Http/Controllers/InvoiceController.php:33
  * @route '/invoices'
  */
 indexForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -91,7 +91,7 @@ index.form = indexForm;
 
 /**
  * @see \App\Http\Controllers\InvoiceController::create
- * @see app/Http/Controllers/InvoiceController.php:63
+ * @see app/Http/Controllers/InvoiceController.php:66
  * @route '/invoices/create'
  */
 export const create = (
@@ -108,7 +108,7 @@ create.definition = {
 
 /**
  * @see \App\Http\Controllers\InvoiceController::create
- * @see app/Http/Controllers/InvoiceController.php:63
+ * @see app/Http/Controllers/InvoiceController.php:66
  * @route '/invoices/create'
  */
 create.url = (options?: RouteQueryOptions) => {
@@ -117,7 +117,7 @@ create.url = (options?: RouteQueryOptions) => {
 
 /**
  * @see \App\Http\Controllers\InvoiceController::create
- * @see app/Http/Controllers/InvoiceController.php:63
+ * @see app/Http/Controllers/InvoiceController.php:66
  * @route '/invoices/create'
  */
 create.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -127,7 +127,7 @@ create.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
  * @see \App\Http\Controllers\InvoiceController::create
- * @see app/Http/Controllers/InvoiceController.php:63
+ * @see app/Http/Controllers/InvoiceController.php:66
  * @route '/invoices/create'
  */
 create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -137,7 +137,7 @@ create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
  * @see \App\Http\Controllers\InvoiceController::create
- * @see app/Http/Controllers/InvoiceController.php:63
+ * @see app/Http/Controllers/InvoiceController.php:66
  * @route '/invoices/create'
  */
 const createForm = (
@@ -149,7 +149,7 @@ const createForm = (
 
 /**
  * @see \App\Http\Controllers\InvoiceController::create
- * @see app/Http/Controllers/InvoiceController.php:63
+ * @see app/Http/Controllers/InvoiceController.php:66
  * @route '/invoices/create'
  */
 createForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -159,7 +159,7 @@ createForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 
 /**
  * @see \App\Http\Controllers\InvoiceController::create
- * @see app/Http/Controllers/InvoiceController.php:63
+ * @see app/Http/Controllers/InvoiceController.php:66
  * @route '/invoices/create'
  */
 createForm.head = (
@@ -178,7 +178,7 @@ create.form = createForm;
 
 /**
  * @see \App\Http\Controllers\InvoiceController::store
- * @see app/Http/Controllers/InvoiceController.php:116
+ * @see app/Http/Controllers/InvoiceController.php:119
  * @route '/invoices'
  */
 export const store = (
@@ -195,7 +195,7 @@ store.definition = {
 
 /**
  * @see \App\Http\Controllers\InvoiceController::store
- * @see app/Http/Controllers/InvoiceController.php:116
+ * @see app/Http/Controllers/InvoiceController.php:119
  * @route '/invoices'
  */
 store.url = (options?: RouteQueryOptions) => {
@@ -204,7 +204,7 @@ store.url = (options?: RouteQueryOptions) => {
 
 /**
  * @see \App\Http\Controllers\InvoiceController::store
- * @see app/Http/Controllers/InvoiceController.php:116
+ * @see app/Http/Controllers/InvoiceController.php:119
  * @route '/invoices'
  */
 store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -214,7 +214,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
  * @see \App\Http\Controllers\InvoiceController::store
- * @see app/Http/Controllers/InvoiceController.php:116
+ * @see app/Http/Controllers/InvoiceController.php:119
  * @route '/invoices'
  */
 const storeForm = (
@@ -226,7 +226,7 @@ const storeForm = (
 
 /**
  * @see \App\Http\Controllers\InvoiceController::store
- * @see app/Http/Controllers/InvoiceController.php:116
+ * @see app/Http/Controllers/InvoiceController.php:119
  * @route '/invoices'
  */
 storeForm.post = (
@@ -240,7 +240,7 @@ store.form = storeForm;
 
 /**
  * @see \App\Http\Controllers\InvoiceController::edit
- * @see app/Http/Controllers/InvoiceController.php:130
+ * @see app/Http/Controllers/InvoiceController.php:133
  * @route '/invoices/{invoice}/edit'
  */
 export const edit = (
@@ -262,7 +262,7 @@ edit.definition = {
 
 /**
  * @see \App\Http\Controllers\InvoiceController::edit
- * @see app/Http/Controllers/InvoiceController.php:130
+ * @see app/Http/Controllers/InvoiceController.php:133
  * @route '/invoices/{invoice}/edit'
  */
 edit.url = (
@@ -298,7 +298,7 @@ edit.url = (
 
 /**
  * @see \App\Http\Controllers\InvoiceController::edit
- * @see app/Http/Controllers/InvoiceController.php:130
+ * @see app/Http/Controllers/InvoiceController.php:133
  * @route '/invoices/{invoice}/edit'
  */
 edit.get = (
@@ -315,7 +315,7 @@ edit.get = (
 
 /**
  * @see \App\Http\Controllers\InvoiceController::edit
- * @see app/Http/Controllers/InvoiceController.php:130
+ * @see app/Http/Controllers/InvoiceController.php:133
  * @route '/invoices/{invoice}/edit'
  */
 edit.head = (
@@ -332,7 +332,7 @@ edit.head = (
 
 /**
  * @see \App\Http\Controllers\InvoiceController::edit
- * @see app/Http/Controllers/InvoiceController.php:130
+ * @see app/Http/Controllers/InvoiceController.php:133
  * @route '/invoices/{invoice}/edit'
  */
 const editForm = (
@@ -349,7 +349,7 @@ const editForm = (
 
 /**
  * @see \App\Http\Controllers\InvoiceController::edit
- * @see app/Http/Controllers/InvoiceController.php:130
+ * @see app/Http/Controllers/InvoiceController.php:133
  * @route '/invoices/{invoice}/edit'
  */
 editForm.get = (
@@ -366,7 +366,7 @@ editForm.get = (
 
 /**
  * @see \App\Http\Controllers\InvoiceController::edit
- * @see app/Http/Controllers/InvoiceController.php:130
+ * @see app/Http/Controllers/InvoiceController.php:133
  * @route '/invoices/{invoice}/edit'
  */
 editForm.head = (
@@ -389,8 +389,158 @@ editForm.head = (
 edit.form = editForm;
 
 /**
+ * @see \App\Http\Controllers\InvoiceController::pdf
+ * @see app/Http/Controllers/InvoiceController.php:221
+ * @route '/invoices/{invoice}/pdf'
+ */
+export const pdf = (
+    args:
+        | { invoice: string | number }
+        | [invoice: string | number]
+        | string
+        | number,
+    options?: RouteQueryOptions,
+): RouteDefinition<'get'> => ({
+    url: pdf.url(args, options),
+    method: 'get',
+});
+
+pdf.definition = {
+    methods: ['get', 'head'],
+    url: '/invoices/{invoice}/pdf',
+} satisfies RouteDefinition<['get', 'head']>;
+
+/**
+ * @see \App\Http\Controllers\InvoiceController::pdf
+ * @see app/Http/Controllers/InvoiceController.php:221
+ * @route '/invoices/{invoice}/pdf'
+ */
+pdf.url = (
+    args:
+        | { invoice: string | number }
+        | [invoice: string | number]
+        | string
+        | number,
+    options?: RouteQueryOptions,
+) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { invoice: args };
+    }
+
+    if (Array.isArray(args)) {
+        args = {
+            invoice: args[0],
+        };
+    }
+
+    args = applyUrlDefaults(args);
+
+    const parsedArgs = {
+        invoice: args.invoice,
+    };
+
+    return (
+        pdf.definition.url
+            .replace('{invoice}', parsedArgs.invoice.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+    );
+};
+
+/**
+ * @see \App\Http\Controllers\InvoiceController::pdf
+ * @see app/Http/Controllers/InvoiceController.php:221
+ * @route '/invoices/{invoice}/pdf'
+ */
+pdf.get = (
+    args:
+        | { invoice: string | number }
+        | [invoice: string | number]
+        | string
+        | number,
+    options?: RouteQueryOptions,
+): RouteDefinition<'get'> => ({
+    url: pdf.url(args, options),
+    method: 'get',
+});
+
+/**
+ * @see \App\Http\Controllers\InvoiceController::pdf
+ * @see app/Http/Controllers/InvoiceController.php:221
+ * @route '/invoices/{invoice}/pdf'
+ */
+pdf.head = (
+    args:
+        | { invoice: string | number }
+        | [invoice: string | number]
+        | string
+        | number,
+    options?: RouteQueryOptions,
+): RouteDefinition<'head'> => ({
+    url: pdf.url(args, options),
+    method: 'head',
+});
+
+/**
+ * @see \App\Http\Controllers\InvoiceController::pdf
+ * @see app/Http/Controllers/InvoiceController.php:221
+ * @route '/invoices/{invoice}/pdf'
+ */
+const pdfForm = (
+    args:
+        | { invoice: string | number }
+        | [invoice: string | number]
+        | string
+        | number,
+    options?: RouteQueryOptions,
+): RouteFormDefinition<'get'> => ({
+    action: pdf.url(args, options),
+    method: 'get',
+});
+
+/**
+ * @see \App\Http\Controllers\InvoiceController::pdf
+ * @see app/Http/Controllers/InvoiceController.php:221
+ * @route '/invoices/{invoice}/pdf'
+ */
+pdfForm.get = (
+    args:
+        | { invoice: string | number }
+        | [invoice: string | number]
+        | string
+        | number,
+    options?: RouteQueryOptions,
+): RouteFormDefinition<'get'> => ({
+    action: pdf.url(args, options),
+    method: 'get',
+});
+
+/**
+ * @see \App\Http\Controllers\InvoiceController::pdf
+ * @see app/Http/Controllers/InvoiceController.php:221
+ * @route '/invoices/{invoice}/pdf'
+ */
+pdfForm.head = (
+    args:
+        | { invoice: string | number }
+        | [invoice: string | number]
+        | string
+        | number,
+    options?: RouteQueryOptions,
+): RouteFormDefinition<'get'> => ({
+    action: pdf.url(args, {
+        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+            _method: 'HEAD',
+            ...(options?.query ?? options?.mergeQuery ?? {}),
+        },
+    }),
+    method: 'get',
+});
+
+pdf.form = pdfForm;
+
+/**
  * @see \App\Http\Controllers\InvoiceController::update
- * @see app/Http/Controllers/InvoiceController.php:150
+ * @see app/Http/Controllers/InvoiceController.php:153
  * @route '/invoices/{invoice}'
  */
 export const update = (
@@ -412,7 +562,7 @@ update.definition = {
 
 /**
  * @see \App\Http\Controllers\InvoiceController::update
- * @see app/Http/Controllers/InvoiceController.php:150
+ * @see app/Http/Controllers/InvoiceController.php:153
  * @route '/invoices/{invoice}'
  */
 update.url = (
@@ -448,7 +598,7 @@ update.url = (
 
 /**
  * @see \App\Http\Controllers\InvoiceController::update
- * @see app/Http/Controllers/InvoiceController.php:150
+ * @see app/Http/Controllers/InvoiceController.php:153
  * @route '/invoices/{invoice}'
  */
 update.patch = (
@@ -465,7 +615,7 @@ update.patch = (
 
 /**
  * @see \App\Http\Controllers\InvoiceController::update
- * @see app/Http/Controllers/InvoiceController.php:150
+ * @see app/Http/Controllers/InvoiceController.php:153
  * @route '/invoices/{invoice}'
  */
 const updateForm = (
@@ -487,7 +637,7 @@ const updateForm = (
 
 /**
  * @see \App\Http\Controllers\InvoiceController::update
- * @see app/Http/Controllers/InvoiceController.php:150
+ * @see app/Http/Controllers/InvoiceController.php:153
  * @route '/invoices/{invoice}'
  */
 updateForm.patch = (
@@ -511,7 +661,7 @@ update.form = updateForm;
 
 /**
  * @see \App\Http\Controllers\InvoiceController::destroy
- * @see app/Http/Controllers/InvoiceController.php:163
+ * @see app/Http/Controllers/InvoiceController.php:166
  * @route '/invoices/{invoice}'
  */
 export const destroy = (
@@ -533,7 +683,7 @@ destroy.definition = {
 
 /**
  * @see \App\Http\Controllers\InvoiceController::destroy
- * @see app/Http/Controllers/InvoiceController.php:163
+ * @see app/Http/Controllers/InvoiceController.php:166
  * @route '/invoices/{invoice}'
  */
 destroy.url = (
@@ -569,7 +719,7 @@ destroy.url = (
 
 /**
  * @see \App\Http\Controllers\InvoiceController::destroy
- * @see app/Http/Controllers/InvoiceController.php:163
+ * @see app/Http/Controllers/InvoiceController.php:166
  * @route '/invoices/{invoice}'
  */
 destroy.delete = (
@@ -586,7 +736,7 @@ destroy.delete = (
 
 /**
  * @see \App\Http\Controllers\InvoiceController::destroy
- * @see app/Http/Controllers/InvoiceController.php:163
+ * @see app/Http/Controllers/InvoiceController.php:166
  * @route '/invoices/{invoice}'
  */
 const destroyForm = (
@@ -608,7 +758,7 @@ const destroyForm = (
 
 /**
  * @see \App\Http\Controllers\InvoiceController::destroy
- * @see app/Http/Controllers/InvoiceController.php:163
+ * @see app/Http/Controllers/InvoiceController.php:166
  * @route '/invoices/{invoice}'
  */
 destroyForm.delete = (
@@ -632,7 +782,7 @@ destroy.form = destroyForm;
 
 /**
  * @see \App\Http\Controllers\InvoiceController::issue
- * @see app/Http/Controllers/InvoiceController.php:176
+ * @see app/Http/Controllers/InvoiceController.php:179
  * @route '/invoices/{invoice}/issue'
  */
 export const issue = (
@@ -654,7 +804,7 @@ issue.definition = {
 
 /**
  * @see \App\Http\Controllers\InvoiceController::issue
- * @see app/Http/Controllers/InvoiceController.php:176
+ * @see app/Http/Controllers/InvoiceController.php:179
  * @route '/invoices/{invoice}/issue'
  */
 issue.url = (
@@ -690,7 +840,7 @@ issue.url = (
 
 /**
  * @see \App\Http\Controllers\InvoiceController::issue
- * @see app/Http/Controllers/InvoiceController.php:176
+ * @see app/Http/Controllers/InvoiceController.php:179
  * @route '/invoices/{invoice}/issue'
  */
 issue.post = (
@@ -707,7 +857,7 @@ issue.post = (
 
 /**
  * @see \App\Http\Controllers\InvoiceController::issue
- * @see app/Http/Controllers/InvoiceController.php:176
+ * @see app/Http/Controllers/InvoiceController.php:179
  * @route '/invoices/{invoice}/issue'
  */
 const issueForm = (
@@ -724,7 +874,7 @@ const issueForm = (
 
 /**
  * @see \App\Http\Controllers\InvoiceController::issue
- * @see app/Http/Controllers/InvoiceController.php:176
+ * @see app/Http/Controllers/InvoiceController.php:179
  * @route '/invoices/{invoice}/issue'
  */
 issueForm.post = (
@@ -743,7 +893,7 @@ issue.form = issueForm;
 
 /**
  * @see \App\Http\Controllers\InvoiceController::send
- * @see app/Http/Controllers/InvoiceController.php:181
+ * @see app/Http/Controllers/InvoiceController.php:184
  * @route '/invoices/{invoice}/send'
  */
 export const send = (
@@ -765,7 +915,7 @@ send.definition = {
 
 /**
  * @see \App\Http\Controllers\InvoiceController::send
- * @see app/Http/Controllers/InvoiceController.php:181
+ * @see app/Http/Controllers/InvoiceController.php:184
  * @route '/invoices/{invoice}/send'
  */
 send.url = (
@@ -801,7 +951,7 @@ send.url = (
 
 /**
  * @see \App\Http\Controllers\InvoiceController::send
- * @see app/Http/Controllers/InvoiceController.php:181
+ * @see app/Http/Controllers/InvoiceController.php:184
  * @route '/invoices/{invoice}/send'
  */
 send.post = (
@@ -818,7 +968,7 @@ send.post = (
 
 /**
  * @see \App\Http\Controllers\InvoiceController::send
- * @see app/Http/Controllers/InvoiceController.php:181
+ * @see app/Http/Controllers/InvoiceController.php:184
  * @route '/invoices/{invoice}/send'
  */
 const sendForm = (
@@ -835,7 +985,7 @@ const sendForm = (
 
 /**
  * @see \App\Http\Controllers\InvoiceController::send
- * @see app/Http/Controllers/InvoiceController.php:181
+ * @see app/Http/Controllers/InvoiceController.php:184
  * @route '/invoices/{invoice}/send'
  */
 sendForm.post = (
@@ -854,7 +1004,7 @@ send.form = sendForm;
 
 /**
  * @see \App\Http\Controllers\InvoiceController::cancel
- * @see app/Http/Controllers/InvoiceController.php:186
+ * @see app/Http/Controllers/InvoiceController.php:189
  * @route '/invoices/{invoice}/cancel'
  */
 export const cancel = (
@@ -876,7 +1026,7 @@ cancel.definition = {
 
 /**
  * @see \App\Http\Controllers\InvoiceController::cancel
- * @see app/Http/Controllers/InvoiceController.php:186
+ * @see app/Http/Controllers/InvoiceController.php:189
  * @route '/invoices/{invoice}/cancel'
  */
 cancel.url = (
@@ -912,7 +1062,7 @@ cancel.url = (
 
 /**
  * @see \App\Http\Controllers\InvoiceController::cancel
- * @see app/Http/Controllers/InvoiceController.php:186
+ * @see app/Http/Controllers/InvoiceController.php:189
  * @route '/invoices/{invoice}/cancel'
  */
 cancel.post = (
@@ -929,7 +1079,7 @@ cancel.post = (
 
 /**
  * @see \App\Http\Controllers\InvoiceController::cancel
- * @see app/Http/Controllers/InvoiceController.php:186
+ * @see app/Http/Controllers/InvoiceController.php:189
  * @route '/invoices/{invoice}/cancel'
  */
 const cancelForm = (
@@ -946,7 +1096,7 @@ const cancelForm = (
 
 /**
  * @see \App\Http\Controllers\InvoiceController::cancel
- * @see app/Http/Controllers/InvoiceController.php:186
+ * @see app/Http/Controllers/InvoiceController.php:189
  * @route '/invoices/{invoice}/cancel'
  */
 cancelForm.post = (
@@ -968,6 +1118,7 @@ const invoices = {
     create: Object.assign(create, create),
     store: Object.assign(store, store),
     edit: Object.assign(edit, edit),
+    pdf: Object.assign(pdf, pdf),
     update: Object.assign(update, update),
     destroy: Object.assign(destroy, destroy),
     issue: Object.assign(issue, issue),

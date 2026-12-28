@@ -7,7 +7,7 @@ import {
 } from './../../../../wayfinder';
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::index
- * @see app/Http/Controllers/AppointmentRequestController.php:38
+ * @see app/Http/Controllers/AppointmentRequestController.php:39
  * @route '/appointment-requests'
  */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -22,7 +22,7 @@ index.definition = {
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::index
- * @see app/Http/Controllers/AppointmentRequestController.php:38
+ * @see app/Http/Controllers/AppointmentRequestController.php:39
  * @route '/appointment-requests'
  */
 index.url = (options?: RouteQueryOptions) => {
@@ -31,7 +31,7 @@ index.url = (options?: RouteQueryOptions) => {
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::index
- * @see app/Http/Controllers/AppointmentRequestController.php:38
+ * @see app/Http/Controllers/AppointmentRequestController.php:39
  * @route '/appointment-requests'
  */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -41,7 +41,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::index
- * @see app/Http/Controllers/AppointmentRequestController.php:38
+ * @see app/Http/Controllers/AppointmentRequestController.php:39
  * @route '/appointment-requests'
  */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -51,7 +51,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::index
- * @see app/Http/Controllers/AppointmentRequestController.php:38
+ * @see app/Http/Controllers/AppointmentRequestController.php:39
  * @route '/appointment-requests'
  */
 const indexForm = (
@@ -63,7 +63,7 @@ const indexForm = (
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::index
- * @see app/Http/Controllers/AppointmentRequestController.php:38
+ * @see app/Http/Controllers/AppointmentRequestController.php:39
  * @route '/appointment-requests'
  */
 indexForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -73,7 +73,7 @@ indexForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::index
- * @see app/Http/Controllers/AppointmentRequestController.php:38
+ * @see app/Http/Controllers/AppointmentRequestController.php:39
  * @route '/appointment-requests'
  */
 indexForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -90,7 +90,7 @@ index.form = indexForm;
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::showPhoto
- * @see app/Http/Controllers/AppointmentRequestController.php:73
+ * @see app/Http/Controllers/AppointmentRequestController.php:74
  * @route '/appointment-requests/{appointmentRequest}/photos/{photo}'
  */
 export const showPhoto = (
@@ -110,7 +110,7 @@ showPhoto.definition = {
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::showPhoto
- * @see app/Http/Controllers/AppointmentRequestController.php:73
+ * @see app/Http/Controllers/AppointmentRequestController.php:74
  * @route '/appointment-requests/{appointmentRequest}/photos/{photo}'
  */
 showPhoto.url = (
@@ -146,7 +146,7 @@ showPhoto.url = (
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::showPhoto
- * @see app/Http/Controllers/AppointmentRequestController.php:73
+ * @see app/Http/Controllers/AppointmentRequestController.php:74
  * @route '/appointment-requests/{appointmentRequest}/photos/{photo}'
  */
 showPhoto.get = (
@@ -161,7 +161,7 @@ showPhoto.get = (
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::showPhoto
- * @see app/Http/Controllers/AppointmentRequestController.php:73
+ * @see app/Http/Controllers/AppointmentRequestController.php:74
  * @route '/appointment-requests/{appointmentRequest}/photos/{photo}'
  */
 showPhoto.head = (
@@ -176,7 +176,7 @@ showPhoto.head = (
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::showPhoto
- * @see app/Http/Controllers/AppointmentRequestController.php:73
+ * @see app/Http/Controllers/AppointmentRequestController.php:74
  * @route '/appointment-requests/{appointmentRequest}/photos/{photo}'
  */
 const showPhotoForm = (
@@ -191,7 +191,7 @@ const showPhotoForm = (
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::showPhoto
- * @see app/Http/Controllers/AppointmentRequestController.php:73
+ * @see app/Http/Controllers/AppointmentRequestController.php:74
  * @route '/appointment-requests/{appointmentRequest}/photos/{photo}'
  */
 showPhotoForm.get = (
@@ -206,7 +206,7 @@ showPhotoForm.get = (
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::showPhoto
- * @see app/Http/Controllers/AppointmentRequestController.php:73
+ * @see app/Http/Controllers/AppointmentRequestController.php:74
  * @route '/appointment-requests/{appointmentRequest}/photos/{photo}'
  */
 showPhotoForm.head = (
@@ -228,7 +228,7 @@ showPhoto.form = showPhotoForm;
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::showVoice
- * @see app/Http/Controllers/AppointmentRequestController.php:87
+ * @see app/Http/Controllers/AppointmentRequestController.php:88
  * @route '/appointment-requests/{appointmentRequest}/voice'
  */
 export const showVoice = (
@@ -250,7 +250,7 @@ showVoice.definition = {
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::showVoice
- * @see app/Http/Controllers/AppointmentRequestController.php:87
+ * @see app/Http/Controllers/AppointmentRequestController.php:88
  * @route '/appointment-requests/{appointmentRequest}/voice'
  */
 showVoice.url = (
@@ -289,7 +289,7 @@ showVoice.url = (
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::showVoice
- * @see app/Http/Controllers/AppointmentRequestController.php:87
+ * @see app/Http/Controllers/AppointmentRequestController.php:88
  * @route '/appointment-requests/{appointmentRequest}/voice'
  */
 showVoice.get = (
@@ -306,7 +306,7 @@ showVoice.get = (
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::showVoice
- * @see app/Http/Controllers/AppointmentRequestController.php:87
+ * @see app/Http/Controllers/AppointmentRequestController.php:88
  * @route '/appointment-requests/{appointmentRequest}/voice'
  */
 showVoice.head = (
@@ -323,7 +323,7 @@ showVoice.head = (
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::showVoice
- * @see app/Http/Controllers/AppointmentRequestController.php:87
+ * @see app/Http/Controllers/AppointmentRequestController.php:88
  * @route '/appointment-requests/{appointmentRequest}/voice'
  */
 const showVoiceForm = (
@@ -340,7 +340,7 @@ const showVoiceForm = (
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::showVoice
- * @see app/Http/Controllers/AppointmentRequestController.php:87
+ * @see app/Http/Controllers/AppointmentRequestController.php:88
  * @route '/appointment-requests/{appointmentRequest}/voice'
  */
 showVoiceForm.get = (
@@ -357,7 +357,7 @@ showVoiceForm.get = (
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::showVoice
- * @see app/Http/Controllers/AppointmentRequestController.php:87
+ * @see app/Http/Controllers/AppointmentRequestController.php:88
  * @route '/appointment-requests/{appointmentRequest}/voice'
  */
 showVoiceForm.head = (
@@ -381,7 +381,7 @@ showVoice.form = showVoiceForm;
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::offerPrice
- * @see app/Http/Controllers/AppointmentRequestController.php:110
+ * @see app/Http/Controllers/AppointmentRequestController.php:111
  * @route '/appointment-requests/{appointmentRequest}/offer-price'
  */
 export const offerPrice = (
@@ -403,7 +403,7 @@ offerPrice.definition = {
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::offerPrice
- * @see app/Http/Controllers/AppointmentRequestController.php:110
+ * @see app/Http/Controllers/AppointmentRequestController.php:111
  * @route '/appointment-requests/{appointmentRequest}/offer-price'
  */
 offerPrice.url = (
@@ -442,7 +442,7 @@ offerPrice.url = (
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::offerPrice
- * @see app/Http/Controllers/AppointmentRequestController.php:110
+ * @see app/Http/Controllers/AppointmentRequestController.php:111
  * @route '/appointment-requests/{appointmentRequest}/offer-price'
  */
 offerPrice.post = (
@@ -459,7 +459,7 @@ offerPrice.post = (
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::offerPrice
- * @see app/Http/Controllers/AppointmentRequestController.php:110
+ * @see app/Http/Controllers/AppointmentRequestController.php:111
  * @route '/appointment-requests/{appointmentRequest}/offer-price'
  */
 const offerPriceForm = (
@@ -476,7 +476,7 @@ const offerPriceForm = (
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::offerPrice
- * @see app/Http/Controllers/AppointmentRequestController.php:110
+ * @see app/Http/Controllers/AppointmentRequestController.php:111
  * @route '/appointment-requests/{appointmentRequest}/offer-price'
  */
 offerPriceForm.post = (
@@ -495,7 +495,7 @@ offerPrice.form = offerPriceForm;
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::decline
- * @see app/Http/Controllers/AppointmentRequestController.php:186
+ * @see app/Http/Controllers/AppointmentRequestController.php:199
  * @route '/appointment-requests/{appointmentRequest}/decline'
  */
 export const decline = (
@@ -517,7 +517,7 @@ decline.definition = {
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::decline
- * @see app/Http/Controllers/AppointmentRequestController.php:186
+ * @see app/Http/Controllers/AppointmentRequestController.php:199
  * @route '/appointment-requests/{appointmentRequest}/decline'
  */
 decline.url = (
@@ -556,7 +556,7 @@ decline.url = (
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::decline
- * @see app/Http/Controllers/AppointmentRequestController.php:186
+ * @see app/Http/Controllers/AppointmentRequestController.php:199
  * @route '/appointment-requests/{appointmentRequest}/decline'
  */
 decline.post = (
@@ -573,7 +573,7 @@ decline.post = (
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::decline
- * @see app/Http/Controllers/AppointmentRequestController.php:186
+ * @see app/Http/Controllers/AppointmentRequestController.php:199
  * @route '/appointment-requests/{appointmentRequest}/decline'
  */
 const declineForm = (
@@ -590,7 +590,7 @@ const declineForm = (
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::decline
- * @see app/Http/Controllers/AppointmentRequestController.php:186
+ * @see app/Http/Controllers/AppointmentRequestController.php:199
  * @route '/appointment-requests/{appointmentRequest}/decline'
  */
 declineForm.post = (

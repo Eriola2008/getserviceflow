@@ -335,14 +335,22 @@ export type AppStrings = {
         bankName: string;
         bankAccountName: string;
         bankAccountNumber: string;
-        cardPaymentLink: string;
-        cardPaymentLinkHint: string;
         cashAccepted: string;
         paymentInstructions: string;
         paymentInstructionsPlaceholder: string;
         save: string;
         beneficiaryName: string;
         readOnlyNotice: string;
+        mobileMoneyAccountsTitle: string;
+        addMobileMoneyAccount: string;
+        removeAccount: string;
+        bankTransferTitle: string;
+        paypalTitle: string;
+        paypalLinkOrEmail: string;
+        paypalPlaceholder: string;
+        activeToggle: string;
+        noActivePaymentMethodBanner: string;
+        noActivePaymentMethodSummary: string;
     };
     notificationsIndex: {
         description: string;
@@ -487,13 +495,13 @@ export type AppStrings = {
     paymentDetails: {
         title: string;
         mobileMoney: string;
-        beneficiary: string;
         bankTransfer: string;
-        accountIban: string;
-        payByCard: string;
-        openPaymentLink: string;
+        paypal: string;
         cashAccepted: string;
         contactToArrange: string;
+        copyButton: string;
+        copiedFeedback: string;
+        notConfiguredYet: string;
     };
     paymentOneTap: {
         cash: string;
@@ -501,6 +509,7 @@ export type AppStrings = {
         bankTransfer: string;
         cheque: string;
         card: string;
+        paypal: string;
         other: string;
         choosePaymentMethod: string;
         somethingWentWrong: string;
@@ -1350,6 +1359,7 @@ export type AppStrings = {
     };
     invoicesEdit: {
         draftInvoiceFallbackTitle: string;
+        downloadPdf: string;
         totalsTitle: string;
         totalLabel: string;
         paidLabel: string;
@@ -1661,9 +1671,6 @@ export const appTranslations: Record<LandingLanguage, AppStrings> = {
             bankName: 'Nom de la banque',
             bankAccountName: 'Nom du compte bancaire',
             bankAccountNumber: 'Numéro de compte bancaire (IBAN / RIB)',
-            cardPaymentLink: 'Lien de paiement par carte',
-            cardPaymentLinkHint:
-                'Un lien vers votre propre page de paiement par carte, si vous en avez une. Nous ne demandons ni ne stockons jamais de numéro de carte.',
             cashAccepted: 'Les espèces sont acceptées',
             paymentInstructions: 'Instructions de paiement',
             paymentInstructionsPlaceholder:
@@ -1672,6 +1679,18 @@ export const appTranslations: Record<LandingLanguage, AppStrings> = {
             beneficiaryName: 'Nom du bénéficiaire',
             readOnlyNotice:
                 'Seul le propriétaire peut modifier ces informations.',
+            mobileMoneyAccountsTitle: 'Comptes Mobile Money',
+            addMobileMoneyAccount: 'Ajouter un compte Mobile Money',
+            removeAccount: 'Retirer',
+            bankTransferTitle: 'Virement bancaire',
+            paypalTitle: 'PayPal',
+            paypalLinkOrEmail: 'E-mail ou lien PayPal',
+            paypalPlaceholder: 'vous@exemple.com ou https://paypal.me/...',
+            activeToggle: 'Actif',
+            noActivePaymentMethodBanner:
+                'Complétez vos moyens de réception — vos clients ne peuvent pas encore vous payer.',
+            noActivePaymentMethodSummary:
+                'Aucun moyen de paiement actif pour le moment.',
         },
         notificationsIndex: {
             description: 'Toutes les alertes, au même endroit',
@@ -1825,13 +1844,14 @@ export const appTranslations: Record<LandingLanguage, AppStrings> = {
         paymentDetails: {
             title: 'Comment payer',
             mobileMoney: 'Mobile Money',
-            beneficiary: 'Bénéficiaire',
             bankTransfer: 'Virement bancaire',
-            accountIban: 'Compte / IBAN',
-            payByCard: 'Payer par carte',
-            openPaymentLink: 'Ouvrir le lien de paiement',
+            paypal: 'PayPal',
             cashAccepted: 'Les espèces sont acceptées.',
             contactToArrange: 'Contactez-nous pour organiser le paiement.',
+            copyButton: 'Copier',
+            copiedFeedback: 'Copié !',
+            notConfiguredYet:
+                "L'entreprise n'a pas encore renseigné ses coordonnées de paiement.",
         },
         paymentOneTap: {
             cash: 'Espèces',
@@ -1839,6 +1859,7 @@ export const appTranslations: Record<LandingLanguage, AppStrings> = {
             bankTransfer: 'Virement bancaire',
             cheque: 'Chèque',
             card: 'Carte',
+            paypal: 'PayPal',
             other: 'Autre',
             choosePaymentMethod: 'Veuillez indiquer comment vous avez payé.',
             somethingWentWrong: "Une erreur s'est produite.",
@@ -2965,6 +2986,7 @@ export const appTranslations: Record<LandingLanguage, AppStrings> = {
         },
         invoicesEdit: {
             draftInvoiceFallbackTitle: 'Facture brouillon',
+            downloadPdf: 'Télécharger le PDF',
             totalsTitle: 'Totaux',
             totalLabel: 'Total',
             paidLabel: 'Payé',
@@ -3280,9 +3302,6 @@ export const appTranslations: Record<LandingLanguage, AppStrings> = {
             bankName: 'Bank name',
             bankAccountName: 'Bank account name',
             bankAccountNumber: 'Bank account number (IBAN / RIB)',
-            cardPaymentLink: 'Card payment link',
-            cardPaymentLinkHint:
-                'A link to your own card payment page, if you have one. We never ask for or store a card number.',
             cashAccepted: 'Cash is accepted',
             paymentInstructions: 'Payment instructions',
             paymentInstructionsPlaceholder:
@@ -3290,6 +3309,17 @@ export const appTranslations: Record<LandingLanguage, AppStrings> = {
             save: 'Save',
             beneficiaryName: 'Beneficiary name',
             readOnlyNotice: 'Only the owner can change this information.',
+            mobileMoneyAccountsTitle: 'Mobile Money accounts',
+            addMobileMoneyAccount: 'Add a Mobile Money account',
+            removeAccount: 'Remove',
+            bankTransferTitle: 'Bank transfer',
+            paypalTitle: 'PayPal',
+            paypalLinkOrEmail: 'PayPal email or link',
+            paypalPlaceholder: 'you@example.com or https://paypal.me/...',
+            activeToggle: 'Active',
+            noActivePaymentMethodBanner:
+                "Complete your payment methods — your clients can't pay you yet.",
+            noActivePaymentMethodSummary: 'No active payment method yet.',
         },
         notificationsIndex: {
             description: 'Every alert, in one place',
@@ -3443,13 +3473,14 @@ export const appTranslations: Record<LandingLanguage, AppStrings> = {
         paymentDetails: {
             title: "How you'll pay",
             mobileMoney: 'Mobile Money',
-            beneficiary: 'Beneficiary',
             bankTransfer: 'Bank transfer',
-            accountIban: 'Account / IBAN',
-            payByCard: 'Pay by card',
-            openPaymentLink: 'Open payment link',
+            paypal: 'PayPal',
             cashAccepted: 'Cash is accepted.',
             contactToArrange: 'Please contact us to arrange payment.',
+            copyButton: 'Copy',
+            copiedFeedback: 'Copied!',
+            notConfiguredYet:
+                "The company hasn't set up its payment details yet.",
         },
         paymentOneTap: {
             cash: 'Cash',
@@ -3457,6 +3488,7 @@ export const appTranslations: Record<LandingLanguage, AppStrings> = {
             bankTransfer: 'Bank transfer',
             cheque: 'Cheque',
             card: 'Card',
+            paypal: 'PayPal',
             other: 'Other',
             choosePaymentMethod: 'Please choose how you paid.',
             somethingWentWrong: 'Something went wrong.',
@@ -4562,6 +4594,7 @@ export const appTranslations: Record<LandingLanguage, AppStrings> = {
         },
         invoicesEdit: {
             draftInvoiceFallbackTitle: 'Draft invoice',
+            downloadPdf: 'Download PDF',
             totalsTitle: 'Totals',
             totalLabel: 'Total',
             paidLabel: 'Paid',

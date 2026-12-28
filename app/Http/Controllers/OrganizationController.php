@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\Organizations\SyncOrganizationPaymentMethods;
 use App\Enums\OrganizationRole;
 use App\Http\Requests\Organizations\UpdateOrganizationRequest;
 use Illuminate\Http\RedirectResponse;
@@ -29,18 +30,27 @@ class OrganizationController extends Controller
         // l'écraserait silencieusement avec ce modèle complet dépourvu de `role`/
         // `canManageCollaborators`, cassant la navigation sur cette page précisément.
         return Inertia::render('organization/edit', [
-            'organizationDetails' => $organization,
+            'organizationDetails' => [
+                ...$organization->toArray(),
+                'payment_methods' => $organization->paymentMethods,
+                'has_active_payment_method' => $organization->hasActivePaymentMethod(),
+            ],
             'canManage' => Gate::allows('manage-organization'),
         ]);
     }
 
-    public function update(UpdateOrganizationRequest $request): RedirectResponse
+    public function update(UpdateOrganizationRequest $request, SyncOrganizationPaymentMethods $syncPaymentMethods): RedirectResponse
     {
         $organization = $request->user()->activeOrganization();
 
         abort_if($organization === null, 403);
 
-        $organization->update($request->validated());
+        $validated = $request->validated();
+        $methods = $validated['payment_methods'] ?? [];
+        unset($validated['payment_methods']);
+
+        $organization->update($validated);
+        $syncPaymentMethods->handle($organization, $methods);
 
         Inertia::flash('toast', ['type' => 'success', 'message' => 'Organization information updated.']);
 

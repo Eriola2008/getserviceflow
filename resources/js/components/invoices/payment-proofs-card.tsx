@@ -32,13 +32,21 @@ const STATUS_VARIANTS: Record<
 
 function toPaymentOneTapKey(
     value: PaymentProof['payment_method'],
-): 'cash' | 'bankTransfer' | 'cheque' | 'mobileMoney' | 'card' | 'other' {
+):
+    | 'cash'
+    | 'bankTransfer'
+    | 'cheque'
+    | 'mobileMoney'
+    | 'card'
+    | 'paypal'
+    | 'other' {
     const map = {
         cash: 'cash',
         bank_transfer: 'bankTransfer',
         cheque: 'cheque',
         mobile_money: 'mobileMoney',
         card: 'card',
+        paypal: 'paypal',
         other: 'other',
     } as const;
 

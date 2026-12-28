@@ -19,11 +19,14 @@ use App\Models\Appointment;
 use App\Models\Customer;
 use App\Models\Invoice;
 use App\Models\Service;
+use App\Support\PaymentDetailsPresenter;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Inertia\Inertia;
 use Inertia\Response;
+use Symfony\Component\HttpFoundation\Response as HttpResponse;
 
 class InvoiceController extends Controller
 {
@@ -208,6 +211,27 @@ class InvoiceController extends Controller
         Inertia::flash('toast', ['type' => 'success', 'message' => $successMessage]);
 
         return back();
+    }
+
+    /**
+     * Refonte des moyens de réception (2026-12-28) : le côté client pouvait déjà télécharger le
+     * PDF (`ClientInvoiceController::downloadPdf()`) — le côté entreprise ne le pouvait pas du
+     * tout, gap confirmé pendant la reconnaissance. Même template, même construction de props.
+     */
+    public function downloadPdf(int $invoice): HttpResponse
+    {
+        $invoiceModel = Invoice::with(['items', 'customer', 'payments'])->findOrFail($invoice);
+
+        Gate::authorize('view', $invoiceModel);
+
+        $pdf = Pdf::loadView('pdf.invoice', [
+            'invoice' => $invoiceModel,
+            'organization' => $invoiceModel->organization,
+            'payment' => $invoiceModel->payments->sortByDesc('paid_at')->first(),
+            'paymentDetails' => PaymentDetailsPresenter::present($invoiceModel->organization),
+        ]);
+
+        return $pdf->download("{$invoiceModel->invoice_number}.pdf");
     }
 
     public function recordPayment(RecordPaymentRequest $request, int $invoice, RecordPayment $action): RedirectResponse

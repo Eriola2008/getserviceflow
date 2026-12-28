@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Invoices;
 
+use App\Enums\PaymentMethod;
 use App\Models\Invoice;
 use Closure;
 use Illuminate\Foundation\Http\FormRequest;
@@ -40,7 +41,7 @@ class RecordPaymentRequest extends FormRequest
                     }
                 },
             ],
-            'payment_method' => ['required', Rule::in(['cash', 'bank_transfer', 'cheque', 'mobile_money', 'other'])],
+            'payment_method' => ['required', Rule::enum(PaymentMethod::class)],
             'paid_at' => ['required', 'date', 'before_or_equal:today'],
             'payment_reference' => ['nullable', 'string', 'max:255'],
             'notes' => ['nullable', 'string', 'max:2000'],

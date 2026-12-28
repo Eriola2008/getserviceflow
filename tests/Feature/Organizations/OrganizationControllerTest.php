@@ -96,33 +96,91 @@ function baseOrganizationUpdatePayload(): array
 it('lets the owner set the full payment profile, reused everywhere afterward', function () {
     $this->actingAs($this->owner)->patch(route('organization.update'), [
         ...baseOrganizationUpdatePayload(),
-        'payment_mobile_money_network' => 'MTN',
-        'payment_mobile_money_number' => '+229 90 00 00 00',
-        'payment_beneficiary_name' => 'Nettoyage Pro SARL',
-        'payment_bank_name' => 'Ecobank',
-        'payment_bank_account_name' => 'Nettoyage Pro SARL',
-        'payment_bank_account_number' => 'BJ00 0000 0000 0000 0000 0000 00',
-        'payment_card_link' => 'https://pay.example.com/nettoyage-pro',
         'payment_cash_accepted' => '1',
         'payment_collection_method' => 'pay_directly',
         'payment_instructions' => 'Include the invoice number as reference.',
+        'payment_methods' => [
+            [
+                'type' => 'mobile_money',
+                'label' => 'MTN',
+                'account_number' => '+229 90 00 00 00',
+                'is_active' => true,
+            ],
+            [
+                'type' => 'bank_transfer',
+                'label' => 'Ecobank',
+                'account_name' => 'Nettoyage Pro SARL',
+                'account_number' => 'BJ00 0000 0000 0000 0000 0000 00',
+                'is_active' => true,
+            ],
+            [
+                'type' => 'paypal',
+                'link_or_email' => 'pay@nettoyagepro.test',
+                'is_active' => false,
+            ],
+        ],
     ])->assertRedirect(route('organization.edit', absolute: false));
 
     $organization = $this->organization->refresh();
+    $methods = $organization->paymentMethods;
 
-    expect($organization->payment_mobile_money_network)->toBe('MTN')
-        ->and($organization->payment_bank_name)->toBe('Ecobank')
-        ->and($organization->payment_bank_account_number)->toBe('BJ00 0000 0000 0000 0000 0000 00')
-        ->and($organization->payment_card_link)->toBe('https://pay.example.com/nettoyage-pro')
-        ->and($organization->payment_cash_accepted)->toBeTrue()
-        ->and($organization->payment_collection_method->value)->toBe('pay_directly');
+    expect($organization->payment_cash_accepted)->toBeTrue()
+        ->and($organization->payment_collection_method->value)->toBe('pay_directly')
+        ->and($methods)->toHaveCount(3)
+        ->and($methods->firstWhere('type', 'mobile_money')->account_number)->toBe('+229 90 00 00 00')
+        ->and($methods->firstWhere('type', 'bank_transfer')->account_number)->toBe('BJ00 0000 0000 0000 0000 0000 00')
+        ->and($methods->firstWhere('type', 'paypal')->is_active)->toBeFalse();
 });
 
-it('rejects a card payment link that is not a real URL, never accepting raw card data', function () {
+it('accepts the exact mixed string/int payment_methods keys sent by the settings form', function () {
+    // `organization/edit.tsx` sends Mobile Money rows under numeric React-state keys
+    // (`payment_methods[0]`, `payment_methods[1]`...) but the single bank transfer/PayPal rows
+    // under fixed string keys (`payment_methods[bank]`, `payment_methods[paypal]`) — exactly
+    // what PHP's form-urlencoded parsing produces from the real `<Form>` submission, never a
+    // clean sequential list like the test above. `SyncOrganizationPaymentMethods` must re-index
+    // via `array_values()` regardless of this key shape.
     $this->actingAs($this->owner)->patch(route('organization.update'), [
         ...baseOrganizationUpdatePayload(),
-        'payment_card_link' => '4242 4242 4242 4242',
-    ])->assertSessionHasErrors(['payment_card_link']);
+        'payment_methods' => [
+            'bank' => [
+                'type' => 'bank_transfer',
+                'account_number' => 'BJ00 0000 0000 0000',
+                'account_name' => 'Nettoyage Pro SARL',
+                'is_active' => '1',
+            ],
+            'paypal' => [
+                'type' => 'paypal',
+                'link_or_email' => '',
+                'is_active' => '1',
+            ],
+            0 => [
+                'type' => 'mobile_money',
+                'label' => 'MTN',
+                'account_number' => '+229 90 00 00 00',
+                'is_active' => '1',
+            ],
+        ],
+    ])->assertRedirect(route('organization.edit', absolute: false));
+
+    $methods = $this->organization->refresh()->paymentMethods;
+
+    expect($methods)->toHaveCount(2)
+        ->and($methods->firstWhere('type', 'bank_transfer')->account_number)->toBe('BJ00 0000 0000 0000')
+        ->and($methods->firstWhere('type', 'mobile_money')->account_number)->toBe('+229 90 00 00 00');
+});
+
+it('silently drops a mobile money entry left without its account number, never blocking the rest of the form', function () {
+    // `organization/edit.tsx` always submits the fixed bank/PayPal rows even when the owner
+    // leaves them untouched — an incomplete row must never fail the whole save (name, address,
+    // etc. included), only be treated as "not configured".
+    $this->actingAs($this->owner)->patch(route('organization.update'), [
+        ...baseOrganizationUpdatePayload(),
+        'payment_methods' => [
+            ['type' => 'mobile_money', 'label' => 'MTN'],
+        ],
+    ])->assertSessionDoesntHaveErrors()->assertRedirect(route('organization.edit', absolute: false));
+
+    expect($this->organization->refresh()->paymentMethods)->toHaveCount(0);
 });
 
 it('lets the owner uncheck cash accepted after it was previously true', function () {

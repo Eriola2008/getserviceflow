@@ -7,7 +7,7 @@ import {
 } from './../../../wayfinder';
 /**
  * @see \App\Http\Controllers\InvoiceController::store
- * @see app/Http/Controllers/InvoiceController.php:213
+ * @see app/Http/Controllers/InvoiceController.php:237
  * @route '/invoices/{invoice}/payments'
  */
 export const store = (
@@ -29,7 +29,7 @@ store.definition = {
 
 /**
  * @see \App\Http\Controllers\InvoiceController::store
- * @see app/Http/Controllers/InvoiceController.php:213
+ * @see app/Http/Controllers/InvoiceController.php:237
  * @route '/invoices/{invoice}/payments'
  */
 store.url = (
@@ -65,7 +65,7 @@ store.url = (
 
 /**
  * @see \App\Http\Controllers\InvoiceController::store
- * @see app/Http/Controllers/InvoiceController.php:213
+ * @see app/Http/Controllers/InvoiceController.php:237
  * @route '/invoices/{invoice}/payments'
  */
 store.post = (
@@ -82,7 +82,7 @@ store.post = (
 
 /**
  * @see \App\Http\Controllers\InvoiceController::store
- * @see app/Http/Controllers/InvoiceController.php:213
+ * @see app/Http/Controllers/InvoiceController.php:237
  * @route '/invoices/{invoice}/payments'
  */
 const storeForm = (
@@ -99,7 +99,7 @@ const storeForm = (
 
 /**
  * @see \App\Http\Controllers\InvoiceController::store
- * @see app/Http/Controllers/InvoiceController.php:213
+ * @see app/Http/Controllers/InvoiceController.php:237
  * @route '/invoices/{invoice}/payments'
  */
 storeForm.post = (

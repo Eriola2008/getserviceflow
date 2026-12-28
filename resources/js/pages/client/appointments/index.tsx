@@ -217,25 +217,35 @@ export default function ClientAppointmentsIndex({
                                                                     t.payNowTitle
                                                                 }
                                                             />
-                                                            <PaymentProofOneTap
-                                                                details={
-                                                                    paymentDetails
-                                                                }
-                                                                action={
-                                                                    storePaymentProof(
-                                                                        request.invoice_id,
-                                                                    ).url
-                                                                }
-                                                                onSuccess={() =>
-                                                                    router.reload(
-                                                                        {
-                                                                            only: [
-                                                                                'requests',
-                                                                            ],
-                                                                        },
-                                                                    )
-                                                                }
-                                                            />
+                                                            {paymentDetails.hasActiveMethod ? (
+                                                                <PaymentProofOneTap
+                                                                    details={
+                                                                        paymentDetails
+                                                                    }
+                                                                    action={
+                                                                        storePaymentProof(
+                                                                            request.invoice_id,
+                                                                        ).url
+                                                                    }
+                                                                    onSuccess={() =>
+                                                                        router.reload(
+                                                                            {
+                                                                                only: [
+                                                                                    'requests',
+                                                                                ],
+                                                                            },
+                                                                        )
+                                                                    }
+                                                                />
+                                                            ) : (
+                                                                <p className="text-sm text-destructive">
+                                                                    {
+                                                                        strings
+                                                                            .paymentDetails
+                                                                            .notConfiguredYet
+                                                                    }
+                                                                </p>
+                                                            )}
                                                         </>
                                                     )}
                                                     <Button

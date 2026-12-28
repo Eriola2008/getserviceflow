@@ -36,6 +36,17 @@ function makeOrgOwnerCustomerServiceForPaymentTiming(): array
     $customer = Customer::factory()->create(['organization_id' => $organization->id]);
     $service = Service::factory()->create(['organization_id' => $organization->id]);
 
+    // Un moyen de paiement actif par défaut — ces tests couvrent le cycle "payer avant", pas la
+    // garde "aucun moyen configuré" (voir le test dédié plus bas, qui crée délibérément une
+    // organisation sans aucun moyen).
+    app(TenantContext::class)->setOrganization($organization->id);
+    $organization->paymentMethods()->create([
+        'type' => 'mobile_money',
+        'account_number' => '+229 90 00 00 00',
+        'is_active' => true,
+    ]);
+    app(TenantContext::class)->markUnresolved();
+
     return [$organization, $owner, $customer, $service];
 }
 
@@ -77,6 +88,34 @@ it('issues a payable invoice immediately when the owner sets a price on a pay-be
         ->and($invoice->appointment_id)->toBeNull()
         ->and((float) $invoice->total_amount)->toBe(60.0)
         ->and($invoice->customer_id)->toBe($customer->id);
+});
+
+it('refuses to send a pay-before offer when the organization has no active payment method', function () {
+    Notification::fake();
+    $organization = Organization::factory()->create();
+    $owner = User::factory()->create();
+
+    OrganizationMember::factory()->create([
+        'organization_id' => $organization->id,
+        'user_id' => $owner->id,
+        'role' => OrganizationRole::Owner,
+        'status' => 'active',
+    ]);
+
+    $customer = Customer::factory()->create(['organization_id' => $organization->id]);
+    $service = Service::factory()->create(['organization_id' => $organization->id]);
+    $request = makePendingRequestWithTiming($organization, $customer, $service, PaymentTiming::BeforeWork);
+    $member = OrganizationMember::where('organization_id', $organization->id)->where('user_id', $owner->id)->sole();
+
+    $this->actingAs($owner)->post(route('appointment-requests.offer-price', $request), [
+        'final_price' => 60,
+        'offered_start_at' => now()->addDays(2)->format('Y-m-d\TH:i'),
+        'offered_member_id' => $member->id,
+    ])->assertSessionHasErrors(['final_price']);
+
+    $request->refresh();
+    expect($request->status)->toBe(AppointmentRequestStatus::Pending)
+        ->and($request->invoice_id)->toBeNull();
 });
 
 it('does not create any invoice when the owner sets a price on a pay-after request', function () {

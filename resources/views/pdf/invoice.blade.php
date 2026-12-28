@@ -86,28 +86,40 @@
             <td>Total due</td>
             <td class="text-right">{{ \App\Support\MoneyFormatter::format($invoice->total_amount, $invoice->currency) }}</td>
         </tr>
-        @if($invoice->status->value === 'paid' && $paidAt)
-            <tr>
-                <td colspan="2" class="muted" style="padding-top: 8px;">Paid on {{ $paidAt->format('M j, Y') }}</td>
-            </tr>
-        @endif
     </table>
+
+    @if($invoice->status->value === 'paid' && $payment)
+        <div class="payment-box">
+            <h3>Payment received</h3>
+            <div>Method: <strong>{{ \App\Enums\PaymentMethod::from($payment->payment_method)->label() }}</strong></div>
+            @if($payment->payment_reference)
+                <div>Reference: <strong>{{ $payment->payment_reference }}</strong></div>
+            @endif
+            <div>Paid on: <strong>{{ $payment->paid_at?->format('M j, Y') }}</strong></div>
+        </div>
+    @endif
 
     @if($invoice->status->value !== 'paid' && $invoice->status->value !== 'cancelled')
         <div class="payment-box">
             <h3>How to pay</h3>
-            @if($organization->payment_mobile_money_number || $organization->payment_beneficiary_name)
-                @if($organization->payment_mobile_money_number)
-                    <div>Mobile Money: <strong>{{ $organization->payment_mobile_money_number }}</strong></div>
-                @endif
-                @if($organization->payment_beneficiary_name)
-                    <div>Beneficiary: <strong>{{ $organization->payment_beneficiary_name }}</strong></div>
-                @endif
+            @foreach($paymentDetails['methods'] as $method)
+                <div>
+                    @if($method['type'] === 'mobile_money')
+                        Mobile Money{{ $method['label'] ? " ({$method['label']})" : '' }}: <strong>{{ $method['accountNumber'] }}</strong>
+                    @elseif($method['type'] === 'bank_transfer')
+                        Bank transfer: <strong>{{ $method['accountNumber'] }}</strong>{{ $method['accountName'] ? " — {$method['accountName']}" : '' }}
+                    @elseif($method['type'] === 'paypal')
+                        PayPal: <strong>{{ $method['linkOrEmail'] }}</strong>
+                    @endif
+                </div>
+            @endforeach
+            @if($paymentDetails['cashAccepted'])
+                <div>Cash accepted</div>
             @endif
-            @if($organization->payment_instructions)
-                <div style="margin-top: 6px;">{{ $organization->payment_instructions }}</div>
+            @if($paymentDetails['instructions'])
+                <div style="margin-top: 6px;">{{ $paymentDetails['instructions'] }}</div>
             @endif
-            @if(!$organization->payment_mobile_money_number && !$organization->payment_beneficiary_name && !$organization->payment_instructions)
+            @if(!$paymentDetails['hasActiveMethod'])
                 <div>Please contact {{ $organization->name }} directly to arrange payment.</div>
             @endif
         </div>

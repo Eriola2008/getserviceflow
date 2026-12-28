@@ -92,7 +92,7 @@ index.form = indexForm;
 
 /**
  * @see \App\Http\Controllers\Client\ClientAppointmentController::show
- * @see app/Http/Controllers/Client/ClientAppointmentController.php:105
+ * @see app/Http/Controllers/Client/ClientAppointmentController.php:87
  * @route '/client/appointments/{appointment}'
  */
 export const show = (
@@ -114,7 +114,7 @@ show.definition = {
 
 /**
  * @see \App\Http\Controllers\Client\ClientAppointmentController::show
- * @see app/Http/Controllers/Client/ClientAppointmentController.php:105
+ * @see app/Http/Controllers/Client/ClientAppointmentController.php:87
  * @route '/client/appointments/{appointment}'
  */
 show.url = (
@@ -150,7 +150,7 @@ show.url = (
 
 /**
  * @see \App\Http\Controllers\Client\ClientAppointmentController::show
- * @see app/Http/Controllers/Client/ClientAppointmentController.php:105
+ * @see app/Http/Controllers/Client/ClientAppointmentController.php:87
  * @route '/client/appointments/{appointment}'
  */
 show.get = (
@@ -167,7 +167,7 @@ show.get = (
 
 /**
  * @see \App\Http\Controllers\Client\ClientAppointmentController::show
- * @see app/Http/Controllers/Client/ClientAppointmentController.php:105
+ * @see app/Http/Controllers/Client/ClientAppointmentController.php:87
  * @route '/client/appointments/{appointment}'
  */
 show.head = (
@@ -184,7 +184,7 @@ show.head = (
 
 /**
  * @see \App\Http\Controllers\Client\ClientAppointmentController::show
- * @see app/Http/Controllers/Client/ClientAppointmentController.php:105
+ * @see app/Http/Controllers/Client/ClientAppointmentController.php:87
  * @route '/client/appointments/{appointment}'
  */
 const showForm = (
@@ -201,7 +201,7 @@ const showForm = (
 
 /**
  * @see \App\Http\Controllers\Client\ClientAppointmentController::show
- * @see app/Http/Controllers/Client/ClientAppointmentController.php:105
+ * @see app/Http/Controllers/Client/ClientAppointmentController.php:87
  * @route '/client/appointments/{appointment}'
  */
 showForm.get = (
@@ -218,7 +218,7 @@ showForm.get = (
 
 /**
  * @see \App\Http\Controllers\Client\ClientAppointmentController::show
- * @see app/Http/Controllers/Client/ClientAppointmentController.php:105
+ * @see app/Http/Controllers/Client/ClientAppointmentController.php:87
  * @route '/client/appointments/{appointment}'
  */
 showForm.head = (
@@ -242,7 +242,7 @@ show.form = showForm;
 
 /**
  * @see \App\Http\Controllers\Client\ClientAppointmentController::confirm
- * @see app/Http/Controllers/Client/ClientAppointmentController.php:156
+ * @see app/Http/Controllers/Client/ClientAppointmentController.php:138
  * @route '/client/appointments/{appointment}/confirm'
  */
 export const confirm = (
@@ -264,7 +264,7 @@ confirm.definition = {
 
 /**
  * @see \App\Http\Controllers\Client\ClientAppointmentController::confirm
- * @see app/Http/Controllers/Client/ClientAppointmentController.php:156
+ * @see app/Http/Controllers/Client/ClientAppointmentController.php:138
  * @route '/client/appointments/{appointment}/confirm'
  */
 confirm.url = (
@@ -300,7 +300,7 @@ confirm.url = (
 
 /**
  * @see \App\Http\Controllers\Client\ClientAppointmentController::confirm
- * @see app/Http/Controllers/Client/ClientAppointmentController.php:156
+ * @see app/Http/Controllers/Client/ClientAppointmentController.php:138
  * @route '/client/appointments/{appointment}/confirm'
  */
 confirm.post = (
@@ -317,7 +317,7 @@ confirm.post = (
 
 /**
  * @see \App\Http\Controllers\Client\ClientAppointmentController::confirm
- * @see app/Http/Controllers/Client/ClientAppointmentController.php:156
+ * @see app/Http/Controllers/Client/ClientAppointmentController.php:138
  * @route '/client/appointments/{appointment}/confirm'
  */
 const confirmForm = (
@@ -334,7 +334,7 @@ const confirmForm = (
 
 /**
  * @see \App\Http\Controllers\Client\ClientAppointmentController::confirm
- * @see app/Http/Controllers/Client/ClientAppointmentController.php:156
+ * @see app/Http/Controllers/Client/ClientAppointmentController.php:138
  * @route '/client/appointments/{appointment}/confirm'
  */
 confirmForm.post = (
@@ -353,7 +353,7 @@ confirm.form = confirmForm;
 
 /**
  * @see \App\Http\Controllers\Client\ClientAppointmentController::requestReschedule
- * @see app/Http/Controllers/Client/ClientAppointmentController.php:173
+ * @see app/Http/Controllers/Client/ClientAppointmentController.php:155
  * @route '/client/appointments/{appointment}/request-reschedule'
  */
 export const requestReschedule = (
@@ -375,7 +375,7 @@ requestReschedule.definition = {
 
 /**
  * @see \App\Http\Controllers\Client\ClientAppointmentController::requestReschedule
- * @see app/Http/Controllers/Client/ClientAppointmentController.php:173
+ * @see app/Http/Controllers/Client/ClientAppointmentController.php:155
  * @route '/client/appointments/{appointment}/request-reschedule'
  */
 requestReschedule.url = (
@@ -411,7 +411,7 @@ requestReschedule.url = (
 
 /**
  * @see \App\Http\Controllers\Client\ClientAppointmentController::requestReschedule
- * @see app/Http/Controllers/Client/ClientAppointmentController.php:173
+ * @see app/Http/Controllers/Client/ClientAppointmentController.php:155
  * @route '/client/appointments/{appointment}/request-reschedule'
  */
 requestReschedule.post = (
@@ -428,7 +428,7 @@ requestReschedule.post = (
 
 /**
  * @see \App\Http\Controllers\Client\ClientAppointmentController::requestReschedule
- * @see app/Http/Controllers/Client/ClientAppointmentController.php:173
+ * @see app/Http/Controllers/Client/ClientAppointmentController.php:155
  * @route '/client/appointments/{appointment}/request-reschedule'
  */
 const requestRescheduleForm = (
@@ -445,7 +445,7 @@ const requestRescheduleForm = (
 
 /**
  * @see \App\Http\Controllers\Client\ClientAppointmentController::requestReschedule
- * @see app/Http/Controllers/Client/ClientAppointmentController.php:173
+ * @see app/Http/Controllers/Client/ClientAppointmentController.php:155
  * @route '/client/appointments/{appointment}/request-reschedule'
  */
 requestRescheduleForm.post = (
@@ -464,7 +464,7 @@ requestReschedule.form = requestRescheduleForm;
 
 /**
  * @see \App\Http\Controllers\Client\ClientAppointmentController::requestCancellation
- * @see app/Http/Controllers/Client/ClientAppointmentController.php:190
+ * @see app/Http/Controllers/Client/ClientAppointmentController.php:172
  * @route '/client/appointments/{appointment}/request-cancellation'
  */
 export const requestCancellation = (
@@ -486,7 +486,7 @@ requestCancellation.definition = {
 
 /**
  * @see \App\Http\Controllers\Client\ClientAppointmentController::requestCancellation
- * @see app/Http/Controllers/Client/ClientAppointmentController.php:190
+ * @see app/Http/Controllers/Client/ClientAppointmentController.php:172
  * @route '/client/appointments/{appointment}/request-cancellation'
  */
 requestCancellation.url = (
@@ -522,7 +522,7 @@ requestCancellation.url = (
 
 /**
  * @see \App\Http\Controllers\Client\ClientAppointmentController::requestCancellation
- * @see app/Http/Controllers/Client/ClientAppointmentController.php:190
+ * @see app/Http/Controllers/Client/ClientAppointmentController.php:172
  * @route '/client/appointments/{appointment}/request-cancellation'
  */
 requestCancellation.post = (
@@ -539,7 +539,7 @@ requestCancellation.post = (
 
 /**
  * @see \App\Http\Controllers\Client\ClientAppointmentController::requestCancellation
- * @see app/Http/Controllers/Client/ClientAppointmentController.php:190
+ * @see app/Http/Controllers/Client/ClientAppointmentController.php:172
  * @route '/client/appointments/{appointment}/request-cancellation'
  */
 const requestCancellationForm = (
@@ -556,7 +556,7 @@ const requestCancellationForm = (
 
 /**
  * @see \App\Http\Controllers\Client\ClientAppointmentController::requestCancellation
- * @see app/Http/Controllers/Client/ClientAppointmentController.php:190
+ * @see app/Http/Controllers/Client/ClientAppointmentController.php:172
  * @route '/client/appointments/{appointment}/request-cancellation'
  */
 requestCancellationForm.post = (

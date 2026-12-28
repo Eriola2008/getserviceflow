@@ -1,6 +1,6 @@
 import { Form, Head, Link } from '@inertiajs/react';
-import { Users } from 'lucide-react';
-import { useState } from 'react';
+import { Plus, Trash2, TriangleAlert, Users } from 'lucide-react';
+import { useRef, useState } from 'react';
 import OrganizationController from '@/actions/App/Http/Controllers/OrganizationController';
 import Heading from '@/components/heading';
 import InputError from '@/components/input-error';
@@ -16,6 +16,14 @@ import { listIanaTimezones } from '@/lib/timezones';
 import { useAppLanguage } from '@/lib/app-i18n';
 import { collaborators, edit } from '@/routes/organization';
 import type { Organization } from '@/types';
+
+type MobileMoneyRowState = {
+    key: number;
+    label: string;
+    account_number: string;
+    account_name: string;
+    is_active: boolean;
+};
 
 type Props = {
     organizationDetails: Organization;
@@ -68,6 +76,45 @@ export default function OrganizationEdit({
     );
     const [timezone, setTimezone] = useState(organizationDetails.timezone);
     const [currency, setCurrency] = useState(organizationDetails.currency);
+
+    const bankTransferMethod = organizationDetails.payment_methods.find(
+        (method) => method.type === 'bank_transfer',
+    );
+    const paypalMethod = organizationDetails.payment_methods.find(
+        (method) => method.type === 'paypal',
+    );
+
+    const [mobileMoneyRows, setMobileMoneyRows] = useState<
+        MobileMoneyRowState[]
+    >(() =>
+        organizationDetails.payment_methods
+            .filter((method) => method.type === 'mobile_money')
+            .map((method, index) => ({
+                key: index,
+                label: method.label ?? '',
+                account_number: method.account_number ?? '',
+                account_name: method.account_name ?? '',
+                is_active: method.is_active,
+            })),
+    );
+    const nextMobileMoneyKey = useRef(mobileMoneyRows.length);
+
+    function addMobileMoneyRow() {
+        setMobileMoneyRows((rows) => [
+            ...rows,
+            {
+                key: nextMobileMoneyKey.current++,
+                label: '',
+                account_number: '',
+                account_name: '',
+                is_active: true,
+            },
+        ]);
+    }
+
+    function removeMobileMoneyRow(key: number) {
+        setMobileMoneyRows((rows) => rows.filter((row) => row.key !== key));
+    }
 
     const selectedCountry = countryCode ? findCountry(countryCode) : undefined;
     const timezoneOptions =
@@ -391,6 +438,15 @@ export default function OrganizationEdit({
                                                 </p>
                                             </div>
 
+                                            {!organizationDetails.has_active_payment_method && (
+                                                <div className="flex items-start gap-2 rounded-md border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
+                                                    <TriangleAlert className="mt-0.5 size-4 shrink-0" />
+                                                    {
+                                                        t.noActivePaymentMethodBanner
+                                                    }
+                                                </div>
+                                            )}
+
                                             <div className="grid gap-2">
                                                 <Label htmlFor="payment_collection_method">
                                                     {t.whoGetsPaid}{' '}
@@ -426,205 +482,274 @@ export default function OrganizationEdit({
                                                 />
                                             </div>
 
-                                            <div className="grid grid-cols-2 gap-4">
-                                                <div className="grid gap-2">
-                                                    <Label htmlFor="payment_mobile_money_network">
-                                                        {t.mobileMoneyNetwork}{' '}
-                                                        <span className="text-muted-foreground">
-                                                            (
-                                                            {
-                                                                strings.common
-                                                                    .optional
+                                            <div className="space-y-3 rounded-md border p-3">
+                                                <div className="flex items-center justify-between">
+                                                    <h4 className="text-sm font-medium">
+                                                        {
+                                                            t.mobileMoneyAccountsTitle
+                                                        }
+                                                    </h4>
+                                                    <Button
+                                                        type="button"
+                                                        variant="outline"
+                                                        size="sm"
+                                                        onClick={
+                                                            addMobileMoneyRow
+                                                        }
+                                                    >
+                                                        <Plus />
+                                                        {
+                                                            t.addMobileMoneyAccount
+                                                        }
+                                                    </Button>
+                                                </div>
+
+                                                {mobileMoneyRows.map(
+                                                    (row, rowIndex) => (
+                                                        <div
+                                                            key={row.key}
+                                                            className="space-y-2 rounded-md border p-3"
+                                                        >
+                                                            <input
+                                                                type="hidden"
+                                                                name={`payment_methods[${row.key}][type]`}
+                                                                value="mobile_money"
+                                                            />
+                                                            <div className="grid grid-cols-2 gap-3">
+                                                                <div className="grid gap-1.5">
+                                                                    <Label
+                                                                        htmlFor={`mobile_money_label_${row.key}`}
+                                                                    >
+                                                                        {
+                                                                            t.mobileMoneyNetwork
+                                                                        }
+                                                                    </Label>
+                                                                    <Input
+                                                                        id={`mobile_money_label_${row.key}`}
+                                                                        name={`payment_methods[${row.key}][label]`}
+                                                                        placeholder={
+                                                                            t.mobileMoneyNetworkPlaceholder
+                                                                        }
+                                                                        defaultValue={
+                                                                            row.label
+                                                                        }
+                                                                    />
+                                                                    <InputError
+                                                                        message={
+                                                                            errors[
+                                                                                `payment_methods.${rowIndex}.label`
+                                                                            ]
+                                                                        }
+                                                                    />
+                                                                </div>
+                                                                <div className="grid gap-1.5">
+                                                                    <Label
+                                                                        htmlFor={`mobile_money_number_${row.key}`}
+                                                                    >
+                                                                        {
+                                                                            t.mobileMoneyNumber
+                                                                        }
+                                                                    </Label>
+                                                                    <Input
+                                                                        id={`mobile_money_number_${row.key}`}
+                                                                        name={`payment_methods[${row.key}][account_number]`}
+                                                                        defaultValue={
+                                                                            row.account_number
+                                                                        }
+                                                                    />
+                                                                    <InputError
+                                                                        message={
+                                                                            errors[
+                                                                                `payment_methods.${rowIndex}.account_number`
+                                                                            ]
+                                                                        }
+                                                                    />
+                                                                </div>
+                                                            </div>
+                                                            <div className="grid gap-1.5">
+                                                                <Label
+                                                                    htmlFor={`mobile_money_account_name_${row.key}`}
+                                                                >
+                                                                    {
+                                                                        t.mobileMoneyAccountName
+                                                                    }
+                                                                </Label>
+                                                                <Input
+                                                                    id={`mobile_money_account_name_${row.key}`}
+                                                                    name={`payment_methods[${row.key}][account_name]`}
+                                                                    defaultValue={
+                                                                        row.account_name
+                                                                    }
+                                                                />
+                                                            </div>
+                                                            <div className="flex items-center justify-between">
+                                                                <label className="flex items-center gap-2 text-sm">
+                                                                    <input
+                                                                        type="hidden"
+                                                                        name={`payment_methods[${row.key}][is_active]`}
+                                                                        value="0"
+                                                                    />
+                                                                    <input
+                                                                        type="checkbox"
+                                                                        name={`payment_methods[${row.key}][is_active]`}
+                                                                        value="1"
+                                                                        defaultChecked={
+                                                                            row.is_active
+                                                                        }
+                                                                        className="size-4 rounded border-input"
+                                                                    />
+                                                                    {
+                                                                        t.activeToggle
+                                                                    }
+                                                                </label>
+                                                                <Button
+                                                                    type="button"
+                                                                    variant="ghost"
+                                                                    size="sm"
+                                                                    onClick={() =>
+                                                                        removeMobileMoneyRow(
+                                                                            row.key,
+                                                                        )
+                                                                    }
+                                                                >
+                                                                    <Trash2 />
+                                                                    {
+                                                                        t.removeAccount
+                                                                    }
+                                                                </Button>
+                                                            </div>
+                                                        </div>
+                                                    ),
+                                                )}
+                                            </div>
+
+                                            <div className="space-y-3 rounded-md border p-3">
+                                                <h4 className="text-sm font-medium">
+                                                    {t.bankTransferTitle}
+                                                </h4>
+                                                <input
+                                                    type="hidden"
+                                                    name="payment_methods[bank][type]"
+                                                    value="bank_transfer"
+                                                />
+                                                <div className="grid grid-cols-2 gap-3">
+                                                    <div className="grid gap-1.5">
+                                                        <Label htmlFor="bank_label">
+                                                            {t.bankName}
+                                                        </Label>
+                                                        <Input
+                                                            id="bank_label"
+                                                            name="payment_methods[bank][label]"
+                                                            defaultValue={
+                                                                bankTransferMethod?.label ??
+                                                                ''
                                                             }
-                                                            )
-                                                        </span>
+                                                        />
+                                                    </div>
+                                                    <div className="grid gap-1.5">
+                                                        <Label htmlFor="bank_account_name">
+                                                            {t.bankAccountName}
+                                                        </Label>
+                                                        <Input
+                                                            id="bank_account_name"
+                                                            name="payment_methods[bank][account_name]"
+                                                            defaultValue={
+                                                                bankTransferMethod?.account_name ??
+                                                                ''
+                                                            }
+                                                        />
+                                                    </div>
+                                                </div>
+                                                <div className="grid gap-1.5">
+                                                    <Label htmlFor="bank_account_number">
+                                                        {t.bankAccountNumber}
                                                     </Label>
                                                     <Input
-                                                        id="payment_mobile_money_network"
-                                                        name="payment_mobile_money_network"
+                                                        id="bank_account_number"
+                                                        name="payment_methods[bank][account_number]"
+                                                        defaultValue={
+                                                            bankTransferMethod?.account_number ??
+                                                            ''
+                                                        }
+                                                    />
+                                                    <InputError
+                                                        message={
+                                                            errors[
+                                                                'payment_methods.bank.account_number'
+                                                            ]
+                                                        }
+                                                    />
+                                                </div>
+                                                <label className="flex items-center gap-2 text-sm">
+                                                    <input
+                                                        type="hidden"
+                                                        name="payment_methods[bank][is_active]"
+                                                        value="0"
+                                                    />
+                                                    <input
+                                                        type="checkbox"
+                                                        name="payment_methods[bank][is_active]"
+                                                        value="1"
+                                                        defaultChecked={
+                                                            bankTransferMethod?.is_active ??
+                                                            true
+                                                        }
+                                                        className="size-4 rounded border-input"
+                                                    />
+                                                    {t.activeToggle}
+                                                </label>
+                                            </div>
+
+                                            <div className="space-y-3 rounded-md border p-3">
+                                                <h4 className="text-sm font-medium">
+                                                    {t.paypalTitle}
+                                                </h4>
+                                                <input
+                                                    type="hidden"
+                                                    name="payment_methods[paypal][type]"
+                                                    value="paypal"
+                                                />
+                                                <div className="grid gap-1.5">
+                                                    <Label htmlFor="paypal_link_or_email">
+                                                        {t.paypalLinkOrEmail}
+                                                    </Label>
+                                                    <Input
+                                                        id="paypal_link_or_email"
+                                                        name="payment_methods[paypal][link_or_email]"
                                                         placeholder={
-                                                            t.mobileMoneyNetworkPlaceholder
+                                                            t.paypalPlaceholder
                                                         }
                                                         defaultValue={
-                                                            organizationDetails.payment_mobile_money_network ??
+                                                            paypalMethod?.link_or_email ??
                                                             ''
                                                         }
                                                     />
                                                     <InputError
                                                         message={
-                                                            errors.payment_mobile_money_network
+                                                            errors[
+                                                                'payment_methods.paypal.link_or_email'
+                                                            ]
                                                         }
                                                     />
                                                 </div>
-
-                                                <div className="grid gap-2">
-                                                    <Label htmlFor="payment_mobile_money_number">
-                                                        {t.mobileMoneyNumber}{' '}
-                                                        <span className="text-muted-foreground">
-                                                            (
-                                                            {
-                                                                strings.common
-                                                                    .optional
-                                                            }
-                                                            )
-                                                        </span>
-                                                    </Label>
-                                                    <Input
-                                                        id="payment_mobile_money_number"
-                                                        name="payment_mobile_money_number"
-                                                        defaultValue={
-                                                            organizationDetails.payment_mobile_money_number ??
-                                                            ''
-                                                        }
+                                                <label className="flex items-center gap-2 text-sm">
+                                                    <input
+                                                        type="hidden"
+                                                        name="payment_methods[paypal][is_active]"
+                                                        value="0"
                                                     />
-                                                    <InputError
-                                                        message={
-                                                            errors.payment_mobile_money_number
+                                                    <input
+                                                        type="checkbox"
+                                                        name="payment_methods[paypal][is_active]"
+                                                        value="1"
+                                                        defaultChecked={
+                                                            paypalMethod?.is_active ??
+                                                            true
                                                         }
+                                                        className="size-4 rounded border-input"
                                                     />
-                                                </div>
-                                            </div>
-
-                                            <div className="grid gap-2">
-                                                <Label htmlFor="payment_beneficiary_name">
-                                                    {t.mobileMoneyAccountName}{' '}
-                                                    <span className="text-muted-foreground">
-                                                        (
-                                                        {
-                                                            strings.common
-                                                                .optional
-                                                        }
-                                                        )
-                                                    </span>
-                                                </Label>
-                                                <Input
-                                                    id="payment_beneficiary_name"
-                                                    name="payment_beneficiary_name"
-                                                    defaultValue={
-                                                        organizationDetails.payment_beneficiary_name ??
-                                                        ''
-                                                    }
-                                                />
-                                                <InputError
-                                                    message={
-                                                        errors.payment_beneficiary_name
-                                                    }
-                                                />
-                                            </div>
-
-                                            <div className="grid grid-cols-2 gap-4">
-                                                <div className="grid gap-2">
-                                                    <Label htmlFor="payment_bank_name">
-                                                        {t.bankName}{' '}
-                                                        <span className="text-muted-foreground">
-                                                            (
-                                                            {
-                                                                strings.common
-                                                                    .optional
-                                                            }
-                                                            )
-                                                        </span>
-                                                    </Label>
-                                                    <Input
-                                                        id="payment_bank_name"
-                                                        name="payment_bank_name"
-                                                        defaultValue={
-                                                            organizationDetails.payment_bank_name ??
-                                                            ''
-                                                        }
-                                                    />
-                                                    <InputError
-                                                        message={
-                                                            errors.payment_bank_name
-                                                        }
-                                                    />
-                                                </div>
-
-                                                <div className="grid gap-2">
-                                                    <Label htmlFor="payment_bank_account_name">
-                                                        {t.bankAccountName}{' '}
-                                                        <span className="text-muted-foreground">
-                                                            (
-                                                            {
-                                                                strings.common
-                                                                    .optional
-                                                            }
-                                                            )
-                                                        </span>
-                                                    </Label>
-                                                    <Input
-                                                        id="payment_bank_account_name"
-                                                        name="payment_bank_account_name"
-                                                        defaultValue={
-                                                            organizationDetails.payment_bank_account_name ??
-                                                            ''
-                                                        }
-                                                    />
-                                                    <InputError
-                                                        message={
-                                                            errors.payment_bank_account_name
-                                                        }
-                                                    />
-                                                </div>
-                                            </div>
-
-                                            <div className="grid gap-2">
-                                                <Label htmlFor="payment_bank_account_number">
-                                                    {t.bankAccountNumber}{' '}
-                                                    <span className="text-muted-foreground">
-                                                        (
-                                                        {
-                                                            strings.common
-                                                                .optional
-                                                        }
-                                                        )
-                                                    </span>
-                                                </Label>
-                                                <Input
-                                                    id="payment_bank_account_number"
-                                                    name="payment_bank_account_number"
-                                                    defaultValue={
-                                                        organizationDetails.payment_bank_account_number ??
-                                                        ''
-                                                    }
-                                                />
-                                                <InputError
-                                                    message={
-                                                        errors.payment_bank_account_number
-                                                    }
-                                                />
-                                            </div>
-
-                                            <div className="grid gap-2">
-                                                <Label htmlFor="payment_card_link">
-                                                    {t.cardPaymentLink}{' '}
-                                                    <span className="text-muted-foreground">
-                                                        (
-                                                        {
-                                                            strings.common
-                                                                .optional
-                                                        }
-                                                        )
-                                                    </span>
-                                                </Label>
-                                                <Input
-                                                    id="payment_card_link"
-                                                    name="payment_card_link"
-                                                    type="url"
-                                                    placeholder="https://..."
-                                                    defaultValue={
-                                                        organizationDetails.payment_card_link ??
-                                                        ''
-                                                    }
-                                                />
-                                                <p className="text-xs text-muted-foreground">
-                                                    {t.cardPaymentLinkHint}
-                                                </p>
-                                                <InputError
-                                                    message={
-                                                        errors.payment_card_link
-                                                    }
-                                                />
+                                                    {t.activeToggle}
+                                                </label>
                                             </div>
 
                                             <div className="flex items-center gap-2">
@@ -749,18 +874,52 @@ export default function OrganizationEdit({
                                     label={t.timeZone}
                                     value={organizationDetails.timezone}
                                 />
-                                <Field
-                                    label={t.mobileMoneyNumber}
-                                    value={
-                                        organizationDetails.payment_mobile_money_number
-                                    }
-                                />
-                                <Field
-                                    label={t.beneficiaryName}
-                                    value={
-                                        organizationDetails.payment_beneficiary_name
-                                    }
-                                />
+                                <div className="grid gap-0.5">
+                                    <dt className="text-muted-foreground">
+                                        {t.paymentDetailsTitle}
+                                    </dt>
+                                    <dd>
+                                        {organizationDetails.has_active_payment_method ? (
+                                            <ul className="space-y-1">
+                                                {organizationDetails.payment_cash_accepted && (
+                                                    <li>{t.cashAccepted}</li>
+                                                )}
+                                                {organizationDetails.payment_methods
+                                                    .filter(
+                                                        (method) =>
+                                                            method.is_active,
+                                                    )
+                                                    .map(
+                                                        (
+                                                            method,
+                                                            methodIndex,
+                                                        ) => (
+                                                            <li
+                                                                key={
+                                                                    methodIndex
+                                                                }
+                                                                className="font-medium"
+                                                            >
+                                                                {method.type ===
+                                                                    'mobile_money' &&
+                                                                    `${t.mobileMoneyNetwork}${method.label ? ` (${method.label})` : ''}: ${method.account_number}`}
+                                                                {method.type ===
+                                                                    'bank_transfer' &&
+                                                                    `${t.bankTransferTitle}: ${method.account_number}`}
+                                                                {method.type ===
+                                                                    'paypal' &&
+                                                                    `${t.paypalTitle}: ${method.link_or_email}`}
+                                                            </li>
+                                                        ),
+                                                    )}
+                                            </ul>
+                                        ) : (
+                                            <span className="text-muted-foreground">
+                                                {t.noActivePaymentMethodSummary}
+                                            </span>
+                                        )}
+                                    </dd>
+                                </div>
                                 <Field
                                     label={t.paymentInstructions}
                                     value={

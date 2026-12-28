@@ -157,14 +157,26 @@ export default function ClientInvoicesIndex({
                                                     <PaymentDetailsNote
                                                         details={paymentDetails}
                                                     />
-                                                    <PaymentProofOneTap
-                                                        details={paymentDetails}
-                                                        action={
-                                                            storePaymentProof(
-                                                                invoice.id,
-                                                            ).url
-                                                        }
-                                                    />
+                                                    {paymentDetails.hasActiveMethod ? (
+                                                        <PaymentProofOneTap
+                                                            details={
+                                                                paymentDetails
+                                                            }
+                                                            action={
+                                                                storePaymentProof(
+                                                                    invoice.id,
+                                                                ).url
+                                                            }
+                                                        />
+                                                    ) : (
+                                                        <p className="text-sm text-destructive">
+                                                            {
+                                                                strings
+                                                                    .paymentDetails
+                                                                    .notConfiguredYet
+                                                            }
+                                                        </p>
+                                                    )}
                                                 </div>
                                             )}
                                     </CardContent>

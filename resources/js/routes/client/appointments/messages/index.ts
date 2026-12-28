@@ -7,7 +7,7 @@ import {
 } from './../../../../wayfinder';
 /**
  * @see \App\Http\Controllers\Client\ClientAppointmentController::store
- * @see app/Http/Controllers/Client/ClientAppointmentController.php:207
+ * @see app/Http/Controllers/Client/ClientAppointmentController.php:189
  * @route '/client/appointments/{appointment}/messages'
  */
 export const store = (
@@ -29,7 +29,7 @@ store.definition = {
 
 /**
  * @see \App\Http\Controllers\Client\ClientAppointmentController::store
- * @see app/Http/Controllers/Client/ClientAppointmentController.php:207
+ * @see app/Http/Controllers/Client/ClientAppointmentController.php:189
  * @route '/client/appointments/{appointment}/messages'
  */
 store.url = (
@@ -65,7 +65,7 @@ store.url = (
 
 /**
  * @see \App\Http\Controllers\Client\ClientAppointmentController::store
- * @see app/Http/Controllers/Client/ClientAppointmentController.php:207
+ * @see app/Http/Controllers/Client/ClientAppointmentController.php:189
  * @route '/client/appointments/{appointment}/messages'
  */
 store.post = (
@@ -82,7 +82,7 @@ store.post = (
 
 /**
  * @see \App\Http\Controllers\Client\ClientAppointmentController::store
- * @see app/Http/Controllers/Client/ClientAppointmentController.php:207
+ * @see app/Http/Controllers/Client/ClientAppointmentController.php:189
  * @route '/client/appointments/{appointment}/messages'
  */
 const storeForm = (
@@ -99,7 +99,7 @@ const storeForm = (
 
 /**
  * @see \App\Http\Controllers\Client\ClientAppointmentController::store
- * @see app/Http/Controllers/Client/ClientAppointmentController.php:207
+ * @see app/Http/Controllers/Client/ClientAppointmentController.php:189
  * @route '/client/appointments/{appointment}/messages'
  */
 storeForm.post = (

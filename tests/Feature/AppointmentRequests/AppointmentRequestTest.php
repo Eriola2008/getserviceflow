@@ -357,12 +357,14 @@ it('never lets the owner revise the price once the customer has already accepted
 
 it('shows the company\'s payment details to the customer once a "pay directly" price offer is sent', function () {
     [$organization, $owner, $customer, $service, $ownerMembership] = makeOrgOwnerCustomerAndService();
-    $organization->update([
-        'payment_mobile_money_number' => '+123456789',
-        'payment_beneficiary_name' => 'Acme Cleaning Co',
-    ]);
 
     app(TenantContext::class)->setOrganization($organization->id);
+    $organization->paymentMethods()->create([
+        'type' => 'mobile_money',
+        'label' => 'MTN',
+        'account_number' => '+123456789',
+        'is_active' => true,
+    ]);
     $appointmentRequest = AppointmentRequest::create([
         'organization_id' => $organization->id,
         'customer_id' => $customer->id,
@@ -383,8 +385,8 @@ it('shows the company\'s payment details to the customer once a "pay directly" p
         ->assertInertia(fn ($page) => $page
             ->component('client/appointments/index')
             ->where('requests.0.payment_collection_method', 'pay_directly')
-            ->where('paymentDetails.mobile_money_number', '+123456789')
-            ->where('paymentDetails.beneficiary_name', 'Acme Cleaning Co'));
+            ->where('paymentDetails.hasActiveMethod', true)
+            ->where('paymentDetails.methods.0.accountNumber', '+123456789'));
 });
 
 it('never lets an owner from another organization offer a price or decline a request', function () {

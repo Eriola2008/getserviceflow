@@ -7,7 +7,7 @@ import {
 } from './../../../wayfinder';
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::show
- * @see app/Http/Controllers/AppointmentRequestController.php:87
+ * @see app/Http/Controllers/AppointmentRequestController.php:88
  * @route '/appointment-requests/{appointmentRequest}/voice'
  */
 export const show = (
@@ -29,7 +29,7 @@ show.definition = {
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::show
- * @see app/Http/Controllers/AppointmentRequestController.php:87
+ * @see app/Http/Controllers/AppointmentRequestController.php:88
  * @route '/appointment-requests/{appointmentRequest}/voice'
  */
 show.url = (
@@ -68,7 +68,7 @@ show.url = (
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::show
- * @see app/Http/Controllers/AppointmentRequestController.php:87
+ * @see app/Http/Controllers/AppointmentRequestController.php:88
  * @route '/appointment-requests/{appointmentRequest}/voice'
  */
 show.get = (
@@ -85,7 +85,7 @@ show.get = (
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::show
- * @see app/Http/Controllers/AppointmentRequestController.php:87
+ * @see app/Http/Controllers/AppointmentRequestController.php:88
  * @route '/appointment-requests/{appointmentRequest}/voice'
  */
 show.head = (
@@ -102,7 +102,7 @@ show.head = (
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::show
- * @see app/Http/Controllers/AppointmentRequestController.php:87
+ * @see app/Http/Controllers/AppointmentRequestController.php:88
  * @route '/appointment-requests/{appointmentRequest}/voice'
  */
 const showForm = (
@@ -119,7 +119,7 @@ const showForm = (
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::show
- * @see app/Http/Controllers/AppointmentRequestController.php:87
+ * @see app/Http/Controllers/AppointmentRequestController.php:88
  * @route '/appointment-requests/{appointmentRequest}/voice'
  */
 showForm.get = (
@@ -136,7 +136,7 @@ showForm.get = (
 
 /**
  * @see \App\Http\Controllers\AppointmentRequestController::show
- * @see app/Http/Controllers/AppointmentRequestController.php:87
+ * @see app/Http/Controllers/AppointmentRequestController.php:88
  * @route '/appointment-requests/{appointmentRequest}/voice'
  */
 showForm.head = (

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Client;
 
 use App\Enums\InvoiceStatus;
 use App\Http\Controllers\Controller;
+use App\Support\PaymentDetailsPresenter;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -44,17 +45,7 @@ class ClientInvoiceController extends Controller
 
         return Inertia::render('client/invoices/index', [
             'invoices' => $invoices,
-            'paymentDetails' => [
-                'mobile_money_number' => $organization?->payment_mobile_money_number,
-                'mobile_money_network' => $organization?->payment_mobile_money_network,
-                'beneficiary_name' => $organization?->payment_beneficiary_name,
-                'bank_name' => $organization?->payment_bank_name,
-                'bank_account_name' => $organization?->payment_bank_account_name,
-                'bank_account_number' => $organization?->payment_bank_account_number,
-                'card_link' => $organization?->payment_card_link,
-                'cash_accepted' => (bool) $organization?->payment_cash_accepted,
-                'instructions' => $organization?->payment_instructions,
-            ],
+            'paymentDetails' => PaymentDetailsPresenter::present($organization),
         ]);
     }
 
@@ -76,7 +67,8 @@ class ClientInvoiceController extends Controller
         $pdf = Pdf::loadView('pdf.invoice', [
             'invoice' => $invoiceModel,
             'organization' => $customer->organization,
-            'paidAt' => $invoiceModel->payments->max('paid_at'),
+            'payment' => $invoiceModel->payments->sortByDesc('paid_at')->first(),
+            'paymentDetails' => PaymentDetailsPresenter::present($customer->organization),
         ]);
 
         return $pdf->download("{$invoiceModel->invoice_number}.pdf");

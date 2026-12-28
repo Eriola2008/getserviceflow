@@ -8,7 +8,7 @@ import {
 import paymentProofs from './payment-proofs';
 /**
  * @see \App\Http\Controllers\Client\ClientInvoiceController::index
- * @see app/Http/Controllers/Client/ClientInvoiceController.php:15
+ * @see app/Http/Controllers/Client/ClientInvoiceController.php:16
  * @route '/client/invoices'
  */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -23,7 +23,7 @@ index.definition = {
 
 /**
  * @see \App\Http\Controllers\Client\ClientInvoiceController::index
- * @see app/Http/Controllers/Client/ClientInvoiceController.php:15
+ * @see app/Http/Controllers/Client/ClientInvoiceController.php:16
  * @route '/client/invoices'
  */
 index.url = (options?: RouteQueryOptions) => {
@@ -32,7 +32,7 @@ index.url = (options?: RouteQueryOptions) => {
 
 /**
  * @see \App\Http\Controllers\Client\ClientInvoiceController::index
- * @see app/Http/Controllers/Client/ClientInvoiceController.php:15
+ * @see app/Http/Controllers/Client/ClientInvoiceController.php:16
  * @route '/client/invoices'
  */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -42,7 +42,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
  * @see \App\Http\Controllers\Client\ClientInvoiceController::index
- * @see app/Http/Controllers/Client/ClientInvoiceController.php:15
+ * @see app/Http/Controllers/Client/ClientInvoiceController.php:16
  * @route '/client/invoices'
  */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -52,7 +52,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
  * @see \App\Http\Controllers\Client\ClientInvoiceController::index
- * @see app/Http/Controllers/Client/ClientInvoiceController.php:15
+ * @see app/Http/Controllers/Client/ClientInvoiceController.php:16
  * @route '/client/invoices'
  */
 const indexForm = (
@@ -64,7 +64,7 @@ const indexForm = (
 
 /**
  * @see \App\Http\Controllers\Client\ClientInvoiceController::index
- * @see app/Http/Controllers/Client/ClientInvoiceController.php:15
+ * @see app/Http/Controllers/Client/ClientInvoiceController.php:16
  * @route '/client/invoices'
  */
 indexForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -74,7 +74,7 @@ indexForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 
 /**
  * @see \App\Http\Controllers\Client\ClientInvoiceController::index
- * @see app/Http/Controllers/Client/ClientInvoiceController.php:15
+ * @see app/Http/Controllers/Client/ClientInvoiceController.php:16
  * @route '/client/invoices'
  */
 indexForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -91,7 +91,7 @@ index.form = indexForm;
 
 /**
  * @see \App\Http\Controllers\Client\ClientInvoiceController::pdf
- * @see app/Http/Controllers/Client/ClientInvoiceController.php:67
+ * @see app/Http/Controllers/Client/ClientInvoiceController.php:58
  * @route '/client/invoices/{invoice}/pdf'
  */
 export const pdf = (
@@ -113,7 +113,7 @@ pdf.definition = {
 
 /**
  * @see \App\Http\Controllers\Client\ClientInvoiceController::pdf
- * @see app/Http/Controllers/Client/ClientInvoiceController.php:67
+ * @see app/Http/Controllers/Client/ClientInvoiceController.php:58
  * @route '/client/invoices/{invoice}/pdf'
  */
 pdf.url = (
@@ -149,7 +149,7 @@ pdf.url = (
 
 /**
  * @see \App\Http\Controllers\Client\ClientInvoiceController::pdf
- * @see app/Http/Controllers/Client/ClientInvoiceController.php:67
+ * @see app/Http/Controllers/Client/ClientInvoiceController.php:58
  * @route '/client/invoices/{invoice}/pdf'
  */
 pdf.get = (
@@ -166,7 +166,7 @@ pdf.get = (
 
 /**
  * @see \App\Http\Controllers\Client\ClientInvoiceController::pdf
- * @see app/Http/Controllers/Client/ClientInvoiceController.php:67
+ * @see app/Http/Controllers/Client/ClientInvoiceController.php:58
  * @route '/client/invoices/{invoice}/pdf'
  */
 pdf.head = (
@@ -183,7 +183,7 @@ pdf.head = (
 
 /**
  * @see \App\Http\Controllers\Client\ClientInvoiceController::pdf
- * @see app/Http/Controllers/Client/ClientInvoiceController.php:67
+ * @see app/Http/Controllers/Client/ClientInvoiceController.php:58
  * @route '/client/invoices/{invoice}/pdf'
  */
 const pdfForm = (
@@ -200,7 +200,7 @@ const pdfForm = (
 
 /**
  * @see \App\Http\Controllers\Client\ClientInvoiceController::pdf
- * @see app/Http/Controllers/Client/ClientInvoiceController.php:67
+ * @see app/Http/Controllers/Client/ClientInvoiceController.php:58
  * @route '/client/invoices/{invoice}/pdf'
  */
 pdfForm.get = (
@@ -217,7 +217,7 @@ pdfForm.get = (
 
 /**
  * @see \App\Http\Controllers\Client\ClientInvoiceController::pdf
- * @see app/Http/Controllers/Client/ClientInvoiceController.php:67
+ * @see app/Http/Controllers/Client/ClientInvoiceController.php:58
  * @route '/client/invoices/{invoice}/pdf'
  */
 pdfForm.head = (

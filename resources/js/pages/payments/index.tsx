@@ -50,6 +50,7 @@ export default function PaymentsIndex({ payments, customers, filters }: Props) {
         cheque: strings.paymentOneTap.cheque,
         mobile_money: strings.paymentOneTap.mobileMoney,
         card: strings.paymentOneTap.card,
+        paypal: strings.paymentOneTap.paypal,
         other: strings.paymentOneTap.other,
     };
 

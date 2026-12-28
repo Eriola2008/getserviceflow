@@ -36,6 +36,7 @@ export function RecordPaymentDialog({ invoice }: { invoice: Invoice }) {
         cheque: strings.paymentOneTap.cheque,
         mobile_money: strings.paymentOneTap.mobileMoney,
         card: strings.paymentOneTap.card,
+        paypal: strings.paymentOneTap.paypal,
         other: strings.paymentOneTap.other,
     };
     const [open, setOpen] = useState(false);

@@ -20,6 +20,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -137,10 +138,22 @@ class AppointmentRequestController extends Controller
             ],
         ]);
 
+        $organization = $request->user()->activeOrganization();
+
+        // Refonte des moyens de réception (2026-12-28) : jamais d'offre "payer avant" tant que
+        // l'organisation n'a aucun moyen de paiement actif — le client n'aurait littéralement
+        // aucun moyen de payer. Vérifié AVANT toute mutation de la demande (voir plus bas),
+        // jamais après : une offre refusée ne doit laisser aucune trace de prix/statut modifié.
+        if ($appointmentRequest->payment_timing === PaymentTiming::BeforeWork && ! $organization->hasActivePaymentMethod()) {
+            throw ValidationException::withMessages([
+                'final_price' => 'Configure at least one active payment method before sending a pay-before offer.',
+            ]);
+        }
+
         // Même garde horaire que `CreateAppointment` : la valeur arrive comme une heure murale
         // sans fuseau (`<input type="datetime-local">`), interprétée dans le fuseau de
         // l'organisation puis convertie en UTC pour le stockage.
-        $organizationTimezone = $request->user()->activeOrganization()->timezone;
+        $organizationTimezone = $organization->timezone;
 
         $appointmentRequest->update([
             'final_price' => $validated['final_price'],

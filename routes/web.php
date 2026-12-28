@@ -274,6 +274,7 @@ Route::middleware(['auth', 'tenant'])->prefix('invoices')->name('invoices.')->gr
     Route::get('create', [InvoiceController::class, 'create'])->name('create');
     Route::post('/', [InvoiceController::class, 'store'])->name('store');
     Route::get('{invoice}/edit', [InvoiceController::class, 'edit'])->name('edit');
+    Route::get('{invoice}/pdf', [InvoiceController::class, 'downloadPdf'])->name('pdf');
     Route::patch('{invoice}', [InvoiceController::class, 'update'])->name('update');
     Route::delete('{invoice}', [InvoiceController::class, 'destroy'])->name('destroy');
     Route::post('{invoice}/issue', [InvoiceController::class, 'issue'])->name('issue');

@@ -7,7 +7,7 @@ import {
 } from './../../../../wayfinder';
 /**
  * @see \App\Http\Controllers\Client\ClientAppointmentController::show
- * @see app/Http/Controllers/Client/ClientAppointmentController.php:229
+ * @see app/Http/Controllers/Client/ClientAppointmentController.php:211
  * @route '/client/appointments/{appointment}/photos/{photo}'
  */
 export const show = (
@@ -27,7 +27,7 @@ show.definition = {
 
 /**
  * @see \App\Http\Controllers\Client\ClientAppointmentController::show
- * @see app/Http/Controllers/Client/ClientAppointmentController.php:229
+ * @see app/Http/Controllers/Client/ClientAppointmentController.php:211
  * @route '/client/appointments/{appointment}/photos/{photo}'
  */
 show.url = (
@@ -60,7 +60,7 @@ show.url = (
 
 /**
  * @see \App\Http\Controllers\Client\ClientAppointmentController::show
- * @see app/Http/Controllers/Client/ClientAppointmentController.php:229
+ * @see app/Http/Controllers/Client/ClientAppointmentController.php:211
  * @route '/client/appointments/{appointment}/photos/{photo}'
  */
 show.get = (
@@ -75,7 +75,7 @@ show.get = (
 
 /**
  * @see \App\Http\Controllers\Client\ClientAppointmentController::show
- * @see app/Http/Controllers/Client/ClientAppointmentController.php:229
+ * @see app/Http/Controllers/Client/ClientAppointmentController.php:211
  * @route '/client/appointments/{appointment}/photos/{photo}'
  */
 show.head = (
@@ -90,7 +90,7 @@ show.head = (
 
 /**
  * @see \App\Http\Controllers\Client\ClientAppointmentController::show
- * @see app/Http/Controllers/Client/ClientAppointmentController.php:229
+ * @see app/Http/Controllers/Client/ClientAppointmentController.php:211
  * @route '/client/appointments/{appointment}/photos/{photo}'
  */
 const showForm = (
@@ -105,7 +105,7 @@ const showForm = (
 
 /**
  * @see \App\Http\Controllers\Client\ClientAppointmentController::show
- * @see app/Http/Controllers/Client/ClientAppointmentController.php:229
+ * @see app/Http/Controllers/Client/ClientAppointmentController.php:211
  * @route '/client/appointments/{appointment}/photos/{photo}'
  */
 showForm.get = (
@@ -120,7 +120,7 @@ showForm.get = (
 
 /**
  * @see \App\Http\Controllers\Client\ClientAppointmentController::show
- * @see app/Http/Controllers/Client/ClientAppointmentController.php:229
+ * @see app/Http/Controllers/Client/ClientAppointmentController.php:211
  * @route '/client/appointments/{appointment}/photos/{photo}'
  */
 showForm.head = (

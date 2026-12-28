@@ -36,6 +36,14 @@ function makeOrgOwnerCustomerServiceForJourneyStep(): array
     $customer = Customer::factory()->create(['organization_id' => $organization->id]);
     $service = Service::factory()->create(['organization_id' => $organization->id]);
 
+    app(TenantContext::class)->setOrganization($organization->id);
+    $organization->paymentMethods()->create([
+        'type' => 'mobile_money',
+        'account_number' => '+229 90 00 00 00',
+        'is_active' => true,
+    ]);
+    app(TenantContext::class)->markUnresolved();
+
     return [$organization, $owner, $customer, $service];
 }
 

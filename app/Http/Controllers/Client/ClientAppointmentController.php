@@ -10,11 +10,11 @@ use App\Models\Appointment;
 use App\Models\AppointmentMessage;
 use App\Models\AppointmentPhoto;
 use App\Models\AppointmentRequest;
-use App\Models\Organization;
 use App\Notifications\JobCancellationRequestedNotification;
 use App\Notifications\JobMessageReceivedNotification;
 use App\Notifications\JobRescheduleRequestedNotification;
 use App\Support\JobJourneyStep;
+use App\Support\PaymentDetailsPresenter;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -80,26 +80,8 @@ class ClientAppointmentController extends Controller
             // Retour terrain (2026-12-26) : le client doit voir comment payer dès que le prix lui
             // est offert (pas seulement plus tard sur la facture) s'il a choisi de payer
             // directement l'entreprise — jamais affiché pour "cash to employee", voir la page.
-            'paymentDetails' => $this->paymentDetails($customer->organization),
+            'paymentDetails' => PaymentDetailsPresenter::present($customer->organization),
         ]);
-    }
-
-    /**
-     * @return array{mobile_money_number: string|null, mobile_money_network: string|null, beneficiary_name: string|null, bank_name: string|null, bank_account_name: string|null, bank_account_number: string|null, card_link: string|null, cash_accepted: bool, instructions: string|null}
-     */
-    private function paymentDetails(?Organization $organization): array
-    {
-        return [
-            'mobile_money_number' => $organization?->payment_mobile_money_number,
-            'mobile_money_network' => $organization?->payment_mobile_money_network,
-            'beneficiary_name' => $organization?->payment_beneficiary_name,
-            'bank_name' => $organization?->payment_bank_name,
-            'bank_account_name' => $organization?->payment_bank_account_name,
-            'bank_account_number' => $organization?->payment_bank_account_number,
-            'card_link' => $organization?->payment_card_link,
-            'cash_accepted' => (bool) $organization?->payment_cash_accepted,
-            'instructions' => $organization?->payment_instructions,
-        ];
     }
 
     public function show(Request $request, int $appointment): Response
@@ -149,7 +131,7 @@ class ClientAppointmentController extends Controller
             ],
             // Même raison que `index()` ci-dessus : reste visible tant que le job est en cours,
             // jusqu'à ce que le client ait effectivement payé.
-            'paymentDetails' => $this->paymentDetails($appointment->organization),
+            'paymentDetails' => PaymentDetailsPresenter::present($appointment->organization),
         ]);
     }
 

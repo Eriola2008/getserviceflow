@@ -65,6 +65,21 @@ class Organization extends Model
         return $this->hasMany(OrganizationSetting::class);
     }
 
+    public function paymentMethods(): HasMany
+    {
+        return $this->hasMany(OrganizationPaymentMethod::class)->orderBy('position');
+    }
+
+    /**
+     * Source unique de vérité pour "cette organisation peut-elle être payée aujourd'hui ?" —
+     * utilisée par la garde `offerPrice()` (payer avant), le bandeau propriétaire, et le
+     * présentateur client (`PaymentDetailsPresenter`). Jamais recalculée différemment ailleurs.
+     */
+    public function hasActivePaymentMethod(): bool
+    {
+        return (bool) $this->payment_cash_accepted || $this->paymentMethods()->where('is_active', true)->exists();
+    }
+
     /**
      * Auto-inscription client + choix d'entreprise (2026-12-26) : utilisée par l'annuaire public
      * (`ClientSelfRegistrationController`), donc sans le Global Scope tenant de `Service`

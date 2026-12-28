@@ -1,5 +1,5 @@
 import { Head, Link, useForm } from '@inertiajs/react';
-import { Plus, Trash2 } from 'lucide-react';
+import { Download, Plus, Trash2 } from 'lucide-react';
 import InvoiceController from '@/actions/App/Http/Controllers/InvoiceController';
 import { InvoiceStatusBadge } from '@/components/invoices/invoice-status-badge';
 import { InvoiceTransitionActions } from '@/components/invoices/invoice-transition-actions';
@@ -25,7 +25,7 @@ import { useOrganizationTimezone } from '@/hooks/use-organization-timezone';
 import { useAppLanguage } from '@/lib/app-i18n';
 import { formatMoney } from '@/lib/currency';
 import { formatCalendarDate, formatOrgDate } from '@/lib/datetime';
-import { index } from '@/routes/invoices';
+import { index, pdf } from '@/routes/invoices';
 import type { Invoice, PaymentMethodValue } from '@/types';
 
 type Props = {
@@ -61,6 +61,7 @@ export default function InvoicesEdit({ invoice }: Props) {
         cheque: strings.paymentOneTap.cheque,
         mobile_money: strings.paymentOneTap.mobileMoney,
         card: strings.paymentOneTap.card,
+        paypal: strings.paymentOneTap.paypal,
         other: strings.paymentOneTap.other,
     };
     const isDraft = invoice.status === 'draft';
@@ -129,6 +130,14 @@ export default function InvoicesEdit({ invoice }: Props) {
                 <div className="flex flex-wrap items-center gap-2">
                     <InvoiceTransitionActions invoice={invoice} />
                     <RecordPaymentDialog invoice={invoice} />
+                    {!isDraft && (
+                        <Button variant="outline" asChild>
+                            <a href={pdf(invoice.id).url}>
+                                <Download />
+                                {t.downloadPdf}
+                            </a>
+                        </Button>
+                    )}
                 </div>
 
                 <Card>

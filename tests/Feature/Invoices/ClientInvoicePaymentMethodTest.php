@@ -17,10 +17,14 @@ afterEach(function () {
 
 it('never shows payment details or a proof-submission option for a "cash to employee" invoice', function () {
     [$organization, $owner, $customer, $service] = makeOwnerWithCustomerAndServiceForAppointments();
-    $organization->update([
-        'payment_mobile_money_number' => '+123456789',
-        'payment_beneficiary_name' => 'Acme Cleaning Co',
+
+    app(TenantContext::class)->setOrganization($organization->id);
+    $organization->paymentMethods()->create([
+        'type' => 'mobile_money',
+        'account_number' => '+123456789',
+        'is_active' => true,
     ]);
+    app(TenantContext::class)->markUnresolved();
 
     $this->actingAs($owner)->post(route('appointments.store'), validAppointmentPayload($customer, $service));
     $appointment = Appointment::where('title', 'Intervention de test')->first();
@@ -50,10 +54,14 @@ it('never shows payment details or a proof-submission option for a "cash to empl
 
 it('shows the company\'s payment details and a proof-submission option for a "pay directly" invoice', function () {
     [$organization, $owner, $customer, $service] = makeOwnerWithCustomerAndServiceForAppointments();
-    $organization->update([
-        'payment_mobile_money_number' => '+123456789',
-        'payment_beneficiary_name' => 'Acme Cleaning Co',
+
+    app(TenantContext::class)->setOrganization($organization->id);
+    $organization->paymentMethods()->create([
+        'type' => 'mobile_money',
+        'account_number' => '+123456789',
+        'is_active' => true,
     ]);
+    app(TenantContext::class)->markUnresolved();
 
     $this->actingAs($owner)->post(route('appointments.store'), validAppointmentPayload($customer, $service));
     $appointment = Appointment::where('title', 'Intervention de test')->first();
@@ -79,5 +87,6 @@ it('shows the company\'s payment details and a proof-submission option for a "pa
         ->assertInertia(fn ($page) => $page
             ->component('client/invoices/index')
             ->where('invoices.0.payment_collection_method', 'pay_directly')
-            ->where('paymentDetails.mobile_money_number', '+123456789'));
+            ->where('paymentDetails.hasActiveMethod', true)
+            ->where('paymentDetails.methods.0.accountNumber', '+123456789'));
 });
