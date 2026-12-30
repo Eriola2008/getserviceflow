@@ -2,6 +2,7 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" translate="no" @class(['dark' => ($appearance ?? 'system') == 'dark'])>
     <head>
         <meta charset="utf-8">
+        <meta name="google-site-verification" content="zKrYJrDejptK-TWSTbQ6doDavoAk_Y9rATZzhKU-geM" />
         {{-- `viewport-fit=cover` + the `env(safe-area-inset-*)` CSS variables it unlocks (see
              app.css) let content/the mobile bottom nav extend edge-to-edge behind the iOS
              notch/home indicator instead of leaving a dead black bar — part of the installable,
