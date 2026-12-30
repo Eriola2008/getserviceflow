@@ -30,12 +30,14 @@ function WelcomeHead() {
     return (
         <Head title={strings.meta.title}>
             <meta name="description" content={strings.meta.description} />
+            <meta name="keywords" content={strings.meta.keywords} />
             <meta property="og:title" content={strings.meta.title} />
             <meta
                 property="og:description"
                 content={strings.meta.description}
             />
             <meta property="og:type" content="website" />
+            <meta property="og:url" content="https://getserviceflow.shop/" />
         </Head>
     );
 }

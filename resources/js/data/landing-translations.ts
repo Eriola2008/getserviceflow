@@ -101,6 +101,7 @@ export type LandingStrings = {
     meta: {
         title: string;
         description: string;
+        keywords: string;
     };
     nav: {
         features: string;
@@ -242,6 +243,8 @@ export const landingTranslations: Record<LandingLanguage, LandingStrings> = {
             title: 'Logiciel de gestion pour entreprises de nettoyage',
             description:
                 'ServiceFlow aide les entreprises de nettoyage professionnel à gérer leurs clients, leurs équipes, leurs plannings et leurs missions depuis une seule plateforme.',
+            keywords:
+                'logiciel gestion entreprise de nettoyage, logiciel nettoyage professionnel, planning équipe de nettoyage, CRM entreprise de nettoyage, facturation entreprise de nettoyage, ServiceFlow',
         },
         nav: {
             features: 'Fonctionnalités',
@@ -771,6 +774,8 @@ export const landingTranslations: Record<LandingLanguage, LandingStrings> = {
             title: 'Cleaning business management software',
             description:
                 'ServiceFlow helps professional cleaning companies manage clients, teams, schedules and jobs from one single platform.',
+            keywords:
+                'cleaning business software, cleaning company management software, cleaning service scheduling software, cleaning business CRM, cleaning company invoicing, ServiceFlow',
         },
         nav: {
             features: 'Features',
